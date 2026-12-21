@@ -10,7 +10,7 @@
 import json, os, re, subprocess, sys, tempfile, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "tests")); sys.path.insert(0, str(ROOT / "core"))
 import contrast_lib  # noqa: E402
 fails = []
@@ -24,7 +24,7 @@ def ok(c, m):
 
 # ---------- 5) HOME «~»
 r = subprocess.run([sys.executable, "-c", "import settings; print(settings.STATE_DIR)"], cwd=str(ROOT / "core"),
-                   env={**{k: v for k, v in os.environ.items() if k != "DEWIAR_STATE_DIR"}, "HOME": "~"}, capture_output=True, text=True)
+                   env={**{k: v for k, v in os.environ.items() if k != "KATYA3_STATE_DIR"}, "HOME": "~"}, capture_output=True, text=True)
 sd = [x for x in r.stdout.splitlines() if x.strip()]
 ok(sd and os.path.isabs(sd[-1]) and "~" not in sd[-1], f"HOME «~» — данные всё равно в настоящей домашней папке: {sd[-1:] or r.stderr[-200:]}")
 
@@ -67,7 +67,7 @@ MD = """# План
 ## Шаги
 
 - поставить vLLM
-- [ссылка](https://dewiar.pro/)
+- [ссылка](https://katya3.local/)
 
 ```mermaid
 flowchart TD
@@ -180,14 +180,14 @@ with sync_playwright() as p:
         pg.route(re.compile(r"^https?://"), lambda r: r.abort())
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(900)
         pg.evaluate(f"""S.skin = '{skin}'; try {{ applyLook(); }} catch (e) {{}}
-          newsShow([{{ phone: '0.6.98', items: [{{ icon: '⚫', title: 'Пять в ряд', text: 'Игра.', try: '«Лира, давай поиграем в пять в ряд»' }}] }}])""")
+          newsShow([{{ phone: '0.6.98', items: [{{ icon: '⚫', title: 'Пять в ряд', text: 'Игра.', try: '«Катя, давай поиграем в пять в ряд»' }}] }}])""")
         pg.wait_for_timeout(600)
         n = pg.locator("#news-body .nwtry").count()
         bad = contrast_lib.audit(pg, "#news-body", 3.0) if n else ["нет кнопки"]
         ok(n == 1 and not bad, f"«Что нового», тема {skin}: «Попробовать…» читается: {bad[:2]}")
-        if skin == "neusky":       # №241: Лира спросила «…?» — слушание включилось само; ответ остаётся на экране
+        if skin == "neusky":       # №241: Катя спросила «…?» — слушание включилось само; ответ остаётся на экране
             pg.evaluate("closeSheets()")
-            long = "Давай так: открой Dewiar на телефоне, нажми «Ещё» и поищи там пункт «Сообщить об ошибке». " * 3 + "Нашёл?"
+            long = "Давай так: открой YaPro Katya_3 Осмысление на телефоне, нажми «Ещё» и поищи там пункт «Сообщить об ошибке». " * 3 + "Нашёл?"
             pg.evaluate("(t) => { showBot(t); frameAnswer(t); }", long); pg.wait_for_timeout(200)
             pg.evaluate("D.recognizer = () => true; D.has = () => true; D.listen = () => {}; listen()"); pg.wait_for_timeout(400)
             ok("Сообщить об ошибке" in pg.inner_text("#bot") and pg.evaluate("$('#bot').classList.contains('framed')"),

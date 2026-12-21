@@ -1,4 +1,4 @@
-"""№892 (19.11): «Скинула две таблицы Excel через виджет, в диалоге вижу, что скинула, но Патрик их не видит»; и в «Моих
+"""№892 (19.11): «Скинула две таблицы Excel через виджет, в диалоге вижу, что скинула, но Катерина их не видит»; и в «Моих
 файлах» таблицы Excel не добавлялись. .xlsx читался как обычный текст — «текста в нём нет», read_file — «не текстовый
 файл», doc_find с пустым поиском — «найдено 40: Дата, Дата…». Теперь таблицы (.xlsx, .xlsm, .ods) и слайды (.pptx) —
 текстом по листам; даты — датами; .xls — понятная просьба пересохранить. Плюс из того же журнала: пути Windows с одиночной
@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -5,7 +5,7 @@ const nwEsc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": 
 function newsShow(r) {
   const rels = (r && r.releases) || [];
   if (!rels.length) return false;
-  $("#nw-sub").textContent = r.all ? `Все выпуски — ${rels.length}, новые сверху` : `Dewiar ${rels[0].version} — вот что появилось`;
+  $("#nw-sub").textContent = r.all ? `Все выпуски — ${rels.length}, новые сверху` : `YaPro Katya_3 Осмысление ${rels[0].version} — вот что появилось`;
   // идея №57 (29.10: «всего не запомнил — „Что нового“ по всем версиям перед глазами»): все выпуски — с заголовком версии
   const vh = (x) => r.all ? `<h3 class="nwv">${nwEsc(x.version)}${x.date ? ` <small>${nwEsc(new Date(x.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "";
   $("#nw-list").innerHTML = rels.map(x => vh(x) + x.items.map(i => `<div class="nwi"><i aria-hidden="true">${nwEsc(i.icon || "✨")}</i><div><b>${nwEsc(i.title)}</b>
@@ -13,7 +13,7 @@ function newsShow(r) {
   const d = $("#news-dlg"); if (!d.open) d.showModal(); d.scrollTop = 0; $("#nw-title").focus();
   return true;
 }
-$("#nw-ideas-go").onclick = () => { $("#news-dlg").close(); core.call("news_seen").catch(() => {}); const b = $('nav button[data-p="ideas"]'); if (b) b.click(); };   // 0.61: «Что нового» → «Идеи Лиры»
+$("#nw-ideas-go").onclick = () => { $("#news-dlg").close(); core.call("news_seen").catch(() => {}); const b = $('nav button[data-p="ideas"]'); if (b) b.click(); };   // 0.61: «Что нового» → «Идеи Кати»
 $("#nw-ok").onclick = () => { $("#news-dlg").close(); core.call("news_seen").catch(() => {}); };
 $("#nw-x").onclick = () => $("#nw-ok").click();
 // №959: нажали мимо окна (на затемнение) — закрыть, как «Понятно»; клик внутри окна, у края, — не в счёт
@@ -31,7 +31,7 @@ function annShow(it) {
   if (!it || $("#news-dlg").open) return false;
   const d = $("#ann-dlg"), when = new Date((it.ts || 0) * 1000), img = $("#an-img");
   img.hidden = !it.img; if (it.img) { img.src = it.img; img.onerror = () => { img.hidden = true; }; } else img.removeAttribute("src");
-  $("#an-k").textContent = (it.level === "warn" ? "Предупреждение" : "Новость Dewiar") + (it.ts ? ` · ${when.getDate()} ${MON_A[when.getMonth()]}` : "");
+  $("#an-k").textContent = (it.level === "warn" ? "Предупреждение" : "Новость YaPro Katya_3 Осмысление") + (it.ts ? ` · ${when.getDate()} ${MON_A[when.getMonth()]}` : "");
   $("#an-k").classList.toggle("warn", it.level === "warn");
   $("#an-title").textContent = it.title || ""; $("#an-title").hidden = !it.title;
   $("#an-text").textContent = it.text || "";
@@ -39,7 +39,7 @@ function annShow(it) {
   if (!go.hidden) { go.href = it.link; go.textContent = it.link_label || "Смотреть"; }
   /* идея №300 (17.11: «нажимаю „обновить“ — ведёт на сайт, ещё одна кнопка „скачать“…, а в „О программе“ — одна кнопка»):
      объявление о новой версии со ссылкой на страницу «Скачать» — в программе это обновление на месте, без сайта */
-  if (!go.hidden && /dewiar\.pro\/(dwrapp\/)?download/i.test(it.link)) {
+  if (!go.hidden && /katya3\.pro\/(dwrapp\/)?download/i.test(it.link)) {
     go.textContent = "Обновить"; go.removeAttribute("href");
     go.onclick = (e) => { e.preventDefault(); $("#an-ok").click(); const b = $('nav button[data-p="about"]'); if (b) b.click();
       // 04.12 (владелец: «в студии ещё раз нажать „Обновить“»): скачана — ставим сразу, иначе — проверка, как раньше

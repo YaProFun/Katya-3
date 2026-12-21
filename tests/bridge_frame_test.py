@@ -2,7 +2,7 @@
 window.webkit.messageHandlers.jsBridge есть в каждом фрейме, и во фрейме-песочнице тоже; pywebview искал метод по пути
 через точки без запрета «_». Страница-результат задачи (сайт, плагин) звала _studio.evaluate_js(…) и брала ключ студии,
 могла открыть ссылку, выйти из программы, взять буфер обмена. Теперь у окна — фасад bridge_api (только JS_API) с ключом
-окна (bn= в адресе; assets/dewiar.js подставляет его в каждый вызов), охрана guard_bridge отбрасывает остальное, alert()
+окна (bn= в адресе; assets/katya3.js подставляет его в каждый вызов), охрана guard_bridge отбрасывает остальное, alert()
 фреймов до окна не доходит, а переходы фреймов без нажатия человека — только about:/data:/blob: и страницы программы.
 
 Проверяем в настоящем окне pywebview + WebKitGTK под xvfb: своя страница вызывает метод, фрейм — ничего не может.
@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -72,7 +72,7 @@ window.addEventListener('pywebviewready', function () { setTimeout(function () {
   pywebview.api.open_url('main-ok-' + n);
   if (n === 0) setTimeout(function () { location.reload(); }, 700);
 }, 300); });
-</script></body></html>""" % ("file://" + os.path.join(ROOT, "ui/assets/boot.js"), "file://" + os.path.join(ROOT, "ui/assets/dewiar.js"),
+</script></body></html>""" % ("file://" + os.path.join(ROOT, "ui/assets/boot.js"), "file://" + os.path.join(ROOT, "ui/assets/katya3.js"),
                               json.dumps([probe, refresh]).replace("</", "<\\/"), port)
 p = os.path.join(D, "page.html")
 open(p, "w", encoding="utf-8").write(page)
@@ -91,7 +91,7 @@ app.harden_webview("gtk")
 def run():
     time.sleep(9)
     print("RESULT " + json.dumps({"got": got, "calls": calls, "alerts": alerts,
-                                  "guard": getattr(G.js_bridge_call, "_dewiar", False)}), flush=True)
+                                  "guard": getattr(G.js_bridge_call, "_katya3", False)}), flush=True)
     os._exit(0)
 webview.start(run, gui="gtk")
 '''
@@ -127,7 +127,7 @@ def find_python():
 
 # 1) без окна: фасад, ключ, охрана
 sys.path.insert(0, str(ROOT / "ui"))
-os.environ.setdefault("DEWIAR_NO_SINGLE", "1")
+os.environ.setdefault("KATYA3_NO_SINGLE", "1")
 try:
     import app as A
 except Exception as e:  # noqa: BLE001
@@ -179,7 +179,7 @@ if A is not None:
     ok(A.ui_path_ok("about:srcdoc") and A.ui_path_ok("data:text/html,x") and A.ui_path_ok((ROOT / "ui/settings.html").as_uri())
        and not A.ui_path_ok("http://127.0.0.1:1/x") and not A.ui_path_ok("file:///etc/passwd")
        and not A.ui_path_ok((ROOT / "ui/../core/settings.py").as_uri()), "переходы фреймов: только about:/data:/blob: и папка ui")
-    # 13.11 (владелец, Ubuntu): ссылка в блокноте виджета открылась внутри окна Лиры — теперь в системном браузере
+    # 13.11 (владелец, Ubuntu): ссылка в блокноте виджета открылась внутри окна Кати — теперь в системном браузере
     ok(A.nav_verdict("https://support.google.com/x", True) == "outside" and A.nav_verdict("https://evil.example/", False) == "block"
        and A.nav_verdict((ROOT / "ui/hud.html").as_uri(), True) == "ok" and A.nav_verdict("about:blank", False) == "ok",
        "сайт по нажатию — системным браузером, а не внутри окна; сам по себе — никуда")
@@ -203,8 +203,8 @@ if A is not None:
     for page in ("settings.html", "hud.html", "pad.html", "alarm.html", "capture.html", "snip.html", "prompter.html", "call.html", "scene.html"):
         t = (ROOT / "ui" / page).read_text(encoding="utf-8")
         head = t[t.index("<head>") + 6:].lstrip()
-        ok(head.startswith(f'<base href="{page}"><script src="assets/boot.js"></script>') and "assets/dewiar.js" in t,
-           f"{page}: первым в <head> — <base href=\"{page}\"> и assets/boot.js (фреймы не видят адреса окна), потом dewiar.js")
+        ok(head.startswith(f'<base href="{page}"><script src="assets/boot.js"></script>') and "assets/katya3.js" in t,
+           f"{page}: первым в <head> — <base href=\"{page}\"> и assets/boot.js (фреймы не видят адреса окна), потом katya3.js")
     used = [f for f in list((ROOT / "ui").glob("*.html")) + list((ROOT / "ui/studio").glob("*.js")) + list((ROOT / "ui").glob("*.js"))
             if "location.search" in f.read_text(encoding="utf-8")]
     ok(not used, f"параметры адреса страницы читают через dwQuery() (адрес окна очищен): {[f.name for f in used]}")

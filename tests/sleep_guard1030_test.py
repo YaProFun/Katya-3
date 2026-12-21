@@ -1,10 +1,10 @@
-"""Компьютер не засыпает из-за Dewiar (идея №70, 29.10: «Windows 11 не уходит в сон — powercfg /requests: сон держит
+"""Компьютер не засыпает из-за YaPro Katya_3 Осмысление (идея №70, 29.10: «Windows 11 не уходит в сон — powercfg /requests: сон держит
 аудиопоток микрофона, открытый pythonw.exe»). Теперь в Windows микрофон отпускается, когда компьютер и так вот-вот уснёт
 (мышь и клавиатура не трогались почти столько, сколько стоит «Сон», голоса не было, ассистент не занят), и снова
 открывается, как только тронут мышь. «Сон: никогда» — ничего не меняется."""
 import os, sys, types, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -38,7 +38,7 @@ ok(SG.parse_standby(RU, True) == 0 and SG.parse_standby(RU, False) == 600, "ру
 ok(SG.parse_standby("", True) == 0, "не прочитали — считаем «никогда» (микрофон не трогаем)")
 ok(SG.release_due(1750, 1800, 1800, False), "до сна меньше минуты, голоса не было — отпустить")
 ok(not SG.release_due(1000, 1800, 1800, False), "до сна ещё далеко — держать")
-ok(not SG.release_due(1750, 1800, 30, False), "только что говорили с Лирой — держать")
+ok(not SG.release_due(1750, 1800, 30, False), "только что говорили с Катей — держать")
 ok(not SG.release_due(1750, 1800, 1800, True), "ассистент занят (разговор, будильник, радио) — держать")
 ok(not SG.release_due(99999, 0, 99999, False), "«Сон: никогда» — держать всегда")
 ok(not SG.release_due(None, 1800, 1800, False), "не Windows — ничего не меняется")

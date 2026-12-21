@@ -17,7 +17,7 @@ import numpy as np
 
 from settings import MODELS_DIR, STATE_DIR
 
-log = logging.getLogger("dewiar.speaker")
+log = logging.getLogger("katya3.speaker")
 MODEL_NAME = "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
 MODEL_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/" + MODEL_NAME
 MODEL_SHA256 = "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"   # №914/916 (20.11): прежняя сумма не от этого файла — «контрольная сумма не совпала», голос в «Суфлёре» не запоминался

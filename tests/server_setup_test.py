@@ -1,20 +1,20 @@
-"""dewiar-server setup (packaging/dewiar-server): настройка ядра на сервере без окна — модель и синхронизация пишутся
+"""katya3-server setup (packaging/katya3-server): настройка ядра на сервере без окна — модель и синхронизация пишутся
 в настройки пользователя службы, служба systemd с --server. Без root: подменяем runuser/systemctl и HOME."""
 import importlib.machinery, importlib.util, json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 def ok(c, m):
     print(("✅ " if c else "❌ ") + m)
     if not c:
         fails.append(m)
 
-src = ROOT / "packaging/dewiar-server"
-ld = importlib.machinery.SourceFileLoader("dewiar_server", str(src))
-spec = importlib.util.spec_from_loader("dewiar_server", ld)
+src = ROOT / "packaging/katya3-server"
+ld = importlib.machinery.SourceFileLoader("katya3_server", str(src))
+spec = importlib.util.spec_from_loader("katya3_server", ld)
 M = importlib.util.module_from_spec(spec); ld.exec_module(M)
 tmp = Path(tempfile.mkdtemp())
-M.HOME, M.UNIT, M.APP, M.PY = tmp / "home", tmp / "dewiar-server.service", ROOT, Path(sys.executable)
+M.HOME, M.UNIT, M.APP, M.PY = tmp / "home", tmp / "katya3-server.service", ROOT, Path(sys.executable)
 calls, real = [], subprocess.run
 
 
@@ -27,19 +27,19 @@ def fake_run(cmd, *a, **k):
 
 
 M.subprocess.run = fake_run
-os.environ.update(DEWIAR_LLM_URL="http://127.0.0.1:11434/v1/", DEWIAR_LLM_MODEL="qwen3:8b", DEWIAR_LLM_KEY="", DEWIAR_LOGIN="")
+os.environ.update(KATYA3_LLM_URL="http://127.0.0.1:11434/v1/", KATYA3_LLM_MODEL="qwen3:8b", KATYA3_LLM_KEY="", KATYA3_LOGIN="")
 M.HOME.mkdir(parents=True)
 M.configure()
-cfg = json.loads((M.HOME / ".config/dewiar/settings.json").read_text(encoding="utf-8"))
+cfg = json.loads((M.HOME / ".config/katya3/settings.json").read_text(encoding="utf-8"))
 prof = cfg["llm"]["profiles"].get(cfg["llm"]["active"]) or {}
 ok(prof.get("base_url") == "http://127.0.0.1:11434/v1" and prof.get("model") == "qwen3:8b", f"модель записана: {prof}")
 ok(cfg["sync"]["enabled"] is True, "синхронизация включена — телефон увидит сервер")
 M.write_unit()
 unit = M.UNIT.read_text(encoding="utf-8")
-ok("--server" in unit and "User=dewiar-assistant" in unit and "Restart=on-failure" in unit and "DEWIAR_PORT=8775" in unit,
+ok("--server" in unit and "User=katya3-assistant" in unit and "Restart=on-failure" in unit and "KATYA3_PORT=8775" in unit,
    "служба: --server, свой пользователь, перезапуск при сбое, свой порт")
-ok(["systemctl", "enable", "--now", "dewiar-server.service"] in calls, "служба включена и запущена")
+ok(["systemctl", "enable", "--now", "katya3-server.service"] in calls, "служба включена и запущена")
 r = real([sys.executable, str(src), "help"], capture_output=True, text=True)
-ok(r.returncode == 0 and "sudo dewiar-server setup" in r.stdout, "dewiar-server help")
+ok(r.returncode == 0 and "sudo katya3-server setup" in r.stdout, "katya3-server help")
 print("ALL OK" if not fails else f"ошибок: {len(fails)}")
 sys.exit(1 if fails else 0)

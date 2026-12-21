@@ -15,7 +15,7 @@ import numpy as np
 
 from settings import STATE_DIR
 
-log = logging.getLogger("dewiar.voiceprint")
+log = logging.getLogger("katya3.voiceprint")
 RATE, WIN, HOP, NFFT, NMEL, NCEP = 16000, 400, 160, 512, 26, 13
 DIR = STATE_DIR / "voiceprints"
 SEARCH_START = 1.2          # имя должно начаться в первые 1.2 с фразы (можно после «эй»)

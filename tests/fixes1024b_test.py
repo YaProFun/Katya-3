@@ -35,11 +35,11 @@ ok("bare_done(text, step_text, called_n)" in src and re.search(r"from quality im
 
 # --- №237: текст про аккаунт ---
 st = (ROOT / "ui/settings.html").read_text(encoding="utf-8")
-ok("вам выдали — введите" not in st and "Регистрации на сайте нет" in st and "Подключить мозг Dewiar" in st,
+ok("вам выдали — введите" not in st and "Регистрации на сайте нет" in st and "Подключить мозг YaPro Katya_3 Осмысление" in st,
    "№237: студия не говорит «аккаунт вам выдали»; ясно, что регистрации нет и вход обычно не нужен")
-ok("Войдите аккаунтом dewiar.pro" not in st, "Dewiar.pro: заголовок не зовёт входить аккаунтом")
+ok("Войдите аккаунтом katya3.local" not in st, "Katya3.pro: заголовок не зовёт входить аккаунтом")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("Есть логин на сайте — всё настроится само" not in app and "команда Dewiar выдала вам логин" in app, "телефон: плитка «Аккаунт» — только для выданных логинов")
+ok("Есть логин на сайте — всё настроится само" not in app and "команда YaPro Katya_3 Осмысление выдала вам логин" in app, "телефон: плитка «Аккаунт» — только для выданных логинов")
 
 # --- ответы на жалобы: и в «Чат» ---
 h = (ROOT / "core/health.py").read_text(encoding="utf-8")
@@ -47,14 +47,14 @@ ok('via="dev"' in h, "ответ на жалобу — ещё и в «Чат» �
 ok('x.via === "dev" ? "ответ разработчика"' in (ROOT / "ui/studio/chat.js").read_text(encoding="utf-8"), "в «Чате» — пометка «ответ разработчика»")
 
 # --- установщик Windows ---
-nsi = (ROOT / "packaging/windows/dewiar.nsi").read_text(encoding="utf-8")
+nsi = (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8")
 ok("MUI_PAGE_DIRECTORY" in nsi and "латинские буквы" in nsi, "установщик: выбор папки с советом про латиницу")
 ok("Function DirLeave" in nsi and "WideCharToMultiByte(i 20127" in nsi, "папка с русскими буквами — предупреждение")
 ok('InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"' in nsi, "переустановка — в ту же папку")
-ok("GetFullPathName /SHORT" in nsi and 'StrCpy $INSTDIR "C:\\Dewiar"' in nsi, "новая установка с русским именем пользователя — короткий путь или C:\\Dewiar")
-import stop_dewiar  # noqa: E402
+ok("GetFullPathName /SHORT" in nsi and 'StrCpy $INSTDIR "C:\\YaPro Katya_3 Осмысление"' in nsi, "новая установка с русским именем пользователя — короткий путь или C:\\YaPro Katya_3 Осмысление")
+import stop_katya3  # noqa: E402
 
-ok(stop_dewiar._long("/x/y") == "/x/y", "остановка перед обновлением: не Windows — путь как есть")
+ok(stop_katya3._long("/x/y") == "/x/y", "остановка перед обновлением: не Windows — путь как есть")
 
 print("\nИТОГ:", "все проверки прошли" if not FAILS else f"не прошло {len(FAILS)}")
 sys.exit(1 if FAILS else 0)

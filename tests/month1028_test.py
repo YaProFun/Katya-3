@@ -1,14 +1,14 @@
-"""«Мой месяц с Лирой» (0.61; план «Лира — любимица всех»: «итоги месяца: что сделали, сколько дел и напоминаний, траты по
+"""«Мой месяц с Катей» (0.61; план «Катя — любимица всех»: «итоги месяца: что сделали, сколько дел и напоминаний, траты по
 категориям, лучшие моменты»). month.py считает месяц из «Дел», журнала напоминаний, «Денег», заметок и дневника; голосом —
 инструмент month_summary («как прошёл мой месяц?»); студия — карточка на «Главной» первые 7 дней месяца: лента дней,
 крупные числа, куда ушли деньги, «Рассказать голосом», «Скрыть» до следующего месяца."""
 import datetime as dt, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -50,7 +50,7 @@ ok(d["rem"]["n"] == 2, f"напоминания: только прозвенев
 ok(d["money"]["expense"] == 560 and d["money"]["income"] == 1500 and d["money"]["cats"][0] == {"name": "дом", "sum": 300.0}, f"деньги: траты октября по категориям: {d['money']}")
 ok(d["notes"]["n"] == 1 and d["diary"]["days"] == 2 and not d["empty"], "заметки и дни дневника — за этот месяц")
 c = M.context(d)
-ok("Мой месяц с Лирой — октябрь 2026" in c and "Сделано дел: 6" in c and "«починил кран»" in c and "дом 300" in c, "строки для модели")
+ok("Мой месяц с Катей — октябрь 2026" in c and "Сделано дел: 6" in c and "«починил кран»" in c and "дом 300" in c, "строки для модели")
 e = M.gather(SimpleNamespace(done=Done(tmp / "none.json"), money=Money(tmp / "m2.json", None), _reminder_log=lambda: [], workspace=None, watches=None, care=None), "2026-10")
 ok(e["empty"] and "почти нет" in M.context(e), "пустой месяц — честно: записей нет")
 import tools  # noqa: E402
@@ -71,7 +71,7 @@ def free():
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
                                                "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
 today = dt.date.today(); pm = M.prev_ym(today); y, m_ = map(int, pm.split("-"))
@@ -79,8 +79,8 @@ today = dt.date.today(); pm = M.prev_ym(today); y, m_ = map(int, pm.split("-"))
                                            for i, (t, dd) in enumerate([("сдал отчёт", 3), ("позвонил в банк", 4), ("починил кран", 5), ("купил подарок маме", 5), ("записался к врачу", 20)])]), encoding="utf-8")
 st = tmp / "st"; st.mkdir()
 (st / "reminders-log.json").write_text(json.dumps([{"at": f"{pm}-07T09:00:00", "kind": "reminder"}] * 3), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws2"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws2"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -102,7 +102,7 @@ try:
         if today.day > 7:
             ok(pg.evaluate("document.getElementById('hm-month').hidden"), "после 7-го числа карточки месяца на главной нет")
         pg.evaluate("moLoad(true)"); time.sleep(1)
-        ok(pg.is_visible("#hm-month") and pg.inner_text("#hm-month h2").startswith("Ваш ") and "с Лирой" in pg.inner_text("#hm-month h2"), f"карточка «Ваш … с Лирой»: {pg.inner_text('#hm-month h2')!r}")
+        ok(pg.is_visible("#hm-month") and pg.inner_text("#hm-month h2").startswith("Ваш ") and "с Катей" in pg.inner_text("#hm-month h2"), f"карточка «Ваш … с Катей»: {pg.inner_text('#hm-month h2')!r}")
         sts = pg.evaluate("[...document.querySelectorAll('#hm-month .mo-st')].map(e => e.innerText.replace(/\\s+/g, ' '))")
         ok(any(s.startswith("5 дел сделано") for s in sts) and any(s.startswith("3 напоминания") for s in sts) and any(s.startswith("420 ") for s in sts), f"числа: дела, напоминания, траты: {sts}")
         ok(pg.evaluate("document.querySelectorAll('#hm-month .mo-rib i').length") == (M.bounds(pm)[1] - M.bounds(pm)[0]).days

@@ -1,15 +1,15 @@
 """Один слой «Дел» (1.1.54; главное правило владельца 07.12: «делаем так, как нужно, а не лишь бы залатать»). У телефона
 был свой разбор напоминаний, и на общем наборе фраз он ошибался в 9 из 57, компьютер — в 1 (замер 08.12, tools/dela_measure.py).
-Теперь разбор один: core/when.py parse() на компьютере и android/assets/www/whenparse.js (DewiarWhen) на телефоне. Общий
+Теперь разбор один: core/when.py parse() на компьютере и android/assets/www/whenparse.js (Katya3When) на телефоне. Общий
 набор — data/dela_phrases.json (классами: время цифрами и словами, «полседьмого», «без пятнадцати», «через полтора часа»,
 время впереди, вежливость, кавычки, повторы «по будням, кроме пятницы», «каждые 2 часа», «каждый месяц 5 числа», ночь до 4
 утра, «сегодня в 8», когда уже прошло):
 — обе стороны дают ровно ожидаемое (вид, текст, время, повтор, «час без утра/вечера»);
-— телефон подключает whenparse.js (index.html), быстрые напоминания телефона — через DewiarWhen."""
+— телефон подключает whenparse.js (index.html), быстрые напоминания телефона — через Katya3When."""
 import json, os, re, subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import when as W  # noqa: E402
 fails = []
@@ -123,6 +123,6 @@ ok(not diff, f"время от модели: компьютер и телефо�
 idx = (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")
 cmd = (ROOT / "android/www-src/app/11-commands.js").read_text(encoding="utf-8")
 ok('<script src="whenparse.js"></script>' in idx, "телефон подключает whenparse.js")
-ok("DewiarWhen.parse(" in cmd, "быстрые напоминания телефона — через общий разбор (DewiarWhen)")
+ok("Katya3When.parse(" in cmd, "быстрые напоминания телефона — через общий разбор (Katya3When)")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))
 sys.exit(1 if fails else 0)

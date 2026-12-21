@@ -3,7 +3,7 @@ mute/unmute». Было: громкость уходила в плеер, тол
 (v=0 превращался в 0,8). Теперь: пока ведёте — каждые ~90 мс; значок — «без звука» и обратно к прежней; 0 не запоминается."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

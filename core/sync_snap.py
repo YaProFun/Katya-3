@@ -287,7 +287,7 @@ class SnapMixin:
                 rs = None
             if rs:
                 out["mind:radar"] = rs
-            # №1299 (03.12, «Это фиаско»: «что у меня в радаре?» — на телефоне Лира рассказывала про «Рядом» в «Близких»):
+            # №1299 (03.12, «Это фиаско»: «что у меня в радаре?» — на телефоне Катя рассказывала про «Рядом» в «Близких»):
             # бриф дня Радара и главное — телефону, коротко; рассказать — там, подробнее и ссылки — в студии на компьютере
             try:
                 hl = _radar(h).highlights() if rs else None
@@ -344,7 +344,7 @@ class SnapMixin:
                                        "updated": dd.get("updated", ""), "created": dd.get("created", ""),
                                        "outputs": [str(o.get("path", ""))[-80:] for o in (dd.get("outputs") or [])][:8],
                                        "files": dd.get("files") or []}
-                if dd.get("status") in ("running", "waiting", "paused"):   # карта задачи в кружке телефона (Лира 2, 06.12)
+                if dd.get("status") in ("running", "waiting", "paused"):   # карта задачи в кружке телефона (Катя 2, 06.12)
                     try:
                         out["task:" + t.id]["todos"] = [{"text": str(x.get("text") or "")[:100], "status": str(x.get("status") or "pending")}
                                                         for x in t.todos()[:12]]

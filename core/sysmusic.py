@@ -10,8 +10,8 @@
   • now()  — что играет и кнопки: Linux — MPRIS (название, исполнитель, плеер, играет/пауза); Windows — медиа-клавиши
     (название Windows сторонним программам без отдельной библиотеки не отдаёт — кнопки без названия); Mac — «Музыка»
     и Spotify через AppleScript (кнопки; название — только если плеер уже открыт), звук компьютера на Mac без
-    отдельного драйвера не услышать — частицы там танцуют только под плеер Лиры.
-Свой плеер Лиры («Музыка», радио) главнее: играет он — его спектр и его кнопки (engine_mymusic.mm_vis)."""
+    отдельного драйвера не услышать — частицы там танцуют только под плеер Кати.
+Свой плеер Кати («Музыка», радио) главнее: играет он — его спектр и его кнопки (engine_mymusic.mm_vis)."""
 
 import logging
 import os
@@ -21,7 +21,7 @@ import subprocess
 import threading
 import time
 
-log = logging.getLogger("dewiar.sysmusic")
+log = logging.getLogger("katya3.sysmusic")
 
 IDLE = 4.0            # сцена не спрашивала столько секунд — закрываем звук компьютера
 RETRY = 60.0          # звук компьютера не открылся — не пробуем чаще
@@ -129,7 +129,7 @@ class SysMusic:
 
     def vis(self):
         """Полосы того, что звучит на компьютере -> {"playing", "bands", "src": "system"} или None (на этой системе нельзя
-        или звук не открылся — тогда сцена ждёт плеер Лиры, как раньше)."""
+        или звук не открылся — тогда сцена ждёт плеер Кати, как раньше)."""
         if not self.available():
             return None
         now = time.monotonic()
@@ -203,7 +203,7 @@ class SysMusic:
         """Что играет в чужом плеере -> {"title", "artist", "player", "status", "can": [...]} ; пустые поля — не знаем."""
         out = {"title": "", "artist": "", "player": "", "status": "", "can": ["previous", "play_pause", "next"],
                "vol": self.volume()}
-        if WIN or MAC or os.environ.get("DEWIAR_DRY_TOOLS"):
+        if WIN or MAC or os.environ.get("KATYA3_DRY_TOOLS"):
             return out
         if not shutil.which("gdbus"):
             return out
@@ -266,7 +266,7 @@ class SysMusic:
 
     def volume(self, v=None):
         """Громкость системы 0…1 (то, что человек слышит из любого плеера); v — поставить. None — узнать нельзя."""
-        if os.environ.get("DEWIAR_DRY_TOOLS") and v is None:
+        if os.environ.get("KATYA3_DRY_TOOLS") and v is None:
             return None
         if v is None and time.time() - self._vol[0] < 2.0:
             return self._vol[1]
@@ -368,7 +368,7 @@ def art_data(src, wait=False):
         if not os.path.exists(path):
             try:
                 d.mkdir(parents=True, exist_ok=True)
-                with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "Dewiar"}), timeout=4) as r:
+                with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "YaPro Katya_3 Осмысление"}), timeout=4) as r:
                     body = r.read(4 * 1024 * 1024 + 1)
                 if len(body) > 4 * 1024 * 1024:
                     return ""

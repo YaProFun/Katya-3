@@ -1,4 +1,4 @@
-/* Студия Dewiar: «Обо мне» (память и «Знания»), почта, Telegram, серверы (SSH), MAX, Obsidian, аккаунт dewiar.pro,
+/* Студия YaPro Katya_3 Осмысление: «Обо мне» (память и «Знания»), почта, Telegram, серверы (SSH), MAX, Obsidian, аккаунт katya3.pro,
    отчёты о сбоях и кнопка «Проверить обновления».
    Каждый блок — функция *Fill(данные) плюс обработчики кнопок; команды ядра: memory_get/set, knowledge_*, mail_*, tg_*,
    server_*, max_*, obsidian_*, account_*, report*, update_check; события telegram, max, obsidian, account,
@@ -9,7 +9,7 @@
    openExt и obLast отсюда использует memory.js. */
 /* ---------- обо мне: память и «Знания» ---------- */
 function fmtSize(b) { return b > 1e6 ? (b / 1e6).toFixed(1).replace(".", ",") + " МБ" : Math.max(1, Math.round(b / 1e3)) + " КБ"; }
-/* «Мои файлы» (0.97): один список — у каждой строки значок, имя, подробность и где лежит («у Лиры», «папка», «dewiar.pro») */
+/* «Мои файлы» (0.97): один список — у каждой строки значок, имя, подробность и где лежит («у Кати», «папка», «katya3.pro») */
 const MF_ICO = {
   file: '<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
   folder: '<svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
@@ -21,7 +21,7 @@ function mfRow(kind, name, sub, where, whereCls, bad) {
   $(".mf-where", row).textContent = where; return row;
 }
 function mfEmpty() {
-  // файлы — плитками в «Облаке Лиры» (studio/drive.js); здесь — подключённые папки и «Знания» сайта: их нет — блока нет
+  // файлы — плитками в «Облаке Кати» (studio/drive.js); здесь — подключённые папки и «Знания» сайта: их нет — блока нет
   const site = $("#kn-site"), any = DC.folders.length || (site && !site.hidden);
   [$("#mf-box"), $("#mf-box") && $("#mf-box").previousElementSibling].forEach(x => { if (x) x.hidden = !any; });
   if (window.cldGrid) cldGrid();
@@ -30,10 +30,10 @@ function renderKn(files) {
   const box = $("#kn-list"); box.innerHTML = ""; DC.files = files; dcStat(); mfEmpty();
   files.forEach(f => {
     const name = String(f.path).split(/[\\/]/).pop();
-    const row = mfRow("file", name, f.error ? f.error : `${fmtSize(f.size)} · ${dcPl(f.chunks || 0, "отрывок", "отрывка", "отрывков")}`, "у Лиры", "lira", !!f.error);
+    const row = mfRow("file", name, f.error ? f.error : `${fmtSize(f.size)} · ${dcPl(f.chunks || 0, "отрывок", "отрывка", "отрывков")}`, "у Кати", "katya", !!f.error);
     row.title = f.path;
     const del = document.createElement("button"); del.className = "btn small"; del.type = "button"; del.textContent = "Убрать";
-    del.title = "Убрать файл у Лиры (ваш оригинал не трогается)";
+    del.title = "Убрать файл у Кати (ваш оригинал не трогается)";
     del.onclick = () => core.call("knowledge_remove", { path: f.path }).then(renderKn).catch(e => toast(e.message));
     row.appendChild(del); box.appendChild(row);
   });
@@ -83,23 +83,23 @@ async function meExam() {
     meExam();
   };
 }
-/* «Лира спросит потом» (0.61, core/care.py): события, о которых Лира спросит, как прошло; переключатель — care.on */
+/* «Катя спросит потом» (0.61, core/care.py): события, о которых Катя спросит, как прошло; переключатель — care.on */
 async function careLoad() {
   let d; try { d = await core.call("care_get"); } catch (e) { return; }
   $("#care-on").checked = !!d.on;
   $("#care-list").innerHTML = (d.items || []).length ? d.items.map(x => `<li><span class="care-d">${escH(x.ago || new Date(x.day).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</span>`
     + `<span class="care-w">${escH(x.what)}</span><button class="btn small" type="button" data-cdel="${escH(x.id)}">Не спрашивать</button></li>`).join("")
-    : `<li class="care-empty">Пока ничего. Скажите между делом «в пятницу у меня собеседование» — Лира запомнит и потом спросит, как прошло.</li>`;
+    : `<li class="care-empty">Пока ничего. Скажите между делом «в пятницу у меня собеседование» — Катя запомнит и потом спросит, как прошло.</li>`;
   $$("#care-list [data-cdel]").forEach(b => b.onclick = async () => { try { await core.call("care_remove", { id: b.dataset.cdel }); careLoad(); } catch (e) { toast(e.message); } });
 }
-$("#care-on").onchange = async (e) => { try { await core.call("care_set", { on: e.target.checked }); toast(e.target.checked ? "Лира будет спрашивать, как прошло" : "Больше не спрашивает"); } catch (x) { toast(x.message); } };
+$("#care-on").onchange = async (e) => { try { await core.call("care_set", { on: e.target.checked }); toast(e.target.checked ? "Катя будет спрашивать, как прошло" : "Больше не спрашивает"); } catch (x) { toast(x.message); } };
 function loadMe() {
   careLoad();
   core.call("memory_get").then(t => { $("#me-mem").value = t.trim(); }).catch(() => {});
   if (window.mpxLoad) mpxLoad();                     // страницы памяти по людям и темам (studio/mempages.js)
   meExam();
 }
-/* «Документы» (28.10, владелец: «важно людям рассказать про локальную память… папки, по которым Лира ищет, читает и
+/* «Документы» (28.10, владелец: «важно людям рассказать про локальную память… папки, по которым Катя ищет, читает и
    отвечает… вывести красивой кнопкой на главной… локальный RAG — сильное преимущество»). Раньше это было в самом низу
    «Обо мне» — о нём не знали. Теперь — свой раздел и значок на «Главной»: зачем, как выглядит ответ, папки, файлы,
    фразы-примеры (нажать — вопрос в «Чате») и проверка поиска. Сводка сверху — DC.files / DC.folders. */
@@ -112,7 +112,7 @@ function dcStat() {
   el.classList.toggle("on", !!(fo.length || DC.files.length));
   el.textContent = !fo.length && !DC.files.length ? "Пока пусто — добавьте договор, инструкцию или конспект, и спросите о нём."
     : [fo.length ? dcPl(fo.length, "папка", "папки", "папок") : "", files ? dcPl(files, "файл", "файла", "файлов") : ""].filter(Boolean).join(", ")
-      + (busy ? " — читаю, можно уже спрашивать" : " — Лира готова отвечать");
+      + (busy ? " — читаю, можно уже спрашивать" : " — Катя готова отвечать");
 }
 /* «Мои файлы» на телефоне (0.98): текст файлов уходит своим телефонам только зашифрованным (core/sync.py _snap_docs) —
    одна строка: сколько файлов там видно, или одна кнопка, если шифрование выключено. Телефона нет — строки нет. */
@@ -120,26 +120,26 @@ function mfPhone() {
   const el = $("#mf-phone"); if (!el) return;
   core.call("knowledge_phone").then(st => {
     const have = DC.files.length || DC.folders.length, b = $("#mf-e2e");
-    el.hidden = !st.server || !st.phones || !have || !!st.e2e; b.hidden = !!st.e2e;   // шифрование включено — про телефон говорит «Облако Лиры»
+    el.hidden = !st.server || !st.phones || !have || !!st.e2e; b.hidden = !!st.e2e;   // шифрование включено — про телефон говорит «Облако Кати»
     $("span", el).textContent = !st.e2e ? "На телефоне файлов нет: они уходят туда только зашифрованными." : st.files
-      ? `На телефоне — ${dcPl(st.files, "файл", "файла", "файлов")}: Лира ответит по ним, даже когда компьютер выключен.`
+      ? `На телефоне — ${dcPl(st.files, "файл", "файла", "файлов")}: Катя ответит по ним, даже когда компьютер выключен.`
       : "Скоро будут и на телефоне — после следующего обмена.";
   }).catch(() => { el.hidden = true; });
 }
 $("#mf-e2e").onclick = () => core.call("sync_e2e", { on: true }).then(() => setTimeout(mfPhone, 1500)).catch(e => toast(e.message));
 function loadDocs() {
   setTimeout(mfPhone, 600);
-  if (window.cldLoad) cldLoad();                                      // «Облако Лиры» (studio/drive.js)
+  if (window.cldLoad) cldLoad();                                      // «Облако Кати» (studio/drive.js)
   core.call("knowledge_list").then(r => { DC.files = r.files || []; renderKn(DC.files); dcStat(); }).catch(e => ($("#kn-res").textContent = e.message));
   core.call("knowledge_folders").then(renderKnFolders).catch(() => {});
   if (window.loadWriting) loadWriting();                          // «Пишу» — сколько написано за день (studio/writing.js)
   mfSite();
 }
-function mfSite() {                                  // «Знания» с dewiar.pro — строкой в том же списке, если вошли в аккаунт
+function mfSite() {                                  // «Знания» с katya3.pro — строкой в том же списке, если вошли в аккаунт
   const el = $("#kn-site"); if (!el) return;
   const a = S && lastAccount; el.innerHTML = ""; el.hidden = !(a && a.logged_in);
   if (!el.hidden) {
-    const r = mfRow("site", "Знания на dewiar.pro", `аккаунт ${a.user && a.user.login || a.login} — Лира ищет и там`, "dewiar.pro", "site");
+    const r = mfRow("site", "Знания на katya3.pro", `аккаунт ${a.user && a.user.login || a.login} — Катя ищет и там`, "katya3.pro", "site");
     while (r.firstChild) el.appendChild(r.firstChild);
   }
   mfEmpty();
@@ -160,7 +160,7 @@ $("#kn-file").onchange = async (ev) => {
   const files = [...ev.target.files]; ev.target.value = ""; const r = $("#kn-res"); let n = 0;
   for (const f of files) {
     // файл идёт в ядро одним сообщением base64 (+⅓ к размеру), а сообщение — не больше 16 МБ (core/bridge.py)
-    if (f.size > 11e6) { toast(`«${f.name}» больше 11 МБ — положите его сами: «Открыть папку с файлами Лиры»`); continue; }
+    if (f.size > 11e6) { toast(`«${f.name}» больше 11 МБ — положите его сами: «Открыть папку с файлами Кати»`); continue; }
     r.className = "res"; r.textContent = `добавляю ${f.name}…`;
     const b64 = await new Promise((ok, bad) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = bad; fr.readAsDataURL(f); });
     try { const res = await core.call("knowledge_add", { name: f.name, b64 }); renderKn(res.files); n++; }
@@ -185,23 +185,23 @@ $("#kn-q").onkeydown = (e) => { if (e.key === "Enter") $("#kn-go").click(); };
 const ML_GUIDE = {
   gmail: { who: "Google", page: "«Пароли приложений» Google", url: "https://myaccount.google.com/apppasswords", label: "Пароль приложения — 16 букв от Google",
     steps: ["Откройте страницу паролей приложений Google. В меню «Безопасность» её не видно — только по этой кнопке или поиском «Пароли приложений» вверху аккаунта Google.",
-            "В поле «Название приложения» впишите <b>Dewiar</b> и нажмите «Создать».",
+            "В поле «Название приложения» впишите <b>YaPro Katya_3 Осмысление</b> и нажмите «Создать».",
             "Google покажет пароль из 16 букв в рамке — скопируйте его. Пробелы между буквами не мешают.",
             "Вставьте его в поле «Пароль приложения» ниже и нажмите «Подключить»."],
     note: "Если Google пишет «Настройка недоступна» — включите двухэтапную аутентификацию («Безопасность и вход в аккаунт») и откройте страницу снова." },
   yandex: { who: "Яндекс", page: "«Пароли приложений» Яндекса", url: "https://id.yandex.ru/security/app-passwords", label: "Пароль приложения от Яндекса",
-    steps: ["Откройте страницу паролей приложений Яндекс ID.", "Выберите «Почта», назовите пароль <b>Dewiar</b> и нажмите «Создать».",
+    steps: ["Откройте страницу паролей приложений Яндекс ID.", "Выберите «Почта», назовите пароль <b>YaPro Katya_3 Осмысление</b> и нажмите «Создать».",
             "Скопируйте показанный пароль и вставьте его в поле «Пароль приложения» ниже, затем «Подключить».",
-            "Чтобы Лира читала письма: Яндекс Почта → «Все настройки» → «Почтовые программы» → включите «С сервера imap.yandex.ru по протоколу IMAP»."],
+            "Чтобы Катя читала письма: Яндекс Почта → «Все настройки» → «Почтовые программы» → включите «С сервера imap.yandex.ru по протоколу IMAP»."],
     link2: ["Открыть настройки почтовых программ", "https://mail.yandex.ru/#setup/client"] },
   mailru: { who: "Mail.ru", page: "«Пароли для внешних приложений»", url: "https://account.mail.ru/user/2-step-auth/passwords/", label: "Пароль для внешнего приложения",
-    steps: ["Откройте «Пароли для внешних приложений» в настройках безопасности Mail.ru.", "«Добавить» → название <b>Dewiar</b> → доступ «Полный (IMAP, SMTP)».",
+    steps: ["Откройте «Пароли для внешних приложений» в настройках безопасности Mail.ru.", "«Добавить» → название <b>YaPro Katya_3 Осмысление</b> → доступ «Полный (IMAP, SMTP)».",
             "Скопируйте пароль, вставьте его в поле ниже и нажмите «Подключить»."] },
   outlook: { who: "Microsoft", page: "пароли приложений Microsoft", url: "https://account.live.com/proofs/AppPassword", label: "Пароль приложения от Microsoft",
     steps: ["Откройте страницу паролей приложений Microsoft (нужна двухэтапная проверка).", "«Создать пароль приложения» — скопируйте его.",
             "Вставьте в поле ниже и нажмите «Подключить»."] },
   icloud: { who: "Apple", page: "аккаунт Apple", url: "https://account.apple.com", label: "Пароль приложения от Apple",
-    steps: ["Откройте аккаунт Apple → «Вход и безопасность» → «Пароли приложений».", "Нажмите «+», назовите пароль <b>Dewiar</b> и скопируйте его.",
+    steps: ["Откройте аккаунт Apple → «Вход и безопасность» → «Пароли приложений».", "Нажмите «+», назовите пароль <b>YaPro Katya_3 Осмысление</b> и скопируйте его.",
             "Вставьте в поле ниже и нажмите «Подключить»."] },
 };
 let mlOpen = false;                                                    // шаги развернули сами после подключения
@@ -298,15 +298,15 @@ function tgFill(t) {
               tgQr(t.connected && !t.paired ? $("#tg-link").href : ""); }
   tgSharedVis();
   $("#tg-code").textContent = "/start " + (t.code || "");
-  $("#tg-state").textContent = t.paired ? `Подключён${t.mode === "dewiar" ? (t.account ? " через бота Dewiar к аккаунту" : " через бота Dewiar") : ""}: @${t.bot} · владелец ${t.owner || "вы"}` : "";
+  $("#tg-state").textContent = t.paired ? `Подключён${t.mode === "katya3" ? (t.account ? " через бота YaPro Katya_3 Осмысление к аккаунту" : " через бота YaPro Katya_3 Осмысление") : ""}: @${t.bot} · владелец ${t.owner || "вы"}` : "";
   // кто отвечает в боте (03.11): бот аккаунта — один на все компьютеры и телефон, отвечает один, остальные — запасные
   $("#tg-who").textContent = t.who || ""; $("#tg-who").style.display = t.paired && t.who ? "" : "none";
   $("#tg-notify").checked = t.notify !== false; $("#tg-voice").checked = !!t.voice_home; $("#tg-vreply").checked = t.voice_reply !== false;
   if (t.api) $("#tg-api").value = t.api;
   $("#tg-off-row").style.display = t.can_offline ? "" : "none";
   $("#tg-offline").checked = t.offline !== false;
-  { const os_ = t.offline_state || {}, base = "Бот Dewiar сам отвечает с сервера: вопросы, заметки, список покупок, напоминания. Включится компьютер — всё окажется и на нём.";
-    $("#tg-off-why").textContent = !os_.synced ? base : !os_.ok ? "Чтобы отвечать без компьютера, нужны модели Dewiar: войдите в аккаунт dewiar.pro (раздел «Dewiar.pro») или подключите ключ Dewiar."
+  { const os_ = t.offline_state || {}, base = "Бот YaPro Katya_3 Осмысление сам отвечает с сервера: вопросы, заметки, список покупок, напоминания. Включится компьютер — всё окажется и на нём.";
+    $("#tg-off-why").textContent = !os_.synced ? base : !os_.ok ? "Чтобы отвечать без компьютера, нужны модели YaPro Katya_3 Осмысление: войдите в аккаунт katya3.pro (раздел «YaPro Katya_3 Осмысление.pro») или подключите ключ YaPro Katya_3 Осмысление."
       : base + (os_.tick ? "" : " Напоминания без компьютера заработают, когда на сервере включат расписание (tg.php?tick раз в минуту)."); }
   $("#tg-px-on").textContent = t.proxy ? "· включён" : "";
   if (document.activeElement !== $("#tg-proxy")) $("#tg-proxy").value = t.proxy || "";
@@ -317,7 +317,7 @@ function tgFill(t) {
   if (t.connected && !t.paired) tgTimer = setInterval(() => core.call("tg_get").then(x => { if (x.paired) tgFill(x); }).catch(() => {}), 2000);
 }
 function tgSharedVis() {
-  $("#tg-shared").style.display = "";                 // аккаунт не нужен — бот Dewiar по ключу этого компьютера
+  $("#tg-shared").style.display = "";                 // аккаунт не нужен — бот YaPro Katya_3 Осмысление по ключу этого компьютера
   $("#tg-shared-info").style.display = "none";
   $("#tg-own-sum").textContent = "Дополнительно: свой бот (создаётся у @BotFather)";
 }
@@ -367,7 +367,7 @@ $("#tg-off").onclick = () => { const own = tgMode === "own";
     $("#tg-res").textContent = own ? "Telegram отключён. Бота можно удалить в @BotFather (/deletebot)." : "Telegram отключён — бот вам больше не пишет."; }).catch(e => toast(e.message)); };
 // виджет дважды не загрузился — ui/app.py запускается без окна (ui.widget_fail2 ≥ 2); сброс счётчика включает окно снова
 $("#wf-on").onclick = () => core.call("settings_save", { patch: { ui: { widget_fail2: 0 } } })
-  .then(() => toast("Готово — перезапустите Dewiar (значок в трее → «Выход», затем снова из меню «Пуск»)")).catch(e => toast(e.message));
+  .then(() => toast("Готово — перезапустите YaPro Katya_3 Осмысление (значок в трее → «Выход», затем снова из меню «Пуск»)")).catch(e => toast(e.message));
 core.on("telegram", e => tgFill(e));
 // почта пришла с другого своего компьютера (30.10) — карточка и письма на «Главной» обновляются сами
 core.on("mail", e => { if (e && e.data) { $("#ml-addr").value = ""; mlFill(e.data); } if (typeof hmMailLoad === "function") hmMailLoad(true); });
@@ -399,7 +399,7 @@ function svFill(d) {
     $("[data-c=chk]", el).onclick = async (ev) => { const btn = ev.currentTarget; btn.disabled = true; toast("Проверяю вход…");   // после await currentTarget уже null
       try { const r = await core.call("server_check", { id: x.id }); svFill(r); toast(`«${x.name}»: вход есть · ${r.info.system || ""} · ${r.info.uptime || ""}`); }
       catch (e) { toast(e.message); } finally { btn.disabled = false; } };
-    $("[data-c=del]", el).onclick = async () => { if (await ask(`Удалить сервер «${x.name}» из Dewiar? Ключ на самом сервере останется — его можно убрать из ~/.ssh/authorized_keys.`))
+    $("[data-c=del]", el).onclick = async () => { if (await ask(`Удалить сервер «${x.name}» из YaPro Katya_3 Осмысление? Ключ на самом сервере останется — его можно убрать из ~/.ssh/authorized_keys.`))
       core.call("server_remove", { id: x.id }).then(svFill).catch(e => toast(e.message)); };
     box.appendChild(el);
   });
@@ -423,13 +423,13 @@ $("#sv-key-copy").onclick = () => { if (svData && svData.key) navigator.clipboar
 $("#sv-cmd-copy").onclick = () => {
   if (!(svData && svData.key)) return toast("Сначала создайте ключ");
   const host = $("#ssh-host").value.trim() || "АДРЕС", user = $("#sv-user").value.trim() || "ПОЛЬЗОВАТЕЛЬ", port = +$("#ssh-port").value || 22;
-  // для тех, кто не хочет давать пароль Dewiar: та же установка ключа, но руками в терминале
+  // для тех, кто не хочет давать пароль YaPro Katya_3 Осмысление: та же установка ключа, но руками в терминале
   const cmd = `ssh ${port !== 22 ? "-p " + port + " " : ""}${user}@${host} "mkdir -p ~/.ssh && echo '${svData.key}' >> ~/.ssh/authorized_keys"`;
   navigator.clipboard.writeText(cmd).then(() => toast("Команда скопирована — вставьте её в терминал (PowerShell) и введите пароль сервера"));
 };
 $("#sv-key-make").onclick = () => core.call("server_key").then(d => { svFill(d); toast("Ключ создан"); }).catch(e => toast(e.message));
 
-/* ---------- MAX ---------- (устроен как Telegram: свой бот или общий бот Dewiar, привязка владельца по коду /start) */
+/* ---------- MAX ---------- (устроен как Telegram: свой бот или общий бот YaPro Katya_3 Осмысление, привязка владельца по коду /start) */
 let mxTimer = null, mxWas = null;
 function mxFill(t) {
   if (!t) return;
@@ -446,7 +446,7 @@ function mxFill(t) {
     box.style.display = "";
   } else { box.innerHTML = ""; box.style.display = "none"; }
   $("#mx-code").textContent = "/start " + (t.code || "");
-  $("#mx-state").textContent = t.paired ? `Подключён${t.mode === "dewiar" ? " через бота Dewiar" : ""}: ${t.bot_name || t.bot} · владелец ${t.owner || "вы"}` : "";
+  $("#mx-state").textContent = t.paired ? `Подключён${t.mode === "katya3" ? " через бота YaPro Katya_3 Осмысление" : ""}: ${t.bot_name || t.bot} · владелец ${t.owner || "вы"}` : "";
   $("#mx-notify").checked = t.notify !== false; $("#mx-voice").checked = !!t.voice_home; $("#mx-vreply").checked = t.voice_reply !== false;
   if (t.problem) { $("#mx-res").className = "res bad"; $("#mx-res").textContent = "MAX: " + t.problem; }
   clearInterval(mxTimer); mxTimer = null;
@@ -468,12 +468,12 @@ $("#mx-test").onclick = async (ev) => { const t = await mxDo(ev, "max_test", {},
 $("#mx-recode").onclick = async () => { const t = await mxDo(null, "max_new_code"); if (t) $("#mx-res").textContent = "Прежний владелец отвязан — новый владелец открывает ссылку и жмёт «Начать»."; };
 $("#mx-off").onclick = async () => { const t = await mxDo(null, "max_forget"); if (t) { mxWas = null; $("#mx-res").textContent = "MAX отключён — бот вам больше не пишет."; } };
 core.on("max", e => mxFill(e));
-/* №748 (15.11): бот Dewiar в MAX на сайте ещё не настроен — не обещаем «Подключить MAX», а честно говорим и оставляем
+/* №748 (15.11): бот YaPro Katya_3 Осмысление в MAX на сайте ещё не настроен — не обещаем «Подключить MAX», а честно говорим и оставляем
    Telegram и свой бот организации (ниже) */
 function mxShared() {
   core.call("max_shared").then(r => {
     const sh = $("#mx-setup .tg-shared"); if (!sh || !r || r.ok !== false) return;
-    sh.innerHTML = `<div><b>Бот Dewiar в MAX — скоро</b><span>Пока пишите Лире в Telegram (выше) или подключите своего бота организации — ниже.</span></div>`;
+    sh.innerHTML = `<div><b>Бот YaPro Katya_3 Осмысление в MAX — скоро</b><span>Пока пишите Кате в Telegram (выше) или подключите своего бота организации — ниже.</span></div>`;
   }).catch(() => {});
 }
 document.addEventListener("studio-sec", (e) => { if (e.detail === "connect") mxShared(); });
@@ -499,7 +499,7 @@ function obFill(o) {
   $("#ob-search").checked = o.search !== false;
   // №277 (пакет 27.10): «как включить?» — переключатель включён, а подпись под ним всегда говорила «Выключено — …»
   $("#ob-search-st").textContent = o.search !== false ? "Включено — ассистент ищет ответы во всех заметках хранилища."
-    : "Выключено — ассистент видит только свою папку Dewiar.";
+    : "Выключено — ассистент видит только свою папку YaPro Katya_3 Осмысление.";
   $("#ob-all").checked = !!o.sync_all;
   const r = $("#ob-res");
   if (o.missing) { r.className = "res bad"; r.textContent = `Папка хранилища не найдена: ${o.vault}. Подключите заново.`;
@@ -526,11 +526,11 @@ $("#ob-sync").onclick = async (ev) => { const r = $("#ob-res"); ev.target.disabl
   catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; } };
 $("#ob-open").onclick = () => obLast && obLast.open && openExt(obLast.open);
 $("#ob-off").onclick = () => core.call("obsidian_forget").then(o => { obFill(o); $("#ob-res").className = "res";
-  $("#ob-res").textContent = "Obsidian отключён. Папка Dewiar в хранилище осталась — это ваши заметки."; }).catch(e => toast(e.message));
+  $("#ob-res").textContent = "Obsidian отключён. Папка YaPro Katya_3 Осмысление в хранилище осталась — это ваши заметки."; }).catch(e => toast(e.message));
 core.on("obsidian", e => obFill(e));
 
 /* ---------- аккаунт сайта ----------
-   Распознавание и голос «с сервера Dewiar» доступны после входа (a.services). Включает и выключает их ядро
+   Распознавание и голос «с сервера YaPro Katya_3 Осмысление» доступны после входа (a.services). Включает и выключает их ядро
    (account_stt/account_tts); локальная правка S — только чтобы кнопка сменилась сразу, точные настройки придут
    событием "settings". */
 function renderSrvStt() {
@@ -546,7 +546,7 @@ $("#srv-stt-go").onclick = async (ev) => {
   try { await core.call("account_stt", { on }); S.stt.engine = on ? "remote" : "gigaam"; S.stt.remote = Object.assign({}, S.stt.remote, { from_account: on }); renderSrvStt(); toast(on ? "Распознавание — на сервере" : "Распознавание — на этом компьютере"); }
   catch (e) { toast(e.message); } finally { ev.target.disabled = false; }
 };
-/* «Слух» → «Сервер Dewiar»: распознавание через облако (ключ Dewiar или вход аккаунтом — device.cloud_stt) или сайт по
+/* «Слух» → «Сервер YaPro Katya_3 Осмысление»: распознавание через облако (ключ YaPro Katya_3 Осмысление или вход аккаунтом — device.cloud_stt) или сайт по
    аккаунту (services.stt). Адрес и ключ ядро подставляет само (cloud.set_stt / account_stt) — в поля «своего сервера»
    они не попадают на глаза. -> "cloud" | "account" | "" */
 const dwSttOn = () => !!(S && S.stt && S.stt.engine === "remote" && S.stt.remote && (S.stt.remote.cloud || S.stt.remote.from_account));
@@ -559,24 +559,24 @@ function srvSttHow() {
 function renderSrvSttOpt() { const o = $("#srv-stt-opt"); if (o) o.style.display = srvSttHow() || dwSttOn() ? "" : "none"; }
 async function dwStt(on, then) {
   const how = on ? srvSttHow() : (S.stt.remote || {}).cloud ? "cloud" : "account";
-  if (on && !how) { toast("Сервер Dewiar сейчас недоступен — войдите аккаунтом dewiar.pro или подключите ключ"); refreshStatic(); return; }
+  if (on && !how) { toast("Сервер YaPro Katya_3 Осмысление сейчас недоступен — войдите аккаунтом katya3.pro или подключите ключ"); refreshStatic(); return; }
   try {
     const r = await core.call(how === "cloud" ? "cloud_stt" : "account_stt", { on });
     if (r && r.engine) S.stt = Object.assign({}, S.stt, r);
     else { S.stt.engine = on ? "remote" : "gigaam"; S.stt.remote = Object.assign({}, S.stt.remote, { from_account: on, cloud: false }); }
-    if (!on && then) {              // свой сервер — с чистыми полями: адрес и ключ Dewiar туда не переносим
+    if (!on && then) {              // свой сервер — с чистыми полями: адрес и ключ YaPro Katya_3 Осмысление туда не переносим
       const patch = { stt: { engine: then } };
       if (then === "remote") patch.stt.remote = { base_url: "", api_key: "", model: "", cloud: false, from_account: false };
       await save(patch, true);
     }
-    toast(on ? "Речь распознаёт сервер Dewiar" : "Речь распознаёт " + (then === "remote" ? "ваш сервер — впишите его адрес" : "этот компьютер"));
+    toast(on ? "Речь распознаёт сервер YaPro Katya_3 Осмысление" : "Речь распознаёт " + (then === "remote" ? "ваш сервер — впишите его адрес" : "этот компьютер"));
   } catch (e) { toast(e.message, 4000); }
   refreshStatic();
 }
 $('nav button[data-p="ears"]') && $('nav button[data-p="ears"]').addEventListener("click", () => {
   core.call("device", { fresh: true }).then(x => { if (typeof DW !== "undefined") DW.dev = x; renderSrvSttOpt(); }).catch(() => {});
 });
-/* «Голос Dewiar» — как на телефоне: синтез сайта по аккаунту (services.tts) или облако Dewiar (ключ или вход аккаунтом,
+/* «Голос YaPro Katya_3 Осмысление» — как на телефоне: синтез сайта по аккаунту (services.tts) или облако YaPro Katya_3 Осмысление (ключ или вход аккаунтом,
    облако умеет озвучку — device.cloud_tts). -> "account" | "cloud" | "" */
 function srvTtsHow() {
   const a = lastAccount, d = typeof DW !== "undefined" && DW.dev;
@@ -585,25 +585,25 @@ function srvTtsHow() {
   if (typeof DW !== "undefined" && !DW.dev && !srvTtsHow.asked) { srvTtsHow.asked = true; core.call("device").then(x => { DW.dev = x; renderSrvTts(); }).catch(() => {}); }
   return "";
 }
-/* «Голос Dewiar» — первый вариант в списке «Голос» (radio data-tts="dewiar"), а не отдельный блок где-то ещё:
+/* «Голос YaPro Katya_3 Осмысление» — первый вариант в списке «Голос» (radio data-tts="katya3"), а не отдельный блок где-то ещё:
    виден, когда облако или аккаунт умеют озвучку. Открыли раздел «Голос» — спрашиваем облако заново (fresh): озвучку
    могли только что включить на сервере, перезапуск программы не нужен. */
 const dwVoiceOn = () => !!(S && S.tts && S.tts.engine === "remote" && S.tts.remote && S.tts.remote.from_account);
 function renderSrvTts() {
   const on = dwVoiceOn();
   $("#srv-tts").style.display = srvTtsHow() || on ? "" : "none";
-  $("#srv-tts-res").className = on ? "res ok" : "res"; $("#srv-tts-res").textContent = on ? "Включено: говорит сервер Dewiar" : "";
+  $("#srv-tts-res").className = on ? "res ok" : "res"; $("#srv-tts-res").textContent = on ? "Включено: говорит сервер YaPro Katya_3 Осмысление" : "";
   if (typeof S !== "undefined" && S && S.tts && typeof refreshStatic === "function") refreshStatic();
 }
 /* on — включить; выключить — сразу на выбранный голос компьютера (then) */
 async function dwVoice(on, then) {
   const how = on ? srvTtsHow() : (S.tts.remote || {}).cloud ? "cloud" : "account";
-  if (on && !how) { toast("Голос Dewiar сейчас недоступен — нет связи с облаком"); renderSrvTts(); return; }
+  if (on && !how) { toast("Голос YaPro Katya_3 Осмысление сейчас недоступен — нет связи с облаком"); renderSrvTts(); return; }
   try {
     const t = await core.call(how === "cloud" ? "cloud_tts" : "account_tts", { on });
     if (t && t.engine) S.tts = Object.assign({}, S.tts, t); else { S.tts.engine = on ? "remote" : "vosk"; S.tts.remote = Object.assign({}, S.tts.remote, { from_account: on }); }
     if (!on && then && then !== S.tts.engine) { S.tts.engine = then; await save({ tts: { engine: then } }); }
-    toast(on ? "Говорит «Голос Dewiar» — как на телефоне" : "Голос — этого компьютера");
+    toast(on ? "Говорит «Голос YaPro Katya_3 Осмысление» — как на телефоне" : "Голос — этого компьютера");
   } catch (e) { toast(e.message); }
   renderSrvTts();
 }
@@ -688,7 +688,7 @@ function bugRender(v) {
   // строки и «…ещё», нажали — целиком
   $$("#bug-mine .t.long").forEach(t => t.onclick = () => { t.classList.toggle("open"); t.title = t.classList.contains("open") ? "" : "Нажмите — показать целиком"; });
   const th = v.thanks || [];
-  $("#bug-thanks").innerHTML = th.length ? '<div class="bugh">Помощники проекта — их жалобы сделали Dewiar лучше</div><div class="thx">'
+  $("#bug-thanks").innerHTML = th.length ? '<div class="bugh">Помощники проекта — их жалобы сделали YaPro Katya_3 Осмысление лучше</div><div class="thx">'
     + th.map(p => `<span title="подтверждено: ${p.n}, исправлено: ${p.fixed}">${escH(p.name)}<b>${p.n}</b></span>`).join("") + "</div>" : "";
 }
 $("#bug-img").onclick = (e) => e.target.classList.toggle("zoom");
@@ -758,7 +758,7 @@ function loadMeetings() {
         <button class="pr-del" data-p="${escH(m.path)}" data-n="${escH(nm(m))}" title="Удалить итог встречи" aria-label="Удалить итог встречи ${escH(nm(m))}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg></button></div>`).join("")
       : `<p class="hint">Пока встреч не было. Итог каждой появится здесь.</p>`;
     $$("#pr-list .pr-it").forEach(b => b.onclick = () => core.call("ws_open", { path: b.dataset.p }).catch(e => toast(e.message)));
-    // удалить итог — в корзину, как всё удаление в Dewiar (отзыв 17.10: «как удалить прошлую встречу?»)
+    // удалить итог — в корзину, как всё удаление в YaPro Katya_3 Осмысление (отзыв 17.10: «как удалить прошлую встречу?»)
     $$("#pr-list .pr-del").forEach(b => b.onclick = async () => {
       if (!await ask(`Удалить итог встречи «${b.dataset.n}»? Файл уйдёт в корзину — вернуть можно оттуда.`)) return;
       core.call("prompter_meeting_remove", { path: b.dataset.p }).then(() => { toast("Итог встречи — в корзине"); loadMeetings(); }).catch(e => toast(e.message, 4000));
@@ -766,7 +766,7 @@ function loadMeetings() {
   }).catch(() => {});
 }
 
-/* «О программе» → «Для отладки: что Лира сейчас учитывает» (24.10): части подсказки модели — размер, начало, где поправить */
+/* «О программе» → «Для отладки: что Катя сейчас учитывает» (24.10): части подсказки модели — размер, начало, где поправить */
 async function ctxvLoad() {
   const box = $("#ctxv-list"); if (!box) return;
   box.innerHTML = '<div class="hint">Собираю…</div>';

@@ -2,7 +2,7 @@
 векторы RFC 7748 (X25519) и RFC 4231 (HMAC-SHA256), конверт с одной стороны открывается другой, подмена ловится."""
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -42,7 +42,7 @@ else:
     js = (ROOT / "ui/assets/closecrypto.js").read_text(encoding="utf-8")
     pyenv = json.dumps(C.encrypt_for({"t": "из Python", "n": 5}, A_PRIV, "pc", {"phone": C.x25519(B_PRIV, C.BASE)}))
     script = js + r"""
-const D = globalThis.DewiarCrypto, hx = (s) => Uint8Array.from(s.match(/../g).map(h => parseInt(h, 16))), xh = (b) => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+const D = globalThis.Katya3Crypto, hx = (s) => Uint8Array.from(s.match(/../g).map(h => parseInt(h, 16))), xh = (b) => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
 const out = {};
 out.rfc = xh(D.x25519(hx(V1[0]), hx(V1[1])));
 out.sha = xh(D.sha256(D.utf8("abc")));

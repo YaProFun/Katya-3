@@ -6,10 +6,10 @@
 копии с другим текстом — остаются. Настоящие core/sync.py (sync_apply), workspace, pad."""
 import os, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -49,17 +49,17 @@ root = sy._notes_root()
 pad = root / "Блокнот"
 pad.mkdir(parents=True, exist_ok=True)
 LOCK = "---\nlocked: true\n---\n\n"
-(pad / "Лира - правки.md").write_text(LOCK + "План: лендинг, харнесс\n", encoding="utf-8")
-sy.state["map"]["t1"] = "Блокнот/Лира - правки.md"
+(pad / "Катя - правки.md").write_text(LOCK + "План: лендинг, харнесс\n", encoding="utf-8")
+sy.state["map"]["t1"] = "Блокнот/Катя - правки.md"
 
 # 1) на работе открыли замок, поправили и заперли — дома запертая вкладка принимает правку, копии нет
 now = int(time.time() * 1000)
-sy._apply_note("t1", {"title": "Лира - правки", "folder": "Блокнот", "text": "План: лендинг, харнесс, оплата\n"}, False, upd=now)
-cur = (pad / "Лира - правки.md").read_text(encoding="utf-8")
-ok("оплата" in cur and not list(pad.glob("Лира - правки (*.md")), f"правка с работы (замок там открыли) — дома принята, без копии: {sorted(x.name for x in pad.iterdir())}")
-sy._apply_note("t1", {"title": "Лира - правки", "folder": "Блокнот", "text": LOCK + "План: лендинг, харнесс, оплата, первая минута\n"}, False, upd=now + 5)
-cur = (pad / "Лира - правки.md").read_text(encoding="utf-8")
-ok("первая минута" in cur and W._locked(pad / "Лира - правки.md") and not list(pad.glob("Лира - правки (*.md")),
+sy._apply_note("t1", {"title": "Катя - правки", "folder": "Блокнот", "text": "План: лендинг, харнесс, оплата\n"}, False, upd=now)
+cur = (pad / "Катя - правки.md").read_text(encoding="utf-8")
+ok("оплата" in cur and not list(pad.glob("Катя - правки (*.md")), f"правка с работы (замок там открыли) — дома принята, без копии: {sorted(x.name for x in pad.iterdir())}")
+sy._apply_note("t1", {"title": "Катя - правки", "folder": "Блокнот", "text": LOCK + "План: лендинг, харнесс, оплата, первая минута\n"}, False, upd=now + 5)
+cur = (pad / "Катя - правки.md").read_text(encoding="utf-8")
+ok("первая минута" in cur and W._locked(pad / "Катя - правки.md") and not list(pad.glob("Катя - правки (*.md")),
    "и заперли там снова — дома новая версия, запертая, копий нет")
 
 # 2) копии, что уже лежат: совпавшие со своей вкладкой — прочь, с другим текстом — остаются
@@ -67,7 +67,7 @@ ok("первая минута" in cur and W._locked(pad / "Лира - правк
 (pad / "Главное (копия с другого устройства).md").write_text("Купить карту\n", encoding="utf-8")
 (pad / "Главное (копия с HONOR CLK-LX1, 14.11 08-15).md").write_text("# Главное\n\nКупить   карту\n", encoding="utf-8")
 (pad / "Главное (копия с другого устройства) 2.md").write_text("Купить карту\nи ещё важное\n", encoding="utf-8")
-(pad / "Лира - правки (копия с другого устройства).md").write_text("План: лендинг, харнесс, оплата, первая минута\n", encoding="utf-8")
+(pad / "Катя - правки (копия с другого устройства).md").write_text("План: лендинг, харнесс, оплата, первая минута\n", encoding="utf-8")
 (root / "Работа").mkdir(exist_ok=True)
 (root / "Работа" / "Отчёт.md").write_text("# Отчёт\n\nИтоги квартала\n", encoding="utf-8")
 (root / "Работа" / "Отчёт (конфликт с «Дом», 17.11 10-15).md").write_text("# Отчёт\n\nИтоги квартала\n", encoding="utf-8")
@@ -75,7 +75,7 @@ ok("первая минута" in cur and W._locked(pad / "Лира - правк
 events.clear()
 n = sy._copies_tidy()
 left = sorted(x.name for x in pad.iterdir())
-ok(n == 4 and left == ["Главное (копия с другого устройства) 2.md", "Главное.md", "Идея (с работы).md", "Лира - правки.md"],
+ok(n == 4 and left == ["Главное (копия с другого устройства) 2.md", "Главное.md", "Идея (с работы).md", "Катя - правки.md"],
    f"убраны 4 копии, совпавшие со своей вкладкой (и с заголовком, и с лишними пробелами), с другим текстом — осталась: {n} {left}")
 ok(not (root / "Работа" / "Отчёт (конфликт с «Дом», 17.11 10-15).md").exists() and (root / "Работа" / "Отчёт.md").exists(),
    "и такая же копия конфликта в обычных заметках")

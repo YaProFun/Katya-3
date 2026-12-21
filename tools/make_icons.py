@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Значки Dewiar из брендового логотипа (brand/dewiar-logo-original.png: чёрный знак на белом). Нужен Pillow.
+"""Значки YaPro Katya_3 Осмысление из брендового логотипа (brand/katya3-logo-original.png: чёрный знак на белом). Нужен Pillow.
 
     python3 tools/make_icons.py
 
 Получается (файлы перезаписываются):
-  icons/dewiar-{48,64,128,256,512}.png, icons/dewiar.ico, packaging/windows/dewiar.ico, ui/assets/logo.png —
+  icons/katya3-{48,64,128,256,512}.png, icons/katya3.ico, packaging/windows/katya3.ico, ui/assets/logo.png —
       знак как в оригинале: чёрный корпус, белые «окна»; снаружи прозрачно (виден и на тёмной, и на светлой панели)
-  icons/dewiar-tray.png   — белый знак 64 px (трей на тёмной панели Ubuntu), «окна» прозрачные
-  icons/dewiar-mark.png, ui/assets/logo-white.png — белый знак 128 px для интерфейса (полоса заголовка студии)
+  icons/katya3-tray.png   — белый знак 64 px (трей на тёмной панели Ubuntu), «окна» прозрачные
+  icons/katya3-mark.png, ui/assets/logo-white.png — белый знак 128 px для интерфейса (полоса заголовка студии)
 Картинки установщика Windows (правит welcome.bmp и header.bmp на месте, берёт уже готовые icons/):
     python3 tools/make_icons.py --installer"""
 from collections import deque
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "brand" / "dewiar-logo-original.png"
+SRC = ROOT / "brand" / "katya3-logo-original.png"
 
 
 def masks():
@@ -68,12 +68,12 @@ def main():
     white = Image.merge("RGBA", (Image.new("L", ink.size, 255),) * 3 + (ink,))
     icons = ROOT / "icons"
     for s in (48, 64, 128, 256, 512):
-        body.resize((s, s), Image.LANCZOS).save(icons / f"dewiar-{s}.png", optimize=True)
+        body.resize((s, s), Image.LANCZOS).save(icons / f"katya3-{s}.png", optimize=True)
     ico = body.resize((256, 256), Image.LANCZOS)
-    for p in (icons / "dewiar.ico", ROOT / "packaging" / "windows" / "dewiar.ico"):
+    for p in (icons / "katya3.ico", ROOT / "packaging" / "windows" / "katya3.ico"):
         ico.save(p, sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    white.resize((64, 64), Image.LANCZOS).save(icons / "dewiar-tray.png", optimize=True)
-    white.resize((128, 128), Image.LANCZOS).save(icons / "dewiar-mark.png", optimize=True)
+    white.resize((64, 64), Image.LANCZOS).save(icons / "katya3-tray.png", optimize=True)
+    white.resize((128, 128), Image.LANCZOS).save(icons / "katya3-mark.png", optimize=True)
     white.resize((128, 128), Image.LANCZOS).save(ROOT / "ui" / "assets" / "logo-white.png", optimize=True)
     body.resize((128, 128), Image.LANCZOS).save(ROOT / "ui" / "assets" / "logo.png", optimize=True)
     print("ok")
@@ -99,12 +99,12 @@ def installer_art():
         return img
     w = Image.open(win / "welcome.bmp").convert("RGB")
     erase_disc(w, 82, 110, 52)
-    big = Image.open(ROOT / "icons" / "dewiar-tray.png").resize((78, 78), Image.LANCZOS)
+    big = Image.open(ROOT / "icons" / "katya3-tray.png").resize((78, 78), Image.LANCZOS)
     w.paste(big, (82 - 39, 110 - 39), big)
     w.save(win / "welcome.bmp")
     h = Image.open(win / "header.bmp").convert("RGB")
     h.paste((255, 255, 255), (h.width - 60, 0, h.width, h.height))
-    blk = Image.open(ROOT / "icons" / "dewiar-128.png").resize((44, 44), Image.LANCZOS)
+    blk = Image.open(ROOT / "icons" / "katya3-128.png").resize((44, 44), Image.LANCZOS)
     h.paste(blk, (h.width - 52, (h.height - 44) // 2), blk)
     h.save(win / "header.bmp")
 

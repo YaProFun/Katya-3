@@ -4,7 +4,7 @@
 развёрнутую не трогаем. Логика проверяется здесь же на числах (на Linux winshell не импортируется — ctypes.windll)."""
 import ast, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

@@ -101,7 +101,7 @@ class FilesCommands:
             except Exception:  # noqa: BLE001
                 pass
             return r
-        if cmd == "art_list":                       # студия → «Рисунки»: работы «Художника» (папка Dewiar → «Рисунки»)
+        if cmd == "art_list":                       # студия → «Рисунки»: работы «Художника» (папка YaPro Katya_3 Осмысление → «Рисунки»)
             import base64
             d = self.workspace.ensure() / "Рисунки"
             try:
@@ -143,7 +143,7 @@ class FilesCommands:
                             "page": f.relative_to(d.parent).as_posix(), "preview": prev})
             out.sort(key=lambda x: x.get("at", ""), reverse=True)
             return {"items": out[:int(a.get("limit") or 60)], "folder": str(d)}
-        if cmd == "ws_image":                           # картинка папки ассистента на весь экран в студии (DewiarRich.picture)
+        if cmd == "ws_image":                           # картинка папки ассистента на весь экран в студии (Katya3Rich.picture)
             import base64
             import mimetypes
             try:
@@ -186,7 +186,7 @@ class FilesCommands:
             return self.soul.public(name)
         if cmd == "diary_list":
             return self.diary.entries()
-        if cmd == "ctx_view":                                   # «О программе» → «Для отладки: что Лира сейчас учитывает»
+        if cmd == "ctx_view":                                   # «О программе» → «Для отладки: что Катя сейчас учитывает»
             return self.ctx_view()
         if cmd in ("diary_entry_save", "diary_entry_delete"):     # «Дневник»: поправить или удалить запись (28.10)
             if cmd == "diary_entry_save":
@@ -207,7 +207,7 @@ class FilesCommands:
                 out = X.export(src, X.page_title(src), a.get("fmt") or "file")
             except (WorkspaceError, X.ExportError) as e:
                 raise ValueError(str(e)) from e
-            if a.get("reveal", True) and not os.environ.get("DEWIAR_DRY_TOOLS"):
+            if a.get("reveal", True) and not os.environ.get("KATYA3_DRY_TOOLS"):
                 X.reveal(out)
             return {"path": str(out), "name": out.name, "dir": str(out.parent)}
         if cmd == "ws_move":                              # №538: перенести папку ассистента (с копированием) и переключиться
@@ -239,13 +239,13 @@ class FilesCommands:
             return self.self_check()
         if cmd == "update_check":
             # 0.82.2 (04.11: «Занят: проверяет обновления — 200 с»): проверка — секунды; новая версия качается в фоне,
-            # ход — в public()["downloading"] и событиях "update" («Скачиваю 0.82.2 — 45 % (с dewiar.pro)»)
+            # ход — в public()["downloading"] и событиях "update" («Скачиваю 0.82.2 — 45 % (с katya3.local)»)
             self.updater.check(wait=False)
             return self.updater.public()
         return NotImplemented
 
     def _note_inbox(self, rel, act):
-        """«Разобрать» (1.1.89): то, что Лира записала заметкой, но не поняла. money — записать тратой, dela — поставить делом,
+        """«Разобрать» (1.1.89): то, что Катя записала заметкой, но не поняла. money — записать тратой, dela — поставить делом,
         keep — оставить заметкой (больше не предлагать), delete — удалить. Трата и дело — по тем же разборам, что быстрые
         команды; записали — заметка удаляется. -> {"say", "left"} (сколько ещё разобрать)."""
         from workspace import WorkspaceError
@@ -308,10 +308,10 @@ class FilesCommands:
         key = f"{prof.get('base_url')}|{prof.get('model')}"
         if key in self._blind:
             raise LLMError("модель не видит картинок")
-        # №1396 (09.12): облако Dewiar размышляет и при think="off" — 2048 токенов уходили на размышления, ответ обрывался на 20–70
+        # №1396 (09.12): Legasy Brain 🧠 размышляет и при think="off" — 2048 токенов уходили на размышления, ответ обрывался на 20–70
         # знаках, и каждую страницу спрашивали второй раз («✂ Лимит длины… спрашиваю целиком»): картинка — дважды, время и
         # списание — вдвое. Платят за сказанное, а не за предел — предел сразу с запасом
-        # (ревью 1.1.61: у своего ключа бывают модели с пределом 4096 — там 400; запас — облаку Dewiar, остальным — как было)
+        # (ревью 1.1.61: у своего ключа бывают модели с пределом 4096 — там 400; запас — облаку YaPro Katya_3 Осмысление, остальным — как было)
         prof = dict(prof, temperature=0, think="off",
                     max_tokens=max(8192 if prof.get("cloud") else 2048, int(prof.get("max_tokens") or 0)))
         out = ""
@@ -488,7 +488,7 @@ class FilesCommands:
                 return P.attach(a.get("name", ""), a.get("filename", ""), a.get("b64", ""))
             if cmd == "pad_file":
                 return P.file(a.get("link", ""))
-            if cmd == "pad_cloud_list":                 # 1.1.93: «Из «Облака Лиры»» — что можно вставить
+            if cmd == "pad_cloud_list":                 # 1.1.93: «Из «Облака Кати»» — что можно вставить
                 P.knowledge = getattr(self, "knowledge", None)
                 return P.cloud_list()
             if cmd == "pad_attach_cloud":

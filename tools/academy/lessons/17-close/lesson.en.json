@@ -18,70 +18,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "Hi! This is Lira's Academy, lesson seventeen — “My people”.",
-   "tts": "Hi! This is Lira's Academy, lesson seventeen — My people."
+   "who": "katya",
+   "sub": "Hi! This is Katya's Academy, lesson seventeen — “My people”.",
+   "tts": "Hi! This is Katya's Academy, lesson seventeen — My people."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Photos of the grandkids for mom, a file for your brother, just a call for dad. And all in different apps.",
    "tts": "Photos of the grandkids for mom, a file for your brother, just a call for dad. And all in different apps."
   },
   {
    "id": "s3a",
    "scene": "invite",
-   "who": "lira",
-   "sub": "In “My people”, invite your own: show the Dewiar seal or send a link — and you're connected.",
+   "who": "katya",
+   "sub": "In “My people”, invite your own: show the YaPro Katya_3 Осмысление seal or send a link — and you're connected.",
    "tts": "In My people, invite your own: show the Deviar seal or send a link — and you're connected."
   },
   {
    "id": "s4a",
    "scene": "chat",
-   "who": "lira",
+   "who": "katya",
    "sub": "Write, send photos and files. Or by voice: “Text mom that I'm leaving now.”",
    "tts": "Write, send photos and files. Or by voice: Text mom that I'm leaving now."
   },
   {
    "id": "s4b",
    "scene": "chat",
-   "who": "lira",
+   "who": "katya",
    "sub": "Everything is encrypted on your devices — even the server can't read it.",
    "tts": "Everything is encrypted on your devices — even the server can't read it."
   },
   {
    "id": "s5a",
    "scene": "call",
-   "who": "lira",
+   "who": "katya",
    "sub": "A call — with one button, with video. Or say: “Call mom.”",
    "tts": "A call — with one button, with video. Or say: Call mom."
   },
   {
    "id": "s6a",
    "scene": "group",
-   "who": "lira",
+   "who": "katya",
    "sub": "Groups of up to twelve people — family, friends: a shared chat, photos and a reminder for everyone at once.",
    "tts": "Groups of up to twelve people — family, friends: a shared chat, photos and a reminder for everyone at once."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "In the studio — the “My people” section; on the phone — the same conversation.",
    "tts": "In the studio — the My people section; on the phone — the same conversation."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

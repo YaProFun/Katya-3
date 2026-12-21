@@ -1,7 +1,7 @@
 /* «Совет ИИ» (0.67; владелец 28.10: «несколько персонажей с разными моделями — раздел, где выносим идею, а они все вместе
    отвечают, спорят и помогают; как живые, с красивой стильной анимацией; пусть пишут, но захватывающе и убедительно»).
    Слева — вопрос, кто за столом (персонаж и его модель), прошлые советы. Справа — «стол»: живые облики участников
-   (DewiarEntity — те же, что в виджете), кто пишет — тот «говорит»: облик оживает, светится его цветом; шаги «Мнения →
+   (Katya3Entity — те же, что в виджете), кто пишет — тот «говорит»: облик оживает, светится его цветом; шаги «Мнения →
    Спор → Итог»; ниже — лента: карточки участников пишутся на глазах, итог — отдельной карточкой.
    Ядро (core/council.py): council_members, council_start {q, pids}, council_stop, council_history; событие «council»
    {sid, phase, who, begin | start | delta | done (text, error) | end (summary, file, stopped, error)}. */
@@ -61,8 +61,8 @@ function coSeats(pids) {
       + `<b>${coEsc(m.name)}</b><small>${coEsc(m.model || "общий мозг")}</small><span class="co-st"></span></div>`; }).join("");
   $$("#co-seats .co-seat").forEach(el => {
     const m = coM(el.dataset.id), cv = $("canvas", el);
-    if (typeof DewiarEntity !== "function") return;
-    try { CO.ents[m.id] = new DewiarEntity(cv, { style: m.avatar_url && m.style !== "aura" ? "photo" : (m.style || "nexus"), color: m.color, image: m.avatar_url || null, live: m.live || "", ring: false }); CO.ents[m.id].set({ state: "idle" }); } catch (e) { }
+    if (typeof Katya3Entity !== "function") return;
+    try { CO.ents[m.id] = new Katya3Entity(cv, { style: m.avatar_url && m.style !== "aura" ? "photo" : (m.style || "nexus"), color: m.color, image: m.avatar_url || null, live: m.live || "", ring: false }); CO.ents[m.id].set({ state: "idle" }); } catch (e) { }
   });
   $("#co-stage").classList.toggle("few", pids.length <= 2);
   if (!CO.raf) CO.raf = requestAnimationFrame(coTick);

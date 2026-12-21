@@ -1,11 +1,11 @@
-"""№1363 (07.12, Windows): «После каждого перезапуска Лиры при вставке через правую кнопку мыши появляется запрос
+"""№1363 (07.12, Windows): «После каждого перезапуска Кати при вставке через правую кнопку мыши появляется запрос
 разрешения на доступ к буферу обмена. При Ctrl+V такого запроса нет». WebView2 спрашивает про navigator.clipboard каждый
 запуск — «Вставить» своего меню теперь читает буфер через мост окна (программе разрешение не нужно); в браузере и без
 моста — как раньше."""
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

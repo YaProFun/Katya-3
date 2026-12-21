@@ -1,7 +1,7 @@
-"""«Диктофон» в студии (1.1.95; владелец 16.12: «в Студию Лиры — кнопку диктофон или транскрибация, подумай как лучше»).
+"""«Диктофон» в студии (1.1.95; владелец 16.12: «в Студию Кати — кнопку диктофон или транскрибация, подумай как лучше»).
 Нового раздела нет: страница плагина «Расшифровка» стала «Диктофоном» — сверху две плитки «Записать звук» (то же ядро и
 тот же вид, что у скрепки виджета: rec_start / rec_pause / rec_stop / rec_cancel, событие «rec», assets/recui.js) и
-«Расшифровать файл»; у готовых записей — «Выжимка» общим окном (rbOpen, assets/recbrief.js), тем же, что в «Облаке Лиры»
+«Расшифровать файл»; у готовых записей — «Выжимка» общим окном (rbOpen, assets/recbrief.js), тем же, что в «Облаке Кати»
 (drive.js cldBrief). Запись, начатая в виджете, видна и здесь."""
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,7 +25,7 @@ ok(man["name"] == "Диктофон" and "диктофон" in man["words"], "п
 html = (ROOT / "ui/settings.html").read_text(encoding="utf-8")
 ok(html.index("assets/recui.js") < html.index("studio/transcribe.js"), "вид записи (recui.js) загружается в студии до страницы «Диктофона»")
 drive = (ROOT / "ui/studio/drive.js").read_text(encoding="utf-8")
-ok("rbOpen(x, { retry: () => cldTranscribe(name) })" in drive and "DewiarBrief.bind" not in drive, "«Облако Лиры» показывает выжимку тем же окном, что «Диктофон»")
+ok("rbOpen(x, { retry: () => cldTranscribe(name) })" in drive and "Katya3Brief.bind" not in drive, "«Облако Кати» показывает выжимку тем же окном, что «Диктофон»")
 
 GOOD = {"title": "Планёрка по запуску", "summary": "Обсудили запуск: переносим на март, бюджет утверждён.", "points": ["Бюджет утверждён", "Дизайн — к 20 января"],
         "decisions": ["Запуск — в марте"], "tasks": [{"what": "Подготовить смету", "who": "Олег", "when": "до пятницы"}, {"what": "Позвонить юристу", "who": "Анна", "when": "завтра"}]}
@@ -50,7 +50,7 @@ CORE = r"""
     setTimeout(() => core.emit("hello", {}), 200); };
   ready(); })();
 """ % (json.dumps(ITEMS, ensure_ascii=False), json.dumps(GOOD, ensure_ascii=False))
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 OPEN = """() => { document.querySelectorAll('section.cur').forEach(s => s.classList.remove('cur'));
   const s = document.getElementById('p-plg'); s.classList.add('cur'); const box = document.getElementById('plp');
   box.style.setProperty('--pc', '#4F8DF7'); box.innerHTML = '<div id="plp-body"></div>'; trPage(document.getElementById('plp-body')); }"""

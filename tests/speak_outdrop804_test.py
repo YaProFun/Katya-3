@@ -4,7 +4,7 @@
 следующие фразы молча «проговаривались» в никуда. Теперь — запись в журнал, и следующая фраза открывает вывод заново."""
 import logging, os, queue, sys, threading, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine as E  # noqa: E402
 fails = []
@@ -54,7 +54,7 @@ class Grab(logging.Handler):
         self.lines.append(r.getMessage())
 
 
-g = Grab(); logging.getLogger("dewiar").addHandler(g); logging.getLogger("dewiar").setLevel(logging.INFO)
+g = Grab(); logging.getLogger("katya3").addHandler(g); logging.getLogger("katya3").setLevel(logging.INFO)
 pl = FlakyPlayer()
 me = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k: {"speed": 1.0}.get(k[-1])), _voice_cfg=lambda: {}, _output_muted=lambda: False,
                            _fx_name=lambda v: "off", player=pl, set_state=lambda s: None, _engines_for_speech=lambda v, *a: [TTS()],

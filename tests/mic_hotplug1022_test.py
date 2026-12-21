@@ -1,13 +1,13 @@
 """Пакет здоровья 22.10: «Сбой аудиопотока — PortAudioError: Error opening RawInputStream: … 'A device ID has been used
 that is out of range for your system.' [MME error 2]» (и MME 1 «Undefined external error», -9986) — 5 отчётов; №165
-«микрофон подключён после появления Лиры — не распознаёт». PortAudio читает список устройств один раз: номер
+«микрофон подключён после появления Кати — не распознаёт». PortAudio читает список устройств один раз: номер
 отключённого микрофона устаревает, новый не виден. Теперь (core/audio_io.py): не открылся — список перечитывается
 (sd_refresh) и та же попытка снова; выбранный так и не открылся — микрофон по умолчанию; список в студии — свежий;
 пока открыт хоть один поток, список не трогаем (Pa_Terminate оборвал бы его). Ядро (engine_audio.NO_MIC_ERR) считает
 эти ошибки «микрофона нет» — ждёт и переподключается, без отчёта о сбое."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -49,7 +49,7 @@ sd.default = types.SimpleNamespace(device=[0, 1])
 sd._terminate = lambda: None
 sd._initialize = lambda: state.__setitem__("refresh", state["refresh"] + 1)
 sys.modules["sounddevice"] = sd
-os.environ["DEWIAR_AUDIO_BACKEND"] = "sounddevice"
+os.environ["KATYA3_AUDIO_BACKEND"] = "sounddevice"
 import audio_io as A  # noqa: E402
 
 # 1) номер устарел: после перечитывания — тот же микрофон

@@ -22,7 +22,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-log = logging.getLogger("dewiar.bridge")
+log = logging.getLogger("katya3.bridge")
 
 
 def _probe_noise(rec):
@@ -50,7 +50,7 @@ _ID_RX = re.compile(r'"id"\s*:\s*(\d+)')
 
 
 def too_big(raw):
-    """Сообщение больше MSG_MAX -> ответ-отказ (с id вызова, если он в начале — так шлёт ui/assets/dewiar.js) или None."""
+    """Сообщение больше MSG_MAX -> ответ-отказ (с id вызова, если он в начале — так шлёт ui/assets/katya3.js) или None."""
     n = len(raw)
     if n <= MSG_MAX:
         return None
@@ -113,7 +113,7 @@ class Bridge:
     def stop(self):
         """Ядро останавливается (обновление, выход): сразу закрыть сервер и подключения окон. Иначе до 5 с, пока ядро
         выходит, окна получали на каждую команду «cannot schedule new futures after shutdown», считали ядро живым и не
-        переподключались к новому — Пульт оставался пустым с «Нет связи с Dewiar» (владелец 08.12, обновление 1.1.56)."""
+        переподключались к новому — Пульт оставался пустым с «Нет связи с YaPro Katya_3 Осмысление» (владелец 08.12, обновление 1.1.56)."""
         halt, loop = getattr(self, "_halt", None), self.loop
         if halt is None or loop is None or loop.is_closed():
             return

@@ -1,8 +1,8 @@
 /* «Статьи сайта» на телефоне (0.93; владелец 12.11: «когда приходит черновик — возможность корректировки на телефоне, быстрее
    всего человек будет смотреть на телефоне»). Черновики пишет компьютер (студия → «Сайты» → «Статьи»), хранит сайт
-   (cloud.php ?p=/sites/articles, /sites/article, /sites/article/save, /sites/article/set) — по ключу Dewiar или аккаунту того
+   (cloud.php ?p=/sites/articles, /sites/article, /sites/article/save, /sites/article/set) — по ключу YaPro Katya_3 Осмысление или аккаунту того
    же человека (sites_can: одно пространство синхронизации). Здесь: лист «Статьи сайта» — «Ждут вашего „Да“» и «На сайте»;
-   черновик — заголовок, описание, текст, вопрос Лиры, «Попросить Лиру поправить» (своей моделью телефона), «Сохранить»,
+   черновик — заголовок, описание, текст, вопрос Кати, «Попросить Катю поправить» (своей моделью телефона), «Сохранить»,
    «Опубликовать». Новый черновик — уведомление и плитка «Всё» с числом (проверка при открытии приложения и раз в 15 минут).
    Все тексты — словарём (phone.blog.*). */
 "use strict";
@@ -47,7 +47,7 @@ function openBlog(aid) {
 function blogItem(a) {
   const when = a.status === "live" && a.pub_ts ? new Date(a.pub_ts * 1000).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "";
   return `<button class="blg-i ${esc(a.status)}" data-a="${a.id}"><b>${esc(a.title)}</b>${a.descr ? `<span>${esc(a.descr)}</span>` : ""}
-    <small>${esc([a.site + ".dewiar.pro", when, BT("words", { n: a.words }), a.status === "live" ? BT("views", { n: a.views }) : ""].filter(Boolean).join(" · "))}</small></button>`;
+    <small>${esc([a.site + ".katya3.local", when, BT("words", { n: a.words }), a.status === "live" ? BT("views", { n: a.views }) : ""].filter(Boolean).join(" · "))}</small></button>`;
 }
 function blogRender() {
   const box = $("#blg-body"); if (!box) return;
@@ -71,7 +71,7 @@ async function blogOpen(aid) {
 function blogEdRender() {
   const a = BLG.cur, box = $("#blg-body"), live = a.status === "live";
   box.innerHTML = `<button class="lnk blg-back" id="blg-back">← ${esc(BT("back"))}</button>
-    <div class="blg-st ${esc(a.status)}">${esc(BT("st." + a.status))} · ${esc(a.site)}.dewiar.pro</div>
+    <div class="blg-st ${esc(a.status)}">${esc(BT("st." + a.status))} · ${esc(a.site)}.katya3.local</div>
     ${a.ask ? `<div class="card blg-ask"><b>${esc(BT("ask"))}</b><p>${esc(a.ask)}</p><small class="hint">${esc(BT("ask.hint"))}</small></div>` : ""}
     <label class="blg-l" for="blg-t">${esc(BT("ed.title"))}</label><input id="blg-t" maxlength="200" value="${esc(a.title)}">
     <label class="blg-l" for="blg-d">${esc(BT("ed.descr"))}</label><textarea id="blg-d" rows="3" maxlength="300">${esc(a.descr || "")}</textarea>
@@ -94,7 +94,7 @@ function blogEdRender() {
     try { await blogCall("/sites/article/set", { id: a.id, status: "deleted" }); BLG.cur = null; blogCheck(true); blogRender(); } catch (e) { toast(e.message, 4500); } };
   $("#blg-fxb").onclick = () => blogFix();
 }
-/* «Попросить Лиру поправить» — моделью телефона (тот же мозг, что в разговоре): просьба своими словами, разметка и факты — как были */
+/* «Попросить Катю поправить» — моделью телефона (тот же мозг, что в разговоре): просьба своими словами, разметка и факты — как были */
 async function blogFix() {
   const t = $("#blg-fx").value.trim(), b = $("#blg-fxb"); if (!t) { $("#blg-fx").focus(); return; }
   if (BLG.busy) return; BLG.busy = true; b.disabled = true; b.textContent = BT("fix.wait");

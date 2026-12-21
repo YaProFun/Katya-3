@@ -1,5 +1,5 @@
 {
- "title": "Lesson 30 · Lira for your company",
+ "title": "Lesson 30 · Katya for your company",
  "fps": 30,
  "gap_in": 0.32,
  "gap_scene": 1.0,
@@ -22,140 +22,140 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson thirty — “Lira for your company”.",
-   "tts": "This is Lira's Academy, lesson thirty — Lira for your company."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson thirty — “Katya for your company”.",
+   "tts": "This is Katya's Academy, lesson thirty — Katya for your company."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait.",
    "tts": "I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait."
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Let's put it all on one screen — “Company”. Half an hour of setup — and then your company runs itself.",
    "tts": "Let's put it all on one screen: Company. Half an hour of setup — and then your company runs itself."
   },
   {
    "id": "s3a",
    "scene": "company",
-   "who": "lira",
+   "who": "katya",
    "sub": "In the studio, open “Company”. Name it — and you're the manager. One balance for everyone, and you see what each person spends.",
    "tts": "In the studio, open Company. Name it — and you're the manager. One balance for everyone, and you see what each person spends."
   },
   {
    "id": "s3b",
    "scene": "company",
-   "who": "lira",
+   "who": "katya",
    "sub": "The “Company launch” ring shows what's left. Every step is right here, one click away.",
    "tts": "The Company launch ring shows what's left. Every step is right here, one click away."
   },
   {
    "id": "s4a",
    "scene": "people",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Invite”: a name and what they do — and the link is ready. They open it on their phone — nothing to install.",
    "tts": "Invite: a name, and what they do — and the link is ready. They open it on their phone — nothing to install."
   },
   {
    "id": "s5a",
    "scene": "tasks",
-   "who": "patrik",
-   "sub": "Lira, tell Sergey to replace the wiring at the Ivanovs' by Friday.",
-   "tts": "Lira, tell Sergey to replace the wiring at the Ivanovs' by Friday."
+   "who": "katerina",
+   "sub": "Katya, tell Sergey to replace the wiring at the Ivanovs' by Friday.",
+   "tts": "Katya, tell Sergey to replace the wiring at the Ivanovs' by Friday."
   },
   {
    "id": "s5b",
    "scene": "tasks",
-   "who": "lira",
+   "who": "katya",
    "sub": "Sergey taps “I'll take it”, then “Done” — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself.",
    "tts": "Sergey taps I'll take it, then Done — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself."
   },
   {
    "id": "s5c",
    "scene": "tasks",
-   "who": "lira",
+   "who": "katya",
    "sub": "The “Tasks” tile opens the board: who's doing what, what's waiting for your review, and what's overdue.",
    "tts": "The Tasks tile opens the board: who's doing what, what's waiting for your review, and what's overdue."
   },
   {
    "id": "s6a",
    "scene": "site",
-   "who": "lira",
+   "who": "katya",
    "sub": "The “Channels” step — a chat for your website and your own Telegram bot. The “Knowledge” step — prices, services, address: that's what I answer from.",
    "tts": "The Channels step — a chat for your website and your own Telegram bot. The Knowledge step — prices, services, address: that's what I answer from."
   },
   {
    "id": "s6b",
    "scene": "site",
-   "who": "lira",
+   "who": "katya",
    "sub": "The assistant answers clients day and night — on the site and in the company's Telegram bot, even when the computer is off.",
    "tts": "The assistant answers clients day and night — on the site and in the company's Telegram bot, even when the computer is off."
   },
   {
    "id": "s7a",
    "scene": "lead",
-   "who": "lira",
+   "who": "katya",
    "sub": "The last step — “Requests”: who gets them. A client left a phone number — a card appears in “Clients”, and an employee gets a task: get in touch within two hours.",
    "tts": "The last step — Requests: who gets them. A client left a phone number — a card appears in Clients, and an employee gets a task: get in touch within two hours."
   },
   {
    "id": "s8a",
    "scene": "clients",
-   "who": "lira",
+   "who": "katya",
    "sub": "The card shows what you agreed and the next step. Deals move from lead to payment, and who owes you is shown in red.",
    "tts": "The card shows what you agreed and the next step. Deals move from lead to payment, and who owes you is shown in red."
   },
   {
    "id": "s9a",
    "scene": "week",
-   "who": "lira",
+   "who": "katya",
    "sub": "Every Friday — the week in review: tasks given and done, who did how much, how many leads came in, and what's overdue.",
    "tts": "Every Friday — the week in review: tasks given and done, who did how much, how many leads came in, and what's overdue."
   },
   {
    "id": "s9b",
    "scene": "week",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "And all of this from my phone?",
    "tts": "And all of this from my phone?"
   },
   {
    "id": "s9c",
    "scene": "week",
-   "who": "lira",
+   "who": "katya",
    "sub": "From your phone: the same board — assign, accept, send back with a comment.",
    "tts": "From your phone: the same board — assign, accept, send back with a comment."
   },
   {
    "id": "s10a",
    "scene": "everyone",
-   "who": "lira",
+   "who": "katya",
    "sub": "And every day, I'm an assistant for everyone: I'll remind you of a meeting, sort your mail, find what you need in your documents. For the manager and for every employee — by voice, on the computer and on the phone.",
    "tts": "And every day, I'm an assistant for everyone: I'll remind you of a meeting, sort your mail, find what you need in your documents. For the manager and for every employee — by voice, on the computer and on the phone."
   },
   {
    "id": "s11a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "Studio, “Company”: name your company — and the ring walks you through five steps until it closes.",
    "tts": "Studio, Company: name your company — and the ring walks you through five steps until it closes."
   },
   {
    "id": "s12a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar — at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление — at katya3.local.",
    "tts": "Deviar — at deviar dot pro."
   },
   {
    "id": "s12b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

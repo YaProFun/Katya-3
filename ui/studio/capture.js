@@ -2,7 +2,7 @@
    окно программы (Api.capture_status / capture_set / show_capture в ui/app.py): сочетание назначает интерфейс — на
    Windows RegisterHotKey, в GNOME своё сочетание клавиатуры (ui/hotkey.py). В браузере (студия без окна) — только подсказка. */
 function capRender(st) {
-  if (!st) { $("#cap-st").textContent = "Сочетание назначает окно программы — откройте студию из Dewiar, не из браузера."; return; }
+  if (!st) { $("#cap-st").textContent = "Сочетание назначает окно программы — откройте студию из YaPro Katya_3 Осмысление, не из браузера."; return; }
   $("#cap-on").checked = !!st.on; $("#cap-key").value = st.key || "Ctrl+Alt+N";
   const el = $("#cap-st");
   el.className = "hint " + (st.error ? "bad" : st.works ? "ok" : "");
@@ -21,13 +21,13 @@ async function capSave() {
 $("#cap-on").onchange = capSave;
 $("#cap-key").onchange = capSave;
 $("#cap-key").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); capSave(); } };
-$("#cap-try").onclick = () => { const a = window.api && window.api(); if (a && a.show_capture) a.show_capture(); else toast("Окно открывается из программы Dewiar"); };
+$("#cap-try").onclick = () => { const a = window.api && window.api(); if (a && a.show_capture) a.show_capture(); else toast("Окно открывается из программы YaPro Katya_3 Осмысление"); };
 { const b = $('nav button[data-p="sound"]'); if (b) b.addEventListener("click", capLoad); }
 window.addEventListener("pywebviewready", () => { if ($("#p-sound").classList.contains("cur")) capLoad(); });
-/* Идея №154: «Позвать Лиру» одной клавишей (Api.mic_status / mic_set; ui/hotkey.py kind="mic"). Сочетание можно не
+/* Идея №154: «Позвать Катю» одной клавишей (Api.mic_status / mic_set; ui/hotkey.py kind="mic"). Сочетание можно не
    печатать, а нажать прямо в поле — оно впишется само (и в поле «Закинуть идею» тоже). */
 function micRender(st) {
-  if (!st) { $("#mic-st").textContent = "Сочетание назначает окно программы — откройте студию из Dewiar, не из браузера."; return; }
+  if (!st) { $("#mic-st").textContent = "Сочетание назначает окно программы — откройте студию из YaPro Katya_3 Осмысление, не из браузера."; return; }
   $("#mic-on").checked = !!st.on; $("#mic-key").value = st.key || "Ctrl+Alt+Space"; $("#mic-act").value = st.action || "call";
   const el = $("#mic-st");
   el.className = "hint " + (st.error ? "bad" : st.works ? "ok" : "");

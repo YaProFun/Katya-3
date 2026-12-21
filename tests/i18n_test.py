@@ -7,7 +7,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "tools"))
 fails = []
 
@@ -66,7 +66,7 @@ ok(forms == {1: "one", 2: "few", 5: "many", 11: "many", 21: "one", 22: "few", 25
 ok([i18n.plural_form("en", n) for n in (1, 2, 0)] == ["one", "other", "other"], "английские формы")
 ok([i18n.plural_form("ar", n) for n in (0, 1, 2, 3, 11, 100)] == ["zero", "one", "two", "few", "many", "other"], "арабские формы — на будущее")
 ok(i18n.t("nav.home", "en") == "Home" and i18n.t("nav.home", "ru") == "Главная" and i18n.t("нет.такого", "en") == "нет.такого", "t(): язык, запасной русский, ключ")
-for k in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "DEWIAR_SYS_LANG"):   # DEWIAR_SYS_LANG — его задают проверкам run_quick
+for k in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "KATYA3_SYS_LANG"):   # KATYA3_SYS_LANG — его задают проверкам run_quick
     os.environ.pop(k, None)
 os.environ["LANG"] = "de_DE.UTF-8"
 ok(i18n.resolve("auto") == "en" and i18n.resolve("ru") == "ru", "система не на русском — английский; выбор человека — главнее")
@@ -102,7 +102,7 @@ ok("_win_ru_keyboard()" in (ROOT / "core/i18n.py").read_text(encoding="utf-8"), 
 app = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 ok("&lang={lang}{extra}" in app and "i18n.resolve(ui_settings().get(\"lang\"))" in app, "окна открываются сразу на языке программы")
 ea = srctext.text(ROOT, "core/engine_answer.py")
-ok("Язык программы у человека — английский: отвечай по-английски" in ea, "программа на английском — Лира отвечает по-английски")
+ok("Язык программы у человека — английский: отвечай по-английски" in ea, "программа на английском — Катя отвечает по-английски")
 
 os.environ["LANG"] = "en_US.UTF-8"                 # браузер берёт язык системы для «как в системе»
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -120,7 +120,7 @@ with sync_playwright() as p:
     st.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&lang=en"); st.wait_for_timeout(1500)
     nav = lambda k: st.evaluate(f"[...document.querySelector('nav button[data-p=\"{k}\"]').childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()).map(n => n.nodeValue.trim())[0]")   # noqa: E731
     ok(nav("home") == "Home" and nav("reminders") == "To-dos & reminders", f"?lang=en — меню по-английски: {nav('home')}, {nav('reminders')}")
-    ok(st.get_attribute('nav button[data-p="node"]', "title").startswith("Lira Node:"), "подсказки меню — тоже")
+    ok(st.get_attribute('nav button[data-p="node"]', "title").startswith("Katya Node:"), "подсказки меню — тоже")
     ok(st.evaluate("document.querySelector('nav button[data-p=\"dw\"] .ndot') !== null"), "значки-точки в пунктах меню на месте")
     ok(st.evaluate("document.documentElement.lang") == "en", "<html lang='en'>")
     ok(st.evaluate("[...document.querySelectorAll('nav .ng')].map(g => g.textContent.trim())").count("Settings") == 1, "заголовки групп меню — по-английски")

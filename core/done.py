@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.done")
+log = logging.getLogger("katya3.done")
 
 DONE_MAX = 1500
 DAY_MILES = (3, 5, 7, 10)

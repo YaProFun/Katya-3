@@ -1,5 +1,5 @@
 {
- "title": "Lesson 33 · Lira's voice recorder",
+ "title": "Lesson 33 · Katya's voice recorder",
  "fps": 30,
  "gap_in": 0.32,
  "gap_scene": 1.0,
@@ -19,84 +19,84 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson thirty-three — “Lira's voice recorder”.",
-   "tts": "This is Lira's Academy, lesson thirty-three — Lira's voice recorder."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson thirty-three — “Katya's voice recorder”.",
+   "tts": "This is Katya's Academy, lesson thirty-three — Katya's voice recorder."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "An hour-long meeting — and a day later nobody remembers who promised what, and by when.",
    "tts": "An hour-long meeting — and a day later nobody remembers who promised what, and by when."
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Turn me into a voice recorder. I'll record every word — and pull out what matters myself.",
    "tts": "Turn me into a voice recorder. I'll record every word — and pull out what matters myself."
   },
   {
    "id": "s3a",
    "scene": "rec",
-   "who": "lira",
+   "who": "katya",
    "sub": "Paper clip — “Record audio”. One hour or three: on the phone it keeps recording even with the screen off.",
    "tts": "Paper clip, record audio. One hour or three: on the phone it keeps recording even with the screen off."
   },
   {
    "id": "s3b",
    "scene": "rec",
-   "who": "lira",
+   "who": "katya",
    "sub": "Around me is a wave of your voice. While I'm recording, I stay quiet and don't interrupt.",
    "tts": "Around me is a wave of your voice. While I'm recording, I stay quiet and don't interrupt."
   },
   {
    "id": "s4a",
    "scene": "stop",
-   "who": "lira",
-   "sub": "Done — “Stop”. The recording is already in “Lira Cloud”. One tap — transcript and summary.",
-   "tts": "Done — stop. The recording is already in Lira Cloud. One tap — transcript and summary."
+   "who": "katya",
+   "sub": "Done — “Stop”. The recording is already in “Katya Cloud”. One tap — transcript and summary.",
+   "tts": "Done — stop. The recording is already in Katya Cloud. One tap — transcript and summary."
   },
   {
    "id": "s5a",
    "scene": "brief",
-   "who": "lira",
+   "who": "katya",
    "sub": "A minute later — the gist of the meeting, what was agreed, and the tasks: who does what, and by when.",
    "tts": "A minute later — the gist of the meeting, what was agreed, and the tasks: who does what, and by when."
   },
   {
    "id": "s6a",
    "scene": "keep",
-   "who": "lira",
+   "who": "katya",
    "sub": "“To notes” — and the summary is in your notes. “Remind me of the tasks” — and reminders are set for the deadlines.",
    "tts": "To notes — and the summary is in your notes. Remind me of the tasks — and reminders are set for the deadlines."
   },
   {
    "id": "s7a",
    "scene": "file",
-   "who": "lira",
+   "who": "katya",
    "sub": "Already have a recording of a call, a lecture or a video? Drag it into “Voice recorder” — I'll transcribe it right on your computer.",
    "tts": "Already have a recording of a call, a lecture or a video? Drag it into Voice recorder — I'll transcribe it right on your computer."
   },
   {
    "id": "s7b",
    "scene": "file",
-   "who": "lira",
+   "who": "katya",
    "sub": "And then I'll find where deadlines came up across all your recordings.",
    "tts": "And then I'll find where deadlines came up across all your recordings."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "The recorder is under the paper clip on computer and phone, and all recordings are in the studio. Ask me: “What did we agree on at the stand-up?”",
    "tts": "The recorder is under the paper clip on computer and phone, and all recordings are in the studio. Ask me: what did we agree on at the stand-up?"
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "Try it at your next meeting. See you at the Academy!",
    "tts": "Try it at your next meeting. See you at the Academy!"
   }

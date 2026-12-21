@@ -1,4 +1,4 @@
-"""№637 (10.11, телефон): «прошу Лиру включить будильник или поставить музыку, а она постоянно просит доступ к контактам,
+"""№637 (10.11, телефон): «прошу Катю включить будильник или поставить музыку, а она постоянно просит доступ к контактам,
 чтобы позвонить». Маленькая модель (qwen3:8b у человека) звала call на «поставь будильник», «включи радио Deep House»,
 «какая погода» — телефон спрашивал доступ к контактам, а на «какое завтра число» однажды набрал номер.
 Теперь call без просьбы позвонить — ошибка модели («звонок не сделан, выбери нужную функцию»), контакты не спрашиваются,
@@ -6,7 +6,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -47,7 +47,7 @@ try:
             out.asked = String(await runTool("call", { who: "Людмиле" })); out.perm2 = window._perm; out.q2 = window._q.slice();
             turnAsk = "позвони"; callAskAt = 0;
             out.noname = String(await runTool("call", { who: "" }));
-            // Лира переспросила «кому?» — человек отвечает только именем
+            // Катя переспросила «кому?» — человек отвечает только именем
             D.contact = (q) => JSON.stringify({ name: "Исаева Людмила", number: "+375290000002" });
             callAskAt = Date.now(); turnAsk = "Людмиле Исаевой";
             out.reply = String(await runTool("call", { who: "Людмиле Исаевой" })); out.dial2 = window._dial.slice();

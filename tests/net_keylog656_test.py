@@ -1,14 +1,14 @@
 """Отчёт 656 (Windows 11, 0.87.2): у человека вся сеть падала «[Errno 13] Permission denied: '\\\\?\\Volume{…}\\
 virtual_file.log'» — облако, синхронизация, «Близкие», список моделей. Причина: в системе задана SSLKEYLOGFILE (её
 ставят отладчики сети, VPN, антивирусы) с путём, куда писать нельзя, а Python открывает этот файл при каждом защищённом
-соединении. Теперь net.keylog_guard() при запуске убирает такую переменную для Dewiar (доступный файл — не трогает).
+соединении. Теперь net.keylog_guard() при запуске убирает такую переменную для YaPro Katya_3 Осмысление (доступный файл — не трогает).
 
 Там же: задача, поставленная до 0.86, хранила в «files» записи {"name", "b64"} — продолжение после паузы падало
 «sequence item 0: expected str instance, dict found». Теперь в описание задачи идут имена."""
 import srctext  # noqa: E402 — текст модуля с частями (чистое ядро)
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

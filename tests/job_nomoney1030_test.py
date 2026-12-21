@@ -3,7 +3,7 @@
 как и «не хватило окна модели» (№407): одна попытка, одно уведомление, следующая — по расписанию."""
 import os, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -37,7 +37,7 @@ class Fake(MusicMixin):
     def announce(self, t): pass
 
 
-os.environ["DEWIAR_JOB_RETRY_SCALE"] = "0"
+os.environ["KATYA3_JOB_RETRY_SCALE"] = "0"
 item = {"id": "j1", "text": "Сводка курса", "repeat": {"kind": "daily"}}
 f = Fake(llm.NO_MONEY_TEXT)
 f._run_job(item)

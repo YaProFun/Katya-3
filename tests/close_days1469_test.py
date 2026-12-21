@@ -4,7 +4,7 @@
 import json, os, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -34,7 +34,7 @@ ok(len(ph) == 4 and ph[-2:] == ["Вчера", "Сегодня"] and re.search(r"
    f"телефон: плашка у первого сообщения каждого дня, давнее — с годом: {ph}")
 ok(len(pc) == 4 and pc[-2:] == ["Вчера", "Сегодня"] and re.search(r"\d{4}", pc[0]), f"компьютер: то же: {pc}")
 ok(ph[1].split()[0] == pc[1].split()[0], f"телефон и компьютер называют день одинаково: {ph[1]} / {pc[1]}")
-errs = [e for e in errs if "DewiarEntity" not in e]          # страница телефона вне Android — моста нет, это не ошибка проверки
+errs = [e for e in errs if "Katya3Entity" not in e]          # страница телефона вне Android — моста нет, это не ошибка проверки
 ok(not errs, f"без ошибок на странице: {errs[:2]}")
 ok(ph[0] == pc[0], f"давнее — одинаково, с годом: {ph[0]} / {pc[0]}")
 print("\nИТОГ:", "все проверки пройдены" if not fails else f"провалов: {len(fails)}")

@@ -53,7 +53,7 @@ with sync_playwright() as p:
       clHello = async () => {{}}; openClose('pmama'); }}""")
     pg.wait_for_timeout(600); save(pg.screenshot(), "phone-close-chat", 600)
     # «Близкие»: список и печать-приглашение
-    pg.evaluate("""() => { clCur = ''; clRender(); clInvShow({ link: 'https://dewiar.pro/dwrapp/download?close=Gh7xQ2LmP9aKz3Vt', expires: Date.now() / 1000 + 6 * 86400 }); }""")
+    pg.evaluate("""() => { clCur = ''; clRender(); clInvShow({ link: 'https://katya3.local/dwrapp/download?close=Gh7xQ2LmP9aKz3Vt', expires: Date.now() / 1000 + 6 * 86400 }); }""")
     pg.wait_for_timeout(600); save(pg.screenshot(), "phone-close-invite", 600)
     pg.close()
 
@@ -63,7 +63,7 @@ with sync_playwright() as p:
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1200)
     pg.evaluate(f"""() => {{ const H = {HIST}, P = {PEOPLE}.map(x => Object.assign(x, {{ last: (H[x.pid] || []).slice(-1)[0], unread: x.pid === 'pand' ? 1 : 0 }}));
       core.call = (c, a) => c === 'close_state' ? Promise.resolve({{ me: {{ name: 'Миша' }}, people: P }})
-        : c === 'close_history' ? Promise.resolve(H[a.pid] || []) : c === 'close_invite' ? Promise.resolve({{ link: 'https://dewiar.pro/dwrapp/download?close=Gh7xQ2LmP9aKz3Vt' }}) : Promise.resolve({{}});
+        : c === 'close_history' ? Promise.resolve(H[a.pid] || []) : c === 'close_invite' ? Promise.resolve({{ link: 'https://katya3.local/dwrapp/download?close=Gh7xQ2LmP9aKz3Vt' }}) : Promise.resolve({{}});
       if (window.studioSkin) studioSkin('snow'); $('nav button[data-p="close"]').click(); }}""")
     pg.wait_for_timeout(900); pg.evaluate("async () => { await loadClose(); await clOpen('pmama'); }"); pg.wait_for_timeout(500)
     save(pg.screenshot(), "studio-close", 1600)
@@ -89,13 +89,13 @@ p {{ font-size: 26px; line-height: 1.45; color: rgba(255,255,255,.72); margin: 0
 .c {{ display: flex; gap: 12px; }} .c span {{ font-weight: 600; font-size: 21px; padding: 12px 20px; border-radius: 999px; background: rgba(255,255,255,.09); }}
 .ph {{ position: absolute; right: 70px; top: 60px; width: 330px; height: 690px; border-radius: 44px; overflow: hidden;
   box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 40px 90px -20px rgba(118,75,162,.8); background: url('{(OUT / "guide-phone-close-chat.webp").as_uri()}') top / cover; }}
-</style><div class=t><div class=b><i>💌</i>Dewiar</div><h1>Вас зовут<br>в «Близкие»</h1>
-<p>Помощники пишут и звонят друг другу. Dewiar уже есть — откройте ссылку и добавьтесь.</p>
+</style><div class=t><div class=b><i>💌</i>YaPro Katya_3 Осмысление</div><h1>Вас зовут<br>в «Близкие»</h1>
+<p>Помощники пишут и звонят друг другу. YaPro Katya_3 Осмысление уже есть — откройте ссылку и добавьтесь.</p>
 <div class=c><span>Сообщения</span><span>Файлы</span><span>Звонки</span></div></div><div class=ph></div>"""
 tmp = Path(tempfile.mkdtemp()) / "og.html"; tmp.write_text(card, encoding="utf-8")
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
     pg.goto(tmp.as_uri()); pg.wait_for_timeout(600)
-    Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(OUT / "dewiar_close.jpg", "JPEG", quality=88, optimize=True, progressive=True)
-    print("dewiar_close.jpg (1200, 630)")
+    Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(OUT / "katya3_close.jpg", "JPEG", quality=88, optimize=True, progressive=True)
+    print("katya3_close.jpg (1200, 630)")
     b.close()

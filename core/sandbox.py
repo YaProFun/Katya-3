@@ -8,7 +8,7 @@
   новых пространств пользователя внутри (--disable-userns), без возможностей ядра. Корень — белый список: /usr, /lib*, /bin,
   /etc (без ключей сети), /opt, /sys — только чтение; своя /dev, /proc, /tmp, пустая /run. Домашней папки, /media, /mnt,
   /srv, чужих домов и сокетов системы (/run/docker.sock…) в песочнице нет вовсе; обратно — только сам Python (чтение),
-  данные человеком папки (чтение; личное внутри них — ~/.ssh, папки Dewiar… — закрыто поверх) и папка задачи (запись).
+  данные человеком папки (чтение; личное внутри них — ~/.ssh, папки YaPro Katya_3 Осмысление… — закрыто поверх) и папка задачи (запись).
   Сеть — только если задаче её дали: через slirp4netns (своя сеть, без 127.0.0.1 компьютера), а без него — сеть компьютера
   целиком (так и говорим человеку). strict=True (облачный исполнитель): из /etc — только нужное (ETC_KEEP), без /opt и /sys.
 - «landlock» (Linux 5.13+ без bubblewrap) — тоже настоящая: перед запуском кода процесс сам себя запирает Landlock
@@ -25,13 +25,13 @@
   крючок аудита Python (sys.addaudithook): запись — только в папку задачи и временную, чтение — не из личного и не из
   домашней папки вне папки задачи, сеть — по настройке (без адресов этого компьютера и домашней сети), программы — только
   тот же Python с той же охраной и конвертеры с файлами задачи; unshare (если пускает) держит сеть и дерево процессов ядром.
-- «off» — без песочницы (DEWIAR_SANDBOX=off): как до выпуска 5.
+- «off» — без песочницы (KATYA3_SANDBOX=off): как до выпуска 5.
 
 После каждого запуска (во всех режимах) — ссылки, которые код оставил в папке задачи и которые ведут наружу, удаляются
-(purge_links): иначе Dewiar (вне песочницы) писал бы через них в домашнюю папку.
+(purge_links): иначе YaPro Katya_3 Осмысление (вне песочницы) писал бы через них в домашнюю папку.
 
-DEWIAR_SANDBOX=auto|bwrap|landlock|guard|off (по умолчанию auto: bwrap → landlock → guard), DEWIAR_SANDBOX_UNSHARE=0 —
-без unshare, DEWIAR_SANDBOX_SLIRP=0 — без slirp4netns, DEWIAR_SANDBOX_MEM_MB — потолок памяти кода задачи.
+KATYA3_SANDBOX=auto|bwrap|landlock|guard|off (по умолчанию auto: bwrap → landlock → guard), KATYA3_SANDBOX_UNSHARE=0 —
+без unshare, KATYA3_SANDBOX_SLIRP=0 — без slirp4netns, KATYA3_SANDBOX_MEM_MB — потолок памяти кода задачи.
 """
 
 import json
@@ -52,7 +52,7 @@ WIN = os.name == "nt"
 TIMEOUT_MAX = 600                         # секунд на один запуск кода задачи
 OUT_CAP = 1 << 20                         # вывод (stdout, stderr) в ответе — не больше (начало и конец)
 FSIZE = 4 << 30                           # самый большой файл, который код задачи может записать
-NPROC_EXTRA = int(os.environ.get("DEWIAR_SANDBOX_NPROC") or 512)   # процессов сверх тех, что у человека уже есть
+NPROC_EXTRA = int(os.environ.get("KATYA3_SANDBOX_NPROC") or 512)   # процессов сверх тех, что у человека уже есть
                                           # (RLIMIT_NPROC — по пользователю; облако — меньше, см. install-runner.sh)
 FILES_MAX = 200000                        # с потолком папки (облако): и файлов не больше
 SYSTEM_TOP = {"/", "/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64", "/libx32", "/etc", "/proc", "/sys", "/dev", "/run",
@@ -64,25 +64,25 @@ NIX_RO = ("/nix/store", "/nix/var/nix/profiles", "/gnu/store")   # Nix и Guix �
 PRIVATE_HOME = (
     ".ssh", ".gnupg", ".aws", ".azure", ".kube", ".docker", ".password-store", ".local/share/keyrings", ".pki",
     ".mozilla", ".thunderbird", ".config/google-chrome", ".config/chromium", ".config/BraveSoftware", ".config/microsoft-edge",
-    ".config/opera", ".config/vivaldi", ".config/yandex-browser", ".config/gh", ".config/rclone", ".config/dewiar",
-    ".local/share/dewiar", ".local/share/TelegramDesktop", ".var/app", "snap/firefox", "snap/chromium", ".netrc",
+    ".config/opera", ".config/vivaldi", ".config/yandex-browser", ".config/gh", ".config/rclone", ".config/katya3",
+    ".local/share/katya3", ".local/share/TelegramDesktop", ".var/app", "snap/firefox", "snap/chromium", ".netrc",
     ".git-credentials", ".pgpass", ".npmrc", ".pypirc", ".bash_history", ".zsh_history", ".python_history",
     "Library/Keychains", "Library/Cookies",
-    "Library/Application Support/Google/Chrome", "Library/Application Support/Firefox", "Library/Application Support/Dewiar",
+    "Library/Application Support/Google/Chrome", "Library/Application Support/Firefox", "Library/Application Support/YaPro Katya_3 Осмысление",
     "AppData/Roaming/Mozilla", "AppData/Local/Google/Chrome/User Data", "AppData/Local/Microsoft/Edge/User Data",
     "AppData/Roaming/Opera Software", "AppData/Local/BraveSoftware", "AppData/Local/Yandex", "AppData/Roaming/Telegram Desktop",
     "AppData/Roaming/Microsoft/Credentials", "AppData/Local/Microsoft/Credentials", "AppData/Roaming/Microsoft/Protect",
-    "AppData/Roaming/Dewiar", "AppData/Local/Dewiar")
+    "AppData/Roaming/YaPro Katya_3 Осмысление", "AppData/Local/YaPro Katya_3 Осмысление")
 SECRET_NAMES = ("credentials.json", "provision.json", "config.php", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")
-# strict (облако): из /etc — только нужное программам; ни .env сайта, ни /etc/dewiar-runner.env с ключом исполнителя
+# strict (облако): из /etc — только нужное программам; ни .env сайта, ни /etc/katya3-runner.env с ключом исполнителя
 ETC_KEEP = ("/etc/ssl", "/etc/ca-certificates", "/etc/pki", "/etc/resolv.conf", "/etc/hosts", "/etc/nsswitch.conf",
             "/etc/host.conf", "/etc/gai.conf", "/etc/localtime", "/etc/timezone", "/etc/ld.so.cache", "/etc/ld.so.conf",
             "/etc/ld.so.conf.d", "/etc/fonts", "/etc/alternatives", "/etc/mime.types", "/etc/passwd", "/etc/group",
             "/etc/matplotlibrc", "/etc/ImageMagick-6", "/etc/ImageMagick-7")
 # компьютер: /etc целиком (программам нужно много разного), но без ключей сетей и служб
 ETC_HIDE = ("/etc/NetworkManager/system-connections", "/etc/wpa_supplicant", "/etc/ssh", "/etc/wireguard", "/etc/openvpn",
-            "/etc/ppp", "/etc/dewiar-runner.env", "/etc/dewiar-site.conf", "/etc/docker", "/etc/sudoers.d", "/etc/cups")
-# окружение кода задачи — белый список: всё остальное (ключи моделей, DEWIAR_RUNNER_KEY, токены, SSH_AUTH_SOCK,
+            "/etc/ppp", "/etc/katya3-runner.env", "/etc/katya3-site.conf", "/etc/docker", "/etc/sudoers.d", "/etc/cups")
+# окружение кода задачи — белый список: всё остальное (ключи моделей, KATYA3_RUNNER_KEY, токены, SSH_AUTH_SOCK,
 # DBUS_SESSION_BUS_ADDRESS, DISPLAY…) не передаётся
 ENV_KEEP = {"PATH", "LANG", "LANGUAGE", "TZ", "TERM", "USER", "LOGNAME", "USERNAME", "SYSTEMROOT", "WINDIR", "COMSPEC",
             "PATHEXT", "SYSTEMDRIVE", "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432", "COMMONPROGRAMFILES",
@@ -110,11 +110,11 @@ _probe_lock = threading.Lock()
 
 
 def _bwrap_bin():
-    """bwrap: свой экземпляр исполнителя облака (DEWIAR_BWRAP — копия, которой AppArmor разрешает пространства имён только
+    """bwrap: свой экземпляр исполнителя облака (KATYA3_BWRAP — копия, которой AppArmor разрешает пространства имён только
     для пользователя исполнителя) или из PATH."""
     if WIN:
         return None
-    own = os.environ.get("DEWIAR_BWRAP")
+    own = os.environ.get("KATYA3_BWRAP")
     if own:
         return own if os.access(own, os.X_OK) else None
     return shutil.which("bwrap")
@@ -149,7 +149,7 @@ def bwrap_ok():
 def _unshare_flags():
     """Флаги unshare для guard и landlock: своё пространство пользователя и процессов (и сети — если она выключена), чтобы
     «убить всё дерево» и «нет сети» держало ядро. Не работает (нет unshare, запрещено) — None."""
-    if WIN or os.environ.get("DEWIAR_SANDBOX_UNSHARE", "1") == "0":
+    if WIN or os.environ.get("KATYA3_SANDBOX_UNSHARE", "1") == "0":
         return None
     with _probe_lock:
         if "unshare" not in _probe:
@@ -171,7 +171,7 @@ def _unshare_flags():
 
 def slirp_bin():
     """slirp4netns: своя сеть песочницы bwrap без 127.0.0.1 компьютера (--disable-host-loopback). Нет — None."""
-    if WIN or os.environ.get("DEWIAR_SANDBOX_SLIRP", "1") == "0":
+    if WIN or os.environ.get("KATYA3_SANDBOX_SLIRP", "1") == "0":
         return None
     return shutil.which("slirp4netns")
 
@@ -202,7 +202,7 @@ def landlock_ok():
             return _probe["landlock"]
     ok = False
     try:
-        base = Path(tempfile.mkdtemp(prefix="dewiar-ll-"))
+        base = Path(tempfile.mkdtemp(prefix="katya3-ll-"))
         spec = json.dumps(_ll_spec(policy(base, python=sys.executable), base, False))
         probe = "import os,sys\ntry:\n os.listdir(sys.argv[1]); print('open')\nexcept PermissionError: print('shut')"
         r = subprocess.run([sys.executable, "-I", "-S", "-c", LAUNCH, "0", "0", "0", spec, sys.executable, "-I", "-S", "-c",
@@ -218,7 +218,7 @@ def landlock_ok():
 
 def mode(strict=False):
     """Режим песочницы: "bwrap" | "landlock" | "guard" | "off"; strict (облако) — только "bwrap", иначе "" (кода нет)."""
-    want = (os.environ.get("DEWIAR_SANDBOX") or "auto").strip().lower()
+    want = (os.environ.get("KATYA3_SANDBOX") or "auto").strip().lower()
     if want == "off" and not strict:
         return "off"
     if want in ("auto", "bwrap") and bwrap_ok():
@@ -279,7 +279,7 @@ def home():
 
 
 def private_paths():
-    """Личное, что код задачи читать не должен, даже вне домашней папки: папки Dewiar (настройки, состояние), ключи,
+    """Личное, что код задачи читать не должен, даже вне домашней папки: папки YaPro Katya_3 Осмысление (настройки, состояние), ключи,
     профили браузеров, связки ключей."""
     h = home()
     out = [h / x for x in PRIVATE_HOME]
@@ -287,7 +287,7 @@ def private_paths():
         from settings import CONFIG_DIR, STATE_DIR
         out += [_real(CONFIG_DIR), _real(STATE_DIR)]
     except Exception:  # noqa: BLE001 — песочница работает и без настроек (облако, проверки)
-        for k in ("DEWIAR_CONFIG_DIR", "DEWIAR_STATE_DIR"):
+        for k in ("KATYA3_CONFIG_DIR", "KATYA3_STATE_DIR"):
             if os.environ.get(k):
                 out.append(_real(os.environ[k]))
     # ~/.ssh — ссылка на /data/ssh (вторая рецензия): личное — и сама ссылка, и то, куда она ведёт
@@ -302,7 +302,7 @@ def private_paths():
 
 def is_private(p, grants=(), hide=(), root=None):
     """Путь — личное человека, которое задаче не дано, даже если лежит в данной ей папке (S1: дали всю ~ — ~/.ssh и
-    папки Dewiar всё равно закрыты; открыты, только если дали саму эту папку). Папка задачи root — всегда своя."""
+    папки YaPro Katya_3 Осмысление всё равно закрыты; открыты, только если дали саму эту папку). Папка задачи root — всегда своя."""
     p = _real(p)
     if root is not None and _under(p, _real(root)):
         return False
@@ -368,7 +368,7 @@ def python_roots(py=None):
 def policy(root, grants=(), hide=(), protect=(), net=False, python=None, extra_tmp=None, tools=()):
     """Правила для охраны, Landlock и bwrap: w — запись, r — данные человеком папки (чтение), c — Python и программы
     (чтение), p — личное, h — «личные зоны» (домашняя папка, папка ассистента): в них читать только w/r/c, nw — служебные
-    файлы задачи (их ведёт Dewiar; писать нельзя), x — личное и зоны внутри данных папок (закрыть поверх них, S1)."""
+    файлы задачи (их ведёт YaPro Katya_3 Осмысление; писать нельзя), x — личное и зоны внутри данных папок (закрыть поверх них, S1)."""
     root = _real(root)
     w = [root] + ([_real(extra_tmp)] if extra_tmp else [])
     croots, ubase = python_roots(python)
@@ -387,7 +387,7 @@ def policy(root, grants=(), hide=(), protect=(), net=False, python=None, extra_t
 
 
 # ---------- охрана внутри Python (guard; в landlock — вдобавок) ----------
-# sitecustomize.py во временной папке Dewiar (вне папки задачи — код задачи её не перепишет). Python сам загружает его при
+# sitecustomize.py во временной папке YaPro Katya_3 Осмысление (вне папки задачи — код задачи её не перепишет). Python сам загружает его при
 # старте (PYTHONPATH), до кода задачи. Крючок аудита снять нельзя; дочерние Python получают ту же охрану (то же окружение).
 # Правила — неизменяемые кортежи, флага «внутри крючка» нет вовсе (крючок не порождает событий, кроме чтения /proc — оно
 # проверяется им же и не зацикливается), dir_fd и ATTACH в SQLite закрыты. Это затрудняет простые обходы, но Python —
@@ -397,8 +397,8 @@ GUARD = r'''
 import json as _j, os as _o, re as _re, shutil as _sh, socket as _sk, sys as _s, ipaddress as _ip
 
 
-def _dewiar_guard():
-    raw = _o.environ.get("DEWIAR_SBX") or ""
+def _katya3_guard():
+    raw = _o.environ.get("KATYA3_SBX") or ""
     try:
         C = _j.loads(raw)
     except Exception:
@@ -442,7 +442,7 @@ def _dewiar_guard():
     SID = _o.getsid(0) if hasattr(_o, "getsid") else None
 
     def mine(pid):
-        """Свой процесс: этот же или из той же сессии (сессию заводит Dewiar на каждый запуск). Без чтения файлов —
+        """Свой процесс: этот же или из той же сессии (сессию заводит YaPro Katya_3 Осмысление на каждый запуск). Без чтения файлов —
         крючок не порождает своих событий."""
         try:
             return int(pid) == ME or (SID is not None and _o.getsid(int(pid)) == SID)
@@ -456,7 +456,7 @@ def _dewiar_guard():
         if b == ".env" or b.startswith(".env.") or b in SECRET:
             return False
         m = PROC_RX.match(p)
-        if m and not mine(m.group(1)):        # окружение и память чужих процессов (в том числе самого Dewiar)
+        if m and not mine(m.group(1)):        # окружение и память чужих процессов (в том числе самого YaPro Katya_3 Осмысление)
             return False
         if under(p, X):                       # личное и папка ассистента внутри данных папок (S1)
             return False
@@ -470,7 +470,7 @@ def _dewiar_guard():
         return under(p, W) and not under(p, NW)
 
     def deny(msg):
-        raise PermissionError("Dewiar (песочница задачи): " + msg)
+        raise PermissionError("YaPro Katya_3 Осмысление (песочница задачи): " + msg)
 
     def path_of(x, base=None):
         if isinstance(x, int) or x is None:
@@ -493,7 +493,7 @@ def _dewiar_guard():
         p = path_of(x, base)
         if p is not None and not can_write(p):
             if under(p, NW):
-                deny(f"«{x}» — служебный файл задачи, его ведёт Dewiar. Результаты — в outputs/")
+                deny(f"«{x}» — служебный файл задачи, его ведёт YaPro Katya_3 Осмысление. Результаты — в outputs/")
             deny(f"писать можно только в папку задачи и во временную папку, а не в «{x}». Как исправить: сохрани в "
                  "outputs/ (относительный путь)")
 
@@ -552,7 +552,7 @@ def _dewiar_guard():
                     break
                 if not a.startswith("--") and any(ch in a[1:] for ch in "IES"):
                     deny("Python без охраны (-I, -E, -S) из кода задачи не запускается")
-            if e.get("DEWIAR_SBX") != raw or not nc(str(e.get("PYTHONPATH") or "")).startswith(gdir):
+            if e.get("KATYA3_SBX") != raw or not nc(str(e.get("PYTHONPATH") or "")).startswith(gdir):
                 deny("Python с другим окружением из кода задачи не запускается (охрана песочницы)")
             return
         if name in TOOLS:
@@ -581,7 +581,7 @@ def _dewiar_guard():
              "(ffmpeg, pandoc, LibreOffice, ImageMagick, tesseract…). Команды — инструментом run_shell")
 
     def chk_addr(addr):
-        """Сеть дали: не к этому компьютеру и не в домашнюю сеть (там — мост Dewiar, роутер, принтеры)."""
+        """Сеть дали: не к этому компьютеру и не в домашнюю сеть (там — мост YaPro Katya_3 Осмысление, роутер, принтеры)."""
         try:
             ip = _ip.ip_address(str(addr[0]).split("%")[0])
         except Exception:
@@ -742,8 +742,8 @@ def _dewiar_guard():
     _s.addaudithook(hook)
 
 
-_dewiar_guard()
-del _dewiar_guard
+_katya3_guard()
+del _katya3_guard
 '''
 
 
@@ -774,7 +774,7 @@ if spec != "-":
     L.syscall.restype = ctypes.c_long
     abi = L.syscall(444, None, 0, 1)
     def die(msg):
-        sys.stderr.write("Dewiar: песочница Landlock не встала (" + msg + ")\n"); os._exit(126)
+        sys.stderr.write("YaPro Katya_3 Осмысление: песочница Landlock не встала (" + msg + ")\n"); os._exit(126)
     if abi < 1:
         die("нет в ядре")
     fs = (1 << 13) - 1
@@ -923,8 +923,8 @@ def _ll_spec(pol, tmp, procs_net):
 
 
 def mem_limit():
-    """Потолок памяти кода задачи (байт): DEWIAR_SANDBOX_MEM_MB или 3/4 памяти компьютера, не больше 16 ГБ."""
-    v = os.environ.get("DEWIAR_SANDBOX_MEM_MB")
+    """Потолок памяти кода задачи (байт): KATYA3_SANDBOX_MEM_MB или 3/4 памяти компьютера, не больше 16 ГБ."""
+    v = os.environ.get("KATYA3_SANDBOX_MEM_MB")
     if v:
         try:
             return max(64, int(v)) << 20
@@ -962,7 +962,7 @@ def child_env(m, tmp, marker, extra=None, ubase=""):
     t = "/tmp" if m == "bwrap" else str(tmp)
     hm = t + ("/" if m == "bwrap" or not WIN else "\\") + "home"
     e.update(HOME=hm, TMPDIR=t, TEMP=t, TMP=t, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
-             MPLBACKEND="Agg", DEWIAR_SBX_RUN=marker, DEWIAR_SANDBOX_MODE=m)
+             MPLBACKEND="Agg", KATYA3_SBX_RUN=marker, KATYA3_SANDBOX_MODE=m)
     if WIN:
         e.update(USERPROFILE=hm, APPDATA=os.path.join(hm, "AppData", "Roaming"), LOCALAPPDATA=os.path.join(hm, "AppData", "Local"))
     if ubase:
@@ -1059,7 +1059,7 @@ def _reap(marker):
     """Linux: добить всё, что вышло из группы процессов (setsid, двойной fork), — по метке запуска в окружении."""
     if WIN or not os.path.isdir("/proc"):
         return 0
-    mark, me, n = f"DEWIAR_SBX_RUN={marker}".encode(), os.getpid(), 0
+    mark, me, n = f"KATYA3_SBX_RUN={marker}".encode(), os.getpid(), 0
     for _ in range(3):
         hit = 0
         for d in os.listdir("/proc"):
@@ -1081,9 +1081,9 @@ def _reap(marker):
 
 
 def purge_links(root):
-    """Ссылки в папке задачи, ведущие наружу (их мог оставить код задачи), — удалить (B2): Dewiar пишет в папку задачи
+    """Ссылки в папке задачи, ведущие наружу (их мог оставить код задачи), — удалить (B2): YaPro Katya_3 Осмысление пишет в папку задачи
     вне песочницы и иначе писал бы через них в ~/.bashrc или автозапуск. И особые файлы (FIFO, сокеты, устройства) —
-    тоже: чтение такого «файла» вешает Dewiar. -> [удалённые относительные пути]."""
+    тоже: чтение такого «файла» вешает YaPro Katya_3 Осмысление. -> [удалённые относительные пути]."""
     root = _real(root)
     out = []
     import stat as _st
@@ -1345,7 +1345,7 @@ def run(argv, root, *, grants=(), net=False, timeout=180, env=None, hide=(), pro
     """Запустить команду argv в песочнице с текущей папкой root (папка задачи) -> Result. grants — папки, данные человеком
     (только чтение), hide — ещё «личные зоны» (папка ассистента, папки людей в облаке), protect — служебные имена в root
     (только чтение), python — каким Python (для его папок), cancel — threading.Event (остановили задачу — всё гибнет),
-    tools — ещё программы (ffmpeg из папки Dewiar), которые можно читать, max_bytes — потолок папки задачи (облако: выросла
+    tools — ещё программы (ffmpeg из папки YaPro Katya_3 Осмысление), которые можно читать, max_bytes — потолок папки задачи (облако: выросла
     больше — всё останавливается), min_free — сколько байт оставить свободными на диске, max_grow — сколько диска может занять
     один запуск (компьютер, 1.1.96: код не заполнит диск). Нет нужного режима — SandboxError."""
     m = m or mode(strict)
@@ -1355,7 +1355,7 @@ def run(argv, root, *, grants=(), net=False, timeout=180, env=None, hide=(), pro
         raise SandboxError("bubblewrap не запускается")
     root = _real(root)
     timeout = max(1, min(TIMEOUT_MAX, int(timeout or 180)))
-    base = Path(tempfile.mkdtemp(prefix="dewiar-sbx-"))
+    base = Path(tempfile.mkdtemp(prefix="katya3-sbx-"))
     tmp = base / "tmp"
     (tmp / "home").mkdir(parents=True)
     marker = uuid.uuid4().hex
@@ -1371,7 +1371,7 @@ def run(argv, root, *, grants=(), net=False, timeout=180, env=None, hide=(), pro
         g.mkdir()
         (g / "sitecustomize.py").write_text(GUARD, encoding="utf-8")
         e["PYTHONPATH"] = str(g)
-        e["DEWIAR_SBX"] = json.dumps(dict({k: pol[k] for k in ("w", "r", "c", "p", "h", "nw", "x", "net")}, procs=m == "guard"))
+        e["KATYA3_SBX"] = json.dumps(dict({k: pol[k] for k in ("w", "r", "c", "p", "h", "nw", "x", "net")}, procs=m == "guard"))
         if m == "landlock":
             spec = json.dumps(_ll_spec(pol, tmp, net))
         uf = _unshare_flags()
@@ -1390,7 +1390,7 @@ def run(argv, root, *, grants=(), net=False, timeout=180, env=None, hide=(), pro
             fdargs = ["--info-fd", str(info_w), "--block-fd", str(block_r)]
         cmd = _bwrap_argv(pol, base, root, strict, slirp) + fdargs + ["--"] + cmd
     elif m == "off":
-        e = dict(os.environ, **{k: str(v) for k, v in (env or {}).items()}, DEWIAR_SBX_RUN=marker)
+        e = dict(os.environ, **{k: str(v) for k, v in (env or {}).items()}, KATYA3_SBX_RUN=marker)
     if not WIN:
         cmd = [sys.executable, "-I", "-S", "-c", LAUNCH, str(mem_limit() if m != "off" else 0), str(FSIZE if m != "off" else 0),
                str(nproc_limit() if m != "off" else 0), spec] + cmd

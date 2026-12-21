@@ -1,9 +1,9 @@
-/* Студия Dewiar: окно «Первые шаги» и раздел «Безопасность» (сейф и резервные копии).
+/* Студия YaPro Katya_3 Осмысление: окно «Первые шаги» и раздел «Безопасность» (сейф и резервные копии).
    Первые шаги (0.99) — одно окно: привет, три вопроса, ответ здесь же; llm_test, say и события answer, state, wake;
    выбор «потом / готово» хранится в настройке ui.welcome. Сейф: vault_list/put/delete/reveal; копии:
    backup_info/make/restore/inspect/open, папка копий — настройка backup.dir.
    Здесь же объявлены SVG() и значки I_* — ими пользуются файлы ниже (day.js — только при отрисовке).
-   Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область; wlcBoot зовёт dewiar.js
+   Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область; wlcBoot зовёт katya3.js
    после связи с ядром. */
 /* ---------- первый запуск: одно окно, один шаг (0.99, владелец 14.11: «элегантно, гармонично») ----------
    Персонаж здоровается и предлагает три вопроса; нажали (или сказали вслух с именем) — ответ появляется здесь же,
@@ -13,7 +13,7 @@
 let wlcEnt = null, wlcBrainOk = null, wlcWait = false, wlcTimer = 0;
 // те же три, что под портретом в виджете (engine_intro.first_try): одна функция — одни слова
 const WLC_QS = ["Какая завтра погода?", "Напомни через 5 минут проверить чайник", "{n}, что ты умеешь?"];
-function wlcName() { const p = (typeof personas !== "undefined" && personas || []).find(x => x.id === S.persona) || {}; return [p, p.name || "Лира"]; }
+function wlcName() { const p = (typeof personas !== "undefined" && personas || []).find(x => x.id === S.persona) || {}; return [p, p.name || "Катя"]; }
 function wlcQs(name) {
   const box = $("#wlc-qs"); if (!box) return;
   box.innerHTML = WLC_QS.map(t => { const q = t.replace("{n}", name); return `<button class="tq" data-q="${escH(q)}">${escH(q)}</button>`; }).join("");
@@ -30,7 +30,7 @@ function wlcBrain(err) {
   const off = wlcBrainOk === false;
   $("#wlc-brain").hidden = !off; $("#wlc-qs").hidden = off; $("#wlc-sub").hidden = off;
   $("#wlc-brain-t").textContent = err && S.llm && S.llm.active ? "Модель не отвечает — выберите другую или проверьте сервер."
-    : "Бесплатно: облако Dewiar по входу или своя модель на компьютере (Ollama, LM Studio).";
+    : "Бесплатно: облако YaPro Katya_3 Осмысление по входу или своя модель на компьютере (Ollama, LM Studio).";
 }
 function wlcAsk(b) {
   if (wlcBrainOk === false) return wlcBrain();
@@ -54,7 +54,7 @@ core.on("state", e => {
   if (!wlcEnt || !e || !$("#wlc").classList.contains("on")) return;
   wlcEnt.set({ state: e.state === "speaking" || e.state === "thinking" || e.state === "listening" ? e.state : "idle" });
 });
-/* сказали имя вслух — ответ тоже сюда; «первая минута» (1.0.26): Лира поздоровалась и слушает без имени — услышанная
+/* сказали имя вслух — ответ тоже сюда; «первая минута» (1.0.26): Катя поздоровалась и слушает без имени — услышанная
    фраза (heard с текстом) тоже вопрос, ответ — сюда */
 core.on("wake", e => { if (e && $("#wlc").classList.contains("on") && !wlcWait) wlcShow("", true); });
 core.on("heard", e => { if (e && e.text && $("#wlc").classList.contains("on") && !wlcWait) wlcShow("", true); });
@@ -64,7 +64,7 @@ function wlcOpen() {
   $$("#wlc .wn").forEach(el => el.textContent = name);
   wlcQs(name); wlcWait = false; $("#wlc-ans").hidden = true; $("#wlc-done").hidden = true; $("#wlc-later").hidden = false;
   const opt = { style: p.avatar_url && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#8A9BFF", image: p.avatar_url || null, live: p.live || "" };
-  if (!wlcEnt) wlcEnt = new DewiarEntity($("#wlc-ent"), opt); else wlcEnt.configure(opt);
+  if (!wlcEnt) wlcEnt = new Katya3Entity($("#wlc-ent"), opt); else wlcEnt.configure(opt);
   wlcEnt.set({ state: "idle", level: 0.2 }); wlcRefresh();
 }
 function introGo() { core.call("intro_start").then(ok => toast(ok === false ? "Знакомство уже идёт — смотрите виджет" : "Смотрите и слушайте виджет 👋")).catch(e => toast(e.message)); }
@@ -141,5 +141,5 @@ $("#bk-open").onclick = () => core.call("backup_open").catch(e => toast(e.messag
 $("#bk-dir").onclick = async () => { const a = api(); if (!a) return toast("Выбор папки доступен в окне студии"); const p = await a.pick_folder(); if (!p) return;
   await save({ backup: { dir: p } }, true); loadBackups(); };
 $("#bk-file").onclick = async () => { const a = api(); if (!a || !a.pick_file) return toast("Выбор файла доступен в окне студии");
-  const p = await a.pick_file("Слепок Dewiar (*.dwr;*.zip;*.dwbak)"); if (!p) return;
+  const p = await a.pick_file("Слепок YaPro Katya_3 Осмысление (*.dwr;*.zip;*.dwbak)"); if (!p) return;
   try { const x = await core.call("backup_inspect", { path: p }); bkRestore(p, !!x.encrypted, x.time); } catch (e) { toast(e.message); } };

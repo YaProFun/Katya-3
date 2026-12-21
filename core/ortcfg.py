@@ -1,7 +1,7 @@
-"""Число потоков ONNX Runtime — по желанию (DEWIAR_ORT_THREADS): голоса (vosk-tts, Piper) создают сессии с настройками
+"""Число потоков ONNX Runtime — по желанию (KATYA3_ORT_THREADS): голоса (vosk-tts, Piper) создают сессии с настройками
 по умолчанию — поток на каждое ядро. В 0.33.0 их ограничивали половиной ядер, чтобы не грузить процессор на старте, —
 но голос на 4 ядрах стал синтезироваться медленнее, чем звучит (паузы между фразами), поэтому по умолчанию теперь
-ничего не меняем. limit() подменяет onnxruntime.InferenceSession, только если задано DEWIAR_ORT_THREADS: сессиям без
+ничего не меняем. limit() подменяет onnxruntime.InferenceSession, только если задано KATYA3_ORT_THREADS: сессиям без
 своего числа потоков — это число и ожидание без холостого кручения. Вызов — в core/main.py, до создания сессий."""
 import os
 import threading
@@ -12,9 +12,9 @@ HEAVY = threading.Lock()
 
 
 def threads():
-    """Сколько потоков задал человек (DEWIAR_ORT_THREADS); 0 — не задано, решает ONNX Runtime (по ядру на поток)."""
+    """Сколько потоков задал человек (KATYA3_ORT_THREADS); 0 — не задано, решает ONNX Runtime (по ядру на поток)."""
     try:
-        return max(0, int(os.environ.get("DEWIAR_ORT_THREADS") or 0))
+        return max(0, int(os.environ.get("KATYA3_ORT_THREADS") or 0))
     except ValueError:
         return 0
 
@@ -25,14 +25,14 @@ def limit():
     except Exception:  # noqa: BLE001 — нет onnxruntime (тесты, урезанная сборка) — и не надо
         return False
     base = ort.InferenceSession
-    if getattr(base, "_dewiar", False):
+    if getattr(base, "_katya3", False):
         return True
     n = threads()
     if not n:
         return False
 
     class Session(base):
-        _dewiar = True
+        _katya3 = True
 
         def __init__(self, path_or_bytes, sess_options=None, *args, **kwargs):
             if sess_options is None:

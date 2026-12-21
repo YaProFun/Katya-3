@@ -1,13 +1,13 @@
-"""Один слой «Денег» (1.1.53; владелец 07.12, №1374–1375: «с затратами просто позорище… Лира не справляется с простейшими
+"""Один слой «Денег» (1.1.53; владелец 07.12, №1374–1375: «с затратами просто позорище… Катя не справляется с простейшими
 вещами»). Телефон понимал только «запиши в расходы …», остальное уходило модели, а та говорила «записала», не записав.
 Теперь разбор один: core/money.py parse() на компьютере и android/assets/www/moneyparse.js на телефоне. Общий набор фраз —
 data/money_phrases.json (классами: падежи, копейки, «вчера», две покупки, валюты, огрехи распознавания «купил два за…»):
 — обе стороны дают ровно ожидаемое (сумма, категория, пометка, валюта, дата, несколько покупок, отмена, вопрос, «не про деньги»);
-— телефон подключает moneyparse.js (index.html), быстрая запись трат на телефоне — через DewiarMoney."""
+— телефон подключает moneyparse.js (index.html), быстрая запись трат на телефоне — через Katya3Money."""
 import json, os, subprocess, sys, tempfile
 from datetime import date, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money as M  # noqa: E402
 fails = []
@@ -90,6 +90,6 @@ ok(not bad_js, f"телефон: все {n} фраз набора разобра
 idx = (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")
 cmd = (ROOT / "android/www-src/app/11-commands.js").read_text(encoding="utf-8")
 ok('<script src="moneyparse.js"></script>' in idx, "телефон подключает moneyparse.js")
-ok("window.DewiarMoney" in cmd and "M.parse(t, CUR)" in cmd, "быстрая запись трат на телефоне — через общий разбор (DewiarMoney)")
+ok("window.Katya3Money" in cmd and "M.parse(t, CUR)" in cmd, "быстрая запись трат на телефоне — через общий разбор (Katya3Money)")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))
 sys.exit(1 if fails else 0)

@@ -1,11 +1,11 @@
-"""№878 (18.11): «Лира не может открыть Photoshop или Корел; ворд — со второй попытки и если сказать „Майкрософт ворд“».
+"""№878 (18.11): «Катя не может открыть Photoshop или Корел; ворд — со второй попытки и если сказать „Майкрософт ворд“».
 В журнале: open_app «CorelDRAW» → «Corel CAPTURE 2020 (64-Bit)» и «[WinError 2] Не удается найти указанный файл»: (1)
 кусок «Corel» (папка ярлыка) весил столько же, сколько настоящее название; (2) в Windows ярлык запускался по имени, а не
 по пути. Теперь название, которое содержит запрос, выше куска; годы и «(64-Bit)» не мешают; русские имена программ —
 фотошоп, корел, ворд, эксель, пауэрпоинт…; в Windows — путь к ярлыку."""
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -19,7 +19,7 @@ import time
 import zipfile
 from pathlib import Path
 
-log = logging.getLogger("dewiar.knowledge")
+log = logging.getLogger("katya3.knowledge")
 FOLDER = "Знания"
 EXTS = {".md", ".txt", ".html", ".htm", ".pdf", ".docx", ".doc", ".odt", ".csv", ".xlsx", ".xlsm", ".ods", ".pptx"}   # таблицы и слайды — №892
 CHUNK, OVERLAP = 900, 150
@@ -364,7 +364,7 @@ class Knowledge:
 
     def watch(self, every=120):
         """Фоновый поток: свои папки — при запуске, раз в every секунд и сразу по kick (добавили папку в студии, спросили
-        Лиру). 30.10, №428: «файлы в Документы добавляются через раз или вообще не добавляются» — файл, положенный в свою
+        Катю). 30.10, №428: «файлы в Документы добавляются через раз или вообще не добавляются» — файл, положенный в свою
         папку проводником, ждал сверки до 20 минут; теперь — раз в 2 минуты (сверяются только размер и время файлов,
         читаются лишь новые) и сразу перед поиском."""
         self._watching = True
@@ -554,7 +554,7 @@ class Knowledge:
         if key is not None:                      # поиск внутри одного файла (search_documents с file)
             items = [x for x in items if x[0] == key]
         elif within is not None:
-            # «Облако Лиры» у персонажа (1.0.23): папка «Знания» — её файлы в индексе без «@» (по пути внутри папки)
+            # «Облако Кати» у персонажа (1.0.23): папка «Знания» — её файлы в индексе без «@» (по пути внутри папки)
             rt = self.root.resolve()
             cloud = any(Path(os.path.expanduser(str(f))).resolve() == rt for f in within)
             rest = [f for f in within if Path(os.path.expanduser(str(f))).resolve() != rt]
@@ -635,7 +635,7 @@ class Knowledge:
         """Документ из студии — в корень «Знаний» под свободным именем. Из name берётся только имя файла: путь
         от браузера не должен увести запись за пределы папки. -> путь внутри «Знаний»."""
         name = Path(str(name or "")).name.strip()
-        from drive import EXTS as DX               # «Облако Лиры» (1.0.23): и Excel, PowerPoint, картинки — их Лира хранит,
+        from drive import EXTS as DX               # «Облако Кати» (1.0.23): и Excel, PowerPoint, картинки — их Катя хранит,
         if not name or Path(name).suffix.lower() not in EXTS | DX:   # а ищет по тексту PDF, Word, ODT, текста
             raise ValueError("такие файлы не подходят: нужны PDF, Word, Excel, PowerPoint, текст или картинки")
         dst = self.root / name
@@ -648,7 +648,7 @@ class Knowledge:
         return dst.relative_to(self.root).as_posix()
 
     def remove(self, rel):
-        """Документ — в корзину (как всё удаление в Dewiar, см. workspace.remove); путь проверяется — только внутри
+        """Документ — в корзину (как всё удаление в YaPro Katya_3 Осмысление, см. workspace.remove); путь проверяется — только внутри
         «Знаний». Не удалось отправить в корзину — ValueError, файл остаётся на месте."""
         p = (self.root / str(rel)).resolve()
         if self.root.resolve() not in p.parents or not p.is_file():

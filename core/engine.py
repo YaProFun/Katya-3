@@ -1,4 +1,4 @@
-"""Движок Dewiar: слушает, думает, говорит, действует. Класс Engine собран из частей-примесей по темам:
+"""Движок YaPro Katya_3 Осмысление: слушает, думает, говорит, действует. Класс Engine собран из частей-примесей по темам:
   engine_base.py — общие импорты и помощники; engine_audio.py — слух и голос; engine_answer.py — ответ и отчёты;
   engine_tools.py — инструменты, напоминания, синхронизация, деньги; engine_music.py — дела и музыка;
   engine_brain.py — лёгкий режим, сеть, облако, «мозг»; engine_remote.py — Telegram и MAX без компьютера;
@@ -16,18 +16,18 @@ from engine_commands import CommandsMixin  # noqa: E402
 from engine_intro import IntroMixin  # noqa: E402
 from health import HealthMixin  # noqa: E402
 from engine_pay import PayMixin  # noqa: E402
-from engine_senior import SeniorMixin  # noqa: E402  режимы Лиры и «Для старших» (senior.py)
+from engine_senior import SeniorMixin  # noqa: E402  режимы Кати и «Для старших» (senior.py)
 import xray  # noqa: E402  «Рентген» ответа (план «Качество», 21.11)
 from engine_watch import WatchMixin  # noqa: E402  «Дозор»: присмотреть и сказать, когда готово (watch.py)
-from engine_home import HomeMixin  # noqa: E402  «Дома по Wi-Fi»: синхронизация без dewiar.pro (homehub.py)
+from engine_home import HomeMixin  # noqa: E402  «Дома по Wi-Fi»: синхронизация без katya3.local (homehub.py)
 from engine_mymusic import MyMusicMixin  # noqa: E402
-from engine_rest import RestMixin  # noqa: E402  «Отдых»: час без Лиры — не слушает и не говорит (№540)
+from engine_rest import RestMixin  # noqa: E402  «Отдых»: час без Кати — не слушает и не говорит (№540)
 from engine_chat import ChatMixin  # noqa: E402  «Чат» студии: «Ещё раз», «Изменить», беседы, выгрузка (0.86)
 
 
 class BlindSet(set):
     """Модели, которые не видят картинок — на 15 минут (идея №191): LM Studio подхватывает зрение (mmproj), когда модель
-    перезагружена, — Лира проверит снова сама, без перезапуска. set — чтобы старые проверки isinstance(…, set) работали."""
+    перезагружена, — Катя проверит снова сама, без перезапуска. set — чтобы старые проверки isinstance(…, set) работали."""
     TTL = 900
 
     def __init__(self):
@@ -67,7 +67,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             xray.on_finish(self.qual_note)                 # шаг 4 «Качества»: замер по «где думает» — в пульс
             xray.on_finish(self.dom_note)                  # 06.12: «куда вопрос» — сколько ходов укладывается в одно направление
         except Exception:  # noqa: BLE001
-            logging.getLogger("dewiar").debug("рентген", exc_info=True)
+            logging.getLogger("katya3").debug("рентген", exc_info=True)
         personas.look_pref = lambda: self.s.get("looks") or {}      # образы: выбор человека — в настройках
         if self.s.get("persona") not in {p["id"] for p in personas.all()}:   # выбранного больше нет (стал шаблоном и т. п.)
             from personas import DEFAULT
@@ -95,7 +95,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.diary = Diary(self, STATE_DIR)                           # дневник: реплики дня → ночная запись и выводы на завтра
         self._brain_lock = threading.Lock()
         self._report_lock, self._report_pending = threading.Lock(), {}
-        if not wav_input or os.environ.get("DEWIAR_REPORT_URL"):
+        if not wav_input or os.environ.get("KATYA3_REPORT_URL"):
             self._install_report_hook()                               # ошибки в журнале → отчёт разработчику (с согласия)
         from soul import Soul
         self.soul = Soul(self, STATE_DIR)                             # душа персонажа (растёт из дневника) и конституция
@@ -151,8 +151,8 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self._chatter = collections.deque(maxlen=20)        # когда слышали фразы «не мне» — вокруг разговор
         self.vosk_wake_check, self._vosk_wake_word = -1, ""
         self.reminders = Reminders(self._on_reminder)
-        # кто ставил — в уведомлении телефона (№980, 25.11). Вопрос, переданный специалисту команды (Патрику, Джарвису…), —
-        # от главного: человек говорил с Лирой (№980 в четвёртый раз, 26.11: «опять от Патрика»)
+        # кто ставил — в уведомлении телефона (№980, 25.11). Вопрос, переданный специалисту команды (Катерине, Джарвису…), —
+        # от главного: человек говорил с Катей (№980 в четвёртый раз, 26.11: «опять от Катерины»)
         self.reminders.who = lambda: getattr(getattr(self, "turn", None), "back_to", None) or self.s.get("persona")
         try:
             n = self.reminders.dedupe_jobs()               # два одинаковых дела по расписанию выполнялись оба (30.10) — оставить одно
@@ -190,7 +190,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         if not self.s.get("audio", "names_v2"):
             # разовый перенос (19.11, владелец: «за день почти десяток ложных срабатываний»): откликаться только на имя
             # активного персонажа — каждое лишнее имя в слухе («Оскар», «агент», «Джарвис») — лишние ложные отклики;
-            # другого персонажа зовут через активного («Лира, позови Патрика»). Вернуть — в «Звук и поведение»
+            # другого персонажа зовут через активного («Катя, позови Катерины»). Вернуть — в «Звук и поведение»
             self.s.update({"all_names": False, "audio": {"names_v2": True}})
         if self.s.get("audio", "barge_in") == "wakeword" and not self.s.get("audio", "barge_v2"):
             # разовый перенос: перебивать можно просто речью, а не только именем; метка barge_v2 — сделано один раз
@@ -238,7 +238,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.toolbox.hooks["persona_folders"] = lambda: [b["path"] for b in ((self.personas.get(self.s.get("persona")) or {})
                                                                             .get("knowledge") or [])
                                                          if b.get("kind") == "folder" and b.get("path")]
-        # поиск по документам: реранкер облака Dewiar, когда персонаж и так думает облаком (engine_brain._kb_rerank_ok)
+        # поиск по документам: реранкер облака YaPro Katya_3 Осмысление, когда персонаж и так думает облаком (engine_brain._kb_rerank_ok)
         self.toolbox.hooks["kb_rerank"] = lambda: self._kb_rerank if self._kb_rerank_ok() else None
         threading.Thread(target=self.knowledge.watch, name="knowledge-folders", daemon=True).start()
         from writing import Writing
@@ -263,7 +263,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         from obsidian import Obsidian
         self.obsidian = Obsidian(settings, self.workspace, STATE_DIR, emit=self.emit)
         self.workspace.vault_fn = self.obsidian.vault
-        self.obsidian.index_info = self._obsidian_index_info      # оглавление «DEWIAR.md»: имя, дни дневника
+        self.obsidian.index_info = self._obsidian_index_info      # оглавление «KATYA3.md»: имя, дни дневника
         self.recall = Recall(lambda: self.workspace.root, self.obsidian.search_root)
         self.toolbox.hooks["recall"] = self.recall
         self.toolbox.hooks["chatlog"] = self.chatlog              # «вспомни, что я говорил…» — и по прошлым разговорам
@@ -303,9 +303,9 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         from care import Care
         self.care = Care(STATE_DIR / "care.json")        # «Заботливая память»: прошло важное — спросить, как прошло (care.py)
         from sync import Sync
-        self.sync = Sync(self)                         # телефон ↔ компьютер через облако Dewiar
+        self.sync = Sync(self)                         # телефон ↔ компьютер через Legasy Brain 🧠
         from drive import Drive
-        self.drive = Drive(self, STATE_DIR / "drive.json")   # «Облако Лиры»: файлы «Моих файлов» на всех устройствах (1.0.23)
+        self.drive = Drive(self, STATE_DIR / "drive.json")   # «Облако Кати»: файлы «Моих файлов» на всех устройствах (1.0.23)
         from close import Close
         self.close = Close(self)                       # «Близкие»: переписка с помощниками других людей (сквозное шифрование)
         from family import Family
@@ -321,12 +321,12 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.crm = Crm(STATE_DIR / "crm.json", self.clients)        # «CRM» (0.69): клиенты — лидами в Битрикс24 или свой вебхук
         self.toolbox.hooks["crm"] = self.crm
         from sitechat import SiteChat
-        self.sitechat = SiteChat(self)                              # «Чат для сайта» (0.69): настройка и заявки; отвечает dewiar.pro
+        self.sitechat = SiteChat(self)                              # «Чат для сайта» (0.69): настройка и заявки; отвечает katya3.local
         from sites import Sites
-        self.sites = Sites(STATE_DIR / "sites", self)                # «Сайты» (03.11): делает и переделывает Лира, публикация — dewiar.pro
+        self.sites = Sites(STATE_DIR / "sites", self)                # «Сайты» (03.11): делает и переделывает Катя, публикация — katya3.local
         self.toolbox.hooks["sites"] = self.sites
         from plugin_maker import Maker
-        self.maker = Maker(self.plugins, self)                      # Лира делает плагин по описанию словами (03.11, plugin_maker.py)
+        self.maker = Maker(self.plugins, self)                      # Катя делает плагин по описанию словами (03.11, plugin_maker.py)
         self.toolbox.hooks["maker"] = self.maker
         from sshlink import SshLink
         self.sshlink = SshLink(self)                                # запасной вход через SSH — только у владельца сервера (29.10)
@@ -334,7 +334,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.mailing = Mailing(self, STATE_DIR / "mailing.json")   # «Рассылка» (0.69): каждому своё письмо, по одному, с пределом в день
         self.toolbox.hooks["mailing"] = self.mailing
         from course import Course
-        self.course = Course(STATE_DIR / "course.json", self.emit)   # курс «Неделя с Лирой»: шаги засчитываются сами
+        self.course = Course(STATE_DIR / "course.json", self.emit)   # курс «Неделя с Катей»: шаги засчитываются сами
         self.money.on_change = self.sync.soon.set
         self.money.on_add = self.family.share_spend    # расход — в общий семейный бюджет (если семья есть и делимся)
         self.money.on_delete = self.family.delete_spend
@@ -376,10 +376,10 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         import net
         net.bind(self._net_conf)
         net.bind_hosts(self._host_px_conf)          # свой прокси у профиля модели (21.11)
-        # запасной путь сработал (dewiar.pro напрямую не открылся) — сказать один раз, в чат: что случилось и что делать
+        # запасной путь сработал (katya3.local напрямую не открылся) — сказать один раз, в чат: что случилось и что делать
         net.on_reserve = lambda h: self.chat.notify(
             f"{h} сейчас не открывается напрямую — похоже, его не пускает провайдер или сеть. Я перешёл на запасной путь "
-            "(прокси Dewiar): облако, вход и обновления работают как обычно. Выключить: студия → «Dewiar.pro» → «Сеть».")
+            "(прокси YaPro Katya_3 Осмысление): облако, вход и обновления работают как обычно. Выключить: студия → «YaPro Katya_3 Осмысление.pro» → «Сеть».")
         net.on_proxy_auth = self._proxy_auth_stale
         lan = self.s.get("net", "lan") or {}
         net.set_lan(lan.get("public", ""), lan.get("base", ""), lan.get("id", ""))   # дома — напрямую с первого запроса
@@ -401,7 +401,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.cloud.on_paid = lambda pl, c: self.push(self._g("Счёт пополнен"), paid_text(pl, c, self._ui_lang()), telegram=False)
         self.cloud.on_key_gone = self._cloud_key_gone
         self.toolbox.hooks["calendars"] = self.calendars
-        self.toolbox.hooks["dewiar_web"] = self._dewiar_web          # поиск и страницы через сервер Dewiar, если сеть режет
+        self.toolbox.hooks["katya3_web"] = self._katya3_web          # поиск и страницы через сервер YaPro Katya_3 Осмысление, если сеть режет
         from backup import Backup
         from version import VERSION as _V
         self.backup = Backup(_CFG, STATE_DIR, self.workspace.root, self.vault, _V)
@@ -471,8 +471,8 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             threading.Thread(target=self._memory_watch, name="memory", daemon=True).start()
         self.mcp.reconcile()
         threading.Thread(target=self.updater.loop, args=(self.stopping,), name="updates", daemon=True).start()
-        # «Где сейчас Лира» (03.12): сайт переехал на другой домен — подписанный файл на GitHub скажет куда (core/where.py)
-        if not os.environ.get("DEWIAR_NO_WHERE"):
+        # «Где сейчас Катя» (03.12): сайт переехал на другой домен — подписанный файл на GitHub скажет куда (core/where.py)
+        if not os.environ.get("KATYA3_NO_WHERE"):
             import net
             import where
             from settings import STATE_DIR as _SD
@@ -498,11 +498,12 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         threading.Thread(target=self._tg_sync_loop, name="tg-sync", daemon=True).start()
         threading.Thread(target=self._morning_loop, name="morning", daemon=True).start()
         threading.Thread(target=self._senior_loop, name="senior", daemon=True).start()   # «Для старших»: сводка близким
-        threading.Thread(target=self._watch_loop, name="watch", daemon=True).start()     # «Дозор»   # «Утро с Лирой» — своему телефону
+        threading.Thread(target=self._watch_loop, name="watch", daemon=True).start()     # «Дозор»   # «Утро с Катей» — своему телефону
         threading.Thread(target=self._radio_check_loop, name="radio-check", daemon=True).start()
         threading.Thread(target=self._diary_loop, name="diary", daemon=True).start()
         threading.Thread(target=self._pay_loop, name="payments", daemon=True).start()
         threading.Thread(target=self._welcome_loop, name="welcome", daemon=True).start()
+        self._ensure_katya_look()                          # первый запуск: случайный образ Катерины (можно поменять в «Катиной косметичке»)
         threading.Thread(target=self._look_loop, name="looks", daemon=True).start()
         self._plugin_watch_start()                         # события плагинов — на «Пульт», важные вслух (core/plugin_watch.py)     # «Сама — по времени дня»: образ раз в час
         threading.Thread(target=self.intro_auto, name="intro-wait", daemon=True).start()
@@ -513,8 +514,8 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         if not self.server and not self.wav_input:           # «Радар» (engine_insight.py): обход источников по расписанию
             import engine_insight
             threading.Thread(target=engine_insight.radar(self).loop, args=(self.stopping,), name="insight", daemon=True).start()
-        # «Нода Лиры» (0.87): была включена человеком — снова в работу через минуту (условия и правила проверит сама)
-        threading.Thread(target=lambda: self.stopping.wait(60) or __import__("liranode").autostart(self), name="lnode-start", daemon=True).start()
+        # «Нода Кати» (0.87): была включена человеком — снова в работу через минуту (условия и правила проверит сама)
+        threading.Thread(target=lambda: self.stopping.wait(60) or __import__("katyanode").autostart(self), name="lnode-start", daemon=True).start()
         if not self.wav_input:
             threading.Thread(target=self._ann_loop, name="announcements", daemon=True).start()
         self.max.start()
@@ -526,6 +527,26 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             self.sites.start()                                      # заявки с опубликованных сайтов — раз в 2 минуты
         if (self.s.get("sshlink") or {}).get("on"):
             self.sshlink.start()                                    # домен не отвечает — к сайту через SSH-туннель
+
+    def _ensure_katya_look(self):
+        """Первый запуск: Катерина получает случайный образ, чтобы с самого начала выглядеть по-разному.
+        Выбор сохраняется в настройках; дальше пользователь меняет его вручную/авто в «Катиной косметичке»."""
+        try:
+            pid = "katya"
+            cur = next((x for x in self.personas.public() if x["id"] == pid), None)
+            if not cur or not cur.get("looks"):
+                return
+            all_ = self.s.get("looks") or {}
+            if all_.get(pid) is not None:
+                return
+            import random
+            ids = [x["id"] for x in cur["looks"] if x.get("id")] or [x["id"] for x in cur["looks"]]
+            pick = random.choice(ids)
+            self.s.update({"looks": {**all_, pid: {"look": pick, "auto": False, "generated": True}}})
+            log.info("Катерина: выбран стартовый образ %s", pick)
+            self.emit("personas", personas=self.personas.public())
+        except Exception:  # noqa: BLE001
+            log.debug("не удалось выбрать стартовый образ Катерины", exc_info=True)
 
     def _look_loop(self):
         """Образы (владелец 21.11: «каждый час новый образ»): сменился час — окна получают персонажей заново, у кого «Сама»
@@ -676,7 +697,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             pass
         node = getattr(self, "lnode", None)
         if node is not None:
-            node.halt()                                             # «Нода Лиры»: сайту — «ушла» (задания — сразу главному)
+            node.halt()                                             # «Нода Кати»: сайту — «ушла» (задания — сразу главному)
         self.telegram.stop()
         self.team.stop()
         self.max.stop()
@@ -698,7 +719,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         rev = int((m or {}).get("revision") or 0)
         done_rev = int((snap.get("provision") or {}).get("packaged_rev") or 0)
         if m and not provision.is_fresh(snap) and m.get("apply_on_upgrade") and rev > done_rev:
-            # Обновление пакета принесло сервер Dewiar. Уже настроенному пользователю включаем его,
+            # Обновление пакета принесло сервер YaPro Katya_3 Осмысление. Уже настроенному пользователю включаем его,
             # только если сервер реально отвечает, — иначе рабочая модель сменилась бы на недоступную.
             self.s.update({"provision": {"packaged_rev": rev}})
             threading.Thread(target=self._upgrade_provision, args=(m,), daemon=True).start()
@@ -739,7 +760,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             patch.pop("persona", None)
         provision.apply_patch(self.s, patch)
         self._install_skills(skills)
-        name = m.get("name", "сервер Dewiar")
+        name = m.get("name", "сервер YaPro Katya_3 Осмысление")
         self.note(f"Подключён {name}. Прежние модели — в студии, раздел «Мозг»." if reachable else
                   f"{name} сейчас недоступен — он добавлен в студию, раздел «Мозг»; включите, когда будет связь.")
         log.info("Обновление: %s %s", name, "подключён" if reachable else "добавлен, но не включён (не отвечает)")
@@ -754,7 +775,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         except provision.ProvisionError as e:
             log.info("Обновление настроек с сервера не удалось: %s", e)
             return
-        safe = {k: v for k, v in m.items() if k in ("dewiar", "name", "url", "key", "llm", "stt", "tts", "skills")}
+        safe = {k: v for k, v in m.items() if k in ("katya3", "name", "url", "key", "llm", "stt", "tts", "skills")}
         try:
             patch, skills = provision.to_patch(safe, src.get("key", ""))
         except provision.ProvisionError:
@@ -825,7 +846,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         if len(idea.strip()) < 8:
             raise ValueError("опишите подробнее, что должен уметь навык")
         tools = ", ".join(f"{t['name']} ({t['description'][:60]})" for t in self.toolbox.specs() if not t["name"].startswith("mcp_"))
-        system = ("Ты составляешь навык для голосового ассистента Dewiar в формате Agent Skills (SKILL.md). "
+        system = ("Ты составляешь навык для голосового ассистента YaPro Katya_3 Осмысление в формате Agent Skills (SKILL.md). "
                   "Ответь ТОЛЬКО JSON-объектом без пояснений: {\"name\": \"латиница-через-дефис\", "
                   "\"description\": \"одна-две фразы: что делает и КОГДА применять (какими словами просят)\", "
                   "\"body\": \"пошаговые инструкции ассистенту на русском, markdown\"}. "
@@ -956,7 +977,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             pass
 
     def _photo_auto(self, img):
-        """Облако Dewiar научилось рисовать (cloud.img.gen) — ставим встроенный плагин «Фото» (его кабинет в студии), один раз:
+        """Legasy Brain 🧠 научилось рисовать (cloud.img.gen) — ставим встроенный плагин «Фото» (его кабинет в студии), один раз:
         удалил человек — сам не вернётся (владелец 06.12: «генерация изображений — постоянный обязательный компонент»)."""
         if not (img or {}).get("gen") or self.s.get("cloud", "photo_auto"):
             return
@@ -1068,7 +1089,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             return ""
 
     def _g(self, text):
-        """«Выключил музыку» → «Выключила музыку» у Лиры, Эвы и других героинь (только речь самого ассистента); программа
+        """«Выключил музыку» → «Выключила музыку» у Кати, Эвы и других героинь (только речь самого ассистента); программа
         не по-русски — фраза на её языке (словарь перевода по тексту, core/i18n.tx)."""
         try:                                               # 0.96: программа по-английски — и быстрые ответы без модели;
             import i18n                                    # переводим фразу как она написана в коде, ДО рода персонажа:
@@ -1107,10 +1128,10 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
 
     def note(self, text, ttl=0):
         """Строка-подсказка под обликом. ttl — через сколько секунд убрать сама (если её не сменили) — №981 (23.11):
-        «целый день висит, что Лира не распознала длинную фразу… ни закрыть, ни стереть»."""
+        «целый день висит, что Катя не распознала длинную фразу… ни закрыть, ни стереть»."""
         self.status["note"] = val = self._g(text)
         self.emit("status", status=self.status)
-        if val:                                            # «Сообщения Лиры» (владелец 01.12): полезное — и в «Чат» студии
+        if val:                                            # «Сообщения Кати» (владелец 01.12): полезное — и в «Чат» студии
             try:
                 import notices
                 it = notices.keep(val)

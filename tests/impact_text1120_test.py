@@ -4,7 +4,7 @@
 комментария JS — не код; подписка на событие (N.on(...)) — по её словам, а не «весь файл»."""
 import ast, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "tools"))
 import test_impact as T  # noqa: E402
 

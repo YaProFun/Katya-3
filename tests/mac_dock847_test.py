@@ -1,11 +1,11 @@
-"""№847 (17.11, Mac mini M4, macOS 27): «значок в строке меню не отражается, клик по Dewiar в Доке — никакой
+"""№847 (17.11, Mac mini M4, macOS 27): «значок в строке меню не отражается, клик по YaPro Katya_3 Осмысление в Доке — никакой
 реакции; до настроек — только голосом». Значок в Доке — у процесса интерфейса с делегатом pywebview: ни повторного
 открытия, ни меню Дока. Теперь (macui.dock_hooks): клик в Доке — виджет в трее → показать, иначе — студия; правый
-клик по значку в Доке — «Показать Dewiar», «Студия», «Закинуть идею», «Перезапустить ядро». Без Mac — на поддельном
+клик по значку в Доке — «Показать YaPro Katya_3 Осмысление», «Студия», «Закинуть идею», «Перезапустить ядро». Без Mac — на поддельном
 Cocoa: какие методы добавлены делегату и что они делают."""
 import os, sys, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "ui"))
 fails = []
 
@@ -47,13 +47,13 @@ calls = []
 api = types.SimpleNamespace(in_tray=True, from_tray=lambda: calls.append("from_tray"), bring_back=lambda: calls.append("bring_back"),
                             open_settings=lambda *a: calls.append("studio"), show_capture=lambda: 0, to_tray=lambda: 0,
                             restart_core=lambda: 0, quit_all=lambda: 0)
-items = [("Показать Dewiar", api.from_tray), ("Студия", lambda: api.open_settings()), ("Закинуть идею", api.show_capture),
-         ("Убрать в трей", api.to_tray), (None, None), ("Перезапустить ядро", api.restart_core), (None, None), ("Выйти из Dewiar", api.quit_all)]
+items = [("Показать YaPro Katya_3 Осмысление", api.from_tray), ("Студия", lambda: api.open_settings()), ("Закинуть идею", api.show_capture),
+         ("Убрать в трей", api.to_tray), (None, None), ("Перезапустить ядро", api.restart_core), (None, None), ("Выйти из YaPro Katya_3 Осмысление", api.quit_all)]
 macui.STATUS[:] = ["item", "target", "menu"]
 macui.dock_hooks(api, items)
 ok(set(added) == {b"applicationShouldHandleReopen:hasVisibleWindows:", b"applicationDockMenu:"}, "делегату добавлены клик в Доке и меню Дока")
 menu = added[b"applicationDockMenu:"](None, None)
-ok([x.t for x in menu.items] == ["Показать Dewiar", "Студия", "Закинуть идею", "Перезапустить ядро"] and all(x.target == "target" for x in menu.items),
+ok([x.t for x in menu.items] == ["Показать YaPro Katya_3 Осмысление", "Студия", "Закинуть идею", "Перезапустить ядро"] and all(x.target == "target" for x in menu.items),
    "меню Дока — те же пункты, что у значка в строке меню (без «Выйти» и «Убрать в трей»)")
 ok([x.tag for x in menu.items] == [0, 1, 2, 5], "номера пунктов — как в меню значка (одно действие на пункт)")
 ok(added[b"applicationShouldHandleReopen:hasVisibleWindows:"](None, None, False) is False, "клик в Доке обрабатываем сами")

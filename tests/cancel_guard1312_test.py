@@ -8,10 +8,10 @@ import sys
 import tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("DEWIAR_NO_WHERE", "1")
-os.environ["DEWIAR_HOME"] = tempfile.mkdtemp()
+os.environ.setdefault("KATYA3_NO_WHERE", "1")
+os.environ["KATYA3_HOME"] = tempfile.mkdtemp()
 fails = []
 
 

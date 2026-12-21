@@ -10,7 +10,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -48,7 +48,7 @@ finally:
     D.say = real_say
 
 import engine_answer as EA  # noqa: E402
-for t in ("Проверь, сколько свободного места на диске этого компьютера.", "сколько места на диске?", "Лира, сколько осталось места на диске"):
+for t in ("Проверь, сколько свободного места на диске этого компьютера.", "сколько места на диске?", "Катя, сколько осталось места на диске"):
     ok(EA.DISK_ASK_RX.match(t), f"«{t}» — место на диске сразу, без модели")
 ok(not EA.DISK_ASK_RX.match("сколько места занимает папка Загрузки"), "«сколько места занимает папка» — не то")
 src = srctext.text(ROOT, "core/engine_answer.py")

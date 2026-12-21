@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-log = logging.getLogger("dewiar.links")
+log = logging.getLogger("katya3.links")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
       "Accept-Language": "ru,en;q=0.8"}
 YT_RX = re.compile(r"(?:youtube\.com/(?:watch\?v=|shorts/|live/|embed/)|youtu\.be/)([\w-]{6,})")

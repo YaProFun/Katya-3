@@ -4,7 +4,7 @@
 Вечерняя сводка близким («Для старших») — целой фразой по-английски: в английском у глаголов нет рода."""
 import os, subprocess, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -24,12 +24,12 @@ import engine  # noqa: E402
 
 
 class S:
-    def __init__(self, lang): self.d = {"ui": {"lang": lang}, "persona": "lira"}
+    def __init__(self, lang): self.d = {"ui": {"lang": lang}, "persona": "katya"}
     def get(self, a, k=None): v = self.d.get(a); return v if k is None else (v or {}).get(k)
 
 
 for lang, want in (("en", "the server didn't answer in time"), ("ru", "сервер не ответила вовремя")):
-    e = types.SimpleNamespace(s=S(lang), personas={"lira": {"gender": "f"}})
+    e = types.SimpleNamespace(s=S(lang), personas={"katya": {"gender": "f"}})
     got = engine.Engine._g(e, "сервер не ответил вовремя")
     ok(got == want or (lang == "ru" and got.startswith("сервер не")), f"Engine._g ({lang}): {got!r}")
 
@@ -40,7 +40,7 @@ import senior  # noqa: E402
 sv = senior.Senior.__new__(senior.Senior)
 sv.s = S("en"); sv.conf = lambda: {"name": "Mom", "gender": "f"}; sv.who = lambda: "Mom"
 txt = senior.Senior._summary_en(sv, {"meds": [{"at": "09:00", "text": "Aspirin", "res": "taken"}]}, "Mom", [1_700_000_000])
-ok(txt.startswith("This is Lira") and "Mom talked with me today" in txt and "taken" in txt and not any("а" <= ch <= "я" for ch in txt.lower()),
+ok(txt.startswith("This is Katya") and "Mom talked with me today" in txt and "taken" in txt and not any("а" <= ch <= "я" for ch in txt.lower()),
    f"сводка близким по-английски: {txt}")
 
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

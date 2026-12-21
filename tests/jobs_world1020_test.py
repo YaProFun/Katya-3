@@ -1,5 +1,5 @@
 """Пакет здоровья 20.10.
-№137: «По будням с 9:00 по 18:00 проверяй почту и сообщай о важных письмах» — Лира поставила человеку напоминание «проверь
+№137: «По будням с 9:00 по 18:00 проверяй почту и сообщай о важных письмах» — Катя поставила человеку напоминание «проверь
 почту» каждый час. Теперь: окно «с 9 до 18» в повторе (when), «периодически / ежечасно / время от времени» — каждый час,
 условие «если придёт важное» остаётся в поручении (jobs), у модели — инструмент schedule_job (дело, которое делает она сама),
 а set_reminder говорит, что напоминание — человеку.
@@ -8,9 +8,9 @@
 import os, re, subprocess, sys, tempfile, types
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -70,7 +70,7 @@ ok("там ещё вчера" in T.world_time("Нью-Йорк", datetime(2026, 
 import engine_tools as ET  # noqa: E402
 said = []
 me = types.SimpleNamespace(_say_quick=lambda s, t, v: said.append(s))
-ok(ET.ToolsMixin._clock_cmd(me, "Лира, сколько сейчас времени в Омске?") and said[-1].startswith("В Омске сейчас") and re.search(r"на \d+ час\w* больше, чем у вас|так же, как у вас|чем у вас", said[-1]) is not None,   # разница — от пояса этой машины (на GitHub — UTC)
+ok(ET.ToolsMixin._clock_cmd(me, "Катя, сколько сейчас времени в Омске?") and said[-1].startswith("В Омске сейчас") and re.search(r"на \d+ час\w* больше, чем у вас|так же, как у вас|чем у вас", said[-1]) is not None,   # разница — от пояса этой машины (на GitHub — UTC)
    f"компьютер: «сколько времени в Омске» — сразу, по поясу: {said[-1:]}")
 ok("world_time" in T.TOOLS, "у модели — world_time")
 
@@ -93,9 +93,9 @@ with sync_playwright() as p:
     ok(cam[0][0] and cam[1][0] and all(c[1] and c[2] for c in cam[2:6]) and not any(any(c) for c in cam[6:]),
        f"синонимы камеры: «сними меня», «расскажи, что перед тобой», «что у меня в руке» — снимок; «как дела» — нет: {cam}")
     # сбой связи — один на вопрос: повторы внутри вопроса в пульс не идут
-    nf = pg.evaluate("""() => { const h0 = hLoad().net_fail || 0; netIncident({url: "https://dewiar.pro/x", raw: "timeout"}, false);
-        netIncident({url: "https://dewiar.pro/x", raw: "timeout"}, false); const h1 = hLoad().net_fail || 0;
-        netIncident({url: "https://dewiar.pro/x", raw: "timeout"}); return [h1 - h0, (hLoad().net_fail || 0) - h0, JSON.parse(prefGet("net_inc")).length]; }""")
+    nf = pg.evaluate("""() => { const h0 = hLoad().net_fail || 0; netIncident({url: "https://katya3.local/x", raw: "timeout"}, false);
+        netIncident({url: "https://katya3.local/x", raw: "timeout"}, false); const h1 = hLoad().net_fail || 0;
+        netIncident({url: "https://katya3.local/x", raw: "timeout"}); return [h1 - h0, (hLoad().net_fail || 0) - h0, JSON.parse(prefGet("net_inc")).length]; }""")
     ok(nf[0] == 0 and nf[1] == 1 and nf[2] >= 3, f"сбой связи — один на вопрос (повторы — только в журнал для отчёта): {nf}")
     src = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
     ok('name: "world_time"' in src and 'case "world_time"' in src, "телефон: у модели — world_time")

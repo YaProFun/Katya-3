@@ -4,7 +4,7 @@
 import os, sys
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import acts_quick  # noqa: E402
 
@@ -62,11 +62,11 @@ def ask(text, its=None):
     return e._alarm_list_cmd(text), (e.said or [""])[-1]
 
 
-h, s = ask("Лира, на сколько стоит будильник?")
+h, s = ask("Катя, на сколько стоит будильник?")
 ok(h and s == "Будильник — завтра в 7:00.", f"«на сколько стоит будильник?» — по списку: {s!r}")
 h, s = ask("какие у меня будильники")
 ok(h and "7:00" in s and "маме" not in s, f"будильники — без напоминаний: {s!r}")
-h, s = ask("Лира, покажи напоминания")
+h, s = ask("Катя, покажи напоминания")
 ok(h and s.startswith("Напоминаний: 3.") and "позвонить маме" in s and "оплатить свет" in s and "обход почты" not in s and "Таймер" not in s
    and "старое" not in s and "Будильник" in s, f"напоминания — с будильником (как на телефоне), без дел по расписанию и снятых: {s!r}")
 h, s = ask("какие напоминания на завтра")
@@ -75,7 +75,7 @@ h, s = ask("есть ли будильник на завтра?")
 ok(h and "7:00" in s, f"«есть ли будильник на завтра?» — да: {s!r}")
 h, s = ask("какие у меня будильники", [])
 ok(h and s == "Будильников нет.", f"пусто — так и сказать: {s!r}")
-for q in ("поставь будильник на семь", "напоминание купить хлеб", "отмени будильник", "отключи будильник", "Лира, отключи будильник", "проверь будильник", "какие у меня дела", "что такое будильник"):
+for q in ("поставь будильник на семь", "напоминание купить хлеб", "отмени будильник", "отключи будильник", "Катя, отключи будильник", "проверь будильник", "какие у меня дела", "что такое будильник"):
     h, s = ask(q)
     ok(not h, f"«{q}» — не список (решают другие команды или модель)")
 # «удали напоминание позвонить врачу» — снято (было: «удали» = «-ли», как «позвонили», — «Отметила… первое дело»)
@@ -83,7 +83,7 @@ import dayplan  # noqa: E402
 ok(dayplan.parse_done("удали напоминание позвонить врачу") is None and dayplan.parse_done("позвонил врачу"), "«удали …» — не «сделано»")
 its = [dict(x) for x in items]
 e = E(its)
-ok(e._rem_del_cmd("Лира, удали напоминание позвонить маме") and not any(x["id"] == "r1" for x in its)
+ok(e._rem_del_cmd("Катя, удали напоминание позвонить маме") and not any(x["id"] == "r1" for x in its)
    and e.said[-1].startswith("Напоминание «позвонить маме»") and e.said[-1].endswith("удалено."), f"«удали напоминание позвонить маме» — снято: {e.said[-1:]}")
 ok(e._rem_del_cmd("отмени напоминание про свет") and not any(x["id"] == "r2" for x in its), "«отмени напоминание про свет» — снято")
 ok(not e._rem_del_cmd("удали напоминание купить хлеб") and any(x["id"] == "a1" for x in its), "не нашлось — решает модель, будильник не тронут")
@@ -101,7 +101,7 @@ ok(r and r["repeat"]["time"] == "15:00", "напоминание «каждый 
 its = [{"id": "m1", "kind": "reminder", "at": iso(now.replace(hour=18, minute=0) + timedelta(days=1)), "text": "забрать ребёнка"},
        {"id": "m2", "kind": "reminder", "at": iso(now + timedelta(days=2)), "text": "оплатить свет"}]
 e = E(its)
-ok(e._rem_move_cmd("Лира, перенеси напоминание забрать ребёнка на завтра в 19:00") and its[0]["at"].endswith("T19:00:00")
+ok(e._rem_move_cmd("Катя, перенеси напоминание забрать ребёнка на завтра в 19:00") and its[0]["at"].endswith("T19:00:00")
    and e.said[-1].startswith("Перенесла: «забрать ребёнка» — " + TOMORROW + " в 19:00"), f"перенесено: {e.said[-1:]} {its[0]['at']}")
 ok(not e._rem_move_cmd("перенеси напоминание забрать ребёнка на вечер"), "без часа цифрами — модели (она уточнит)")
 ok(not e._rem_move_cmd("перенеси встречу с Игорем на 15:00"), "не нашлось напоминания — модели (может, это календарь)")
@@ -122,12 +122,12 @@ c = cap("запиши в список дел позвонить маме")
 ok(c == {"op": "list", "name": "Список дел", "items": ["позвонить маме"]}, f"«запиши в список дел позвонить маме» — в список, не заметка: {c}")
 ok(cap("запиши в список") is None and cap("добавь в список покупок") is None, "без пунктов — не записываем пустое (решает модель)")
 ok(cap("добавь в список покупок: хлеб")["items"] == ["хлеб"] and cap("добавь хлеб в покупки")["name"] == "Список покупок", "прежние виды — как были")
-# «хорошо», «понятно», «ну ладно» без имени после ответа — тишина и сон; Лира спросила — это «да», к модели
+# «хорошо», «понятно», «ну ладно» без имени после ответа — тишина и сон; Катя спросила — это «да», к модели
 from engine_base import ack_closes, ack_phrase, thanks_phrase  # noqa: E402
 ok(all(ack_phrase(x) for x in ("хорошо", "Хорошо.", "ну ладно", "ок, понял", "понятно", "ага")), "отклики — узнаются")
 ok(not any(ack_phrase(x) for x in ("хорошо, включи джаз", "ладно давай", "да", "понятно, а завтра?")), "просьба или «да» — не отклик")
 ok(ack_closes([{"role": "assistant", "content": "Сейчас 7:57."}]) and not ack_closes([{"role": "assistant", "content": "Включить джаз?"}])
-   and not ack_closes([]), "после вопроса Лиры «хорошо» — ответ на него, а не конец разговора")
+   and not ack_closes([]), "после вопроса Кати «хорошо» — ответ на него, а не конец разговора")
 ok(thanks_phrase("понятно, спасибо"), "«понятно, спасибо» — благодарность («Пожалуйста!» и сон), а не модели")
 ok("ack_phrase(text) and ack_closes(" in (ROOT / "core/engine_audio.py").read_text(encoding="utf-8"), "отклик ловится в «ваша очередь» без имени")
 # «что в списке покупок?», «что купить?» — пункты сразу (на компьютере чтения списка не было — модель искала по заметкам)
@@ -137,21 +137,21 @@ wsd = Path(_tf.mkdtemp()); (wsd / "Заметки").mkdir()
 (wsd / "Заметки/Список дел.md").write_text("# Список дел\n\n", encoding="utf-8")
 
 
-os.environ["DEWIAR_WORKSPACE"] = str(wsd)
+os.environ["KATYA3_WORKSPACE"] = str(wsd)
 import workspace as WSM  # noqa: E402
 e = E([]); e.workspace = WSM.Workspace(None)                 # чтение списка — workspace.list_items (1.1.64)
-ok(e._list_read_cmd("Лира, что в списке покупок?") and e.said[-1] == "Список покупок — 3: хлеб, молоко, сыр.", f"«что в списке покупок?» — пункты, без вычеркнутых: {e.said[-1:]}")
+ok(e._list_read_cmd("Катя, что в списке покупок?") and e.said[-1] == "Список покупок — 3: хлеб, молоко, сыр.", f"«что в списке покупок?» — пункты, без вычеркнутых: {e.said[-1:]}")
 ok(e._list_read_cmd("что купить") and "хлеб" in e.said[-1], "«что купить?» — список покупок")
 ok(e._list_read_cmd("прочитай список дел") and e.said[-1] == "«Список дел» пуст.", f"пустой — так и сказать: {e.said[-1:]}")
 n0 = len(e.said)
 ok(not e._list_read_cmd("что в списке фильмов"), f"списка нет — решает модель (поищет): {e.said[n0:]}")
 ok(not e._list_read_cmd("составь список покупок"), "«составь список» — не чтение")
 # «вычеркни молоко из списка покупок» — сразу, без модели
-os.environ["DEWIAR_WORKSPACE"] = str(wsd)
+os.environ["KATYA3_WORKSPACE"] = str(wsd)
 import workspace as WSM  # noqa: E402
 (wsd / "Заметки/Список покупок.md").write_text("# Список покупок\n\n- хлеб\n- молоко 2 л\n- сыр\n", encoding="utf-8")
 e = E([]); e.workspace = WSM.Workspace(None)
-ok(e._list_del_cmd("Лира, вычеркни молоко из списка покупок") and e.said[-1] == "Вычеркнула из «Список покупок»: молоко 2 л."
+ok(e._list_del_cmd("Катя, вычеркни молоко из списка покупок") and e.said[-1] == "Вычеркнула из «Список покупок»: молоко 2 л."
    and "молоко" not in (wsd / "Заметки/Список покупок.md").read_text(encoding="utf-8"), f"«вычеркни молоко из списка покупок»: {e.said[-1:]}")
 ok(e._list_del_cmd("удали хлеб и сыр из покупок") and "хлеб" not in (wsd / "Заметки/Список покупок.md").read_text(encoding="utf-8"),
    "«удали хлеб и сыр из покупок» — оба")
@@ -161,7 +161,7 @@ import time as _t  # noqa: E402
 (wsd / "Заметки/Рецепт борща.md").write_text("# Рецепт борща\n", encoding="utf-8"); _t.sleep(0.05)
 (wsd / "Заметки/Идея подарка.md").write_text("книга\n", encoding="utf-8")
 e = E([]); e.workspace = WSM.Workspace(None)
-ok(e._notes_show_cmd("Лира, что у меня в заметках?") and e.said[-1].startswith("Вот ваши заметки — 4 заметки, новые сверху: «Идея подарка», «Рецепт борща»"),
+ok(e._notes_show_cmd("Катя, что у меня в заметках?") and e.said[-1].startswith("Вот ваши заметки — 4 заметки, новые сверху: «Идея подарка», «Рецепт борща»"),
    f"«что у меня в заметках?» — сколько и последние: {e.said[-1:]}")
 ok(not e._notes_show_cmd("запиши в заметки купить хлеб"), "«запиши в заметки…» — не сюда")
 # «что сейчас играет?» — по плееру; ничего не играет — модели (может, про другую программу)
@@ -174,7 +174,7 @@ class Rd:
 
 
 e = E([]); e.radio = Rd({"playing": True, "station": "Relax FM", "paused": ""})
-ok(e._playing_cmd("Лира, что сейчас играет?") and e.said[-1] == "Играет «Relax FM».", f"«что сейчас играет?» — станция: {e.said[-1:]}")
+ok(e._playing_cmd("Катя, что сейчас играет?") and e.said[-1] == "Играет «Relax FM».", f"«что сейчас играет?» — станция: {e.said[-1:]}")
 e.radio = Rd({"playing": False, "station": "", "paused": "Relax FM"})
 ok(e._playing_cmd("какая это станция") and e.said[-1].startswith("На паузе «Relax FM»"), "на паузе — так и сказать")
 e.radio = Rd({"playing": False, "station": "", "paused": ""})
@@ -186,7 +186,7 @@ ok(e._alarm_off_cmd("удали будильник на 8") and any(x["id"] == "
 ok(e._alarm_off_cmd("удали будильник на 7") and not any(x["id"] == "a1" for x in its), "«удали будильник на 7» — снят")
 its = [dict(x) for x in items]
 e = E(its)
-ok(e._alarm_off_cmd("Лира, отключи будильник") and not any(x["id"] == "a1" for x in its) and "снят" in e.said[-1],
+ok(e._alarm_off_cmd("Катя, отключи будильник") and not any(x["id"] == "a1" for x in its) and "снят" in e.said[-1],
    f"«отключи будильник» — снят (в 1.1.31 «отключи» принималось за имя — и звучал список): {e.said[-1:]}")
 src = (ROOT / "core/engine_answer.py").read_text(encoding="utf-8")
 ok("self._alarm_list_cmd(text, via)" in src, "команда стоит в разговоре до модели")
@@ -209,10 +209,10 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
     r = pg.evaluate("""async () => { const say = async (t) => { const a = await quick(t); return a && a.say; };
-      const e = [await say('какие у меня будильники'), await say('Лира, на сколько стоит будильник?')];
+      const e = [await say('какие у меня будильники'), await say('Катя, на сколько стоит будильник?')];
       const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(7, 0, 0, 0); addAlarm('Будильник', d, 'alarm');
       addAlarm('позвонить маме', new Date(Date.now() + 3600e3), 'reminder');
-      return e.concat([await say('Лира, на сколько стоит будильник?'), await say('есть ли будильник на сегодня'),
+      return e.concat([await say('Катя, на сколько стоит будильник?'), await say('есть ли будильник на сегодня'),
         await say('какие у меня будильники'), await say('покажи напоминания')]); }""")
     ok(r[0] == "Будильников нет." and r[1] == "Будильников нет.", f"телефон: будильников нет — так и сказать: {r[:2]}")
     ok(r[2] == "Будильник — завтра в 07:00.", f"телефон: «на сколько стоит будильник?» — по списку: {r[2]!r}")
@@ -223,16 +223,16 @@ with sync_playwright() as p:
       return [a && a.say, b && b.say, new Date(x.at).getHours(), new Date(z.at).getHours()]; }""")
     ok(r[3] == 6 and r[2] == 15 and "3 утра" in (r[1] or ""), f"телефон: будильник по будням в 6:30 — утром; «каждый день в 3» — в 15:00 с подсказкой: {r}")
     r = pg.evaluate("""async () => { const p = radio.playing, c = radio.current; radio.playing = () => true; radio.current = () => ({ name: 'Relax FM' });
-      try { const a = await quick('Лира, что сейчас играет?'); return a && a.say; } finally { radio.playing = p; radio.current = c; } }""")
+      try { const a = await quick('Катя, что сейчас играет?'); return a && a.say; } finally { radio.playing = p; radio.current = c; } }""")
     ok(r == "Играет «Relax FM».", f"телефон: «что сейчас играет?» — станция: {r!r}")
     r = pg.evaluate("""async () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(8, 15, 0, 0); addAlarm('Будильник', d, 'alarm');
-      const a = await quick('Лира, отключи будильник на 8:15'); return [a && a.say, JSON.parse(D.alarms() || '[]').some(x => x.kind === 'alarm' && new Date(x.at).getHours() === 8)]; }""")
+      const a = await quick('Катя, отключи будильник на 8:15'); return [a && a.say, JSON.parse(D.alarms() || '[]').some(x => x.kind === 'alarm' && new Date(x.at).getHours() === 8)]; }""")
     ok(r[0] and "снят" in r[0] and not r[1], f"телефон: «отключи будильник на 8:15» — снят: {r}")
     r = pg.evaluate("""async () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(7, 0, 0, 0); const x = addAlarm('Будильник', d, 'alarm');
       const a = await quick('удали будильник на 9'); const still = JSON.parse(D.alarms() || '[]').some(y => y.id === x.id); cancelAlarm(x.id); return [a && a.say, still]; }""")
     ok(r[0] and r[0].startswith("Будильника на 9 нет") and r[1], f"телефон: «удали будильник на 9», а стоит на 7 — не снят: {r}")
     r = pg.evaluate("""async () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0); addAlarm('забрать ребёнка', d, 'reminder');
-      const a = await quick('Лира, перенеси напоминание забрать ребёнка на завтра в 19:30');
+      const a = await quick('Катя, перенеси напоминание забрать ребёнка на завтра в 19:30');
       const x = JSON.parse(D.alarms() || '[]').filter(y => y.title === 'забрать ребёнка');
       const b = await quick('перенеси встречу с Игорем на 15:00');
       return [a && a.say, x.length, x[0] && new Date(x[0].at).getHours(), x[0] && new Date(x[0].at).getMinutes(), b && b.say]; }""")
@@ -248,7 +248,7 @@ with sync_playwright() as p:
       const l = JSON.parse(D.alarms() || '[]').filter(x => x.kind === 'timer').map(x => x.title); await say('отмени все таймеры'); return [b, c, l]; }""")
     ok(r[0] == "Таймер на 5 минут." and r[1] == "Таймер отменён." and r[2] == ["Таймер на 10 минут"], f"телефон: «ещё один таймер на 5», «отмени таймер на 5 минут» — тот самый: {r}")
     r = pg.evaluate("""async () => { const say = async (q) => { const a = await quick(q); return a && a.say; };
-      return [await say('Лира, добавь в список покупок хлеб и молоко'), await say('что в списке покупок'), await say('вычеркни молоко из списка покупок'),
+      return [await say('Катя, добавь в список покупок хлеб и молоко'), await say('что в списке покупок'), await say('вычеркни молоко из списка покупок'),
         await say('что купить'), await say('запиши в список дел позвонить маме'), await say('сколько дней до 31 декабря'),
         notes().find(n => n.title === 'Список покупок').text]; }""")
     ok(r[0].endswith("в «Список покупок»: хлеб, молоко. Теперь там 2 пункта.") and r[1] == "Список покупок — 2: хлеб, молоко." and r[2].endswith("из «Список покупок»: молоко.")

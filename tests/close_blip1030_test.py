@@ -2,7 +2,7 @@
 сообщения ходили и галочки «прочитано» были). Сбой — через 3 с ещё раз; человеку — только второй подряд; успех — снимает."""
 import os, sys, threading, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -30,7 +30,7 @@ def poll():
     if r == "stop":
         stop.set(); return
     if r == "fail":
-        raise CL.CloseError("нет связи с Dewiar — проверьте интернет")
+        raise CL.CloseError("нет связи с YaPro Katya_3 Осмысление — проверьте интернет")
 
 
 class Soon:

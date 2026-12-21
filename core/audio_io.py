@@ -1,7 +1,7 @@
 """Звук: эхоподавление (EchoCancel), микрофон (Capture), воспроизведение (Player), сигналы (tone, alarm_tone).
 
-Linux: слушаем не сырой микрофон, а виртуальный dewiar_mic с эхоподавлением WebRTC (module-echo-cancel в
-PipeWire/PulseAudio), а голос играем в парный dewiar_out. Система знает, что звучит из колонок, и вычитает это из
+Linux: слушаем не сырой микрофон, а виртуальный katya3_mic с эхоподавлением WebRTC (module-echo-cancel в
+PipeWire/PulseAudio), а голос играем в парный katya3_out. Система знает, что звучит из колонок, и вычитает это из
 микрофона — ассистент не слышит сам себя, и его можно перебить. Модуль живёт только на время работы.
 Без эхоподавления (и всегда в Windows) — полудуплекс: пока ассистент говорит, микрофон не слушаем.
 Способы доступа к звуку (_backend): libpulse (pulse.py) → утилиты parec/pacat → sounddevice; кадры — 16 кГц int16.
@@ -23,12 +23,12 @@ import numpy as np
 
 import pulse
 
-log = logging.getLogger("dewiar.audio")
+log = logging.getLogger("katya3.audio")
 
 RATE = 16000
 FRAME = 512                         # 32 мс — родной размер кадра Silero VAD
-AEC_SOURCE = "dewiar_mic"
-AEC_SINK = "dewiar_out"
+AEC_SOURCE = "katya3_mic"
+AEC_SINK = "katya3_out"
 # Аналоговая АРУ WebRTC сама крутит громкость микрофона в системе и часто опускает её до 30 % —
 # ассистент перестаёт слышать имя. Выключаем её, оставляя мягкое цифровое усиление тихой речи.
 AEC_ARGS = 'aec_args="analog_gain_control=0 digital_gain_control=1"'
@@ -48,7 +48,7 @@ MAC = sys.platform == "darwin"
 
 def _backend():
     """libpulse напрямую (есть в любой Ubuntu) → утилиты pulseaudio-utils → sounddevice (Windows)."""
-    forced = os.environ.get("DEWIAR_AUDIO_BACKEND", "")
+    forced = os.environ.get("KATYA3_AUDIO_BACKEND", "")
     if forced:
         return forced
     if WIN or MAC:                      # macOS: PulseAudio из Homebrew бывает наполовину (пакет 20.10: «dlopen libpulse.so.0») —
@@ -64,7 +64,7 @@ def _pulsectl_ok():
         return False
     try:
         import pulsectl  # noqa: F401
-        return os.environ.get("DEWIAR_AUDIO_BACKEND", "libpulse") == "libpulse"
+        return os.environ.get("KATYA3_AUDIO_BACKEND", "libpulse") == "libpulse"
     except ImportError:
         return False
 
@@ -153,10 +153,10 @@ def _sd_fallback():
 def win_default_input():
     """Windows: какой микрофон сейчас «по умолчанию» -> (сколько микрофонов, имя по умолчанию) или None (не Windows, ошибка).
     Через winmm (waveIn*, без COM — можно из любого потока, дёшево). Идея №134 (04.11): Bluetooth-гарнитура — выбрано
-    «Системный по умолчанию», гарнитуру переподключили, Windows снова сделала её главной, а Dewiar «не слышит, пока не
+    «Системный по умолчанию», гарнитуру переподключили, Windows снова сделала её главной, а YaPro Katya_3 Осмысление «не слышит, пока не
     поменяешь микрофон туда-обратно»: поток остался на прежнем устройстве. По смене этого отпечатка слух переоткрывается.
-    DEWIAR_FAKE_DEFMIC — «число|имя» для проверок не в Windows."""
-    fake = os.environ.get("DEWIAR_FAKE_DEFMIC")
+    KATYA3_FAKE_DEFMIC — «число|имя» для проверок не в Windows."""
+    fake = os.environ.get("KATYA3_FAKE_DEFMIC")
     if fake is not None:
         n, _, name = fake.partition("|")
         return (int(n or 0), name)
@@ -232,7 +232,7 @@ def warn_rare(key, msg, *args, every=600):
 
 
 def list_devices():
-    """-> [{"name", "description", "kind": "source" | "sink"}] — микрофоны и выходы, без наших dewiar_* и мониторов.
+    """-> [{"name", "description", "kind": "source" | "sink"}] — микрофоны и выходы, без наших katya3_* и мониторов.
     Mac — тоже через PortAudio (CoreAudio): №840 (17.11) — список был пуст, в «Звук и поведение» — только «по умолчанию»."""
     if WIN or MAC:
         try:
@@ -260,7 +260,7 @@ def list_devices():
             elif s.startswith("Description:") and name:
                 desc = s.split(":", 1)[1].strip()
                 is_monitor = name.endswith(".monitor")
-                if not name.startswith("dewiar_") and not is_monitor:
+                if not name.startswith("katya3_") and not is_monitor:
                     out.append({"name": name, "description": desc, "kind": kind[:-1]})
                 name = None
     return out
@@ -305,8 +305,8 @@ class EchoCancel:
 
     def _keep_defaults(self, was):
         """№339 (19.11, Debian, Bluetooth): после загрузки модуля эхоподавления сервер звука иногда делает его выход и вход
-        «по умолчанию» (module-switch-on-connect) — весь звук компьютера шёл через Dewiar и пропадал, когда наушники меняли
-        профиль. Лира играет в свой выход по имени, поэтому общий выход и вход возвращаем как были."""
+        «по умолчанию» (module-switch-on-connect) — весь звук компьютера шёл через YaPro Katya_3 Осмысление и пропадал, когда наушники меняли
+        профиль. Катя играет в свой выход по имени, поэтому общий выход и вход возвращаем как были."""
         sink0, src0 = was
         sink1, src1 = self._defaults()
         back_sink = sink0 if sink0 and sink1 == AEC_SINK and sink0 != AEC_SINK else ""
@@ -344,7 +344,7 @@ class EchoCancel:
                     self.active = True
                     return True
                 args = (f"aec_method=webrtc source_name={AEC_SOURCE} sink_name={AEC_SINK} "
-                        "source_properties=device.description=Dewiar-mic sink_properties=device.description=Dewiar-voice")
+                        "source_properties=device.description=YaPro Katya_3 Осмысление-mic sink_properties=device.description=YaPro Katya_3 Осмысление-voice")
                 if source_master:
                     args += f" source_master={source_master}"
                 if sink_master:
@@ -370,8 +370,8 @@ class EchoCancel:
             return True
         args = ["pactl", "load-module", "module-echo-cancel", "aec_method=webrtc",
                 f"source_name={AEC_SOURCE}", f"sink_name={AEC_SINK}",
-                "source_properties=device.description=Dewiar-микрофон",
-                "sink_properties=device.description=Dewiar-голос"]
+                "source_properties=device.description=YaPro Katya_3 Осмысление-микрофон",
+                "sink_properties=device.description=YaPro Katya_3 Осмысление-голос"]
         if source_master:
             args.append(f"source_master={source_master}")
         if sink_master:
@@ -503,7 +503,7 @@ class Capture:
         backend = _backend()
         if backend == "libpulse":
             try:
-                self.pa = pulse.SimpleStream(RATE, True, device=self.device, name="Dewiar: слушаю", latency_ms=30)
+                self.pa = pulse.SimpleStream(RATE, True, device=self.device, name="YaPro Katya_3 Осмысление: слушаю", latency_ms=30)
                 return self.device or "микрофон по умолчанию"
             except (OSError, pulse.PulseError) as e:
                 log.warning("libpulse: микрофон не открылся (%s), пробую запасные способы", e)
@@ -511,7 +511,7 @@ class Capture:
                     raise
         if backend in ("libpulse", "cli") and shutil.which("parec"):
             cmd = ["parec", "--raw", "--format=s16le", f"--rate={RATE}", "--channels=1",
-                   "--latency-msec=30", "--client-name=Dewiar"]
+                   "--latency-msec=30", "--client-name=YaPro Katya_3 Осмысление"]
             if self.device:
                 cmd.append(f"--device={self.device}")
             self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
@@ -527,7 +527,7 @@ class Capture:
                 pass
         mk = lambda i: sd.RawInputStream(samplerate=RATE, blocksize=FRAME, channels=1, dtype="int16", callback=cb, device=i)
         label = self.device or "микрофон по умолчанию"
-        if not self.device and (os.name == "nt" or os.environ.get("DEWIAR_FAKE_DEFMIC") is not None):
+        if not self.device and (os.name == "nt" or os.environ.get("KATYA3_FAKE_DEFMIC") is not None):
             # №134: «по умолчанию» — каждый раз заново спросить Windows, какой он сейчас (PortAudio помнит список с запуска:
             # переподключённая гарнитура для него — не главная, и поток вставал на прежний микрофон).
             # №1311 (04.12, Windows 10, «нет связи с ядром»): ядро падало с 0xC0000374 (порча памяти) — 25 раз за три дня,
@@ -583,7 +583,7 @@ class Capture:
         return label
 
     def _inbox(self, d, data):
-        """Проверки (DEWIAR_WAV_INBOX): вместо тишины WAV — фразы, которые проверка кладёт в папку (*.wav, 16 кГц mono)
+        """Проверки (KATYA3_WAV_INBOX): вместо тишины WAV — фразы, которые проверка кладёт в папку (*.wav, 16 кГц mono)
         по ходу разговора; сыграв фразу, файл убираем. Так проверка говорит, когда ей нужно, а не по часам заранее."""
         cur = getattr(self, "_say", None)
         if cur is None:
@@ -618,7 +618,7 @@ class Capture:
             data = self._wav.readframes(FRAME)
             if len(data) < need:
                 return b""
-            inbox = os.environ.get("DEWIAR_WAV_INBOX")
+            inbox = os.environ.get("KATYA3_WAV_INBOX")
             if inbox:                                     # проверки «Базовый разговор»: фраза человека — когда её положили
                 data = self._inbox(inbox, data)
             self._n += FRAME
@@ -695,7 +695,7 @@ class LoopbackCapture:
         try:
             import soundcard as sc
         except Exception as e:  # noqa: BLE001
-            raise RuntimeError("для звука компьютера нужна библиотека soundcard — обновите Dewiar") from e
+            raise RuntimeError("для звука компьютера нужна библиотека soundcard — обновите YaPro Katya_3 Осмысление") from e
         spk = sc.default_speaker()
         mic = sc.get_microphone(id=str(spk.name), include_loopback=True)
         self._ctx = mic.recorder(samplerate=RATE, channels=1, blocksize=FRAME)
@@ -776,7 +776,7 @@ class Player:
 
     AHEAD = 0.25
     LEAD = 0.25          # тишина перед ответом: устройство вывода (и эхоподавление) «просыпается» на первых долях секунды —
-                         # без неё пропадала первая буква («Я Лира» звучало «лира», отзыв 17.10)
+                         # без неё пропадала первая буква («Я Катя» звучало «катя», отзыв 17.10)
 
     def __init__(self, device="", on_level=None, null=False):
         self.device, self.on_level, self.null = device, on_level, null
@@ -808,7 +808,7 @@ class Player:
                     log.warning("libpulse: вывод звука не открылся (%s), пробую запасные способы", e)
             if backend in ("libpulse", "cli") and shutil.which("pacat"):
                 cmd = ["pacat", "--playback", "--raw", "--format=s16le", f"--rate={rate}", f"--channels={self.ch}",
-                       "--latency-msec=80", "--client-name=Dewiar"]
+                       "--latency-msec=80", "--client-name=YaPro Katya_3 Осмысление"]
                 if self.device:
                     cmd.append(f"--device={self.device}")
                 self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -929,7 +929,7 @@ class _PulseOut:
     def __init__(self, rate, device, channels=1):
         # Буфер сервера (2×200 мс) больше, чем Player пишет наперёд (0.25 с), — запись никогда не
         # блокируется, поэтому «стоп» из другого потока не ждёт; незвучавший хвост сбрасывается при закрытии.
-        self.s = pulse.SimpleStream(rate, False, device=device, name="Dewiar: музыка" if channels > 1 else "Dewiar: голос",
+        self.s = pulse.SimpleStream(rate, False, device=device, name="YaPro Katya_3 Осмысление: музыка" if channels > 1 else "YaPro Katya_3 Осмысление: голос",
                                     latency_ms=200, channels=channels)
         self.lock = threading.Lock()
 
@@ -979,7 +979,7 @@ def _room(x, rate, seconds=1.4, decay=0.5, wet=0.24):
 
 
 def signature_tone(rate=22050):
-    """«Фирменный» звонок Dewiar — тот же мотив, что на телефоне (android/res/raw/alarm_signature.ogg):
+    """«Фирменный» звонок YaPro Katya_3 Осмысление — тот же мотив, что на телефоне (android/res/raw/alarm_signature.ogg):
     вверх на квинту, мягко вниз на терцию, искра; затем ответ выше."""
     hz = {"G5": 783.99, "D6": 1174.66, "B5": 987.77, "D7": 2349.32, "G6": 1567.98}
     out = np.zeros(int(rate * 3.4), dtype=np.float32)

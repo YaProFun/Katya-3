@@ -1,9 +1,9 @@
-"""№992 (24.11): «отметил напоминание выполненным на компьютере, а телефон всё равно напоминает — пока не откроешь Dewiar».
+"""№992 (24.11): «отметил напоминание выполненным на компьютере, а телефон всё равно напоминает — пока не откроешь YaPro Katya_3 Осмысление».
 Фоновая проверка напоминаний с других устройств (RemWatch) — раз в 15 минут и реже, а сигнал звонит раньше. Теперь перед
 самим сигналом — быстрый вопрос облаку (до 3 с): сняли на другом устройстве — не звоним; нет сети — звоним, как раньше."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -12,8 +12,8 @@ def ok(c, m):
     c or fails.append(m)
 
 
-rw = (ROOT / "android/src/pro/dewiar/app/RemWatch.java").read_text(encoding="utf-8")
-ar = (ROOT / "android/src/pro/dewiar/app/AlarmReceiver.java").read_text(encoding="utf-8")
+rw = (ROOT / "android/src/pro/katya3/app/RemWatch.java").read_text(encoding="utf-8")
+ar = (ROOT / "android/src/pro/katya3/app/AlarmReceiver.java").read_text(encoding="utf-8")
 ok("static boolean cancelledElsewhere(" in rw and "check(c, 2000, 2500)" in rw and "t.join(3000)" in rw,
    "перед сигналом — проверка облака не дольше 3 с")
 ok("RemWatch.cancelledElsewhere(c, id)" in ar and ar.index("RemWatch.cancelledElsewhere") < ar.index("Alarms.fired(c, id)"),

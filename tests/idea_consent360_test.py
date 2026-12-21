@@ -1,9 +1,9 @@
 """Идеи №360/№361 (20.11): на «собери совет агентов — что лучше, бег или силовые?» модель отправила разработчику две «идеи»
 («Совет из агентов: …»). Идея уходит, только когда о ней говорят («предложи идею», «передай разработчику») или человек
-согласился на вопрос Лиры («да», «давай»). Компьютер и телефон одинаково."""
+согласился на вопрос Кати («да», «давай»). Компьютер и телефон одинаково."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tools_notes as TN  # noqa: E402
 from tools_base import ToolError  # noqa: E402

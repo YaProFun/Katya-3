@@ -9,9 +9,9 @@ import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -62,10 +62,10 @@ A.set_zoom_sizes(1)
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT = free()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
     "ui": {"intro": "done", "welcome": "done", "news_seen": "99.0.0"}, "report": {"pulse": False}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):

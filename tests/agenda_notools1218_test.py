@@ -6,7 +6,7 @@ agenda_context → specs = []); с просьбой сделать («…и пе
 import asyncio, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent); TESTS = ROOT / "tests"
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent); TESTS = ROOT / "tests"
 FAILS = []
 
 
@@ -23,11 +23,11 @@ def free():
 tmp = Path(tempfile.mkdtemp()); LLM, PORT = free(), free(); LOG = tmp / "full.jsonl"
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], env=dict(os.environ, MOCK_LOG_FULL=str(LOG)))
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_UPDATE_URL="http://127.0.0.1:9/none.json")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_UPDATE_URL="http://127.0.0.1:9/none.json")
 core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):

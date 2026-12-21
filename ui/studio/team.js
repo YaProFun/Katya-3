@@ -1,12 +1,12 @@
-/* Студия Dewiar, раздел «Поручения» (28.10, по макету «Dewiar — обучение и «Команда»», экраны Team и TeamChat; владелец
+/* Студия YaPro Katya_3 Осмысление, раздел «Поручения» (28.10, по макету «YaPro Katya_3 Осмысление — обучение и «Команда»», экраны Team и TeamChat; владелец
    выбрал название «Поручения» — «команда» путалась с командами голосом и «командой помощников»; внутри — team): поручения
    сотрудникам через бота компании в Telegram. Доска «Новые → В работе → Сделано → Перенесено», справа — карточка
    поручения: кто, срок, история (поручено, взял, сделано с фото, перенос с причиной), «Принять» и «Вернуть с замечанием».
    Без бота — три шага подключения. Ядро: team_get/connect/forget/set, team_member_add/del/code, team_assign {who, title,
    due, note}, team_accept/back/cancel/remind {id}, team_photo {name}; событие «team». */
 let TM = null, TM_SEL = "", TM_TAB = "board", TM_CH = "app";
-const TM_CHN = { app: "приложении Dewiar", tg: "Telegram", max: "MAX" };
-const tmChats = () => { const on = ((TM && TM.bots) || []).filter(b => b.connected).map(b => b.ch === "app" ? "приложении Dewiar" : b.name); return on.length ? on.join(" и ") : "мессенджер"; };
+const TM_CHN = { app: "приложении YaPro Katya_3 Осмысление", tg: "Telegram", max: "MAX" };
+const tmChats = () => { const on = ((TM && TM.bots) || []).filter(b => b.connected).map(b => b.ch === "app" ? "приложении YaPro Katya_3 Осмысление" : b.name); return on.length ? on.join(" и ") : "мессенджер"; };
 const tmAppOn = () => ((TM && TM.bots) || []).some(b => b.ch === "app" && b.connected);
 const TM_COLS = [["new", "Новые"], ["work", "В работе"], ["done", "Сделано"], ["moved", "Перенесено"]];
 const TM_EV = { assign: "Поручено", sent: "Ушло сотруднику", take: "Взял в работу", done: "Сделано", move: "Перенос", ok: "Принято",
@@ -140,14 +140,14 @@ function tmPeople() {
   const d = TM, app = tmAppOn(), msgr = (d.bots || []).some(b => b.ch !== "app" && b.connected);
   $("#tm-people").innerHTML = d.members.length ? d.members.map(m => {
     const inApp = m.joined && m.chk === "app";
-    const st = m.joined ? `<span class="tm-chip ok">${inApp ? "в приложении Dewiar" : `в ${escH(m.ch || "Telegram")}${m.tg ? " · @" + escH(m.tg) : ""}`}</span>`
+    const st = m.joined ? `<span class="tm-chip ok">${inApp ? "в приложении YaPro Katya_3 Осмысление" : `в ${escH(m.ch || "Telegram")}${m.tg ? " · @" + escH(m.tg) : ""}`}</span>`
       : m.left ? `<span class="tm-chip wait">${tmFem(m.name) ? "ушла" : "ушёл"} из приложения</span>`
       : m.link || m.app ? `<span class="tm-chip wait">ждём входа</span>` : `<span class="tm-chip wait">${app && !msgr ? "ещё не приглашён" : "ссылка устарела"}</span>`;
     const ls = Object.entries(m.links || (m.link ? { tg: m.link } : {}));
     const multi = ls.length + (app ? 1 : 0) > 1;
     let link = !m.joined ? ls.map(([ch, url]) => `<div class="tm-link">${multi ? `<em>${TM_CHN[ch] || ch}</em>` : ""}<input type="text" readonly value="${escH(url)}" aria-label="Ссылка-приглашение ${TM_CHN[ch] || ch}"><button class="btn small" data-copy="${escH(url)}">Копировать</button></div>`).join("") : "";
-    // приложение Dewiar: печать (наводит камеру) и та же ссылка; вошедшему — «Новый код» (сменил телефон или аккаунт)
-    if (app && m.app && m.app.link) link += `<div class="tm-link tm-applink">${multi ? "<em>Dewiar</em>" : ""}<button class="tm-seal" data-seal="${escH(m.id)}" type="button" title="Показать печать крупно" aria-label="Печать Dewiar для ${escH(m.name)} — показать крупно">${tmSeal(m.app.link, true)}</button><input type="text" readonly value="${escH(m.app.link)}" aria-label="Ссылка для приложения Dewiar"><button class="btn small" data-copy="${escH(m.app.link)}">Копировать</button></div>`;
+    // приложение YaPro Katya_3 Осмысление: печать (наводит камеру) и та же ссылка; вошедшему — «Новый код» (сменил телефон или аккаунт)
+    if (app && m.app && m.app.link) link += `<div class="tm-link tm-applink">${multi ? "<em>YaPro Katya_3 Осмысление</em>" : ""}<button class="tm-seal" data-seal="${escH(m.id)}" type="button" title="Показать печать крупно" aria-label="Печать YaPro Katya_3 Осмысление для ${escH(m.name)} — показать крупно">${tmSeal(m.app.link, true)}</button><input type="text" readonly value="${escH(m.app.link)}" aria-label="Ссылка для приложения YaPro Katya_3 Осмысление"><button class="btn small" data-copy="${escH(m.app.link)}">Копировать</button></div>`;
     const acts = [];
     if (app && !m.joined && !(m.app && m.app.link)) acts.push(`<button class="btn small" data-app="${escH(m.id)}">Печать для приложения</button>`);
     if (app && inApp) acts.push(`<button class="btn small" data-app="${escH(m.id)}" data-renew="1" title="Сменил телефон или аккаунт — новый код, поручения останутся">Новый код</button>`);
@@ -184,23 +184,23 @@ function tmPeople() {
   });
 }
 
-// печать Dewiar (Aztec в фирменной рамке) — как в «Близких»; без codes.js — обычный QR
+// печать YaPro Katya_3 Осмысление (Aztec в фирменной рамке) — как в «Близких»; без codes.js — обычный QR
 function tmSeal(link, small) {
-  const seal = window.DewiarCodes ? DewiarCodes.seal(link) : "";
+  const seal = window.Katya3Codes ? Katya3Codes.seal(link) : "";
   return seal || (typeof qrSvg === "function" ? qrSvg(link) : "");
 }
 function tmSealShow(mid) {
   const m = TM && TM.members.find(x => x.id === mid); if (!m || !m.app || !m.app.link) return;
-  const dlg = $("#tm-sealdlg"), link = m.app.link, seal = window.DewiarCodes ? DewiarCodes.seal(link) : "";
+  const dlg = $("#tm-sealdlg"), link = m.app.link, seal = window.Katya3Codes ? Katya3Codes.seal(link) : "";
   const box = dlg.querySelector(".tm-sealbox");
   box.innerHTML = seal || qrSvg(link); box.classList.toggle("seal", !!seal);
   dlg.querySelector("h3").textContent = m.name;
   const days = Math.max(1, Math.round((m.app.expires * 1000 - Date.now()) / 864e5));
-  dlg.querySelector(".tm-sealnote").textContent = `Пусть откроет Dewiar на телефоне и наведёт камеру на печать (кнопка сканера наверху) — или откроет ссылку. Код одноразовый, действует ${tmWord(days, "день", "дня", "дней")}.`;
+  dlg.querySelector(".tm-sealnote").textContent = `Пусть откроет YaPro Katya_3 Осмысление на телефоне и наведёт камеру на печать (кнопка сканера наверху) — или откроет ссылку. Код одноразовый, действует ${tmWord(days, "день", "дня", "дней")}.`;
   const q = dlg.querySelector("[data-qr]");
   q.hidden = !seal; q.textContent = "Показать обычный QR";
-  q.onclick = () => { const isSeal = box.classList.contains("seal"); box.innerHTML = isSeal ? qrSvg(link) : seal; box.classList.toggle("seal", !isSeal); q.textContent = isSeal ? "Показать печать Dewiar" : "Показать обычный QR"; };
-  dlg.querySelector("[data-copy]").onclick = () => navigator.clipboard.writeText(`${m.name}, вот вход в рабочий раздел Dewiar${TM.company ? ` — «${TM.company}»` : ""}: ${link}`)
+  q.onclick = () => { const isSeal = box.classList.contains("seal"); box.innerHTML = isSeal ? qrSvg(link) : seal; box.classList.toggle("seal", !isSeal); q.textContent = isSeal ? "Показать печать YaPro Katya_3 Осмысление" : "Показать обычный QR"; };
+  dlg.querySelector("[data-copy]").onclick = () => navigator.clipboard.writeText(`${m.name}, вот вход в рабочий раздел YaPro Katya_3 Осмысление${TM.company ? ` — «${TM.company}»` : ""}: ${link}`)
     .then(() => toast("Ссылка скопирована — отправьте её сотруднику"), () => toast(link, 5000));
   dlg.showModal();
 }
@@ -213,20 +213,20 @@ function tmHow() {
   if (document.activeElement !== $("#tm-digest")) $("#tm-digest").value = d.digest || "";
   // боты компании: подключённые — с «Отключить»; второй мессенджер — подключить здесь же
   $("#tm-bots").innerHTML = (d.bots || []).map(b => b.ch === "app"
-    ? (b.connected ? `<div class="tm-botline"><span><b>Приложение Dewiar</b> · включено, без бота</span><button class="btn small danger" data-off="app" type="button">Выключить</button></div>`
-      : `<div class="tm-botline"><span><b>Приложение Dewiar</b> · выключено</span><button class="btn small" data-on="app" type="button">Включить</button></div>`)
+    ? (b.connected ? `<div class="tm-botline"><span><b>Приложение YaPro Katya_3 Осмысление</b> · включено, без бота</span><button class="btn small danger" data-off="app" type="button">Выключить</button></div>`
+      : `<div class="tm-botline"><span><b>Приложение YaPro Katya_3 Осмысление</b> · выключено</span><button class="btn small" data-on="app" type="button">Включить</button></div>`)
     : b.connected
       ? `<div class="tm-botline"><span><b>${escH(b.name)}</b> · @${escH(b.bot)}${b.running ? "" : " · не слушает"}${b.problem ? ` · ⚠ ${escH(b.problem)}` : ""}</span><button class="btn small danger" data-off="${b.ch}" type="button">Отключить</button></div>`
       : `<div class="tm-botline"><span><b>${escH(b.name)}</b> · не подключён</span><button class="btn small" data-on="${b.ch}" type="button">Подключить</button></div>`).join("");
   $$("#tm-bots [data-off]").forEach(x => x.onclick = async () => {
     if (x.dataset.off === "app") {
-      if (await ask("Выключить приложение Dewiar для поручений? Новые поручения туда не пойдут; сотрудники и история останутся — включить можно здесь же.", { ok: "Выключить" })) tmCall("team_forget", { ch: "app" }, "Приложение Dewiar выключено");
+      if (await ask("Выключить приложение YaPro Katya_3 Осмысление для поручений? Новые поручения туда не пойдут; сотрудники и история останутся — включить можно здесь же.", { ok: "Выключить" })) tmCall("team_forget", { ch: "app" }, "Приложение YaPro Katya_3 Осмысление выключено");
       return;
     }
     if (await ask(`Отключить бота компании в ${TM_CHN[x.dataset.off]}? Сотрудники и поручения останутся; чтобы бот снова заработал, вставьте его токен.`)) tmCall("team_forget", { ch: x.dataset.off }, "Бот отключён");
   });
   $$("#tm-bots [data-on]").forEach(x => x.onclick = async () => {
-    if (x.dataset.on === "app") { tmCall("team_connect", { token: "", ch: "app" }, "Приложение Dewiar включено — покажите сотрудникам печать"); return; }
+    if (x.dataset.on === "app") { tmCall("team_connect", { token: "", ch: "app" }, "Приложение YaPro Katya_3 Осмысление включено — покажите сотрудникам печать"); return; }
     const tok = await askText(x.dataset.on === "max" ? "Токен бота MAX (business.max.ru → Чат-боты → Интеграция)" : "Токен бота Telegram (@BotFather → /newbot)", "", { ok: "Подключить" });
     if (tok && tok.trim()) tmCall("team_connect", { token: tok.trim(), ch: x.dataset.on }, `Бот подключён — теперь у сотрудников есть выбор`);
   });

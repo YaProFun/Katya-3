@@ -1,13 +1,13 @@
 //@ Телефон и веб-версия, часть 13: заметки и деньги, заметка целиком, умный дом Яндекса, Home Assistant.
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
-/* ---------- заметки и деньги — файлы notes.json и money.json в памяти приложения (Dewiar.files/saveFile);
+/* ---------- заметки и деньги — файлы notes.json и money.json в памяти приложения (Katya3.files/saveFile);
    после каждой записи — синхронизация с компьютером (syncSoon) ---------- */
 const notes = () => { try { return JSON.parse(fileGet("notes.json") || "[]"); } catch (e) { return []; } };
 // напоминания телефона; в экзамене — его песочница (exam.js: EXAM.alarms), настоящие будильники не трогаем
 const alarmsNow = () => (typeof EXAM !== "undefined" && EXAM ? EXAM.alarms.slice() : JSON.parse(D.alarms() || "[]"));
 const NOTE_GENERIC = /^(?:заметк\w*|все|всё|мои|мой|моих|последн\w*|покажи|прочитай|список|какие|есть|что|там|записи|запис\w*|сохран\w*)$/;
 const NOTES_SHOW_RX = /^(?:(?:покажи|открой|прочитай|выведи|какие|что)\s+)?(?:(?:у\s+меня\s+)?(?:есть\s+)?(?:в\s+)?)?(?:мои\s+|все\s+)?(?:заметк(?:и|ах))(?:\s+(?:у\s+меня|есть))?$/;
-// «запиши в заметки …», «запиши …», папки и списки — общий разбор DewiarNotes (noteparse.js = core/capture.py, 1.1.62)
+// «запиши в заметки …», «запиши …», папки и списки — общий разбор Katya3Notes (noteparse.js = core/capture.py, 1.1.62)
 /* -> текст ответа, если фраза — явная просьба записать заметку (и заметка записана), иначе "" */
 /* «Запомни: в среду в 15:00 у меня встреча с подрядчиком» — сразу в память, без модели (как capture.py на компьютере).
    Экзамены 0.6.40: модель то вызывала remember без факта, то вместо памяти спрашивала про календарь — и через новый
@@ -30,7 +30,7 @@ function rememberAsked(text, called) {
   return body.length < 8 ? "" : FACT_LEAD + body.slice(0, 600) + ".";
 }
 function factQuick(text) {
-  const p = DewiarNotes.parse(String(text || "").trim()); if (!p || p.op !== "fact") return "";
+  const p = Katya3Notes.parse(String(text || "").trim()); if (!p || p.op !== "fact") return "";
   const body = p.fact.slice(FACT_LEAD.length).replace(/[.!…\s]+$/, "");
   if (body.length < 3 || body.length > 200 || /\?$/.test(body)) return "";
   let day = null;
@@ -52,9 +52,9 @@ function captureStart() {
   setTimeout(() => { if (state === "idle" || state === "speaking") listen(); }, 250);
 }
 /* №631 (17.12, Huawei): «нажимаю значок, спрашиваю „Ира, какая будет завтра погода“ — а она записывает в „Идеи“». Вопрос
-   или просьба к Лире — не мысль для записи: отвечаем, как в чате, и остаёмся в приложении. Вопрос — «?» в конце или
+   или просьба к Кате — не мысль для записи: отвечаем, как в чате, и остаёмся в приложении. Вопрос — «?» в конце или
    вопросительное слово / просьба в начале; перед ним может стоять имя, в том числе с огрехом распознавания («Ира», «Лера»
-   вместо «Лира» — одна буква разницы). «Купить как можно больше…» — не вопрос: первое слово не имя; «тема — …», «идея: …» — запись. */
+   вместо «Катя» — одна буква разницы). «Купить как можно больше…» — не вопрос: первое слово не имя; «тема — …», «идея: …» — запись. */
 const CAP_ASK = /^(?:а\s+|ну\s+)?(?:как(?:ой|ая|ое|ие|ую|им|ая-то)?|когда|где|куда|откуда|почему|зачем|сколько|кто|чем|чего|какова|каков|будет\s+ли|есть\s+ли|можно\s+ли|скажи[,\s]+(?:мне|пожалуйста|как|что|сколько|когда|где|кто|какая|какой)|расскажи|подскажи|объясни|включи|переведи|посчитай|сравни)(?![а-яё-])/i;
 // ревью 1.1.98: мысли, похожие на вопрос, — «Когда вернусь из отпуска разобрать шкаф», «Как только получу зарплату…», «Чем больше
 // читаю…», «Кто рано встаёт…», «Найди время на спорт», «Проверь шины» — в «Идеи»: после «когда/как» — я сам (вернусь, получу)
@@ -62,7 +62,7 @@ const CAP_THOUGHT = /^(?:а\s+|ну\s+)?(?:как\s+только|чем\s+(?:б�
 const CAP_ASK_EN = /^(?:so\s+|and\s+)?(?:what(?:'s)?|how(?:'s)?|when|where(?:'s)?|why|who(?:'s)?|which|is\s+(?:it|there)|will\s+it|are\s+there|tell\s+me|show\s+me|find|call|open|translate)(?![a-z'])/i;
 function nameLike(w) {                         // слово — имя персонажа или оно же с одной буквой разницы (огрех распознавания)
   const a = String(w || "").toLowerCase().replace(/ё/g, "\u0435").replace(/[^а-яa-z]/g, ""), b = String((persona() || {}).name || "").toLowerCase().replace(/ё/g, "\u0435");
-  const lat = [...b].map(c => { const i = "\u0430\u0431\u0432\u0433\u0434\u0435\u0437\u0438\u0439\u043a\u043b\u043c\u043d\u043e\u043f\u0440\u0441\u0442\u0443\u0444\u0445\u0446".indexOf(c); return i < 0 ? c : "abvgdeziyklmnoprstufhc"[i]; }).join("");   // «Lira» по-английски (буквы «а…ц» — кодами)
+  const lat = [...b].map(c => { const i = "\u0430\u0431\u0432\u0433\u0434\u0435\u0437\u0438\u0439\u043a\u043b\u043c\u043d\u043e\u043f\u0440\u0441\u0442\u0443\u0444\u0445\u0446".indexOf(c); return i < 0 ? c : "abvgdeziyklmnoprstufhc"[i]; }).join("");   // «Katya» по-английски (буквы «а…ц» — кодами)
   return [b, lat].some(n => near1(a, n));
 }
 function near1(a, b) {
@@ -76,7 +76,7 @@ function captureAsk(text) {
   let t = String(text || "").trim(); if (!t) return false;
   if (/\?\s*$/.test(t)) return true;
   if (/\s[—–-]\s|:/.test(t)) return false;           // «Как я провёл лето — тема для поста», «идея: …» — запись, не вопрос
-  if (window.DewiarLead) t = window.DewiarLead.strip(t).trim();
+  if (window.Katya3Lead) t = window.Katya3Lead.strip(t).trim();
   const m = /^([А-ЯЁа-яёA-Za-z]+)[\s,!]+(.+)$/.exec(t);
   const q = (x) => !CAP_THOUGHT.test(x) && (CAP_ASK.test(x) || CAP_ASK_EN.test(x));
   return q(t) || !!(m && nameLike(m[1]) && q(m[2]));
@@ -112,7 +112,7 @@ function folderName(raw) {
   const same = fs.find(x => x.toLowerCase() === lo) || fs.find(x => f.length >= 5 && x.toLowerCase().slice(0, 5) === lo.slice(0, 5));   // точное — главнее
   return same || f.charAt(0).toUpperCase() + f.slice(1);     // «в папку работу» → уже есть «Работа»
 }
-/* «Лира, запиши в книгу: герой проснулся рано утром…» (идеи пользователей 24.10: «отдельная папка для голосовых —
+/* «Катя, запиши в книгу: герой проснулся рано утром…» (идеи пользователей 24.10: «отдельная папка для голосовых —
    пишу книгу, статью, стихи»): дословно, без модели, в конец заметки «Книга» в папке «Черновики» — со временем записи.
    Компьютер делает то же (core/engine_tools.py _draft_cmd), заметки синхронизируются. */
 const DRAFT_KINDS = [["книг", "Книга"], ["стат", "Статья"], ["стих", "Стихи"], ["рассказ", "Рассказ"], ["роман", "Роман"], ["сценари", "Сценарий"],
@@ -143,7 +143,7 @@ function listNow(n) {
   return ` Теперь там ${n} ${w}.`;
 }
 function listQuick(text) {
-  const p = DewiarNotes.parse(String(text || "").trim());
+  const p = Katya3Notes.parse(String(text || "").trim());
   if (!p || !/^list/.test(p.op)) return null;
   const find = (name) => notes().find(n => String(n.title || "").toLowerCase().replace(/ё/g, "е") === name.toLowerCase().replace(/ё/g, "е"));
   const lines = (n) => String((n && n.text) || "").split("\n");
@@ -178,7 +178,7 @@ function listQuick(text) {
   return { say: `${persona().gender === "female" ? "Вычеркнула" : "Вычеркнул"} из «${n.title}»: ${gone.join(", ")}.` };
 }
 function noteQuick(text, att) {
-  const p = DewiarNotes.parse(String(text || "").trim()); if (!p || p.op !== "note") return "";
+  const p = Katya3Notes.parse(String(text || "").trim()); if (!p || p.op !== "note") return "";
   // с вложением — только явно в заметки или папку (ревью 1.1.62: «запиши расход по чеку» + фото — это трата, «запиши текст с фото» — распознать)
   if ((att || []).length && !/заметк|папк/i.test(String(text || ""))) return "";
   const folder = p.folder ? folderName(p.folder) : "";
@@ -233,7 +233,7 @@ const noteFront = (t) => { const m = NOTE_FRONT.exec(String(t || "")); return m 
 const noteBody = (t) => String(t || "").slice(noteFront(t).length).replace(/^\s*#[^\n]*\n+(\*[^\n]*\*\n+)?/, "");   // заметка с компьютера: без шапки, заголовка и даты
 /* Замок (владелец 05.11: «информация настолько важная, что переживаю — не сотру ли случайно»): «locked: true» в шапке
    заметки — то же поле, что на компьютере (core/workspace.py note_front_set), и уходит синхронизацией вместе с текстом.
-   Запертую нельзя изменить и удалить — ни руками, ни Лирой; открыть замок — только кнопкой 🔒 у названия. */
+   Запертую нельзя изменить и удалить — ни руками, ни Катей; открыть замок — только кнопкой 🔒 у названия. */
 const NOTE_LOCKED = "Заметка заперта — сначала откройте замок 🔒";
 const noteLocked = (t) => /^\s*locked\s*:\s*(true|yes|1|да)\s*$/mi.test(noteFront(t));
 function noteLockSet(t, on) {
@@ -328,7 +328,7 @@ async function openNoteSoon(id) {
   if (!notes().some(x => x.id === id)) { toast("Получаю заметку с вложениями…", 2500); try { await syncRun(true); } catch (e) { } }
   if (notes().some(x => x.id === id)) openNote(id); else toast("Заметка с вложениями ещё не пришла — проверьте, что компьютер включён", 4000);
 }
-/* Заметка на телефоне (владелец 27.10: «заметки — одна из важнейших частей Лиры… открывается только для правки в
+/* Заметка на телефоне (владелец 27.10: «заметки — одна из важнейших частей Кати… открывается только для правки в
    сыром Markdown — неудобно и некрасиво; при выборе папки — странные серые блоки»; №321, №342). Открытая заметка —
    сначала ЧТЕНИЕ: заголовок, папка и дата, текст оформлен (заголовки, жирный, списки, дела — галочкой можно отметить
    прямо здесь, цитаты, ссылки, таблицы, схемы), фото крупными плитками. «Править» — тот же лист в правке: заголовок,
@@ -412,7 +412,7 @@ function renderNote() {
       ${att.length ? `<div class="ntatt big">${attHtml(false)}</div>` : ""}
       ${lk ? `<div class="ntlocked">🔒 Заперта: не изменить и не удалить — ни здесь, ни голосом, ни на компьютере. Открыть — 🔒 у названия.</div>` : ""}
       <div class="ntbar"><button class="btn p${lk ? " off" : ""}" id="nt-edit">${NT_IC.edit}Править</button><button class="btn ic" id="nt-share" aria-label="Поделиться" title="Поделиться">${NT_IC.share}</button><button class="btn ic dl" id="nt-del" aria-label="Удалить" title="Удалить">${NT_IC.del}</button></div>`;
-    if (window.DewiarRich) DewiarRich.diagrams($("#nt-read"));
+    if (window.Katya3Rich) Katya3Rich.diagrams($("#nt-read"));
     $$("#nt-read a[data-url]").forEach(a => a.onclick = (e) => { e.preventDefault(); D.openUrl(a.dataset.url); });
     $$("#nt-read .tk").forEach(b => b.onclick = () => {                       // дело отметили прямо в чтении
       const all = notes(), x = all.find(y => y.id === n.id); if (!x) return;
@@ -568,7 +568,7 @@ const saveMoney = (m) => { fileSave("money.json", JSON.stringify(m)); syncSoon()
 function periodStart(p) { const d = new Date(); d.setHours(0, 0, 0, 0);
   if (p === "week") d.setDate(d.getDate() - (d.getDay() + 6) % 7); else if (p === "month") d.setDate(1); else if (p === "year") { d.setMonth(0, 1); }
   return isoLocal(d).slice(0, 10); }
-/* «Мой месяц с Лирой» (0.61, как core/month.py): «как прошёл мой месяц?», «итоги октября» — дела и деньги месяца, модель рассказывает тепло */
+/* «Мой месяц с Катей» (0.61, как core/month.py): «как прошёл мой месяц?», «итоги октября» — дела и деньги месяца, модель рассказывает тепло */
 const MONTHS_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
 /* данные месяца: ym — «2026-10» -> { y, mo, ym, title, done: {n, days, streak, best, by: [по дням], top}, money: {cur, exp, inc, cats: [[имя, сумма]]}, empty } */
 function monthData(y, mo) {
@@ -591,7 +591,7 @@ function monthSummary(m) {
   else if (/^\d{4}-\d{2}$/.test(m)) { y = +m.slice(0, 4); mo = +m.slice(5) - 1; }
   else if (m && !/^(this|текущий|этот)$/i.test(m)) return "Ошибка: месяц — в виде 2026-10, или prev — прошлый.";
   const d = monthData(y, mo), dn = d.done;
-  const L = [`[Мой месяц с Лирой — ${d.title} ${y}]`];
+  const L = [`[Мой месяц с Катей — ${d.title} ${y}]`];
   if (dn.n) L.push(`Сделано дел: ${dn.n} (дней с делами — ${dn.days}, лучший день — ${dn.best[0]}-е: ${dn.best[1]}). Последние: ` + dn.top.map(t => `«${t}»`).join("; ") + ".");
   Object.entries(d.all).forEach(([c, v]) => L.push(`Деньги (${c}): расходы ${+v.exp.toFixed(2)}, доходы ${+v.inc.toFixed(2)}; больше всего — ` + Object.entries(v.cats).sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, s]) => `${k} ${+s.toFixed(2)}`).join(", ") + "."));
   if (L.length === 1) return L[0] + " Записей за этот месяц почти нет: дел и трат не было. Скажи об этом мягко и предложи отмечать сделанное («я позвонил в банк»).";
@@ -615,7 +615,7 @@ function monthHtml(d) {
   const tot = m ? m.cats.reduce((a, c) => a + c[1], 0) || 1 : 1, now = new Date(), isNow = d.y === now.getFullYear() && d.mo === now.getMonth();
   return `<div class="mon-nav"><button class="ib soft" id="mon-prev" aria-label="Прошлый месяц"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <b>${d.title[0].toUpperCase() + d.title.slice(1)} ${d.y}</b><button class="ib soft" id="mon-next" aria-label="Следующий месяц" ${isNow ? "disabled" : ""}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
-    ${d.empty ? `<div class="card"><p class="hint" style="margin:0">За ${d.title} записей нет. Говорите Лире «я позвонил в банк», «потратил 300 на продукты» — и здесь соберётся ваш месяц.</p></div>` : `
+    ${d.empty ? `<div class="card"><p class="hint" style="margin:0">За ${d.title} записей нет. Говорите Кате «я позвонил в банк», «потратил 300 на продукты» — и здесь соберётся ваш месяц.</p></div>` : `
     <div class="mon-sts">${st.map(([v, l, s]) => `<div><b>${v}</b><span>${l}</span>${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("")}</div>
     <h3>Дела по дням</h3><div class="mon-cal" role="img" aria-label="Дела по дням: дней с делами — ${dn.days}">${["пн", "вт", "ср", "чт", "пт", "сб", "вс"].map(w => `<u>${w}</u>`).join("")}${"<b></b>".repeat(first)}${dn.by.map((n, i) => `<i class="lv${n ? Math.min(4, 1 + Math.floor(n / max * 3.999)) : 0}">${i + 1}</i>`).join("")}</div>
     ${dn.top.length ? `<h3>Чем можно гордиться</h3><ul class="mon-top">${dn.top.slice(-3).reverse().map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
@@ -624,7 +624,7 @@ function monthHtml(d) {
 }
 function openMonth(ym) {
   if (!$("#sh-month")) { const s = document.createElement("section"); s.className = "sheet tall"; s.id = "sh-month"; s.setAttribute("aria-labelledby", "mon-h");
-    s.innerHTML = `<div class="grab"></div><h2 id="mon-h">Мой месяц с Лирой</h2><div id="mon-body"></div>`; document.body.appendChild(s); }
+    s.innerHTML = `<div class="grab"></div><h2 id="mon-h">Мой месяц с Катей</h2><div id="mon-body"></div>`; document.body.appendChild(s); }
   const now = new Date(); MON_AT = MON_AT && ym !== "now" ? MON_AT : [now.getFullYear(), now.getMonth()];
   const d = monthData(MON_AT[0], MON_AT[1]);
   $("#mon-body").innerHTML = monthHtml(d); openSheet("#sh-month");
@@ -784,7 +784,7 @@ async function homeTool(a) {
    устройств Яндекса (haInfo: type, capabilities on_off/range, properties — показания датчиков; id «ha:<entity_id>»,
    src "ha"), комнаты — области HA (POST /api/template), сценарии — scene.* и script.*. Поэтому разбор фраз, поиск
    устройств и показаний (homeParse, homeMatch, homeRead) — общие; homeGet сливает оба дома, homeAct и запуск сценария
-   отправляют каждое устройство в свой дом. Адрес в своей сети (192.168.…, *.local) — напрямую (D.http без прокси Dewiar).
+   отправляют каждое устройство в свой дом. Адрес в своей сети (192.168.…, *.local) — напрямую (D.http без прокси YaPro Katya_3 Осмысление).
    Токен — только в телефоне и своим устройствам конвертом (ownShare, сквозное шифрование), в отчётах — «***». */
 const HA_TYPE = { light: "devices.types.light", switch: "devices.types.switch", input_boolean: "devices.types.switch", fan: "devices.types.fan",
   climate: "devices.types.thermostat", cover: "devices.types.openable", media_player: "devices.types.media_device", vacuum: "devices.types.vacuum_cleaner",

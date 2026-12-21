@@ -1,10 +1,10 @@
-"""Владелец 12.12 (Mac): «если открыт Пульт — он некрасиво налегает на виджет Лиры; тяну за виджет — он открепляется от
+"""Владелец 12.12 (Mac): «если открыт Пульт — он некрасиво налегает на виджет Кати; тяну за виджет — он открепляется от
 редактора и сам по себе; это очень важная функция». На Mac виджет таскает система — программа о перемещении не узнаёт,
 и лист оставался на месте. Теперь лист — дочернее окно виджета (AppKit addChildWindow:ordered: NSWindowBelow): ездит с
 ним сам и плавно, лежит под виджетом; скрыть и «на весь экран» — отцепить. Проверка — на заглушках AppKit."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

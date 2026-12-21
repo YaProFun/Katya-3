@@ -1,10 +1,10 @@
-"""№509 (ПК 0.76, 03.11): «Dewiar не запускается (диагностика)». В отчёте: библиотеки в порядке, папки настроек и журналов
+"""№509 (ПК 0.76, 03.11): «YaPro Katya_3 Осмысление не запускается (диагностика)». В отчёте: библиотеки в порядке, папки настроек и журналов
 пустые (0 файлов) — ядро ни разу не стартовало; включён Kaspersky Internet Security. А ИТОГ говорил «библиотеки в порядке».
-Теперь ИТОГ сам говорит: «Dewiar ни разу не запустился: журналов нет. Включён Kaspersky — добавьте папку программы в
+Теперь ИТОГ сам говорит: «YaPro Katya_3 Осмысление ни разу не запустился: журналов нет. Включён Kaspersky — добавьте папку программы в
 исключения (…) или временно выключите защиту и запустите снова» (так же ESET, Avast, AVG, Dr.Web)."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,14 +20,14 @@ import winav  # noqa: E402
 P = [{"name": "Windows Defender", "kind": "defender", "on": False},
      {"name": "Kaspersky Internet Security", "kind": winav.kind_of("Kaspersky Internet Security"), "on": True}]
 n = doctor.never_started_note(False, P)
-ok(n.startswith("Dewiar ни разу не запустился: журналов нет.") and "Включён Kaspersky" in n and "исключения" in n
+ok(n.startswith("YaPro Katya_3 Осмысление ни разу не запустился: журналов нет.") and "Включён Kaspersky" in n and "исключения" in n
    and "Угрозы и исключения" in n and "временно выключите защиту" in n, f"нет журналов, включён Kaspersky: {n}")
 for name, want in (("ESET Security", "ESET"), ("Avast Free Antivirus", "Avast"), ("AVG AntiVirus Free", "AVG"), ("Dr.Web Security Space", "Dr.Web")):
     t = doctor.never_started_note(False, [{"name": name, "kind": winav.kind_of(name), "on": True}])
     ok(f"Включён {want} —" in t, f"{name} → «Включён {want}»: {t}")
-ok(doctor.never_started_note(False, [{"name": "Kaspersky", "kind": "kaspersky", "on": False}]) == "Dewiar ни разу не запустился: журналов нет.",
+ok(doctor.never_started_note(False, [{"name": "Kaspersky", "kind": "kaspersky", "on": False}]) == "YaPro Katya_3 Осмысление ни разу не запустился: журналов нет.",
    "Kaspersky выключен — только «ни разу не запустился»")
-ok(doctor.never_started_note(False, [{"name": "Windows Defender", "kind": "defender", "on": True}]) == "Dewiar ни разу не запустился: журналов нет.",
+ok(doctor.never_started_note(False, [{"name": "Windows Defender", "kind": "defender", "on": True}]) == "YaPro Katya_3 Осмысление ни разу не запустился: журналов нет.",
    "только Защитник — без совета про сторонний антивирус")
 ok(doctor.never_started_note(True, P) == "", "журналы есть — ничего не добавляем")
 src = (ROOT / "ui/doctor.py").read_text(encoding="utf-8")

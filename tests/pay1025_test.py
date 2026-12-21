@@ -6,10 +6,10 @@
 import asyncio, base64, datetime as dt, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = ROOT / "tests"
 sys.path.insert(0, str(ROOT / "core"))
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 FAILS = []
 
 
@@ -83,7 +83,7 @@ ok(names == ["Кредит", "Вода", "Электричество"] and items
 r = P.import_apply(pm, items)
 r2 = P.import_apply(pm, items)
 ok(r["bills"] == 3 and r["pays"] == 4 and r2["pays"] == 0, f"перенос — без повторов при втором нажатии: {r} {r2}")
-for t, want in [("оплатил газ 47,84 показания 28135", ("pay", 47.84, 28135)), ("Лира, оплатил свет 203 рубля 48 копеек", ("pay", 203.48, None)),
+for t, want in [("оплатил газ 47,84 показания 28135", ("pay", 47.84, 28135)), ("Катя, оплатил свет 203 рубля 48 копеек", ("pay", 203.48, None)),
                 ("что у меня не оплачено?", ("open",)), ("как платить за электричество", ("how",)), ("оплатил кофе 5", None),
                 # примеры из справки «?» раздела (25.10): так говорят чаще всего
                 ("Что я ещё не оплатил в этом месяце?", ("open",)), ("Сколько за год ушло на газ?", ("sum",))]:
@@ -99,11 +99,11 @@ def free():
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "home_apps": ["chat", "notes"]},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "home_apps": ["chat", "notes"]},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws2"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws2"))
 core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -167,7 +167,7 @@ async def go():
         for amt, cat, note in [(21, "Продукты", "Евроопт"), (4, "Продукты", "Хурма, сырок, груша"), (12.75, "Кафе и рестораны", "Столовая"), (9.5, "Транспорт", "Такси")]:
             await call("money_add", kind="expense", amount=amt, category=cat, note=note, date=today)
         await call("money_add", kind="income", amount=300, category="Подработка", note="", date=today)
-        R["voice"] = await say("Лира, оплатил газ 8,65 показания 28325")
+        R["voice"] = await say("Катя, оплатил газ 8,65 показания 28325")
         R["open"] = await say("что у меня не оплачено?")
         R["how"] = await say("как платить за газ")
         R["ov"] = await call("pay_overview")

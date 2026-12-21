@@ -5,7 +5,7 @@
 место в списке (время) — прежнее."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from workspace import front_first, note_front, note_front_set  # noqa: E402
 fails = []
@@ -31,7 +31,7 @@ ok(note_front_set(BAD, {"color": "BLUE"}).startswith("---\n") and "color: BLUE" 
 
 # починка на диске при показе списка
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp)
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp)
 from workspace import Workspace  # noqa: E402
 
 

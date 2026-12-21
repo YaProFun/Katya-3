@@ -1,13 +1,13 @@
-"""Владелец 05.12 (отчёт №1330): «перенеси время выхода на автобус сегодня с 14:55 на 14:45» — Лира ответила «Перенесла»,
+"""Владелец 05.12 (отчёт №1330): «перенеси время выхода на автобус сегодня с 14:55 на 14:45» — Катя ответила «Перенесла»,
 а в «Делах» стало два «Выйти на автобус»: модель вызвала set_reminder (с выдуманным cancel_id), старое осталось.
 Теперь: (1) «с 14:55 на 14:45» — без модели, старое время само называет напоминание; (2) если модель на «перенеси» всё же
 ставит новое с тем же текстом (или называет id заменяемого) — переносится имеющееся, второго не появляется."""
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 

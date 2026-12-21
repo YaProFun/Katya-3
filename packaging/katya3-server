@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""YaPro Katya_3 Осмысление на своём сервере — круглосуточно, без экрана, микрофона и звука (ядро core/main.py --server).
+
+Зачем: телефон отдаёт большие задачи «компьютеру» (start_task через синхронизацию), Telegram-бот отвечает, напоминания
+и календари идут — даже когда домашний компьютер выключен. Сервер — такой же «компьютер» в вашем аккаунте katya3.local.
+
+    sudo katya3-server setup      — пользователь katya3-assistant, модель, вход в аккаунт (со своей моделью — по желанию), служба
+    sudo katya3-server status     — работает ли, чем занят
+    sudo katya3-server log        — журнал (Ctrl+C — выйти)
+    sudo katya3-server restart | stop | remove
+    katya3-server exam --key dw-… [--long]  — экзамен способностей: итог — в кабинете, вкладка «Экзамен» (sudo не нужен)
+
+Без вопросов: KATYA3_LOGIN, KATYA3_PASSWORD, KATYA3_LLM_URL (пусто — модели YaPro Katya_3 Осмысление по аккаунту), KATYA3_LLM_MODEL,
+KATYA3_LLM_KEY, KATYA3_SITE (по умолчанию https://katya3.local). Пароль никуда не записывается — только токен входа."""
+import getpass
+import json
+import os
+import pwd
+import subprocess
+import sys
+from pathlib import Path
+
+APP = Path(os.environ.get("KATYA3_APP") or "/opt/katya3")
+USER = "katya3-assistant"
+HOME = Path("/var/lib/katya3-assistant")
+UNIT = Path("/etc/systemd/system/katya3-server.service")
+PY = APP / "venv/bin/python3" if (APP / "venv/bin/python3").exists() else Path(sys.executable)
+
+
+def say(t):
+    print(f"YaPro Katya_3 Осмысление-сервер: {t}", flush=True)
+
+
+def ask(prompt, env, default="", secret=False):
+    if os.environ.get(env) is not None:
+        return os.environ[env]
+    if not sys.stdin.isatty():
+        return default
+    v = (getpass.getpass if secret else input)(f"{prompt}{f' [{default}]' if default and not secret else ''}: ").strip()
+    return v or default
+
+
+def ensure_user():
+    try:
+        pwd.getpwnam(USER)
+    except KeyError:
+        subprocess.run(["useradd", "--system", "--create-home", "--home-dir", str(HOME), "--shell", "/usr/sbin/nologin", USER], check=True)
+        say(f"создан пользователь {USER} (данные — в {HOME})")
+    HOME.mkdir(parents=True, exist_ok=True)
+
+
+def configure():
+    """Вход в аккаунт и модель — модулями ядра, от имени пользователя службы (его ~/.config/katya3)."""
+    # идея №131 (04.11): «при локальной установке с Ollama мастер всё равно спрашивает логин katya3.local, а регистрации на сайте
+    # нет». Сначала — модель; со своей моделью вход необязателен (Enter — пропустить): без него сервер работает сам по себе,
+    # только без связи с телефоном и Telegram. Без своей модели вход нужен — модели тогда берутся по аккаунту
+    print("Модель: адрес OpenAI-совместимого сервера (Ollama — http://127.0.0.1:11434/v1, vLLM — http://127.0.0.1:8000/v1).")
+    print("Пусто — модели YaPro Katya_3 Осмысление по аккаунту (облако; тогда нужен вход на katya3.local).")
+    url = ask("Адрес модели", "KATYA3_LLM_URL")
+    model = ask("Имя модели", "KATYA3_LLM_MODEL") if url else ""
+    key = ask("Ключ модели (если нужен)", "KATYA3_LLM_KEY", secret=True) if url else ""
+    if url:
+        print("Вход на katya3.local — необязательно (Enter — пропустить). С ним сервер виден телефону как компьютер и отвечает "
+              "в Telegram; без него — работает сам по себе, на своей модели.")
+    login = ask("Логин на katya3.local" + (" (необязательно)" if url else ""), "KATYA3_LOGIN")
+    password = ask("Пароль", "KATYA3_PASSWORD", secret=True) if login else ""
+    if not url and not login:
+        sys.exit("Нужна модель или вход на katya3.local: укажите адрес своей модели (например, Ollama) или логин и пароль.")
+    job = {"site": os.environ.get("KATYA3_SITE") or "https://katya3.local", "login": login, "password": password,
+           "url": url, "model": model, "key": key}
+    code = r'''
+import json, sys
+sys.path.insert(0, sys.argv[1] + "/core")
+job = json.loads(sys.stdin.read())
+from settings import Settings
+s = Settings()
+patch = {"sync": {"enabled": True}, "audio": {"sounds": False}, "tts": {"engine": "vosk"}}
+if job["url"]:
+    patch["llm"] = {"active": "server", "profiles": {"server": {"name": "Сервер — " + (job["model"] or "модель"), "kind": "openai",
+                    "base_url": job["url"].rstrip("/"), "api_key": job["key"], "model": job["model"], "disable_thinking": True}}}
+s.update(patch)
+if job["login"]:
+    from account import Account, AccountError
+    try:
+        st = Account().login(job["site"], job["login"], job["password"])
+        print("вход: " + st["login"] + " на " + st["server"])
+    except AccountError as e:
+        print("ВХОД НЕ УДАЛСЯ: " + str(e)); sys.exit(2)
+'''
+    r = subprocess.run(["runuser", "-u", USER, "--", "env", f"HOME={HOME}", str(PY), "-c", code, str(APP)],
+                       input=json.dumps(job), text=True, capture_output=True)
+    for line in (r.stdout + r.stderr).strip().splitlines()[-6:]:
+        say(line)
+    if r.returncode:
+        sys.exit("Настройка не удалась — проверьте логин и пароль и повторите: sudo katya3-server setup")
+    return bool(login)
+
+
+def write_unit():
+    UNIT.write_text(f"""[Unit]
+Description=YaPro Katya_3 Осмысление — ассистент на сервере (задачи с телефона, Telegram, напоминания; без звука)
+After=network-online.target
+Wants=network-online.target
+[Service]
+User={USER}
+Environment=HOME={HOME}
+Environment=KATYA3_SERVER=1
+Environment=KATYA3_PORT=8775
+ExecStart={PY} {APP}/core/main.py --server
+Restart=on-failure
+RestartSec=10
+Nice=5
+[Install]
+WantedBy=multi-user.target
+""", encoding="utf-8")
+    subprocess.run(["systemctl", "daemon-reload"], check=False)
+    subprocess.run(["systemctl", "enable", "--now", "katya3-server.service"], check=False)
+    subprocess.run(["systemctl", "restart", "katya3-server.service"], check=False)
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
+    if cmd in ("help", "-h", "--help"):
+        print(__doc__)
+        return 0
+    if cmd == "exam":                                  # экзамен способностей (core/exam.py): отчёт — в кабинет и в ~/katya3-exam
+        out = Path.home() / "katya3-exam"
+        args = sys.argv[2:]
+        if "--upload" not in args and "--key" in args:
+            args.append("--upload")
+        if "--out" not in args:
+            args += ["--out", str(out)]
+        return subprocess.run([str(PY), str(APP / "core/exam.py")] + args).returncode
+    if os.geteuid() != 0:
+        sys.exit("Запустите через sudo: sudo katya3-server " + cmd)
+    if cmd == "setup":
+        if not (APP / "core/main.py").exists():
+            sys.exit(f"YaPro Katya_3 Осмысление не найден в {APP} — сначала: sudo apt install ./katya3-assistant_*.deb")
+        ensure_user()
+        account = configure()
+        write_unit()
+        say("служба запущена. Телефон увидит сервер как компьютер в «Синхронизации» (через минуту-две) и будет отдавать ему задачи."
+            if account else "служба запущена — на своей модели, без аккаунта katya3.local.")
+        say("Журнал: sudo katya3-server log")
+        return 0
+    if cmd == "status":
+        return subprocess.run(["systemctl", "status", "--no-pager", "-n", "15", "katya3-server.service"]).returncode
+    if cmd == "log":
+        return subprocess.run(["journalctl", "-u", "katya3-server.service", "-f", "-n", "50"]).returncode
+    if cmd in ("restart", "stop"):
+        return subprocess.run(["systemctl", cmd, "katya3-server.service"]).returncode
+    if cmd == "remove":
+        subprocess.run(["systemctl", "disable", "--now", "katya3-server.service"], check=False)
+        UNIT.unlink(missing_ok=True)
+        subprocess.run(["systemctl", "daemon-reload"], check=False)
+        say(f"служба удалена. Данные остались в {HOME} (удалить: sudo userdel -r {USER}).")
+        return 0
+    sys.exit(f"неизвестная команда: {cmd}\n{__doc__}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

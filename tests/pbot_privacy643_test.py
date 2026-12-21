@@ -1,11 +1,11 @@
 """№643, №644 (10.11, «Бот в Telegram»): «в группе бот не отвечает ни на имя, ни на вопросы», «сделал админом, а у бота
 надпись „не имеет доступа к сообщениям“». Это режим приватности Telegram: бот видит в группе только @упоминания и ответы
 ему. Теперь ядро само спрашивает getMe (can_read_all_group_messages) и студия по шагам говорит, что сделать в @BotFather;
-идея №147 — в группе бот отзывается и на имя без @ («Лира, подскажи…»), когда Telegram присылает ему такие сообщения.
+идея №147 — в группе бот отзывается и на имя без @ («Катя, подскажи…»), когда Telegram присылает ему такие сообщения.
 Ядро — на подставном Telegram, студия — Playwright с подставным ядром."""
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -20,13 +20,13 @@ from pbot import PersonaBot  # noqa: E402
 
 
 class Host:
-    s = {"persona": "lira"}
+    s = {"persona": "katya"}
     events = []
 
     class personas:
         @staticmethod
         def get(pid):
-            return {"id": "lira", "name": "Лира"}
+            return {"id": "katya", "name": "Катя"}
 
     def emit(self, kind, **kw):
         self.events.append((kind, kw))
@@ -52,12 +52,12 @@ b._call = fake_call
 b.start = lambda: None                                   # без опроса Telegram
 b.connect("123456789:AAH" + "x" * 32)
 ok(b.public()["read_all"] is False, "подключили — режим приватности известен сразу (getMe: can_read_all_group_messages)")
-ok(b.public()["names"] == ["Лира", "Ассистент Школы"], f"имена бота — персонаж и имя из @BotFather: {b.public()['names']}")
+ok(b.public()["names"] == ["Катя", "Ассистент Школы"], f"имена бота — персонаж и имя из @BotFather: {b.public()['names']}")
 
 # имя
-for t, want in (("Лира, подскажи, есть ли рассрочка?", True), ("эй, Лира", True), ("а ты как думаешь, Лира?", True),
-                ("Привет Лира! кто ведёт курс", True), ("Ассистент Школы, сколько стоит?", True),
-                ("я вчера говорил Лире про курс", False), ("мне кажется Лира права", False), ("Лиру потом спрошу", False),
+for t, want in (("Катя, подскажи, есть ли рассрочка?", True), ("эй, Катя", True), ("а ты как думаешь, Катя?", True),
+                ("Привет Катя! кто ведёт курс", True), ("Ассистент Школы, сколько стоит?", True),
+                ("я вчера говорил Кате про курс", False), ("мне кажется Катя права", False), ("Катю потом спрошу", False),
                 ("лирика тут ни при чём", False)):
     ok(b.called(t) is want, f"«{t}» — {'зовут' if want else 'не зовут'} по имени")
 
@@ -74,14 +74,14 @@ def msg(text, **kw):
     b.last_chat.clear()                                  # не «чаще раза в 4 с»
 
 
-msg("Лира, есть ли рассрочка?")
-ok(ANSWERS[-1:] == ["Лира, есть ли рассрочка?"], f"«Лира, есть ли рассрочка?» — ответила по имени: {ANSWERS}")
+msg("Катя, есть ли рассрочка?")
+ok(ANSWERS[-1:] == ["Катя, есть ли рассрочка?"], f"«Катя, есть ли рассрочка?» — ответила по имени: {ANSWERS}")
 ok((b.data.get("chats") or {}).get("-100500", {}).get("hears") is True, "сообщение не боту пришло — группа помечена «слышит всё»")
 k = len(ANSWERS); msg("ребята, кто сегодня на занятии?")
 ok(len(ANSWERS) == k, "обычный разговор участников — бот молчит")
 msg("@school_bot сколько стоит курс?")
 ok(len(ANSWERS) == k + 1 and "сколько стоит курс" in ANSWERS[-1], "@упоминание — как раньше")
-b.set({"by_name": False}); k = len(ANSWERS); msg("Лира, есть ли рассрочка?")
+b.set({"by_name": False}); k = len(ANSWERS); msg("Катя, есть ли рассрочка?")
 ok(len(ANSWERS) == k and b.public()["by_name"] is False, "«Отзываться на имя» выключено — на имя молчит")
 b.set({"by_name": True})
 
@@ -103,8 +103,8 @@ import re  # noqa: E402
 FAKE = """(() => { window.calls = []; window.RA = false;
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
-    const base = () => ({ connected: true, on: true, running: true, bot: "school_bot", persona: "lira", personas: [{ id: "lira", name: "Лира", color: "#9BD4FF", kb: 0 }],
-      groups: true, by_name: true, read_all: window.RA, names: ["Лира"], per_user: 30, per_day: 300, brief: "", welcome: "", kb: [], model: "", log: [],
+    const base = () => ({ connected: true, on: true, running: true, bot: "school_bot", persona: "katya", personas: [{ id: "katya", name: "Катя", color: "#9BD4FF", kb: 0 }],
+      groups: true, by_name: true, read_all: window.RA, names: ["Катя"], per_user: 30, per_day: 300, brief: "", welcome: "", kb: [], model: "", log: [],
       chats: [{ title: "Курс ТРТ", type: "supergroup", can: true }], today: 0, total: 0 });
     core.call = async (c, a) => { calls.push([c, a]);
       if (c === "pbot_get" || c === "pbot_check") return base();
@@ -113,7 +113,7 @@ FAKE = """(() => { window.calls = []; window.RA = false;
       return {}; };
     setTimeout(() => core.emit("hello", {}), 200); };
   ready(); })();"""
-SHOT = os.environ.get("DEWIAR_SHOTS", "")
+SHOT = os.environ.get("KATYA3_SHOTS", "")
 with sync_playwright() as p:
     br = p.chromium.launch(); errors = []
     for skin in ("neusky", "vision"):
@@ -125,12 +125,12 @@ with sync_playwright() as p:
         txt = st.inner_text("#bp-priv") if st.locator("#bp-priv").is_visible() else ""
         ok("только @упоминания" in txt and "/setprivacy" in txt and "Disable" in txt and "добавьте снова" in txt,
            f"{skin}: режим приватности включён — что сделать в @BotFather, по шагам")
-        ok(st.locator("#bp-byname-row").is_visible() and "Лира, подскажи" in st.inner_text("#bp-byname-row"), f"{skin}: «Отзываться на имя» — с именем персонажа")
+        ok(st.locator("#bp-byname-row").is_visible() and "Катя, подскажи" in st.inner_text("#bp-byname-row"), f"{skin}: «Отзываться на имя» — с именем персонажа")
         if SHOT:
             st.locator("#bp-priv").screenshot(path=f"{SHOT}/pbot_priv_{skin}.png")
         st.evaluate("window.RA = true"); st.click("#bp-priv-go"); st.wait_for_timeout(400)
         txt = st.inner_text("#bp-priv")
-        ok("Видит сообщения в группах" in txt and "Лира, …" in txt and "«Курс ТРТ»" in txt and "ok" in st.get_attribute("#bp-priv", "class"),
+        ok("Видит сообщения в группах" in txt and "Катя, …" in txt and "«Курс ТРТ»" in txt and "ok" in st.get_attribute("#bp-priv", "class"),
            f"{skin}: «Проверить снова» — выключен: видит группы, отвечает на имя; группа без вестей — «уберите и добавьте снова»")
         ok(["pbot_check", {}] in st.evaluate("calls") or any(c[0] == "pbot_check" for c in st.evaluate("calls")), f"{skin}: «Проверить снова» спрашивает ядро")
         st.click("#bp-byname-row"); st.wait_for_timeout(300)

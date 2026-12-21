@@ -18,77 +18,77 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson twenty-one — “Websites”.",
-   "tts": "This is Lira's Academy, lesson twenty-one — Websites."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson twenty-one — “Websites”.",
+   "tts": "This is Katya's Academy, lesson twenty-one — Websites."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
-   "sub": "Lira, make a website for my coffee shop!",
-   "tts": "Lira, make a website for my coffee shop!"
+   "who": "katerina",
+   "sub": "Katya, make a website for my coffee shop!",
+   "tts": "Katya, make a website for my coffee shop!"
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
-   "sub": "Done: zerno.dewiar.pro — on the computer and on the phone. And here's the first request!",
+   "who": "katya",
+   "sub": "Done: zerno.katya3.local — on the computer and on the phone. And here's the first request!",
    "tts": "Done: zerno.deviar dot pro — on the computer and on the phone. And here's the first request!"
   },
   {
    "id": "s3a",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "Say: “A coffee shop on Garden Street, breakfasts, table booking” — and in a minute the site is ready.",
    "tts": "Say: A coffee shop on Garden Street, breakfasts, table booking — and in a minute the site is ready."
   },
   {
    "id": "s4a",
    "scene": "redo",
-   "who": "lira",
+   "who": "katya",
    "sub": "Not the right mood? Say: “Redo it in dark colours.” Every version is kept — you can go back any time.",
    "tts": "Not the right mood? Say: Redo it in dark colours. Every version is kept — you can go back any time."
   },
   {
    "id": "s5a",
    "scene": "publish",
-   "who": "lira",
+   "who": "katya",
    "sub": "Tap “Publish” and pick a name — the site is open to everyone. And the QR code goes on the shop window.",
    "tts": "Tap Publish and pick a name — the site is open to everyone. And the QR code goes on the shop window."
   },
   {
    "id": "s6a",
    "scene": "leads",
-   "who": "lira",
+   "who": "katya",
    "sub": "Requests from the form and from my chat on the site go straight to “Clients”.",
    "tts": "Requests from the form and from my chat on the site go straight to Clients."
   },
   {
    "id": "s6b",
    "scene": "leads",
-   "who": "lira",
+   "who": "katya",
    "sub": "And “Analytics” shows how many people came and where from.",
    "tts": "And Analytics shows how many people came and where from."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "In the studio — the “Websites” section. Or just say: “Make a website for my business.”",
    "tts": "In the studio — the Websites section. Or just say: Make a website for my business."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

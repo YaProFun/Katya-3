@@ -4,10 +4,10 @@ supported"}. Раньше это был «пустой ответ»: шесть 
 что делать; обычный ответ не задет."""
 import http.server, json, os, socket, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tempfile  # noqa: E402
-os.environ.setdefault("DEWIAR_STATE_DIR", tempfile.mkdtemp()); os.environ.setdefault("DEWIAR_CONFIG_DIR", tempfile.mkdtemp())
+os.environ.setdefault("KATYA3_STATE_DIR", tempfile.mkdtemp()); os.environ.setdefault("KATYA3_CONFIG_DIR", tempfile.mkdtemp())
 import llm  # noqa: E402
 fails, HITS = [], []
 

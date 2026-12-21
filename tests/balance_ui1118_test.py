@@ -4,7 +4,7 @@
 Ядро: cloud.limits_set, команда cloud_limits; 429 с user_limit/day_limit не повторяется по 15–60 с (до завтра)."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -24,7 +24,7 @@ def fns(src, names):
 
 
 C = {"days_left": 23, "gift": {"amount": 0.25, "left": 0.1, "until": "2026-12-01"}}
-for name, path in (("студия", "ui/studio/dewiar.js"), ("телефон", "android/www-src/app/17-cloud.js")):
+for name, path in (("студия", "ui/studio/katya3.js"), ("телефон", "android/www-src/app/17-cloud.js")):
     src = (ROOT / path).read_text(encoding="utf-8")
     code = fns(src, ["daysWord", "daysLine", "monthGiftLine"])
     js = code + f"\nconst c = {json.dumps(C)};\nconsole.log(JSON.stringify([daysLine(c), monthGiftLine(c), daysLine({{days_left: 400}}), daysLine({{}}), monthGiftLine({{gift: {{amount: 0.25, left: null}}}})]))"
@@ -51,7 +51,7 @@ calls = []
 CL.fetch = lambda url, key, path, timeout=10, body=None: calls.append((path, body)) or {"ok": True, **(body or {})}
 cls = next(v for v in vars(CL).values() if isinstance(v, type) and hasattr(v, "limits_set"))
 c = cls.__new__(cls)
-c.s = type("S", (), {"get": lambda self, *k: {("cloud", "key"): "dw-test", ("cloud", "url"): "https://dewiar.pro/dwrapp/cloud.php?p="}.get(k)})()
+c.s = type("S", (), {"get": lambda self, *k: {("cloud", "key"): "dw-test", ("cloud", "url"): "https://katya3.local/dwrapp/cloud.php?p="}.get(k)})()
 r = c.limits_set("0,5", 10)
 ok(calls == [("/limits", {"day": "0,5", "month": 10})] and r.get("ok"), f"ядро: limits_set → POST /limits: {calls}")
 cb = (ROOT / "core/commands_brain.py").read_text(encoding="utf-8")

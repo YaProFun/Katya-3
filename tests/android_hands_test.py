@@ -5,7 +5,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,7 +22,7 @@ shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)   # �
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 JS = """async (handsOn) => {
-  Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
+  Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
   S.onboarded = true; window.resolveModel = async () => "chat"; window.sleep = (ms) => new Promise(r => setTimeout(r, 5));
   const acts = [];
   let scr = "home";
@@ -93,15 +93,15 @@ with sync_playwright() as p:
     ok("Включить" in card and "Специальные возможности" in card, f"карточка «Управлять приложениями» в настройках: {card[:90]}")
     opened = pg.evaluate("() => { let w = ''; D.openSettings = (x) => { w = x; return true; }; document.querySelector('#hands-go').click(); return w; }")
     ok(opened == "accessibility", "кнопка открывает «Специальные возможности»")
-    # основная сборка без «рук» (Dewiar.apk ставится без предупреждений Android) — карточка ведёт к версии с руками
+    # основная сборка без «рук» (Katya3.apk ставится без предупреждений Android) — карточка ведёт к версии с руками
     # №818 (17.11): ссылка — из описания выпуска (latest.json → hands_apk), а не постоянный адрес, которого может не быть
     pg.evaluate("""() => { D.handsState = () => "none"; window._u = ""; D.openUrl = (x) => { window._u = x; return true; };
-        window.http = async () => ({ body: JSON.stringify({ android: { hands_apk: "Dewiar-0.9.52-hands.apk" } }) });
+        window.http = async () => ({ body: JSON.stringify({ android: { hands_apk: "YaPro Katya_3 Осмысление-0.9.52-hands.apk" } }) });
         renderSettings(); const b = document.querySelector('#hands-dl'); if (b) b.click(); }""")
     pg.wait_for_timeout(300)
     url = pg.evaluate("window._u")
     card2 = pg.evaluate("() => { const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }")
-    ok(url.endswith("/dwrapp/Dewiar-0.9.52-hands.apk") and "расширенная версия" in card2, f"в основной сборке — «Скачать версию с «руками»» из описания выпуска: {url}")
+    ok(url.endswith("/dwrapp/YaPro Katya_3 Осмысление-0.9.52-hands.apk") and "расширенная версия" in card2, f"в основной сборке — «Скачать версию с «руками»» из описания выпуска: {url}")
     pg.evaluate("""() => { window._u = ""; window.http = async () => ({ body: "{}" }); document.querySelector('#hands-dl').click(); }""")
     pg.wait_for_timeout(300)
     ok(pg.evaluate("window._u").endswith("/dwrapp/download"), "файла с руками ещё нет (короткий адрес, 1.0.49) — страница «Скачать», а не мёртвая ссылка")

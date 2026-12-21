@@ -1,4 +1,4 @@
-"""№561 (05.11, веб-версия 0.9.26 на Mac, голос Safari): «при озвучивании ответов Лиры происходит чтение кавычек в
+"""№561 (05.11, веб-версия 0.9.26 на Mac, голос Safari): «при озвучивании ответов Кати происходит чтение кавычек в
 названиях задачи — это слышится отвратительно. Спецсимволы (кавычки, восклицательный знак, тире…) не нужно озвучивать».
 Голос устройства получал текст с «», разметкой и «!!!» как есть. Теперь перед любым голосом — speech_clean
 (core/speechnorm.py) и clean (ui/assets/speechnorm.js, телефон и веб; в веб-мосте — последний рубеж перед speechSynthesis):
@@ -6,7 +6,7 @@
 «12 - 10 = 2», «XIX–XX вв.» — по-прежнему словами. Обе реализации сверяются на одних фразах."""
 import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from speechnorm import speech_clean, speech_norm  # noqa: E402
 fails = []
@@ -26,7 +26,7 @@ EXPECT = {
     "Что?! Правда?..": "Что? Правда?",
     'Он сказал: "Привет" — и ушёл.': "Он сказал: Привет, и ушёл.",
     "Он сказал: „Привет“ и “пока”": "Он сказал: Привет и пока",
-    "Смотри [сайт](https://dewiar.pro) и `код`": "Смотри сайт и код",
+    "Смотри [сайт](https://katya3.local) и `код`": "Смотри сайт и код",
     "— Привет! — сказала она.": "Привет! сказала она.",
     "Итог: (см. выше).": "Итог: см. выше.",
     "> Цитата\n> вторая строка": "Цитата. вторая строка",
@@ -62,7 +62,7 @@ else:
     js = tmp / "t.js"
     js.write_text("global.window = {};\n" + (ROOT / "ui/assets/speechnorm.js").read_text(encoding="utf-8")
                   + "\nconst P = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));\n"
-                  + "console.log(JSON.stringify(P.map(t => [window.DewiarSpeech.clean(t), window.DewiarSpeech.norm(t, false), window.DewiarSpeech.norm(t, true)])));\n",
+                  + "console.log(JSON.stringify(P.map(t => [window.Katya3Speech.clean(t), window.Katya3Speech.norm(t, false), window.Katya3Speech.norm(t, true)])));\n",
                   encoding="utf-8")
     cases = list(EXPECT) + KEEP + ["Ура!!! Правда?!", "XIX–XX вв.", "Код: ```print(1)``` готово", "Встреча (в 18:00) — «Сбер»"]
     (tmp / "p.json").write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
@@ -74,7 +74,7 @@ else:
     ok(not bad, f"телефон и компьютер чистят одинаково: {len(cases) - len(bad)} из {len(cases)}")
 
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("window.DewiarSpeech.clean(t.replace(EMOJI" in app, "телефон: speechText — через clean (голос устройства и сервера)")
+ok("window.Katya3Speech.clean(t.replace(EMOJI" in app, "телефон: speechText — через clean (голос устройства и сервера)")
 wb = (ROOT / "android/web/webbridge.js").read_text(encoding="utf-8")
 ok(re.search(r"function sayLocal\(id, text[^)]*\) \{\n\s*text = forVoice\(text\);", wb) is not None, "веб: перед speechSynthesis — clean, что бы ни пришло")
 tts = (ROOT / "core/tts.py").read_text(encoding="utf-8")

@@ -1,10 +1,10 @@
-"""№634 (телефон 0.9.26, 09.11): «в тёмном помещении сканер QR запущен, но нет кнопки включить фонарик — или пусть Лира
+"""№634 (телефон 0.9.26, 09.11): «в тёмном помещении сканер QR запущен, но нет кнопки включить фонарик — или пусть Катя
 сама включает фонарик». Теперь у сканера (ui/assets/codes.js — общий для телефона и компьютера) кнопка фонарика, если камера
 его умеет; в темноте (~1,5 с) фонарик включается сам; закрыли сканер — камера и фонарик выключены."""
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -33,14 +33,14 @@ with sync_playwright() as p:
         pg.set_content("<html><body></body></html>")
         pg.add_script_tag(path=str(ROOT / "ui/assets/vendor/zxing.min.js")); pg.add_script_tag(path=str(ROOT / "ui/assets/codes.js"))
         pg.evaluate(FAKE, case)
-        pg.evaluate("() => { window._close = DewiarCodes.scan({ onResult: () => {}, onError: (m) => { window._err = m; } }); }")
+        pg.evaluate("() => { window._close = Katya3Codes.scan({ onResult: () => {}, onError: (m) => { window._err = m; } }); }")
         pg.wait_for_timeout(2600)
         r = pg.evaluate("() => { const t = document.querySelector('.dwq .tl'); return { shown: !!t && !t.hidden, on: !!t && t.classList.contains('on'), torch: _torch.slice() }; }")
         name = ("фонарик есть" if case["torch"] else "фонарика нет") + (", темно" if case["dark"] else ", светло")
         if case["torch"] and case["dark"]:
             ok(r["shown"] and r["on"] and r["torch"] == [True], f"{name}: кнопка есть, фонарик включился сам: {r}")
-            if os.environ.get("DEWIAR_SHOTS"):
-                pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "scan-torch634.png"))
+            if os.environ.get("KATYA3_SHOTS"):
+                pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "scan-torch634.png"))
             pg.click(".dwq .tl"); pg.wait_for_timeout(200)
             r2 = pg.evaluate("() => [document.querySelector('.dwq .tl').classList.contains('on'), _torch.slice()]")
             ok(r2 == [False, [True, False]], f"{name}: нажали — выключился и сам больше не включается: {r2}")

@@ -1,13 +1,13 @@
 """№560 (ПК 0.84.2, 05.11): «можно добавить кнопку стоп, чтобы не говорить, когда работаешь без микрофона». В виджете
 писало «Модель отвечает долго — 68 с. «Стоп» — прервать», а нажать было нечего — «стоп» работал только голосом.
-Теперь, пока Лира думает или говорит, в строке состояния виджета — кнопка «■ Стоп» (то же, что голосом: ядро «stop»),
+Теперь, пока Катя думает или говорит, в строке состояния виджета — кнопка «■ Стоп» (то же, что голосом: ядро «stop»),
 в подсказке «отвечает долго» — тоже кнопка, Esc в виджете — то же самое. На телефоне и в веб-версии — «Стоп» рядом
 с «Думаю/Говорю»: замолкает, не включая микрофон; Esc на клавиатуре — тоже."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ def ok(c, m):
 CORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
   window._calls = []; core.call = async (c, a) => { _calls.push(c); return {}; };
-  setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "SKIN" }, llm: { active: "m" }, features: {} }, status: {}, persona: "lira", personas: [{ id: "lira", name: "Лира" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
+  setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "SKIN" }, llm: { active: "m" }, features: {} }, status: {}, persona: "katya", personas: [{ id: "katya", name: "Катя" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
 errs = []
 vis = "() => getComputedStyle(document.getElementById('stopb')).display !== 'none'"
 with sync_playwright() as p:

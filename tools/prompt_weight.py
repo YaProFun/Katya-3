@@ -36,15 +36,15 @@ def full_prompt(extra=None):
     mock = subprocess.Popen([sys.executable, str(ROOT / "tests/mock_llm.py"), str(llm)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     cfg = tmp / "cfg"
     cfg.mkdir()
-    st = {"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"}, "stt": {"engine": "vosk"},
+    st = {"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"}, "stt": {"engine": "vosk"},
           "tts": {"engine": "off"}, "updates": {"auto_check": False},
           "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{llm}/v1", "model": "mock"}}}}
     for k, v in (extra or {}).items():
         sec, key = k.split(".", 1)
         st.setdefault(sec, {})[key] = v
     (cfg / "settings.json").write_text(json.dumps(st), encoding="utf-8")
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(port), DEWIAR_ASSUME_AEC="1",
-               DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_UPDATE_URL="http://127.0.0.1:9/none.json")
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(port), KATYA3_ASSUME_AEC="1",
+               KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_UPDATE_URL="http://127.0.0.1:9/none.json")
     core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"],
                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

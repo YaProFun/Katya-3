@@ -4,7 +4,7 @@
 («unclear»), а не возврат задачи на доработку. Пункты без цитат («нет функции …») и задачи без diff — как раньше."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import quality_task as QT  # noqa: E402
 fails = []

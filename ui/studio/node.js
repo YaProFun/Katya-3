@@ -1,5 +1,5 @@
-/* Студия → «Нода Лиры» (0.87, владелец 11.11: «децентрализация спрятана далеко — нужен простой отдельный раздел»).
-   Разметка — ui/settings.html #p-node, оформление — studio/node.css, ядро — core/liranode.py (команды lnode_info, lnode_check,
+/* Студия → «Нода Кати» (0.87, владелец 11.11: «децентрализация спрятана далеко — нужен простой отдельный раздел»).
+   Разметка — ui/settings.html #p-node, оформление — studio/node.css, ядро — core/katyanode.py (команды lnode_info, lnode_check,
    lnode_join, lnode_set, lnode_stop, lnode_leave; событие lnode — состояние потока ноды).
    Сверху — «сердце» ноды (кольца сети, в центре — этот компьютер: светится, когда работает), состояние словами, одна кнопка
    и сколько заработано сегодня; ниже — «Подходит ли мой компьютер», «Как работать», счёт ноды с сайта и честный журнал. */
@@ -17,12 +17,12 @@ function ndSeg(id, v) { $$(`#${id} button`).forEach(b => { const on = b.dataset.
 function ndState(d) {
   const st = (d.status || {}).state || "off", why = (d.status || {}).why || "", site = ((d.site || {}).node) || {};
   if (!d.joined) return ["none", "Пока не нода", ND.check && ND.check.ok ? "Компьютер подходит — выберите, когда работать, и нажмите «Стать нодой»." : "Проверьте компьютер — и одной кнопкой станьте нодой."];
-  if (!d.on) return ["off", "Выключена", "Вопросы сети отвечают серверы Dewiar. Включить — кнопкой ниже."];
-  if (site.state === "wait" || /допуск/.test(why)) return ["wait", "Ждёт допуска", "Владелец Dewiar проверяет новые ноды: контрольные вопросы уже идут. Обычно — в течение дня."];
+  if (!d.on) return ["off", "Выключена", "Вопросы сети отвечают серверы YaPro Katya_3 Осмысление. Включить — кнопкой ниже."];
+  if (site.state === "wait" || /допуск/.test(why)) return ["wait", "Ждёт допуска", "Владелец YaPro Katya_3 Осмысление проверяет новые ноды: контрольные вопросы уже идут. Обычно — в течение дня."];
   if (st === "work") return ["work", "Отвечает", "Сейчас ваша модель отвечает на общий вопрос."];
   if (st === "ready") return ["work", "Работает", "На связи и ждёт вопроса. Вопросов в сети то больше, то меньше — это нормально."];
   if (st === "wait") return ["wait", "Пауза", why ? why[0].toUpperCase() + why.slice(1) + "." : "Ждёт подходящего момента."];
-  if (st === "error") return ["err", "Не на связи", why || "нет связи с dewiar.pro"];
+  if (st === "error") return ["err", "Не на связи", why || "нет связи с katya3.pro"];
   return ["wait", "Запускается", "Проверяю подпись правил сети и условия."];
 }
 
@@ -34,7 +34,7 @@ function ndRender() {
   const go = $("#nd-go"), hint = $("#nd-go-hint");
   const canJoin = !!(ND.check && ND.check.ok && ND.model);
   if (!d.joined) { go.textContent = "Стать нодой"; go.disabled = ND.busy || !canJoin; hint.textContent = canJoin ? "ничего не начнётся без этой кнопки" : ND.check ? "компьютер пока не подходит — см. проверку ниже" : "сначала — «Проверить компьютер»"; }
-  else if (d.on) { go.textContent = "Выключить"; go.disabled = ND.busy; hint.textContent = "сразу — вопросы ответят серверы Dewiar"; }
+  else if (d.on) { go.textContent = "Выключить"; go.disabled = ND.busy; hint.textContent = "сразу — вопросы ответят серверы YaPro Katya_3 Осмысление"; }
   else { go.textContent = "Включить"; go.disabled = ND.busy; hint.textContent = "условия и паузы — как вы выбрали"; }
   go.classList.toggle("primary", !go.disabled && (!d.joined || !d.on));     // неактивная — без заливки: читается в любой теме
   // заработок
@@ -64,7 +64,7 @@ function ndRender() {
       kv.push(["На сайте", sn.state_text]);
     } else if (site.error) kv.push(["Сайт", site.error]);
     kv.push(["Модель", d.model || "—"]);
-    kv.push(["Доля ноде", site.share != null ? `${ndPct(site.share)} от того, что списали со спрашивающего за ваш ответ` : "владелец Dewiar ещё не задал — пока без начислений"]);
+    kv.push(["Доля ноде", site.share != null ? `${ndPct(site.share)} от того, что списали со спрашивающего за ваш ответ` : "владелец YaPro Katya_3 Осмысление ещё не задал — пока без начислений"]);
     $("#nd-kv").innerHTML = kv.map(([k, v]) => `<span>${escH(k)}</span><b>${escH(v)}</b>`).join("");
     $("#nd-kv-note").textContent = "Сегодняшние талеры — примерно: точно сайт посчитает завтра, за прошедшие сутки.";
     $("#nd-site-st").textContent = sn ? (sn.state === "on" ? "в сети" : sn.state === "wait" ? "ждёт допуска" : sn.state_text) : "—";
@@ -75,11 +75,11 @@ function ndRender() {
   }
   // правила начисления — как подписаны
   const r = d.rules || {}, pay = r.pay || {};
-  $("#nd-fp").textContent = r.fp ? ` (отпечаток ${r.fp} — сверьте с объявлением Dewiar)` : "";
+  $("#nd-fp").textContent = r.fp ? ` (отпечаток ${r.fp} — сверьте с объявлением YaPro Katya_3 Осмысление)` : "";
   if (pay.coin) {
     $("#nd-pay-body").innerHTML = `<ul>${[`Считается: ${pay.what}.`, `Сколько: ${pay.formula}` + (pay.share != null ? `; доля сейчас — ${ndPct(pay.share)} (не больше ${ndPct(pay.share_max || 0.7)}).` : "; доля пока не задана — начислений нет."),
-      `Когда: ${pay.when}; куда — ${pay.to}.`, pay.withdraw ? "" : "Вывода в деньги нет: талеры тратятся внутри Dewiar.", pay.own_questions === false ? "Свои вопросы на свою ноду не попадают." : ""]
-      .filter(Boolean).map(x => `<li>${escH(x)}</li>`).join("")}</ul><p class="hint" style="margin:6px 0 0">Эти правила подписаны ключом Dewiar — программа приняла их, только проверив подпись.</p>`;
+      `Когда: ${pay.when}; куда — ${pay.to}.`, pay.withdraw ? "" : "Вывода в деньги нет: талеры тратятся внутри YaPro Katya_3 Осмысление.", pay.own_questions === false ? "Свои вопросы на свою ноду не попадают." : ""]
+      .filter(Boolean).map(x => `<li>${escH(x)}</li>`).join("")}</ul><p class="hint" style="margin:6px 0 0">Эти правила подписаны ключом YaPro Katya_3 Осмысление — программа приняла их, только проверив подпись.</p>`;
   } else if (r.error) $("#nd-pay-body").textContent = r.error;
   // точка в меню — нода работает
   const dot = $("#node-dot"); if (dot) dot.classList.toggle("on", !!(d.joined && d.on && cls === "work"));
@@ -135,8 +135,8 @@ $("#nd-go").onclick = async () => {
   try {
     if (!d.joined) {
       await core.call("lnode_join", { base: ND.model.base, model: ND.model.model, when: ND.when, share: ND.share });
-      res.className = "res ok"; res.textContent = "Готово: вы — нода. Сначала владелец Dewiar допустит её, потом пойдут вопросы.";
-    } else if (d.on) { await core.call("lnode_stop"); res.className = "res ok"; res.textContent = "Выключена. Вопросы отвечают серверы Dewiar."; }
+      res.className = "res ok"; res.textContent = "Готово: вы — нода. Сначала владелец YaPro Katya_3 Осмысление допустит её, потом пойдут вопросы.";
+    } else if (d.on) { await core.call("lnode_stop"); res.className = "res ok"; res.textContent = "Выключена. Вопросы отвечают серверы YaPro Katya_3 Осмысление."; }
     else { await core.call("lnode_set", { on: true }); res.className = "res ok"; res.textContent = "Включена."; }
   } catch (e) { res.className = "res bad"; res.textContent = e.message; }
   ND.busy = false;
@@ -158,7 +158,7 @@ $("#nd-inv").onclick = async (ev) => {
   } catch (e) { $("#nd-res").className = "res bad"; $("#nd-res").textContent = e.message; }
   b.disabled = false;
 };
-/* Серверы-ноды человека (с сайта, как в «Dewiar.pro» → «Сеть Лиры») — там же, где команда для них (15.11: «как сервер
+/* Серверы-ноды человека (с сайта, как в «YaPro Katya_3 Осмысление.pro» → «Сеть Кати») — там же, где команда для них (15.11: «как сервер
    с видеокартами сделать нодой — не понял порядок»): поставил — видно здесь, ждёт допуска или работает. */
 async function ndServers() {
   const box = $("#nd-srv-list"); if (!box) return;

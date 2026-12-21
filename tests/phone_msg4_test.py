@@ -1,4 +1,4 @@
-"""Идея №4 (план улучшений 19.11, п. 5: «Лира пишет в Telegram и MAX от вашего имени — с подтверждением каждого
+"""Идея №4 (план улучшений 19.11, п. 5: «Катя пишет в Telegram и MAX от вашего имени — с подтверждением каждого
 сообщения»). Раньше «напиши Ане в телеграм: …» открывало Telegram с текстом, а получателя человек искал сам. Теперь —
 чат именно с этим человеком (номер из контактов: tg://resolve?phone=…&text=…, WhatsApp — wa.me), текст уже в поле;
 «Отправить» нажимает человек. Несколько похожих в контактах — спросить; MAX, Viber, VK и веб-версия — как раньше."""
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

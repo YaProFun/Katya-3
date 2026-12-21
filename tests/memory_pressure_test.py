@@ -1,5 +1,5 @@
 """Нехватка памяти прямо сейчас: компьютер мощный, но память заняли другие программы (браузер, Java, базы) — система
-уходит в подкачку, окна открываются чёрными, голос запаздывает. Dewiar замечает это сам (две проверки подряд), один раз
+уходит в подкачку, окна открываются чёрными, голос запаздывает. YaPro Katya_3 Осмысление замечает это сам (две проверки подряд), один раз
 объясняет, кто занимает память и что сделать, и показывает это в студии. Без настоящей нехватки: замер подменяется."""
 import os
 import subprocess
@@ -7,7 +7,7 @@ import sys
 import threading
 import time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,24 +26,24 @@ ok(not D._judge(10, 0.4, 20, None)["tight"], "свободно мало, но п
 ok(not D._judge(16, 6.0, 80, None)["tight"], "памяти много — не тесно, даже если подкачка занята")
 ok(D._judge(16, 6.0, None, 25.0)["tight"], "программы ждут память (PSI 25 %) — тесно")
 ok(not D._judge(0, 0, None, None)["tight"], "не узнать — не тревожим")
-os.environ["DEWIAR_FAKE_PRESSURE"] = "0.4,10,92"
+os.environ["KATYA3_FAKE_PRESSURE"] = "0.4,10,92"
 p = D.pressure()
 ok(p["tight"] and p["free"] == 0.4 and p["swap"] == 92, f"замер: {p}")
 t = D.pressure_text(p, [("Chrome", 2.1), ("Java", 1.8), ("Milvus", 1.2)])
 ok("Свободно 0,4 ГБ памяти из 10" in t and "подкачка заполнена на 92%" in t and "Chrome (2,1 ГБ), Java (1,8 ГБ), Milvus (1,2 ГБ)" in t
    and "лёгкий режим" in t, f"совет: {t}")
 ok("лёгкий режим" not in D.pressure_text(p, [], light=True), "лёгкий режим уже включён — его не советуем")
-del os.environ["DEWIAR_FAKE_PRESSURE"]
+del os.environ["KATYA3_FAKE_PRESSURE"]
 real = D.pressure()
 ok(real["total"] > 0 and "tight" in real, f"настоящий замер этого компьютера: {real}")
 
-# кто занимает: сам Dewiar называется по имени, мелочь не показывается
+# кто занимает: сам YaPro Katya_3 Осмысление называется по имени, мелочь не показывается
 hog = subprocess.Popen([sys.executable, "-c", "import time; x = bytearray(450 * 2**20); x[::4096] = b'1' * len(x[::4096]); time.sleep(20)",
-                        "dewiar-memory-test"])
+                        "katya3-memory-test"])
 time.sleep(2.5)
 top = D.top_memory(8)
 hog.kill()
-ok(any(k == "Dewiar" and v >= 0.4 for k, v in top), f"процесс Dewiar назван по имени: {top}")
+ok(any(k == "YaPro Katya_3 Осмысление" and v >= 0.4 for k, v in top), f"процесс YaPro Katya_3 Осмысление назван по имени: {top}")
 ok(all(v >= 0.3 for _, v in top), "мелкие программы (меньше 0,3 ГБ) не перечисляются")
 ok(D._nice("chrome.exe") == "Chrome" and D._nice("java") == "Java" and D._nice("Isolated Web Co") == "Firefox", "понятные названия программ")
 
@@ -65,7 +65,7 @@ class S:
 
 
 def run(warn=True, fake="0.4,10,92", seconds=1.2, auto=None, then=None):
-    os.environ.update(DEWIAR_FAKE_PRESSURE=fake, DEWIAR_MEM_WAIT="0.05", DEWIAR_MEM_EVERY="0.03" if then else "0.1")
+    os.environ.update(KATYA3_FAKE_PRESSURE=fake, KATYA3_MEM_WAIT="0.05", KATYA3_MEM_EVERY="0.03" if then else "0.1")
     eng = E.Engine.__new__(E.Engine)
     eng.s = S(warn, auto)
     eng.stopping = threading.Event()
@@ -81,7 +81,7 @@ def run(warn=True, fake="0.4,10,92", seconds=1.2, auto=None, then=None):
     eng.set_light = set_light
     eng.emit = lambda kind, **k: eng.statuses.append(dict(k.get("status") or {})) if kind == "status" else None
     if then:
-        threading.Timer(seconds * 0.4, lambda: os.environ.update(DEWIAR_FAKE_PRESSURE=then)).start()
+        threading.Timer(seconds * 0.4, lambda: os.environ.update(KATYA3_FAKE_PRESSURE=then)).start()
     th = threading.Thread(target=eng._memory_watch, daemon=True)
     th.start()
     time.sleep(seconds)
@@ -108,26 +108,26 @@ ok(not run(fake="6,16,10").pushed, "памяти хватает — молчит
 # опасно (ещё чуть-чуть — и рабочий стол замрёт): разгружаемся с первой же проверки, не ждём вторую
 ok(D._judge(10, 0.3, 95, None)["critical"] and D._judge(16, 5, 10, None, 45.0)["critical"]
    and not D._judge(16, 5, 10, None, 15.0)["critical"], "опасно: памяти почти нет или программы ждут её 40 % времени")
-os.environ["DEWIAR_FAKE_PRESSURE"] = "0.3,10,95"
-os.environ["DEWIAR_MEM_EVERY"] = "30"
+os.environ["KATYA3_FAKE_PRESSURE"] = "0.3,10,95"
+os.environ["KATYA3_MEM_EVERY"] = "30"
 e4 = E.Engine.__new__(E.Engine)
 e4.s, e4.stopping, e4.pushed, e4.lights, e4.statuses, e4.status, e4.light = S(), threading.Event(), [], [], [], {}, False
 e4._push_quiet = lambda title, text: e4.pushed.append((title, text))
 e4.device_status = lambda: {"light": e4.light, "advice": ""}
 e4.set_light = lambda on: (e4.lights.append(on), ["голос — лёгкий Piper"])[1]
 e4.emit = lambda kind, **k: None
-os.environ["DEWIAR_MEM_WAIT"] = "0.05"
+os.environ["KATYA3_MEM_WAIT"] = "0.05"
 th = threading.Thread(target=e4._memory_watch, daemon=True)
 th.start()
 time.sleep(1.0)
 e4.stopping.set()
 th.join(2)
 ok(e4.lights == [True] and len(e4.pushed) == 1, f"опасно — лёгкий режим с первой проверки: {e4.lights}")
-ok(isinstance(e4.mem.get("dewiar"), dict) and e4.mem["dewiar"]["core"] > 0, f"сколько занимает сам Dewiar: {e4.mem.get('dewiar')}")
-for k in ("DEWIAR_FAKE_PRESSURE", "DEWIAR_MEM_WAIT", "DEWIAR_MEM_EVERY"):
+ok(isinstance(e4.mem.get("katya3"), dict) and e4.mem["katya3"]["core"] > 0, f"сколько занимает сам YaPro Katya_3 Осмысление: {e4.mem.get('katya3')}")
+for k in ("KATYA3_FAKE_PRESSURE", "KATYA3_MEM_WAIT", "KATYA3_MEM_EVERY"):
     os.environ.pop(k, None)
 
-# «Java 1,7 ГБ — это наш Dewiar?» (11.10) — нет: Dewiar на Python и так и называется; Java — по командной строке, какая именно
+# «Java 1,7 ГБ — это наш YaPro Katya_3 Осмысление?» (11.10) — нет: YaPro Katya_3 Осмысление на Python и так и называется; Java — по командной строке, какая именно
 got = [D.java_name(c) for c in (b"/usr/lib/jvm/bin/java\0-cp\0/home/u/.gradle/wrapper/gradle-launcher-8.5.jar\0org.gradle.launcher.daemon.bootstrap.GradleDaemon\0",
                                 b"/opt/idea-IC/jbr/bin/java\0com.intellij.idea.Main\0", b"java\0-jar\0/opt/x/server.jar\0", b"java\0Main\0")]
 ok(got == ["Java (сборка Gradle)", "Java (IntelliJ IDEA)", "Java (server.jar)", "Java"], f"Java в совете — с именем программы: {got}")

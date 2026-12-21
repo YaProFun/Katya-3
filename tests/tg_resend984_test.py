@@ -1,11 +1,11 @@
-"""№984 (23.11): «связь с ботом пропала… Лира ответила в виджет, но не в бот Telegram». Telegram с компьютера то доступен,
+"""№984 (23.11): «связь с ботом пропала… Катя ответила в виджет, но не в бот Telegram». Telegram с компьютера то доступен,
 то нет («WinError 10060», «Failed to connect to api.telegram.org»), и ответ пропадал. Теперь сеть не пустила — ответ
 уходит повторно (20 с, минута, три минуты) в фоне; ошибка привязки — как раньше, без повторов."""
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

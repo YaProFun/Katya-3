@@ -1,19 +1,19 @@
 """Запись «какие файлы проекта трогает проверка» (15.11, владелец: «выпуски стали очень долгими» — карта для выбора
 проверок по изменению, tools/test_impact.py).
 
-Подключается только при прогоне с записью: run_quick.sh кладёт эту папку в PYTHONPATH и задаёт DEWIAR_TRACE_FILE (куда
-писать) и DEWIAR_TRACE_ROOT (корень проекта). Тогда каждый процесс Python этой проверки — и она сама, и ядро, и всё,
+Подключается только при прогоне с записью: run_quick.sh кладёт эту папку в PYTHONPATH и задаёт KATYA3_TRACE_FILE (куда
+писать) и KATYA3_TRACE_ROOT (корень проекта). Тогда каждый процесс Python этой проверки — и она сама, и ядро, и всё,
 что она запустит, — дописывает в файл пути открытых файлов проекта (чтение, импорт модулей) и просмотренных папок
 («dir:ui/studio»). Без этих переменных ничего не делает. В конце передаёт управление прежнему sitecustomize, если он есть."""
 import os
 import sys
 
-_FILE = os.environ.get("DEWIAR_TRACE_FILE")
-_ROOT = os.environ.get("DEWIAR_TRACE_ROOT")
+_FILE = os.environ.get("KATYA3_TRACE_FILE")
+_ROOT = os.environ.get("KATYA3_TRACE_ROOT")
 # вторая копия записи в том же процессе (проверка записи запускает её внутри прогона с записью: две папки tests/trace в
 # PYTHONPATH) — ничего не ставит и никого не зовёт: иначе копии бесконечно вызывали бы друг друга как «прежний sitecustomize»
-_AGAIN = bool(getattr(sys, "_dewiar_trace", False))
-sys._dewiar_trace = True
+_AGAIN = bool(getattr(sys, "_katya3_trace", False))
+sys._katya3_trace = True
 
 if _FILE and _ROOT and not _AGAIN:
     _root = os.path.realpath(_ROOT) + os.sep
@@ -83,7 +83,7 @@ if _FILE and _ROOT and not _AGAIN:
         _tool = None
         for _id in (_mon.COVERAGE_ID, _mon.PROFILER_ID, 4):
             try:
-                _mon.use_tool_id(_id, "dewiar-trace")
+                _mon.use_tool_id(_id, "katya3-trace")
                 _tool = _id
                 break
             except ValueError:
@@ -338,7 +338,7 @@ for _d in ([] if _AGAIN else sys.path):
         _p = os.path.join(_d or os.getcwd(), "sitecustomize.py")
         if os.path.abspath(_d or os.getcwd()) != _here and os.path.isfile(_p):
             with open(_p, encoding="utf-8") as _fh:
-                if "_dewiar_trace" in (_src := _fh.read()):
+                if "_katya3_trace" in (_src := _fh.read()):
                     continue                        # такая же запись из другой папки — уже стоим мы
                 exec(compile(_src, _p, "exec"), {"__file__": _p, "__name__": "sitecustomize", "__builtins__": __builtins__})
             break

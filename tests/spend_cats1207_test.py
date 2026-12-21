@@ -1,6 +1,6 @@
 """«Платежи» → «Траты» и телефон «Мой день» → «Деньги» (1.1.52, владелец 07.12: «„Еда“ должна соотноситься с продуктами…
 основные разделы — красивые иконки, сумма и процент… удобно на малом экране»):
-— категория для показа одна на компьютере и телефоне: core/money.show_category и ui/assets/spend.js (DewiarSpend.show)
+— категория для показа одна на компьютере и телефоне: core/money.show_category и ui/assets/spend.js (Katya3Spend.show)
   дают одно и то же на одинаковых входах;
 — студия: вкладки «Траты» (первая) и «Обязательные», период день/неделя/месяц, плитки с долей, нажатие — траты категории,
   в «Обязательных» — карточка «Траты за месяц»;
@@ -8,7 +8,7 @@
 import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails, errs = [], []
 
@@ -33,9 +33,9 @@ with sync_playwright() as p:
     # общий модуль — те же категории, что ядро
     pg = b.new_page(); pg.set_content("<script>" + (ROOT / "android/assets/www/moneyparse.js").read_text(encoding="utf-8") + "</script><script>"
                    + (ROOT / "ui/assets/spend.js").read_text(encoding="utf-8") + "</script>")   # как на телефоне: с общим разбором (1.1.54)
-    js = pg.evaluate("(cs) => cs.map(([c, n]) => DewiarSpend.show(c, n))", CASES)
+    js = pg.evaluate("(cs) => cs.map(([c, n]) => Katya3Spend.show(c, n))", CASES)
     ok(js == py, f"телефон и студия считают категории как ядро: {[(c, a, b_) for (c, _), a, b_ in zip(CASES, py, js) if a != b_]}")
-    ok(pg.evaluate("DewiarSpend.icon('Такси').includes('<svg') && DewiarSpend.hue('Продукты') === 1"), "значок по смыслу своей категории, цвет — постоянный")
+    ok(pg.evaluate("Katya3Spend.icon('Такси').includes('<svg') && Katya3Spend.hue('Продукты') === 1"), "значок по смыслу своей категории, цвет — постоянный")
     pg.close()
     # студия
     FAKE = """(() => { const ITEMS = %s;

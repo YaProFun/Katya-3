@@ -1,10 +1,10 @@
 """«Чат для сайта» в программе владельца (0.69; запрос бизнеса 29.10: «виджет на сайт и ссылка, переписка с лидами — в CRM»;
-владелец: «ответы с сайта Девиар»). Отвечает сервер dewiar.pro (cloud.php: /sc/ask) — компьютер владельца может быть
+владелец: «ответы с сайта Девиар»). Отвечает сервер katya3.local (cloud.php: /sc/ask) — компьютер владельца может быть
 выключен. Здесь — настройка и заявки:
 
   • «Опубликовать» — персонаж (имя, характер, портрет 128 px), заголовок, приветствие, «О чём», знания (что вписано вручную
     + по желанию текст документов из папок персонажа, всего до 60 тыс. знаков) уходят на сервер (/sitechat/save); в ответ —
-    ссылка и строка для сайта. Нужен вход аккаунтом dewiar.pro или ключ Dewiar — с него и платится.
+    ссылка и строка для сайта. Нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — с него и платится.
   • Заявки посетителей («Оставить контакт») раз в 2 минуты забираются (/sitechat/leads) и становятся клиентами в «Клиентах»
     (есть такой по телефону или почте — запись в его историю) с разговором; уведомление владельцу; CRM — как у любого нового
     клиента (crm.py: «новых — сразу»), у знакомого — новые записи комментарием.
@@ -13,7 +13,7 @@
 что ответил сервер (ссылка, счётчики) — в памяти (remote).
 
 Свой консультант для каждого сайта (14.11, владелец: «для каждого сайта свой консультант — просто логично»): настройки
-сайта — settings["sitechat"]["sites"][<имя сайта на dewiar.pro>] (новый — копия общих, выключен), на сервере — свой чат
+сайта — settings["sitechat"]["sites"][<имя сайта на katya3.local>] (новый — копия общих, выключен), на сервере — свой чат
 с site; сайт без своего показывает общий. Заявки забираются одним запросом со всех чатов, у заявки — сайт."""
 
 import base64
@@ -25,7 +25,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-log = logging.getLogger("dewiar.sitechat")
+log = logging.getLogger("katya3.sitechat")
 KB_MAX = 60000
 DOCS_MAX = 3_000_000       # документы папок персонажа целиком — сервер ищет по ним (sitechat_kb.php, 19.11: «12 книг»)
 DEF = {"persona": "", "title": "", "greeting": "", "brief": "", "kb": "", "folders": False, "ask_contact": True,
@@ -40,7 +40,7 @@ class SiteChatError(Exception):
 
 
 def readable(hex_color, min_ratio=4.5):
-    """Цвет персонажа для чата на чужом сайте: на нём белый текст (свои сообщения, кнопки) — светлые цвета (у Лиры —
+    """Цвет персонажа для чата на чужом сайте: на нём белый текст (свои сообщения, кнопки) — светлые цвета (у Кати —
     #9BD4FF) темнеем, пока белый на нём не станет читаться (контраст ≥ 4,5)."""
     def lum(c):
         def ch(v):
@@ -91,7 +91,7 @@ class SiteChat:
         return bool(self.cfg().get("on")) or any((v or {}).get("on") for v in (self._raw().get("sites") or {}).values())
 
     def site_names(self):
-        """Опубликованные сайты на dewiar.pro — для выбора «Для какого сайта»."""
+        """Опубликованные сайты на katya3.local — для выбора «Для какого сайта»."""
         S = getattr(self.host, "sites", None)
         out = []
         try:
@@ -132,7 +132,7 @@ class SiteChat:
         st = getattr(C, "st", None)
         if not isinstance(st, dict):
             return self.recent[-n:][::-1], len(self.recent)
-        want = f"{site}.dewiar.pro" if site else ""
+        want = f"{site}.katya3.local" if site else ""
         out = []
         for cid, c in list((st.get("clients") or {}).items()):
             for e in c.get("log") or []:
@@ -161,7 +161,7 @@ class SiteChat:
     def _fetch(self, path, body=None):
         from cloud import CloudError, fetch
         if not self._key():
-            raise SiteChatError("нужен вход аккаунтом dewiar.pro или ключ Dewiar — студия → «Мозг»")
+            raise SiteChatError("нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — студия → «Мозг»")
         try:
             return fetch(self.host.cloud.url, self._key(), path, timeout=180 if (body or {}).get("docs") else 25, body=body)   # книги целиком — сервер режет их не сразу
         except CloudError as e:
@@ -266,7 +266,7 @@ class SiteChat:
             r = self._fetch("/sitechat/save", body)
             self.fit = dict(self.fit or {}, old=True)
         if site and not r.get("per_site"):
-            raise SiteChatError("сервер Dewiar ещё не умеет отдельный чат для сайта — обновите сервер")
+            raise SiteChatError("сервер YaPro Katya_3 Осмысление ещё не умеет отдельный чат для сайта — обновите сервер")
         self.remotes[site] = r
         self.fits[site] = self.fit
         self.error = ""
@@ -303,7 +303,7 @@ class SiteChat:
             raise SiteChatError("впишите адрес сайта, например example.ru")
 
         def get(u):
-            r = httpx.get(u, timeout=12, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (Dewiar; site knowledge)"})
+            r = httpx.get(u, timeout=12, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление; site knowledge)"})
             if r.status_code >= 400 or "html" not in r.headers.get("content-type", "html"):
                 raise SiteChatError(f"сайт ответил {r.status_code}")
             return str(r.url), r.text[:1_500_000]
@@ -375,7 +375,7 @@ class SiteChat:
     # ---------- свой бот в Telegram (18.11, пилот «Компания», часть А) ----------
     def tg(self, token, site=""):
         """Тот же консультант — ещё и в своём боте компании в Telegram; отвечает облако (компьютер может быть выключен).
-        token — из @BotFather; "" — отключить. Токен уходит на сервер Dewiar и здесь не хранится. -> public()."""
+        token — из @BotFather; "" — отключить. Токен уходит на сервер YaPro Katya_3 Осмысление и здесь не хранится. -> public()."""
         token = str(token or "").strip()
         if token:
             mine = []
@@ -417,7 +417,7 @@ class SiteChat:
         talk = "\n".join(("Посетитель: " if m.get("role") == "user" else "Консультант: ") + str(m.get("text") or "")[:500]
                          for m in (lead.get("talk") or [])[-12:])
         when = datetime.fromtimestamp(lead.get("ts") or time.time()).strftime("%d.%m %H:%M")
-        where = f" · {lead['site']}.dewiar.pro" if lead.get("site") else ""
+        where = f" · {lead['site']}.katya3.local" if lead.get("site") else ""
         head = "Заявка из Telegram" if lead.get("via") == "tg" else f"Заявка через консультанта{where}"   # не «с сайта» — так пишут формы «Сайтов» (1.1.94)
         text = f"{head} ({when}): {contact}" + (f" — {lead['note']}" if lead.get("note") else "") + (f"\n{talk}" if talk else "")
         cid = self._find_client(contact)

@@ -2,7 +2,7 @@
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
 /* ---------- «Здоровье» и жалобы (сервер — cloud.php, вкладка «Здоровье»; компьютер — core/health.py, формат общий) ----------
    Пульс (/pulse): через минуту после запуска и раз в 6 часов — случайный номер установки (S.dev), версия, Android, модель
-   телефона, где думает (dewiar | local | server | cloud | none — без адресов), запуски (за сколько секунд готов), ответы,
+   телефона, где думает (katya3 | local | server | cloud | none — без адресов), запуски (за сколько секунд готов), ответы,
    удачные и неудачные запросы к мозгу, сбои по подписям. Без разговоров, файлов и ключей; выключается S.pulse.
    Счётчики — pref "health" до отправки. Жалоба: слова, снимок экрана приложения (D.snapshot() — снимается, когда открывают
    настройки: каким был экран до них), подпись S.who; номер и секрет — в S.complaints, раз в 6 часов спрашиваем ответ
@@ -14,7 +14,7 @@ function hLoad() { try { return JSON.parse(prefGet("health") || "{}") || {}; } c
 function hSave(h) { try { prefSet("health", JSON.stringify(h)); } catch (e) { } }
 function hCount(k, n = 1) { const h = hLoad(); h[k] = (h[k] || 0) + n; hSave(h); }
 // «Чем пользуются» (13.11, владелец: «понять, чем пользуются и чем нет»): листы sh:имя и умения pt:имя — только имена и числа
-function hUse(k) { if (!/^(sh|pt):[a-z][a-z0-9_]{0,40}$|^holo_(ask|weather|news|story|show|miss)$/.test(k)) return;   // holo_ — «Лира показывает» (1.0.96)
+function hUse(k) { if (!/^(sh|pt):[a-z][a-z0-9_]{0,40}$|^holo_(ask|weather|news|story|show|miss)$/.test(k)) return;   // holo_ — «Катя показывает» (1.0.96)
   const h = hLoad(); h.uses = h.uses || {}; if (!(k in h.uses) && Object.keys(h.uses).length >= 150) return; h.uses[k] = (h.uses[k] || 0) + 1; hSave(h); }
 /* «Голос без пауз» (04.11): подсказка в токенах и сколько из неё сервер взял из кэша начала запроса — как llm.last_usage */
 function usageOf(o) {
@@ -93,10 +93,10 @@ function hReady() {                                       // приложени�
 }
 function devId() { if (!/^ph-[0-9a-f]{16}$/.test(S.dev || "")) { S.dev = "ph-" + Array.from({ length: 16 }, () => "0123456789abcdef"[Math.random() * 16 | 0]).join(""); saveS(); } return S.dev; }
 function brainKind() {
-  if (S.llm.cloud) return "dewiar";
-  if (!S.llm.base_url) return loggedIn() ? "dewiar" : "none";
+  if (S.llm.cloud) return "katya3";
+  if (!S.llm.base_url) return loggedIn() ? "katya3" : "none";
   const host = String(S.llm.base_url).replace(/^\w+:\/\//, "").split(/[/:]/)[0].toLowerCase();
-  if (/dewiar/.test(host)) return "dewiar";
+  if (/katya3/.test(host)) return "katya3";
   if (/^(localhost|127\.|0\.0\.0\.0)/.test(host)) return "local";
   if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || /\.local$/.test(host) || !host.includes(".")) return "server";
   return "cloud";
@@ -156,7 +156,7 @@ async function complaintSend(note, who, withShot, via, talk) {
 /* две картинки (фото из галереи и снимок экрана) — одной, рядом: в жалобе место для одного снимка */
 function complaintMessage(c) {
   const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "", reward = c.reward ? ` В благодарность — ${c.reward} тал. на ваш ключ.` : "";
-  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать Dewiar лучше!`];
+  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать YaPro Katya_3 Осмысление лучше!`];
   if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply}${reward} Спасибо!`];
   if (c.status === "no") return [`Ответ на жалобу №${c.id}`, `${what}.${reply || " Разработчик не нашёл тут ошибки."} Спасибо, что написали!`];
   return [`Ответ на жалобу №${c.id}`, `${what}.${reply}`];
@@ -201,7 +201,7 @@ function complaintsHtml() {
 const BUG_RX = /^(?:(?:сообщи|передай|напиши|отправь|скажи)\s+(?:разработчик\S*\s+)?(?:об?\s+)?(?:ошибк\S*|проблем\S*|баг\S*|сбо\S*)|отправь\s+жалобу(?:\s+разработчик\S*)?|пожалуйся(?:\s+разработчик\S*)?|(?:передай|скажи|напиши)\s+разработчик\S*)(?:\s*[:,.—-]\s*|\s+)?(?:что\s+)?([\s\S]*)$/i;
 /* Жалоба оборвалась на паузе (отчёт №90, 19.10: «передай разработчику приложения что» ушло как есть — «меня до конца
    дослушай»): хвост — служебное слово или пусто — переспросить и дописать следующую фразу к началу (как core/health.py). */
-const BUG_LEAD = /^(?:разработчик\S*\s*[,:—-]?\s*)?(?:(?:этого\s+|этой\s+)?(?:приложени\S*|программ\S*|dewiar\S*|девиар\S*|лиры|ассистент\S*)\s*[,:]?\s*)?(?:что\s+|о\s+том,?\s+что\s+)?/i;
+const BUG_LEAD = /^(?:разработчик\S*\s*[,:—-]?\s*)?(?:(?:этого\s+|этой\s+)?(?:приложени\S*|программ\S*|katya3\S*|девиар\S*|Кати|ассистент\S*)\s*[,:]?\s*)?(?:что\s+|о\s+том,?\s+что\s+)?/i;
 const BUG_TAIL = new Set("что чтобы и а но или в во на про о об у с со к ко по за для из от до когда если потому как где это вот ну типа не очень приложения программы мне меня там тут так".split(" "));
 function bugNote(raw) {
   const s = String(raw || "").trim().replace(/^[\s.,:;—-]+|[\s.,:;—-]+$/g, "").replace(BUG_LEAD, "").replace(/^[\s.,:;—-]+|[\s.,:;—-]+$/g, "");
@@ -250,8 +250,8 @@ async function bugQuick(text) {
 setTimeout(async function pulseTick() {
   try { if (Date.now() - (+prefGet("pulse_at") || 0) > 6 * 36e5 - 6e4 || (hLoad().starts || []).length) await pulseSend(); } catch (e) { }
   try { if (Date.now() - (+prefGet("cmp_at") || 0) > 6 * 36e5 - 6e4) { prefSet("cmp_at", String(Date.now())); await complaintsCheck(); } } catch (e) { }
-  setTimeout(pulseTick, window.DEWIAR_PULSE_EVERY || 6 * 36e5);
-}, window.DEWIAR_PULSE_WAIT || 60000);
+  setTimeout(pulseTick, window.KATYA3_PULSE_EVERY || 6 * 36e5);
+}, window.KATYA3_PULSE_WAIT || 60000);
 /* Ответы на жалобы — раз в 15 минут, пока есть жалобы без ответа (29.10, владелец: «чтобы видел, что ему ответили»;
    раньше — раз в 6 часов вместе с пульсом). Открыли приложение — тоже проверка (не чаще раза в 2 минуты). */
 // без ответа и моложе 2 дней — раз в 15 минут, моложе 14 — раз в час; старше — только с пульсом (раз в 6 часов); как на компьютере
@@ -263,9 +263,9 @@ async function cmpTick(min) {
   prefSet("cmp_at", String(Date.now()));
   try { await complaintsCheck(); } catch (e) { }
 }
-setInterval(() => cmpTick(15 * 6e4 - 3e4), window.DEWIAR_CMP_EVERY || 15 * 6e4);   // и в фоне: ответ разработчика — уведомлением (раз в 15 мин, только пока жалоба без ответа)   // сама решает, пора ли (cmpWait)
+setInterval(() => cmpTick(15 * 6e4 - 3e4), window.KATYA3_CMP_EVERY || 15 * 6e4);   // и в фоне: ответ разработчика — уведомлением (раз в 15 мин, только пока жалоба без ответа)   // сама решает, пора ли (cmpWait)
 document.addEventListener("visibilitychange", () => { if (!document.hidden) cmpTick(2 * 6e4); });
-/* Прокси только для серверов Dewiar: dewiar.pro, поддомены, свой сайт аккаунта и облака (Java: NetProxy). */
+/* Прокси только для серверов YaPro Katya_3 Осмысление: katya3.local, поддомены, свой сайт аккаунта и облака (Java: NetProxy). */
 function proxyHosts(extra) {
   return [S.account.server, S.accCloud && S.accCloud.base, S.llm.cloud && S.llm.base_url, S.stt.from_account && S.stt.url, whereHost].concat(extra || [])   // whereHost — сайт переехал (02)
     .filter(Boolean).join(",");
@@ -276,31 +276,31 @@ function applyProxy(extra) {
   if (err) console.warn("прокси:", err);
   return err;
 }
-/* Свой прокси главнее; нет своего, а включено «Использовать прокси Dewiar» — прокси, который выдал dewiar.pro (запомнен,
-   пока сайт открывался). Только для серверов Dewiar: Telegram и остальной интернет — напрямую (трафик прокси платный). */
-function effProxy() { return S.net.proxy || (S.net.dewiar && S.net.dewiar_secret) || ""; }
+/* Свой прокси главнее; нет своего, а включено «Использовать прокси YaPro Katya_3 Осмысление» — прокси, который выдал katya3.local (запомнен,
+   пока сайт открывался). Только для серверов YaPro Katya_3 Осмысление: Telegram и остальной интернет — напрямую (трафик прокси платный). */
+function effProxy() { return S.net.proxy || (S.net.katya3 && S.net.katya3_secret) || ""; }
 function dwProxyCred() {
   if (loggedIn()) return { token: S.account.token, base: ((S.accCloud && S.accCloud.base) || siteUrl("dwrapp/cloud.php")).split("?")[0] };
   if (S.llm.cloud && S.llm.api_key) return { token: S.llm.api_key, base: cloudBase() };
   return null;
 }
-/* «Прокси Dewiar»: адрес выдаёт облако (cloud.php ?p=/netcfg) вошедшим аккаунтом или с ключом Dewiar; обновляем раз в 6 ч.
+/* «Прокси YaPro Katya_3 Осмысление»: адрес выдаёт облако (cloud.php ?p=/netcfg) вошедшим аккаунтом или с ключом YaPro Katya_3 Осмысление; обновляем раз в 6 ч.
    -> "" — получили (или ещё свежий), иначе текст ошибки. */
 async function dwProxyFetch(force) {
-  if (!S.net.dewiar) return "";
-  if (!force && S.net.dewiar_secret && Date.now() - (S.net.dewiar_at || 0) < 6 * 36e5) return "";
+  if (!S.net.katya3) return "";
+  if (!force && S.net.katya3_secret && Date.now() - (S.net.katya3_at || 0) < 6 * 36e5) return "";
   const c = dwProxyCred();
-  if (!c) return "прокси Dewiar выдаётся тем, кто вошёл аккаунтом dewiar.pro или подключил ключ Dewiar";
+  if (!c) return "прокси YaPro Katya_3 Осмысление выдаётся тем, кто вошёл аккаунтом katya3.local или подключил ключ YaPro Katya_3 Осмысление";
   try {
     const d = await cloudGet(c.base, c.token, "/netcfg");
-    S.net.dewiar_secret = normProxy(d.proxy || ""); S.net.dewiar_at = Date.now(); saveS();
-    console.log("прокси Dewiar получен: " + hideProxy(S.net.dewiar_secret));
+    S.net.katya3_secret = normProxy(d.proxy || ""); S.net.katya3_at = Date.now(); saveS();
+    console.log("прокси YaPro Katya_3 Осмысление получен: " + hideProxy(S.net.katya3_secret));
     return "";
   } catch (e) {
     // №1113: сайт ответил, что прокси не раздаётся (выключен администратором, а не сбой связи), — старый адрес больше не
-    // годится: с ним все запросы к Dewiar шли в мёртвый прокси, и обновить его было некому (запрос шёл туда же)
-    if (!e.net && S.net.dewiar_secret) { S.net.dewiar_secret = ""; S.net.dewiar_at = 0; saveS(); }
-    console.log("прокси Dewiar не получен: " + e.message); return e.message;
+    // годится: с ним все запросы к YaPro Katya_3 Осмысление шли в мёртвый прокси, и обновить его было некому (запрос шёл туда же)
+    if (!e.net && S.net.katya3_secret) { S.net.katya3_secret = ""; S.net.katya3_at = 0; saveS(); }
+    console.log("прокси YaPro Katya_3 Осмысление не получен: " + e.message); return e.message;
   }
 }
 setTimeout(() => dwProxyFetch(false).catch(() => {}), 4000);
@@ -330,7 +330,7 @@ async function saveProxy(text, res, btn) {
   try { px = String(text || "").trim() === hideProxy(old) ? old : normProxy(text); }
   catch (e) { res.className = "res bad"; res.textContent = e.message; return false; }
   btn && (btn.disabled = true);
-  res.className = "res"; res.textContent = px ? "проверяю, открывается ли dewiar.pro через этот прокси…" : "";
+  res.className = "res"; res.textContent = px ? "проверяю, открывается ли katya3.local через этот прокси…" : "";
   S.net.proxy = px;
   const err = applyProxy();
   let ok = !err, why = err;
@@ -340,13 +340,13 @@ async function saveProxy(text, res, btn) {
     catch (e) { ok = false; why = /end of stream|unexpected end/i.test(e.message) ? "прокси оборвал связь — проверьте адрес, порт, логин и пароль" : e.message; }
   }
   btn && (btn.disabled = false);
-  if (!ok) { S.net.proxy = old; applyProxy(); res.className = "res bad"; res.textContent = `через этот прокси dewiar.pro не открывается (${why}) — не сохраняю`; return false; }
-  saveS(); res.className = "res ok"; res.textContent = px ? "Готово: запросы к Dewiar идут через прокси." : "Прокси выключен — напрямую.";
+  if (!ok) { S.net.proxy = old; applyProxy(); res.className = "res bad"; res.textContent = `через этот прокси katya3.local не открывается (${why}) — не сохраняю`; return false; }
+  saveS(); res.className = "res ok"; res.textContent = px ? "Готово: запросы к YaPro Katya_3 Осмысление идут через прокси." : "Прокси выключен — напрямую.";
   const inp = $("#px-in"); if (inp) inp.value = hideProxy(px);
   return true;
 }
-const blockedHint = () => S.net.proxy ? " Сейчас запросы к Dewiar идут через прокси — проверьте его: Настройки → Мозг → «Сеть»."
-  : " Если dewiar.pro у вас заблокирован провайдером — укажите прокси: Настройки → Мозг → «Сеть».";
+const blockedHint = () => S.net.proxy ? " Сейчас запросы к YaPro Katya_3 Осмысление идут через прокси — проверьте его: Настройки → Мозг → «Сеть»."
+  : " Если katya3.local у вас заблокирован провайдером — укажите прокси: Настройки → Мозг → «Сеть».";
 // реплики разговора: pref "history", хранятся последние 40 (вместе со свёрнутыми f:1 — см. ниже)
 let history = (() => { try { return JSON.parse(prefGet("history") || "[]"); } catch (e) { return []; } })();
 function saveH() { history = history.slice(-40); prefSet("history", JSON.stringify(history)); if (typeof histSoon === "function" && $("#sh-hist.on")) histSoon(); }

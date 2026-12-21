@@ -1,5 +1,5 @@
 """Ключ сквозного шифрования синхронизации (просьба 19.10 из письма о приватности: «синхронизация — с шифрованием на
-устройстве»). Один на все устройства человека, 32 байта; сервер dewiar.pro его не видит никогда.
+устройстве»). Один на все устройства человека, 32 байта; сервер katya3.local его не видит никогда.
 
 - Хранится на компьютере зашифрованным ключом этого компьютера (crypt.device_key — Windows DPAPI, Linux файл 0600):
   CONFIG_DIR/sync.key.
@@ -18,7 +18,7 @@ from pathlib import Path
 import closecrypto as CC
 import crypt
 
-log = logging.getLogger("dewiar.sync")
+log = logging.getLogger("katya3.sync")
 VERSION = 1
 
 

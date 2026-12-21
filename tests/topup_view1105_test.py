@@ -7,7 +7,7 @@
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -19,9 +19,9 @@ def ok(c, m):
 
 TXT = ("Ваш номер для оплаты: DW-10 — укажите его в комментарии к переводу, чтобы мы нашли вас и зачислили.\n\n"
        "Пополнить можно любой ссылкой ниже (1 талер = 1$).\nПосле перевода прикрепите скриншот.\n\n"
-       "Пополнить можно через донат:\nhttps://donate.example/donate_dewiar\n\nМожно через ЮMoney:\nhttps://yoomoney.example/to/41001/0\n\n"
+       "Пополнить можно через донат:\nhttps://donate.example/donate_katya3\n\nМожно через ЮMoney:\nhttps://yoomoney.example/to/41001/0\n\n"
        "Для пополнения из Беларуси:\nhttps://checkout.example.by/confirm/20360\nТелефон +375 00 000-00-00\n\n"
-       "Или напишите в поддержку https://t.example/dewiar — поможем.")
+       "Или напишите в поддержку https://t.example/katya3 — поможем.")
 errs = []
 with sync_playwright() as pw:
     br = pw.chromium.launch(); pg = br.new_page(viewport={"width": 1400, "height": 950}); pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(200)
     r = pg.evaluate("""() => ({ code: $('#cc-topup .tp-code b').textContent, copy: $('#cc-topup .tp-code button').dataset.copy,
         opts: [...document.querySelectorAll('#cc-topup .tp-opt')].map(o => [o.querySelector('b').textContent, o.querySelector('small').textContent, o.querySelector('button').dataset.ext]),
-        note: ($('#cc-topup .tp-opt:last-child .tp-on') || {}).textContent || '', inline: !!document.querySelector('#cc-topup .tp-p a[data-ext="https://t.example/dewiar"]'),
+        note: ($('#cc-topup .tp-opt:last-child .tp-on') || {}).textContent || '', inline: !!document.querySelector('#cc-topup .tp-p a[data-ext="https://t.example/katya3"]'),
         steps: [...document.querySelectorAll('#cc-man .tp-step b')].map(b => b.textContent), all: $('#cc-topup').textContent })""")
     ok(r["code"] == "DW-10" and r["copy"] == "DW-10", f"номер DW — крупно и с «Скопировать»: {r['code']}")
     ok([o[0] for o in r["opts"]] == ["Через донат", "Через ЮMoney", "Для пополнения из Беларуси"]

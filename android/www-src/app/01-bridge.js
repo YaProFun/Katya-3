@@ -1,8 +1,8 @@
-//@ Телефон и веб-версия, часть 01: начало: помощники ($, esc, LBRX) и мост к телефону window.Dewiar (в браузере — заглушка, в веб-версии — webbridge.js).
+//@ Телефон и веб-версия, часть 01: начало: помощники ($, esc, LBRX) и мост к телефону window.Katya3 (в браузере — заглушка, в веб-версии — webbridge.js).
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
-/* Dewiar для Android — интерфейс и «мозг» на телефоне (страница index.html в WebView MainActivity).
-   Нативная часть (Bridge.java и соседи) даёт слух, голос, сеть без CORS, будильники и руки телефона через window.Dewiar (D);
-   ответы долгих дел приходят событиями в N.ev({type, ...}). Думает модель (свой сервер, облако по ключу или Dewiar Облако —
+/* YaPro Katya_3 Осмысление для Android — интерфейс и «мозг» на телефоне (страница index.html в WebView MainActivity).
+   Нативная часть (Bridge.java и соседи) даёт слух, голос, сеть без CORS, будильники и руки телефона через window.Katya3 (D);
+   ответы долгих дел приходят событиями в N.ev({type, ...}). Думает модель (свой сервер, облако по ключу или YaPro Katya_3 Осмысление Облако —
    server/dwrapp/cloud.php) с инструментами телефона.
    Разделы «---------- … ----------» по порядку: мост, радио, настройки, отчёты, разговор, персонажи, слух, голос, мозг,
    время словами, быстрые команды, инструменты, камера, интернет, заметки и деньги, умный дом, листы, синхронизация
@@ -28,11 +28,11 @@ const LBRX = (src, fl) => {
 const MIC = "android.permission.RECORD_AUDIO", CONTACTS = "android.permission.READ_CONTACTS",
       CALLP = "android.permission.CALL_PHONE", NOTIF = "android.permission.POST_NOTIFICATIONS";
 
-/* ---------- мост к телефону: window.Dewiar — методы Bridge.java (в браузере для проверки — заглушка) ----------
+/* ---------- мост к телефону: window.Katya3 — методы Bridge.java (в браузере для проверки — заглушка) ----------
    Новый метод моста добавляй в обе стороны: в Bridge.java и в заглушку ниже. Ответы — строки (JSON строкой). */
-/* Веб-версия (dewiar.pro/dwrapp/web/, android/web/webbridge.js) получает эту же заглушку и заменяет её методы
-   возможностями браузера (window.DewiarWeb): D.web — правда, D.mock — нет. */
-const D = window.Dewiar || (window.DewiarWeb || (s => s))((() => {
+/* Веб-версия (katya3.local/dwrapp/web/, android/web/webbridge.js) получает эту же заглушку и заменяет её методы
+   возможностями браузера (window.Katya3Web): D.web — правда, D.mock — нет. */
+const D = window.Katya3 || (window.Katya3Web || (s => s))((() => {
   const store = {}, files = {}, alarms = [];
   const ev = (o) => setTimeout(() => N.ev(JSON.stringify(o)), 0);
   return {
@@ -68,7 +68,7 @@ const D = window.Dewiar || (window.DewiarWeb || (s => s))((() => {
     openUrl: () => true, torch: () => true, volume: (op, v) => { if (op !== "get") (window._vol = window._vol || []).push([op, v]); return 50; }, battery: () => JSON.stringify({ percent: 80, charging: false }),
     files: (n) => (n in files ? files[n] : (localStorage.getItem("f_" + n) || "")),
     saveFile: (n, t) => { files[n] = t; try { localStorage.setItem("f_" + n, t); } catch (e) {} return true; },
-    saveDownload: (n, m, t) => { (window._downloads = window._downloads || []).push([n, t]); return "Загрузки/Dewiar/" + n; },
+    saveDownload: (n, m, t) => { (window._downloads = window._downloads || []).push([n, t]); return "Загрузки/YaPro Katya_3 Осмысление/" + n; },
     copy: (t) => { window._copied = t; return true; }, secureScreen: (on) => { window._secure = !!on; }, bars: (c, l) => { window._bars = [c, l]; },
     closeWatch: (j) => { window._closeWatch = j; },
     locate: (age) => { window._locAsked = (window._locAsked || 0) + 1; const l = window._loc === undefined ? { lat: 53.9006, lon: 27.559, acc: 20, ts: Date.now() } : window._loc;
@@ -84,7 +84,7 @@ const D = window.Dewiar || (window.DewiarWeb || (s => s))((() => {
     alarmSoundSet: (id) => { if (id === "custom" && !store.alarm_custom_name) return false; store.alarm_sound = id; return true; },
     alarmSoundTry: (id) => { const on = window._trying !== id; window._trying = on ? id : ""; return on; },
     alarmSoundCustom: (b64, name) => { if (!b64) return "пустой файл"; store.alarm_custom_name = name; store.alarm_sound = "custom"; return ""; },
-    saveDownloadB64: (n, m, b) => { (window._downloads = window._downloads || []).push([n, new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)))]); return "Загрузки/Dewiar/" + n; },
+    saveDownloadB64: (n, m, b) => { (window._downloads = window._downloads || []).push([n, new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)))]); return "Загрузки/YaPro Katya_3 Осмысление/" + n; },
     shareTo: (pkg, t) => { window._shared = { pkg, text: t }; return true; },
     _radio: { state: "stopped", name: "", error: "", log: [] },
     radioPlay(url, name) { const r = this._radio; r.log.push("play " + name); Object.assign(r, { state: "preparing", name, error: "", url }); ev({ type: "radio", state: "preparing", name, error: "" });
@@ -118,7 +118,7 @@ function devMedia(act) { if (SANDBOX) { SANDBOX.dev.push({ name: "media_control"
 function devMusicActive() { if (SANDBOX) return false; try { return !!(D.musicActive && D.musicActive()); } catch (e) { return false; } }
 function devVolume(op, v) { if (SANDBOX) { SANDBOX.dev.push({ name: "set_volume", op, v, t: Date.now() }); return 40; } return D.volume(op, v); }
 
-if (!window.Dewiar) window.Dewiar = D;          // кнопки в разметке вызывают Dewiar.* и в браузере
+if (!window.Katya3) window.Katya3 = D;          // кнопки в разметке вызывают YaPro Katya_3 Осмысление.* и в браузере
 
 const N = window.N = {
   handlers: {},

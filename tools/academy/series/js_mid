@@ -5,8 +5,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }

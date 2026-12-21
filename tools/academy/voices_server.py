@@ -1,12 +1,12 @@
-"""Голоса урока со своего сервера голосов Dewiar (server/voices — Qwen3-TTS на видеокарте): тот же голос, каким Лира
-говорит в программе с «Голосом Dewiar». Запускать там, где сервер голосов доступен (на самом сервере — localhost:8000).
+"""Голоса урока со своего сервера голосов YaPro Katya_3 Осмысление (server/voices — Qwen3-TTS на видеокарте): тот же голос, каким Катя
+говорит в программе с «Голосом YaPro Katya_3 Осмысление». Запускать там, где сервер голосов доступен (на самом сервере — localhost:8000).
 Только стандартная библиотека Python.
 
     python3 voices_server.py lesson.json                       # http://localhost:8000 → voices-<урок>.zip рядом
     python3 voices_server.py lesson.json http://сервер:8000    # другой адрес
 
 Каждому персонажу — его голос по назначению на сервере (поле persona: «Голоса» в панели), иначе — встроенный диктор
-(Лира — serena, Патрик — ryan, как в core/personas.py). Готовый архив — в сборку: build.py <урок> --voices voices-….zip
+(Катя — serena, Катерина — ryan, как в core/personas.py). Готовый архив — в сборку: build.py <урок> --voices voices-….zip
 """
 import io
 import json
@@ -16,7 +16,7 @@ import wave
 import zipfile
 from pathlib import Path
 
-FALLBACK = {"lira": "serena", "patrik": "ryan"}
+FALLBACK = {"katya": "serena", "katerina": "ryan"}
 
 
 def main():

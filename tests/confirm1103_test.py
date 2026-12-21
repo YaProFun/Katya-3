@@ -1,6 +1,6 @@
 """№478, №491 (ПК 0.76, 02–03.11): «Спрашивает разрешение, отвечаю „да“ — считает, что это отказ». По журналам:
 — №478: модель спросила словами «запустить скрипт?», человек ответил «Да» (микрофон не слышал — набирал) — и тут же второй
-  вопрос «Выполнить?»; через 15 с тишины — «Подтверждение: нет», и Лира «не разрешили». Теперь: короткое «да» на вопрос
+  вопрос «Выполнить?»; через 15 с тишины — «Подтверждение: нет», и Катя «не разрешили». Теперь: короткое «да» на вопрос
   ассистента — это и есть ответ на первое «Выполнить?» за ход (опасное защита всё равно спрашивает); ждём 30 с (в текстовом
   режиме 90), а молчание — не «нет»: модели — «ответа не было, спроси ещё раз», в окне — «ответа не было».
 — №491: на «Выполнить?» набрали «давай» — это ушло новым вопросом, ход отменился, подтверждение засчиталось как «нет».
@@ -10,9 +10,9 @@ import asyncio, json, os, queue, socket, subprocess, sys, tempfile, threading, t
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -188,12 +188,12 @@ tmp = Path(tempfile.mkdtemp())
 (tmp / "cfg").mkdir()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False},
     "llm": {"active": "m", "tools_probe_v": 5, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 R, EV = {}, []
 
 

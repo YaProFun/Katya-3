@@ -18,77 +18,77 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson nine — “My files”.",
    "tts": "Hi! This is AI Academy, lesson nine — My files."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "The contract had a delivery deadline. But which of forty files was it in — and on which computer?",
    "tts": "The contract had a delivery deadline. But which of forty files was it in — and on which computer?"
   },
   {
    "id": "s3a",
    "scene": "add",
-   "who": "lira",
-   "sub": "Drop your files on me — contracts, manuals, price lists. They go to “Lira Cloud”.",
-   "tts": "Drop your files on me — contracts, manuals, price lists. They go to Lira Cloud."
+   "who": "katya",
+   "sub": "Drop your files on me — contracts, manuals, price lists. They go to “Katya Cloud”.",
+   "tts": "Drop your files on me — contracts, manuals, price lists. They go to Katya Cloud."
   },
   {
    "id": "s4a",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "Ask: “What does the Romashka contract say about deadlines?”",
    "tts": "Ask: What does the Romashka contract say about deadlines?"
   },
   {
    "id": "s4b",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll answer — and show which file it's from.",
    "tts": "I'll answer — and show which file it's from."
   },
   {
    "id": "s5a",
    "scene": "private",
-   "who": "lira",
+   "who": "katya",
    "sub": "In the cloud, your files are encrypted — only your own devices can read them.",
    "tts": "In the cloud, your files are encrypted — only your own devices can read them."
   },
   {
    "id": "s5b",
    "scene": "private",
-   "who": "lira",
+   "who": "katya",
    "sub": "The model only gets the passages I found — not the whole archive.",
    "tts": "The model only gets the passages I found — not the whole archive."
   },
   {
    "id": "s6a",
    "scene": "phone",
-   "who": "lira",
+   "who": "katya",
    "sub": "Your files are on all your devices: at home, at work, and on your phone, in “Notes”.",
    "tts": "Your files are on all your devices: at home, at work, and on your phone, in Notes."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
-   "sub": "In the studio: “My files” → “Lira Cloud”. Or in the notebook by the widget — the tab with a little cloud.",
-   "tts": "In the studio: My files, Lira Cloud. Or in the notebook by the widget — the tab with a little cloud."
+   "who": "katya",
+   "sub": "In the studio: “My files” → “Katya Cloud”. Or in the notebook by the widget — the tab with a little cloud.",
+   "tts": "In the studio: My files, Katya Cloud. Or in the notebook by the widget — the tab with a little cloud."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

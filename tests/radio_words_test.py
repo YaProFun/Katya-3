@@ -2,8 +2,8 @@
 «громче» (меняется громкость самого радио, а не системы). Ничего не играет — слова без имени ничего не делают."""
 import asyncio, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 ff = shutil.which("ffmpeg")
@@ -53,10 +53,10 @@ import websockets  # noqa: E402
 PORT = 8811
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "workspace": {"path": str(tmp / "ws")}, "radio_url": f"http://127.0.0.1:{WP}/radio.json", "ui": {"welcome": "done"}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_RADIO_API=f"http://127.0.0.1:{WP}", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_RADIO_API=f"http://127.0.0.1:{WP}", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(tmp / "mic.wav"), "--null-audio"] + (["--debug"] if os.environ.get("DBG") else []), env=env,
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 R, events = {}, []

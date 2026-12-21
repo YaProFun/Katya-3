@@ -4,7 +4,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -35,7 +35,7 @@ with sync_playwright() as p:
         round_ = all(abs(a - h) < 0.5 and a >= 36 for a, h, _ in r["ib"])
         ok(round_ and max(x for _, _, x in r["ib"]) <= w and r["sw"] <= w, f"{w} px: кнопки шапки круглые и на экране: {[(round(a), round(h)) for a, h, _ in r['ib']]}")
         if w >= 340:
-            ok(r["name"][0] <= r["name"][1] + 1, f"{w} px: имя «Лира» целиком: {r['name']}")
+            ok(r["name"][0] <= r["name"][1] + 1, f"{w} px: имя «Катя» целиком: {r['name']}")
         # «Работа» (0.55): портфель — седьмой значок вместе с «Досугом»; всё на экране, значки круглые, имя прячется, лицо остаётся
         pg.evaluate("() => { document.getElementById('b-work').hidden = false; document.getElementById('b-play').hidden = false; }")
         r = pg.evaluate("""() => ({ ib: [...document.querySelectorAll('#top .ib')].filter(e => !e.hidden && e.offsetWidth).map(e => { const b = e.getBoundingClientRect(); return [b.width, b.height, b.right]; }),

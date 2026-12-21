@@ -5,7 +5,7 @@
    над всей вкладкой и «написать / продолжить» там, где курсор. Shift + правая кнопка — обычное меню.
    Ответ модели (core/padai.py, событие pad_ai) пишется в карточку снизу по мере написания; текст в листе меняет только
    человек — «Заменить» / «Вставить ниже» / «Вставить сверху», и после этого работает Ctrl+Z (вставка — insertHTML).
-   Схемы Mermaid в листе рисуются картинкой (DewiarRich), в файле остаются блоком ```mermaid; двойной щелчок — правка. */
+   Схемы Mermaid в листе рисуются картинкой (Katya3Rich), в файле остаются блоком ```mermaid; двойной щелчок — правка. */
 (() => {
   const ED = document.querySelector("#ed");
   const sheet = document.querySelector("#sheet");
@@ -72,10 +72,10 @@
   const clipRow = (hasSel) => `<div class="airow aiclip">${hasSel ? item("cut", "cut", "Вырезать") + item("copy", "copy", "Копировать") : ""}`
     + item("paste", "paste", "Вставить") + (hasSel ? "" : item("all", "all", "Выделить всё")) + `</div>`
     + (hasSel ? "" : insRow()) + `<i class="aisep"></i>`;
-  /* вставить файл туда, где курсор (1.1.93, владелец 16.12): с компьютера или из «Облака Лиры» */
-  const insRow = () => `<i class="aisep"></i><div class="aig">Вставить сюда</div>` + item("file", "file", "Файл с компьютера…") + item("cloudf", "cloud", "Из «Облака Лиры»…");
+  /* вставить файл туда, где курсор (1.1.93, владелец 16.12): с компьютера или из «Облака Кати» */
+  const insRow = () => `<i class="aisep"></i><div class="aig">Вставить сюда</div>` + item("file", "file", "Файл с компьютера…") + item("cloudf", "cloud", "Из «Облака Кати»…");
   window.PadInsMenu = (x, y, r) => { AI.range = r || null; AI.img = null; menu.innerHTML = `<div class="aig">Вставить туда, где курсор</div>`
-    + item("file", "file", "Файл или картинка с компьютера…") + item("cloudf", "cloud", "Из «Облака Лиры»…"); place(x, y); };
+    + item("file", "file", "Файл или картинка с компьютера…") + item("cloudf", "cloud", "Из «Облака Кати»…"); place(x, y); };
   function openImgMenu(x, y, img) {
     AI.img = img; AI.range = null;
     menu.innerHTML = `<div class="aig">Картинка</div>` + item("imgview", "zoom", "Во весь экран") + item("imgsave", "save", "Скачать")
@@ -256,7 +256,7 @@
     else {
       const stick = body.scrollTop + body.clientHeight >= body.scrollHeight - 30;
       body.innerHTML = PadMD.md2html(AI.text);
-      if (AI.done && window.DewiarRich) DewiarRich.diagrams(body).catch(() => { });
+      if (AI.done && window.Katya3Rich) Katya3Rich.diagrams(body).catch(() => { });
       if (stick && !AI.done) body.scrollTop = body.scrollHeight;
     }
     const [pk, pl] = primary();
@@ -340,14 +340,14 @@
 
   /* ---------- схемы Mermaid в листе ---------- */
   window.padDiagrams = () => {
-    if (!window.DewiarRich) return;
+    if (!window.Katya3Rich) return;
     const s = getSelection(), at = s && s.rangeCount ? s.getRangeAt(0).startContainer : null;
     for (const pre of ED.querySelectorAll('pre[data-lang="mermaid"]')) {
       if (at && pre.contains(at)) { pre.dataset.mmd = "edit"; continue; }                  // правят — не трогать
       if (pre.dataset.mmd === "edit" || (pre.dataset.mmd === "bad" && pre.dataset.was !== pre.textContent)) delete pre.dataset.mmd;
       pre.dataset.was = pre.textContent;
     }
-    DewiarRich.diagrams(ED).then(() => {
+    Katya3Rich.diagrams(ED).then(() => {
       ED.querySelectorAll(".dw-diagram").forEach(d => { d.contentEditable = "false"; d.title = "Схема — щелчок: выделить (× — убрать), двойной щелчок — править"; });
     }).catch(() => { });
   };

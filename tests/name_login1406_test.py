@@ -1,4 +1,4 @@
-"""№1406 (10.12, компьютер 1.1.63): имя в настройках не задано, а Лира звала человека «Тифан» — по логину Windows из путей
+"""№1406 (10.12, компьютер 1.1.63): имя в настройках не задано, а Катя звала человека «Тифан» — по логину Windows из путей
 «C:\\Users\\tifan\\…». Имя — факт из настроек, а не догадка модели: не задано — в подсказке так и сказано (логин и папки — не
 имя); задано — как раньше, «Собеседника зовут …»."""
 import getpass
@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import answer_prompt as AP  # noqa: E402
 fails = []

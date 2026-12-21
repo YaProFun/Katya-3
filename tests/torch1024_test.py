@@ -1,11 +1,11 @@
-"""№227 (24.10, телефон): «Лира включила фонарик, а „выключить“ не сделала и сама удивилась… и произносит команду вслух».
+"""№227 (24.10, телефон): «Катя включила фонарик, а „выключить“ не сделала и сама удивилась… и произносит команду вслух».
 «Лера выключи фонарик» (ослышка имени), «выключи фонарик на телефоне», «фонарик включён, выключи его» уходили модели,
 а та отвечала «Фонарик выключен.», не вызвав flashlight. Теперь такие фразы — сразу, без модели; а ответ модели
 «фонарик выключен» без flashlight — ПРОВЕРКА (сделай, а не говори)."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -27,8 +27,8 @@ try:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(900)
         pg.evaluate("() => { window._t = []; D.torch = (on) => { window._t.push(on); return true; }; }")
-        for q, want in (("Лера Выключи фонарик", False), ("Выключи фонарик на телефоне", False), ("Лира фонарик включён Выключи его", False),
-                        ("Лира, включи фонарик", True), ("фонарик выключи", False), ("посвети мне", True), ("погаси фонарь, пожалуйста", False)):
+        for q, want in (("Лера Выключи фонарик", False), ("Выключи фонарик на телефоне", False), ("Катя фонарик включён Выключи его", False),
+                        ("Катя, включи фонарик", True), ("фонарик выключи", False), ("посвети мне", True), ("погаси фонарь, пожалуйста", False)):
             r = pg.evaluate("async (q) => { window._t = []; const r = await quick(q); return { say: r && r.say, t: window._t }; }", q)
             ok(r["t"] == [want] and r["say"] == ("Фонарик включён." if want else "Фонарик выключен."), f"«{q}» — сразу, без модели: {r}")
         for q in ("не выключай фонарик", "выключи его", "расскажи про фонарик", "что такое flashlight"):

@@ -20,7 +20,7 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.diary")
+log = logging.getLogger("katya3.diary")
 KEEP_DAYS = 30
 NIGHT_HEAD = "🌙 Ночью — о прожитом дне"        # «## 🌙…» ищет workspace.diary_days — луну в начале не убирать
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября",
@@ -283,7 +283,7 @@ class Diary:
             if got["tomorrow"]:
                 self.data["insights"] = {"day": day.isoformat(), "title": got["title"], "lines": got["tomorrow"],
                                          "written": time.time(), "who": name}
-            # кто писал: дневник один на всю команду, а писать мог любой персонаж (16.10: «переключил на Патрика — записи от Лиры»)
+            # кто писал: дневник один на всю команду, а писать мог любой персонаж (16.10: «переключил на Катерины — записи от Кати»)
             self.data.setdefault("titles", {})[day.isoformat()] = {"title": got["title"], "mood": got["mood"], "who": name}
             self._save()
             log.info("🌙 Дневник: %s — «%s» %s", day, got["title"], got["mood"])

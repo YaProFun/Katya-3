@@ -4,7 +4,7 @@
 разворачивает такие дуги при сборке lib.js; силовые линии магнита (отражены по высоте самим автором) — как были."""
 import json, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "tools"))
 fails = []
 

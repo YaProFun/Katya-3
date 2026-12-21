@@ -10,7 +10,7 @@ import os
 import subprocess
 from pathlib import Path
 
-log = logging.getLogger("dewiar.win")
+log = logging.getLogger("katya3.win")
 
 NO_WINDOW = 0x08000000                     # CREATE_NO_WINDOW: консольные программы без чёрного окна
 DETACHED = 0x00000008 | 0x00000200         # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP: запущенная программа живёт дальше без нас
@@ -204,21 +204,21 @@ interface IMMDevice { int Activate(ref Guid id, int ctx, IntPtr p, [MarshalAs(Un
 interface IMMDeviceEnumerator { int EnumAudioEndpoints(int f, int s, out IntPtr c);
   int GetDefaultAudioEndpoint(int flow, int role, out IMMDevice d); }
 [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class MMDeviceEnumerator {}
-public class DewiarAudio { public static void SetMute(bool m) {
+public class KatyaAudio { public static void SetMute(bool m) {
   var en = (IMMDeviceEnumerator)(new MMDeviceEnumerator()); IMMDevice d;
   Marshal.ThrowExceptionForHR(en.GetDefaultAudioEndpoint(0, 1, out d));
   var iid = typeof(IAudioEndpointVolume).GUID; object o;
   Marshal.ThrowExceptionForHR(d.Activate(ref iid, 23, IntPtr.Zero, out o));
   Marshal.ThrowExceptionForHR(((IAudioEndpointVolume)o).SetMute(m, Guid.Empty)); } }
 "@
-[DewiarAudio]::SetMute($env:DEWIAR_MUTE -eq '1')
+[KatyaAudio]::SetMute($env:KATYA3_MUTE -eq '1')
 """
 
 
 def _set_mute(on):
     """Выключить (on) или включить звук явно; OSError — PowerShell не справился."""
     r = run_hidden(["powershell", "-NoProfile", "-NonInteractive", "-Command", _MUTE_PS], capture_output=True,
-                   text=True, timeout=30, stdin=subprocess.DEVNULL, env=dict(os.environ, DEWIAR_MUTE="1" if on else "0"))
+                   text=True, timeout=30, stdin=subprocess.DEVNULL, env=dict(os.environ, KATYA3_MUTE="1" if on else "0"))
     if r.returncode != 0:
         raise OSError("не удалось " + ("выключить" if on else "включить") + " звук: " + (r.stderr or r.stdout).strip()[-200:])
 
@@ -226,25 +226,25 @@ def _set_mute(on):
 # ---------- уведомления ----------
 
 # Уведомление Windows показывается от имени зарегистрированного приложения (AppUserModelID) — берём PowerShell,
-# он есть на любой Windows. Текст передаётся через переменные окружения DEWIAR_T/DEWIAR_B, а не в коде скрипта:
+# он есть на любой Windows. Текст передаётся через переменные окружения KATYA3_T/KATYA3_B, а не в коде скрипта:
 # кавычки и $ в тексте не станут командами.
 _TOAST = r"""
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
 [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] > $null
 $t = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
 $n = $t.GetElementsByTagName('text')
-$n.Item(0).AppendChild($t.CreateTextNode($env:DEWIAR_T)) > $null
-$n.Item(1).AppendChild($t.CreateTextNode($env:DEWIAR_B)) > $null
+$n.Item(0).AppendChild($t.CreateTextNode($env:KATYA3_T)) > $null
+$n.Item(1).AppendChild($t.CreateTextNode($env:KATYA3_B)) > $null
 $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
 [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show([Windows.UI.Notifications.ToastNotification]::new($t))
 """
 
 
-def notify(text, title="Dewiar"):
+def notify(text, title="YaPro Katya_3 Осмысление"):
     """Всплывающее уведомление Windows 10/11 (без сторонних библиотек). Не ждёт PowerShell: True — только что
     процесс запущен."""
     try:
-        env = dict(os.environ, DEWIAR_T=title, DEWIAR_B=text)
+        env = dict(os.environ, KATYA3_T=title, KATYA3_B=text)
         popen_hidden(["powershell", "-NoProfile", "-NonInteractive", "-Command", _TOAST],          # без окна — флагом процесса
                      env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True

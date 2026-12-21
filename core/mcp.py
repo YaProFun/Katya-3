@@ -24,12 +24,12 @@ from pathlib import Path
 
 import httpx
 
-log = logging.getLogger("dewiar.mcp")
+log = logging.getLogger("katya3.mcp")
 PROTOCOL = "2025-06-18"               # предлагаем при initialize; сервер отвечает своей версией — её и шлём дальше (HTTP)
-CLIENT = {"name": "dewiar", "version": "0.9"}
+CLIENT = {"name": "katya3", "version": "0.9"}
 
 
-CLOUD_PLUGINS = ("cafe", "booking", "photo")   # встроенные плагины, которым нужен вход в облако Dewiar (бизнес; «Фото» — генератор)
+CLOUD_PLUGINS = ("cafe", "booking", "photo")   # встроенные плагины, которым нужен вход в Legasy Brain 🧠 (бизнес; «Фото» — генератор)
 
 
 def plugin_expand(cfg):
@@ -41,8 +41,8 @@ def plugin_expand(cfg):
     text = json.dumps([cfg.get("command"), cfg.get("args"), cfg.get("env")], ensure_ascii=False)
     if not pid or ("{plugin_dir}" not in text and "{python}" not in text):
         return cfg
-    # и ещё серверу плагина: DEWIAR_PLUGIN_DATA — его папка данных (рядом с настройками, переживает переустановку),
-    # DEWIAR_PLUGIN_SETTINGS — его настройки из карточки плагина (JSON), ядро Dewiar — в пути модулей (knowledge.extract
+    # и ещё серверу плагина: KATYA3_PLUGIN_DATA — его папка данных (рядом с настройками, переживает переустановку),
+    # KATYA3_PLUGIN_SETTINGS — его настройки из карточки плагина (JSON), ядро YaPro Katya_3 Осмысление — в пути модулей (knowledge.extract
     # и др.: текст из PDF и Word без своих библиотек)
     import sys
     from plugins import BUILTIN_DIR, USER_DIR
@@ -57,19 +57,19 @@ def plugin_expand(cfg):
     from settings import STATE_DIR
     data = STATE_DIR / "plugins-data" / pid
     data.mkdir(parents=True, exist_ok=True)
-    env.setdefault("DEWIAR_PLUGIN_DATA", str(data))
-    env["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(cfg.get("_values") or {}, ensure_ascii=False)
-    if cfg.get("_ws"):                                  # папка ассистента («Документы/Dewiar») — плагину, который сохраняет работы
-        env.setdefault("DEWIAR_WORKSPACE", str(cfg["_ws"]))
+    env.setdefault("KATYA3_PLUGIN_DATA", str(data))
+    env["KATYA3_PLUGIN_SETTINGS"] = json.dumps(cfg.get("_values") or {}, ensure_ascii=False)
+    if cfg.get("_ws"):                                  # папка ассистента («Документы/YaPro Katya_3 Осмысление») — плагину, который сохраняет работы
+        env.setdefault("KATYA3_WORKSPACE", str(cfg["_ws"]))
     cl = cfg.get("_cloud") or {}
-    if cl.get("base") and cl.get("key") and d.parent == BUILTIN_DIR:    # облако Dewiar — только встроенным плагинам
-        env["DEWIAR_CLOUD_URL"], env["DEWIAR_CLOUD_KEY"] = str(cl["base"]), str(cl["key"])
+    if cl.get("base") and cl.get("key") and d.parent == BUILTIN_DIR:    # Legasy Brain 🧠 — только встроенным плагинам
+        env["KATYA3_CLOUD_URL"], env["KATYA3_CLOUD_KEY"] = str(cl["base"]), str(cl["key"])
         try:                                            # №1377: путь к сайту — тот же, что у ядра (переехал, дома — напрямую)
             import net
-            env["DEWIAR_CLOUD_URL"] = net.moved_url(str(cl["base"]))
+            env["KATYA3_CLOUD_URL"] = net.moved_url(str(cl["base"]))
             home = net.home_of(str(cl["base"]))
             if home:
-                env["DEWIAR_CLOUD_LAN"] = json.dumps(home)
+                env["KATYA3_CLOUD_LAN"] = json.dumps(home)
         except Exception:  # noqa: BLE001
             pass
     core = str(Path(__file__).resolve().parent)
@@ -320,8 +320,8 @@ class Server:
 
 def page_only(t):
     """Действие сервера только для своей страницы плагина в студии (ui.html: список кандидатов целиком и т. п.) —
-    помощнице не показывается: «_meta»: {"dewiar/page": true}."""
-    return bool(((t or {}).get("_meta") or {}).get("dewiar/page"))
+    помощнице не показывается: «_meta»: {"katya3/page": true}."""
+    return bool(((t or {}).get("_meta") or {}).get("katya3/page"))
 
 
 def _safe(s):
@@ -352,9 +352,9 @@ class MCPManager:
         cloud = {}
         for pr in ((self.s.get("llm", "profiles") or {}).values() if any(c.get("plugin") for c in want.values()) else []):
             if isinstance(pr, dict) and pr.get("cloud") and pr.get("api_key") and pr.get("base_url"):
-                cloud = {"base": pr["base_url"], "key": pr["api_key"]}   # «Художник»: картинки генератором облака Dewiar
+                cloud = {"base": pr["base_url"], "key": pr["api_key"]}   # «Художник»: картинки генератором облака YaPro Katya_3 Осмысление
                 break
-        # «Кафе и ресторан» (1.1.11): заведение живёт на сервере dewiar.pro — плагину нужен вход в облако (ключ или аккаунт),
+        # «Кафе и ресторан» (1.1.11): заведение живёт на сервере katya3.local — плагину нужен вход в облако (ключ или аккаунт),
         # даже если отвечает своя модель; нет входа — облако профиля, как у «Художника»
         own = {}
         if any(c.get("plugin") in CLOUD_PLUGINS for c in want.values()):

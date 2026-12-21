@@ -45,27 +45,27 @@ async function sendTo(app, text, who) {
   D.share(text); return `${m.name} на телефоне не нашёлся — открыл выбор приложения.`;
 }
 
-/* мастер «Мозг» по плитке: account — вход на сайт, dwkey — ключ Dewiar, dewiar — сервер Dewiar по манифесту,
+/* мастер «Мозг» по плитке: account — вход на сайт, dwkey — ключ YaPro Katya_3 Осмысление, katya3 — сервер YaPro Katya_3 Осмысление по манифесту,
    server — свой сервер в сети, cloud — облачный сервис по ключу, иначе — файл настроек с компьютера */
 function wizard(kind) {
   const w = $("#wz");
   if (kind === "account") {
-    w.innerHTML = `<div class="card"><label class="f"><span>Логин на dewiar.pro</span><input id="w-login" autocapitalize="off" autocomplete="username" spellcheck="false"></label>
+    w.innerHTML = `<div class="card"><label class="f"><span>Логин на katya3.local</span><input id="w-login" autocapitalize="off" autocomplete="username" spellcheck="false"></label>
       <label class="f"><span>Пароль</span><input id="w-pass" type="password" autocomplete="current-password"></label>
-      <details class="more"><summary>Другой сайт</summary><label class="f"><span>Адрес сайта</span><input id="w-site" inputmode="url" placeholder="dewiar.pro" value="${esc(S.account.server && S.account.server !== SITE ? S.account.server : "")}"></label></details>
+      <details class="more"><summary>Другой сайт</summary><label class="f"><span>Адрес сайта</span><input id="w-site" inputmode="url" placeholder="katya3.local" value="${esc(S.account.server && S.account.server !== SITE ? S.account.server : "")}"></label></details>
       <button class="btn p w" id="w-go">Войти</button><div class="res" id="w-res"></div>
-      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели Dewiar с зарядом в талерах; персонажам можно будет дать базы знаний сайта.</p></div>`;
+      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели YaPro Katya_3 Осмысление с зарядом в талерах; персонажам можно будет дать базы знаний сайта.</p></div>`;
     const go = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "вхожу…"; $("#w-go").disabled = true;
       try { const x = await accountLogin($("#w-site").value, $("#w-login").value, $("#w-pass").value);
-        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " Модели Dewiar сейчас недоступны: " + x.cloud.error : x.activated ? ` Думают модели Dewiar, заряд ${x.cloud.percent}%.` : x.cloud ? " Модели Dewiar можно включить кнопкой." : "");
+        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " Модели YaPro Katya_3 Осмысление сейчас недоступны: " + x.cloud.error : x.activated ? ` Думают модели YaPro Katya_3 Осмысление, заряд ${x.cloud.percent}%.` : x.cloud ? " Модели YaPro Katya_3 Осмысление можно включить кнопкой." : "");
         toast("Аккаунт подключён"); setTimeout(renderSettings, 1600); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; $("#w-go").disabled = false; } };
     $("#w-go").onclick = go; $("#w-pass").onkeydown = (e) => { if (e.key === "Enter") go(); };
     setTimeout(() => $("#w-login").focus(), 200);
   } else if (kind === "join") {
     // №216: на втором устройстве — не новая заявка (второй ключ — и ни заметок, ни блокнота друг у друга), а код
-    w.innerHTML = `<div class="card have"><b>Dewiar уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
-      <div class="card"><b>Подключить мозг Dewiar</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово. На счёте будет подарок, чтобы попробовать.</p>
+    w.innerHTML = `<div class="card have"><b>YaPro Katya_3 Осмысление уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
+      <div class="card"><b>Подключить мозг YaPro Katya_3 Осмысление</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово. На счёте будет подарок, чтобы попробовать.</p>
       <label class="f"><span>Как к вам обращаться</span><input id="w-name" autocomplete="name"></label>
       <label class="f"><span>Как связаться: почта, Telegram или телефон</span><input id="w-contact" autocapitalize="off" spellcheck="false" placeholder="@ник или почта"></label>
       <label class="f"><span>Пара слов, зачем (необязательно)</span><input id="w-note" placeholder="например: попробовать помощника"></label>
@@ -78,9 +78,9 @@ function wizard(kind) {
       catch (e) { r.className = "res bad"; r.textContent = e.message; $("#w-go").disabled = false; } };
     setTimeout(() => $("#w-name").focus(), 200);
   } else if (kind === "dwkey") {
-    w.innerHTML = `<div class="card"><label class="f"><span>Ключ Dewiar или код с другого устройства</span><input id="w-key" placeholder="dw-xxxxxx-… или 6 цифр" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    w.innerHTML = `<div class="card"><label class="f"><span>Ключ YaPro Katya_3 Осмысление или код с другого устройства</span><input id="w-key" placeholder="dw-xxxxxx-… или 6 цифр" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
       <button class="btn p w" id="w-go">Подключить</button><div class="res" id="w-res"></div>
-      <p class="hint">Код из 6 цифр покажет ваше другое устройство, где Dewiar уже работает: «Устройства» → «Подключить ещё устройство» (на компьютере — в студии, на телефоне — в настройках). Удобнее — вкладка «Устройства» здесь: там и сканер.</p></div>`;
+      <p class="hint">Код из 6 цифр покажет ваше другое устройство, где YaPro Katya_3 Осмысление уже работает: «Устройства» → «Подключить ещё устройство» (на компьютере — в студии, на телефоне — в настройках). Удобнее — вкладка «Устройства» здесь: там и сканер.</p></div>`;
     $("#w-go").onclick = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "проверяю…";
       try { let k = $("#w-key").value.trim();
         if (/^\d[\d\s-]{4,8}\d$/.test(k)) { const d = await devClaim(k); r.className = "res ok"; r.textContent = devClaimText(d); setTimeout(renderSettings, 1800); return; }
@@ -123,27 +123,27 @@ function wizard(kind) {
         saveS(); r.className = "res ok"; r.textContent = "Готово — мозг подключён."; setTimeout(renderSettings, 1400); }
       catch (e) { S.llm = old; r.className = "res bad"; r.textContent = e.message; } };
   } else {
-    w.innerHTML = `<div class="card"><b>Адрес от администратора</b><p class="hint" style="margin:4px 0 8px">Если администратор дал адрес своего сервера Dewiar — модель, слух и голос подключатся по нему сразу.</p>
+    w.innerHTML = `<div class="card"><b>Адрес от администратора</b><p class="hint" style="margin:4px 0 8px">Если администратор дал адрес своего сервера YaPro Katya_3 Осмысление — модель, слух и голос подключатся по нему сразу.</p>
       <label class="f"><span>Адрес сервера</span><input id="w-addr" placeholder="например: ai.company.ru" inputmode="url"></label>
       <label class="f"><span>Код доступа (если выдали)</span><input id="w-akey" type="password"></label><button class="btn p w" id="w-ago">Подключить</button><div class="res" id="w-ares"></div></div>
       <div class="card"><b>Файл настроек с компьютера</b><p class="hint" style="margin-top:4px">На компьютере: студия → «Подключение» → «Файл настроек» → отметьте «включить ключи доступа» → «Экспортировать…».
-      Пришлите файл себе (например, в Telegram) и откройте его на телефоне — Dewiar подхватит настройки. Или вставьте содержимое файла сюда:</p>
-      <label class="f"><textarea id="w-json" rows="5" style="width:100%;padding:12px;border-radius:14px;border:0;background:var(--field);color:var(--ink)" placeholder='{"dewiar": 1, …}'></textarea></label>
+      Пришлите файл себе (например, в Telegram) и откройте его на телефоне — YaPro Katya_3 Осмысление подхватит настройки. Или вставьте содержимое файла сюда:</p>
+      <label class="f"><textarea id="w-json" rows="5" style="width:100%;padding:12px;border-radius:14px;border:0;background:var(--field);color:var(--ink)" placeholder='{"katya3": 1, …}'></textarea></label>
       <button class="btn p w" id="w-go">Применить</button><div class="res" id="w-res"></div></div>`;
     $("#w-go").onclick = () => { const r = $("#w-res"); try { const m = JSON.parse($("#w-json").value); applyConfig(m, ""); r.className = "res ok"; r.textContent = "Настройки применены."; setTimeout(renderSettings, 1400); }
       catch (e) { r.className = "res bad"; r.textContent = "Не получилось: " + e.message; } };
     $("#w-ago").onclick = async () => { const r = $("#w-ares"); r.className = "res"; r.textContent = "ищу сервер…";
-      try { const m = await fetchManifest($("#w-addr").value); applyConfig(m, $("#w-akey").value.trim()); r.className = "res ok"; r.textContent = `Подключено: ${m.name || "сервер Dewiar"}.`; setTimeout(renderSettings, 1500); }
+      try { const m = await fetchManifest($("#w-addr").value); applyConfig(m, $("#w-akey").value.trim()); r.className = "res ok"; r.textContent = `Подключено: ${m.name || "сервер YaPro Katya_3 Осмысление"}.`; setTimeout(renderSettings, 1500); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; } };
   }
 }
 function normAddr(a) { a = String(a || "").trim().replace(/\/+$/, ""); if (!a) throw new Error("укажите адрес"); if (!/^https?:\/\//.test(a)) a = (/^(\d+\.){3}\d+|^localhost|:\d+$/.test(a) ? "http://" : "https://") + a; return a; }
 async function fetchManifest(addr) {
   const base = normAddr(addr);
-  for (const u of base.endsWith(".json") ? [base] : [base + "/.well-known/dewiar.json", base + "/dewiar.json"]) {
-    try { const r = await http("GET", u, { timeout: 10000 }); if (r.status === 200) { const d = JSON.parse(r.body); if (d.dewiar) return d; } } catch (e) { }
+  for (const u of base.endsWith(".json") ? [base] : [base + "/.well-known/katya3.json", base + "/katya3.json"]) {
+    try { const r = await http("GET", u, { timeout: 10000 }); if (r.status === 200) { const d = JSON.parse(r.body); if (d.katya3) return d; } } catch (e) { }
   }
-  throw new Error("по этому адресу нет сервера Dewiar (нужен файл /.well-known/dewiar.json)");
+  throw new Error("по этому адресу нет сервера YaPro Katya_3 Осмысление (нужен файл /.well-known/katya3.json)");
 }
 // 127.0.0.1 / localhost на телефоне — это сам телефон (19.10: QR с компьютера дал адрес LM Studio 127.0.0.1:1234 — 16 сбоев)
 const SELF_HOST_RX = /^https?:\/\/(?:127\.\d+\.\d+\.\d+|localhost|0\.0\.0\.0|\[::1\])(?::\d+)?(?:\/|$)/i;
@@ -158,9 +158,9 @@ async function probeServer(addr) {
   }
   throw new Error("сервер не нашёлся. Телефон в той же сети Wi-Fi? Адрес и порт верные?");
 }
-/* Файл настроек или манифест сервера Dewiar (формат компьютера: llm.profiles, stt/tts.remote) → настройки телефона.
+/* Файл настроек или манифест сервера YaPro Katya_3 Осмысление (формат компьютера: llm.profiles, stt/tts.remote) → настройки телефона.
    ${KEY} в строках — место для кода доступа, который выдал администратор. */
-/* Настройки по ссылке или из файла меняют, куда уходят голос и вопросы, — без спроса нельзя: ссылку dewiar://import
+/* Настройки по ссылке или из файла меняют, куда уходят голос и вопросы, — без спроса нельзя: ссылку katya3://import
    может подсунуть любая страница, код или сообщение. Показываем, на какие серверы всё переедет. */
 function cfgAsk(m) {
   const host = (u) => { try { return new URL(String(u)).host; } catch (e) { return String(u || "").slice(0, 60); } };
@@ -168,7 +168,7 @@ function cfgAsk(m) {
   const rows = [prof.base_url && "Мозг: " + host(prof.base_url), m && m.stt && m.stt.remote && m.stt.remote.base_url && "Распознавание речи: " + host(m.stt.remote.base_url),
                 m && m.tts && m.tts.remote && m.tts.remote.base_url && "Голос: " + host(m.tts.remote.base_url),
                 m && m.ha && m.ha.url && "Home Assistant: " + host(m.ha.url)].filter(Boolean);
-  return confirm("Перенести настройки?\n\n" + (rows.join("\n") || "без серверов") + "\n\nСоглашайтесь, только если сами открыли этот код в своей студии Dewiar.");
+  return confirm("Перенести настройки?\n\n" + (rows.join("\n") || "без серверов") + "\n\nСоглашайтесь, только если сами открыли этот код в своей студии YaPro Katya_3 Осмысление.");
 }
 /* Умный дом из кода «Перенести настройки» (№852, 18.11: «мозг перенёсся, а Home Assistant — нет»): Яндекс — токен,
    Home Assistant — адрес и токен; дальше они расходятся по своим устройствам, как при ручном подключении. */
@@ -202,21 +202,21 @@ function cmpVer(a, b) {
   return 0;
 }
 /* Обновление внутри приложения (18.10: «в Загрузках копятся версии, не каждый разберётся, где удалить»): «Обновить» —
-   Dewiar сам качает новую версию в свою папку (Update.java, с проверкой sha256), открывает установщик Android, а
-   после установки файл удаляет. Старые Dewiar-….apk, скачанные браузером раньше, — «Открыть Загрузки». Нет моста
+   YaPro Katya_3 Осмысление сам качает новую версию в свою папку (Update.java, с проверкой sha256), открывает установщик Android, а
+   после установки файл удаляет. Старые YaPro Katya_3 Осмысление-….apk, скачанные браузером раньше, — «Открыть Загрузки». Нет моста
    (старая сборка) — как раньше: ссылка для браузера. */
 let updInfo = null, updWantInstall = false;
 function updRender(html, cls) { const r = $("#upd-res"); if (r) { r.className = "res " + (cls || "ok"); r.innerHTML = html; updWire(); } }
 function updWire() {
   const go = $("#upd-go"), inst = $("#upd-inst"), dl = $("#upd-dl");
-  if (go) go.onclick = () => { if (!updInfo) return; updRender(`Скачиваю Dewiar ${esc(updInfo.version)}… <b id="upd-pct"></b>`); D.updateGet(updInfo.url, updInfo.sha || ""); };
+  if (go) go.onclick = () => { if (!updInfo) return; updRender(`Скачиваю YaPro Katya_3 Осмысление ${esc(updInfo.version)}… <b id="upd-pct"></b>`); D.updateGet(updInfo.url, updInfo.sha || ""); };
   if (inst) inst.onclick = () => updInstall();
-  if (dl) dl.onclick = () => { if (!D.openDownloads()) toast("Откройте «Файлы» → «Загрузки» и удалите Dewiar-….apk"); };
+  if (dl) dl.onclick = () => { if (!D.openDownloads()) toast("Откройте «Файлы» → «Загрузки» и удалите YaPro Katya_3 Осмысление-….apk"); };
 }
 function updInstall() {
   const r = D.updateInstall();
-  if (r === "perm") { updWantInstall = true; updRender(`Разрешите Dewiar устанавливать обновления (один раз) — вернитесь, и установка начнётся сама.<button class="btn w" id="upd-inst" style="margin-top:8px">Установить</button>`); }
-  else if (r === "ok") updRender(`Открылась установка — нажмите «Обновить». Скачанный файл Dewiar потом удалит сам.`);
+  if (r === "perm") { updWantInstall = true; updRender(`Разрешите YaPro Katya_3 Осмысление устанавливать обновления (один раз) — вернитесь, и установка начнётся сама.<button class="btn w" id="upd-inst" style="margin-top:8px">Установить</button>`); }
+  else if (r === "ok") updRender(`Открылась установка — нажмите «Обновить». Скачанный файл YaPro Katya_3 Осмысление потом удалит сам.`);
   else updRender(`Файл обновления пропал — нажмите «Обновить» ещё раз.<button class="btn w" id="upd-go" style="margin-top:8px">Обновить</button>`, "bad");
 }
 N.on("upd_progress", e => { const p = $("#upd-pct"); if (p) p.textContent = e.pct >= 0 ? e.pct + "%" : ""; });
@@ -226,10 +226,10 @@ N.on("upd_ready", () => { plog("info", "⬇️ обновление скачан
 N.on("upd_retry", e => plog("warn", `⬇️ обновление: попытка ${e.try} — ${e.error}`));
 N.on("upd_error", e => { plog("warn", `⬇️ обновление не скачалось: ${e.error}`);
   updRender(`Не скачалось три раза: ${esc(e.error || "ошибка связи")}. Похоже, файл портит сеть — VPN, прокси или экономия трафика. `
-    + `Выключите их и попробуйте ещё раз — или скачайте Dewiar со страницы <b>dewiar.pro</b> в браузере и установите поверх: всё сохранится.`
+    + `Выключите их и попробуйте ещё раз — или скачайте YaPro Katya_3 Осмысление со страницы <b>katya3.local</b> в браузере и установите поверх: всё сохранится.`
     + `<button class="btn w" id="upd-go" style="margin-top:8px">Попробовать ещё раз</button>`, "bad"); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && updWantInstall && D.updateCanInstall && D.updateCanInstall()) { updWantInstall = false; updInstall(); } });
-const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые Dewiar-….apk, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
+const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые YaPro Katya_3 Осмысление-….apk, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
 /* «обновись» голосом: есть новее — открываем «О приложении» и запускаем обновление; нет — говорим, какая стоит.
    install=false («проверь обновления», «есть новая версия?») — только говорим и показываем «О приложении», без скачивания;
    детский режим — не скачиваем и настройки (PIN) не открываем: обновление ставит взрослый */
@@ -251,7 +251,7 @@ async function updateSay(install) {
     openSettings("about");
     setTimeout(() => { checkUpdate(true).then(() => { const g = $("#upd-go"); if (g) g.click(); }); }, 400);
     return `Есть новая версия ${a.version} — обновляю. Всё ваше сохранится.`;
-  } catch (e) { return "Не получилось проверить обновление — нет связи с dewiar.pro. Попробуйте чуть позже."; }
+  } catch (e) { return "Не получилось проверить обновление — нет связи с katya3.local. Попробуйте чуть позже."; }
 }
 /* Ритм обновлений (1.0.53, владелец 20.11: «обновлений несколько раз в день — некоторых уже не радует; напоминать раз в
    2–3 дня, вручную — сразу»): сама предлагаю не раньше чем через 2 дня после того, как встала нынешняя версия, плюс своя
@@ -270,7 +270,7 @@ async function checkUpdate(manual) {
   try {
     const inf = JSON.parse(D.info() || "{}");
     if (inf.store) {                                   // сборка для магазинов (RuStore, Google Play): обновляет магазин
-      if (manual && r) updRender("Обновления приходят через магазин приложений, откуда вы установили Dewiar.");
+      if (manual && r) updRender("Обновления приходят через магазин приложений, откуда вы установили YaPro Katya_3 Осмысление.");
       return false;
     }
     const cur = inf.version || "0", due = updDue(cur);
@@ -286,7 +286,7 @@ async function checkUpdate(manual) {
     if (newer && hands && !a.hands_apk) {
       // отчёт 835 (17.11): «скачиваю версию с руками, приходит обновление — и руки слетают; после каждого обновления
       // скачивать заново» — в выпуске не было сборки с «руками», и ставилась обычная. Теперь ждём её, обычной не заменяем
-      if (r) { r.className = "res"; r.textContent = `Есть Dewiar ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится. Обычная версия управление приложениями не умеет.`; }
+      if (r) { r.className = "res"; r.textContent = `Есть YaPro Katya_3 Осмысление ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится. Обычная версия управление приложениями не умеет.`; }
       return false;
     }
     if (newer) {
@@ -295,14 +295,14 @@ async function checkUpdate(manual) {
       // №1404 («версия с руками при обновлении скачивает обычную»): какую сборку берём и почему — видно в отчёте
       plog("info", `⬆ обновление ${a.version}: ${hands && a.hands_apk ? "с «руками»" : "обычная"} (руки: ${D.handsState ? D.handsState() || "выкл." : "—"}) → ${url.split("/").pop()}`);
       if (r) {
-        if (D.updateGet) updRender(`Есть Dewiar ${esc(a.version)}.<button class="btn w p" id="upd-go" style="margin-top:8px">Обновить</button>`);
-        else { r.className = "res ok"; r.innerHTML = `Есть Dewiar ${esc(a.version)}. <a href="${esc(url)}">Скачать</a> — откройте файл и нажмите «Обновить».`; }
+        if (D.updateGet) updRender(`Есть YaPro Katya_3 Осмысление ${esc(a.version)}.<button class="btn w p" id="upd-go" style="margin-top:8px">Обновить</button>`);
+        else { r.className = "res ok"; r.innerHTML = `Есть YaPro Katya_3 Осмысление ${esc(a.version)}. <a href="${esc(url)}">Скачать</a> — откройте файл и нажмите «Обновить».`; }
       } else {
-        D.notify("Новая версия Dewiar " + a.version, "Ещё → О приложении → Обновить");
+        D.notify("Новая версия YaPro Katya_3 Осмысление " + a.version, "Ещё → О приложении → Обновить");
         // 29.10 (255 телефонов на 0.7.1: уведомление без разрешения пропадает молча) — и карточкой на главном экране, одной кнопкой
         if (!busy && state === "idle" && !($("#card") && $("#card").textContent.trim()) && S.updCardFor !== a.version) {
           S.updCardFor = a.version; saveS();
-          showCard(`<div class="card upd"><b>Есть новая версия Dewiar ${esc(a.version)}</b><p class="hint" style="margin:4px 0 10px">Быстрее, с исправлениями. Всё ваше сохранится.</p>
+          showCard(`<div class="card upd"><b>Есть новая версия YaPro Katya_3 Осмысление ${esc(a.version)}</b><p class="hint" style="margin:4px 0 10px">Быстрее, с исправлениями. Всё ваше сохранится.</p>
             <div class="row2"><button class="btn p" id="updc-go" style="flex:1">Обновить</button><button class="btn" id="updc-x">Позже</button></div></div>`);
           $("#updc-go").onclick = () => { showCard(""); openSettings("about"); setTimeout(() => { checkUpdate(true).then(() => { const g = $("#upd-go"); if (g) g.click(); }); }, 400); };
           $("#updc-x").onclick = () => showCard("");
@@ -549,7 +549,7 @@ function pdfLoad() {
   if (pdfLib) return pdfLib;
   pdfLib = new Promise((ok, no) => {
     if (window.pdfjsLib) return ok(window.pdfjsLib);
-    const s = document.createElement("script"); s.src = window.DEWIAR_PDFJS_SRC || "vendor/pdf.min.js";
+    const s = document.createElement("script"); s.src = window.KATYA3_PDFJS_SRC || "vendor/pdf.min.js";
     s.onload = () => { const L = window.pdfjsLib; if (!L) return no(new Error("чтение PDF не загрузилось"));
       L.GlobalWorkerOptions.workerSrc = s.src.replace(/pdf\.min\.js$/, "pdf.worker.min.js"); ok(L); };
     s.onerror = () => { pdfLib = null; no(new Error("чтение PDF не загрузилось")); };
@@ -659,10 +659,10 @@ N.on("resume", () => { try { remLateWatch(false); if (setTab === "sound" && $("#
 setTimeout(() => { try { remLateWatch(true); } catch (e) { } }, 3500);
 setTimeout(() => { try { handsWatch(true); } catch (e) { } }, 2500);   // после приветствия: карточка не перебивает его
 N.on("pause", () => { if (state === "listening") stopListen(), setState("idle"); });
-/* Что пришло снаружи (MainActivity.handle): при запуске — через Dewiar.takeIntent(), когда страница уже открыта — событием
+/* Что пришло снаружи (MainActivity.handle): при запуске — через YaPro Katya_3 Осмысление.takeIntent(), когда страница уже открыта — событием
    intent. listen — кнопка помощника, type — ярлык «написать», say — текст из «Поделиться», import — файл настроек,
-   link — ссылка dewiar:// (QR с настройками или адрес сервера). */
-/* 1.0.94 (человек 28.11: «записываю разговоры, потом расшифровываю, чтобы ничего не забыть — файлом записи с телефона в Dewiar
+   link — ссылка katya3:// (QR с настройками или адрес сервера). */
+/* 1.0.94 (человек 28.11: «записываю разговоры, потом расшифровываю, чтобы ничего не забыть — файлом записи с телефона в YaPro Katya_3 Осмысление
    не поделиться»): запись из «Поделиться» расшифровывает сервер распознавания (тот же, что слушает голос; AudioFile.java режет
    на куски и шлёт по очереди), текст — заметкой в папку «Разговоры» и вложением в поле ввода: «Кратко… дела — запиши». */
 let audioJob = null;
@@ -671,7 +671,7 @@ function audioShared(name) {
   const ce = cloudEars();
   const c = S.stt.engine === "server" && S.stt.url ? { url: S.stt.url, key: S.stt.key || "", model: S.stt.model || "" } : ce ? { url: ce.url, key: ce.key, model: "gigaam" } : null;
   if (!c || !D.transcribeShared) {
-    showBot("Чтобы расшифровать запись, нужно распознавание на сервере: войдите аккаунтом dewiar.pro (Настройки → Мозг) или укажите свой сервер распознавания (Настройки → Слух).");
+    showBot("Чтобы расшифровать запись, нужно распознавание на сервере: войдите аккаунтом katya3.local (Настройки → Мозг) или укажите свой сервер распознавания (Настройки → Слух).");
     return;
   }
   audioJob = { id: uid("a"), name: name || "запись" };
@@ -708,7 +708,7 @@ function handleIntent(e) {
   else if (e.action === "note") openNoteSoon(e.id);           // «Посмотреть вложения» в окне напоминания
   else if (e.action === "capture") captureStart();             // значок «Записать» на рабочем столе
   else if (e.action === "import") { try { const m = JSON.parse(e.text); if (!cfgAsk(m)) return; applyConfig(m, ""); showBot("Настройки с компьютера применены. Мозг: " + brainName() + "."); } catch (x) { showBot("Файл настроек не подошёл: " + x.message, "err"); } }
-  else if (e.action === "link" && /^dewiar:\/\/import/.test(e.url || "")) {        // QR из студии на компьютере
+  else if (e.action === "link" && /^katya3:\/\/import/.test(e.url || "")) {        // QR из студии на компьютере
     try {
       let c = (/[?&]c=([^&]+)/.exec(e.url) || [])[1] || ""; c = c.replace(/-/g, "+").replace(/_/g, "/"); while (c.length % 4) c += "=";
       const m = JSON.parse(decodeURIComponent(escape(atob(c))));
@@ -724,22 +724,22 @@ function handleIntent(e) {
   }
   else if (e.action === "close") openClose("");                                     // нажали уведомление «Близких»
   else if (e.action === "work") openWork("");                                       // уведомление «Работы» (CloseWatch)
-  else if (e.action === "link" && /^dewiar:\/\/home\?/.test(e.url || "")) homeClaimFlow(e.url);   // синхронизация по Wi-Fi (0.59)
-  else if (e.action === "link" && /^dewiar:\/\/pair/.test(e.url || "")) devClaimFlow(e.url);      // код устройства (download.php?pair=)
-  else if (e.action === "link" && /^dewiar:\/\/work/.test(e.url || "")) wkLink(e.url);         // приглашение на работу (download.php?work=)
+  else if (e.action === "link" && /^katya3:\/\/home\?/.test(e.url || "")) homeClaimFlow(e.url);   // синхронизация по Wi-Fi (0.59)
+  else if (e.action === "link" && /^katya3:\/\/pair/.test(e.url || "")) devClaimFlow(e.url);      // код устройства (download.php?pair=)
+  else if (e.action === "link" && /^katya3:\/\/work/.test(e.url || "")) wkLink(e.url);         // приглашение на работу (download.php?work=)
   else if (e.action === "news") { closeSheets(); annCheck(true); }                   // уведомление объявления (CloseLive)
   else if (e.action === "close_call") {                                             // уведомление звонка близкого (CloseLive)
     clAutoAnswer = e.answer ? { pid: e.pid, until: Date.now() + 40000 } : null; clPoll(); }
-  else if (e.action === "link" && /^dewiar:\/\/close/.test(e.url || "")) clAcceptLink(e.url);    // приглашение в «Близкие»
-  else if (e.action === "link" && /^dewiar:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в Dewiar»
+  else if (e.action === "link" && /^katya3:\/\/close/.test(e.url || "")) clAcceptLink(e.url);    // приглашение в «Близкие»
+  else if (e.action === "link" && /^katya3:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в YaPro Katya_3 Осмысление»
     S.refPending = ((/[?&]c=([A-Za-z0-9]+)/.exec(e.url) || [])[1] || "").toUpperCase(); saveS();
     if (S.llm.cloud) refPendingUse();
-    else showBot("Код приглашения сохранён. Подключите мозг Dewiar — и подарок придёт сам.");
+    else showBot("Код приглашения сохранён. Подключите мозг YaPro Katya_3 Осмысление — и подарок придёт сам.");
   }
   else if (e.action === "link") { const m = /server=([^&]+)/.exec(e.url || ""); if (m) { openSettings("brain"); setTimeout(() => { const d = $(".brainalt"); if (d) d.open = true; $('.tile[data-w="pc"]').click(); $("#w-addr").value = decodeURIComponent(m[1]); }, 300); } }
 }
-/* №980, третий раз (владелец 25.11: «активная Лира — в уведомлении Патрик»): напоминания, пришедшие с компьютера до 0.9.92,
-   лежат без «кто ставил», и уведомление подписывалось «текущим обликом», оставшимся от Патрика. Один раз при запуске
+/* №980, третий раз (владелец 25.11: «активная Катя — в уведомлении Катерина»): напоминания, пришедшие с компьютера до 0.9.92,
+   лежат без «кто ставил», и уведомление подписывалось «текущим обликом», оставшимся от Катерины. Один раз при запуске
    подписываем такие главным персонажем сейчас; новые приходят с who (sync). */
 setTimeout(() => { try { const pid = S.persona; if (!pid || !PERSONAS.some(p => p.id === pid)) return;
   JSON.parse(D.alarms() || "[]").filter(a => a && a.id && !a.who).forEach(a => D.alarmSet(JSON.stringify(Object.assign({}, a, { who: pid })))); } catch (e) { } }, 4000);

@@ -1,11 +1,11 @@
-"""Экзамен телефона 0.9.18 (03.11, HONOR, «Dewiar chat · телефон», сдано 55 из 72; владелец: «Лира довольно плохо работает»).
+"""Экзамен телефона 0.9.18 (03.11, HONOR, «YaPro Katya_3 Осмысление chat · телефон», сдано 55 из 72; владелец: «Катя довольно плохо работает»).
 Провалы — ответы словами без действия и выдумки. Подставная модель отвечает «плохо» — как на экзамене; проверяем, что
 приложение переспросило и в итоге действие вызвано; что обычные короткие ответы на разговор не переспрашиваются; что
 «слушай …, напомни …» ставит напоминание; что числа до calc не уходят в ответ; что вопросы о приложении идут по руководству."""
 import os, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -58,13 +58,13 @@ with sync_playwright() as p:
     ok("close_wave" in r["calls"] and any("close_wave" in a or "close (op wave)" in a for a in r["asks"][1:2]), f"переспросила — и правда помахала (close_wave): {r['calls']} {r['asks'][1:2]}")
 
     # 2. «…Отметь как исполненное» — теперь отмечается сразу, без модели; и «Отметила! 🎉» без mark_done — обещание
-    d = pg.evaluate("doneParse('Лира, я позвонила Игорю и сделала тренировку. Отметь как исполненное')")
+    d = pg.evaluate("doneParse('Катя, я позвонила Игорю и сделала тренировку. Отметь как исполненное')")
     ok(d and d["explicit"] and len(d["items"]) == 2 and "Игорю" in d["items"][0] and "тренировку" in d["items"][1].lower(), f"«…Отметь как исполненное» — два дела, без модели: {d}")
     d2 = pg.evaluate("doneParse('отметь, что я купил хлеб')")
     ok(d2 and any("хлеб" in x for x in d2["items"]), f"«отметь, что я купил хлеб» — отметка без модели: {d2}")
-    c = pg.evaluate("(() => { const c = claimedAction('Отметила! 🎉', new Set(), 'Лира, я позвонила Игорю и сделала тренировку. Отметь как исполненное'); return c && c.tool; })()")
+    c = pg.evaluate("(() => { const c = claimedAction('Отметила! 🎉', new Set(), 'Катя, я позвонила Игорю и сделала тренировку. Отметь как исполненное'); return c && c.tool; })()")
     ok(c == "mark_done", f"«Отметила! 🎉» без действия — mark_done: {c}")
-    r = run("Лира, я позвонила Игорю и сделала тренировку. Отметь как исполненное", "Отметила! 🎉", "mark_done", {}, "")
+    r = run("Катя, я позвонила Игорю и сделала тренировку. Отметь как исполненное", "Отметила! 🎉", "mark_done", {}, "")
     ok(not r["asks"] and "Отметил" in r["bot"] and "Игорю" in r["bot"], f"отметка — сразу, без модели: {r['bot']}")
 
     # 3. «Удали задачу» — «Удалила» без remove_task
@@ -81,8 +81,8 @@ with sync_playwright() as p:
     # 5. Погода: «Привет! Какая сейчас погода в Минске?» — без модели (приветствие не мешает); модель «Давай гляну» — переспрос
     q = pg.evaluate("wqParse('Привет! Какая сейчас погода в Минске?')")
     ok(q and q["city"] == "Минске" and q["day"] == 0, f"«Привет! Какая погода в Минске?» — погода сразу, город понят: {q}")
-    q = pg.evaluate("wqParse('Здравствуйте, Лира! Какая погода завтра в Минске?')")
-    ok(q and q["city"] == "Минске" and q["day"] == 1, f"«Здравствуйте, Лира! …завтра» — тоже: {q}")
+    q = pg.evaluate("wqParse('Здравствуйте, Катя! Какая погода завтра в Минске?')")
+    ok(q and q["city"] == "Минске" and q["day"] == 1, f"«Здравствуйте, Катя! …завтра» — тоже: {q}")
     ok(pg.evaluate("wqParse('Привет! А погода?')") is not None, "«Привет! А погода?» — погода в городе человека")
     h = pg.evaluate("orderUndone('Привет! Какая сейчас погода в Минске?', 'Привет! Давай гляну.', new Set())")
     ok("weather" in h, f"«Давай гляну» без погоды — переспрос с подсказкой weather: {h[:90]}")
@@ -118,9 +118,9 @@ with sync_playwright() as p:
                        ("А есть у тебя видеоуроки, чтобы посмотреть, что ты умеешь?", "Видеоурок"),
                        ("Как мне добавить маму, чтобы мы могли переписываться через наших помощников?", "Пригласить")):
         r = run(ask_, "Ответ по руководству.", "app_help", {"query": ask_}, "")
-        ok(want in r["asks"][0] and "Из руководства Dewiar" in r["asks"][0], f"«{ask_[:40]}…» — руководство приложено к вопросу ({want})")
-    h = pg.evaluate("appHelpMissing('Можно вести учёт вместе?', 'Но общего бюджета с женой в Dewiar пока нет — это функция, которой у меня сейчас нет.', new Set())")
-    ok("app_help" in h, "«в Dewiar пока нет» без руководства — переспрос: загляни в app_help")
+        ok(want in r["asks"][0] and "Из руководства YaPro Katya_3 Осмысление" in r["asks"][0], f"«{ask_[:40]}…» — руководство приложено к вопросу ({want})")
+    h = pg.evaluate("appHelpMissing('Можно вести учёт вместе?', 'Но общего бюджета с женой в YaPro Katya_3 Осмысление пока нет — это функция, которой у меня сейчас нет.', new Set())")
+    ok("app_help" in h, "«в YaPro Katya_3 Осмысление пока нет» без руководства — переспрос: загляни в app_help")
     ok(pg.evaluate("appHelpMissing('Есть у тебя видеоуроки?', 'Да, в «Всё» → «Видеоуроки».', new Set(['app_help']))") == "", "после руководства — без переспроса")
 
     # 9. «через сколько дней» — назвать число дней
@@ -141,8 +141,8 @@ with sync_playwright() as p:
            f"разговор «{ask_}» → «{ans}» — без переспроса")
     r = pg.evaluate("""async () => { _said = []; _asks = []; history = [];
       _plan = (msgs, i) => ({ text: "Привет! Рада слышать." });
-      await ask("Привет, Лира!"); await new Promise(r => setTimeout(r, 100)); return _asks.length; }""")
-    ok(r == 1, f"«Привет, Лира!» — один ответ модели, без переспроса: {r}")
+      await ask("Привет, Катя!"); await new Promise(r => setTimeout(r, 100)); return _asks.length; }""")
+    ok(r == 1, f"«Привет, Катя!» — один ответ модели, без переспроса: {r}")
 
     # 12. Креатив: рифма, «короткая» — до 8 предложений, только существующие песни
     ok(pg.evaluate("STORY_ASK.test('Сочини короткую смешную историю про шкаф, который не хотел собираться.')") and "8 предложений" in pg.evaluate("STORY_NOTE"),
@@ -151,7 +151,7 @@ with sync_playwright() as p:
 
     b.close()
 
-    # 13. Кто отвечал: строка «: dewiar-server w3» в потоке — в журнал и в отчёт экзамена; «: keepalive» не ломает разбор
+    # 13. Кто отвечал: строка «: katya3-server w3» в потоке — в журнал и в отчёт экзамена; «: keepalive» не ломает разбор
     # (настоящий llmStream, без подмены — отдельной страницей)
     b = p.chromium.launch(); pg = b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route("https://**", lambda r: r.abort())
@@ -159,11 +159,11 @@ with sync_playwright() as p:
     srv = pg.evaluate("""async () => {
       Object.assign(S.llm, { cloud: true, api_key: 'k', base_url: 'http://127.0.0.1:9/cloud.php?p=', model: 'chat' });
       const keepHttp = http; turnServers = new Set(); const seen = {};
-      http = async (m, u, o) => { seen.idle = o.idle; o.onChunk(": dewiar-server w3\\n\\n: keepalive\\n\\ndata: " + JSON.stringify({ choices: [{ delta: { content: "Привет!" } }] }) + "\\n\\ndata: [DONE]\\n\\n"); return { status: 200, body: "" }; };
+      http = async (m, u, o) => { seen.idle = o.idle; o.onChunk(": katya3-server w3\\n\\n: keepalive\\n\\ndata: " + JSON.stringify({ choices: [{ delta: { content: "Привет!" } }] }) + "\\n\\ndata: [DONE]\\n\\n"); return { status: 200, body: "" }; };
       try { const r = await llmStream([{ role: "user", content: "привет" }], null, () => {}, null, {});
         const r2 = await llmStream([{ role: "user", content: "сделай программу" }], null, () => {}, null, { idle: 300000 });
         return { text: r.text, srv: [...turnServers], idle: seen.idle }; } finally { http = keepHttp; } }""")
-    ok(srv["text"] == "Привет!" and srv["srv"] == ["w3"], f"«: dewiar-server w3» и «: keepalive» — сервер запомнен, текст цел: {srv}")
+    ok(srv["text"] == "Привет!" and srv["srv"] == ["w3"], f"«: katya3-server w3» и «: keepalive» — сервер запомнен, текст цел: {srv}")
     ok(srv["idle"] == 300000, f"длинная генерация (программа) — поток может молчать до 5 минут: {srv['idle']}")
     b.close()
 

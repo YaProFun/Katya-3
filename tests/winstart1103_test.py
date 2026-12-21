@@ -1,15 +1,15 @@
-"""«Dewiar не запускается» (диагностика с ПК 0.76.0: №456, №469, №471, №472, №476, №489), 03.11.
+"""«YaPro Katya_3 Осмысление не запускается» (диагностика с ПК 0.76.0: №456, №469, №471, №472, №476, №489), 03.11.
 №469 (Windows 10): WebView2 записан в реестре, но файлов среды нет — pywebview только пишет «WebView2 initialization
 failed… Couldn't find a compatible Webview2 Runtime installation» в журнал, окна оставались пустыми и закрыть их было
 нечем. Теперь эту запись ловим (WV2_FAIL), окна убираем, прямо говорим, что сломано и как починить (страница Microsoft),
 студия — в браузере. Диагностика видит, что файлов среды нет (doctor.wv2_files_ok).
 №471, №472: журналов нет вовсе — интерфейс (pythonw, без консоли) упал раньше своего журнала, человек не видел ничего.
-Теперь — окно Windows с подсказкой и %TEMP%\\dewiar-ui-crash.txt, его кладёт в отчёт диагностика.
+Теперь — окно Windows с подсказкой и %TEMP%\\katya3-ui-crash.txt, его кладёт в отчёт диагностика.
 №457 (журнал): «WinError 1005» во временной папке (RAM-диск) убивал сторожа сигнала «покажись» — повторный запуск больше
 не показывал виджет. Теперь сторож ошибку переживает."""
 import logging, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -25,7 +25,7 @@ import app  # noqa: E402
 # №469: запись pywebview о сбое WebView2 -> событие; страничный сторож по нему убирает окна
 app.wv2_fail_watch(); app.wv2_fail_watch()
 lg = logging.getLogger("pywebview")
-ok(sum(1 for h in lg.handlers if getattr(h, "_dewiar", False)) == 1, "слушатель журнала pywebview — один, сколько ни зови")
+ok(sum(1 for h in lg.handlers if getattr(h, "_katya3", False)) == 1, "слушатель журнала pywebview — один, сколько ни зови")
 ok(not app.WV2_FAIL.is_set(), "пока сбоя нет — события нет")
 lg.error("WebView2 initialization failed with exception:\n Couldn't find a compatible Webview2 Runtime installation")
 ok(app.WV2_FAIL.is_set(), "№469: «WebView2 initialization failed» в журнале pywebview — замечено")
@@ -60,8 +60,8 @@ except RuntimeError as e:
 ok("RuntimeError: проверка" in txt, "текст сбоя с трассировкой")
 fb = src[src.index("def fatal_box"):src.index("try:\n    from settings import")]
 ok("CRASH_NAME" in fb and "MessageBoxW" in fb and "Диагностика" in fb, "Windows: файл сбоя и окно с тем, что делать")
-ok('"dewiar-ui-crash.txt"' in dsrc and app.CRASH_NAME == "dewiar-ui-crash.txt", "диагностика кладёт файл сбоя в отчёт")
-ok("dewiar-ui.log" in src and "dewiar-ui.log" in dsrc, "нет папки журнала — журнал во временной папке, и он тоже в отчёте")
+ok('"katya3-ui-crash.txt"' in dsrc and app.CRASH_NAME == "katya3-ui-crash.txt", "диагностика кладёт файл сбоя в отчёт")
+ok("katya3-ui.log" in src and "katya3-ui.log" in dsrc, "нет папки журнала — журнал во временной папке, и он тоже в отчёте")
 
 # №457 (журнал): сторож сигнала «покажись» переживает ошибку временной папки
 w = mw[mw.index("def watch():"):mw.index("threading.Thread(target=watch")]

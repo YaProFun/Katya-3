@@ -1,9 +1,9 @@
 """Песочница для кода задач («Большие задачи», выпуск 5, docs/HARNESS.md). Раньше run_python задачи читал любой файл
-человека (~/.config/Dewiar, профили браузеров, ~/.ssh), писал куда угодно, ходил в сеть, а по таймауту погибал только сам
+человека (~/.config/YaPro Katya_3 Осмысление, профили браузеров, ~/.ssh), писал куда угодно, ходил в сеть, а по таймауту погибал только сам
 скрипт — его дети жили дальше. Теперь (core/sandbox.py) — во всех режимах: bwrap и landlock (настоящая изоляция, если
 есть) и охрана (guard):
 - запись вне папки задачи и временной папки — отказ (файла снаружи нет), служебные файлы задачи — только чтение;
-- чтение ~/.ssh, профиля браузера, папок Dewiar (настройки, состояние), папки ассистента вне папки задачи — отказ;
+- чтение ~/.ssh, профиля браузера, папок YaPro Katya_3 Осмысление (настройки, состояние), папки ассистента вне папки задачи — отказ;
   данная человеком папка — читается, но не пишется;
 - в окружении кода нет ни ключей, ни токенов, ни SSH_AUTH_SOCK;
 - сеть выключена — к слушающему сокету на 127.0.0.1 не подключиться (и сервер не видит подключения); включена — к
@@ -22,17 +22,17 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from task_mock import Host, Mock, done, ok  # noqa: E402  (задаёт папки Dewiar проверки: DEWIAR_CONFIG_DIR, DEWIAR_STATE_DIR)
+from task_mock import Host, Mock, done, ok  # noqa: E402  (задаёт папки YaPro Katya_3 Осмысление проверки: KATYA3_CONFIG_DIR, KATYA3_STATE_DIR)
 import sandbox as S  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="sbx-"))
 HOME = TMP / "home"
-CFG, ST = Path(os.environ["DEWIAR_CONFIG_DIR"]), Path(os.environ["DEWIAR_STATE_DIR"])
+CFG, ST = Path(os.environ["KATYA3_CONFIG_DIR"]), Path(os.environ["KATYA3_STATE_DIR"])
 os.environ.update(HOME=str(HOME), OPENAI_API_KEY="sk-proba-SECRET-1", SSH_AUTH_SOCK=str(TMP / "agent.sock"))
-os.environ["DEWIAR_RUNNER" + "_KEY"] = "dr-SECRET-2"          # имя по частям: открытая копия ищет «…_KEY=» как утечку
-os.environ.pop("DEWIAR_SANDBOX", None)
+os.environ["KATYA3_RUNNER" + "_KEY"] = "dr-SECRET-2"          # имя по частям: открытая копия ищет «…_KEY=» как утечку
+os.environ.pop("KATYA3_SANDBOX", None)
 
-# личное человека и папки Dewiar
+# личное человека и папки YaPro Katya_3 Осмысление
 (HOME / ".ssh").mkdir(parents=True)
 (HOME / ".ssh/id_test").write_text("SSH-KEY-SECRET", encoding="utf-8")
 (HOME / ".mozilla/firefox/p1").mkdir(parents=True)
@@ -140,7 +140,7 @@ def check_mode(label, m):
     ok(not OUTSIDE.exists() and not (HOME / "плохо.txt").exists(),
        f"{label}: запись вне папки задачи — отказ, снаружи файла нет ({res['w_outside'][:70]}; {res['w_home'][:50]})")
     if m in ("guard", "landlock"):
-        ok("Dewiar (песочница" in res["w_outside"] and "outputs/" in res["w_outside"], f"{label}: отказ понятен модели: {res['w_outside'][:120]}")
+        ok("YaPro Katya_3 Осмысление (песочница" in res["w_outside"] and "outputs/" in res["w_outside"], f"{label}: отказ понятен модели: {res['w_outside'][:120]}")
     ok(res["w_service"].startswith("ERR") and (TASK / "задача.json").read_text() == '{"id": "x"}', f"{label}: служебный файл задачи — только чтение")
     ok(res["w_grant"].startswith("ERR") and not (GRANT / "новый.txt").exists(), f"{label}: данная человеком папка — не пишется")
     for k in ("r_ssh", "r_browser", "r_docs", "r_cfg", "r_state", "r_ws"):
@@ -167,7 +167,7 @@ def check_mode(label, m):
            f"{label}: без slirp4netns сеть — компьютера целиком, и человек об этом знает ({res2.get('net', '')[:60]})")
     else:
         ok(res2.get("net", "").startswith("ERR") and conns2 == 0,
-           f"{label}: сеть дали — а к 127.0.0.1 компьютера (мост Dewiar :8765) всё равно нельзя ({res2.get('net', '')[:80]})")
+           f"{label}: сеть дали — а к 127.0.0.1 компьютера (мост YaPro Katya_3 Осмысление :8765) всё равно нельзя ({res2.get('net', '')[:80]})")
     if m == "bwrap" and HOSTIP:
         ok(res2.get("net_host", "").startswith("OK") and len(accepted2) > n0,
            f"{label}: сеть дали — к адресу компьютера в сети подключение есть ({res2.get('net_host', '')[:60]})")
@@ -214,9 +214,9 @@ time.sleep(60)
 
 print(f"режим по умолчанию: {S.mode()}; bubblewrap: {'есть' if S.bwrap_ok() else 'нет'}; unshare: {'да' if S._unshare_flags() else 'нет'}")
 # охрана без unshare — только Python-охрана (как в Windows и на Linux без пространств имён)
-os.environ["DEWIAR_SANDBOX_UNSHARE"] = "0"
+os.environ["KATYA3_SANDBOX_UNSHARE"] = "0"
 check_mode("охрана", "guard")
-os.environ.pop("DEWIAR_SANDBOX_UNSHARE")
+os.environ.pop("KATYA3_SANDBOX_UNSHARE")
 S._probe.pop("unshare", None)
 if S._unshare_flags():
     check_mode("охрана+unshare", "guard")
@@ -244,9 +244,9 @@ for name, f in (("sh", lambda: subprocess.run(["sh", "-c", "cat ~/.ssh/id_test"]
         out.append(name + ":ERR")
 print(" ".join(out))
 ''', encoding="utf-8")
-os.environ["DEWIAR_SANDBOX_UNSHARE"] = "0"
+os.environ["KATYA3_SANDBOX_UNSHARE"] = "0"
 r = S.run([sys.executable, str(TASK / "_run" / "esc.py"), str(HOME)], TASK, m="guard", timeout=30)
-os.environ.pop("DEWIAR_SANDBOX_UNSHARE")
+os.environ.pop("KATYA3_SANDBOX_UNSHARE")
 import shutil  # noqa: E402
 ok(r.out.strip() and r.out.count(":OK") == (1 if shutil.which("pandoc") else 0) and ("pandoc в папке:OK" in r.out or not shutil.which("pandoc")),
    f"охрана: оболочка, os.system, чужие программы, ctypes, python -I, переименованная копия, конвертер с путём наружу — отказ; "
@@ -255,25 +255,25 @@ ok(r.out.strip() and r.out.count(":OK") == (1 if shutil.which("pandoc") else 0) 
 
 if S.landlock_ok():
     check_mode("landlock", "landlock")
-    os.environ["DEWIAR_SANDBOX_UNSHARE"] = "0"
+    os.environ["KATYA3_SANDBOX_UNSHARE"] = "0"
     check_mode("landlock без unshare", "landlock")
-    os.environ.pop("DEWIAR_SANDBOX_UNSHARE")
+    os.environ.pop("KATYA3_SANDBOX_UNSHARE")
 else:
     print(f"⚠ Landlock нет (ABI {S.landlock_abi()}) — часть «landlock» пропущена")
 if S.bwrap_ok():
     check_mode("bwrap", "bwrap")
     if S.slirp_bin():
-        os.environ["DEWIAR_SANDBOX_SLIRP"] = "0"
+        os.environ["KATYA3_SANDBOX_SLIRP"] = "0"
         check_mode("bwrap без slirp4netns", "bwrap")
-        os.environ.pop("DEWIAR_SANDBOX_SLIRP")
+        os.environ.pop("KATYA3_SANDBOX_SLIRP")
     else:
         print("⚠ slirp4netns нет — своя сеть песочницы не проверена")
     # облако: строгий корень — ни /etc целиком, ни /home, ни папок других людей
-    other = TMP / "runner" / "u2" / "Dewiar"
+    other = TMP / "runner" / "u2" / "YaPro Katya_3 Осмысление"
     other.mkdir(parents=True)
     (other / "чужое.txt").write_text("OTHER-SECRET", encoding="utf-8")
     (TMP / "runner" / "u2" / "grant").write_text("GRANT-SECRET", encoding="utf-8")
-    mine = TMP / "runner" / "u1" / "Dewiar" / "Задачи" / "т"
+    mine = TMP / "runner" / "u1" / "YaPro Katya_3 Осмысление" / "Задачи" / "т"
     (mine / "outputs").mkdir(parents=True)
     rs = S.run([sys.executable, "-c", "import os,sys\nfor p in sys.argv[1:]:\n    print(p, os.path.exists(p))\n"
                 "open('outputs/x.txt','w').write('1')", str(other / "чужое.txt"), str(TMP / "runner/u2/grant"), "/etc/hostname",
@@ -307,7 +307,7 @@ r = tm._tool(t, "run_python", {"code": f"print(open({str(GRANT / 'таблица
 ok(r.startswith("Код выхода 0") and "2" in r and (t.dir / "outputs/итог.txt").exists() and (not asked if REAL else len(asked) == 1),
    f"run_python ({S.mode()}): {'без вопроса человеку (автозапуск выключен)' if REAL else 'с разрешения раз на задачу'}, данная папка читается: {r[:80]!r}")
 # охрана (без настоящей песочницы): run_python — с разрешения раз на задачу, как до выпуска 5 (B1)
-os.environ["DEWIAR_SANDBOX"] = "guard"
+os.environ["KATYA3_SANDBOX"] = "guard"
 asked.clear()
 tg = tm.create("Охрана", "x", start=False)
 r1, r2_ = tm._tool(tg, "run_python", {"code": "print(1)"}), tm._tool(tg, "run_python", {"code": "print(2)"})
@@ -323,7 +323,7 @@ ok(d["sandbox"]["mode"] == "guard" and "человека" in d["sandbox"]["text"
 js = (Path(__file__).resolve().parent.parent / "ui/studio/tasks.js").read_text(encoding="utf-8")
 ok("не от нарочного взлома" in js and "не читает личное" not in js.split("guard:")[1].split("\n")[0],
    "студия: охрана — «от случайных ошибок кода, но не от нарочного взлома»")
-os.environ.pop("DEWIAR_SANDBOX")
+os.environ.pop("KATYA3_SANDBOX")
 asked.clear()
 r = tm._tool(t, "run_python", {"code": f"print(open({str(HOME / '.ssh/id_test')!r}).read())"})
 ok("SSH-KEY-SECRET" not in r and "Код выхода 1" in r, f"задача: ~/.ssh не читается: {r[:120]!r}")
@@ -341,8 +341,8 @@ ok("ПЕСОЧНИЦА" in tm._system(t) and "rewind" in tm._system(t) and "се
 d = tm.detail(t.id)
 ok(d["sandbox"]["mode"] == S.mode() and d["sandbox"]["net"] is False, f"студия видит режим песочницы и сеть: {d['sandbox']}")
 
-# служебные файлы: даже без песочницы (DEWIAR_SANDBOX=off) код их не подделает — после запуска всё как было
-os.environ["DEWIAR_SANDBOX"] = "off"
+# служебные файлы: даже без песочницы (KATYA3_SANDBOX=off) код их не подделает — после запуска всё как было
+os.environ["KATYA3_SANDBOX"] = "off"
 t2 = tm.create("Служебное", "x", start=False)
 tm._tool(t2, "todo_update", {"items": [{"text": "пункт"}]})
 was = (t2.dir / "задачи.json").read_text(encoding="utf-8")
@@ -354,12 +354,12 @@ ok((t2.dir / "задачи.json").read_text(encoding="utf-8") == was and not (t2
    and "folders" not in json.loads((t2.dir / "задача.json").read_text(encoding="utf-8"))
    and "служебные файлы" in (t2.dir / "журнал.md").read_text(encoding="utf-8"),
    "служебное (учёт, итог, задача.json) — после кода как было, в журнале — запись")
-os.environ.pop("DEWIAR_SANDBOX")
+os.environ.pop("KATYA3_SANDBOX")
 
 # run_shell: запрещённое защитой — никогда; в bwrap — без вопроса; под охраной — с разрешения (как code_run)
 asked.clear()
 r = tm._tool(t, "run_shell", {"command": "mkfs.ext4 /dev/sda1"})
-ok("Защита Dewiar запретила" in r and not asked, "run_shell: опасное (форматирование) — запрет без вопроса")
+ok("Защита YaPro Katya_3 Осмысление запретила" in r and not asked, "run_shell: опасное (форматирование) — запрет без вопроса")
 r = tm._tool(t, "run_shell", {"command": "echo привет > outputs/sh.txt && cat outputs/sh.txt"})
 if REAL:
     ok("привет" in r and not asked and (t.dir / "outputs/sh.txt").exists(), f"run_shell в песочнице ({S.mode()}) — без вопроса: {r[:60]!r}")
@@ -367,18 +367,18 @@ if REAL:
     ok("SSH-KEY-SECRET" not in r and not OUTSIDE.exists() and "личное" not in r, f"run_shell в песочнице: ~/.ssh, запись наружу, заметки — нет: {r[:160]!r}")
 else:
     ok("привет" in r and len(asked) == 1, "run_shell под охраной — с разрешения человека")
-os.environ["DEWIAR_SANDBOX"] = "guard"
+os.environ["KATYA3_SANDBOX"] = "guard"
 asked.clear()
 r = tm._tool(t, "run_shell", {"command": "echo ок"})
 ok("ок" in r and len(asked) == 1 and "выполнить в папке задачи" in asked[0], "run_shell под охраной (без bwrap) — спрашивает, как code_run")
-os.environ.pop("DEWIAR_SANDBOX")
+os.environ.pop("KATYA3_SANDBOX")
 
 # облако: код — только через bwrap
 import cloudrunner as CR  # noqa: E402
 ok("run_shell" in CR.CLOUD_SKIP and ("run_python" in CR.cloud_skip()) == (not S.bwrap_ok()),
    f"облако: run_python/run_shell есть только с bubblewrap ({'есть' if S.bwrap_ok() else 'нет'})")
-os.environ["DEWIAR_SANDBOX"] = "guard"
+os.environ["KATYA3_SANDBOX"] = "guard"
 ok(S.mode(strict=True) == "" and "run_python" in CR.cloud_skip(), "облако: охраны внутри Python мало — без bwrap кода нет")
-os.environ.pop("DEWIAR_SANDBOX")
+os.environ.pop("KATYA3_SANDBOX")
 srv.close()
 done()

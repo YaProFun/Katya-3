@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Список всех проверок Dewiar одним файлом (для аварийного архива и новой беседы): разделы и строки tests/run_quick.sh —
+"""Список всех проверок YaPro Katya_3 Осмысление одним файлом (для аварийного архива и новой беседы): разделы и строки tests/run_quick.sh —
 что проверяет (как написано в прогоне), файл, откуда взялась (жалоба №…, экзамен, владелец, дата), и проверки только из
 run_all.sh. Собирается из самих прогонов — не устаревает.   python3 tools/tests_list.py [файл.md]"""
 import re, sys
@@ -40,7 +40,7 @@ def main():
     files = sorted(p.name for p in (ROOT / "tests").glob("*_test.py"))
     listed = qf | {f for _, _, f in full}
     unlisted = [f for f in files if f not in listed]
-    md = ["# Проверки Dewiar — полный список", "",
+    md = ["# Проверки YaPro Katya_3 Осмысление — полный список", "",
           f"Всего файлов проверок: {len(files)}; в быстром прогоне (`tests/run_quick.sh`): {len(quick)}; только в полном "
           f"(`tests/run_all.sh`): {len(only_all)}. Как устроены и как запускать — `docs/TESTS.md`.", ""]
     sec = None

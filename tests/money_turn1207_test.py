@@ -11,7 +11,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
         return {"bot": ev("document.querySelector('#bot').textContent"), "m": ev("money()"), "calls": ev("__calls"), "checks": ev("__checks")}
 
-    ok(ev("!!window.DewiarMoney"), "общий разбор трат подключён на телефоне")
+    ok(ev("!!window.Katya3Money"), "общий разбор трат подключён на телефоне")
     # №1375 — без модели
     r = turn("купил два за 2 руб 10 коп минералку", [{"text": "Записала: минералка, 2 штуки — 2,10 руб."}])
     m = r["m"]

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 
-log = logging.getLogger("dewiar.quality")
+log = logging.getLogger("katya3.quality")
 
 
 # служебные файлы и папки верхнего уровня папки задачи (tasks.py): готовыми результатами не считаются

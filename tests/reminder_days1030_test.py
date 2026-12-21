@@ -1,5 +1,5 @@
-"""Напоминания по дням недели (30.10, владелец: «ставил на будни „Пора выключать компьютер“, просил кроме пятницы — Лира
-поставила и на пятницу; в пятницу сокращённый день, выключить в 16:40; вручную не понятно как; попросил Лиру — сказала
+"""Напоминания по дням недели (30.10, владелец: «ставил на будни „Пора выключать компьютер“, просил кроме пятницы — Катя
+поставила и на пятницу; в пятницу сокращённый день, выключить в 16:40; вручную не понятно как; попросил Катю — сказала
 „сейчас внесу“, но ничего не изменилось. Это то, с чем я имею дело каждый день»).
 1. when: «по будням, кроме пятницы», «с понедельника по четверг», «пн-чт», «каждый день кроме выходных».
 2. set_reminder: «кроме пятницы» не перебивается «по будням» (_fix_days возвращал пятницу).
@@ -8,9 +8,9 @@
 import os, sys, tempfile, types
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_HOME=str(tmp / "home"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_HOME=str(tmp / "home"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

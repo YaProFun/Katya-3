@@ -4,7 +4,7 @@
 Проверка: academy_list в ядре отдаёт публичные ссылки (как в браузере), чужие поля и YouTube не трогает."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,7 +26,7 @@ def fake_public(url, path, body=None, timeout=20):
     seen.append((url, path))
     return {"ok": True, "items": [
         {"id": "01-council", "n": 1, "video": LAN + "01-council.mp4", "poster": LAN + "01-council.jpg", "youtube": ""},
-        {"id": "02-watch", "n": 2, "video": "https://dewiar.pro/dwrapp/academy/02-watch.mp4", "poster": "", "youtube": ""},
+        {"id": "02-watch", "n": 2, "video": "https://katya3.local/dwrapp/academy/02-watch.mp4", "poster": "", "youtube": ""},
         {"id": "03-leads", "n": 3, "video": "", "poster": LAN + "03-leads.jpg", "youtube": "https://youtu.be/xyz"}]}
 
 
@@ -35,13 +35,13 @@ cloud.public = fake_public
 
 class E(CommandsMixin):
     class cloud:
-        url = "https://dewiar.pro/dwrapp/cloud.php?p="
+        url = "https://katya3.local/dwrapp/cloud.php?p="
     kids = None
 
 
 d = E().command("academy_list", {})
 it = {x["id"]: x for x in d["items"]}
-PUB = "https://dewiar.pro/dwrapp/academy/"
+PUB = "https://katya3.local/dwrapp/academy/"
 ok(seen and seen[0][1] == "/academy", "ядро спрашивает сайт ?p=/academy")
 ok(it["01-council"]["poster"] == PUB + "01-council.jpg" and it["01-council"]["video"] == PUB + "01-council.mp4",
    f"домашние ссылки → публичные: {it['01-council']}")

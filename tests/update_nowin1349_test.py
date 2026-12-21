@@ -1,4 +1,4 @@
-"""№1349 (06.12, Windows, Dewiar 1.1.9): «не получается обновиться». Виджет дважды не загрузился — Dewiar работает без
+"""№1349 (06.12, Windows, YaPro Katya_3 Осмысление 1.1.9): «не получается обновиться». Виджет дважды не загрузился — YaPro Katya_3 Осмысление работает без
 окон, студия в браузере; плашку «Доступна версия… — нажмите» показывает только виджет, и новая версия 1.1.44 лежала
 скачанной, а поставить её было нечем: ни «обнови» в чате (модель отвечала «нажмите плашку»), ни «Обновить» в студии
 («запускается из окна студии»), ни обновление само, когда человека нет (событие update_auto — виджету).
@@ -6,7 +6,7 @@
 (app_update install=true), на «Обновить» в студии из браузера (update_install) и само, когда человека нет 10 минут."""
 import json, os, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core"), str(ROOT / "ui")]
 fails = []
 
@@ -21,7 +21,7 @@ import updater as U  # noqa: E402
 import tools as T  # noqa: E402
 st = Path(tempfile.mkdtemp())
 (st / "updates").mkdir()
-exe = st / "updates" / "Dewiar-Setup-1.1.46.exe"
+exe = st / "updates" / "YaPro Katya_3 Осмысление-Setup-1.1.46.exe"
 exe.write_bytes(b"x")
 info = {"version": "1.1.46", "path": str(exe)}
 ok(not U.nowin(st), "окна есть — метки нет")
@@ -46,7 +46,7 @@ fn = T.TOOLS["app_update"][3]
 r = fn({}, {"engine": eng})
 ok("1.1.46" in r and not (st / "updates" / U.WANT).exists() and not emitted, f"«проверь обновления» — только проверка: {r[:70]}")
 r = fn({"install": True}, {"engine": eng})
-ok("Ставлю Dewiar 1.1.46" in r and emitted and emitted[0][0] == "update_auto" and not (st / "updates" / U.WANT).exists(),
+ok("Ставлю YaPro Katya_3 Осмысление 1.1.46" in r and emitted and emitted[0][0] == "update_auto" and not (st / "updates" / U.WANT).exists(),
    f"«обнови», окна есть — ставит виджет (update_auto): {r[:60]}")
 (st / "ui.nowin").write_text("1")
 emitted.clear()

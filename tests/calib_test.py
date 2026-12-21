@@ -3,8 +3,8 @@
 import asyncio, json, os, subprocess, sys, tempfile, time, wave
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 from vosk_have import skip_without_vosk  # noqa: E402
@@ -21,7 +21,7 @@ V = os.environ.get("VOICE", "ru")
 parts = [sil(4)] + [x for i, sp in enumerate((150, 160, 145)) for x in (say("Девиар", V, sp, f"t{i}.wav"), sil(3))]
 BARGE = os.environ.get("SCENARIO") == "barge"
 if BARGE:
-    parts += [sil(3), say("Патрик, расскажи сказку", V, 150, "p.wav"), sil(5),
+    parts += [sil(3), say("Катерина, расскажи сказку", V, 150, "p.wav"), sil(5),
               say("Девиар, подожди, расскажи лучше про космос и звёзды", V, 145, "b.wav"), sil(9)]
 parts += [sil(3), say("Девиар, сколько будет два плюс два", V, 155, "q.wav"), sil(7),
           say("Деревья шумят за окном", V, 155, "n1.wav"), sil(4), say("Девушка пришла домой", V, 155, "n2.wav"), sil(4),
@@ -34,7 +34,7 @@ w = wave.open(str(tmp / "scn.wav"), "wb"); w.setnchannels(1); w.setsampwidth(2);
 (tmp / "cfg/settings.json").write_text(json.dumps({"persona": "deviar", "stt": {"engine": "vosk"}, "tts": {"engine": "espeak"},
     "audio": {"sounds": False, "follow_up_seconds": 0},
     "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1")
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(tmp / "scn.wav"), "--null-audio"], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 events = []
@@ -72,9 +72,9 @@ checks = {
 }
 if BARGE:
     t_int = next((e for e in events if e["type"] == "interrupted"), None)
-    checks = {"Патрик начал рассказывать": any(a.startswith("Жил-был") for a in answers),
-              "«Девиар, подожди…» перебил Патрика": t_int is not None,
-              # в вопросе нет имени; перед ним — перебитый рассказ Патрика (длинный разговор помнит, что успели сказать)
+    checks = {"Катерина начал рассказывать": any(a.startswith("Жил-был") for a in answers),
+              "«Девиар, подожди…» перебил Катерины": t_int is not None,
+              # в вопросе нет имени; перед ним — перебитый рассказ Катерины (длинный разговор помнит, что успели сказать)
               "ответил Девиар, в вопросе нет имени": any(a.startswith("Я Девиар") and a.split("сказали:")[-1].split("(меня перебили)")[-1].strip().lower().startswith("подожди") for a in answers)}
 print("ОТВЕТЫ:", [a[:80] for a in answers])
 for k, v in checks.items(): print(("✅" if v else "❌"), k)

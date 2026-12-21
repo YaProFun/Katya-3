@@ -8,7 +8,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -49,11 +49,11 @@ ok(next(x for x in morning._today.__code__.co_consts if isinstance(x, str) and x
    "morning._today отдаёт id и вид дела (по ним и отбираем)")
 
 # переспрос «дел нет» в сводке — только по её данным
-ask = ctx2 + "\n\n[Утро с Лирой] Составь по этим данным короткую утреннюю сводку"
+ask = ctx2 + "\n\n[Утро с Катей] Составь по этим данным короткую утреннюю сводку"
 agenda = "Сегодня:\n12:28 Обед, не забудь карту\n17:50 Пора выключать компьютер"
 ok(not Q.agenda_missed(ask, "Доброе утро! Дел на сегодня нет.", agenda), "сводка: привычки из справки о планах — не повод переспрашивать")
 ok(Q.agenda_missed("что у меня сегодня?", "Дел на сегодня нет.", agenda), "обычный вопрос о планах — переспрос как раньше")
-ask1 = ctx + "\n\n[Утро с Лирой] …"
+ask1 = ctx + "\n\n[Утро с Катей] …"
 ok(Q.agenda_missed(ask1, "Доброе утро! Дел на сегодня нет.", ""), "в данных сводки есть разовое дело, а ответ «дел нет» — переспрос")
 
 # «Я вас слушаю» без конца
@@ -80,7 +80,7 @@ ok("self._listen_live = now" in au and "self._listen_watchdog()" in mu, "слу�
 import httpx  # noqa: E402
 import llm  # noqa: E402
 import net  # noqa: E402
-t = llm._humanize(httpx.ProxyError("407 Proxy Authentication Required"), "https://dewiar.pro/x")
+t = llm._humanize(httpx.ProxyError("407 Proxy Authentication Required"), "https://katya3.local/x")
 ok("просит логин и пароль" in t and "Proxy Authentication" not in t, f"407 — по-русски и что делать: {t}")
 called = []
 net.on_proxy_auth = lambda: called.append(1)
@@ -94,7 +94,7 @@ class T407:
 
 lz.t = T407()
 try:
-    lz._via_proxy(httpx.Request("GET", "https://dewiar.pro/x"))
+    lz._via_proxy(httpx.Request("GET", "https://katya3.local/x"))
     ok(False, "407 — ошибка наружу")
 except httpx.ProxyError:
     ok(called == [1], "прокси ответил 407 — сразу просим свежий логин и не повторяем впустую")
@@ -102,8 +102,8 @@ net.on_proxy_auth = None
 import engine_brain as EB  # noqa: E402
 cls = next(c for c in vars(EB).values() if isinstance(c, type) and hasattr(c, "_proxy_auth_stale"))
 fetched = []
-b = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda a, k: "http://u:p@px:1" if (a, k) == ("net", "dewiar_secret") else None),
-                          _dewiar_proxy_fetch=lambda force=False: fetched.append(force))
+b = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda a, k: "http://u:p@px:1" if (a, k) == ("net", "katya3_secret") else None),
+                          _katya3_proxy_fetch=lambda force=False: fetched.append(force))
 ok(cls._proxy_auth_stale(b) and not cls._proxy_auth_stale(b), "свежий логин — не чаще раза в 10 минут")
 time.sleep(0.2)
 ok(fetched == [True], f"берётся с сайта (force): {fetched}")

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pro.dewiar.app">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pro.yapro.katya3">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
@@ -62,7 +62,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="dewiar"/>
+                <data android:scheme="katya3"/>
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
@@ -108,11 +108,11 @@
         <service android:name=".RadioService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
         <service android:name=".RecService" android:exported="false" android:foregroundServiceType="microphone"/>
         <!-- свой звук напоминаний — системе, чтобы уведомление его сыграло (только чтение, только этот файл) -->
-        <provider android:name=".SoundProvider" android:authorities="pro.dewiar.app.sound" android:exported="true"/>
+        <provider android:name=".SoundProvider" android:authorities="pro.yapro.katya3.sound" android:exported="true"/>
         <!-- скачанное обновление — установщику Android, только по выданному разрешению -->
-        <provider android:name=".UpdateProvider" android:authorities="pro.dewiar.app.update" android:exported="false" android:grantUriPermissions="true"/>
+        <provider android:name=".UpdateProvider" android:authorities="pro.yapro.katya3.update" android:exported="false" android:grantUriPermissions="true"/>
         <!-- «📎 → Сфотографировать»: снимок камеры — сюда, только по выданному разрешению (ShotProvider) -->
-        <provider android:name=".ShotProvider" android:authorities="pro.dewiar.app.shot" android:exported="false" android:grantUriPermissions="true"/>
+        <provider android:name=".ShotProvider" android:authorities="pro.yapro.katya3.shot" android:exported="false" android:grantUriPermissions="true"/>
         <service android:name=".Hands" android:exported="true" android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>

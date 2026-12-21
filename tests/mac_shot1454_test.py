@@ -1,11 +1,11 @@
 """№1454 (12.12, Mac): «скриншот при нажатии на жучка не делается, хотя в настройках всё выставлено правильно». «Запись
-экрана» macOS даёт приложению Dewiar.app — процессу окон; ядро — отдельный процесс в своей сессии, и система может не
-считать его «Dewiar» (или помнит старый ответ, пока ядро не перезапустят). Теперь снимок для жалобы делает процесс окон
+экрана» macOS даёт приложению YaPro Katya_3 Осмысление.app — процессу окон; ядро — отдельный процесс в своей сессии, и система может не
+считать его «YaPro Katya_3 Осмысление» (или помнит старый ответ, пока ядро не перезапустят). Теперь снимок для жалобы делает процесс окон
 (Api.screen_png, только Mac), ядру уходит готовая картинка; не вышло — ядро пробует само, как раньше."""
 import ast, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -23,7 +23,7 @@ hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")
 bb = hud[hud.index('$("b-bug").onclick'):hud.index('$("b-idea").onclick')]
 ok("a0.screen_png" in bb and 'img ? { image: img } : {}' in bb, "жучок виджета — тот же путь: снимок от окон, иначе ядро")
 # №1455: «Запись экрана» включена, а не действует — подпись без сертификата Apple меняется с выпуском; раз на выпуск, при
-# запуске окон и только если разрешения нет — tccutil reset своего (pro.dewiar.app), macOS спросит про новую сборку
+# запуске окон и только если разрешения нет — tccutil reset своего (pro.yapro.katya3), macOS спросит про новую сборку
 import types, tempfile
 sys.path.insert(0, str(ROOT / "core"))
 import macsys  # noqa: E402
@@ -32,12 +32,12 @@ fakeq = types.SimpleNamespace(CGPreflightScreenCaptureAccess=lambda: fakeq.ok)
 sys.modules["Quartz"] = fakeq
 os.environ["HOME"] = home
 macsys.subprocess = types.SimpleNamespace(run=lambda a, **k: (runs.append(a), types.SimpleNamespace(returncode=0))[1])
-os.environ.pop("DEWIAR_APP_BUNDLE", None); fakeq.ok = False
+os.environ.pop("KATYA3_APP_BUNDLE", None); fakeq.ok = False
 ok(macsys.tcc_refresh() is False and not runs, "не из приложения (исходники) — не трогаем")
-os.environ["DEWIAR_APP_BUNDLE"] = "/Applications/Dewiar.app"; fakeq.ok = True
+os.environ["KATYA3_APP_BUNDLE"] = "/Applications/YaPro Katya_3 Осмысление.app"; fakeq.ok = True
 ok(macsys.tcc_refresh() is False and not runs, "разрешение действует — не трогаем")
 fakeq.ok = False
-ok(macsys.tcc_refresh() is True and runs == [["tccutil", "reset", "ScreenCapture", "pro.dewiar.app"]], f"нет — сбросить только своё: {runs}")
+ok(macsys.tcc_refresh() is True and runs == [["tccutil", "reset", "ScreenCapture", "pro.yapro.katya3"]], f"нет — сбросить только своё: {runs}")
 ok(macsys.tcc_refresh() is False and len(runs) == 1, "второй раз в этом выпуске — нет (не стереть разрешение, данное уже сейчас)")
 ok("«−»" in macsys.SCREEN_HELP and "после обновления" in macsys.SCREEN_HELP, "подсказка: включён, но не действует — «−», затем «+»")
 mac_src = (ROOT / "ui/macui.py").read_text(encoding="utf-8")
@@ -73,7 +73,7 @@ with sync_playwright() as p:
                       ("{ screen_png: async () => '', shot_hide: async () => true }", None),
                       ("{ shot_hide: async () => true }", None)):
         pg.evaluate(f"window.pywebview = {{ api: {api} }}")
-        pg.add_script_tag(path=str(ROOT / "ui/assets/dewiar.js"))
+        pg.add_script_tag(path=str(ROOT / "ui/assets/katya3.js"))
         got = pg.evaluate("""async () => { core.connected = true; let a = null; core.call = async (c, x) => { a = [c, x]; return { ok: true }; };
           await core.shot({ add: true }); return a; }""")
         ok(got[0] == "bug_shot" and got[1].get("image") == want and got[1].get("add") is True,

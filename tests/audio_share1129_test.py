@@ -1,11 +1,11 @@
 """1.0.94 (человек 28.11, снимки экрана: «записываю разговоры, потом расшифровываю — чтобы ничего не забыть; файлом записи с
-телефона в Dewiar не поделиться, с компьютера можно»). Запись из «Поделиться» (audio/*) — AudioFile.java: декодер телефона,
+телефона в YaPro Katya_3 Осмысление не поделиться, с компьютера можно»). Запись из «Поделиться» (audio/*) — AudioFile.java: декодер телефона,
 16 кГц моно, куски по ~4,8 мин с разрезом в тишине, каждый — на сервер распознавания (тот же, что слушает голос). Страница:
 расшифровка — заметкой в папку «Разговоры» и вложением в поле ввода с готовой просьбой «Кратко… дела — запиши». Нет
 распознавания на сервере — честно, куда нажать."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -16,10 +16,10 @@ def ok(c, m):
 
 
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
-act = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
-br = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
-af = (ROOT / "android/src/pro/dewiar/app/AudioFile.java").read_text(encoding="utf-8")
-ok('android:mimeType="audio/*"' in man, "Dewiar — в «Поделиться» для аудио")
+act = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
+br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
+af = (ROOT / "android/src/pro/katya3/app/AudioFile.java").read_text(encoding="utf-8")
+ok('android:mimeType="audio/*"' in man, "YaPro Katya_3 Осмысление — в «Поделиться» для аудио")
 ok('startsWith("audio/")' in act and 'put("action", "audio")' in act and "sharedAudio = st" in act, "запись из «Поделиться» — в расшифровку")
 ok("public void transcribeShared(" in br and "AudioFile.transcribe(a, u, url, key, model, id)" in br, "мост: transcribeShared")
 ok("MediaExtractor" in af and "MediaCodec" in af and "Net.postMultipart(" in af and '"audio/wav"' in af and "quiet(buf, PART, n)" in af,

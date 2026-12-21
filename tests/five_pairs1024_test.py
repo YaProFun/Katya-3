@@ -1,11 +1,11 @@
 """Две игры по идеям людей (24.10, владелец: «люди начинают присылать свои идеи по играм: 5 в линию; поиск двух одинаковых
 картинок — кликаешь на карточку, она разворачивается на секунду и опять закрывается»). Свои версии, нарисованные кодом.
-«Пять в ряд» — гомоку 13×13 против Лиры: закрывает чужую четвёрку, достраивает свою, «Ход назад» снимает и её ход, и ваш.
+«Пять в ряд» — гомоку 13×13 против Кати: закрывает чужую четвёрку, достраивает свою, «Ход назад» снимает и её ход, и ваш.
 «Найди пару» — в начале карточки показываются («Запомните!»), неверная пара закрывается сама, уровни растут."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 ARC = ROOT / "ui/assets/arcade"
 fails = []
 
@@ -32,14 +32,14 @@ with sync_playwright() as p:
             pg.mouse.click(box["x"] + (geo[0] + cell / 2 + x * cell) * s, box["y"] + (geo[1] + cell / 2 + y * cell) * s); pg.wait_for_timeout(ms)
         st = lambda: pg.evaluate("(() => { const S = __five(); return {turn: S.turn, n: S.hist.length, mode: S.mode, win: S.win && S.win.p}; })()")
         tap(6, 6)
-        ok(st()["n"] == 2 and st()["turn"] == 1, f"{tag}: ваш камень и ответ Лиры: {st()}")
-        # Лира закрывает открытую четвёрку: подставляем позицию (4 ваших в ряд, её ход)
+        ok(st()["n"] == 2 and st()["turn"] == 1, f"{tag}: ваш камень и ответ Кати: {st()}")
+        # Катя закрывает открытую четвёрку: подставляем позицию (4 ваших в ряд, её ход)
         blk = pg.evaluate("""(() => { const S = __five(); for (const r of S.b) r.fill(0); S.hist = [];
             for (let x = 3; x < 7; x++) { S.b[10][x] = 1; S.hist.push([x, 10, 1]); }
             S.b[0][0] = 2; S.b[0][1] = 2; S.b[0][2] = 2; S.hist.push([0, 0, 2], [1, 0, 2], [2, 0, 2]); S.turn = 2; S.think = 0; return true; })()""")
         pg.wait_for_timeout(1600)
         bb = pg.evaluate("(() => { const S = __five(); return [S.b[10][2], S.b[10][7]]; })()")
-        ok(blk and 2 in bb and not st()["win"], f"{tag}: Лира закрывает вашу четвёрку: {bb}")
+        ok(blk and 2 in bb and not st()["win"], f"{tag}: Катя закрывает вашу четвёрку: {bb}")
         # «Ход назад» — снимает её ход и ваш
         n0 = st()["n"]; tap(8, 3, 1500); n1 = st()["n"]
         und = (740, 560, 230, 74) if W == 1280 else (60, 1012, 290, 82)

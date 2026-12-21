@@ -1,10 +1,10 @@
-"""№1255 (ПК 1.1.18, 02.12): «Dewiar не запускается (диагностика)». Процессы Лиры работают, библиотеки в порядке, включён
+"""№1255 (ПК 1.1.18, 02.12): «YaPro Katya_3 Осмысление не запускается (диагностика)». Процессы Кати работают, библиотеки в порядке, включён
 Dr.Web Security Space, а журнал окна забит «ConnectionAbortedError: [WinError 10053] Программа на вашем хост-компьютере
-разорвала установленное подключение» — окно не получает свои файлы, ядро не достаёт до dewiar.pro (10060). ИТОГ говорил
+разорвала установленное подключение» — окно не получает свои файлы, ядро не достаёт до katya3.local (10060). ИТОГ говорил
 «библиотеки в порядке». Теперь ИТОГ сам называет причину: сетевой фильтр антивируса, и где добавить исключение."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,7 +17,7 @@ def ok(c, m):
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 import doctor  # noqa: E402
 import winav  # noqa: E402
-UI = ["  File \"H:\\Dewiar\\app\\ui\\app.py\", line 843, in end_headers",
+UI = ["  File \"H:\\YaPro Katya_3 Осмысление\\app\\ui\\app.py\", line 843, in end_headers",
       "ConnectionAbortedError: [WinError 10053] Программа на вашем хост-компьютере разорвала установленное подключение"] * 4 + [
       "ConnectionResetError: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение"]
 DRWEB = [{"name": "Dr.Web Security Space", "kind": winav.kind_of("Dr.Web Security Space"), "on": True},

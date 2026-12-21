@@ -6,9 +6,9 @@ import os
 import sys
 import types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_FAKE_DEFMIC"] = "2|Microphone (Q9-1)"
+os.environ["KATYA3_FAKE_DEFMIC"] = "2|Microphone (Q9-1)"
 fails = []
 
 
@@ -44,7 +44,7 @@ for _ in range(10):                                    # десять «удер
     c.open()
     c.close()
 ok(log["init"] == 1, f"тот же микрофон по умолчанию — PortAudio перезапущен один раз, а не на каждое открытие ({log['init']})")
-os.environ["DEWIAR_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"   # Windows сделала главной гарнитуру
+os.environ["KATYA3_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"   # Windows сделала главной гарнитуру
 c = audio_io.Capture(device="")
 c.open()
 c.close()

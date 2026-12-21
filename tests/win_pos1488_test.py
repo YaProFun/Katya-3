@@ -6,10 +6,10 @@
 своём месте. Окно и Windows здесь — заглушки, которые умеют «прыгать», как настоящие."""
 import os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ.setdefault("DEWIAR_NO_GTK", "1")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ.setdefault("KATYA3_NO_GTK", "1")
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "ui"))
 fails = []
 

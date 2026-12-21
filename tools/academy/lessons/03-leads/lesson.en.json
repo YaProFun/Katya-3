@@ -18,98 +18,98 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson three — “Leads from your website”.",
    "tts": "Hi! This is AI Academy, lesson three — Leads from your website."
   },
   {
    "id": "s2a",
    "scene": "night",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Night. A customer visits your website — and nobody's there to answer.",
    "tts": "Night. A customer visits your website — and nobody's there to answer."
   },
   {
    "id": "s2b",
    "scene": "night",
-   "who": "lira",
+   "who": "katya",
    "sub": "Somebody is. I'm the consultant on your website.",
    "tts": "Somebody is. I'm the consultant on your website."
   },
   {
    "id": "s3a",
    "scene": "chat",
-   "who": "lira",
+   "who": "katya",
    "sub": "I answer from your knowledge: prices, delivery, address.",
    "tts": "I answer from your knowledge: prices, delivery, address."
   },
   {
    "id": "s3b",
    "scene": "chat",
-   "who": "lira",
+   "who": "katya",
    "sub": "If it's not in your knowledge, I don't make it up — I offer to leave a contact.",
    "tts": "If it's not in your knowledge, I don't make it up — I offer to leave a contact."
   },
   {
    "id": "s4a",
    "scene": "lead",
-   "who": "lira",
+   "who": "katya",
    "sub": "The customer leaves a phone number.",
    "tts": "The customer leaves a phone number."
   },
   {
    "id": "s5a",
    "scene": "crm",
-   "who": "lira",
+   "who": "katya",
    "sub": "And by morning the lead is already in “Clients” — together with the conversation.",
    "tts": "And by morning the lead is already in Clients — together with the conversation."
   },
   {
    "id": "s5b",
    "scene": "crm",
-   "who": "lira",
+   "who": "katya",
    "sub": "And straight into Bitrix24 as a lead.",
    "tts": "And straight into Bitrix24 as a lead."
   },
   {
    "id": "s6a",
    "scene": "next",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "I'll call her back at ten.",
    "tts": "I'll call her back at ten."
   },
   {
    "id": "s6b",
    "scene": "next",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll remind you.",
    "tts": "I'll remind you."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "To turn it on — in the studio: “Work” → “Website chat”.",
    "tts": "To turn it on — in the studio: Work, Website chat."
   },
   {
    "id": "s7b",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "One line on your website — and a chat button appears in the corner.",
    "tts": "One line on your website — and a chat button appears in the corner."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

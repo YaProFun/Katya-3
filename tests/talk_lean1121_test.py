@@ -1,13 +1,13 @@
-"""«Чистый разговор» (владелец 21.11: «напрямую с моделью — глубокие ответы, через Лиру — как у 4B»; снимок: на «как дела?» —
+"""«Чистый разговор» (владелец 21.11: «напрямую с моделью — глубокие ответы, через Катю — как у 4B»; снимок: на «как дела?» —
 15 тыс. знаков правил и 27 действий при трёх репликах разговора). За переключателем llm.talk_lean: беседа — подсказка без правил
 действий, из действий — только «запомнить», «дневник» и more_tools; понадобилось дело — модель просит действия, и следующий
 шаг идёт с полной подсказкой. Дела, вопросы для инструментов, повелительное наклонение, идущая работа — полная подсказка."""
 import asyncio, json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -81,12 +81,12 @@ BODIES = tmp / "bodies.jsonl"
 mock = subprocess.Popen([sys.executable, str(tmp / "mock.py"), str(UP), str(BODIES)])
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
     # None — как у обновившихся с 1.0.59 (в настройках сохранилось «null»): «Чистый разговор» всё равно включён (№959, 22.11)
     "llm": {"active": "mock", "talk_lean": None, "profiles": {"mock": {"name": "Проба", "kind": "openai",
                                                                       "base_url": f"http://127.0.0.1:{UP}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 R = {}
 
 

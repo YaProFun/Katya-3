@@ -6,7 +6,7 @@ import queue
 import sys
 import time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine as E  # noqa: E402
 from engine_base import FRAME_S, RATE  # noqa: E402
@@ -55,7 +55,7 @@ def pcm(sec):
     return b"\x01\x00" * int(RATE * sec)
 
 
-# 1. обрыв: «Лира, напомни мне завтра…» [пауза 0,9 с] «…позвонить маме»
+# 1. обрыв: «Катя, напомни мне завтра…» [пауза 0,9 с] «…позвонить маме»
 e = make()
 f0 = e._end_frames
 now = time.monotonic()

@@ -1,30 +1,30 @@
 # Lesson 4 · Assignments for your team
 
 ## title
-Лира: Hi! This is “AI Academy”, lesson four — “Assignments for your team”. | Hi! This is AI Academy, lesson four — Assignments for your team.
+Катя: Hi! This is “AI Academy”, lesson four — “Assignments for your team”. | Hi! This is AI Academy, lesson four — Assignments for your team.
 
 ## problem
-Патрик: You assign something in a chat — and forget. Done or not? Who knows.
+Катерина: You assign something in a chat — and forget. Done or not? Who knows.
 
 ## assign
-Лира: Tell me: “Assign Olga to update the price list by Friday.” | Tell me: Assign Olga to update the price list by Friday.
-Лира: Olga gets the assignment — in Telegram, MAX or the Dewiar app. | Olga gets the assignment — in Telegram, MAX or the Deviar app.
+Катя: Tell me: “Assign Olga to update the price list by Friday.” | Tell me: Assign Olga to update the price list by Friday.
+Катя: Olga gets the assignment — in Telegram, MAX or the YaPro Katya_3 Осмысление app. | Olga gets the assignment — in Telegram, MAX or the Deviar app.
 
 ## work
-Лира: Olga taps “I'll take it”. Done — “Done”, with a photo. | Olga taps I'll take it. Done — Done, with a photo.
-Лира: Can't make it — “Postpone”, with a reason. | Can't make it — Postpone, with a reason.
+Катя: Olga taps “I'll take it”. Done — “Done”, with a photo. | Olga taps I'll take it. Done — Done, with a photo.
+Катя: Can't make it — “Postpone”, with a reason. | Can't make it — Postpone, with a reason.
 
 ## board
-Лира: And you get a board: who took what, what's done, who's past the deadline.
-Патрик: Accepted.
-Лира: Or send it back with a remark — Olga sees it right away.
+Катя: And you get a board: who took what, what's done, who's past the deadline.
+Катерина: Accepted.
+Катя: Or send it back with a remark — Olga sees it right away.
 
 ## repeat
-Лира: A report every Monday? I'll assign it myself. And in the evening — a day summary.
+Катя: A report every Monday? I'll assign it myself. And in the evening — a day summary.
 
 ## how
-Лира: To turn it on — in the studio: “Work” → “Assignments”. | To turn it on — in the studio: Work, Assignments.
+Катя: To turn it on — in the studio: “Work” → “Assignments”. | To turn it on — in the studio: Work, Assignments.
 
 ## end
-Лира: Dewiar is free, at dewiar.pro. | Deviar is free, at deviar dot pro.
-Лира: See you in the next lesson!
+Катя: YaPro Katya_3 Осмысление is free, at katya3.local. | Deviar is free, at deviar dot pro.
+Катя: See you in the next lesson!

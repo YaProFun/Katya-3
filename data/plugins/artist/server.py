@@ -1,12 +1,12 @@
 """Плагин «Художник» — MCP-сервер (stdio). Владелец 30.10: «генеративной модели у нас нет, а было бы интересно, если бы
-Лира умела красиво рисовать». Лира рисует кодом — так, как рисует Claude: векторная картинка (SVG) или анимация на
-холсте (canvas). Плагин проверяет и чистит рисунок, сохраняет в «Рисунки» папки Dewiar и открывает в браузере страницу
+Катя умела красиво рисовать». Катя рисует кодом — так, как рисует Claude: векторная картинка (SVG) или анимация на
+холсте (canvas). Плагин проверяет и чистит рисунок, сохраняет в «Рисунки» папки YaPro Katya_3 Осмысление и открывает в браузере страницу
 просмотра: «Сохранить PNG» (в обычном и двойном размере) и у анимации — «Записать видео» (WebM). Все работы — в
 «Галерее» (Рисунки/Галерея.html).
 
 Безопасность: из SVG убираются скрипты, обработчики on…, внешние ссылки и <foreignObject>; страницы — с запретом сети
 (Content-Security-Policy: ни запросов, ни чужих картинок и шрифтов), код анимации не может обращаться к сети и хранилищам.
-Для проверок: DEWIAR_ARTIST_NO_OPEN=1 — не открывать браузер."""
+Для проверок: KATYA3_ARTIST_NO_OPEN=1 — не открывать браузер."""
 
 import html
 import json
@@ -42,7 +42,7 @@ def settings():
     except (OSError, ValueError, KeyError, TypeError):
         pass
     try:
-        s = json.loads(os.environ.get("DEWIAR_PLUGIN_SETTINGS") or "{}")
+        s = json.loads(os.environ.get("KATYA3_PLUGIN_SETTINGS") or "{}")
     except ValueError:
         s = {}
     out.update(s if isinstance(s, dict) else {})
@@ -50,7 +50,7 @@ def settings():
 
 
 def folder():
-    base = os.environ.get("DEWIAR_WORKSPACE") or str(Path.home() / "Dewiar")
+    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "YaPro Katya_3 Осмысление")
     d = Path(os.path.expanduser(base)) / "Рисунки"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -82,7 +82,7 @@ def unique(d, stem, exts):
 
 
 def opener(p: Path):
-    if os.environ.get("DEWIAR_ARTIST_NO_OPEN"):
+    if os.environ.get("KATYA3_ARTIST_NO_OPEN"):
         return
     try:
         webbrowser.open(p.resolve().as_uri())
@@ -290,7 +290,7 @@ def viewer_svg(title, svg, w, h):
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title><style>{PAGE_CSS}</style></head><body>
-<header><h1>{html.escape(title)}<small>{w}×{h} · нарисовала Лира · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
+<header><h1>{html.escape(title)}<small>{w}×{h} · нарисовала Катя · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
 <button class="p" id="png1">Сохранить PNG</button><button id="png2">PNG ×2</button><a class="b" href="Галерея.html">Галерея</a></header>
 <div class="stage"><img class="art" id="art" alt="{html.escape(title)}" width="{w}" height="{h}"></div>
 <script>
@@ -313,7 +313,7 @@ def viewer_anim(title, code, w, h, seconds, bg):
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title><style>{PAGE_CSS}</style></head><body>
-<header><h1>{html.escape(title)}<small>{w}×{h} · {seconds:g} с по кругу · нарисовала Лира · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
+<header><h1>{html.escape(title)}<small>{w}×{h} · {seconds:g} с по кругу · нарисовала Катя · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
 <button id="pause">Пауза</button><button id="png1">Кадр PNG</button><button class="p" id="rec">Записать видео · {seconds:g} с</button><a class="b" href="Галерея.html">Галерея</a></header>
 <div class="stage"><canvas class="art" id="cv" width="{w}" height="{h}"></canvas></div><div class="rec" id="recst"></div>
 <script>window.__err = ""; window.onerror = (m) => {{ window.__err = String(m); }};</script>
@@ -365,7 +365,7 @@ def index_page(d: Path):
               else f'<span class="an">▶</span>')
         cards.append(f'<a class="w" href="{html.escape(w["page"])}"><span class="pv">{pv}</span><b>{html.escape(w["title"])}</b>'
                      f'<small>{"анимация" if w["kind"] == "animation" else "рисунок"} · {html.escape(w["at"][:16].replace("T", " "))}</small></a>')
-    body = "".join(cards) or '<p class="empty">Здесь будут рисунки Лиры. Скажите: «Нарисуй открытку для мамы».</p>'
+    body = "".join(cards) or '<p class="empty">Здесь будут рисунки Кати. Скажите: «Нарисуй открытку для мамы».</p>'
     css = PAGE_CSS + """
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; padding: 6px 24px 40px; }
 .w { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
@@ -375,12 +375,12 @@ def index_page(d: Path):
 .empty { color: var(--mut); padding: 30px 24px; }"""
     (d / "Галерея.html").write_text(f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Галерея Лиры</title><style>{css}</style></head><body><header><h1>Галерея<small>{len(works)} · рисунки и анимации Лиры</small></h1></header>
+<title>Галерея Кати</title><style>{css}</style></head><body><header><h1>Галерея<small>{len(works)} · рисунки и анимации Кати</small></h1></header>
 <div class="grid">{body}</div></body></html>""", encoding="utf-8")
 
 
 def photo_works(d: Path):
-    """Картинки «Рисунков» (плагин «Фото»: Рисунки/Фото, без фонов обложек) — в той же галерее. №1371 (07.12): Лира
+    """Картинки «Рисунков» (плагин «Фото»: Рисунки/Фото, без фонов обложек) — в той же галерее. №1371 (07.12): Катя
     нарисовала логотип в «Рисунки/Фото», а галерея «Рисунков» его не видела — «в галерее ничего нет»."""
     out = []
     for f in sorted((d / "Фото").glob("*.png")) if (d / "Фото").is_dir() else []:
@@ -424,7 +424,7 @@ def draw(title, svg, size="", replace=False):
     page.write_text(viewer_svg(stem, out, w, h), encoding="utf-8")
     add_index(d, {"title": stem, "kind": "picture", "file": f"{stem}.svg", "page": page.name, "at": datetime.now().isoformat(timespec="seconds")})
     bad = [x for x in notes if "шире плашки" in x or "вылезает" in x]
-    # 31.10, владелец: «текст выступал за кнопку — ощущение, что Лира не просмотрела открытку, прежде чем показать».
+    # 31.10, владелец: «текст выступал за кнопку — ощущение, что Катя не просмотрела открытку, прежде чем показать».
     # Есть замечания по надписям и это первая попытка — человеку не показываем: сначала поправить (replace)
     if bad and not replace:
         return {"saved": str(d / f"{stem}.svg"), "size": f"{w}×{h}", "notes": notes, "shown": False,
@@ -433,7 +433,7 @@ def draw(title, svg, size="", replace=False):
     opener(page)
     return {"saved": str(d / f"{stem}.svg"), "page": str(page), "size": f"{w}×{h}", "elements": n, "notes": notes, "shown": True,
             "say": f"Рисунок «{stem}» открыт в браузере: там «Сохранить PNG». Все работы — студия → «Рисунки» и «Галерея» в папке "
-                   "Dewiar → «Рисунки». Скажи коротко, что нарисовала."}
+                   "YaPro Katya_3 Осмысление → «Рисунки». Скажи коротко, что нарисовала."}
 
 
 def animate(title, code, seconds=6, size="", background="#101218", replace=False):
@@ -453,14 +453,14 @@ def animate(title, code, seconds=6, size="", background="#101218", replace=False
     add_index(d, {"title": stem, "kind": "animation", "file": page.name, "page": page.name, "at": datetime.now().isoformat(timespec="seconds")})
     opener(page)
     return {"page": str(page), "size": f"{w}×{h}", "seconds": sec,
-            "say": f"Анимация «{stem}» открыта в браузере: там «Записать видео» и «Кадр PNG». Файл — «Рисунки» в папке Dewiar."}
+            "say": f"Анимация «{stem}» открыта в браузере: там «Записать видео» и «Кадр PNG». Файл — «Рисунки» в папке YaPro Katya_3 Осмысление."}
 
 
 def photo(title, prompt, size="", replace=False):
-    """Картинка «как фото» генератором облака Dewiar (сервер из «Мощностей» с IMAGES=on). Нет генератора — понятная
+    """Картинка «как фото» генератором облака YaPro Katya_3 Осмысление (сервер из «Мощностей» с IMAGES=on). Нет генератора — понятная
     ошибка: модель рисует векторную (art_draw)."""
-    if not (os.environ.get("DEWIAR_CLOUD_URL") and os.environ.get("DEWIAR_CLOUD_KEY")):
-        raise ValueError("картинки «как фото» рисует облако Dewiar, а оно не подключено — нарисуй векторную картинку (art_draw)")
+    if not (os.environ.get("KATYA3_CLOUD_URL") and os.environ.get("KATYA3_CLOUD_KEY")):
+        raise ValueError("картинки «как фото» рисует облако YaPro Katya_3 Осмысление, а оно не подключено — нарисуй векторную картинку (art_draw)")
     prompt = str(prompt or "").strip()
     if len(prompt) < 3:
         raise ValueError("нужно описание картинки по-английски (prompt)")
@@ -472,10 +472,10 @@ def photo(title, prompt, size="", replace=False):
         data = sitecall.call("/images/generations", {"prompt": prompt, "size": sz}, timeout=300)
     except sitecall.SiteError as e:
         msg = str(e)
-        # №502 (03.11: «Нет такого адреса: /images/generations») — сайт Dewiar старше 0.77 или генератор не подключён:
+        # №502 (03.11: «Нет такого адреса: /images/generations») — сайт YaPro Katya_3 Осмысление старше 0.77 или генератор не подключён:
         # не ошибка человеку, а честно — фото пока нет, рисую векторно
         if e.code in (404, 503) or "Нет такого адреса" in msg or "не подключён" in msg:
-            raise ValueError("картинки «как фото» на сервере Dewiar пока не включены — скажи об этом одной фразой и сразу "
+            raise ValueError("картинки «как фото» на сервере YaPro Katya_3 Осмысление пока не включены — скажи об этом одной фразой и сразу "
                              "нарисуй векторную картинку (art_draw) по тому же описанию") from e
         raise ValueError(msg if e.code else f"облако не ответило: {msg}") from e
     import base64
@@ -488,13 +488,13 @@ def photo(title, prompt, size="", replace=False):
     page.write_text(f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(stem)}</title><style>{PAGE_CSS}</style></head><body>
-<header><h1>{html.escape(stem)}<small>{sz.replace("x", "×")} · нарисовала Лира · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
+<header><h1>{html.escape(stem)}<small>{sz.replace("x", "×")} · нарисовала Катя · {datetime.now().strftime("%d.%m.%Y")}</small></h1>
 <a class="b" href="{html.escape(stem)}.png" download>Сохранить PNG</a><a class="b" href="Галерея.html">Галерея</a></header>
 <div class="stage"><img class="art" src="data:image/png;base64,{b64}" alt="{html.escape(prompt[:200])}"></div></body></html>""", encoding="utf-8")
     add_index(d, {"title": stem, "kind": "picture", "file": f"{stem}.png", "page": page.name, "at": datetime.now().isoformat(timespec="seconds")})
     opener(page)
     return {"saved": str(d / f"{stem}.png"), "page": str(page), "size": sz,
-            "say": f"Картинка «{stem}» открыта в браузере, файл — «Рисунки» в папке Dewiar. Скажи это одной фразой."}
+            "say": f"Картинка «{stem}» открыта в браузере, файл — «Рисунки» в папке YaPro Katya_3 Осмысление. Скажи это одной фразой."}
 
 
 def gallery(open_it=True, q=""):
@@ -525,7 +525,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"title": {"type": "string"}, "code": {"type": "string"}, "seconds": {"type": "number"},
                                                       "size": {"type": "string"}, "background": {"type": "string"}, "replace": {"type": "boolean"}},
                      "required": ["title", "code"]}},
-    {"name": "art_photo", "description": "Картинка «как фото» (реалистичная, живопись, сложная сцена) генератором Dewiar: prompt — подробное "
+    {"name": "art_photo", "description": "Картинка «как фото» (реалистичная, живопись, сложная сцена) генератором YaPro Katya_3 Осмысление: prompt — подробное "
      "описание ПО-АНГЛИЙСКИ (объект, обстановка, свет, стиль, ракурс). Без надписей. Генератора нет — рисуй art_draw.",
      "annotations": {"readOnlyHint": True, "title": "Фото-картинка"},
      "inputSchema": {"type": "object", "properties": {"title": {"type": "string"}, "prompt": {"type": "string"}, "size": {"type": "string"},
@@ -554,7 +554,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-artist", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-artist", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

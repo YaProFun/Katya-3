@@ -1,10 +1,10 @@
-"""Телефон: ловит ответы «нет доступа к камере» на «сфотографируй меня и опиши» и «Позвала Патрика» без переключения.
+"""Телефон: ловит ответы «нет доступа к камере» на «сфотографируй меня и опиши» и «Позвала Катерины» без переключения.
 Проверяет: камера в приложении (живой кадр, отсчёт, снимок модели картинкой; модель без зрения — честно об этом);
-«позови Патрика», «Патрик, как думаешь…» — переключение без модели, новый персонаж отвечает сам."""
+«позови Катерины», «Катерина, как думаешь…» — переключение без модели, новый персонаж отвечает сам."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
 fails = []
 
@@ -54,7 +54,7 @@ try:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route(f"http://127.0.0.1:{LLM}/**", proxy)
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
-        pg.evaluate(f"""() => {{ Object.assign(S.llm, {{ kind: "openai", base_url: "http://127.0.0.1:{LLM}/v1", model: "chat", name: "тест" }}); S.persona = "lira"; saveS(); applyPersona(); }}""")
+        pg.evaluate(f"""() => {{ Object.assign(S.llm, {{ kind: "openai", base_url: "http://127.0.0.1:{LLM}/v1", model: "chat", name: "тест" }}); S.persona = "katya"; saveS(); applyPersona(); }}""")
 
         def say(t, limit=20):
             pg.evaluate("t => { window._done = false; ask(t).then(() => window._done = true); }", t)
@@ -78,16 +78,16 @@ try:
            f"модель не видит картинки — честно об этом, без зависания: {ans[:70]}")
         pg.evaluate("S.llm.model = 'chat'; saveS()")
         n0 = len(reqs())
-        ans = say("Позови Патрика")
-        ok(pg.evaluate("S.persona") == "patrik" and pg.inner_text("#who-name") == "Патрик", "«Позови Патрика» — без модели: отвечает Патрик")
+        ans = say("Позови Катерины")
+        ok(pg.evaluate("S.persona") == "katerina" and pg.inner_text("#who-name") == "Катерина", "«Позови Катерины» — без модели: отвечает Катерина")
         later = reqs()[n0:]
-        ok(later and "Тебя позвали" in json.dumps(later[0]["messages"][-1], ensure_ascii=False) and "Патрик" in later[0]["messages"][0]["content"],
-           "Патрик сам откликается своим голосом и характером")
+        ok(later and "Тебя позвали" in json.dumps(later[0]["messages"][-1], ensure_ascii=False) and "Катерина" in later[0]["messages"][0]["content"],
+           "Катерина сам откликается своим голосом и характером")
         n0 = len(reqs())
-        say("Лира, как думаешь, пойдёт дождь?")
+        say("Катя, как думаешь, пойдёт дождь?")
         later = reqs()[n0:]
-        ok(pg.evaluate("S.persona") == "lira" and later and "как думаешь, пойдёт дождь" in json.dumps(later[0]["messages"][-1], ensure_ascii=False),
-           "«Лира, как думаешь…» — вопрос сразу Лире")
+        ok(pg.evaluate("S.persona") == "katya" and later and "как думаешь, пойдёт дождь" in json.dumps(later[0]["messages"][-1], ensure_ascii=False),
+           "«Катя, как думаешь…» — вопрос сразу Кате")
         # модель повторяет «Звоню» из истории без вызова инструмента — звонка нет; её должны попросить позвонить по-настоящему
         pg.evaluate("window._calls = []")
         say("Свяжись с мамой по телефону")

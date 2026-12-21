@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- «Кафе и ресторан» — страница владельца (1.1.11). Путь из пяти шагов вверху — он же навигация: Заведение → Меню →
-     Столы и QR → Официанты → Гости; после запуска первым открывается «Сегодня». Связь — только window.dewiar: run —
+     Столы и QR → Официанты → Гости; после запуска первым открывается «Сегодня». Связь — только window.katya3: run —
      действия ЭТОГО плагина (cafe_page, cafe_save, cafe_menu, cafe_translate, cafe_tg, cafe_staff, cafe_news, cafe_qrlib),
      openUrl — страница гостя и лист QR для печати. Всё, что пришло с сервера и от гостей, выводится только через esc().
      Цвета — студии; свои оттенки — смесью с --ink, без обводок (тень или оттенок). -->
@@ -94,7 +94,7 @@
 <body>
 <div class="hero">
   <div><span class="live" id="live"><i></i><span>Черновик</span></span><h1 id="h-name">Кафе и ресторан</h1>
-    <p id="h-sub">Гость сканирует QR на столе — меню, заказ, «Позвать официанта», «Счёт» и советы Лиры. Официанты получают вызовы в Telegram. Пять шагов — и можно печатать QR.</p></div>
+    <p id="h-sub">Гость сканирует QR на столе — меню, заказ, «Позвать официанта», «Счёт» и советы Кати. Официанты получают вызовы в Telegram. Пять шагов — и можно печатать QR.</p></div>
   <div class="ring" id="ring" title="Сколько шагов пройдено"><svg viewBox="0 0 86 86"><circle class="bg" cx="43" cy="43" r="36"/><circle class="fg" id="ring-fg" cx="43" cy="43" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><b><span id="ring-n">0<small>из 5</small></span></b></div>
 </div>
 <nav class="path" id="path" aria-label="Шаги"></nav>
@@ -105,7 +105,7 @@
 (() => {
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const run = async (tool, args) => { const r = await dewiar.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; };
+  const run = async (tool, args) => { const r = await katya3.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; };
   const msg = (t, cls) => { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
   const busy = (b, on, label) => { if (!b) return; if (on) { b.dataset.t = b.textContent; b.disabled = true; b.innerHTML = `<span class="spin"></span> ${esc(label || "Минутку…")}`; } else { b.disabled = false; b.textContent = b.dataset.t || b.textContent; } };
   const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
@@ -119,7 +119,7 @@
     D = P.draft; V = P.venue;
     document.documentElement.style.setProperty("--c", D.color || "#2f6b5a");
     if (!keepTab || !tab) tab = V && done().length >= 3 ? "today" : (STEPS.find(([k]) => !stepOk(k)) || STEPS[0])[0];
-    if (!P.cloud) msg("Нужен вход в облако Dewiar: заведение живёт на сервере, чтобы гости могли сканировать QR, даже когда компьютер выключен. Студия → «Мозг» → «Dewiar Облако».", "bad");
+    if (!P.cloud) msg("Нужен вход в облако YaPro Katya_3 Осмысление: заведение живёт на сервере, чтобы гости могли сканировать QR, даже когда компьютер выключен. Студия → «Мозг» → «YaPro Katya_3 Осмысление Облако».", "bad");
     else if (P.error) msg(P.error, "bad");
     head(); render();
   }
@@ -130,7 +130,7 @@
     $("#h-name").textContent = D.name || "Кафе и ресторан";
     $("#live").classList.toggle("on", !!(V && V.on));
     $("#live span").textContent = V ? (V.on ? "Работает — гости сканируют QR" : "Выключено") : "Черновик — ещё не опубликовано";
-    $("#h-sub").textContent = V ? (D.about || "Гость сканирует QR на столе — меню, заказ, официант, счёт и советы Лиры.") : $("#h-sub").textContent;
+    $("#h-sub").textContent = V ? (D.about || "Гость сканирует QR на столе — меню, заказ, официант, счёт и советы Кати.") : $("#h-sub").textContent;
     $("#ring-fg").style.strokeDashoffset = String(226.2 * (1 - n / 5));
     $("#ring-n").innerHTML = `${n}<small>из 5</small>`;
     $("#path").innerHTML = (V ? `<button data-t="today" class="${tab === "today" ? "on" : ""}"><i>◉</i>Сегодня</button><span class="sep"></span>` : "")
@@ -163,7 +163,7 @@
         <div class="tile"><small>Официант подходит</small><b>${sec(t.resp_med)}</b><em>${t.resp_avg != null ? "в среднем за " + (t.resp_avg < 90 ? t.resp_avg + " с" : Math.round(t.resp_avg / 60) + " мин") : "ещё не звали"}</em></div>
         <div class="tile"><small>Заказы через QR</small><b>${t.orders || 0}</b><em>${t.sum ? "≈ " + Math.round(t.sum).toLocaleString("ru-RU") + " " + esc(D.currency) : "сумма — по ценам меню"}</em></div>
         <div class="tile"><small>Оценка за 30 дней</small><b>${V.rating != null ? String(V.rating).replace(".", ",") : "—"}</b><em>${V.ratings ? `<span class="stars">${"★".repeat(Math.round(V.rating))}${"☆".repeat(5 - Math.round(V.rating))}</span> · ${V.ratings} оценок` : "гости ещё не оценивали"}</em></div>
-        <div class="tile"><small>Лира ответила гостям</small><b>${t.asks || 0}</b><em>${V.guests ? V.guests + " " + plural(V.guests, "гость", "гостя", "гостей") + " на связи в Telegram" : "сегодня"}</em></div>
+        <div class="tile"><small>Катя ответила гостям</small><b>${t.asks || 0}</b><em>${V.guests ? V.guests + " " + plural(V.guests, "гость", "гостя", "гостей") + " на связи в Telegram" : "сегодня"}</em></div>
       </div>
       <div class="grid2">
         <section class="card"><h2>Зал</h2><p class="lead">Чем ярче стол — тем чаще оттуда звали сегодня; мигает — ждут прямо сейчас.</p>
@@ -171,9 +171,9 @@
         <section class="card"><h2>Сейчас</h2>${feed((V.calls || []).slice(0, 12))}</section>
       </div>
       <section class="card"><h2>Что говорят гости</h2>${notes()}</section>
-      <div class="row"><button class="btn" id="t-re">Обновить</button><button class="btn ghost" id="t-open">Открыть страницу гостя</button><span class="hint">Итоги дня Лира может присылать в 23:00 — «Настройки» плагина → дела по расписанию.</span></div>`;
+      <div class="row"><button class="btn" id="t-re">Обновить</button><button class="btn ghost" id="t-open">Открыть страницу гостя</button><span class="hint">Итоги дня Катя может присылать в 23:00 — «Настройки» плагина → дела по расписанию.</span></div>`;
     $("#t-re").onclick = () => load(true);
-    $("#t-open").onclick = () => dewiar.openUrl(V.link + "&t=1");
+    $("#t-open").onclick = () => katya3.openUrl(V.link + "&t=1");
   }
   const KIND = { waiter: ["🔔", "позвали официанта"], bill: ["🧾", "попросили счёт"], order: ["🍽", "заказ"] };
   const ago = (ts) => { const m = Math.round((Date.now() / 1000 - ts) / 60); return m < 1 ? "только что" : m < 60 ? m + " мин назад" : new Date(ts * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); };
@@ -191,7 +191,7 @@
 
   /* ---------- 1. Заведение ---------- */
   function place(v) {
-    v.innerHTML = `<section class="card"><h2>Заведение</h2><p class="lead">Это гость увидит вверху меню, а Лира — будет знать, отвечая гостям. Часы, адрес и Wi-Fi — чтобы официанта не спрашивали.</p>
+    v.innerHTML = `<section class="card"><h2>Заведение</h2><p class="lead">Это гость увидит вверху меню, а Катя — будет знать, отвечая гостям. Часы, адрес и Wi-Fi — чтобы официанта не спрашивали.</p>
       <div class="grid2"><label class="f">Название<input type="text" id="p-name" maxlength="60" placeholder="Кафе «Сад»" value="${esc(D.name)}"></label>
         <label class="f">Часы работы<input type="text" id="p-hours" maxlength="160" placeholder="ежедневно 8:00–23:00" value="${esc(D.hours)}"></label>
         <label class="f">Адрес<input type="text" id="p-address" maxlength="200" placeholder="ул. Садовая, 12" value="${esc(D.address)}"></label>
@@ -199,10 +199,10 @@
         <label class="f">Wi-Fi: сеть<input type="text" id="p-wifi" maxlength="60" placeholder="Sad_Guest" value="${esc(D.wifi)}"></label>
         <label class="f">Wi-Fi: пароль<input type="text" id="p-wifi_pass" maxlength="60" placeholder="пусто — без пароля" value="${esc(D.wifi_pass)}"></label></div>
       <label class="f" style="margin-top:12px">Пара слов о заведении<textarea id="p-about" maxlength="800" placeholder="Домашняя кухня и кофе в тихом дворике. Завтраки — весь день.">${esc(D.about)}</textarea></label>
-      <label class="f" style="margin-top:12px">Что важно знать Лире (акции, бизнес-ланч, правила)<textarea id="p-note" maxlength="3000" placeholder="Бизнес-ланч с 12 до 16 — суп, горячее и морс за 590 ₽. По пятницам живая музыка с 20:00. Пицца готовится 25 минут.">${esc(D.note)}</textarea></label>
+      <label class="f" style="margin-top:12px">Что важно знать Кате (акции, бизнес-ланч, правила)<textarea id="p-note" maxlength="3000" placeholder="Бизнес-ланч с 12 до 16 — суп, горячее и морс за 590 ₽. По пятницам живая музыка с 20:00. Пицца готовится 25 минут.">${esc(D.note)}</textarea></label>
       <div class="row" style="margin-top:12px"><label class="f" style="width:130px">Валюта<input type="text" id="p-currency" maxlength="6" value="${esc(D.currency || "₽")}"></label>
         <label class="f" style="width:130px">Цвет страницы<input type="color" id="p-color" value="${esc(D.color || "#2f6b5a")}" style="height:40px;padding:4px;border-radius:12px;border:0;background:var(--field)"></label></div>
-      <div class="row" style="margin-top:14px"><button class="btn primary" id="p-save">${V ? "Сохранить" : "Сохранить и дальше — меню"}</button><span class="hint">Сохраняется на сервере Dewiar — гости видят сразу.</span></div></section>`;
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="p-save">${V ? "Сохранить" : "Сохранить и дальше — меню"}</button><span class="hint">Сохраняется на сервере YaPro Katya_3 Осмысление — гости видят сразу.</span></div></section>`;
     $("#p-save").onclick = async (e) => {
       const g = (k) => $("#p-" + k).value.trim();
       const was = !!V;
@@ -217,15 +217,15 @@
   function menu(v) {
     if (!M || !dirty) M = JSON.parse(JSON.stringify(D.menu || []));
     const n = M.reduce((a, s) => a + s.items.length, 0);
-    v.innerHTML = `<section class="card"><h2>Меню</h2><p class="lead">Вставьте меню текстом (с сайта, из Word, из доставки) или перетащите файл — PDF, Word или фото. Лира разложит по разделам, ценам и меткам; вы поправите и сохраните. Блюдо закончилось — 🚫, и гости увидят «Сегодня нет».</p>
+    v.innerHTML = `<section class="card"><h2>Меню</h2><p class="lead">Вставьте меню текстом (с сайта, из Word, из доставки) или перетащите файл — PDF, Word или фото. Катя разложит по разделам, ценам и меткам; вы поправите и сохраните. Блюдо закончилось — 🚫, и гости увидят «Сегодня нет».</p>
       <div class="grid2"><textarea id="m-text" placeholder="Супы&#10;Борщ с говядиной, 350 г — 420&#10;Том ям с креветками, острый — 590&#10;&#10;Десерты&#10;Медовик — 310" style="min-height:120px"></textarea>
         <label class="drop" id="m-drop"><input type="file" id="m-file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" hidden><b>Файл меню</b>перетащите сюда или нажмите — PDF, Word, фото</label></div>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="m-parse">Разобрать</button><span class="hint">${n ? `Сейчас в меню ${n} ${n % 10 === 1 && n % 100 !== 11 ? "блюдо" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "блюда" : "блюд"} — новый разбор заменит его.` : "Разбирает модель облака Dewiar: обычно полминуты."}</span></div></section>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="m-parse">Разобрать</button><span class="hint">${n ? `Сейчас в меню ${n} ${n % 10 === 1 && n % 100 !== 11 ? "блюдо" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "блюда" : "блюд"} — новый разбор заменит его.` : "Разбирает модель облака YaPro Katya_3 Осмысление: обычно полминуты."}</span></div></section>
       <section class="card" id="m-ed">${M.length ? editor() : `<div class="empty">Меню пока нет — вставьте текст или файл выше. Можно и вручную: «+ Раздел».</div>`}
         <div class="row" style="margin-top:10px"><button class="btn ghost small" id="m-addsec">+ Раздел</button></div>
         <div class="stick" id="m-bar" ${dirty ? "" : "hidden"}><span class="grow">Есть несохранённые правки</span><button class="btn ghost" id="m-undo">Отменить</button><button class="btn primary" id="m-save">Сохранить меню</button></div></section>`;
     const take = async (args, b) => {
-      busy(b, true, "Лира разбирает меню…"); msg("");
+      busy(b, true, "Катя разбирает меню…"); msg("");
       try { const r = await run("cafe_menu", args); M = r.menu; dirty = true; render(); msg(`Разобрала: ${r.sections} разделов, ${r.dishes} блюд. Проверьте цены и метки — и «Сохранить меню».`, "ok"); }
       catch (e) { msg(e.message, "bad"); } finally { busy($("#m-parse"), false); }
     };
@@ -246,7 +246,7 @@
         <input type="text" class="w" data-f="w" value="${esc(it.w)}" placeholder="250 г" aria-label="Выход">
         <span class="tags">${TAGS.map(([k, t]) => `<button type="button" data-tag="${k}" class="${(it.t || []).includes(k) ? "on" : ""}">${t}</button>`).join("")}</span>
         <button class="ib" data-a="off" title="${it.off ? "Снова есть" : "Закончилось — «Сегодня нет»"}">${it.off ? "↺" : "🚫"}</button><button class="ib" data-a="delit" title="Убрать блюдо">×</button>
-        <input type="text" class="d" data-f="d" value="${esc(it.d)}" placeholder="описание или состав — его прочтёт гость и Лира" aria-label="Описание"></div>`).join("")}</div>`).join("");
+        <input type="text" class="d" data-f="d" value="${esc(it.d)}" placeholder="описание или состав — его прочтёт гость и Катя" aria-label="Описание"></div>`).join("")}</div>`).join("");
   }
   function wireEditor() {
     const ed = $("#m-ed"); if (!ed) return;
@@ -280,7 +280,7 @@
 
   /* ---------- 3. Столы и QR ---------- */
   function qr(v) {
-    v.innerHTML = `<section class="card"><h2>Столы и QR-коды</h2><p class="lead">На каждый стол — свой QR: гость сканирует камерой телефона, и Лира знает, за каким он столом. Скачивать ничего не нужно.</p>
+    v.innerHTML = `<section class="card"><h2>Столы и QR-коды</h2><p class="lead">На каждый стол — свой QR: гость сканирует камерой телефона, и Катя знает, за каким он столом. Скачивать ничего не нужно.</p>
       <div class="row"><label class="f" style="width:160px">Сколько столов<input type="number" id="q-n" min="1" max="300" value="${esc(D.tables || 10)}"></label>
         <button class="btn primary" id="q-pub" style="align-self:flex-end">${V ? "Сохранить" : "Опубликовать заведение"}</button></div>
       ${V ? `<div class="qrs t" style="margin-top:16px"><div class="tcard"><span class="qr" data-qr="${esc(V.link + "&t=1")}"></span><div><b>${esc(D.name)}</b><strong>Стол 1</strong><small>Наведите камеру телефона — меню, заказ, официант</small></div></div>
@@ -290,8 +290,8 @@
           <div class="row" style="margin-top:12px"><button class="btn primary" id="q-print">Открыть лист для печати</button><button class="btn ghost" id="q-try">Как видит гость</button></div>
           <p class="hint" style="margin-top:8px">Адрес меню: <code class="lk">${esc(V.link)}</code></p></div></div>` : `<p class="hint" style="margin-top:12px">${D.name ? "Опубликуйте — и здесь появятся QR-коды." : "Сначала назовите заведение (шаг 1)."}</p>`}</section>`;
     $("#q-pub").onclick = (e) => saveCfg({ tables: Math.max(1, Math.min(300, +$("#q-n").value || 10)) }, e.target, "Опубликовано — распечатайте QR.");
-    if ($("#q-print")) $("#q-print").onclick = () => dewiar.openUrl(V.print);
-    if ($("#q-try")) $("#q-try").onclick = () => dewiar.openUrl(V.link + "&t=1");
+    if ($("#q-print")) $("#q-print").onclick = () => katya3.openUrl(V.print);
+    if ($("#q-try")) $("#q-try").onclick = () => katya3.openUrl(V.link + "&t=1");
   }
 
   /* ---------- 4. Официанты ---------- */
@@ -302,7 +302,7 @@
           <li><span>В Telegram откройте <b>@BotFather</b> → <b>/newbot</b> → придумайте имя («Кафе Сад») и адрес бота (например, <b>sad_cafe_bot</b>).</span></li>
           <li><span>BotFather пришлёт <b>токен</b> — строку вида <b>123456789:AA…</b>. Скопируйте её сюда:</span></li></ol>
         <div class="row" style="margin-top:10px"><input type="text" id="s-tok" class="grow" placeholder="123456789:AA…" autocomplete="off" style="max-width:460px"><button class="btn primary" id="s-con">Подключить бота</button></div>
-        <p class="hint" style="margin-top:6px">Токен хранится только на сервере Dewiar и никому не показывается. Тот же бот — для гостей: «Оставаться на связи».</p>`
+        <p class="hint" style="margin-top:6px">Токен хранится только на сервере YaPro Katya_3 Осмысление и никому не показывается. Тот же бот — для гостей: «Оставаться на связи».</p>`
       : `<div class="qrs"><span class="qr" data-qr="${esc(V.staff_link)}"></span><div><h3>Официанту — отсканировать этот QR</h3>
           <p class="muted" style="font-size:13.5px">Камерой телефона → откроется бот @${esc(bot)} → «Старт». Всё: вызовы будут приходить ему. Уходит со смены — пишет боту /off.</p>
           <div class="staff">${(V.staff || []).map(s => `<span>${esc(s.name || "официант")}<button data-rm="${esc(s.chat)}" title="Убрать">×</button></span>`).join("") || `<span style="padding-right:12px">Пока никого — отсканируйте QR</span>`}</div>
@@ -311,7 +311,7 @@
       try { V = await run("cafe_tg", { token: $("#s-tok").value.trim() }); msg(`Бот @${V.bot} подключён. Теперь — QR официантам.`, "ok"); head(); render(); } catch (x) { msg(x.message, "bad"); } finally { busy(e.target, false); } };
     $$("[data-rm]").forEach(b => b.onclick = async () => { try { V = await run("cafe_staff", { remove: b.dataset.rm }); head(); render(); } catch (x) { msg(x.message, "bad"); } });
     if ($("#s-code")) $("#s-code").onclick = async () => { try { V = await run("cafe_staff", { new_code: true }); msg("Новый QR готов — старый больше не подключает.", "ok"); render(); } catch (x) { msg(x.message, "bad"); } };
-    if ($("#s-off")) $("#s-off").onclick = async () => { try { V = await run("cafe_tg", { token: "" }); msg("Бот отключён — вызовы будут приходить вам в общий бот Dewiar, если он привязан.", ""); head(); render(); } catch (x) { msg(x.message, "bad"); } };
+    if ($("#s-off")) $("#s-off").onclick = async () => { try { V = await run("cafe_tg", { token: "" }); msg("Бот отключён — вызовы будут приходить вам в общий бот YaPro Katya_3 Осмысление, если он привязан.", ""); head(); render(); } catch (x) { msg(x.message, "bad"); } };
     if ($("#s-re")) $("#s-re").onclick = () => load(true);
   }
 
@@ -320,11 +320,11 @@
     const sw = (k, t, h) => `<label class="sw"><input type="checkbox" data-k="${k}" ${D[k] !== false ? "checked" : ""}><span><b>${t}</b><small>${h}</small></span></label>`;
     const en = (D.menu_en || []).length;
     v.innerHTML = `<section class="card"><h2>Что может гость</h2><p class="lead">Лишнее можно выключить — кнопка просто исчезнет со страницы гостя.</p>
-      <div class="grid2">${sw("order", "Заказ из меню", "корзина → «Отправить официанту» с пожеланиями")}${sw("waiter", "Позвать официанта", "одна кнопка; повторно — не дублирует")}
-        ${sw("bill", "Счёт", "официант приносит счёт")}${sw("ask", "Спросить Лиру", "советует только по вашему меню, на языке гостя")}
+      <div class="grid2">${sw("order", "Заказ из меню", "корзина → «Отправить официанту» с пожеланиями")}${sw("waiter", "Позвать официанта", "одна кнопка; повторно — не дубКатюет")}
+        ${sw("bill", "Счёт", "официант приносит счёт")}${sw("ask", "Спросить Катю", "советует только по вашему меню, на языке гостя")}
         ${sw("rate", "Оценить вечер", "звёзды и пара слов; 1–3 ★ — сразу официантам и вам")}${sw("stay", "Оставаться на связи", "подписка на новости в боте заведения")}</div>
       <div class="row" style="margin-top:12px"><button class="btn primary" id="g-save">Сохранить</button></div></section>
-      <section class="card"><h2>Гости-иностранцы</h2><p class="lead">Страница гостя сама переключается на английский, если телефон гостя не на русском. Меню Лира переведёт одной кнопкой — названия, описания, граммовку; цены и стоп-лист — общие.</p>
+      <section class="card"><h2>Гости-иностранцы</h2><p class="lead">Страница гостя сама переключается на английский, если телефон гостя не на русском. Меню Катя переведёт одной кнопкой — названия, описания, граммовку; цены и стоп-лист — общие.</p>
         <div class="row"><button class="btn ${en ? "" : "primary"}" id="g-tr">${en ? "Перевести заново" : "Перевести меню на английский"}</button><span class="hint">${en ? "Английское меню есть ✓ — после правок меню переведите заново." : (D.menu || []).length ? "" : "Сначала меню (шаг 2)."}</span></div></section>
       <section class="card"><h2>Новость гостям</h2><p class="lead">Тем, кто нажал «Оставаться на связи» в боте${V && V.bot ? ` @${esc(V.bot)}` : ""}: новое меню, вечер с музыкой, акция. Не чаще раза в день — гости это ценят.</p>
         ${V && V.bot ? `<textarea id="g-news" maxlength="1500" placeholder="В пятницу с 20:00 — живой джаз и новое осеннее меню. Ждём вас!"></textarea>

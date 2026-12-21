@@ -106,7 +106,7 @@ class TalkCommands:
                 self._ptt_stop_at = now
                 by_voice = now - (getattr(self, "wake_time", 0.0) or 0.0) < 25   # начато голосом, а не кнопкой
                 # имя подтвердила точная модель (1.0.43, проверка каждого имени) — это был зов, а кнопка — просто «хватит»
-                # (владелец 20.11: «приходится по 5 раз звать»: после остановки ответа кнопкой Лира минуту не слышала имя)
+                # (владелец 20.11: «приходится по 5 раз звать»: после остановки ответа кнопкой Катя минуту не слышала имя)
                 if by_voice and now - float(getattr(self, "_voice_turn_t", -99.0) or -99.0) < 30:
                     by_voice = False
                     self.wake_time = 0.0
@@ -136,7 +136,7 @@ class TalkCommands:
             return "listening"
         if cmd == "chat_list":                            # «Чат» студии: лента переписки, старые сверху; before — подгрузить раньше
             return self.chatlog.page(a.get("before"), int(a.get("limit") or 80), str(a.get("q") or ""))
-        if cmd == "notices_list":                        # «Сообщения Лиры» (core/notices.py): строки под обликом — в «Чат»
+        if cmd == "notices_list":                        # «Сообщения Кати» (core/notices.py): строки под обликом — в «Чат»
             import notices
             return notices.since(a.get("since") or 0)
         if cmd == "chat_clear":
@@ -157,7 +157,7 @@ class TalkCommands:
                 self.rest_end("кнопка")
                 return self.muted
             return self._mute_keep(self.set_mute(bool(a.get("on"))))
-        if cmd == "mute_toggle":                          # сочетание «Позвать Лиру» в режиме «микрофон вкл/выкл» (идея №154)
+        if cmd == "mute_toggle":                          # сочетание «Позвать Катю» в режиме «микрофон вкл/выкл» (идея №154)
             if self.muted and getattr(self, "resting", lambda: False)():
                 self.rest_end("кнопка")
                 return self.muted

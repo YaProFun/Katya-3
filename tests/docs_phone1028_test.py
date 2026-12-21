@@ -1,10 +1,10 @@
-"""«Документы» на телефоне (0.62; план «Идей Лиры»: «спросить телефон о своих папках с компьютера: „что в договоре про
+"""«Документы» на телефоне (0.62; план «Идей Кати»: «спросить телефон о своих папках с компьютера: „что в договоре про
 сроки?“»). Телефон с синхронизацией и компьютером: у модели — pc_documents; вопрос уходит задачей именно этому компьютеру
 (не облаку — облако папок не видит) с просьбой искать в документах и назвать файл; честно — «ответа ещё нет»."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto((w / "index.html").as_uri()); pg.wait_for_timeout(800)
     ok(not pg.evaluate("JSON.stringify(toolSpecs()).includes('pc_documents')"), "без компьютера — инструмента нет")
     pg.evaluate("""() => { S.sync = Object.assign({}, S.sync, { on: true }); S.llm = Object.assign({}, S.llm, { cloud: true, api_key: 'dw-test', base_url: 'http://127.0.0.1:9/cloud.php?p=' }); saveS();
-        syncStatus.devices = [{ pc: true, name: 'Облако Dewiar', seen: Date.now() / 1000 }, { pc: true, name: 'Рабочий ноутбук', seen: Date.now() / 1000 - 30 }, { pc: true, name: 'Старый ПК', seen: Date.now() / 1000 - 9 * 86400 }]; }""")
+        syncStatus.devices = [{ pc: true, name: 'Облако YaPro Katya_3 Осмысление', seen: Date.now() / 1000 }, { pc: true, name: 'Рабочий ноутбук', seen: Date.now() / 1000 - 30 }, { pc: true, name: 'Старый ПК', seen: Date.now() / 1000 - 9 * 86400 }]; }""")
     ok(pg.evaluate("JSON.stringify(toolSpecs()).includes('pc_documents')"), "есть синхронизация и компьютер — у модели pc_documents")
     r = pg.evaluate("async () => await runTool('pc_documents', { question: 'что в договоре с Ромашкой про сроки оплаты?' })")
     q = pg.evaluate("qGet('taskq')")

@@ -4,7 +4,7 @@
 синхронизацией в его настоящий аккаунт. Проверяем: ядро экзамена не берёт настройки из пакета и не синхронизирует."""
 import asyncio, json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -17,9 +17,9 @@ def ok(c, m):
 
 tmp = Path(tempfile.mkdtemp())
 prov = tmp / "provision.json"                 # как личный provision.json владельца рядом с программой
-prov.write_text(json.dumps({"dewiar": 1, "name": "Личный", "revision": 7, "apply_on_upgrade": True, "user_name": "Миша",
+prov.write_text(json.dumps({"katya3": 1, "name": "Личный", "revision": 7, "apply_on_upgrade": True, "user_name": "Миша",
                             "persona": "patrick", "sync": {"enabled": True}}, ensure_ascii=False), encoding="utf-8")
-os.environ["DEWIAR_PROVISION"] = str(prov)
+os.environ["KATYA3_PROVISION"] = str(prov)
 import exam  # noqa: E402
 
 core = exam.Core({"kind": "openai", "base_url": "http://127.0.0.1:9/v1", "model": "m", "name": "экзамен"}, tmp / "x", log=lambda *a: None)
@@ -32,7 +32,7 @@ async def main():
 
 asyncio.run(main())
 st = json.loads((tmp / "x/cfg/settings.json").read_text(encoding="utf-8"))
-ok(st.get("user_name", "") == "" and (st.get("provision") or {}).get("packaged_rev") in (None, 0) and st.get("persona") == "lira",
+ok(st.get("user_name", "") == "" and (st.get("provision") or {}).get("packaged_rev") in (None, 0) and st.get("persona") == "katya",
    f"ядро экзамена не применяет provision.json из пакета (имя, персонаж, ключи): имя={st.get('user_name')!r}, "
    f"provision={st.get('provision')}, персонаж={st.get('persona')}")
 ok((st.get("sync") or {}).get("enabled") is False, "синхронизация в ядре экзамена выключена")

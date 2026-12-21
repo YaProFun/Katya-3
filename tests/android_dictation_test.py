@@ -4,7 +4,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ for f in ("entities.js", "skins.css", "skins.js", "privacy.js"):
     shutil.copy(ROOT / "ui/assets" / f, www / f)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-src = (ROOT / "android/src/pro/dewiar/app/Speech.java").read_text(encoding="utf-8")
+src = (ROOT / "android/src/pro/katya3/app/Speech.java").read_text(encoding="utf-8")
 ok('put("cut", !hold && frames > 300)' in src, "запись для сервера сообщает, что оборвалась по лимиту (кроме удержания — там пишем до «отпустили»)")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []

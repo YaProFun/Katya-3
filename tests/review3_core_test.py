@@ -14,10 +14,10 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TMP = Path(tempfile.mkdtemp(prefix="dw-r3-"))
-os.environ.update(DEWIAR_WORKSPACE=str(TMP / "ws"), DEWIAR_STATE_DIR=str(TMP / "st"), DEWIAR_CONFIG_DIR=str(TMP / "cfg"),
-                  DEWIAR_DOWNLOADS=str(TMP / "Загрузки"))
+os.environ.update(KATYA3_WORKSPACE=str(TMP / "ws"), KATYA3_STATE_DIR=str(TMP / "st"), KATYA3_CONFIG_DIR=str(TMP / "cfg"),
+                  KATYA3_DOWNLOADS=str(TMP / "Загрузки"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -101,7 +101,7 @@ try:
 except ImportError:
     pass
 for name, b in ways:
-    os.environ["DEWIAR_PDF_BROWSER"] = b
+    os.environ["KATYA3_PDF_BROWSER"] = b
     got.clear()
     try:
         pdf = X.export(rep, f"Отчёт {name}", "pdf", root=task)
@@ -114,7 +114,7 @@ for name, b in ways:
     ok("KEYMATERIAL" not in txt and (not shutil.which("pdftotext") or "Отчёт" in txt),
        f"PDF ({name}): ключ из ~/.ssh в PDF не попал, сам отчёт — на месте")
     ok(not list((task / "outputs").glob(".печать-*")), f"PDF ({name}): временная копия убрана")
-os.environ.pop("DEWIAR_PDF_BROWSER", None)
+os.environ.pop("KATYA3_PDF_BROWSER", None)
 if not ways:
     print("⚠ браузера для PDF нет — часть пропущена")
 
@@ -134,7 +134,7 @@ try:
     ok(False, "«Знания»: docx-бомба отклонена")
 except ValueError as e:
     ok("подозрительный" in str(e), f"«Знания»: docx-бомба — понятная ошибка, а не распаковка ({e})")
-ws = W.Workspace(None)                                           # корень — DEWIAR_WORKSPACE
+ws = W.Workspace(None)                                           # корень — KATYA3_WORKSPACE
 if ws is not None:
     r = ws.read("bomb.docx")
     ok(r.get("binary") or not r.get("text"), "«Папка»: docx-бомба показана как файл, текст не распакован")

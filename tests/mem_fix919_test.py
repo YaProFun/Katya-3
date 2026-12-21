@@ -4,9 +4,9 @@ remember(fact, replace=часть старой записи) — неверна�
 описания действия."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
-os.environ.setdefault("DEWIAR_CONFIG_DIR", tempfile.mkdtemp()); os.environ.setdefault("DEWIAR_STATE_DIR", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
+os.environ.setdefault("KATYA3_CONFIG_DIR", tempfile.mkdtemp()); os.environ.setdefault("KATYA3_STATE_DIR", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 import workspace as W  # noqa: E402
 

@@ -4,7 +4,7 @@
 обложка в рамке (круг, квадрат, соты, восьмиугольник), вокруг — эффекты под музыку; десять видов и прежний «из частиц»."""
 import base64, io, json, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

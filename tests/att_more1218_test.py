@@ -1,13 +1,13 @@
-"""1.2.1 «Файлы как у человека», №1520 (18.12, Роман, MAX): прислал два документа, Лира прочитала начало, на «дочитывай всё»
+"""1.2.1 «Файлы как у человека», №1520 (18.12, Роман, MAX): прислал два документа, Катя прочитала начало, на «дочитывай всё»
 модель сочинила путь `C:\\Users\\…\\HomeChats\\…`, ушла в плагин файлов с другим каталогом и ничего не дочитала. Слой: что
 из присланного не прочитано, помнит программа; «дочитай» — следующий кусок кладёт в вопрос сама (core/att_more.py);
 read_file — кусками (part); сочинённый путь — ошибка с настоящими путями присланного. Классы просьб: «дочитай», «дочитывай
 всё», «читай дальше», «прочитай целиком», «что дальше в файле», «продолжай» (только если файл прислан недавно)."""
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_WORKSPACE=str(tmp / "ws"))
 sys.path.insert(0, str(ROOT / "core"))
 import att_more as A  # noqa: E402
 fails = []
@@ -24,7 +24,7 @@ doc2 = "КАЧЕСТВО ВОДЫ\n" + "\n".join(f"Вопрос {i}: вода м
 st = {}
 A.record(st, "Входящие/ЭФИР дополнение.docx", "ЭФИР дополнение.docx", doc1, 12000)
 A.record(st, "Входящие/ЭФИР общий.docx", "ЭФИР общий.docx", doc2, 12000)
-for ask in ("дочитывай всё", "Дочитай", "читай дальше", "прочитай целиком", "а что дальше в файле?", "Лира, прочитай до конца",
+for ask in ("дочитывай всё", "Дочитай", "читай дальше", "прочитай целиком", "а что дальше в файле?", "Катя, прочитай до конца",
             "продолжай", "остальное тоже прочитай", "дальше", "а дальше?", "прочитай, что я прислал", "прочти вторую половину"):
     ok(A.wants_more(ask), f"«{ask}» — просьба дочитать")
 for ask in ("Привет, как дела?", "Изучи оба файла и сделай отчёт по решённым обращениям за год, с таблицей, по районам и срокам"
@@ -82,7 +82,7 @@ while k < 30:
 ok("".join(chunks) == doc1, f"ревью 1.2.1: русский текст кусками — без дыр и повторов, склеивается в файл целиком ({len(chunks)} кусков)")
 ok("конец файла" in TD.t_read_file({"path": "Входящие/длинный.txt", "part": 99}, ctx), "part за концом — «это уже конец файла»")
 try:
-    TD.t_read_file({"path": "C:\\Users\\Михаил\\Documents\\Dewiar\\Assistant\\HomeChats\\12-18.12.2026.txt"}, ctx)
+    TD.t_read_file({"path": "C:\\Users\\Михаил\\Documents\\YaPro Katya_3 Осмысление\\Assistant\\HomeChats\\12-18.12.2026.txt"}, ctx)
     msg = ""
 except ToolError as e:
     msg = str(e)
@@ -105,11 +105,11 @@ def free():
 LLM, PORT, LOG = free(), free(), tmp / "full.jsonl"
 mock = subprocess.Popen([sys.executable, str(ROOT / "tests/mock_llm.py"), str(LLM)], env=dict(os.environ, MOCK_LOG_FULL=str(LOG)))
 cfg = tmp / "cfg2"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st2"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE=str(tmp / "ws2"), DEWIAR_WORKSPACE_DIR=str(tmp / "ws2"), DEWIAR_UPDATE_URL="http://127.0.0.1:9/none.json")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st2"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE=str(tmp / "ws2"), KATYA3_WORKSPACE_DIR=str(tmp / "ws2"), KATYA3_UPDATE_URL="http://127.0.0.1:9/none.json")
 core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):

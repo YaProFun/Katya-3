@@ -1,6 +1,6 @@
 /* Студия → «Оформление» → «Язык программы» (0.88; владелец 11.11: «нет русского в системе — сразу английский, в
    настройках — переключение»). ui.lang: "auto" (как в системе) | "ru" | "en"; смена — сразу, без перезапуска
-   (assets/i18n.js: dwSetLang). Ядро тоже знает язык: ответы Лиры и её подсказки — на нём (core/i18n.py). */
+   (assets/i18n.js: dwSetLang). Ядро тоже знает язык: ответы Кати и её подсказки — на нём (core/i18n.py). */
 function langSync() {
   const v = (S && S.ui && S.ui.lang) || "auto";
   $$("#lang-seg [data-v]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === v)));

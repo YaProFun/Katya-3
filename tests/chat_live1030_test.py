@@ -4,7 +4,7 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -14,7 +14,7 @@ def ok(c, m):
         fails.append(m)
 
 
-items = [{"id": f"m{i}", "ts": 1793300000 + i, "role": "user" if i % 2 == 0 else "assistant", "who": "lira",
+items = [{"id": f"m{i}", "ts": 1793300000 + i, "role": "user" if i % 2 == 0 else "assistant", "who": "katya",
           "text": ("Вопрос " if i % 2 == 0 else "Ответ с **жирным** и списком:\n- раз\n- два\n") + str(i)} for i in range(160)]
 FAKE_CORE = """(() => {
   window.calls = [];
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     ok("слово119" in R[1] and R[2] == n0 + 1, f"живой пузырь — с последним словом, остальная лента на месте: {R[2]} пузырей")
     st.evaluate("core.emit('tool', { name: 'weather', title: 'Узнаю погоду', status: 'run' })"); st.wait_for_timeout(100)
     ok("Узнаю погоду" in st.evaluate("document.getElementById('ch-live').textContent"), "шаг хода — в живом пузыре")
-    st.evaluate("""core.emit('chat', { item: { id: 'm999', ts: 1793300999, role: 'assistant', who: 'lira', text: 'Готовый ответ' } })"""); st.wait_for_timeout(300)
+    st.evaluate("""core.emit('chat', { item: { id: 'm999', ts: 1793300999, role: 'assistant', who: 'katya', text: 'Готовый ответ' } })"""); st.wait_for_timeout(300)
     ok(not st.evaluate("!!document.getElementById('ch-live')") and "Готовый ответ" in st.inner_text("#ch-msgs"), "ответ готов — живой пузырь стал обычным сообщением")
     b.close()
 ok(not errors, f"без ошибок на странице: {errors[:3]}")

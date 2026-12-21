@@ -5,10 +5,10 @@
 действий — текстом <tool_call>, Claude — пометкой); выключено — всё как раньше; id вызовов не повторяются."""
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -21,7 +21,7 @@ import engine_answer as EA  # noqa: E402
 import answer_rules as AR  # noqa: E402
 import settings as ST  # noqa: E402
 
-ok(ST.DEFAULTS["llm"]["history_native"] == "auto", "переключатель есть, по умолчанию — auto (облако Dewiar, стенд 08.12)")
+ok(ST.DEFAULTS["llm"]["history_native"] == "auto", "переключатель есть, по умолчанию — auto (облако YaPro Katya_3 Осмысление, стенд 08.12)")
 
 # 1) что уходит в историю
 done = [{"name": "more_tools", "args": {"packs": ["core"]}, "result": "Добавлены: core"},
@@ -37,26 +37,26 @@ ok(len(AR.hist_calls([{"name": f"t{i}", "args": {}, "result": "r"} for i in rang
 H = []
 for i in range(10):
     H += [{"role": "user", "content": f"вопрос {i}"},
-          {"role": "assistant", "content": f"ответ {i}", "who": "lira", "acts": ["web_search"], "facts": [f"web_search(q{i}) → r{i}"],
+          {"role": "assistant", "content": f"ответ {i}", "who": "katya", "acts": ["web_search"], "facts": [f"web_search(q{i}) → r{i}"],
            "calls": [{"name": "web_search", "args": {"query": f"q{i}"}, "result": f"r{i}"}]}]
-w = AR.team_window(H, "lira", lambda p: "Лира", native=True)
+w = AR.team_window(H, "katya", lambda p: "Катя", native=True)
 a = [m for m in w if m["role"] == "assistant"]
 ok("calls" in a[-1] and "выполнено инструментами" not in a[-1]["content"] and "узнано инструментами" not in a[-1]["content"],
    "последний ответ — с вызовами, без текстовых пометок")
 ok("calls" not in a[0] and "выполнено инструментами" in a[0]["content"], "старый ответ — прежней пометкой (история не разрастается)")
-w0 = AR.team_window(H, "lira", lambda p: "Лира")
+w0 = AR.team_window(H, "katya", lambda p: "Катя")
 ok(not any("calls" in m for m in w0) and "выполнено инструментами" in w0[-1]["content"], "выключено — как раньше")
 
 
 # 3) _messages: формат по протоколу
 class P:
-    def get(self, pid): return {"name": "Лира"}
+    def get(self, pid): return {"name": "Катя"}
 
 
 class S:
     def __init__(self, native): self.native = native
     def get(self, *k, default=None):
-        return {("llm", "history_turns"): 40, ("llm", "history_reset_seconds"): 28800, ("persona",): "lira",
+        return {("llm", "history_turns"): 40, ("llm", "history_reset_seconds"): 28800, ("persona",): "katya",
                 ("llm", "history_native"): self.native}.get(tuple(k), default)
 
 

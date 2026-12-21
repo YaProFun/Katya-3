@@ -6,7 +6,7 @@
 теперь такие фразы убираются, как «проверка ошибочна» (quality_answer.strip_meta)."""
 import importlib.util, json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -36,7 +36,7 @@ ui = (ROOT / "ui/studio/plugins.js").read_text(encoding="utf-8")
 ok('s.type === "list"' in ui and "+ Добавить" in ui, "студия рисует поле-список у плагинов")
 sys.path.insert(0, str(ROOT / "core"))
 from quality_answer import strip_meta
-t = "Хочешь опубликовать на dewiar.pro? Поняла, я не вызвала инструменты. Сейчас сохраню в память, что сайт сделан 4 декабря."
+t = "Хочешь опубликовать на katya3.local? Поняла, я не вызвала инструменты. Сейчас сохраню в память, что сайт сделан 4 декабря."
 ok("не вызвала инструменты" not in strip_meta(t) and "Хочешь опубликовать" in strip_meta(t) and "4 декабря" in strip_meta(t),
    f"№1335: отклик на проверку убран, остальное на месте: {strip_meta(t)!r}")
 for keep in ("Будильник я не ставила, потому что ты не просил.", "Это действие я не вызвала: нет доступа к календарю."):

@@ -6,7 +6,7 @@
 Обновить эталон после НАМЕРЕННОГО изменения: python3 tests/core_snap_test.py --update"""
 import json, os, re, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 import srctext  # noqa: E402
 fails = []

@@ -1,11 +1,11 @@
-"""№1445 (12.12): «Сколько сейчас свободной оперативной памяти?» — второй раз Лира отвечала прежней цифрой из истории:
+"""№1445 (12.12): «Сколько сейчас свободной оперативной памяти?» — второй раз Катя отвечала прежней цифрой из истории:
 факты от инструментов шли в историю с пометкой «опирайся на это, не ищи заново», и для меняющегося состояния это неверно.
 Класс — всё, что меняется само: память и процессор, погода, время, почта и сообщения, дела и задачи, итоги денег, экран,
 вывод команд о памяти и месте, поиск курса и новостей; внешний IP — нет (facts1022). Такие факты и результаты вызовов в истории — со временем, когда узнано (дата и часы — строка не меняется от
 хода к ходу, кэш подсказки цел), и пометкой «это меняется — если спрашивают, как сейчас, узнай заново»."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine_base as E  # noqa: E402
 from answer_rules import hist_calls, team_window  # noqa: E402
@@ -30,10 +30,10 @@ for name, a, out in (("web_search", {"query": "столица Перу"}, "Ли�
 ok(E.fact_line("system_status", {}, "x") == E.fact_line("system_status", {}, "x"), "строка одна и та же (кэш)")
 
 hist = [{"role": "user", "content": "Сколько свободной памяти?"},
-        {"role": "assistant", "content": "Свободно 7,4 ГБ.", "who": "lira",
+        {"role": "assistant", "content": "Свободно 7,4 ГБ.", "who": "katya",
          "facts": [E.fact_line("system_status", {}, "Свободно 7,4 ГБ ОЗУ из 16"), E.fact_line("web_search", {"query": "ОЗУ"}, "что такое ОЗУ")]},
         {"role": "user", "content": "А сейчас сколько свободной памяти?"}]
-w = team_window(hist, "lira", lambda x: "Лира")
+w = team_window(hist, "katya", lambda x: "Катя")
 c = next(m["content"] for m in w if m["role"] == "assistant")
 ok("узнай заново" in c and "system_status() [на " in c and "старое число не повторяй" in c, f"в истории — «меняется, узнай заново»: {c}")
 ok("не ищи заново: web_search(ОЗУ)" in c and "не ищи заново: system_status" not in c, "постоянное — как было, «не ищи заново»")

@@ -7,8 +7,8 @@
 Телефон: главный экран и «Мой день» — не ниже 2.4."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contrast_lib import audit  # noqa: E402
 fails = []
@@ -42,11 +42,11 @@ def free():
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT, LLM = free(), free()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "ui": {"skin": "neusky"},
+    "persona": "katya", "ui": {"skin": "neusky"},
     "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "disable_thinking": True}}},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(ROOT / "tests/mock_llm.py"), str(LLM)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -83,7 +83,7 @@ try:
                 break
         time.sleep(2)
         tok = (tmp / "cfg/token").read_text().strip()
-        for sk in ("neusky", "snow", "brand") + tuple(os.environ.get("DEWIAR_VIVID", "skydawn skylagoon").split()):   # «Цветное стекло» — самые светлые (1.0.97)
+        for sk in ("neusky", "snow", "brand") + tuple(os.environ.get("KATYA3_VIVID", "skydawn skylagoon").split()):   # «Цветное стекло» — самые светлые (1.0.97)
             pg = b.new_page(viewport={"width": 1280, "height": 1600})
             pg.add_init_script(FAKE + f" try {{ localStorage.setItem('studio_skin', '{sk}'); }} catch (e) {{}}")
             pg.goto((ROOT / "ui/settings.html").as_uri() + f"?port={PORT}&token={tok}"); pg.wait_for_timeout(2200)

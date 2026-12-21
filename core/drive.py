@@ -1,9 +1,9 @@
-"""«Облако Лиры» (1.0.23; владелец 17.11: «сетевая флешка — закидываешь, и открывается с любого устройства; Лира знает,
+"""«Облако Кати» (1.0.23; владелец 17.11: «сетевая флешка — закидываешь, и открывается с любого устройства; Катя знает,
 что там, и отвечает по этому; можно ограничить размер и форматы») — сами файлы «Моих файлов» на всех устройствах.
 
 Устроено просто: «Мои файлы» — это папка «Знания» (core/knowledge.py; «Добавить файлы» кладёт туда копию). Каждый файл её
-верхнего уровня подходящего вида уходит в облако Dewiar (server/dwrapp/cloud/drive.php), а файлы, добавленные на других
-устройствах, приходят сюда же — и Лира читает их как свои. Сервер видит только шифр: куски и описание (имя, вид, отпечаток)
+верхнего уровня подходящего вида уходит в Legasy Brain 🧠 (server/dwrapp/cloud/drive.php), а файлы, добавленные на других
+устройствах, приходят сюда же — и Катя читает их как свои. Сервер видит только шифр: куски и описание (имя, вид, отпечаток)
 шифруются ключом синхронизации (sync.e2e, как заметки и пароли; без него облако не работает — включается одной кнопкой).
 
 Правила обмена (tick, раз в несколько минут и сразу после правки):
@@ -23,16 +23,16 @@ from pathlib import Path
 
 import httpx
 
-log = logging.getLogger("dewiar.drive")
+log = logging.getLogger("katya3.drive")
 
 FILE_MAX = 25 * 1024 * 1024
 PART = 2 * 1024 * 1024
 EXTS = {".pdf", ".docx", ".doc", ".odt", ".xlsx", ".pptx", ".txt", ".md", ".csv", ".html", ".htm", ".jpg", ".jpeg", ".png", ".webp"}
 # владелец 02.12: «в облачной флешке не хватает архивов — пусть даже просто для скачивания»: лежат и ходят по устройствам,
-# Лира их не читает (в «Моих файлах» они — просто файлы)
+# Катя их не читает (в «Моих файлах» они — просто файлы)
 ARCHIVES = {".zip", ".7z", ".rar", ".tar", ".gz", ".tgz"}
 EXTS |= ARCHIVES
-# 1.1.93 «Аудио»: записи диктофона и аудиофайлы (владелец 16.12: «аудио уходит в Лиру, доступно в „Облаке Лиры“ и легко
+# 1.1.93 «Аудио»: записи диктофона и аудиофайлы (владелец 16.12: «аудио уходит в Катю, доступно в „Облаке Кати“ и легко
 # транскрибируется прямо там») — сжатые виды (WAV — сотни МБ в час — нет); запись длиннее: до 120 МБ (Opus — ~10 ч)
 AUDIO = {".ogg", ".oga", ".opus", ".m4a", ".mp3", ".aac", ".amr"}
 EXTS |= AUDIO
@@ -99,7 +99,7 @@ class Drive:
             tmp.write_text(json.dumps(self.st, ensure_ascii=False), encoding="utf-8")
             tmp.replace(self.path)
         except OSError as e:
-            log.warning("Облако Лиры: состояние не сохранилось: %s", e)
+            log.warning("Облако Кати: состояние не сохранилось: %s", e)
 
     @property
     def files(self):
@@ -122,7 +122,7 @@ class Drive:
         return token, link, url
 
     def ready(self):
-        """-> "" (можно) или почему нельзя: нет входа/ключа Dewiar, выключено шифрование."""
+        """-> "" (можно) или почему нельзя: нет входа/ключа YaPro Katya_3 Осмысление, выключено шифрование."""
         token, _, url = self._creds()
         if not token or not url:
             return "nokey"
@@ -143,7 +143,7 @@ class Drive:
         try:
             r = httpx.request(method, url + "?p=" + path + ("&" + q if q else ""), headers=h, content=content, json=json_body, timeout=timeout)
         except httpx.HTTPError as e:
-            raise DriveError("облако Dewiar не ответило") from e
+            raise DriveError("Legasy Brain 🧠 не ответило") from e
         if r.status_code >= 400:
             try:
                 msg = r.json()["error"]["message"]
@@ -186,10 +186,10 @@ class Drive:
         """Файл -> облако. -> id."""
         data = p.read_bytes()
         if len(data) > max_for(p.name):
-            raise DriveError(f"«{p.name}» больше {max_for(p.name) // 1048576} МБ — в облако Лиры такой не помещается")
+            raise DriveError(f"«{p.name}» больше {max_for(p.name) // 1048576} МБ — в облако Кати такой не помещается")
         fid = secrets.token_hex(12)
         parts = [data[i:i + PART] for i in range(0, len(data), PART)] or [b""]
-        import closecrypto as CC                     # base64 как у телефона (DewiarCrypto.b64e): описание открывают все устройства
+        import closecrypto as CC                     # base64 как у телефона (Katya3Crypto.b64e): описание открывают все устройства
         meta = CC.b64e(self._seal(json.dumps({"name": p.name, "sha": _sha(p), "mtime": int(p.stat().st_mtime)},
                                              ensure_ascii=False).encode("utf-8")))
         for n, part in enumerate(parts):
@@ -197,7 +197,7 @@ class Drive:
             self._req("POST", "/drive/put", {"id": fid, "n": n, "of": len(parts)}, content=self._seal(part),
                       headers={"X-Drive-Meta": meta, "X-Drive-Size": str(len(data)), "Content-Type": "application/octet-stream"} if n == 0
                       else {"Content-Type": "application/octet-stream"})
-        log.info("☁️ Облако Лиры: «%s» отправлен (%d КБ)", p.name, len(data) // 1024)
+        log.info("☁️ Облако Кати: «%s» отправлен (%d КБ)", p.name, len(data) // 1024)
         return fid
 
     def download(self, fid, info):
@@ -240,7 +240,7 @@ class Drive:
             import guard
             guard.trash([{"path": str(p), "dir": False, "files": 1, "size": p.stat().st_size}])
         except Exception as e:  # noqa: BLE001
-            log.warning("Облако Лиры: «%s» не убрался в корзину: %s", p.name, e)
+            log.warning("Облако Кати: «%s» не убрался в корзину: %s", p.name, e)
 
     # ---------- обмен ----------
     def tick(self):
@@ -255,7 +255,7 @@ class Drive:
                 self.last["error"] = ""
             except DriveError as e:
                 self.last["error"] = str(e)
-                log.warning("☁️ Облако Лиры: %s", e)
+                log.warning("☁️ Облако Кати: %s", e)
             finally:
                 self.busy = ""
                 self.last["at"] = time.time()
@@ -286,7 +286,7 @@ class Drive:
             if p is not None and (not self.files[fid].get("sha") or _sha(p) == self.files[fid]["sha"]):
                 self._trash(p)
                 here.pop(name, None)
-                log.info("☁️ Облако Лиры: «%s» удалён на другом устройстве — убран и здесь", name)
+                log.info("☁️ Облако Кати: «%s» удалён на другом устройстве — убран и здесь", name)
                 changed = True
             del self.files[fid]
         by_name = {v["name"]: k for k, v in self.files.items()}
@@ -345,7 +345,7 @@ class Drive:
             here[dst.name] = dst
             changed = True
             self._save()
-            log.info("☁️ Облако Лиры: «%s» пришёл с другого устройства", dst.name)
+            log.info("☁️ Облако Кати: «%s» пришёл с другого устройства", dst.name)
         self.last.update(used=space["used"], quota=space["quota"], files=self._view(rem))
         self.st["view"] = {"used": self.last["used"], "quota": self.last["quota"], "files": self.last["files"]}
         if changed:
@@ -420,6 +420,6 @@ class Drive:
             try:
                 self.tick()
             except Exception as e:  # noqa: BLE001
-                log.warning("☁️ Облако Лиры: сбой обмена: %s", e)
+                log.warning("☁️ Облако Кати: сбой обмена: %s", e)
             self.kick.wait(EVERY)
             self.kick.clear()

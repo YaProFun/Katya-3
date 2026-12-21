@@ -1,5 +1,5 @@
-"""«Сайты» (03.11, владелец: «Лира должна научиться делать сайты… переделать сайт в любой момент — от структуры до дизайна —
-одной командой; публикация на dewiar.pro — имя.dewiar.pro; аналитика и заявки — красиво; модерация — потом, в кабинете»).
+"""«Сайты» (03.11, владелец: «Катя должна научиться делать сайты… переделать сайт в любой момент — от структуры до дизайна —
+одной командой; публикация на katya3.local — имя.katya3.local; аналитика и заявки — красиво; модерация — потом, в кабинете»).
 
 Сайт — JSON (sites_kit — детали, sites_render — вёрстка):
   {id, name, tagline, template, theme: {palette, colors, fonts, radius, header, art}, logo: {text, mark, style, svg},
@@ -16,10 +16,10 @@
 create() — по описанию: шаблон по словам (sites_kit.pick_template), имя и контакты — из слов, тексты — модель
 переписывает под дело человека (fill), без выдуманных отзывов, людей и цен.
 
-Публикация — dewiar.pro (cloud.php → sites.php): /sites/check, /sites/publish (готовые файлы), /sites/stats (посещения
+Публикация — katya3.local (cloud.php → sites.php): /sites/check, /sites/publish (готовые файлы), /sites/stats (посещения
 без cookie), /sites/leads (заявки с формы — раз в 2 минуты в «Клиенты», как «Чат для сайта»), /sites/remove, /sites/mine
 (статус: заблокирован администратором и почему). Продвижение — audit(): заголовки, описания, h1/h2, alt, вес страниц,
-контакты и форма, Open Graph, заглушки — понятными словами, у каждого пункта — фраза «исправь» для Лиры.
+контакты и форма, Open Graph, заглушки — понятными словами, у каждого пункта — фраза «исправь» для Кати.
 Части (чистое ядро, 1.0.18): sites_base — шаблоны, имена, быстрые операции, reach и fetch_image (подменять — там);
 sites_make — создание; sites_edit — изменения и картинки; sites_out — вёрстка, публикация, заявки, «Статьи». Здесь —
 хранение и история версий, для студии.
@@ -182,7 +182,7 @@ class Sites(MakeMixin, EditMixin, OutMixin):
             try:
                 self.unpublish(sid)
             except SiteError as e:
-                log.info("🌐 Сайт удалён, но с dewiar.pro не снялся: %s", e)
+                log.info("🌐 Сайт удалён, но с katya3.local не снялся: %s", e)
         shutil.rmtree(self._dir(sid), ignore_errors=True)
         self._emit("")
         return {"ok": True}

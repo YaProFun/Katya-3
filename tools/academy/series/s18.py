@@ -8,7 +8,7 @@ TAG = "Скажите — запомню. Спросите — найду"
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>'
 SCENES = ["title", "problem", "remember", "notes", "find", "map", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = KIT_CSS + """
 #fact { top: 340px; width: 760px; } #fact .big { font-size: 42px; }
 #tiles { position: absolute; left: 620px; top: 150px; width: 1200px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

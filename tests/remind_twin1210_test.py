@@ -5,9 +5,9 @@
 import json, os, shutil, subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -42,7 +42,7 @@ node = shutil.which("node")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("Math.floor(+x.at / 60000) === min" in app and "exists: true" in app, "телефон: addAlarm — то же правило")
 # заметка — так же: та же заметка второй раз — уже есть, а не «Покупки (2)»
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
 import workspace as WS  # noqa: E402
 ws = WS.Workspace(None)
 n1, n2, n3 = ws.save_note("Покупки", "хлеб, молоко"), ws.save_note("Покупки", "хлеб, молоко"), ws.save_note("Покупки", "сыр")

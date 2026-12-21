@@ -3,7 +3,7 @@
 прозрачные окна. С 2.54 не ставим их; до 2.54 и при ui.webkit_legacy=true — как было (белые окна на NVIDIA)."""
 import ast, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

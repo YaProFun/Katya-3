@@ -8,12 +8,12 @@
 (готов — досказываю остаток, нет — тот же вопрос заново), а 10 минут перебить можно только именем или «стоп»."""
 import collections, os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -48,7 +48,7 @@ ok(EA.rest_after(full, ["Сергей, вот что.", "Ниши на YouTube �
 # 3) ход: перебили речью → фраза — моё эхо → договариваю
 class S:
     def __init__(self):
-        self.d = {"persona": "lira", "audio": {"barge_in": "smart"}}
+        self.d = {"persona": "katya", "audio": {"barge_in": "smart"}}
 
     def get(self, *k):
         v = self.d

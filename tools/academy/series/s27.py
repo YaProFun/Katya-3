@@ -2,14 +2,14 @@ import os, sys, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS
 TITLE = "Урок 27 · Подкасты"
-IDEA = "Главная вещь урока — толстая книга превращается в разговор на 10 минут: перетащили PDF, «Простыми словами», «Сделать подкаст» — и Лира с Патриком обсуждают её вслух; две дорожки, текст с подсветкой, «На телефон»."
+IDEA = "Главная вещь урока — толстая книга превращается в разговор на 10 минут: перетащили PDF, «Простыми словами», «Сделать подкаст» — и Катя с Катериной обсуждают её вслух; две дорожки, текст с подсветкой, «На телефон»."
 H1 = "Подкасты"
-TAG = "Дайте книгу или ссылку — Лира и Патрик обсудят её вслух"
+TAG = "Дайте книгу или ссылку — Катя и Катерина обсудят её вслух"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>')
 SCENES = ["title", "problem", "make", "listen", "player", "phone", "how", "end"]
-# живая сцена и «эфир» — Патрик и Лира на виду
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+# живая сцена и «эфир» — Катерина и Катя на виду
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "listen": TWO}
 CSS = KIT_CSS + KIT2_CSS + """
 #film { --ca: #4f9fe0; --cb: #e59a1f; }
@@ -90,9 +90,9 @@ CSS = KIT_CSS + KIT2_CSS + """
 #studio { top: 170px; width: 900px; }
 """
 
-NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Лиры", 0),
+NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Кати", 0),
        ("g", "Для себя"), ("💬", "Чат", 0), ("📅", "Календарь", 0), ("📝", "Заметки", 0), ("🎵", "Музыка", 0),
-       ("g", "Лира делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0), ("🗣", "Совет ИИ", 0), ("🎙", "Подкасты", 1),
+       ("g", "Катя делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0), ("🗣", "Совет ИИ", 0), ("🎙", "Подкасты", 1),
        ("g", "Семья и близкие"), ("❤️", "Близкие", 0)]
 
 
@@ -101,7 +101,7 @@ def nav():
 
 
 DUR = 624                                                       # выпуск 10:24
-# текст выпуска: (кто, начало, конец, реплика); a — Лира (объясняет), b — Патрик (спрашивает)
+# текст выпуска: (кто, начало, конец, реплика); a — Катя (объясняет), b — Катерина (спрашивает)
 TXT = [("a", 124, 134, "Сегодня — книга, которую все хотят прочитать и всё откладывают."),
        ("b", 134, 137, "Так о чём эта книга, если в двух словах?"),
        ("a", 137, 142, "О привычках: маленький шаг каждый день сильнее рывка раз в год."),
@@ -123,8 +123,8 @@ def bars():
         t += d + r.uniform(0.4, 1.2); w = "b" if w == "a" else "a"
     segs += [(w, a, b, i) for i, (w, a, b, _) in enumerate(TXT)]
     lane = lambda who: "".join(f'<u data-i="{i}" style="left:{a / DUR * 100:.2f}%;width:{max(0.35, (b - a) / DUR * 100):.2f}%"></u>' for w, a, b, i in segs if w == who)
-    return (f'<div class="lane" style="--c:var(--ca)"><span>Лира</span>{lane("a")}</div>'
-            f'<div class="lane" style="--c:var(--cb)"><span>Патрик</span>{lane("b")}</div><div class="head"></div>')
+    return (f'<div class="lane" style="--c:var(--ca)"><span>Катя</span>{lane("a")}</div>'
+            f'<div class="lane" style="--c:var(--cb)"><span>Катерина</span>{lane("b")}</div><div class="head"></div>')
 
 
 STAGES = ["Читаю материал", "Выписываю главное", "Составляю план", "Пишу диалог", "Сверяю с материалом", "Озвучиваю", "Собираю звук"]
@@ -145,17 +145,17 @@ HTML = """
               <div class="st1" data-s="simple"><b>Простыми словами</b><small>для тех, кто впервые слышит о теме</small></div>
               <div class="st1" data-s="deep"><b>Глубоко</b><small>причины, механизмы, цифры</small></div>
               <div class="st1" data-s="debate"><b>Спор двух мнений</b><small>ведущие на разных позициях</small></div></div>
-            <span class="lbl">Ведут</span><div class="hosts"><span><i style="background:var(--ca)"></i>Лира<small>объясняет</small></span><em>⇄</em><span><i style="background:var(--cb)"></i>Патрик<small>спрашивает</small></span></div>
+            <span class="lbl">Ведут</span><div class="hosts"><span><i style="background:var(--ca)"></i>Катя<small>объясняет</small></span><em>⇄</em><span><i style="background:var(--cb)"></i>Катерина<small>спрашивает</small></span></div>
             <span class="btn pri go" id="go">Сделать подкаст</span></div>
           <div class="stg">
             <div class="pane emp" id="pe"><div><div class="lanes">""" + bars() + """</div>Здесь появится выпуск — его можно слушать, читать и взять с собой</div></div>
             <div class="pane" id="pp"><div class="pt">Книга о привычках</div><div class="ps">Готовлю выпуск · 10 минут, простыми словами</div>
               <ul class="stages" id="stages">""" + "".join(f"<li><i></i>{x}</li>" for x in STAGES) + """</ul><div class="bar"><b id="pct"></b></div></div>
-            <div class="pane" id="pv"><div class="pt">""" + EP_T + """</div><div class="ps">Ведут Лира и Патрик, простыми словами · по материалу: Книга о привычках.pdf</div>
+            <div class="pane" id="pv"><div class="pt">""" + EP_T + """</div><div class="ps">Ведут Катя и Катерина, простыми словами · по материалу: Книга о привычках.pdf</div>
               <div class="player"><div class="play" id="play">""" + PLAY + """</div><div class="lanes" id="tr">""" + bars() + """</div></div>
               <div class="tm"><b id="tnow">2:04</b><span>10:24</span></div>
               <div class="acts"><span class="btn pri">Скачать MP3</span><span class="btn" id="tph">На телефон</span><span class="btn">Открыть папку</span></div>
-              <div class="txt" id="txt">""" + "".join(f'<div class="ln" style="--c:var(--c{w})"><b>{"Лира" if w == "a" else "Патрик"}</b><span>{x}</span></div>' for w, a, b, x in TXT) + """</div></div>
+              <div class="txt" id="txt">""" + "".join(f'<div class="ln" style="--c:var(--c{w})"><b>{"Катя" if w == "a" else "Катерина"}</b><span>{x}</span></div>' for w, a, b, x in TXT) + """</div></div>
           </div>
         </div>
       </div></div>
@@ -164,14 +164,14 @@ HTML = """
       <div class="lanes">""" + bars() + """</div>
       <div class="acts"><span class="btn pri">Скачать MP3</span><span class="btn" id="tph2">На телефон</span><span class="btn">Открыть папку</span></div></div>
     <div class="toast" id="sent"><i>✈️</i><div><small>ПОДКАСТЫ</small><b>Отправила в Telegram — выпуск придёт файлом</b></div></div>
-    <div class="card" id="studio"><h3>Подкасты</h3><small>Студия → «Лира делает сама» → «Подкасты»</small>
+    <div class="card" id="studio"><h3>Подкасты</h3><small>Студия → «Катя делает сама» → «Подкасты»</small>
       <div class="row"><i>📄</i>Файл, ссылка, видео YouTube или тема<em>до 10 файлов</em></div>
       <div class="row"><i>⏱</i>Длина<em>5, 10 или 20 минут</em></div>
       <div class="row"><i>🎭</i>Подача<em>просто · глубоко · спор</em></div>
       <div class="row"><i>🎧</i>Слушать, читать, «На телефон»<em class="ok">MP3 с текстом</em></div></div>
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr tgc">
-    <div class="tgh"><img src="../../../../data/avatars/lira.webp" alt=""><div><b>Лира</b><small>в сети</small></div></div>
+    <div class="tgh"><img src="../../../../data/avatars/katya.webp" alt=""><div><b>Катя</b><small>в сети</small></div></div>
     <div class="tgm"><div class="bub" id="m1"><div class="au"><i>""" + TRI + """</i><div><b>""" + EP_T + """.mp3</b><div class="wv">""" + "".join(
         f'<s style="height:{h}%"></s>' for h in [30, 55, 80, 45, 65, 90, 50, 35, 70, 85, 40, 60, 95, 55, 30, 75, 50, 65, 40, 80, 55, 35]) + """</div><small>10:24 · 9,8 МБ</small></div></div></div>
       <div class="bub" id="m2">Выпуск готов — слушайте в дороге 🎧</div></div></div></div></div>

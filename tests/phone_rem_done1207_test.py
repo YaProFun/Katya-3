@@ -1,4 +1,4 @@
-"""Телефон, «Мой день» → «Дела» (человек 07.12, через владельца): «Патрик отмечает как выполненное по просьбе, а если
+"""Телефон, «Мой день» → «Дела» (человек 07.12, через владельца): «Катерина отмечает как выполненное по просьбе, а если
 вручную войти в задачу — изменить можно, а отметить, что выполнена, — этого нет. А если даёшь отсрочку — происходит
 дублирование, в итоге 5 дел сдублировалось»:
 — в правке напоминания — «✓ Выполнено»: дело — в «Сделанное», разовое закрывается вместе с отложенной копией,
@@ -8,7 +8,7 @@
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -19,7 +19,7 @@ def ok(c, m):
 
 
 # «Отложить» (Java): тот же id у разового, одна копия у повторяющегося
-java = (ROOT / "android/src/pro/dewiar/app/AlarmActivity.java").read_text(encoding="utf-8")
+java = (ROOT / "android/src/pro/katya3/app/AlarmActivity.java").read_text(encoding="utf-8")
 body = java.split("static void snoozeLater(")[1].split("\n    }\n")[0]
 ok('String nid = repeating ? base + "-s" : base;' in body and '.put("id", nid)' in body and "currentTimeMillis() / 1000" not in body,
    "«Отложить»: разовое — тот же id, повторяющееся — одна копия <id>-s (без нового id на каждое нажатие)")

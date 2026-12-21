@@ -4,7 +4,7 @@
 десятки секунд. В том же процессе ядро всё это время не отвечало: студия пустела («нет связи с ядром»), виджет
 писал «загружаю слух и голос» больше минуты после каждого запуска. Здесь они никому не мешают.
 
-Словарь ударений (миллионы строк) — на диске: после первого запуска он лежит рядом с моделью в dewiar-dic.sqlite
+Словарь ударений (миллионы строк) — на диске: после первого запуска он лежит рядом с моделью в katya3-dic.sqlite
 (сверяется по размеру и времени файла dictionary), процесс не держит его в памяти (SqlDic; раньше — 1,6 ГБ на процесс).
 
 Обмен по stdin/stdout кадрами: 4 байта длины (big-endian) + содержимое. Запрос — JSON {"text", "speaker_id",
@@ -118,10 +118,10 @@ def _sql_dic(dic_file, db, key):
 
 def load_model(path):
     """vosk_tts.Model со словарём ударений на диске (SqlDic): модель грузится без разбора dictionary, словарь — из
-    dewiar-dic.sqlite рядом с моделью (собирается один раз, сверяется по размеру и времени файла). Не вышло — как
-    раньше: словарь в памяти (с кэшем dewiar-dic.pickle). Если устройство библиотеки иное (словарь читается не через
+    katya3-dic.sqlite рядом с моделью (собирается один раз, сверяется по размеру и времени файла). Не вышло — как
+    раньше: словарь в памяти (с кэшем katya3-dic.pickle). Если устройство библиотеки иное (словарь читается не через
     open в её модуле), модель грузится как обычно."""
-    try:                                                     # DEWIAR_ORT_THREADS — своё число потоков голосов (ortcfg)
+    try:                                                     # KATYA3_ORT_THREADS — своё число потоков голосов (ortcfg)
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import ortcfg
         ortcfg.limit()
@@ -130,13 +130,13 @@ def load_model(path):
     import vosk_tts.model as vm
     from vosk_tts import Model
     path = Path(path)
-    dic_file, cache = path / "dictionary", path / "dewiar-dic.pickle"
+    dic_file, cache = path / "dictionary", path / "katya3-dic.pickle"
     try:
         st = dic_file.stat()
         key = [st.st_size, int(st.st_mtime)]
     except OSError:
         return Model(model_path=str(path))
-    dic = _sql_dic(dic_file, path / "dewiar-dic.sqlite", key) if os.environ.get("DEWIAR_TTS_DIC") != "memory" else None
+    dic = _sql_dic(dic_file, path / "katya3-dic.sqlite", key) if os.environ.get("KATYA3_TTS_DIC") != "memory" else None
     if dic is not None:
         try:
             cache.unlink(missing_ok=True)                   # прежний кэш в памяти больше не нужен

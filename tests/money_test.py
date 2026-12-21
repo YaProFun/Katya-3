@@ -3,8 +3,8 @@
 деньги, напоминания (с повторами), заметки, дневник; Telegram тоже записывает."""
 import asyncio, datetime as dt, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
@@ -49,10 +49,10 @@ import websockets  # noqa: E402
 PORT, LLM_PORT = 8812, 8142
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "money": {"currency": "BYN"},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "money": {"currency": "BYN"},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)

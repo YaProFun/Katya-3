@@ -6,11 +6,11 @@ import json, os, socket, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS")
-REF_TAB = "(() => { const x = document.querySelector('#p-dw > .ntabs button[data-go=ref]'); return !!x && !x.hidden; })()"   # 19.11: «Рефералы» — вкладка «Dewiar.pro»
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS")
+REF_TAB = "(() => { const x = document.querySelector('#p-dw > .ntabs button[data-go=ref]'); return !!x && !x.hidden; })()"   # 19.11: «Рефералы» — вкладка «YaPro Katya_3 Осмысление.pro»
 fails = []
 
 
@@ -28,7 +28,7 @@ tmp = Path(tempfile.mkdtemp())
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
                                                "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
 st = tmp / "st"; st.mkdir()
@@ -36,8 +36,8 @@ soon = datetime.now() + timedelta(minutes=50)
 if soon.date() != datetime.now().date():
     soon = datetime.now().replace(hour=23, minute=59)
 (st / "reminders.json").write_text(json.dumps([{"id": "r1", "text": "позвонить маме", "at": soon.isoformat(timespec="seconds"), "done": False}]), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -57,9 +57,9 @@ try:
            "студия открывается «Главной»")
         ok(pg.evaluate("document.querySelector('nav button.cur') && document.querySelector('nav button.cur').dataset.p") == "home", "в меню выделена «Главная»")
         apps = pg.evaluate("[...document.querySelectorAll('#hm-apps .hm-app')].map(a => a.dataset.app)")
-        ok(len(apps) == 24 and "insight" in apps and "podcast" in apps and "node" in apps and "sites" in apps and "pbot" in apps and "council" in apps and "ideas" in apps and "docs" in apps and "watch" in apps and "pad" not in apps and "folder" not in apps and "qa" in apps and "music" in apps and "modes" in apps and "kids" not in apps and "chat" in apps and "play" in apps and "ref" in apps and "pay" in apps and "vault" in apps, f"значки приложений — по умолчанию все (с 0.45 — и «Платежи», «Сейф»; с 0.57 — «Документы», с 0.58 — «Дозор», с 0.61 — «Идеи Лиры», с 0.67 — «Совет ИИ», «Бот в Telegram»; 03.11 — «Сайты»; 0.91 — «Радар»): {apps}")
+        ok(len(apps) == 24 and "insight" in apps and "podcast" in apps and "node" in apps and "sites" in apps and "pbot" in apps and "council" in apps and "ideas" in apps and "docs" in apps and "watch" in apps and "pad" not in apps and "folder" not in apps and "qa" in apps and "music" in apps and "modes" in apps and "kids" not in apps and "chat" in apps and "play" in apps and "ref" in apps and "pay" in apps and "vault" in apps, f"значки приложений — по умолчанию все (с 0.45 — и «Платежи», «Сейф»; с 0.57 — «Документы», с 0.58 — «Дозор», с 0.61 — «Идеи Кати», с 0.67 — «Совет ИИ», «Бот в Telegram»; 03.11 — «Сайты»; 0.91 — «Радар»): {apps}")
         ok(pg.is_visible("#hm-council") and pg.locator("#hmc-faces i").count() >= 2, "на «Главной» — плашка «Совет ИИ» с лицами персонажей")
-        ok(pg.evaluate(REF_TAB) and pg.is_visible("nav button[data-p='memory']"), "по умолчанию в меню всё на месте («Рефералы» — вкладкой «Dewiar.pro»)")
+        ok(pg.evaluate(REF_TAB) and pg.is_visible("nav button[data-p='memory']"), "по умолчанию в меню всё на месте («Рефералы» — вкладкой «YaPro Katya_3 Осмысление.pro»)")
         # 13.11 (владелец: «нужна ли плашка „Совет ИИ“, чтобы всё время смотреть на неё?»): × убирает плашку, значок остаётся
         pg.hover("#hm-council"); pg.click("#hmc-x"); pg.wait_for_timeout(300)
         ok(not pg.is_visible("#hm-council") and pg.evaluate("S.ui.council_plate") is False
@@ -85,7 +85,7 @@ try:
         pg.click("#hm-apps .hm-app[data-app='ref'] .hm-tg"); time.sleep(0.3)
         ok(not pg.evaluate("document.querySelector('[data-tg=ref]').checked") and pg.is_visible("#hm-apps .hm-app[data-app='ref']"),
            "в правке скрытый значок остаётся (выключенным) — можно вернуть")
-        ok(not pg.evaluate(REF_TAB), "скрыли «Рефералы» на главной — пропали и из вкладок «Dewiar.pro»")
+        ok(not pg.evaluate(REF_TAB), "скрыли «Рефералы» на главной — пропали и из вкладок «YaPro Katya_3 Осмысление.pro»")
         pg.drag_and_drop("#hm-apps .hm-app[data-app='play']", "#hm-apps .hm-app[data-app='chat']"); time.sleep(0.3)
         pg.click("#hm-edit"); time.sleep(1.2)
         saved = json.loads((cfg / "settings.json").read_text(encoding="utf-8"))["ui"].get("home_apps")

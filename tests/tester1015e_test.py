@@ -12,7 +12,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ ok(Q.reminder_missing("Посчитай, сколько дней до Новог
    "компьютер: просили поставить таймер — без set_reminder проверка")
 
 tmp = Path(tempfile.mkdtemp()); www = tmp / "www"
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp / "ws")
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
 import engine_answer as EA  # noqa: E402
 import when  # noqa: E402
 from workspace import Workspace  # noqa: E402

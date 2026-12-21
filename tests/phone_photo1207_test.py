@@ -1,7 +1,7 @@
-"""Телефон: «нарисуй кота» (владелец 07.12, 10:09: «пользователь попросил Лиру „Нарисуй кота“ — оно сделало, но
+"""Телефон: «нарисуй кота» (владелец 07.12, 10:09: «пользователь попросил Катю „Нарисуй кота“ — оно сделало, но
 пользователь не понимает, как его скачать»; на снимке — найденная в интернете картинка с magnific.com и одна кнопка
 «Источник»):
-— действие photo, как на компьютере: только когда облако Dewiar рисует (/balance → images); рисует генератор, готовое —
+— действие photo, как на компьютере: только когда облако YaPro Katya_3 Осмысление рисует (/balance → images); рисует генератор, готовое —
   под ответом; правка — приложенного фото или только что нарисованного;
 — нажали на нарисованную — на весь экран с «Сохранить» (в «Загрузки»), у найденной в интернете — «Источник»;
 — найденные (show_images) — честно найденные, не нарисованные; облако не рисует — photo нет, «нарисуй» не подсказывает его."""
@@ -9,7 +9,7 @@ import base64, io, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -47,7 +47,7 @@ with sync_playwright() as p:
                                                                 headers={"Access-Control-Allow-Origin": "*"} if "open" in r.request.url else {}))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(900)
     R = pg.evaluate("""async () => {
-        S.llm.cloud = true; S.llm.api_key = "dw-test"; S.llm.base_url = "https://dewiar.pro/dwrapp/cloud.php?p=";
+        S.llm.cloud = true; S.llm.api_key = "dw-test"; S.llm.base_url = "https://katya3.local/dwrapp/cloud.php?p=";
         cloudInfo = { percent: 80, images: { gen: true, edit: true, left: 20 } };
         const has = toolSpecs().some(t => t.name === "photo");
         turnMedia = null; turnAtt = [];
@@ -62,17 +62,17 @@ with sync_playwright() as p:
     }""" % json.dumps(PNG))
     gens = [b for pth, b in SEEN if pth.startswith("/images/generations")]
     eds = [b for pth, b in SEEN if pth.startswith("/images/edits")]
-    ok(R["has"], "облако рисует — у Лиры на телефоне есть photo")
-    ok(gens and gens[0]["size"] == "1024x1024" and "cat" in gens[0]["prompt"], f"«нарисуй кота» — генератор облака Dewiar: {gens[:1] and gens[0]['size']}")
+    ok(R["has"], "облако рисует — у Кати на телефоне есть photo")
+    ok(gens and gens[0]["size"] == "1024x1024" and "cat" in gens[0]["prompt"], f"«нарисуй кота» — генератор облака YaPro Katya_3 Осмысление: {gens[:1] and gens[0]['size']}")
     ok(R["n"] == 1 and R["own"] and R["src"].startswith("data:image/jpeg"), "нарисованное — под ответом (лёгкая копия), помечено своим")
-    ok("Сохранить" in R["made"] and "Загрузки" in R["made"], f"Лира подсказывает, как сохранить: {R['made'][:90]}")
+    ok("Сохранить" in R["made"] and "Загрузки" in R["made"], f"Катя подсказывает, как сохранить: {R['made'][:90]}")
     ok(len(eds) == 2 and len(eds[0]["images"]) == 1 and len(eds[1]["images"]) == 1 and "Переделала" in R["edited"],
        "правка — приложенного фото, а без вложения — только что нарисованного")
     ok(R["hint"] == "photo", "«нарисуй…» подсказывает photo")
     # нажали на нарисованную — «Сохранить»
-    pg.evaluate("""() => { const d = document.createElement('div'); d.id = 'tst'; d.innerHTML = DewiarRich.gallery(turnMedia.slice(0, 1)); document.body.appendChild(d); wirePics(d); }""")
+    pg.evaluate("""() => { const d = document.createElement('div'); d.id = 'tst'; d.innerHTML = Katya3Rich.gallery(turnMedia.slice(0, 1)); document.body.appendChild(d); wirePics(d); }""")
     pg.evaluate("() => document.querySelector('#tst .dw-pic').click()"); pg.wait_for_timeout(200)
-    ok(pg.is_visible("#pv-save") and not pg.is_visible("#pv-src") and "нарисовала Лира" in pg.inner_text("#picview .pv-t"), "на весь экран — «Сохранить», подпись «нарисовала Лира»")
+    ok(pg.is_visible("#pv-save") and not pg.is_visible("#pv-src") and "нарисовала Катя" in pg.inner_text("#picview .pv-t"), "на весь экран — «Сохранить», подпись «нарисовала Катя»")
     pg.evaluate("() => document.getElementById('pv-save').click()"); pg.wait_for_timeout(400)
     dl = pg.evaluate("(window._downloads || []).map(x => x[0])")
     ok(dl and dl[-1].endswith(".png"), f"«Сохранить» — картинка в «Загрузки»: {dl[-1:]}")
@@ -96,10 +96,10 @@ with sync_playwright() as p:
     ok(not pg.is_visible("#pv-src") and pg.is_visible("#pv-save"), "нарисованная — только «Сохранить»")
     src = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
     ok("это найденные в интернете, не нарисованные тобой" in src and "найденные в интернете (show_images) не выдавай за нарисованные" in src,
-       "найденные картинки Лира не выдаёт за нарисованные")
+       "найденные картинки Катя не выдаёт за нарисованные")
     N = pg.evaluate("""async () => { cloudInfo = { images: { gen: false, edit: false } };
         return { has: toolSpecs().some(t => t.name === "photo"), err: await photoTool({ op: "make", prompt: "a cat" }) }; }""")
-    ok(not N["has"] and "не умеет" in N["err"] and "show_images" in N["err"], "облако не рисует — photo нет, и Лира говорит честно")
+    ok(not N["has"] and "не умеет" in N["err"] and "show_images" in N["err"], "облако не рисует — photo нет, и Катя говорит честно")
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     br.close()
 sys.exit(1 if fails else 0)

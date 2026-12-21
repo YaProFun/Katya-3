@@ -1,9 +1,9 @@
-"""№1477 (14.12, школьный компьютер, прокси в настройках Windows): «Dewiar не запускается» — окна не достучались до своего
+"""№1477 (14.12, школьный компьютер, прокси в настройках Windows): «YaPro Katya_3 Осмысление не запускается» — окна не достучались до своего
 ядра: «ядро не ответило (proxy rejected connection: HTTP 403)». websockets с 15-й версии сам берёт прокси системы, и даже
 ws://127.0.0.1 шёл через школьный прокси. Слой: связь окон и экзамена со своим ядром — мимо прокси (ui/wslocal.py)."""
 import os, re, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui"))
 fails = []
 

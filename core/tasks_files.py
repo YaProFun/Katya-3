@@ -90,8 +90,8 @@ class FilesMixin:
                         except Exception:  # noqa: BLE001
                             ws = []
                         if SBX.is_private(ab, grants=self._folders(t), hide=ws, root=t.dir):
-                            # S1: дали всю ~ или ~/.config — ~/.ssh, папки Dewiar, .env всё равно закрыты
-                            raise ValueError(f"«{ab}» — личное (ключи, пароли, настройки Dewiar, профиль браузера); задаче "
+                            # S1: дали всю ~ или ~/.config — ~/.ssh, папки YaPro Katya_3 Осмысление, .env всё равно закрыты
+                            raise ValueError(f"«{ab}» — личное (ключи, пароли, настройки YaPro Katya_3 Осмысление, профиль браузера); задаче "
                                              "его не давали, хоть оно и внутри данной папки. Как исправить: обойдись без него")
                         if write:
                             key = f"write:{f}"
@@ -117,7 +117,7 @@ class FilesMixin:
             rel = p.relative_to(t.dir.resolve()).parts
             if write and rel and (rel[0] in Q.SERVICE or rel[0].startswith("рабочая копия")):
                 # рецензия 0.84: запись в _src/, задачи.json, критерии.json, блокнот… подделывала опору проверки и учёт
-                raise ValueError(f"«{rel[0]}» — служебный файл задачи, его ведёт Dewiar. Как исправить: план — todo_update, "
+                raise ValueError(f"«{rel[0]}» — служебный файл задачи, его ведёт YaPro Katya_3 Осмысление. Как исправить: план — todo_update, "
                                  "критерии — set_criteria, блокнот — remember или notes, результаты — в outputs/")
             return p, None
         fs = self._folders(t)
@@ -334,7 +334,7 @@ class FilesMixin:
         return f_
 
     def _dupes(self, t, args):
-        """file_dupes (Лира 2, глубокая дорожка, 06.12; стенд: «почисти Загрузки от дубликатов» — 0 из 6): одинаковые по
+        """file_dupes (Катя 2, глубокая дорожка, 06.12; стенд: «почисти Загрузки от дубликатов» — 0 из 6): одинаковые по
         содержимому файлы — сначала по размеру, потом SHA-256 кусками; в группе «оставить» — самый старый (при равенстве —
         короче путь). Полный список — outputs/дубликаты.csv; в задачу — t.data["dupes"] (лишние пути: по ним ворота
         проверяют, что удалено именно найденное). Ничего не удаляет."""
@@ -405,7 +405,7 @@ class FilesMixin:
         return (f"Найдено групп одинаковых файлов: {len(groups)}, лишних копий: {len(extra)}, освободится {_mb(free)} "
                 f"(просмотрено файлов {len(files)}). Полный список — outputs/дубликаты.csv (покажи его: show).\n{top}"
                 + (f"\n… ещё групп: {len(groups) - 8}" if len(groups) > 8 else "")
-                + "\nДальше, если цель — почистить: delete_files с путями «лишних» из списка — Dewiar сам покажет человеку, что "
+                + "\nДальше, если цель — почистить: delete_files с путями «лишних» из списка — YaPro Katya_3 Осмысление сам покажет человеку, что "
                   "удаляется, и удалит только после «да», в Корзину. Человек сказал «нет» — ничего не удаляй, итог — список.")
 
     def _file_tools(self, t, name, args):

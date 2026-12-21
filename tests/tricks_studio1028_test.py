@@ -4,10 +4,10 @@
 import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = ROOT / "tests"
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 
@@ -24,10 +24,10 @@ def free():
 T = json.loads((ROOT / "data/tricks.json").read_text(encoding="utf-8"))
 pc = [g for g in T["groups"] if any("pc" in (x.get("where") or []) for x in g["items"])]
 tmp = Path(tempfile.mkdtemp()); PORT = free(); cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):

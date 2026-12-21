@@ -5,7 +5,7 @@ app.js в Chromium размером планшета лёжа (1074×711 и 1280
 — снимок для жалобы — PixelCopy (то, что правда на экране), в жалобе и пульсе — версия WebView."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,7 +32,7 @@ with sync_playwright() as p:
         pg.route("https://**", lambda r: r.abort())
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
         for skin in ("snow", "brand"):
-            pg.evaluate("(k) => { S.skin = k; saveS(); applyLook(); showYou('Лира привет'); showBot('Чтобы думать, мне нужен «мозг»: своя модель, ключ любимого сервиса или Dewiar.'); }", skin)
+            pg.evaluate("(k) => { S.skin = k; saveS(); applyLook(); showYou('Катя привет'); showBot('Чтобы думать, мне нужен «мозг»: своя модель, ключ любимого сервиса или YaPro Katya_3 Осмысление.'); }", skin)
             pg.wait_for_timeout(500)
             g = pg.evaluate(GEOM)
             mic_c = (g["mic"][0] + g["mic"][1]) / 2
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         pg.close()
     b.close()
 ok(not errs, f"без ошибок на странице: {errs[:3]}")
-br = (SRC / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+br = (SRC / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 app = (SRC / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("android.view.PixelCopy" in br and "drawSnapshot()" in br and "webviewVer()" in app and "webview: webviewVer()" in app,
    "жалоба: снимок — PixelCopy (запасной — как раньше), версия WebView — в жалобе и пульсе")

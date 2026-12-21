@@ -1,10 +1,10 @@
-"""Смайлы Dewiar (0.63; владелец 28.10: «смайлы в Близких и группах — ограниченное количество, не особо симпатичные»):
+"""Смайлы YaPro Katya_3 Осмысление (0.63; владелец 28.10: «смайлы в Близких и группах — ограниченное количество, не особо симпатичные»):
 Fluent Emoji 3D (Microsoft, MIT — пакет @lobehub/fluent-emoji-3d) картинками 64 px и названия по-русски для поиска
 (emojibase-data, MIT). Без оттенков кожи (их показываем основной картинкой) и без служебных «компонентов».
 
 Запуск (пакеты — из npm, распакованные):
   python3 tools/emoji_build.py <fluent-emoji-3d/package> <emojibase-data/package>
-Пишет ui/assets/emoji/img/<код>.webp, ui/assets/emoji/emoji-data.js (window.DEWIAR_EMOJI_DATA) и LICENSE.txt."""
+Пишет ui/assets/emoji/img/<код>.webp, ui/assets/emoji/emoji-data.js (window.KATYA3_EMOJI_DATA) и LICENSE.txt."""
 import json, sys
 from pathlib import Path
 from PIL import Image
@@ -37,7 +37,7 @@ def main(fl, eb):
         n += 1
     out = [[GROUPS[g], items] for g, items in groups.items() if items]
     (OUT / "emoji-data.js").write_text("/* Смайлы Fluent Emoji (Microsoft, MIT), названия — emojibase-data (MIT); собрано tools/emoji_build.py */\n"
-                                       "window.DEWIAR_EMOJI_DATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+                                       "window.KATYA3_EMOJI_DATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (OUT / "LICENSE.txt").write_text(
         "Картинки смайлов — Fluent Emoji, © Microsoft Corporation, лицензия MIT (https://github.com/microsoft/fluentui-emoji),\n"
         "пакет @lobehub/fluent-emoji-3d (MIT). Названия и группы — emojibase-data (MIT, https://emojibase.dev).\n", encoding="utf-8")

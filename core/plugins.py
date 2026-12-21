@@ -11,12 +11,12 @@
                                ui: {tools: {инструмент: {title, hint, button, hidden, fields: {арг: подпись | false}}},
                                     labels: {ключ ответа: подпись}, asks: [{title, hint, say: "… {поле} …", fields}],
                                     folder: "Рисунки", page_title: подпись вкладки ui.html} — страница плагина в студии (необязательно),
-                               data: ["notes" | "reminders" | "money" | "chat_stats" | "chat"] — что из данных Лиры странице можно
-                                     попросить (dewiar.data; каждое — только после «Разрешить» человека, см. plugin_bridge.py),
-                               theme: true — страница может перекрасить студию (dewiar.theme),
-                               made: {by: "lira", code: bool} — плагин сделан по описанию словами (plugin_maker.py)}
+                               data: ["notes" | "reminders" | "money" | "chat_stats" | "chat"] — что из данных Кати странице можно
+                                     попросить (katya3.data; каждое — только после «Разрешить» человека, см. plugin_bridge.py),
+                               theme: true — страница может перекрасить студию (katya3.theme),
+                               made: {by: "katya", code: bool} — плагин сделан по описанию словами (plugin_maker.py)}
     <id>/ui.html            — своя страница плагина (необязательно): студия показывает её во фрейме-песочнице с мостом
-                               window.dewiar (только свои действия, настройки и файлы) — см. core/plugin_pages.py
+                               window.katya3 (только свои действия, настройки и файлы) — см. core/plugin_pages.py
     <id>/skills/<имя>/SKILL.md — обычные навыки (core/skills.py), видны модели, пока плагин установлен
     <id>/README.md          — для людей
 
@@ -37,20 +37,20 @@ from pathlib import Path
 
 from settings import CONFIG_DIR, DATA_DIR, STATE_DIR
 
-log = logging.getLogger("dewiar.plugins")
+log = logging.getLogger("katya3.plugins")
 BUILTIN_DIR = DATA_DIR / "plugins"
 USER_DIR = CONFIG_DIR / "plugins"
 MAX_ZIP = 20 * 1024 * 1024
 SET_TYPES = ("text", "select", "number", "toggle", "folder", "secret", "list")   # list — по строке на пункт (26.11)   # folder — путь с кнопкой «Выбрать папку…» (№461)
-# secret — ключ или токен (25.11, плагин Jira): поле со звёздочками; уходит только серверу плагина (DEWIAR_PLUGIN_SETTINGS),
+# secret — ключ или токен (25.11, плагин Jira): поле со звёздочками; уходит только серверу плагина (KATYA3_PLUGIN_SETTINGS),
 # но не в текст навыка и не в поручения дел — модель его не видит
-# данные Лиры, которые странице плагина можно попросить (только с разрешения человека; core/plugin_bridge.py)
+# данные Кати, которые странице плагина можно попросить (только с разрешения человека; core/plugin_bridge.py)
 DATA_SCOPES = {"notes": "заметки", "reminders": "напоминания и дела", "money": "расходы и доходы",
-               "chat_stats": "статистику разговоров — сколько, когда, с кем, о чём (без текста)", "chat": "текст переписки с Лирой"}
+               "chat_stats": "статистику разговоров — сколько, когда, с кем, о чём (без текста)", "chat": "текст переписки с Катей"}
 
 
 def data_dir(pid):
-    """Папка данных сервера плагина (DEWIAR_PLUGIN_DATA): рядом с настройками, переживает переустановку."""
+    """Папка данных сервера плагина (KATYA3_PLUGIN_DATA): рядом с настройками, переживает переустановку."""
     return STATE_DIR / "plugins-data" / _id(pid)
 
 
@@ -69,8 +69,8 @@ def _txt(v, n):
 def parse_ui(u):
     """Блок ui из plugin.json -> проверенный словарь (страница плагина в студии, 03.11: «у каждого плагина своя страничка»).
     tools — человеческие названия действий и их полей (иначе на странице сырые art_draw / query), hidden — действие только
-    для помощницы (код svg, оценка по критериям); labels — подписи ключей ответа; asks — формы «попросить Лиру» для
-    плагинов без своего кода: say с {поле} уходит в чат; folder — папка плагина в папке Dewiar («Рисунки»)."""
+    для помощницы (код svg, оценка по критериям); labels — подписи ключей ответа; asks — формы «попросить Катю» для
+    плагинов без своего кода: say с {поле} уходит в чат; folder — папка плагина в папке YaPro Katya_3 Осмысление («Рисунки»)."""
     u = u if isinstance(u, dict) else {}
     tools = {}
     for name, t in (u.get("tools") or {}).items() if isinstance(u.get("tools"), dict) else []:
@@ -160,14 +160,14 @@ def parse_plugin(d: Path, builtin: bool):
             "business": bool(m.get("business")),
             "description": str(m.get("description") or "")[:1200], "version": str(m.get("version") or "1.0")[:20],
             "author": str(m.get("author") or "")[:60], "phrases": [str(x)[:120] for x in (m.get("phrases") or [])][:10],
-            # слова, по которым просьба — к этому плагину («нарисуй кота» — «Художник», 03.11: «на локальной модели Лира
+            # слова, по которым просьба — к этому плагину («нарисуй кота» — «Художник», 03.11: «на локальной модели Катя
             # говорит, что не умеет рисовать и такого плагина у неё нет»)
             "words": [str(x)[:30] for x in (m.get("words") or [])][:24],
             "uses": [str(x)[:40] for x in (m.get("uses") or [])][:12], "settings": sets, "jobs": jobs, "mcp": mcp,
             "skill_dirs": skills, "dir": d, "builtin": builtin,
             # витрина на «Главной» (31.10): фраза «попробуйте сразу» и ролик — id урока Академии («15-plugins») или адрес
             "try": str(m.get("try") or (m.get("phrases") or [""])[0])[:120],
-            # ссылки панели плагина на его файлы в папке Dewiar: [{"label": "Открыть галерею", "path": "Рисунки/Галерея.html"}]
+            # ссылки панели плагина на его файлы в папке YaPro Katya_3 Осмысление: [{"label": "Открыть галерею", "path": "Рисунки/Галерея.html"}]
             "links": [{"label": str(x.get("label"))[:40], "path": str(x.get("path"))[:120]} for x in (m.get("links") or [])
                       if isinstance(x, dict) and x.get("label") and x.get("path") and ".." not in str(x.get("path"))
                       and not str(x.get("path")).startswith(("/", "\\")) and ":" not in str(x.get("path"))][:3],
@@ -178,14 +178,14 @@ def parse_plugin(d: Path, builtin: bool):
             and str(m["watch"].get("every") or "10").isdigit() else None,
             "data": [x for x in dict.fromkeys(str(s) for s in (m.get("data") or []) if isinstance(m.get("data"), list)) if x in DATA_SCOPES],
             "theme": m.get("theme") is True,
-            # сделан Лирой по описанию (Creator, 03.11): только свой (не встроенный), код — только с согласия человека
+            # сделан Катей по описанию (Creator, 03.11): только свой (не встроенный), код — только с согласия человека
             "made": bool(isinstance(m.get("made"), dict) and not builtin),
             "made_code": bool(isinstance(m.get("made"), dict) and m["made"].get("code") and not builtin),
             "made_from": str(m["made"].get("template") or "")[:40] if isinstance(m.get("made"), dict) else "",
             "video": str(m.get("video") or "") if re.fullmatch(r"[\w-]{1,40}|https://[^\s\"'<>]{8,300}", str(m.get("video") or "")) else ""}
 
 
-# №507 (03.11): плагин «Луна» без поля words — на «Когда ближайшее полнолуние?» Лира отвечала по памяти и ошибалась:
+# №507 (03.11): плагин «Луна» без поля words — на «Когда ближайшее полнолуние?» Катя отвечала по памяти и ошибалась:
 # просьба не узнавалась (имя «Луна» — ни «луны», ни «полнолуния» в вопросе). Слова такого плагина выводим сами — из
 # названия, подписи, описания и действий его MCP-сервера; сравниваем по началу слова (корню).
 # №1396 (09.12): «Сделай таблицу расходов», «Проверь договор и сделай вывод», «Улучши текст» — «просьба к плагину «Рисунки»»:
@@ -322,7 +322,7 @@ class Plugins:
         # найдутся любые два слова примера и любые корни. Просьбу к плагину говорят в начале — смотрим два первых предложения
         # (не больше 240 знаков), как «куда вопрос» (domains.head_of)
         # Имя плагина — по всему тексту (ревью 1.1.61: «…длинный рассказ… Когда сажать рассаду, спроси у Огородника?»);
-        # приветствие и обращение («Лира, привет. Слушай.») — не предложения просьбы
+        # приветствие и обращение («Катя, привет. Слушай.») — не предложения просьбы
         full = self._stems(text)
         if len(text) > 240:
             parts = [x for x in re.split(r"(?<=[.!?\n])\s+", text.strip()) if not self._LEAD_RX.fullmatch(x.strip())]
@@ -360,8 +360,8 @@ class Plugins:
         return best
 
     # Готовые плагины, без которых просьбу не выполнить (рисунок, курс сейчас, тендеры, разбор резюме): если такой выключен,
-    # Лира не говорит «не умею», а предлагает включить его кнопкой «Выполнить?» (plugin_enable). Остальные (кухня, сказки,
-    # путешествия) — Лира отвечает и без плагина, навязывать их не нужно.
+    # Катя не говорит «не умею», а предлагает включить его кнопкой «Выполнить?» (plugin_enable). Остальные (кухня, сказки,
+    # путешествия) — Катя отвечает и без плагина, навязывать их не нужно.
     OFFER_NEED = ("artist", "rates", "tenders", "recruiter")
 
     @staticmethod
@@ -377,7 +377,7 @@ class Plugins:
         toks = re.findall(r"[a-zа-яё0-9]+", str(text or "").lower().replace("ё", "е"))
         if not toks:
             return None
-        # «Нарисуй схему: как заявка проходит…» — схема (её Лира рисует сама, блоком mermaid), а не рисунок: «Художника» не
+        # «Нарисуй схему: как заявка проходит…» — схема (её Катя рисует сама, блоком mermaid), а не рисунок: «Художника» не
         # предлагаем (20.11: справка «это умеет Художник» и проверка «нарисуй схему» тянули модель в разные стороны)
         from quality import DIAGRAM_ASK
         diagram = bool(DIAGRAM_ASK.search(str(text or "")))

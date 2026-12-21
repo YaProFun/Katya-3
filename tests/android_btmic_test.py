@@ -1,4 +1,4 @@
-"""Телефон: микрофон Bluetooth-наушников (отчёт №51, 14.10: «Лиру слышу в наушниках, а она меня — нет; отошёл на 4 шага —
+"""Телефон: микрофон Bluetooth-наушников (отчёт №51, 14.10: «Катю слышу в наушниках, а она меня — нет; отошёл на 4 шага —
 совсем не слышит»). Android по умолчанию пишет встроенным микрофоном телефона; BtMic.java включает голосовой канал
 гарнитуры (SCO) на время слушания:
 — Speech.java: и системное распознавание, и запись для сервера сначала включают микрофон наушников (btUp), после —
@@ -10,7 +10,7 @@
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ def ok(c, m):
         fails.append(m)
 
 
-J = ROOT / "android/src/pro/dewiar/app"
+J = ROOT / "android/src/pro/katya3/app"
 sp, bt, tts, br = ((J / f).read_text(encoding="utf-8") for f in ("Speech.java", "BtMic.java", "Tts.java", "Bridge.java"))
 ok(sp.count("btUp(g)") >= 3 and "VOICE_COMMUNICATION" in sp and sp.count("BtMic.stopSoon()") >= 4,
    "Speech: оба пути слушания включают микрофон наушников и выключают его после")

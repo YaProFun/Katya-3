@@ -3,7 +3,7 @@
 Настоящее ядро (models_status, models_get) и студия (settings.html) в Chromium."""
 import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 PY = sys.executable
 fails = []
 
@@ -21,12 +21,12 @@ def free():
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT = free()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "gigaam"}, "tts": {"engine": "vosk"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya", "stt": {"engine": "gigaam"}, "tts": {"engine": "vosk"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "ui": {"welcome": "done", "intro": "done"}}))
 # Piper «Ирина» — как будто скачана (оба файла), остальные — нет
 mdir = tmp / "st/models"
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_VOSK_RETRY_MIN="999", DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")   # не «слабый» — лёгкий режим не меняет выбор
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_VOSK_RETRY_MIN="999", KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")   # не «слабый» — лёгкий режим не меняет выбор
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 from playwright.sync_api import sync_playwright  # noqa: E402

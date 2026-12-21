@@ -3,7 +3,7 @@
    Тот же разбор, что core/memdates.py absolute() на компьютере; набор data/mem_dates.json обязан разбираться одинаково здесь
    и там — сверяет tests/mem_dates185_test.py. Меняете разбор — меняйте в обоих местах и добавляйте пример в набор.
    Без «взгляда назад» в выражениях (старый Safari в веб-версии): начало слова — явным символом перед словом.
-   DewiarMemDates.absolute(text, today?: Date) -> text */
+   Katya3MemDates.absolute(text, today?: Date) -> text */
 (function () {
   const L = "а-яёa-z0-9_";
   const B = "(^|[^" + L + "])";                            // начало слова (символ перед ним — группой, возвращаем как был)
@@ -123,5 +123,5 @@
     if (/^[A-ZА-ЯЁ]/.test(String(fact)) && /^[a-zа-яё]/.test(text)) text = text.charAt(0).toUpperCase() + text.slice(1);
     return text;
   }
-  window.DewiarMemDates = { absolute };
+  window.Katya3MemDates = { absolute };
 })();

@@ -7,7 +7,7 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -22,7 +22,7 @@ def fr(i, paid, name=None):
     return {"name": name or f"Друг №{i}", "days": 3 if paid else 1, "need": 3, "paid": paid, "sub": 0, "since": 100 + i, "rid": f"r{i}"}
 
 
-D = {"ok": True, "code": "K7M2QX", "link": "https://dewiar.pro/dwrapp/download.php?ref=K7M2QX", "bonus": 1, "bonus_new": .5, "days": 3,
+D = {"ok": True, "code": "K7M2QX", "link": "https://katya3.local/dwrapp/download.php?ref=K7M2QX", "bonus": 1, "bonus_new": .5, "days": 3,
      "earned": 2, "can_use": True, "by": {"name": "Ан…", "rid": "rb"}, "invited": [fr(1, True, "Ол…"), fr(2, True), fr(3, False)]}
 MAP = {"r1": {"pid": "pOla"}, "rb": {"pid": "pAnna"}}
 PEOPLE = [{"pid": "pOla", "name": "Оля", "devs": [{"dev": "x", "pub": "A" * 43}]}, {"pid": "pAnna", "name": "Анна", "devs": []}]
@@ -83,14 +83,14 @@ with sync_playwright() as p:
     pg.goto((tmp / "p.html").as_uri())
     r = pg.evaluate("""(d) => { const a = document.getElementById('a'), picked = [];
       d.invited[0].label = 'Оля'; d.invited[0].close = 'pOla';
-      DewiarRefNet.render(a, d, { big: true, me: 'Миша', by: 'Анна', sel: 1, onPick: (i) => picked.push(i) });
+      Katya3RefNet.render(a, d, { big: true, me: 'Миша', by: 'Анна', sel: 1, onPick: (i) => picked.push(i) });
       a.querySelector('.hit[data-i="2"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
       a.querySelector('.hit[data-i="by"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
       const txt = [...a.querySelectorAll('text')].map(t => t.textContent);
       return [!!a.querySelector('.rn.big'), txt.includes('Оля'), txt.includes('Друг №2'), txt.some(t => t.startsWith('Вас позвал(а) Анна')), picked,
               a.querySelectorAll('circle[fill="#FF7FB6"]').length, a.querySelectorAll('.hit').length, a.querySelectorAll('.tw').length > 5]; }""", D)
     ok(r == [True, True, True, True, [2, "by"], 1, 4, True], f"большое созвездие: имена, «Вас позвал(а)», метка «в Близких», звёзды нажимаются (и с клавиатуры): {r}")
-    r = pg.evaluate("(d) => { DewiarRefNet.render(document.getElementById('a'), d, { big: true, calm: true }); return !!document.querySelector('#a .rn.calm'); }", D)
+    r = pg.evaluate("(d) => { Katya3RefNet.render(document.getElementById('a'), d, { big: true, calm: true }); return !!document.querySelector('#a .rn.calm'); }", D)
     ok(r, "перерисовка по выбору — без повторного появления звёзд")
     pg.close()
 
@@ -109,9 +109,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     nav = pg.evaluate("() => [...document.querySelectorAll('nav button[data-p]')].map(b => b.dataset.p)")
     ok(nav[nav.index("close"):nav.index("ref") + 1] == ["close", "family", "ref"] and nav[nav.index("ref") + 1:nav.index("ref") + 3] == ["kids", "senior"],
-       "группа «Семья и близкие»: «Близкие», «Семья», «Рефералы»; за ней «Режимы Лиры» — «Для ребёнка», «Для старших» (0.58)")
+       "группа «Семья и близкие»: «Близкие», «Семья», «Рефералы»; за ней «Режимы Кати» — «Для ребёнка», «Для старших» (0.58)")
     groups = pg.evaluate("() => [...document.querySelectorAll('nav .ng')].map(g => g.textContent.trim())")
-    ok(groups[:5] == ["Для себя", "Лира делает сама", "Семья и близкие", "Режимы Лиры", "Работа"], f"меню студии — по смыслу: {groups[:5]}")
+    ok(groups[:5] == ["Для себя", "Катя делает сама", "Семья и близкие", "Режимы Кати", "Работа"], f"меню студии — по смыслу: {groups[:5]}")
     r = pg.evaluate("""() => [!!$('#rf-net .rn.big'), $('#rf-code').textContent, !!$('#rf-qr svg'), $('#rf-rules').textContent.includes('+1'), $('#rf-use').style.display,
       [...document.querySelectorAll('#rf-list .rf-p b')].map(b => b.textContent), $('#rf-by').textContent.includes('Анна'),
       [...document.querySelectorAll('#rf-list .rf-p')].map(r => [...r.querySelectorAll('button')].map(b => b.textContent).join('+'))]""")
@@ -135,7 +135,7 @@ with sync_playwright() as p:
     ok("Ссылку открыли 1 человек" in r and "появится здесь сам" in r, f"студия: «ссылку открыли» в пустом списке: {r}")
     pg.evaluate("$('nav button[data-p=\"dw\"]').click(); dwRef()"); pg.wait_for_timeout(500)
     pg.evaluate("$('#dw-ref-open').click()"); pg.wait_for_timeout(300)
-    ok(pg.evaluate("$('#p-ref').classList.contains('cur')") and "K7M2QX" in pg.inner_text("#dw-ref-text"), "«Dewiar.pro» → карточка «Рефералы» ведёт в раздел")
+    ok(pg.evaluate("$('#p-ref').classList.contains('cur')") and "K7M2QX" in pg.inner_text("#dw-ref-text"), "«YaPro Katya_3 Осмысление.pro» → карточка «Рефералы» ведёт в раздел")
     pg.close()
 
     # телефон

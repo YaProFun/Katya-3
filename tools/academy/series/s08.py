@@ -5,12 +5,12 @@ TAG = "Подсказки на переговорах — видите толь�
 NEXT = "Следующий урок — «Ваши документы»"
 ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>'
 SCENES = ["title", "problem", "before", "listen", "hint", "hidden", "after", "how", "end"]
-POS = {"hint": "{ lira: [300, 330, 220, 1], patrik: [300, 730, 200, 1] }"}
+POS = {"hint": "{ katya: [300, 330, 220, 1], katerina: [300, 730, 200, 1] }"}
 CSS = """
 #plane svg { stroke: #e0a020; }
 #mess { position: absolute; left: 620px; top: 260px; width: 700px; padding: 34px 40px; border-radius: 34px; background: var(--bg); box-shadow: var(--raise); }
 #mess small { font-size: 20px; color: var(--mut); font-weight: 800; } #mess b { display: block; font: 600 44px/1.3 Unbounded, sans-serif; margin-top: 12px; }
-#mess .dots { display: flex; gap: 10px; margin-top: 22px; } #mess .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--patrik); }
+#mess .dots { display: flex; gap: 10px; margin-top: 22px; } #mess .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--katerina); }
 #prep { position: absolute; left: 620px; top: 190px; width: 720px; padding: 30px 34px; border-radius: 32px; background: var(--bg); box-shadow: var(--raise); }
 #prep small { font-size: 18px; color: var(--mut); font-weight: 800; } #prep p { font-size: 28px; font-weight: 700; margin: 8px 0 20px; }
 #prep .chips { display: flex; gap: 12px; } #prep .chips span { padding: 14px 20px; border-radius: 18px; box-shadow: var(--raise-s); font-size: 21px; font-weight: 800; }
@@ -56,7 +56,7 @@ HTML = """
     <div id="mess"><small>СОЗВОН С КЛИЕНТОМ · 14:00</small><b>«А скидку дадите?»</b><div class="dots"><i></i><i></i><i></i></div></div>
     <div id="prep"><small>ЦЕЛЬ ВСТРЕЧИ</small><p>Подписать договор на год</p><div class="chips"><span>📄 Прайс.pdf</span><span>📝 Договор.docx</span><span>📊 План.odt</span></div></div>
     <div id="cheat"><div><em>«Скидка?»</em>5% при оплате за год</div><div><em>«Сроки поставки?»</em>10 рабочих дней</div><div><em>«Гарантия?»</em>24 месяца, замена за 3 дня</div></div>
-    <div id="sum"><h4>Итог встречи</h4><div><em>Договорились</em>договор на год, скидка 5%</div><div><em>Патрик</em>счёт до пятницы</div><div><em>Клиент</em>подпись до 15-го</div></div>
+    <div id="sum"><h4>Итог встречи</h4><div><em>Договорились</em>договор на год, скидка 5%</div><div><em>Катерина</em>счёт до пятницы</div><div><em>Клиент</em>подпись до 15-го</div></div>
     <div id="studio"><h3>Суфлёр</h3><label>Цель</label><div class="box">Подписать договор на год</div><label>Материалы</label><div class="row"><span>Прайс.pdf</span><span>Договор.docx</span><span>+ Файл</span></div><span class="go">Начать встречу</span></div>
     <div id="say">или голосом: «Включи суфлёр»</div>
   </div>

@@ -6,9 +6,9 @@ file://… (Linux под Wayland, перетаскивание из браузе
 Настоящие ui/pad.html + padcloud.js и ui/settings.html + studio/drive.js в Chromium, ядро — подмена."""
 import json, os, re, sys, tempfile, urllib.parse as up
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 _tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(_tmp / "cfg"), DEWIAR_STATE_DIR=str(_tmp / "st"))
+os.environ.update(KATYA3_CONFIG_DIR=str(_tmp / "cfg"), KATYA3_STATE_DIR=str(_tmp / "st"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -123,8 +123,8 @@ with sync_playwright() as p:
     pg.close()
     # 22:04 (владелец): «Всё облако — в студии» из блокнота открывало «Мои файлы» пустыми — раздел нажимался до связи с ядром
     import copy, settings as SET  # noqa: E401
-    SS = copy.deepcopy(SET.DEFAULTS); SS["llm"]["active"] = "d"; SS["llm"]["profiles"] = {"d": {"cloud": True, "name": "Dewiar"}}
-    HELLO = (CORE % json.dumps(ON)).replace("core.call = async", "setTimeout(() => core.emit('hello', { settings: %s, personas: [], persona: 'lira', presets: {}, piper_voices: [], voice_fx: [] }), 700); core.call = async" % json.dumps(SS))
+    SS = copy.deepcopy(SET.DEFAULTS); SS["llm"]["active"] = "d"; SS["llm"]["profiles"] = {"d": {"cloud": True, "name": "YaPro Katya_3 Осмысление"}}
+    HELLO = (CORE % json.dumps(ON)).replace("core.call = async", "setTimeout(() => core.emit('hello', { settings: %s, personas: [], persona: 'katya', presets: {}, piper_voices: [], voice_fx: [] }), 700); core.call = async" % json.dumps(SS))
     pg = b.new_page(viewport={"width": 1300, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route(re.compile(r"^https?://"), lambda q: q.abort()); pg.add_init_script(HELLO)
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1#docs"); pg.wait_for_timeout(1800)

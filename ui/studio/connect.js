@@ -1,9 +1,9 @@
-/* Студия Dewiar: «Подключение» (готовые настройки по адресу, ключу или файлу), «Навыки» и серверы MCP, «Научить имени»
+/* Студия YaPro Katya_3 Осмысление: «Подключение» (готовые настройки по адресу, ключу или файлу), «Навыки» и серверы MCP, «Научить имени»
    и монитор услышанного, мастер «Мозг» (где думает ассистент), «Проверить всё».
    Команды ядра: config_preview/apply/export, skill_*, skills_catalog, skills_folder, mcp_status, calib_start/cancel/reset,
    llm_models, llm_test, self_check; события calib (шаги обучения имени) и hearing (что распознано и чьё имя услышано).
    Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область: при загрузке здесь
-   заполняются подсказки мастера (IS_WIN, clHint() — объявлена выше вызова); S_presets (dewiar.js) нужен по клику.
+   заполняются подсказки мастера (IS_WIN, clHint() — объявлена выше вызова); S_presets (katya3.js) нужен по клику.
    startCalib и wizardCheck отсюда зовут personas.js и brain.js. */
 /* ---------- подключение ----------
    Сначала config_preview показывает, что изменится (lines, warnings, нужен ли ключ), и только «Применить» —
@@ -32,12 +32,12 @@ $("#c-apply").onclick = async () => {
 };
 $("#c-file").onchange = async (ev) => {
   const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
-  try { preview({ data: JSON.parse(await f.text()) }); } catch (e) { $("#c-res").className = "res bad"; $("#c-res").textContent = "Файл не читается: это не настройки Dewiar"; }
+  try { preview({ data: JSON.parse(await f.text()) }); } catch (e) { $("#c-res").className = "res bad"; $("#c-res").textContent = "Файл не читается: это не настройки YaPro Katya_3 Осмысление"; }
 };
 $("#c-export").onclick = async () => {
   try {
     const data = await core.call("config_export", { secrets: $("#c-secrets").checked });
-    const text = JSON.stringify(data, null, 2), name = "dewiar-настройки.dewiar", a = api();
+    const text = JSON.stringify(data, null, 2), name = "katya3-настройки.katya3", a = api();
     if (a && a.save_file) { const where = await a.save_file(text, name); if (where) toast("Сохранено: " + where); return; }
     const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); link.download = name; link.click();
   } catch (e) { toast(e.message); }

@@ -1,6 +1,6 @@
 /* Студия → «Оформление»: тема виджета (ui.skin) и чем голос отзывается вокруг портрета (ui.voice_fx).
    Карточки — живые образцы: тема — фон, портрет и строка состояния в её цветах; анимация — настоящий облик
-   (DewiarEntity) главного персонажа, который «говорит» в выбранной манере. Выбор сохраняется сразу (save), виджет
+   (Katya3Entity) главного персонажа, который «говорит» в выбранной манере. Выбор сохраняется сразу (save), виджет
    получает событие settings и перекрашивается (hud.html applyLook); студия перекрашивается сама (studio/theme.js). */
 const LOOK_FX = [
   ["bars", "Лучи", "Полоски вокруг портрета отзываются на голос"],
@@ -13,18 +13,18 @@ if (typeof IS_WIN !== "undefined" && IS_WIN && $("#lk-sharp")) $("#lk-sharp").st
 
 function loadLook() {
   const ui = (S && S.ui) || {};
-  const skin = window.dewiarSkinPick ? dewiarSkinPick(ui.skin, ui.skin_auto === true).id : "brand";   // «каждый день новая» — отмечена сегодняшняя
+  const skin = window.katya3SkinPick ? katya3SkinPick(ui.skin, ui.skin_auto === true).id : "brand";   // «каждый день новая» — отмечена сегодняшняя
   const fx = LOOK_FX.some(x => x[0] === ui.voice_fx) ? ui.voice_fx : "bars";
-  const p = personas.find(x => x.id === "lira") || personas.find(x => x.id === active) || personas[0] || {};
+  const p = personas.find(x => x.id === "katya") || personas.find(x => x.id === active) || personas[0] || {};
   const img = p.avatar_url || "";
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const skins = window.DEWIAR_SKINS || [], groups = [...new Set(skins.map(x => x.group))];
+  const skins = window.KATYA3_SKINS || [], groups = [...new Set(skins.map(x => x.group))];
   $("#lk-skins").innerHTML = groups.map(g => `<div class="lk-group">${esc(g)}</div><div class="lk-grid">` + skins.filter(x => x.group === g).map(x => `<button class="lk ${x.id === skin ? "on" : ""}" data-skin="${x.id}">
       <div class="lk-prev skin-${x.id}" style="--persona:${esc(p.color || "#9BD4FF")}"><canvas class="lk-face"></canvas><span class="pl">Ваша очередь</span></div>
       <b>${esc(x.name)}</b><span>${esc(x.sub)}</span></button>`).join("") + `</div>`).join("");
   lookEnts.forEach(e => e.destroy()); lookEnts = [];
-  const look = (cv, sk, fx, still) => new DewiarEntity(cv, { style: img && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#9BD4FF",
-    image: img || null, live: p.live || "", plate: false, still, tone: (window.dewiarSkin ? dewiarSkin(sk).tone : "") || "mono", fx });
+  const look = (cv, sk, fx, still) => new Katya3Entity(cv, { style: img && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#9BD4FF",
+    image: img || null, live: p.live || "", plate: false, still, tone: (window.katya3Skin ? katya3Skin(sk).tone : "") || "mono", fx });
   // образцы фона — тот же облик, что в виджете (живое лицо, край портрета этой темы), неподвижный
   $$("#lk-skins .lk").forEach(b => lookEnts.push(look($("canvas", b), b.dataset.skin, "bars", true)));
   $("#lk-fx").innerHTML = LOOK_FX.map(([id, name, sub]) => `<button class="lk ${id === fx ? "on" : ""}" data-fx="${id}">
@@ -54,34 +54,34 @@ function zoomSave(patch, label) {
   zoomT = setTimeout(() => save({ ui: patch }, true).then(() => toast(label)), 350);
 }
 function zoomSet(k, v) {
-  const ui = Object.assign({}, (S && S.ui) || {}, DewiarZoom.get(), { [k]: v });
-  const cur = DewiarZoom.apply(ui);
+  const ui = Object.assign({}, (S && S.ui) || {}, Katya3Zoom.get(), { [k]: v });
+  const cur = Katya3Zoom.apply(ui);
   zoomSync(cur);
-  zoomSave({ [k]: cur[k] }, (k === "zoom" ? "Масштаб " : "Текст ") + DewiarZoom.pct(cur[k]));
+  zoomSave({ [k]: cur[k] }, (k === "zoom" ? "Масштаб " : "Текст ") + Katya3Zoom.pct(cur[k]));
 }
 function zoomSync(cur) {
-  if (!window.DewiarZoom || !$("#zm-zoom")) return;
-  cur = cur || DewiarZoom.get();
+  if (!window.Katya3Zoom || !$("#zm-zoom")) return;
+  cur = cur || Katya3Zoom.get();
   for (const k of ["zoom", "text"]) {
     const r = $("#zm-" + k);
     if (document.activeElement !== r) r.value = cur[k];
-    $("#zm-" + k + "-v").textContent = DewiarZoom.pct(cur[k]);
+    $("#zm-" + k + "-v").textContent = Katya3Zoom.pct(cur[k]);
   }
 }
-if (window.DewiarZoom && $("#zm")) {
-  $("#zm-zoom").oninput = (e) => { $("#zm-zoom-v").textContent = DewiarZoom.pct(+e.target.value); };
+if (window.Katya3Zoom && $("#zm")) {
+  $("#zm-zoom").oninput = (e) => { $("#zm-zoom-v").textContent = Katya3Zoom.pct(+e.target.value); };
   $("#zm-zoom").onchange = (e) => zoomSet("zoom", +e.target.value);
   $("#zm-text").oninput = (e) => zoomSet("text", +e.target.value);
   $$("#zm .zm-b").forEach(b => b.onclick = () => {
-    const k = b.dataset.k, d = +b.dataset.d, cur = DewiarZoom.get()[k];
-    zoomSet(k, k === "zoom" ? DewiarZoom.step(cur, d) : Math.round((cur + d * 0.05) * 100) / 100);
+    const k = b.dataset.k, d = +b.dataset.d, cur = Katya3Zoom.get()[k];
+    zoomSet(k, k === "zoom" ? Katya3Zoom.step(cur, d) : Math.round((cur + d * 0.05) * 100) / 100);
   });
-  $("#zm-reset").onclick = () => { DewiarZoom.apply({ zoom: 1, text: 1 }); zoomSync(); clearTimeout(zoomT); save({ ui: { zoom: 1, text: 1 } }, true).then(() => toast("Обычный размер")); };
-  DewiarZoom.keys(() => DewiarZoom.get().zoom, z => { zoomSync(); zoomSave({ zoom: z }, "Масштаб " + DewiarZoom.pct(z) + " · Ctrl 0 — обычный"); });
+  $("#zm-reset").onclick = () => { Katya3Zoom.apply({ zoom: 1, text: 1 }); zoomSync(); clearTimeout(zoomT); save({ ui: { zoom: 1, text: 1 } }, true).then(() => toast("Обычный размер")); };
+  Katya3Zoom.keys(() => Katya3Zoom.get().zoom, z => { zoomSync(); zoomSave({ zoom: z }, "Масштаб " + Katya3Zoom.pct(z) + " · Ctrl 0 — обычный"); });
   window.zoomSync = zoomSync;
 }
 
-/* Тема из плагина (Creator, 03.11: плагин «Тема оформления» и другие с dewiar.theme): какая сейчас и «Сбросить тему» —
+/* Тема из плагина (Creator, 03.11: плагин «Тема оформления» и другие с katya3.theme): какая сейчас и «Сбросить тему» —
    всегда здесь, даже если плагин уже удалили. */
 function lookPt() {
   const box = $("#lk-pt"); if (!box) return;

@@ -44,7 +44,7 @@ function tabRender() {
     const grp = {}; for (const a of it.apps) (grp[TAB_GRP[a[0]] || "more"] = grp[TAB_GRP[a[0]] || "more"] || []).push(a);
     const apps = ["work", "me", "learn", "more"].filter(g => grp[g]).map(g => `<div class="rl-g rl-apps"><p class="rl-h">${esc(tbT("tab.g." + g))}</p>${grp[g].map(btn).join("")}`
       + (g === "work" && grp[g].some(a => a[0] === "pc") ? `<button class="rl-n" data-k="pc">${esc(tbT("tab.g.work_pc"))}</button>` : "") + "</div>").join("");
-    rail.innerHTML = `<div class="rl-brand">Dewiar</div><div class="rl-g">${it.head.map(btn).join("")}</div>${apps}<div class="rl-g">${it.tail.map(btn).join("")}</div>`;
+    rail.innerHTML = `<div class="rl-brand">YaPro Katya_3 Осмысление</div><div class="rl-g">${it.head.map(btn).join("")}</div>${apps}<div class="rl-g">${it.tail.map(btn).join("")}</div>`;
     rail.querySelectorAll("[data-k]").forEach(b => b.onclick = () => tabGo(b.dataset.k));
   }
   rail.querySelectorAll(".rl-i[data-k]").forEach(b => { b.classList.toggle("on", b.dataset.k === tabCur); b.setAttribute("aria-current", b.dataset.k === tabCur ? "page" : "false"); });
@@ -122,7 +122,7 @@ function tabApply() {
   tabApply();
 })();
 
-/* «Компьютер» — что делает Dewiar на компьютере и как получить это отсюда (отчёт 658: «думал, на планшете функционал будет
+/* «Компьютер» — что делает YaPro Katya_3 Осмысление на компьютере и как получить это отсюда (отчёт 658: «думал, на планшете функционал будет
    идентичный компьютеру»). Приложение — помощник в кармане; большие дела делает компьютер, и их можно поручать отсюда. */
 function openPcInfo() {
   let s = $("#sh-pcinfo");
@@ -133,7 +133,7 @@ function openPcInfo() {
   }
   // №930 (20.11): зелёное «на связи» — только если компьютер правда отвечал последние 3 минуты (как pcOnline); связан, но
   // выключен — без зелёного: «сейчас не на связи», поручения он возьмёт, когда включится
-  const pcs = (typeof syncStatus !== "undefined" && syncStatus.devices || []).filter(x => x.pc && x.name !== "Облако Dewiar" && Date.now() / 1000 - (x.seen || 0) < 14 * 86400)
+  const pcs = (typeof syncStatus !== "undefined" && syncStatus.devices || []).filter(x => x.pc && x.name !== "Облако YaPro Katya_3 Осмысление" && Date.now() / 1000 - (x.seen || 0) < 14 * 86400)
     .sort((a, b) => (b.seen || 0) - (a.seen || 0));
   const on = pcs.length > 0, live = on && Date.now() / 1000 - (pcs[0].seen || 0) < 180;
   const li = (xs) => `<ul class="pci-l">${xs.map(([b, t]) => `<li><b>${esc(b)}</b><small>${esc(t)}</small></li>`).join("")}</ul>`;
@@ -148,6 +148,6 @@ function openPcInfo() {
     ${li(["clients", "day", "close", "work", "safe", "soul"].map(I))}
     <h3>${esc(tbT("pci.only_h"))}</h3>
     ${li(["tasks", "sitechat", "mailing", "sites", "hands", "council"].map(I))}`;
-  const dl = $("#pci-dl"); if (dl) dl.onclick = () => D.openUrl((typeof annBase === "function" ? annBase() : "https://dewiar.pro/dwrapp/cloud.php").replace(/cloud\.php.*$/, "download.php"));
+  const dl = $("#pci-dl"); if (dl) dl.onclick = () => D.openUrl((typeof annBase === "function" ? annBase() : "https://katya3.local/dwrapp/cloud.php").replace(/cloud\.php.*$/, "download.php"));
   openSheet("#sh-pcinfo");
 }

@@ -1,4 +1,4 @@
-"""№711 (14.11, Роман): «Нода Лиры: не видит ответа модели. Хотя модель работает и отвечает за 0,6 сек.» — LM Studio
+"""№711 (14.11, Роман): «Нода Кати: не видит ответа модели. Хотя модель работает и отвечает за 0,6 сек.» — LM Studio
 с Qwen 3.5: chat_template_kwargs он не понимает, модель тратила весь предел на размышления, ответ пустой — «модель
 ответила пусто». Теперь нода повторяет с «/no_think» и получает ответ; модель, которая думает всё равно, — честная
 причина и что сделать. Обычная модель — с первого раза, без повтора."""
@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "core"))
-import liranode as L  # noqa: E402
+import katyanode as L  # noqa: E402
 fails, calls, MODE = [], [], {"m": "lmstudio"}
 
 

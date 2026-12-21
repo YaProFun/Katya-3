@@ -1,17 +1,17 @@
-/* «Пульт Лиры» (1.0.6; макеты владельца 15.11 — артефакт «Пульт Лиры — макеты»): первая вкладка блокнота показывает,
-   чем Лира занята прямо сейчас. Правило макетов: светится только настоящее — каждая точка — реальная заметка, каждая
+/* «Пульт Кати» (1.0.6; макеты владельца 15.11 — артефакт «Пульт Кати — макеты»): первая вкладка блокнота показывает,
+   чем Катя занята прямо сейчас. Правило макетов: светится только настоящее — каждая точка — реальная заметка, каждая
    линия — «подняла это к ответу» (событие recall ядра), шаги — события tool. Нет работы — нет движения.
    Виды: думает (вопрос в центре, поднятые заметки тянутся к нему, шаги под ним) · тишина (созвездие заметок) · фон
    (дневник, Радар, «Дальше» — команда pult_data) · заявка с сайта (зелёная карточка сверху).
-   Сам открывается, когда Лира начала думать или пришла заявка, если вы не печатаете (последняя клавиша > 5 с назад и
+   Сам открывается, когда Катя начала думать или пришла заявка, если вы не печатаете (последняя клавиша > 5 с назад и
    ничего не выделено); ответила — через 4 с назад, на вашу вкладку, курсор на месте. Печатаете — пульт не перехватывает:
    на вкладке дышит точка, внизу листа — живая полоса «Открыть пульт». Сами открыли — остаётся, пока не уйдёте.
-   Что показывать — шестерёнка на самой вкладке (ui.pult); выключить совсем — «Оформление» → «Пульт Лиры» (ui.pult_on).
+   Что показывать — шестерёнка на самой вкладке (ui.pult); выключить совсем — «Оформление» → «Пульт Кати» (ui.pult_on).
    Первый раз — одна карточка «Это Пульт» (ui.pult_seen). Обводок нет: цвет, тень, свечение, прозрачность. */
 (() => {
   const DEF = { thoughts: true, background: true, auto: true, motion: "full" };
   const PU = { on: true, cfg: {}, seen: true, active: false, auto: false, touched: false, key: 0, state: "idle", was: "idle",
-               q: "", steps: [], recall: null, data: null, at: 0, lead: null, leadTs: -1, backT: 0, who: "Лира", nodes: [] };
+               q: "", steps: [], recall: null, data: null, at: 0, lead: null, leadTs: -1, backT: 0, who: "Катя", nodes: [] };
   const cfg = () => Object.assign({}, DEF, PU.cfg || {});
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const el = (s) => document.querySelector(s);
@@ -21,13 +21,13 @@
   /* ---------- разметка ---------- */
   const tab = document.createElement("button");
   tab.id = "pt-tab"; tab.className = "tab pt"; tab.type = "button"; tab.setAttribute("role", "tab"); tab.setAttribute("aria-selected", "false");
-  tab.title = "Пульт — чем Лира занята прямо сейчас";
-  // настройки — прямо на вкладке (владелец 06.12: «„Лира на связи“ — нефункционально… настройки появлялись бы прямо в кнопке
+  tab.title = "Пульт — чем Катя занята прямо сейчас";
+  // настройки — прямо на вкладке (владелец 06.12: «„Катя на связи“ — нефункционально… настройки появлялись бы прямо в кнопке
   // „Пульт“ — чище экран, не теряем целую полосу»): значок у открытого пульта, как «×» у открытой заметки; состояние — точка
   tab.innerHTML = '<i class="pt-dot" aria-hidden="true"></i><span>Пульт</span><span class="pt-gear" id="pu-gear" role="button" tabindex="0" title="Что показывать на пульте" aria-label="Что показывать на пульте" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>';
   el("#top").insertBefore(tab, el("#tabs"));
   const box = document.createElement("section");
-  box.id = "pult"; box.setAttribute("aria-label", "Пульт Лиры");
+  box.id = "pult"; box.setAttribute("aria-label", "Пульт Кати");
   box.innerHTML = `
     <p class="pu-sr" id="pu-live" aria-live="polite"></p>
     <div class="pu-lead" id="pu-lead" hidden></div>
@@ -46,8 +46,8 @@
     <div class="pu-pop" id="pu-pop" role="dialog" aria-label="Что показывать на пульте" hidden></div>
     <div class="pu-ob" id="pu-ob" role="dialog" aria-labelledby="pu-ob-h" hidden>
       <div class="pu-ob-c"><i class="pu-orb big" aria-hidden="true"></i><h2 id="pu-ob-h">Это Пульт</h2>
-        <p>Здесь видно, чем Лира занята прямо сейчас: какие заметки и факты она вспоминает к вашему вопросу, что делает по шагам, что записала в дневник и что нашла в Радаре.</p>
-        <p>Пульт открывается сам, когда Лира думает, и возвращает на вашу вкладку, когда она ответила. Пока вы печатаете — не мешает.</p>
+        <p>Здесь видно, чем Катя занята прямо сейчас: какие заметки и факты она вспоминает к вашему вопросу, что делает по шагам, что записала в дневник и что нашла в Радаре.</p>
+        <p>Пульт открывается сам, когда Катя думает, и возвращает на вашу вкладку, когда она ответила. Пока вы печатаете — не мешает.</p>
         <div class="pu-ob-b"><button type="button" class="pu-btn main" id="pu-ob-ok">Понятно</button><button type="button" class="pu-btn" id="pu-ob-set">Настроить</button></div></div>
     </div>`;
   el("#play").after(box);
@@ -92,7 +92,7 @@
     if (restore) setTimeout(() => { try { ED.focus({ preventScroll: true }); if (keep) { const s = getSelection(); s.removeAllRanges(); s.addRange(keep); } } catch (e) { } }, 60);
   }
   window.pultOpen = () => enter(false);
-  window.pultLeave = () => leave(false);                // «Облако Лиры» — своя вкладка рядом (ui/padcloud.js)
+  window.pultLeave = () => leave(false);                // «Облако Кати» — своя вкладка рядом (ui/padcloud.js)
   tab.onclick = () => (PU.active ? (PU.auto = false, PU.touched = true) : enter(false));
   // своя вкладка, «+», «Досуг» — пульт уступает место
   el("#tabs").addEventListener("click", () => leave(false), true);
@@ -203,7 +203,7 @@
     head();
     if (PU.active) draw(); else live();                 // и круг: свет «думает» и центр — сразу, а не через минуту (05.12)
   });
-  /* Лира 2, глубокая дорожка (06.12, владелец: «рисуется схема задачи, пишется план и подзадачи, ведётся дневник статуса —
+  /* Катя 2, глубокая дорожка (06.12, владелец: «рисуется схема задачи, пишется план и подзадачи, ведётся дневник статуса —
      готов ждать и 20 минут»): идущая фоновая задача — карточкой на Пульте: что делает, план с отметками, сколько идёт.
      Данные — событие task (TaskManager._emit → public(): status_ru, todos). Задача кончилась — карточка уходит. */
   PU.tasks = {};
@@ -318,7 +318,7 @@
   });
   core.on("insight", (e) => {
     PU.at = 0; if (PU.active && PU.state === "idle") load();
-    // владелец 07.12: «слушаю музыку, там образы… Лира что-то крутое нашла в Радаре — покажет на Пульте и через
+    // владелец 07.12: «слушаю музыку, там образы… Катя что-то крутое нашла в Радаре — покажет на Пульте и через
     // секунд 30 вернётся к образам или где я был»: «Главное за час» и важное Радара — на Пульт на полминуты
     if (e && (e.what === "hour" || e.what === "urgent") && !busy() && !PU.active) {
       maybeAuto("radar");
@@ -351,7 +351,7 @@
 
   /* ---------- рисование ---------- */
   const WHAT = { thinking: "думает над вопросом", speaking: "отвечает", listening: "слушает", muted: "микрофон выключен", idle: "на связи" };
-  function head() {                                  // полосы «Лира · на связи» больше нет: состояние — точка и подсказка вкладки
+  function head() {                                  // полосы «Катя · на связи» больше нет: состояние — точка и подсказка вкладки
     const what = `${PU.who} ${WHAT[PU.state] || WHAT.idle}`;
     if (el("#pu-live").textContent !== what) el("#pu-live").textContent = what;
     tab.title = `Пульт — ${what}`;
@@ -360,7 +360,7 @@
   const busy = () => PU.state === "thinking" || PU.state === "speaking";
   /* «Циферблат дня» (16.11, владелец о созвездии: «выглядит странно и как будто бесполезно… хочется красоты и интерактива»).
      Круг — сутки вокруг «сейчас»: «сейчас» всегда наверху, слева уходит прошедшее (12 ч), справа — что впереди (12 ч).
-     Точки — настоящее: записи дневника (что Лира сделала), находки Радара, заявки с сайта, напоминания и дела. Наведите —
+     Точки — настоящее: записи дневника (что Катя сделала), находки Радара, заявки с сайта, напоминания и дела. Наведите —
      что это, нажмите — откроется в студии. Думает — по кругу бежит свет, в центре вопрос и шаги. */
   const KIND = { diary: ["Дневник", "diary"], radar: ["Радар", "insight"], lead: ["Заявка с сайта", "clients"],
                  remind: ["Напоминание", "reminders"], job: ["Дело по расписанию", "reminders"], plugin: ["Плагин", "skills"],
@@ -457,10 +457,10 @@
       + ((h.items || []).length ? `<div class="pu-hs">${h.items.map(x => `<button type="button" data-go="insight:${esc(x.id)}" title="${esc(x.title)}">${esc(x.src || x.title.slice(0, 24))}</button>`).join("")}</div>` : "")
       + `</div>`;
   }
-  // тихо — вместо пустой ленты одна находка Радара с «Сутью от Лиры»; нет и её — как раньше
+  // тихо — вместо пустой ленты одна находка Радара с «Сутью от Кати»; нет и её — как раньше
   function quiet() {
     const pk = PU.data && PU.data.radar && PU.data.radar.pick;
-    if (!pk) return `<p class="pu-fe">Пока тихо. Всё, что Лира сделает за день, — запишет в дневник, и оно появится здесь и на круге.</p>`;
+    if (!pk) return `<p class="pu-fe">Пока тихо. Всё, что Катя сделает за день, — запишет в дневник, и оно появится здесь и на круге.</p>`;
     return `<button type="button" class="pu-pick" data-go="${pk.id ? "insight:" + esc(pk.id) : "insight"}"><span class="pu-k radar">Из Радара${pk.src ? " · " + esc(pk.src) : ""}</span>`
       + `<b>${esc(pk.title)}</b><span>${esc(pk.gist)}</span><small>Открыть в Радаре</small></button>`;
   }
@@ -487,7 +487,7 @@
   el("#pu-stage").addEventListener("click", (e) => goEv(e.target.closest(".pu-ev .e")));
   el("#pu-stage").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".pu-ev .e")) { e.preventDefault(); goEv(e.target.closest(".pu-ev .e")); } });
   setInterval(() => { if (PU.active && !document.hidden) dial(); }, 60000);   // стрелка «сейчас» идёт
-  // Лира думает и мысль показана (настройка «мысли»): центр часов — мысль и шаги, иначе — время и «что дальше»
+  // Катя думает и мысль показана (настройка «мысли»): центр часов — мысль и шаги, иначе — время и «что дальше»
   function thinking() { return !!(busy() && cfg().thoughts && PU.q); }
   function drawQ() {
     head();
@@ -581,7 +581,7 @@
   const OPTS = [
     ["thoughts", "Мысли при ответе", "вопрос, поднятые заметки и шаги"],
     ["background", "Фоновые дела", "дневник, Радар, что дальше"],
-    ["auto", "Открываться самому", "когда Лира думает или пришла заявка"],
+    ["auto", "Открываться самому", "когда Катя думает или пришла заявка"],
   ];
   function pop(on) {
     const p = el("#pu-pop"), g = el("#pu-gear");

@@ -3,7 +3,7 @@
 - «Как твои дела?» — «Удалось немного посидеть в тишине… Что заставило тебя спросить?» (владелец: «неимоверно глупо»)."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -18,7 +18,7 @@ import guide  # noqa: E402
 import personas as P  # noqa: E402
 
 q = "На первый я отвечу так: «Я вёл проект запуска приложения, команда 6 человек, уложились в срок». Нормально?"
-ok(not guide.hint(q, "pc") and not guide.attach(q, "pc"), "цитата человека про его приложение — не вопрос о Dewiar, руководство не прикладываем")
+ok(not guide.hint(q, "pc") and not guide.attach(q, "pc"), "цитата человека про его приложение — не вопрос о YaPro Katya_3 Осмысление, руководство не прикладываем")
 ok(guide.hint("что показывает «Сделано сегодня» в «Делах»?", "pc"), "название раздела в кавычках — по-прежнему раздел руководства")
 ok("О себе — только правда" in P.TALK_RULES and "как у тебя дела" not in P.TALK_RULES,
    "о себе — общий принцип (нет дня и занятий вне разговоров), а не правило на фразу «как дела» (владелец 21.11: не словарь)")

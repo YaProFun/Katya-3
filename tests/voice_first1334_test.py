@@ -1,14 +1,14 @@
 """№1334 (05.12, Windows 11): «не скачивается женский голос, только аварийный ставится, перезагружал и тд». По журналу:
 Hugging Face обрывал скачивание (WinError 10054) — GigaAM пытался 17 минут, и только потом начинала грузиться голос Vosk
-(он лежит на сайте Dewiar); голос Piper (запасной) качался с Hugging Face трижды в минуту, и в окне висело «говорю
-аварийным голосом eSpeak», даже когда Лира уже говорила голосом Vosk. Теперь: голос Vosk — первым, до распознавания;
+(он лежит на сайте YaPro Katya_3 Осмысление); голос Piper (запасной) качался с Hugging Face трижды в минуту, и в окне висело «говорю
+аварийным голосом eSpeak», даже когда Катя уже говорила голосом Vosk. Теперь: голос Vosk — первым, до распознавания;
 Piper не скачался — снова через полчаса; при голосе Vosk запасной Piper не пугает человека «аварийным голосом».
 Голоса Piper сайт кладёт к себе той же кнопкой «Скачать модели речи на сайт» — tests/models_fetch1025_test.py."""
 import os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("DEWIAR_SYS_LANG", "ru")
+os.environ.setdefault("KATYA3_SYS_LANG", "ru")
 fails = []
 
 
@@ -67,17 +67,17 @@ class M(ears_models.ModelsMixin):
 
 
 m = M()
-m.ensure_voice("lira")
+m.ensure_voice("katya")
 ok(m.piper.tries == 1 and m.notes[-1] == "", f"голос Vosk готов, запасной Piper не скачался — никакого «аварийного голоса»: {m.notes}")
 ok(not any("eSpeak" in n or "аварийн" in n for n in m.notes), "слов «аварийный eSpeak» больше нет")
-m.ensure_voice("lira"); m.ensure_voice("lira")
+m.ensure_voice("katya"); m.ensure_voice("katya")
 ok(m.piper.tries == 1, "не скачался — снова не раньше чем через полчаса (а не трижды в минуту)")
 m._piper_retry_at = time.monotonic() - 1
-m.ensure_voice("lira")
+m.ensure_voice("katya")
 ok(m.piper.tries == 2, "через полчаса — новая попытка")
 
 p = M("piper")
-p.ensure_voice("lira")
+p.ensure_voice("katya")
 ok(p.notes[-1].startswith("Голос не скачался") and "через полчаса" in p.notes[-1], f"выбран сам Piper — честно, что голоса нет и когда снова: {p.notes[-1]}")
 
 src = (ROOT / "core/ears_models.py").read_text(encoding="utf-8")

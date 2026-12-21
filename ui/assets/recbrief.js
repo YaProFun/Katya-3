@@ -1,11 +1,11 @@
 /* Выжимка записи — карточка (1.1.93, владелец 16.12: «одним нажатием получить транскрибацию + выжимку, краткую суть,
-   с возможностью добавить в заметки»). Одна и та же в виджете (панель «Ответ целиком»), в «Облаке Лиры» студии и на телефоне.
+   с возможностью добавить в заметки»). Одна и та же в виджете (панель «Ответ целиком»), в «Облаке Кати» студии и на телефоне.
 
-   DewiarBrief.html(item) -> разметка по записи расшифровки (core/transcribe.py _pub / телефон 21-rec.js):
+   Katya3Brief.html(item) -> разметка по записи расшифровки (core/transcribe.py _pub / телефон 21-rec.js):
      state wait|run (pct, place) — «Расшифровываю…» с полосой; bstate run — «Делаю выжимку…»; bstate done — суть, главное,
      договорились, задачи (галочками, срок — плашкой), кнопки «В заметки» (есть — «Открыть заметку»), «Напомнить о задачах»
      (у задач есть срок), «Весь текст»; ошибка — что случилось и «Ещё раз».
-   DewiarBrief.bind(el, handlers) — нажатия: {note(), open_note(), remind(), text(), retry(), brief()} (кнопка data-act). */
+   Katya3Brief.bind(el, handlers) — нажатия: {note(), open_note(), remind(), text(), retry(), brief()} (кнопка data-act). */
 (function () {
   const CSS = `
 .dwb { display: flex; flex-direction: column; gap: 14px; font-size: inherit; line-height: 1.5; color: var(--ink, inherit); }
@@ -102,5 +102,5 @@
       Promise.resolve().then(() => f(b)).catch(() => {}).then(() => setTimeout(() => { b.disabled = false; }, 600));
     });
   }
-  window.DewiarBrief = { html, bind, esc };
+  window.Katya3Brief = { html, bind, esc };
 })();

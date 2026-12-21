@@ -1,8 +1,8 @@
-/* Студия → «Работа» → «Консультант по ссылке» (до 1.1.94 — «Чат для сайта»; 0.69; запрос бизнеса 29.10: «виджет на сайт и ссылка — отвечает Лира, переписка
+/* Студия → «Работа» → «Консультант по ссылке» (до 1.1.94 — «Чат для сайта»; 0.69; запрос бизнеса 29.10: «виджет на сайт и ссылка — отвечает Катя, переписка
    с лидами — в CRM»). Слева — кто отвечает (персонаж), что видит посетитель (название, первое сообщение, «оставить
    контакт»), что знает (о чём, знания, документы из папок персонажа, пределы). Справа — окно чата, каким его увидят (меняется
    на лету), «Опубликовать» / «Обновить на сайте»; после — ссылка с QR-кодом, счётчики, заявки, код для сайта (свёрнут).
-   1.1.94 (владелец 15.12, человек спрашивал «можно ли выслать ссылку на настроенную Лиру-продажника»): ссылка — первой,
+   1.1.94 (владелец 15.12, человек спрашивал «можно ли выслать ссылку на настроенную Катю-продажника»): ссылка — первой,
    сайт — вторым; раздел виден и без «Клиентов» (заявки — списком здесь, из карточек клиентов; «Клиенты» — предложением).
    Ядро — sitechat.py: sitechat_get {fresh}, sitechat_save {patch}, sitechat_publish {patch}, sitechat_forget, sitechat_poll;
    событие «sitechat». */
@@ -23,14 +23,14 @@ async function loadSitechat() {
 }
 
 /* «Для сайта» (14.11, владелец: «для каждого сайта — свой консультант»): общий — на всех сайтах без своего и по коду на
-   любом сайте; у сайта на dewiar.pro может быть свой. Нет опубликованных сайтов — строки нет. */
+   любом сайте; у сайта на katya3.pro может быть свой. Нет опубликованных сайтов — строки нет. */
 function scSites() {
   const l = SC.d.sites || [], box = $("#sc-sites");
   box.hidden = !l.length; if (!l.length) return;
   const OWN = '<i class="sc-own" title="' + scE(t("sc.own")) + '"></i>';
   $("#sc-chips").innerHTML = [{ name: "", own: false }].concat(l).map(x => '<button type="button" role="tab" aria-selected="' + (x.name === SC.site) + '" class="sc-chip' + (x.name === SC.site ? " on" : "")
-    + '" data-site="' + scE(x.name) + '">' + (x.name ? scE(x.name) + "<span>.dewiar.pro</span>" + (x.own ? OWN : "") : scE(t("sc.all"))) + "</button>").join("");
-  const cur = l.find(x => x.name === SC.site), host = SC.site + ".dewiar.pro";
+    + '" data-site="' + scE(x.name) + '">' + (x.name ? scE(x.name) + "<span>.katya3.pro</span>" + (x.own ? OWN : "") : scE(t("sc.all"))) + "</button>").join("");
+  const cur = l.find(x => x.name === SC.site), host = SC.site + ".katya3.pro";
   $("#sc-site-hint").textContent = !SC.site ? t("sc.hint.all") : cur && cur.own ? t("sc.hint.own", { site: host }) : t("sc.hint.none", { site: host });
   $$("#sc-chips .sc-chip").forEach(b => b.onclick = () => { if (b.dataset.site === SC.site) return; SC.site = b.dataset.site; loadSitechat(); });
 }
@@ -56,7 +56,7 @@ function scFill() {
 function scFold() {
   const p = scPersonas().find(x => x.id === SC.persona) || {}, fold = (p.knowledge || []).filter(b => b.kind === "folder" && b.path);
   $("#sc-fold").disabled = !fold.length;
-  $("#sc-foldtip").textContent = fold.length ? `${fold.map(b => b.label || b.path.split(/[\\/]/).pop()).join(", ")} — текст файлов уйдёт на сервер Dewiar вместе со знаниями` : "у этого персонажа нет папок со знаниями";
+  $("#sc-foldtip").textContent = fold.length ? `${fold.map(b => b.label || b.path.split(/[\\/]/).pop()).join(", ")} — текст файлов уйдёт на сервер YaPro Katya_3 Осмысление вместе со знаниями` : "у этого персонажа нет папок со знаниями";
   scFit();
 }
 
@@ -68,7 +68,7 @@ function scFit() {
   const cut = fit.cut.length ? `, от «${fit.cut[0]}» — только начало` : "";
   // 19.11: документы уходят целиком (до 3 млн знаков — около 12 книг), сервер ищет по ним; старый сервер — по-старому, 60 000
   $("#sc-foldfit").textContent = fit.old
-    ? `Вошло ${fit.full} из ${fit.files} файлов${cut}: сервер Dewiar пока принимает только начало знаний (60 000 знаков). Как только он обновится — книги уйдут целиком.`
+    ? `Вошло ${fit.full} из ${fit.files} файлов${cut}: сервер YaPro Katya_3 Осмысление пока принимает только начало знаний (60 000 знаков). Как только он обновится — книги уйдут целиком.`
     : `Вошло ${fit.full} из ${fit.files} файлов${cut}: чат на сайте ищет по документам до 3 млн знаков — это около 12 книг. Остальное оставьте персонажу в программе: ему доступна вся папка.`;
 }
 
@@ -114,7 +114,7 @@ function scLive() {
   $("#sc-live").hidden = !r;
   $("#sc-pub").textContent = r ? "Обновить на сайте" : "Опубликовать"; delete $("#sc-pub").dataset.busy;   // новая надпись — не возвращать «was»
   $("#sc-err").hidden = !d.error; $("#sc-err").textContent = d.error ? "Сейчас: " + d.error : "";
-  if (!d.signed) { $("#sc-err").hidden = false; $("#sc-err").textContent = "Нужен вход аккаунтом dewiar.pro или ключ Dewiar — студия → «Мозг». С него и платится за ответы."; }
+  if (!d.signed) { $("#sc-err").hidden = false; $("#sc-err").textContent = "Нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — студия → «Мозг». С него и платится за ответы."; }
   if (!r) return;
   if ($("#sc-link").value !== r.link) $("#sc-qr").innerHTML = typeof qrSvg === "function" ? qrSvg(r.link) : "";
   $("#sc-link").value = r.link; $("#sc-open").href = r.link; $("#sc-code").value = r.embed;
@@ -190,7 +190,7 @@ async function scQrSave() {
   };
   $("#sc-off").onclick = async () => {
     const own = !!SC.site;
-    const q = own ? t("sc.off.own", { site: SC.site + ".dewiar.pro" }) : "Отключить консультанта? Ссылка и QR-код перестанут работать, кнопка исчезнет с сайта. Заявки останутся.";
+    const q = own ? t("sc.off.own", { site: SC.site + ".katya3.pro" }) : "Отключить консультанта? Ссылка и QR-код перестанут работать, кнопка исчезнет с сайта. Заявки останутся.";
     if (!await ask(q, { ok: own ? t("sc.off.own.ok") : "Отключить" })) return;
     try { SC.d = await core.call("sitechat_forget", { site: SC.site }); toast(own ? t("sc.off.own.done") : "Консультант отключён"); scSites(); scLive(); } catch (e) { toast(e.message, 4000); }
   };

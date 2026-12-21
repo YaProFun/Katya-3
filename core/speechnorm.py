@@ -69,7 +69,7 @@ _TR2 = [("sch", "ш"), ("sh", "ш"), ("ch", "ч"), ("th", "т"), ("ph", "ф"), (
 _TR1 = {"a": "а", "b": "б", "c": "к", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "х", "i": "и", "j": "дж", "k": "к", "l": "л",
         "m": "м", "n": "н", "o": "о", "p": "п", "q": "к", "r": "р", "s": "с", "t": "т", "u": "у", "v": "в", "w": "в", "x": "кс",
         "y": "и", "z": "з"}
-_KNOWN = {"linux": "линукс", "ubuntu": "убунту", "windows": "виндоус", "telegram": "телеграм", "max": "макс", "dewiar": "дэвиаар",
+_KNOWN = {"linux": "линукс", "ubuntu": "убунту", "windows": "виндоус", "telegram": "телеграм", "max": "макс", "katya3": "дэвиаар",
           "youtube": "ютуб", "google": "гугл", "yandex": "яндекс", "wifi": "вай-фай", "wi-fi": "вай-фай", "ok": "окей",
           "email": "имейл", "sudo": "судо", "python": "пайтон", "chrome": "хром", "obsidian": "обсидиан", "android": "андроид",
           "iphone": "айфон", "bluetooth": "блютус", "hdmi": "эйч-ди-эм-ай", "jazz": "джаз", "relax": "релакс", "fm": "эф-эм"}
@@ -164,7 +164,7 @@ def _cmu():
 def en_ru(word):
     """Английское слово -> русскими буквами с ударением «+» (словарь CMU) или правилами (latin_word), если в словаре нет."""
     low = word.lower()
-    if low == "dewiar":
+    if low == "katya3":
         return "Дэви+ар"                                   # как пишет программа для серверных голосов (Дэвиа́р)
     if low in _KNOWN or low in _WORDS or (word.isupper() and len(word) <= 6) or len(word) == 1:
         return latin_word(word)
@@ -329,7 +329,7 @@ def _ddate(m):
     return f"{pre}{ordinal_words(d, form) or number_words(d)} {_MONTH_LIST[mo - 1]} {ordinal_words(y, 'gen') or number_words(y)} года"
 
 
-# Римские цифры (пакет 27.10: «Лира не умеет читать римские цифры»): «XIX век» → «девятнадцатый век», «Пётр I» → «Пётр
+# Римские цифры (пакет 27.10: «Катя не умеет читать римские цифры»): «XIX век» → «девятнадцатый век», «Пётр I» → «Пётр
 # первый», «Ступень I» → «Ступень первая», «Екатерины II» → «Екатерины второй». Одна буква — только I, V, X (C, D, L, M —
 # скорее витамин или размер); после латинского слова («Mac OS X», «I love») — не трогаем.
 _ROMAN = r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})"
@@ -435,7 +435,7 @@ def _glue(m):
     return " "
 
 
-# Сайт вслух — его имя: «news.rambler.ru», «dewiar.pro/dwrapp/download» → «rambler», «dewiar» (владелец 20.11: «ужасно, когда
+# Сайт вслух — его имя: «news.rambler.ru», «katya3.local/dwrapp/download» → «rambler», «katya3» (владелец 20.11: «ужасно, когда
 # проговаривает ссылки на сайты»). Только известные зоны — «отчёт.pdf» и «v1.0.48» не задеваем
 DOMAIN_RX = (r"\b(?:www\.)?(?:[A-Za-z0-9-]+\.)*([A-Za-z0-9-]+)\.(?:ru|com|org|net|pro|by|ua|kz|io|ai|app|dev|info|me|tv|online|site)"
              r"\b(?:/[^\s,;)]*)?")

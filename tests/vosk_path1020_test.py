@@ -5,11 +5,11 @@
 — kaldi_path: путь не ASCII — короткое имя 8.3 или копия модели в ASCII-папку (один раз, с отметкой .complete);
 — модель не открылась — распаковать заново один раз, не вышло — слух без модели имён (кнопка, удержание работают);
 — распаковка — во временную папку и переименованием: обрыв посреди не оставляет «папку без половины файлов».
-Не в Windows путь «как в Windows» включает DEWIAR_KALDI_NT=1, ASCII-папку задаёт DEWIAR_KALDI_BASE."""
+Не в Windows путь «как в Windows» включает KATYA3_KALDI_NT=1, ASCII-папку задаёт KATYA3_KALDI_BASE."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -25,8 +25,8 @@ def free():
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_KALDI_NT"] = "1"
-os.environ["DEWIAR_KALDI_BASE"] = str(tmp / "ascii")
+os.environ["KATYA3_KALDI_NT"] = "1"
+os.environ["KATYA3_KALDI_BASE"] = str(tmp / "ascii")
 import listen as L  # noqa: E402
 
 # ── kaldi_path ──
@@ -39,9 +39,9 @@ time.sleep(0.05)
 ok(L.kaldi_path(src) == p1 and (p1 / ".complete").stat().st_mtime_ns == t1, "второй раз — без копирования")
 asc = tmp / "plain" / "m2"; asc.mkdir(parents=True)
 ok(L.kaldi_path(asc) == asc, "латинский путь — как есть")
-os.environ["DEWIAR_KALDI_NT"] = "0"
+os.environ["KATYA3_KALDI_NT"] = "0"
 ok(L.kaldi_path(src) == src, "не Windows — как есть")
-os.environ["DEWIAR_KALDI_NT"] = "1"
+os.environ["KATYA3_KALDI_NT"] = "1"
 
 # ── распаковка: недоделанная папка — заново, отметка .complete ──
 zp = tmp / "z" / "m3.zip"; zp.parent.mkdir()
@@ -61,11 +61,11 @@ VOSK = "vosk-model-small-ru-0.22"
 
 def run_core(state, extra_env, wait=60):
     cfg = state.parent / "cfg"; cfg.mkdir(parents=True, exist_ok=True)
-    (cfg / "settings.json").write_text(json.dumps({"persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
+    (cfg / "settings.json").write_text(json.dumps({"persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
                                                    "audio": {"sounds": False}, "ui": {"welcome": "done", "intro": "done"}}))
     log = state.parent / "core.log"
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(state), DEWIAR_PORT=str(free()), DEWIAR_ASSUME_AEC="1",
-               DEWIAR_WORKSPACE_DIR=str(state.parent / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", **extra_env)
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(state), KATYA3_PORT=str(free()), KATYA3_ASSUME_AEC="1",
+               KATYA3_WORKSPACE_DIR=str(state.parent / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", **extra_env)
     pr = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                           stdout=open(log, "w"), stderr=subprocess.STDOUT)
     end = time.time() + wait
@@ -88,24 +88,24 @@ if not (ROOT / "data" / f"{VOSK}.zip").exists():         # открытая ко
     print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
     sys.exit(1 if fails else 0)
 base = tmp / "core1"
-state = base / "Пользователи" / "Виталий" / "AppData" / "Dewiar"
+state = base / "Пользователи" / "Виталий" / "AppData" / "YaPro Katya_3 Осмысление"
 (state / "models").mkdir(parents=True)
 shutil.copy(ROOT / "data" / f"{VOSK}.zip", state / "models" / f"{VOSK}.zip")
-os.environ["DEWIAR_KALDI_BASE"] = str(base / "ascii")
+os.environ["KATYA3_KALDI_BASE"] = str(base / "ascii")
 log = run_core(state, {})
-copy = base / "ascii" / "Dewiar" / "models" / VOSK
+copy = base / "ascii" / "YaPro Katya_3 Осмысление" / "models" / VOSK
 ok("слух готов" in log and (copy / ".complete").exists() and "Kaldi его не откроет" in log and "не загрузилась" not in log,
    f"ядро: модель имён — из ASCII-копии, слух готов: {[l for l in log.splitlines() if 'слух' in l or 'Kaldi' in l or 'Vosk' in l][:4]}")
-ok("Имена (мгновенно): лира" in log, "имена слышны (модель имён загружена)")
+ok("Имена (мгновенно): катя" in log, "имена слышны (модель имён загружена)")
 
 # испорченная копия, которую не починить: слух всё равно поднимается — без модели имён, кнопка работает
 base = tmp / "core2"
-state = base / "Пользователи" / "Виталий" / "AppData" / "Dewiar"
+state = base / "Пользователи" / "Виталий" / "AppData" / "YaPro Katya_3 Осмысление"
 (state / "models").mkdir(parents=True)
 shutil.copy(ROOT / "data" / f"{VOSK}.zip", state / "models" / f"{VOSK}.zip")
-bad = base / "ascii" / "Dewiar" / "models" / VOSK
+bad = base / "ascii" / "YaPro Katya_3 Осмысление" / "models" / VOSK
 bad.mkdir(parents=True); (bad / ".complete").write_text("ok")          # «готово», а внутри пусто — Kaldi не откроет
-os.environ["DEWIAR_KALDI_BASE"] = str(base / "ascii")
+os.environ["KATYA3_KALDI_BASE"] = str(base / "ascii")
 log = run_core(state, {})
 warn = [l for l in log.splitlines() if "не загрузилась" in l]
 ok(len(warn) == 2 and "слух готов" in log and "Traceback" not in log,

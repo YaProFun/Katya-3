@@ -5,7 +5,7 @@
 import json, os, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -57,8 +57,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1000)
         colors = shot_colors()
     ok(len(colors) == 2 and all(c > 40 for c in colors), f"фото пришло позже — портреты нарисованы без наведения мыши: разных цветов {colors}")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.locator("#ggrid").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/gallery-still.png")
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.locator("#ggrid").screenshot(path=os.environ["KATYA3_SHOTS"] + "/gallery-still.png")
     b.close()
 ok(not errs, f"без ошибок на странице: {errs[:3]}")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

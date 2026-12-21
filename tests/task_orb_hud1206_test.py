@@ -1,11 +1,11 @@
 """Орбита задачи в виджете (владелец 06.12: «если Пульт скрыт, а используется виджет без открытого редактора… показывать
-вместо аватарки, как на телефоне»). Идёт большая задача, Лира молчит, Пульт не на виду — в кружке виджета схема задачи
+вместо аватарки, как на телефоне»). Идёт большая задача, Катя молчит, Пульт не на виду — в кружке виджета схема задачи
 (ui/assets/taskorb.js), строка задачи под обликом прячется; открыт Пульт, заговорили, есть ответ — лицо; вопрос задачи
 («ждёт ответа») — строкой с кнопками, как раньше; задача кончилась — лицо."""
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,7 +17,7 @@ def ok(c, m):
 
 CORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
-  core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "lira", personas: [{ id: "lira", name: "Лира" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
+  core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "katya", personas: [{ id: "katya", name: "Катя" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
 TASK = {"id": "t1", "title": "Почистить Загрузки", "status": "running", "status_ru": "в работе", "steps": 4, "progress": [1, 3],
         "created": "2026-12-06T13:00:00", "updated": "2026-12-06T13:05:00",
         "todos": [{"text": "Найти одинаковые", "status": "done"}, {"text": "Сравнить содержимое", "status": "in_progress"}, {"text": "Спросить «удалять?»", "status": "pending"}]}
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.evaluate(f"core.emit('task', {{ task: {json.dumps(TASK, ensure_ascii=False)} }})"); pg.wait_for_timeout(1300)
     r = pg.evaluate(LOOK)
     ok(r["on"] and "2 из 3" in r["text"] and "Сравнить содержимое" in r["text"] and r["paused"], f"Пульт скрыт — орбита вместо лица: {r['text'][:80]!r}")
-    ok(r["run"] and r["line"] == "none", "строка задачи под обликом не дублирует кружок")
+    ok(r["run"] and r["line"] == "none", "строка задачи под обликом не дубКатюет кружок")
     os.environ.get("PULT_SHOTS") and pg.screenshot(path=os.environ["PULT_SHOTS"] + "/hud-task.png")
     pg.evaluate("padMark(true, 'pult')"); pg.wait_for_timeout(1200)
     r = pg.evaluate(LOOK)

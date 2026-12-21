@@ -7,8 +7,8 @@ import asyncio, json, os, re, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 
@@ -83,15 +83,15 @@ tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 dry = tmp / "launched.jsonl"
 (tmp / "cfg/settings.json").write_text(json.dumps({
     "persona": "eva", "ui": {"welcome": "done"},
-    "llm": {"active": "home", "profiles": {"home": {"name": "Dewiar Server", "kind": "ollama", "base_url": f"http://127.0.0.1:{LLM}/v1",
+    "llm": {"active": "home", "profiles": {"home": {"name": "YaPro Katya_3 Осмысление Server", "kind": "ollama", "base_url": f"http://127.0.0.1:{LLM}/v1",
                                                     "model": "chat", "disable_thinking": True}},
             "tools_modes": {f"http://127.0.0.1:{LLM}/v1|chat": "none"}},          # запомненный ошибочный итог проверки: «не умеет»
     "stt": {"engine": "vosk"}, "tts": {"engine": "espeak"},
     "audio": {"sounds": False, "follow_up_seconds": 0},
     "tools": {"enabled": {"run_command": True}, "confirm": {"run_command": False}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_DRY_TOOLS=str(dry), DEWIAR_WORKSPACE=str(tmp / "ws"),
-           DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_DRY_TOOLS=str(dry), KATYA3_WORKSPACE=str(tmp / "ws"),
+           KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio", "--debug"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 R = {}
@@ -158,7 +158,7 @@ finally:
 
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
 if os.environ.get("SHOWLOG"):
-    print("\n".join(l for l in log.splitlines() if "dewiar" in l and "DEBUG" not in l)[-6000:])
+    print("\n".join(l for l in log.splitlines() if "katya3" in l and "DEBUG" not in l)[-6000:])
 launched = dry.read_text(encoding="utf-8") if dry.exists() else ""
 st = json.loads((tmp / "cfg/settings.json").read_text(encoding="utf-8"))
 ans = lambda evs: next((e.get("text", "") for e in reversed(evs) if e["type"] == "answer" and e.get("done")), "")

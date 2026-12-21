@@ -5,7 +5,7 @@
 import json, os, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import when as W  # noqa: E402
 fails = []
@@ -43,7 +43,7 @@ ok(W.parse("напомни заплатить 14.40 за свет", now=NOW) is 
 node = shutil.which("node")
 if node:
     js = ("global.window=global;require(process.argv[1]);const C=JSON.parse(process.argv[2]);const n=new Date(2026,11,10,14,28);"
-          "console.log(JSON.stringify(C.map(t=>{const r=DewiarWhen.parse(t,n);"
+          "console.log(JSON.stringify(C.map(t=>{const r=Katya3When.parse(t,n);"
           "return r&&[r.at.getFullYear(),r.at.getMonth()+1,r.at.getDate(),r.at.getHours(),r.at.getMinutes(),r.text];})))")
     p = subprocess.run([node, "-e", js, str(ROOT / "android/assets/www/whenparse.js"), json.dumps([t for t, _, _ in C], ensure_ascii=False)],
                        capture_output=True, text=True, timeout=60)

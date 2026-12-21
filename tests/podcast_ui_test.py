@@ -1,5 +1,5 @@
 """«Подкасты» в студии (0.87): страница во всех видах тем (по умолчанию, светлая neusky, тёмная vision, фирменная тёмная brand, светлая snow) и в узком окне.
-- пункт «Подкасты» в «Лира делает сама», «?» раздела, значок на «Главной»;
+- пункт «Подкасты» в «Катя делает сама», «?» раздела, значок на «Главной»;
 - «Новый выпуск»: файлы (выбор — список с размером и «×»), ссылка из поля — строкой «страница/видео», длина, подача,
   ведущие (поменять ролями), цена до старта; «Сделать подкаст» отправляет файлы, длину, подачу, ведущих, язык, заставку;
 - ход работы — этапы по событиям ядра, полоса готовности, «Остановить»;
@@ -13,13 +13,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import numpy as np  # noqa: E402
 import podcast as PC  # noqa: E402
 
 FAILS = []
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 
 
 def ok(c, m):
@@ -50,7 +50,7 @@ for who, tx in texts:
     t += n / PC.OUT_RATE + 0.3
 mp3 = PC.encode(np.concatenate(out), tmp, "Невидимки")
 ok(mp3.suffix == ".mp3" and mp3.stat().st_size > 2000, f"MP3 для проигрывателя: {mp3.name}")
-HOSTS = [{"id": "lira", "name": "Лира", "color": "#9BD4FF"}, {"id": "patrik", "name": "Патрик", "color": "#FFB547"},
+HOSTS = [{"id": "katya", "name": "Катя", "color": "#9BD4FF"}, {"id": "katerina", "name": "Катерина", "color": "#FFB547"},
          {"id": "eva", "name": "Эва", "color": "#FF7AC6"}]
 EP = {"id": "a1b2c3d4e5", "title": "Невидимки: как открыли вирусы", "status": "done", "created": 1762850000, "done_at": 1762850300,
       "minutes": 5, "style": "simple", "duration": round(t, 1), "audio": mp3.name, "uri": mp3.as_uri(), "path": "Подкасты/x/Невидимки.mp3",
@@ -59,13 +59,13 @@ EP = {"id": "a1b2c3d4e5", "title": "Невидимки: как открыли в
 STOP = {"id": "f0f0f0f0f0", "title": "Как работает память", "status": "stopped", "created": 1762840000, "hosts": EP["hosts"], "lines": [], "minutes": 10, "style": "deep"}
 ITEMS = [{"id": EP["id"], "title": EP["title"], "status": "done", "created": EP["created"], "duration": EP["duration"], "audio": True},
          {"id": STOP["id"], "title": STOP["title"], "status": "stopped", "created": STOP["created"], "duration": 0, "audio": False}]
-EST = {"minutes": 10, "talers": 0.046, "rub": 3.7, "answers": 9, "voice": "голоса Dewiar", "wait": 4, "cloud": True, "long": False}
+EST = {"minutes": 10, "talers": 0.046, "rub": 3.7, "answers": 9, "voice": "голоса YaPro Katya_3 Осмысление", "wait": 4, "cloud": True, "long": False}
 
 CORE = """(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
   window.CALLS = []; window.D = DATA;
   core.call = async (c, a) => { window.CALLS.push([c, a]);
-    if (c === "podcast_list") return { items: D.items, state: D.state || null, hosts: D.hosts, pick: ["lira", "patrik"] };
+    if (c === "podcast_list") return { items: D.items, state: D.state || null, hosts: D.hosts, pick: ["katya", "katerina"] };
     if (c === "podcast_get") return a.id === D.ep.id ? D.ep : D.stop;
     if (c === "podcast_estimate") return D.est;
     if (c === "podcast_start") return { id: "c0c0c0c0c0", title: "Сны", minutes: a.minutes, hosts: {} };
@@ -98,9 +98,9 @@ with sync_playwright() as p:
         pg.wait_for_timeout(700)
         ok(pg.evaluate("CALLS.some(c => c[0] === 'podcast_list')"), "страница спрашивает список выпусков")
         main = pg.inner_text("#pd-main")
-        ok(EP["title"] in main and "Ведут Лира и Патрик" in main and "вирусы.pdf" in main, f"последний выпуск открыт ({skin or 'по умолчанию'})")
+        ok(EP["title"] in main and "Ведут Катя и Катерина" in main and "вирусы.pdf" in main, f"последний выпуск открыт ({skin or 'по умолчанию'})")
         ok(pg.locator("#pd-main .pd-bars i").count() == len(lines) and pg.locator("#pd-main .pd-bars i.r1").count() == 4,
-           "две дорожки: полоса на каждую реплику, у Патрика — свои")
+           "две дорожки: полоса на каждую реплику, у Катерины — свои")
         ok(pg.locator("#pd-main .pd-ln").count() == len(lines) and "Сверка с материалом поправила 1 место" in main, "текст выпуска и сверка")
         pg.wait_for_function("document.querySelector('#pd-main audio').readyState >= 1", timeout=8000)
         ok(abs(pg.evaluate("document.querySelector('#pd-main audio').duration") - t) < 0.6, "MP3 открылся в проигрывателе, длина верная")
@@ -127,7 +127,7 @@ with sync_playwright() as p:
             src = pg.inner_text("#pd-src")
             ok("лекция.pdf" in src and "глава.epub" in src and "youtu.be/abc123" in src and "видео" in src and "страница" in src,
                f"материал — списком: файлы с размером, ссылки: {src!r}")
-            ok("0,046 талера" in pg.inner_text("#pd-cost") and "через 4" in pg.inner_text("#pd-cost") and "голоса Dewiar" in pg.inner_text("#pd-cost"),
+            ok("0,046 талера" in pg.inner_text("#pd-cost") and "через 4" in pg.inner_text("#pd-cost") and "голоса YaPro Katya_3 Осмысление" in pg.inner_text("#pd-cost"),
                f"цена и время до старта: {pg.inner_text('#pd-cost')!r}")
             e = pg.evaluate("CALLS.filter(c => c[0] === 'podcast_estimate').pop()[1]")
             ok(e["urls"] == 2 and len(e["files"]) == 2 and e["files"][0]["size"] > 300_000, f"оценка знает о файлах и ссылках: {e}")
@@ -137,11 +137,11 @@ with sync_playwright() as p:
             pg.click('#pd-style [data-s="debate"]')
             ok("за" in pg.inner_text("#pd-hosts") and "против" in pg.inner_text("#pd-hosts"), "«Спор двух мнений» — ведущие «за» и «против»")
             pg.click("#pd-hosts .pd-swap")
-            ok(pg.eval_on_selector('#pd-hosts select[data-k="0"]', "s => s.value") == "patrik", "ведущих можно поменять ролями")
+            ok(pg.eval_on_selector('#pd-hosts select[data-k="0"]', "s => s.value") == "katerina", "ведущих можно поменять ролями")
             pg.click("#pd-go")
             pg.wait_for_timeout(700)
             st = pg.evaluate("CALLS.filter(c => c[0] === 'podcast_start').pop()[1]")
-            ok(st["minutes"] == 20 and st["style"] == "debate" and st["hosts"] == ["patrik", "lira"] and len(st["files"]) == 1
+            ok(st["minutes"] == 20 and st["style"] == "debate" and st["hosts"] == ["katerina", "katya"] and len(st["files"]) == 1
                and st["files"][0]["name"] == "глава.epub" and st["files"][0]["b64"].startswith("data:") and "youtu.be" in st["topic"] and st["intro"] is True,
                f"«Сделать подкаст» — всё, что выбрано: { {k: v for k, v in st.items() if k != 'files'} }")
             ok(pg.locator("#pd-main .pd-steps li").count() == 7 and pg.is_disabled("#pd-go"), "пошёл ход работы, кнопка занята")
@@ -171,7 +171,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(200)
             ok(pg.evaluate("CALLS.some(c => c[0] === 'podcast_send') && CALLS.some(c => c[0] === 'ws_export' && c[1].path.endsWith('.mp3'))"),
                "«На телефон» и «Скачать MP3»")
-            ok(pg.evaluate("typeof DEWIAR_HELP !== 'undefined' && !!DEWIAR_HELP.podcast"), "у раздела есть «?»")
+            ok(pg.evaluate("typeof KATYA3_HELP !== 'undefined' && !!KATYA3_HELP.podcast"), "у раздела есть «?»")
             # пустая страница и узкое окно
             pg.evaluate("D.items = []; PD.cur = ''; loadPodcasts()")
             pg.wait_for_timeout(400)

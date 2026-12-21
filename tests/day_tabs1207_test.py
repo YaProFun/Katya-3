@@ -7,7 +7,7 @@
 import os, re, shutil, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -52,5 +52,5 @@ with sync_playwright() as p:
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()
 src = (ROOT / "ui/studio/pay.js").read_text(encoding="utf-8")
-ok('class="sp-when"' in src and "DewiarSpend.sub(" in src, "студия: под названием периода — те же точные даты (DewiarSpend.sub)")
+ok('class="sp-when"' in src and "Katya3Spend.sub(" in src, "студия: под названием периода — те же точные даты (Katya3Spend.sub)")
 sys.exit(1 if fails else 0)

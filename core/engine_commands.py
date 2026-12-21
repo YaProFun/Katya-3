@@ -1,4 +1,4 @@
-"""Движок Dewiar: команды из интерфейса (студия, виджет, телефон).
+"""Движок YaPro Katya_3 Осмысление: команды из интерфейса (студия, виджет, телефон).
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 command(cmd, a) — единый разбор: bridge.py вызывает его по WebSocket в пуле потоков (одновременно может идти
 несколько команд); ответ уходит окну как данные, ValueError — как текст ошибки для человека. Имена команд
@@ -20,7 +20,7 @@ from commands_tasks import TasksCommands
 _KIDS_LOCKED = ("lnet_share", "lnet_invite", "lnet_pause", "lnode_join", "lnode_set", "lnode_leave", "lnode_check", "council_", "podcast_", "pbot_", "mailing_", "crm_", "sitechat_", "sites_", "account_", "backup_", "mode_set", "senior_", "notes_import", "watch_add", "homelan_set", "ideas_new", "homelan_pair", "homelan_forget", "home_forget", "cal_add", "cal_remove", "cloud_connect", "own_fallback", "cloud_forget", "cloud_model", "cloud_topup", "cloud_limits", "cloud_autopay", "cloud_company",
                 "config_", "const_", "gallery_add", "ha_connect", "ha_forget", "home_connect", "home_forget", "job_", "knowledge_add", "drive_remove", "drive_add_path",
                 "knowledge_remove", "knowledge_folder", "llm_", "mail_", "max_", "memory_forget", "memory_set", "money_",
-                "net_dewiar", "net_proxy", "net_reserve", "sshlink_", "obsidian_", "pay_", "persona_", "plugin", "prompter_", "quit",
+                "net_katya3", "net_proxy", "net_reserve", "sshlink_", "obsidian_", "pay_", "persona_", "plugin", "prompter_", "quit",
                 "security_set", "server_", "skill_", "soul_save", "soul_update", "soul_delete", "sync_set", "sync_e2e", "tg_", "tools",
                 "vault_", "ws_delete", "ws_set_path", "ws_move", "text_mode", "mm_folder", "radio_custom_add", "radio_custom_del",
                 "report_auto", "power_cancel", "fam_", "join_", "ref_use", "exam_traces_remove", "chat_clear", "chat_thread", "chat_export", "chat_regen", "chat_edit", "diary_", "update_install", "team_", "client", "device_", "pair_", "brains_pull", "morning_", "month_", "ocr_install")
@@ -32,7 +32,7 @@ def _kids_blocked(cmd, a):
         patch = (a or {}).get("patch") or {}
         return not all(k == "ui" or (k == "tts" and set(v or {}) <= {"text_only"}) for k, v in patch.items())
     if cmd == "lnet_info" and (a or {}).get("trust_new"):
-        return True                                    # «Доверять новому ключу» Сети Лиры — только взрослому
+        return True                                    # «Доверять новому ключу» Сети Кати — только взрослому
     return cmd.startswith(_KIDS_LOCKED)
 
 
@@ -217,7 +217,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
 
 
 
-    # «Морской бой» голосом (0.63; план «Идей Лиры»: «„Б пять!“ — Лира ставит выстрел сама и отвечает голосом»): пока игра
+    # «Морской бой» голосом (0.63; план «Идей Кати»: «„Б пять!“ — Катя ставит выстрел сама и отвечает голосом»): пока игра
     # открыта в «Досуге» (pad.js шлёт game_mark), короткая фраза с клеткой («бэ пять», «Д7», «стреляю в ка десять») или
     # словом игры («сдаюсь», «ещё партию») — не вопрос модели, а ход: событие game -> игра; итог она скажет через game_say.
     SEA_CELL_RX = re.compile(r"(?:^|[^а-я])(?:а|бэ?|бе|вэ?|ве|гэ?|ге|дэ?|де|е|жэ?|же|зэ?|зе|и|ка?|й)\s*-?\s*(?:10|[1-9]|один|одна|раз|два|две|три|"
@@ -255,7 +255,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
             if (self.s.get("features") or {}).get("games") is False:
                 self._say_quick("Игры сейчас выключены. Включить — в студии, раздел «Возможности» → «Досуг».", text)
             elif not ui:
-                self._say_quick("Игры открываются в окне Dewiar, а его сейчас нет на экране. Скажите «покажись» — и снова «давай поиграем».", text)
+                self._say_quick("Игры открываются в окне YaPro Katya_3 Осмысление, а его сейчас нет на экране. Скажите «покажись» — и снова «давай поиграем».", text)
             else:
                 game = play_game(text)
                 names = {"snake": "Змейку", "racer": "Гонку", "bricks": "Кирпичики", "plane": "Небесного пилота", "bip": "Бипа",
@@ -267,7 +267,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
                 self._say_quick(say, text)
         elif kind == "snip":                             # «вырежи кусок экрана» (идея №83) — окно выделения у интерфейса
             if not ui:
-                self._say_quick("Вырезать кусок экрана можно, когда Dewiar на экране. Скажите «покажись» — и ещё раз.", text)
+                self._say_quick("Вырезать кусок экрана можно, когда YaPro Katya_3 Осмысление на экране. Скажите «покажись» — и ещё раз.", text)
             else:
                 self.emit("window", do="snip")
                 self._say_quick("Выделите мышкой нужный кусок экрана.", text)
@@ -277,15 +277,15 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
             else:
                 self._say_quick("Открываю.", text, then=self._ui_launch)
         else:
-            where = "значок Dewiar в меню «Пуск»" if os.name == "nt" else "Dewiar в меню приложений"
-            log.info("⏻ «%s» — выхожу из Dewiar", redact(text))
+            where = "значок YaPro Katya_3 Осмысление в меню «Пуск»" if os.name == "nt" else "YaPro Katya_3 Осмысление в меню приложений"
+            log.info("⏻ «%s» — выхожу из YaPro Katya_3 Осмысление", redact(text))
             self._say_quick(f"Отключаюсь. Включить снова — {where}.", text, then=self._voice_quit)
         return True
 
     def _voice_quit(self):
         """«Отключись» сказано: интерфейс получает «window: quit» и завершает всё сам. Интерфейса нет или он не
         справился за 4 с — ядро завершается само (служба systemd с Restart=on-failure после обычного выхода не
-        поднимается; при следующем входе в систему или запуске Dewiar из меню — снова работает)."""
+        поднимается; при следующем входе в систему или запуске YaPro Katya_3 Осмысление из меню — снова работает)."""
         self.emit("window", do="quit")
         if self.on_quit:
             threading.Timer(0.3 if not self.bridge.clients else 4.0, self.on_quit).start()
@@ -304,7 +304,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
         threading.Thread(target=self._ui_launch, daemon=True).start()
 
     def _ui_launch(self):
-        """Открыть интерфейс (виджет) отдельным процессом -> True, если запущен. Linux: пускач /opt/dewiar/dewiar
+        """Открыть интерфейс (виджет) отдельным процессом -> True, если запущен. Linux: пускач /opt/katya3/katya3
         (он же донастроит службу), из исходников — ui/app.py. Служба systemd --user может не знать DISPLAY —
         тогда берём его из окружения пользовательского systemd (GNOME передаёт его туда при входе).
         Windows: интерфейс сам запускает ядро и следит за ним — отсюда не открываем."""
@@ -325,9 +325,9 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
         if not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):
             log.info("Окно не открыть: нет экрана (DISPLAY)")
             return False
-        launcher = root / "dewiar"
+        launcher = root / "katya3"
         cmd = ["/bin/sh", str(launcher)] if launcher.is_file() else [sys.executable, str(root / "ui" / "app.py")]
-        env.pop("DEWIAR_BOX", None)                  # окна сами уйдут в свою коробку с потолком памяти (ui/app.py)
+        env.pop("KATYA3_BOX", None)                  # окна сами уйдут в свою коробку с потолком памяти (ui/app.py)
         try:
             import memcap                           # и не в коробке ядра: перезапуск ядра не должен закрывать окна
             subprocess.Popen(memcap.scope_cmd(cmd), env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

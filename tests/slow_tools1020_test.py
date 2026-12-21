@@ -4,8 +4,8 @@
 Заглушка модели: с полем tools молчит дольше таймаута профиля (3 с), без него отвечает сразу."""
 import asyncio, http.server, json, os, socket, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -49,12 +49,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 base = f"http://127.0.0.1:{LLM}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "ui": {"welcome": "done", "intro": "done"}, "report": {"pulse": False},
     "llm": {"active": "o", "profiles": {"o": {"name": "Ollama", "kind": "openai", "base_url": base, "model": "m", "timeout": 3}},
             "tools_modes": {f"{base}|m": "native"}, "tools_probe_v": 2}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 import websockets  # noqa: E402

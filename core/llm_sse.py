@@ -46,7 +46,7 @@ class _Collector:
         self.usage = None                 # {"prompt": N, "cached": M | None} — если сервер посчитал (last_usage)
         self.llamacpp = False             # в ответе были timings — сервер llama.cpp (_llamacpp)
         self.out = None                   # токенов в ответе — если сервер посчитал (take_usage; задачи: t.data["quality"])
-        self.net = False                  # ответил узел «Сети Лиры» — вызовы из текста не разбираем, из поля — только безопасные
+        self.net = False                  # ответил узел «Сети Кати» — вызовы из текста не разбираем, из поля — только безопасные
         self.net_q = ""                   # сам вопрос человека (аргументы вызовов узла — только из него)
         self.net_enums = frozenset()
 
@@ -257,7 +257,7 @@ class _Collector:
         Нечитаемые аргументы — {"_raw": текст}; спасённые repair_json помечены "_truncated"."""
         tagged = self.tags.calls()
         if self.net and tagged:
-            log.warning("🌐 Сеть Лиры: узел прислал вызовы текстом (%s) — не выполняю", ", ".join(str(c.get("name")) for c in tagged)[:200])
+            log.warning("🌐 Сеть Кати: узел прислал вызовы текстом (%s) — не выполняю", ", ".join(str(c.get("name")) for c in tagged)[:200])
             tagged = []
         for i, c in enumerate(tagged):
             self.calls[1000 + i] = {"id": f"call_t{i}", "name": c["name"], "args": json.dumps(c["args"], ensure_ascii=False)}

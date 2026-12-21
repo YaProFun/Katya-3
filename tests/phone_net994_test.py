@@ -4,7 +4,7 @@
 не отменён."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -13,7 +13,7 @@ def ok(c, m):
     c or fails.append(m)
 
 
-j = (ROOT / "android/src/pro/dewiar/app/Net.java").read_text(encoding="utf-8")
+j = (ROOT / "android/src/pro/katya3/app/Net.java").read_text(encoding="utf-8")
 ok('m.contains("unexpected end of stream")' in j and 'c.setRequestProperty("Connection", "close")' in j, "обрыв без ответа — второй раз новым соединением")
 ok("attempt == 0 && !got && RUNNING.containsKey(id)" in j, "повтор — один, до начала ответа и не после отмены")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))

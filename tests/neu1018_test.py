@@ -1,12 +1,12 @@
-"""Светлый неоморфизм — облик без серости (отзыв 18.10: «в стиле "Небесный" … иконка Лиры в центре смотрится серо-грязно,
+"""Светлый неоморфизм — облик без серости (отзыв 18.10: «в стиле "Небесный" … иконка Кати в центре смотрится серо-грязно,
 быстрее всего не должно быть внутренней тени, может быть и обводки»). У «Жемчужного», «Небесного» и «Мятного» свой тон
 облика "neu": ни тени внутрь, ни белой рамки; за портретом — мягкий свет студии, края портрета растворяются в выпуклом
 диске, диск шире портрета (поле того же материала). «Нет связи» — не тёмная пелена, а уход в материал.
-Патрик — без чёрного квадрата (фон портрета прозрачный, как у Лиры: tools/live_face.py заливал фон «с макушки» и
-молча не красил). Тёмные волосы Патрику пробовали (18.10) — вышло хуже, остались светлые."""
+Катерина — без чёрного квадрата (фон портрета прозрачный, как у Кати: tools/live_face.py заливал фон «с макушки» и
+молча не красил). Тёмные волосы Катерине пробовали (18.10) — вышло хуже, остались светлые."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,9 +29,9 @@ ok("body.neu.light #orbwrap::before { width: 72%; height: 72%; }" in css and "bo
    "телефон и виджет: диск шире портрета")
 
 from PIL import Image  # noqa: E402
-pat = Image.open(ROOT / "ui/assets/live/patrik.webp")
+pat = Image.open(ROOT / "ui/assets/live/katerina.webp")
 ok(pat.mode == "RGBA" and pat.getpixel((5, 5))[3] == 0 and pat.getpixel((180, 180))[3] == 255,
-   f"Патрик: фон прозрачный, лицо на месте: {pat.mode}, {pat.getpixel((5, 5))}, {pat.getpixel((180, 180))}")
+   f"Катерина: фон прозрачный, лицо на месте: {pat.mode}, {pat.getpixel((5, 5))}, {pat.getpixel((180, 180))}")
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 tmp = Path(tempfile.mkdtemp()); www = tmp / "www"

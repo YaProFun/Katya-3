@@ -1,12 +1,12 @@
-"""Запрос встроенного плагина к облаку Dewiar — один на все плагины (1.1.53, №1377).
+"""Запрос встроенного плагина к облаку YaPro Katya_3 Осмысление — один на все плагины (1.1.53, №1377).
 
 Раньше у каждого плагина был свой: «Фото» и «Художник» — urllib, «Кафе» и «Запись» — httpx, и все шли по имени сайта.
 Ядро же дома ходит к сайту напрямую (core/net.py: «дома — напрямую»), потому что роутер не пускает изнутри по внешнему
 адресу. Итог (владелец 07.12): «Облако не ответило: Connection refused» в «Фото», хотя сервер картинок работает.
 
 Теперь путь один и тот же, что у ядра:
-  • DEWIAR_CLOUD_URL — адрес по имени (с учётом переезда сайта), DEWIAR_CLOUD_KEY — ключ (даёт core/mcp.py);
-  • DEWIAR_CLOUD_LAN — тот же сайт в домашней сети {"url", "base", "id", "first"} (net.home_of), если он известен.
+  • KATYA3_CLOUD_URL — адрес по имени (с учётом переезда сайта), KATYA3_CLOUD_KEY — ключ (даёт core/mcp.py);
+  • KATYA3_CLOUD_LAN — тот же сайт в домашней сети {"url", "base", "id", "first"} (net.home_of), если он известен.
 Дома (first) — сначала напрямую, иначе по имени; не соединилось — другой путь. Домашний адрес получает ключ только после
 проверки «это наш сайт» (подпись метки, как в net._lan_ok): чужой сервер по тому же 192.168.x.x ключа не увидит.
 Повтор — только если соединение не состоялось (запрос не ушёл): рисунок не закажется дважды.
@@ -35,12 +35,12 @@ class SiteError(ValueError):
 
 
 def ready():
-    return bool(os.environ.get("DEWIAR_CLOUD_URL") and os.environ.get("DEWIAR_CLOUD_KEY"))
+    return bool(os.environ.get("KATYA3_CLOUD_URL") and os.environ.get("KATYA3_CLOUD_KEY"))
 
 
 def _lan():
     try:
-        d = json.loads(os.environ.get("DEWIAR_CLOUD_LAN") or "{}")
+        d = json.loads(os.environ.get("KATYA3_CLOUD_LAN") or "{}")
     except ValueError:
         return {}
     return d if isinstance(d, dict) and d.get("url") and d.get("base") and d.get("id") else {}
@@ -66,7 +66,7 @@ def _home_ok(lan):
 
 def routes():
     """Адреса облака по порядку: [(адрес, домашний ли)]."""
-    url, lan = os.environ.get("DEWIAR_CLOUD_URL", ""), _lan()
+    url, lan = os.environ.get("KATYA3_CLOUD_URL", ""), _lan()
     out = [(url, False)] if url else []
     if lan and lan["url"] != url:
         home_first = time.time() < _home["ok_until"] or (lan.get("first") and _home["ok_until"] == 0 and time.time() >= _home["bad_until"])
@@ -82,10 +82,10 @@ def _where(url):
 
 def call(path, body=None, timeout=30):
     """Запрос к облаку от имени владельца -> dict. SiteError — словами (что ответил сайт или куда не достучались)."""
-    key = os.environ.get("DEWIAR_CLOUD_KEY", "")
+    key = os.environ.get("KATYA3_CLOUD_KEY", "")
     rs = routes()
     if not (rs and key):
-        raise SiteError("облако Dewiar не подключено — студия → «Мозг» → «Облако Dewiar»")
+        raise SiteError("Legasy Brain 🧠 не подключено — студия → «Мозг» → «Legasy Brain 🧠»")
     tried = []
     for url, home in rs:
         if home and not _home_ok(_lan()):
@@ -108,4 +108,4 @@ def call(path, body=None, timeout=30):
                 _home.update(ok_until=0.0, bad_until=time.time() + 60)
         except (OSError, ValueError) as e:              # ушёл, но ответ не дошёл — не повторяем (не заказать дважды)
             raise SiteError(f"облако не ответило вовремя ({_where(url)}): {e}") from e
-    raise SiteError("нет связи с облаком Dewiar (" + "; ".join(tried or ["домашний адрес не подтвердился"]) + ")")
+    raise SiteError("нет связи с облаком YaPro Katya_3 Осмысление (" + "; ".join(tried or ["домашний адрес не подтвердился"]) + ")")

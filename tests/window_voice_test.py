@@ -1,13 +1,13 @@
-"""Окно голосом: «спрячься» — виджет в трей, «покажись» — обратно, «отключись» — выйти из Dewiar совсем.
+"""Окно голосом: «спрячься» — виджет в трей, «покажись» — обратно, «отключись» — выйти из YaPro Katya_3 Осмысление совсем.
 Живое ядро и настоящая страница виджета (ui/hud.html) в Chromium; окнами вместо ui/app.py управляет поддельный
 pywebview.api — проверяем, что страница зовёт to_tray / from_tray / quit_all, а ядро после «отключись» завершается
 и само, если интерфейс не справился. Плюс разбор фраз (window_phrase) и «имя услышано, а окна нет» (_ui_wake)."""
 import json, os, socket, subprocess, sys, tempfile, time, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -29,8 +29,8 @@ cases = {"Спрячься.": "tray", "ну спрячься, пожалуйст
          "Отключись": "quit", "отключись совсем": "quit", "закрой программу": "quit", "выключись, пожалуйста": "quit",
          "выключи компьютер": None, "выключи звук": None, "спрячь файл в папку": None, "спрячься от дождя": None,
          "покажи погоду": None, "расскажи, как спрятаться от жары": None,
-         # с именем впереди (отчёт 06.10: «Лира, спрячься» ушло модели — она долго рассказывала про трей и осталась на экране)
-         "Лира, спрячься": "tray", "Агент, покажись": "show", "Джарвис отключись": "quit", "не спрячься": None, "Лира, спрячь файл": None}
+         # с именем впереди (отчёт 06.10: «Катя, спрячься» ушло модели — она долго рассказывала про трей и осталась на экране)
+         "Катя, спрячься": "tray", "Агент, покажись": "show", "Джарвис отключись": "quit", "не спрячься": None, "Катя, спрячь файл": None}
 bad = {t: (window_phrase(t), want) for t, want in cases.items() if window_phrase(t) != want}
 ok(not bad, f"фразы разобраны верно ({len(cases)}): {bad or 'все'}")
 
@@ -52,11 +52,11 @@ tmp = Path(tempfile.mkdtemp())
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "dewiar", "audio": {"sounds": False}, "ui": {"welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya3", "audio": {"sounds": False}, "ui": {"welcome": "done"},
                                                "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -102,6 +102,6 @@ finally:
         core.terminate()
     mock.terminate()
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
-ok("Отключаюсь" in log or "выхожу из Dewiar" in log, "в журнале — почему ядро вышло")
+ok("Отключаюсь" in log or "выхожу из YaPro Katya_3 Осмысление" in log, "в журнале — почему ядро вышло")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Подписать «где сейчас Лира» (core/where.py) ключом подписи Android и записать where.txt в корень репозитория.
+"""Подписать «где сейчас Катя» (core/where.py) ключом подписи Android и записать where.txt в корень репозитория.
 
-    python3 tools/where_sign.py dewiar.pro              # текущий адрес (файл лежит всегда — программы проверяют его раз в сутки)
+    python3 tools/where_sign.py katya3.local              # текущий адрес (файл лежит всегда — программы проверяют его раз в сутки)
     python3 tools/where_sign.py new-domain.com          # переезд: новый адрес; затем выпуск открытой копии (public_export)
 
-Ключ — /home/claude/dewiar-keys/dewiar-release.jks (или DEWIAR_KEYSTORE), пароль — файл рядом (….jks.pass) или
-DEWIAR_KEYPASS; пароль не печатается. Закрытый ключ на диск не пишется: keytool отдаёт PKCS12 во временную папку с
+Ключ — /home/claude/katya3-keys/katya3-release.jks (или KATYA3_KEYSTORE), пароль — файл рядом (….jks.pass) или
+KATYA3_KEYPASS; пароль не печатается. Закрытый ключ на диск не пишется: keytool отдаёт PKCS12 во временную папку с
 правами 700, файл читается и сразу удаляется. После подписи файл проверяется тем же разбором, что в программе."""
 import base64
 import datetime
@@ -22,15 +22,15 @@ import where  # noqa: E402
 
 def private_key():
     from cryptography.hazmat.primitives.serialization import pkcs12
-    ks = Path(os.environ.get("DEWIAR_KEYSTORE") or "/home/claude/dewiar-keys/dewiar-release.jks")
-    pw = os.environ.get("DEWIAR_KEYPASS") or (Path(str(ks) + ".pass").read_text(encoding="utf-8").strip() if Path(str(ks) + ".pass").is_file() else "")
+    ks = Path(os.environ.get("KATYA3_KEYSTORE") or "/home/claude/katya3-keys/katya3-release.jks")
+    pw = os.environ.get("KATYA3_KEYPASS") or (Path(str(ks) + ".pass").read_text(encoding="utf-8").strip() if Path(str(ks) + ".pass").is_file() else "")
     if not ks.is_file() or not pw:
         sys.exit(f"нет ключа подписи или пароля ({ks}) — см. CLAUDE.md, «Ключ подписи Android»")
     with tempfile.TemporaryDirectory() as td:
         os.chmod(td, 0o700)
         p12 = Path(td) / "k.p12"
         r = subprocess.run(["keytool", "-importkeystore", "-noprompt", "-srckeystore", str(ks), "-srcstoretype", "JKS",
-                            "-destkeystore", str(p12), "-deststoretype", "PKCS12", "-srcalias", "dewiar",
+                            "-destkeystore", str(p12), "-deststoretype", "PKCS12", "-srcalias", "katya3",
                             "-srcstorepass:env", "DWK", "-deststorepass:env", "DWK", "-srckeypass:env", "DWK", "-destkeypass:env", "DWK"],
                            env=dict(os.environ, DWK=pw), capture_output=True, text=True)
         if r.returncode:

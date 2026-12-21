@@ -7,7 +7,7 @@
 import os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -99,12 +99,12 @@ with sync_playwright() as p:
     ok(not pg.evaluate("(() => { const a = D.ttsReady, b = D.ttsReadyLang; D.ttsReady = () => false; D.ttsReadyLang = (l) => l === 'en'; const r = ttsOk(); D.ttsReady = a; D.ttsReadyLang = b; return r; })()"),
        "по-русски без русского голоса — голоса нет, как раньше")
     b.close()
-sp = (ROOT / "android/src/pro/dewiar/app/Speech.java").read_text(encoding="utf-8")
+sp = (ROOT / "android/src/pro/katya3/app/Speech.java").read_text(encoding="utf-8")
 ok('"en".equals(lang1) ? "en-US" : "ru-RU"' in sp and "EXTRA_LANGUAGE, main" in sp and "EXTRA_LANGUAGE_PREFERENCE, main" in sp,
    "Speech.java: язык распознавания — язык приложения")
-tj = (ROOT / "android/src/pro/dewiar/app/Tts.java").read_text(encoding="utf-8")
+tj = (ROOT / "android/src/pro/katya3/app/Tts.java").read_text(encoding="utf-8")
 ok("readyEn = tts.isLanguageAvailable(Locale.US)" in tj and "!(ready || readyEn)" in tj, "Tts.java: английский голос — и без русского")
-ok("sttLang1(String l)" in (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8"), "мост: sttLang1")
+ok("sttLang1(String l)" in (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8"), "мост: sttLang1")
 ok('dwLang() === "en" ? "en-US" : "ru-RU"' in (ROOT / "android/web/webbridge.js").read_text(encoding="utf-8"), "веб-версия: браузер слушает по-английски")
 print("ИТОГ:", "всё прошло" if not fails else f"{len(fails)} ошибок")
 sys.exit(1 if fails else 0)

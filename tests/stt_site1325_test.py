@@ -1,11 +1,11 @@
-"""№1325 (05.12, Ubuntu, 1.1.40): «Лира перестала отвечать на вопросы, хотя короткий бип перед ответом есть». В «Слухе»
+"""№1325 (05.12, Ubuntu, 1.1.40): «Катя перестала отвечать на вопросы, хотя короткий бип перед ответом есть». В «Слухе»
 — адрес https://console.groq.com/ (сайт-кабинет Groq, а не API): на каждую фразу 500, запасной Vosk на тихом микрофоне
-давал «—». И подсказка советовала «sudo journalctl -u dewiar-speech» — как будто это свой сервер. Теперь адрес сайта
+давал «—». И подсказка советовала «sudo journalctl -u katya3-speech» — как будто это свой сервер. Теперь адрес сайта
 известного сервиса сам становится адресом его API (в «Слухе», «Голосе» и «Мозге»), а у чужого сервиса подсказка — про
 адрес API, без «службы на сервере»."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -22,7 +22,7 @@ for u, want in [("https://console.groq.com/", "https://api.groq.com/openai/v1"),
                 ("https://openrouter.ai", "https://openrouter.ai/api/v1"), ("https://openrouter.ai/api/v1/", "https://openrouter.ai/api/v1"),
                 ("https://platform.openai.com/", "https://api.openai.com/v1"), ("https://platform.deepseek.com", "https://api.deepseek.com/v1"),
                 ("http://192.168.1.5:8000/v1", "http://192.168.1.5:8000/v1"), ("https://api.numes.ai/v1", "https://api.numes.ai/v1"),
-                ("https://dewiar.pro/dwrapp/v1", "https://dewiar.pro/dwrapp/v1")]:
+                ("https://katya3.local/dwrapp/v1", "https://katya3.local/dwrapp/v1")]:
     ok(api_base(u) == want, f"{u} -> {api_base(u)}")
 ok(_base({"base_url": "https://console.groq.com/"}) == "https://api.groq.com/openai/v1", "«Мозг»: адрес сайта Groq -> API")
 try:
@@ -52,9 +52,9 @@ class E(Exception):
 
 
 t = stt.stt_error_text(stt.RemoteSTT({"base_url": "https://console.groq.com/"}), E(500), spare=object())
-ok("journalctl" not in t and "install-server" not in t and "адрес API" in t, "чужой сервис ответил 500 — без «службы dewiar-speech», про адрес API: " + t[:110])
+ok("journalctl" not in t and "install-server" not in t and "адрес API" in t, "чужой сервис ответил 500 — без «службы katya3-speech», про адрес API: " + t[:110])
 t = stt.stt_error_text(stt.RemoteSTT({"base_url": "http://192.168.1.46:9000/v1"}), E(500), spare=object())
-ok("journalctl -u dewiar-speech" in t, "свой сервер в домашней сети — совет про службу остаётся")
+ok("journalctl -u katya3-speech" in t, "свой сервер в домашней сети — совет про службу остаётся")
 ok("api_base(c[\"base_url\"])" in (ROOT / "core/tts.py").read_text(encoding="utf-8"), "«Голос» (удалённый) — тоже через api_base")
 if fails:
     sys.exit(1)

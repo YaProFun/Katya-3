@@ -1,15 +1,15 @@
-/* Студия → «Работа» → «Сайты» (03.11, владелец: «Лира должна научиться делать сайты… переделать сайт в любой момент —
-   от структуры до дизайна — одной командой; публикация на dewiar.pro; посещаемость и аналитика — красивые»).
-   Список: «Расскажите о своём деле» (Лира делает сайт по описанию), мои сайты карточками с живым превью, шаблоны (05.11: 20; число — из ядра).
+/* Студия → «Работа» → «Сайты» (03.11, владелец: «Катя должна научиться делать сайты… переделать сайт в любой момент —
+   от структуры до дизайна — одной командой; публикация на katya3.pro; посещаемость и аналитика — красивые»).
+   Список: «Расскажите о своём деле» (Катя делает сайт по описанию), мои сайты карточками с живым превью, шаблоны (05.11: 20; число — из ядра).
    Редактор: слева — разделы (перетаскивание, вариант вёрстки, фон, поля и карточки), оформление (палитры, шрифтовые
    пары, углы, шапка), шапка (логотип, знак, меню), контакты и описание для поисковиков; справа — живой предпросмотр
-   (компьютер/телефон; щелчок по разделу открывает его настройку) и «Сказать Лире». «Верни как было», «История»,
-   «Опубликовать» (имя.dewiar.pro, проверка занятости, QR). Вкладки: «Аналитика» (посещения по дням, откуда, страницы,
-   устройства, заявки), «Заявки» (в «Клиентах»), «Продвижение» (проверка и «Попросить Лиру исправить»).
+   (компьютер/телефон; щелчок по разделу открывает его настройку) и «Сказать Кате». «Верни как было», «История»,
+   «Опубликовать» (имя.katya3.pro, проверка занятости, QR). Вкладки: «Аналитика» (посещения по дням, откуда, страницы,
+   устройства, заявки), «Заявки» (в «Клиентах»), «Продвижение» (проверка и «Попросить Катю исправить»).
    Ядро — sites.py: sites_list, sites_meta, sites_get, sites_render, sites_template, sites_create, sites_apply, sites_say,
    sites_undo, sites_restore, sites_image, sites_open, sites_check, sites_suggest, sites_publish, sites_unpublish,
    sites_stats, sites_audit, sites_leads, sites_logos, sites_delete; событие «sites».
-   05.11 (владелец: «как на наш созданный сайт вставить виджет Лиры?»): строка «Чат Лиры на сайте: включён/выключен» в списке
+   05.11 (владелец: «как на наш созданный сайт вставить виджет Кати?»): строка «Чат Кати на сайте: включён/выключен» в списке
    и в редакторе (sites_chat {id, on}) — «Включить» включает «Чат для сайта» (знания — с этого сайта, если их ещё нет); кнопка
    чата ставится сервером на все опубликованные сайты аккаунта, а в предпросмотре видно, где она появится. */
 /* №1116 (26.11, macOS): окно правки статьи открывалось под боковым меню — левый край текста не читался. Окна «Сайтов»
@@ -59,7 +59,7 @@ function stShowList() {
   $$("#st-mine .st-card").forEach(b => b.onclick = () => stOpen(b.dataset.id));
   $$("#st-mine .st-del").forEach(b => b.onclick = () => stDeleteSite(SITES.items.find(x => x.id === b.dataset.id)));
   const nt = (SITES.meta.templates || []).length;
-  $("#st-tpln").textContent = `${nt} ${stPlural(nt, "готовый сайт", "готовых сайта", "готовых сайтов")} — у каждого свой характер. Тексты Лира заменит вашими.`;
+  $("#st-tpln").textContent = `${nt} ${stPlural(nt, "готовый сайт", "готовых сайта", "готовых сайтов")} — у каждого свой характер. Тексты Катя заменит вашими.`;
   $("#st-tpls").innerHTML = (SITES.meta.templates || []).map(t => `<button type="button" class="st-tpl${t.style === "avangard" ? " st-av" : ""}" data-t="${t.id}"><span class="st-thumb"><iframe tabindex="-1" aria-hidden="true" sandbox="" referrerpolicy="no-referrer" loading="lazy"></iframe></span>
     <span class="st-cb"><b>${stE(t.title)}</b><small>${stE(t.sub)}</small></span>${t.style === "avangard" ? `<em class="st-new">${stE(window.t("sites.style.new"))}</em>` : ""}</button>`).join("");
   $$("#st-tpls .st-tpl").forEach(b => b.onclick = () => stFromTemplate(b.dataset.t));
@@ -71,7 +71,7 @@ function stPlural(n, one, few, many) { const a = n % 10, b = n % 100; return a =
 function stStateChip(p) {
   if (!p || !p.name) return `<span class="st-chip">Черновик</span>`;
   if (p.status === "blocked") return `<span class="st-chip bad">Заблокирован</span>`;
-  return `<span class="st-chip live"><i></i>${stE(p.name)}.dewiar.pro</span>`;
+  return `<span class="st-chip live"><i></i>${stE(p.name)}.katya3.pro</span>`;
 }
 
 /* превью карточек: страница 1280 px, уменьшенная до ширины карточки; по одной, чтобы список открывался сразу */
@@ -88,12 +88,12 @@ window.addEventListener("resize", () => { $$("#p-sites .st-card, #p-sites .st-tp
 
 async function stCreate(a, btn) {
   const was = btn ? btn.textContent : "";
-  if (btn) { btn.disabled = true; btn.textContent = a.describe ? "Лира делает сайт…" : "Создаю…"; }
+  if (btn) { btn.disabled = true; btn.textContent = a.describe ? "Катя делает сайт…" : "Создаю…"; }
   try {
     const r = await core.call("sites_create", a);
     SITES.items = (await core.call("sites_list")).items || [];
     stOpen(r.site.id, false, r);
-    toast(a.describe ? "Сайт готов — меняйте что угодно фразой внизу" : "Готово — замените тексты своими или скажите Лире", 3500);
+    toast(a.describe ? "Сайт готов — меняйте что угодно фразой внизу" : "Готово — замените тексты своими или скажите Кате", 3500);
   } catch (e) { toast(e.message, 5000); }
   if (btn) { btn.disabled = false; btn.textContent = was; }
 }
@@ -117,12 +117,12 @@ function stBar() {
   const s = SITES.cur, p = s.published || {};
   if (document.activeElement !== $("#st-name")) $("#st-name").value = s.name || "";
   const nr = p.name && (p.reach || {}).ok === false;          // №549: опубликован, но адрес ещё не открывается
-  $("#st-state").outerHTML = `<span class="st-chip${p.status === "blocked" ? " bad" : nr ? " wait" : p.name ? " live" : ""}" id="st-state"${nr ? ` title="${stE(stReachSay(p.url))}"` : ""}>${p.status === "blocked" ? "Заблокирован" : p.name ? `<i></i><a href="${stE(p.url)}" data-ext="1">${stE(p.name)}.dewiar.pro</a>${nr ? " · проверяю адрес" : ""}` : "Черновик"}</span>`;
+  $("#st-state").outerHTML = `<span class="st-chip${p.status === "blocked" ? " bad" : nr ? " wait" : p.name ? " live" : ""}" id="st-state"${nr ? ` title="${stE(stReachSay(p.url))}"` : ""}>${p.status === "blocked" ? "Заблокирован" : p.name ? `<i></i><a href="${stE(p.url)}" data-ext="1">${stE(p.name)}.katya3.pro</a>${nr ? " · проверяю адрес" : ""}` : "Черновик"}</span>`;
   const sa = $("#st-state a[data-ext]"); if (sa) sa.onclick = (e) => { e.preventDefault(); nr ? stRecheck(sa, null) : openExt(p.url); };
   $("#st-pub").textContent = p.name ? "Обновить на сайте" : "Опубликовать";
   $("#st-pub").disabled = p.status === "blocked";
   $("#st-ban").hidden = p.status !== "blocked";
-  $("#st-ban").innerHTML = p.status === "blocked" ? `<b>Сайт заблокирован администратором Dewiar</b><span>Причина: ${stE(p.reason || "нарушение правил")}. Посетители видят «Сайт заблокирован». Если это ошибка — напишите в поддержку («Сообщить о проблеме»).</span>` : "";
+  $("#st-ban").innerHTML = p.status === "blocked" ? `<b>Сайт заблокирован администратором YaPro Katya_3 Осмысление</b><span>Причина: ${stE(p.reason || "нарушение правил")}. Посетители видят «Сайт заблокирован». Если это ошибка — напишите в поддержку («Сообщить о проблеме»).</span>` : "";
   $("#st-undo").disabled = (SITES.hist || []).length < 2;
 }
 
@@ -176,7 +176,7 @@ window.addEventListener("message", (e) => {
   if (d.dwsite === "ready") f.contentWindow.postMessage({ dwsite: "scrollTo", y: SITES.scroll, sel: SITES.sel }, "*");
   else if (d.dwsite === "scroll") SITES.scroll = d.y || 0;
   else if (d.dwsite === "pick") { SITES.sel = d.id; SITES.open = d.id; stSeg("blocks"); stBlocksList(); const row = $(`#st-blocks [data-uid="${d.id}"]`); if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-  else if (d.dwsite === "chat") toast(`Так кнопка чата выглядит на опубликованном сайте: посетитель спросит — ${(SITES.chat || {}).name || "Лира"} ответит, оставленный контакт придёт в «Клиенты». Настроить — «Чат для сайта».`, 6000);
+  else if (d.dwsite === "chat") toast(`Так кнопка чата выглядит на опубликованном сайте: посетитель спросит — ${(SITES.chat || {}).name || "Катя"} ответит, оставленный контакт придёт в «Клиенты». Настроить — «Чат для сайта».`, 6000);
   else if (d.dwsite === "page") {
     const dk = SITES.meta.legal ? Object.keys(SITES.meta.legal.docs).find(k => stDocSlug(k) === d.slug) : "";
     if (dk) { SITES.doc = dk; SITES.scroll = 0; stPreview(); return; }
@@ -435,26 +435,26 @@ function stInfo() {
   $$("#st-info [data-c]").forEach(el => el.oninput = () => stLater("c" + el.dataset.c, () => [{ op: "contacts", [el.dataset.c]: el.value }], "Контакты"));
   $("#st-sname").oninput = (e) => stLater("sname", () => [{ op: "site", name: e.target.value }], "Название сайта");
   $("#st-desc2").oninput = (e) => { dn(); stLater("desc", () => [{ op: "site", description: e.target.value }], "Описание для поисковиков"); };
-  // 15.11 (люди: «можно ли сайты из Лиры ставить на свой сервер под свой домен?»)
+  // 15.11 (люди: «можно ли сайты из Кати ставить на свой сервер под свой домен?»)
   $("#st-zip").onclick = () => core.call("sites_zip", { id: SITES.sid }).then(r => toast(`Архив «${r.name}» — в «Загрузках». Внутри — как поставить.`, 6000)).catch(e => toast(e.message, 5000));
   if ($("#st-unpub")) $("#st-unpub").onclick = stUnpublish;
 }
 async function stUnpublish() {
   const p = SITES.cur.published || {};
-  if (!await ask(`Снять сайт с ${p.name}.dewiar.pro? Адрес перестанет открываться, его сможет занять другой человек. Сам сайт останется здесь.`, { ok: "Снять" })) return;
+  if (!await ask(`Снять сайт с ${p.name}.katya3.pro? Адрес перестанет открываться, его сможет занять другой человек. Сам сайт останется здесь.`, { ok: "Снять" })) return;
     try { const r = await core.call("sites_unpublish", { id: SITES.sid }); SITES.cur = r.site; SITES.hist = r.history; stBar(); stInfo(); toast("Сайт снят с публикации"); } catch (e) { toast(e.message, 4000); }
 }
 async function stDeleteSite(site) {                 // site — карточка из «Мои сайты»; без него — открытый в редакторе
   const s = site || SITES.cur; if (!s) return;
   const p = s.published || {};
-  if (!await ask(`Удалить сайт «${s.name}» совсем${p.name ? " (и снять с dewiar.pro)" : ""}? Это не отменить.`, { ok: "Удалить" })) return;
+  if (!await ask(`Удалить сайт «${s.name}» совсем${p.name ? " (и снять с katya3.pro)" : ""}? Это не отменить.`, { ok: "Удалить" })) return;
   try { await core.call("sites_delete", { id: s.id || SITES.sid }); SITES.sid = ""; toast("Сайт удалён"); loadSites(); } catch (e) { toast(e.message, 4000); }
 }
 
 /* ---------- «Подвал и документы» (0.87) ----------
    Люди просят подвал с офертой, политикой обработки ПД, ИНН/ОГРН и адресом. Реквизиты — внизу каждой страницы (пустые не
    показываются); документ — ссылкой или своим текстом (тогда у сайта своя страница /privacy и т. п. в стиле сайта);
-   «Составить черновик по моим данным» — Лира пишет политику или согласие (sites_legal_draft), с пометкой «проверьте с
+   «Составить черновик по моим данным» — Катя пишет политику или согласие (sites_legal_draft), с пометкой «проверьте с
    юристом» до первой правки. Задана политика — в форме заявки галочка согласия (152-ФЗ). */
 const ST_DOCI = '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>';
 function stDocSlug(k) {
@@ -477,7 +477,7 @@ function stLegal() {
       return `<div class="st-doc${mode ? " on" : ""}" data-k="${k}"><div class="st-dh2"><span class="st-di" aria-hidden="true">${stI(ST_DOCI)}</span><b>${stE(m.title)}</b></div>
       <div class="st-seg sm st-dm" role="radiogroup" aria-label="${stE(m.title)}">${[["", "Нет"], ["link", "Ссылка"], ["text", "Свой текст"]].map(([v, t]) => `<button type="button" role="radio" data-m="${v}" aria-checked="${mode === v}" class="${mode === v ? "on" : ""}">${t}</button>`).join("")}</div>
       ${mode === "link" ? `<label class="st-f"><span>Адрес документа</span><input data-du="${k}" value="${stE(d.url || "")}" maxlength="500" placeholder="https://…" inputmode="url"></label>` : ""}
-      ${mode === "text" ? `${d.draft ? `<p class="st-docw">Черновик Лиры — проверьте его с юристом. Поправите текст — пометка уйдёт.</p>` : ""}
+      ${mode === "text" ? `${d.draft ? `<p class="st-docw">Черновик Кати — проверьте его с юристом. Поправите текст — пометка уйдёт.</p>` : ""}
         <label class="st-f"><span>Текст <small>«## Заголовок» — раздел, «- …» — пункт списка</small></span><textarea data-dt="${k}" rows="7" maxlength="${M.text_max}" placeholder="Вставьте текст документа">${stE(d.text || "")}</textarea></label>
         <div class="st-dact">${(d.text || "").trim() ? `<button type="button" class="btn small" data-pv="${k}">Посмотреть страницу</button><span class="hint">/${stE(stDocSlug(k))}</span>` : ""}</div>` : ""}
       ${(k === "privacy" || k === "consent") && mode !== "link" ? `<button type="button" class="btn small st-draft" data-dr="${k}">${stI('<path d="M12 3c.9 5 4 8.1 9 9-5 .9-8.1 4-9 9-.9-5-4-8.1-9-9 5-.9 8.1-4 9-9z"/>')}${(d.text || "").trim() ? "Составить заново" : "Составить черновик по моим данным"}</button>` : ""}
@@ -510,8 +510,8 @@ function stLegal() {
 }
 async function stDraft(k, btn) {
   const d = ((SITES.cur.legal || {}).docs || {})[k] || {};
-  if ((d.text || "").trim() && !await ask("Лира напишет документ заново по вашим реквизитам — нынешний текст заменится (вернуть можно из «Истории»).", { ok: "Составить" })) return;
-  const was = btn.innerHTML; btn.disabled = true; btn.classList.add("busy"); btn.lastChild.textContent = "Лира пишет…";
+  if ((d.text || "").trim() && !await ask("Катя напишет документ заново по вашим реквизитам — нынешний текст заменится (вернуть можно из «Истории»).", { ok: "Составить" })) return;
+  const was = btn.innerHTML; btn.disabled = true; btn.classList.add("busy"); btn.lastChild.textContent = "Катя пишет…";
   try {
     const r = await core.call("sites_legal_draft", { id: SITES.sid, doc: k });
     SITES.cur = r.site; SITES.hist = r.history || []; SITES.doc = k; SITES.scroll = 0;
@@ -523,7 +523,7 @@ async function stDraft(k, btn) {
   }
 }
 
-/* ---------- «Чат Лиры на сайте» ----------
+/* ---------- «Чат Кати на сайте» ----------
    Кнопку чата на опубликованные сайты ставит сервер (sites.php: sites_widget), когда у аккаунта включён «Чат для сайта».
    Здесь — честное состояние (sites_chat) и «Включить» без похода на другую страницу; настроить — «Чат для сайта». */
 const ST_CHATI = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>';
@@ -531,7 +531,7 @@ async function stChatLoad() {
   try { SITES.chat = await core.call("sites_chat", {}); } catch (e) { SITES.chat = null; }
   stChatShow();
 }
-function stChatTitle(c) { return c.name === "Лира" ? "Чат Лиры на сайте" : "Чат на сайте"; }
+function stChatTitle(c) { return c.name === "Катя" ? "Чат Кати на сайте" : "Чат на сайте"; }
 function stChatShow() {
   const c = SITES.chat, box = $("#st-chat"), chip = $("#st-chatc");
   const ok = !!(c && c.available);
@@ -561,8 +561,8 @@ function stChatShow() {
 function stChatPage() { const n = $('nav button[data-p="sitechat"]'); if (n) { n.hidden = false; n.click(); } }
 async function stChatOn(btn) {
   const c = SITES.chat || {};
-  if (!c.signed) { toast("Для чата нужен вход аккаунтом dewiar.pro или ключ Dewiar — с него платится за ответы. Открываю «Консультанта по ссылке».", 6000); stChatPage(); return; }
-  if (!await ask(`Включить чат на сайте? На всех ваших опубликованных сайтах появится круглая кнопка: ${c.name} ответит посетителям${c.knows ? " по знаниям «Консультанта по ссылке»" : SITES.sid ? " — услуги, цены и контакты возьму с этого сайта" : ""}, оставленные контакты придут в «Клиенты». Ответы оплачиваются с вашего счёта Dewiar, дневные пределы — в «Чате для сайта».`, { ok: "Включить" })) return;
+  if (!c.signed) { toast("Для чата нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — с него платится за ответы. Открываю «Консультанта по ссылке».", 6000); stChatPage(); return; }
+  if (!await ask(`Включить чат на сайте? На всех ваших опубликованных сайтах появится круглая кнопка: ${c.name} ответит посетителям${c.knows ? " по знаниям «Консультанта по ссылке»" : SITES.sid ? " — услуги, цены и контакты возьму с этого сайта" : ""}, оставленные контакты придут в «Клиенты». Ответы оплачиваются с вашего счёта YaPro Katya_3 Осмысление, дневные пределы — в «Чате для сайта».`, { ok: "Включить" })) return;
   const was = btn.innerHTML; btn.disabled = true; btn.textContent = "Включаю…";
   try {
     SITES.chat = await core.call("sites_chat", { id: SITES.sid || "", on: true });
@@ -583,7 +583,7 @@ function stChatPv(html) {
   return html.includes("</body>") ? html.replace("</body>", pv + "</body>") : html + pv;
 }
 
-/* ---------- «Сказать Лире», история, открыть ---------- */
+/* ---------- «Сказать Кате», история, открыть ---------- */
 async function stSay(text) {
   const b = $("#st-sayb"), inp = $("#st-sayt");
   if (!text) { inp.focus(); return; }
@@ -610,9 +610,9 @@ function stHistory() {
 }
 
 /* ---------- публикация ---------- */
-/* №549 (04.11): «Опубликовать» открывал пустую страницу, а адрес имя.dewiar.pro не открывался (у сервера ещё не настроены
+/* №549 (04.11): «Опубликовать» открывал пустую страницу, а адрес имя.katya3.pro не открывался (у сервера ещё не настроены
    адреса сайтов). Теперь программа проверяет адрес после публикации и, если не открывается, говорит как есть */
-const stReachSay = (url) => `Сайт сохранён на dewiar.pro. Адрес ${String(url || "").replace("https://", "")} заработает, когда сервер сайтов будет настроен — администратор об этом знает; я проверю сам и скажу, когда откроется.`;
+const stReachSay = (url) => `Сайт сохранён на katya3.pro. Адрес ${String(url || "").replace("https://", "")} заработает, когда сервер сайтов будет настроен — администратор об этом знает; я проверю сам и скажу, когда откроется.`;
 const ST_REACH_WHY = { dns: "Адрес пока не известен интернету (нет записи DNS для сайтов).", cert: "У адреса пока нет сертификата.",
   server: "Сервер сайтов ещё не отдаёт сайты по этому адресу.", net: "Адрес не ответил — возможно, сеть или сервер сайтов." };
 async function stRecheck(btn, done) {
@@ -632,17 +632,17 @@ async function stPublish() {
   if (p.name) {                                      // уже опубликован — просто обновить
     const b = $("#st-pub"); b.disabled = true; b.textContent = "Обновляю…";
     try { const r = await core.call("sites_publish", { id: SITES.sid, name: p.name }); SITES.cur = r.site; SITES.hist = r.history;
-      const rc = (r.site.published || {}).reach; toast(rc && rc.ok === false ? stReachSay(r.site.published.url) : `Обновлено на ${p.name}.dewiar.pro`, rc && rc.ok === false ? 9000 : 3500); }
+      const rc = (r.site.published || {}).reach; toast(rc && rc.ok === false ? stReachSay(r.site.published.url) : `Обновлено на ${p.name}.katya3.pro`, rc && rc.ok === false ? 9000 : 3500); }
     catch (e) { toast(e.message, 6000); }
     stBar(); return;
   }
   let sug = ""; try { sug = (await core.call("sites_suggest", { id: SITES.sid })).name || ""; } catch (e) { }
   box.innerHTML = `<div class="st-dh"><h3 id="st-pubh">Опубликовать сайт</h3><button class="st-ib" type="button" id="st-pubx" aria-label="Закрыть">${stI('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
     <p class="hint">Выберите адрес — латиница, цифры и дефис. Сайт откроется у всех сразу, с телефона тоже.</p>
-    <label class="st-addr"><span class="st-proto">https://</span><input id="st-pn" value="${stE(sug)}" maxlength="30" spellcheck="false" autocapitalize="off" aria-label="Имя сайта"><span class="st-dom">.dewiar.pro</span></label>
+    <label class="st-addr"><span class="st-proto">https://</span><input id="st-pn" value="${stE(sug)}" maxlength="30" spellcheck="false" autocapitalize="off" aria-label="Имя сайта"><span class="st-dom">.katya3.pro</span></label>
     <p class="st-chk" id="st-chk" aria-live="polite"></p>
-    ${SITES.signed ? "" : `<p class="st-warn">Нужен вход аккаунтом dewiar.pro или ключ Dewiar — студия → «Мозг».</p>`}
-    <p class="st-rules">Сайты на dewiar.pro проверяет администратор: обман, чужие данные и незаконное блокируются. В подвале каждого сайта — «Пожаловаться».</p>
+    ${SITES.signed ? "" : `<p class="st-warn">Нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — студия → «Мозг».</p>`}
+    <p class="st-rules">Сайты на katya3.pro проверяет администратор: обман, чужие данные и незаконное блокируются. В подвале каждого сайта — «Пожаловаться».</p>
     <div class="st-mact"><button class="btn" type="button" id="st-pubc">Отмена</button><button class="btn primary" type="button" id="st-pubgo" disabled>Опубликовать</button></div>`;
   m.hidden = false;
   $("#st-pubx").onclick = $("#st-pubc").onclick = close;
@@ -656,7 +656,7 @@ async function stPublish() {
       const r = await core.call("sites_check", { id: SITES.sid, name: n });
       if (my !== seq) return;
       chk.className = "st-chk " + (r.free ? "ok" : "bad");
-      chk.textContent = r.free ? `${n}.dewiar.pro свободен` : (r.reason || "Это имя занято — попробуйте другое");
+      chk.textContent = r.free ? `${n}.katya3.pro свободен` : (r.reason || "Это имя занято — попробуйте другое");
       go.disabled = !r.free;
     } catch (e) { if (my === seq) { chk.className = "st-chk bad"; chk.textContent = e.message; } }
   };
@@ -723,7 +723,7 @@ async function stStats() {
   const v = sum(cur, "views"), u = sum(cur, "visitors"), l = sum(cur, "leads"), pv = sum(prev, "views"), pu = sum(prev, "visitors"), pl = sum(prev, "leads");
   const tr = (a, b) => !b ? (a ? `<em class="up">новое</em>` : "") : `<em class="${a >= b ? "up" : "down"}">${a >= b ? "+" : "−"}${Math.abs(Math.round((a - b) / b * 100))}%</em>`;
   const conv = u ? (l / u * 100) : 0;
-  box.innerHTML = `<div class="st-shead"><div><h3>Посещаемость</h3><span class="hint">${stE(p.name)}.dewiar.pro · без cookie, посетитель — один раз в сутки</span></div>
+  box.innerHTML = `<div class="st-shead"><div><h3>Посещаемость</h3><span class="hint">${stE(p.name)}.katya3.pro · без cookie, посетитель — один раз в сутки</span></div>
       <div class="st-seg sm" id="st-per">${[7, 30, 90].map(n => `<button type="button" data-n="${n}" class="${n === SITES.days ? "on" : ""}">${n} дней</button>`).join("")}</div></div>
     <div class="st-kpis"><div><span>Просмотры</span><b>${stNum(v)}</b>${tr(v, pv)}</div><div><span>Посетители</span><b>${stNum(u)}</b>${tr(u, pu)}</div>
       <div><span>Заявки</span><b>${stNum(l)}</b>${tr(l, pl)}</div><div><span>Заявок на 100 посетителей</span><b>${conv ? conv.toFixed(conv < 10 ? 1 : 0).replace(".", ",") : "0"}</b><em class="mut">${u ? "из тех, кто зашёл" : "ещё нет данных"}</em></div></div>
@@ -792,7 +792,7 @@ async function stLeads() {
   $$("#st-leads [data-cl]").forEach(b => b.onclick = () => { if (window.CR) CR.cur = b.dataset.cl; const n = $('nav button[data-p="clients"]'); if (n) { n.hidden = false; n.click(); } });
 }
 
-/* «Продвижение»: проверка без внешних служб — что улучшить и «Попросить Лиру исправить» */
+/* «Продвижение»: проверка без внешних служб — что улучшить и «Попросить Катю исправить» */
 async function stSeo() {
   const box = $("#st-seo");
   box.innerHTML = `<div class="st-loading">Проверяю сайт…</div>`;
@@ -801,15 +801,15 @@ async function stSeo() {
   const bad = a.items.filter(x => !x.ok), good = a.items.filter(x => x.ok);
   $("#st-nseo").textContent = bad.filter(x => x.level === "важно").length || "";
   const ring = (s) => { const r = 52, c = 2 * Math.PI * r; return `<svg viewBox="0 0 128 128" class="st-ring" role="img" aria-label="${s} из 100"><circle cx="64" cy="64" r="${r}" class="bg"/><circle cx="64" cy="64" r="${r}" class="fg ${s >= 85 ? "ok" : s >= 60 ? "mid" : "low"}" stroke-dasharray="${(c * s / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 64 64)"/><text x="64" y="70" text-anchor="middle">${s}</text></svg>`; };
-  const say = s => s >= 85 ? "Сайт готов к продвижению — осталось немного." : s >= 60 ? "Хорошая основа: поправьте отмеченное — и поисковикам, и людям станет понятнее." : "Начните с важного — это быстро, Лира поможет.";
+  const say = s => s >= 85 ? "Сайт готов к продвижению — осталось немного." : s >= 60 ? "Хорошая основа: поправьте отмеченное — и поисковикам, и людям станет понятнее." : "Начните с важного — это быстро, Катя поможет.";
   box.innerHTML = `<div class="st-seohd">${ring(a.score)}<div><h3>${stE(say(a.score))}</h3><p class="hint">Проверка без внешних служб: заголовки и описания страниц, главный заголовок, подписи к фото, вес, контакты и форма, карточка для соцсетей, заглушки.</p></div></div>
     ${bad.length ? `<h4 class="st-h4">Что улучшить</h4><ul class="st-chk2">${bad.map((x, i) => `<li class="${x.level === "важно" ? "hi" : ""}"><span class="st-ci" aria-hidden="true">${stI(x.level === "важно" ? '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/>' : '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/>')}</span>
-      <span class="st-cw"><b>${stE(x.title)}</b><span>${stE(x.detail)}</span></span>${x.fix ? `<button type="button" class="btn small" data-i="${i}">${x.fix[0] === "@" ? stE(TB("seo." + x.fix.slice(1))) : x.title === "Сайт в интернете" ? "Опубликовать" : x.title === "Фото в галерее" ? "Добавить фото" : x.fix === "Подвал и документы" ? "Открыть «Подвал»" : "Попросить Лиру исправить"}</button>` : ""}</li>`).join("")}</ul>` : ""}
+      <span class="st-cw"><b>${stE(x.title)}</b><span>${stE(x.detail)}</span></span>${x.fix ? `<button type="button" class="btn small" data-i="${i}">${x.fix[0] === "@" ? stE(TB("seo." + x.fix.slice(1))) : x.title === "Сайт в интернете" ? "Опубликовать" : x.title === "Фото в галерее" ? "Добавить фото" : x.fix === "Подвал и документы" ? "Открыть «Подвал»" : "Попросить Катю исправить"}</button>` : ""}</li>`).join("")}</ul>` : ""}
     <details class="st-goodd"${bad.length ? "" : " open"}><summary>Уже хорошо — ${good.length}</summary><ul class="st-chk2 good">${good.map(x => `<li><span class="st-ci ok" aria-hidden="true">${stI('<path d="M5 12.5l4 4 10-10"/>')}</span><span class="st-cw"><b>${stE(x.title)}</b><span>${stE(x.detail)}</span></span></li>`).join("")}</ul></details>
     <div class="st-tips"><h4 class="st-h4">Где рассказать о сайте</h4><ul><li><b>Яндекс Бизнес и Карты, 2ГИС</b> — карточка с адресом, часами и ссылкой на сайт: по ним ищут «рядом».</li>
       <li><b>Соцсети и мессенджеры</b> — ссылка в профиле, закреплённый пост, подпись в каналах.</li><li><b>На месте</b> — QR-код на кассе, визитке, витрине (есть в окне после публикации).</li>
       <li><b>В письмах</b> — ссылка в подписи и в рассылке клиентам.</li></ul>
-      <button type="button" class="btn" id="st-askl">Спросить Лиру, как продвигать</button></div>`;
+      <button type="button" class="btn" id="st-askl">Спросить Катю, как продвигать</button></div>`;
   $$("#st-seo .st-chk2 [data-i]").forEach(b => b.onclick = async () => {
     const x = bad[+b.dataset.i];
     if (x.fix === "@blog") { stTab("blog"); return; }               // 0.93: «Статьи»
@@ -817,16 +817,16 @@ async function stSeo() {
     if (x.title === "Сайт в интернете") { stPublish(); return; }
     if (x.fix === "Подвал и документы") { stTab("edit"); stSeg("legal"); return; }
     if (x.title === "Фото в галерее") { const g = stBlocks().find(q => q.type === "gallery"); stTab("edit"); stSeg("blocks"); if (g) { SITES.open = SITES.sel = g.uid; stBlocksList(); stShow(g.uid); } return; }
-    b.disabled = true; b.textContent = "Лира исправляет…";
+    b.disabled = true; b.textContent = "Катя исправляет…";
     try { const r = await core.call("sites_say", { id: SITES.sid, text: x.fix }); SITES.cur = r.site; SITES.hist = r.history; stBar(); stSide(); stPreview(); toast(r.said || "Исправлено", 4000); stSeo(); }
-    catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = "Попросить Лиру исправить"; }
+    catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = "Попросить Катю исправить"; }
   });
   $("#st-askl").onclick = () => { if (typeof qaAsk === "function") qaAsk(`Оцени мой сайт «${SITES.cur.name}» и подскажи, как его продвигать`); };
 }
 
 (function stInit() {
   if (!$("#p-sites")) return;
-  // №552: «Сайт-образец» — ссылка на сайт, который нравится: Лира возьмёт разделы и стиль, тексты и бренды — свои
+  // №552: «Сайт-образец» — ссылка на сайт, который нравится: Катя возьмёт разделы и стиль, тексты и бренды — свои
   $("#st-ask").onsubmit = (e) => { e.preventDefault(); const d = $("#st-desc").value.trim(), ref = ($("#st-ref") || { value: "" }).value.trim();
     if (!d) { $("#st-desc").focus(); toast("Опишите дело в паре фраз — чем занимаетесь, где, для кого"); return; }
     stCreate(Object.assign({ describe: d }, ref ? { ref } : {}), $("#st-make")); };

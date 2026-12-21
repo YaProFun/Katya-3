@@ -2,9 +2,9 @@
 <html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../../../ui/assets/fonts.css">
 <style>
-/* светлый неоморфизм — как Лира по умолчанию и кабинет: небесный фон, мягкие тени вместо рамок */
+/* светлый неоморфизм — как Катя по умолчанию и кабинет: небесный фон, мягкие тени вместо рамок */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); font-family: Manrope, sans-serif; color: var(--ink); }
@@ -80,7 +80,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 1 · Совет ИИ</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 1 · Совет ИИ</span></div></div>
   <ol id="steps"><li><i>1</i>Мнения</li><li><i>2</i>Спор</li><li><i>3</i>Итог</li></ol>
   <svg id="arc" viewBox="0 0 1920 1080"></svg>
 
@@ -92,8 +92,8 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   </div>
   <div class="layer" id="L-council">
     <div class="stitle" id="st-t">Совет ИИ · «Стоит ли мне переходить на удалённую работу?»</div>
-    <div class="card lira" id="c1" style="--c:var(--lira)"><header><i style="background-image:url(../../../../data/avatars/lira.webp)"></i><b>Лира</b><small>ChatGPT</small></header><p></p></div>
-    <div class="card patrik" id="c2" style="--c:var(--patrik)"><header><i style="background-image:url(../../../../data/avatars/patrik.webp)"></i><b>Патрик</b><small>Claude</small></header><p></p></div>
+    <div class="card katya" id="c1" style="--c:var(--katya)"><header><i style="background-image:url(../../../../data/avatars/katya.webp)"></i><b>Катя</b><small>ChatGPT</small></header><p></p></div>
+    <div class="card katerina" id="c2" style="--c:var(--katerina)"><header><i style="background-image:url(../../../../data/avatars/katerina.webp)"></i><b>Катерина</b><small>Claude</small></header><p></p></div>
   </div>
   <div class="layer" id="L-sum"><div id="sum"><h2>Итог совета</h2>
     <div class="row"><b>Сошлись</b><span>Удалёнка — да</span></div>
@@ -101,15 +101,15 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
     <div class="row"><b>Совет</b><span>Начать с двух дней в неделю</span></div>
     <div class="row"><b>Первый шаг</b><span>Сегодня поговорить с руководителем</span></div></div></div>
   <div class="layer" id="L-how">
-    <div id="voice"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Лира, собери совет: …»</span></div>
+    <div id="voice"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Катя, собери совет: …»</span></div>
     <div id="studio"><nav><span>Задачи</span><span>Дозор</span><span class="on">Совет ИИ</span><span>Близкие</span></nav>
-      <main><h3>Прошлые советы</h3><div class="row2"><i style="background-image:url(../../../../data/avatars/lira.webp)"></i><i style="background-image:url(../../../../data/avatars/patrik.webp)"></i></div>
+      <main><h3>Прошлые советы</h3><div class="row2"><i style="background-image:url(../../../../data/avatars/katya.webp)"></i><i style="background-image:url(../../../../data/avatars/katerina.webp)"></i></div>
         <div class="file"><em>📄</em>Совет / Удалённая работа.md</div></main></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Дозор»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Дозор»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b><small id="m-lira">ChatGPT</small></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b><small id="m-patrik">Claude</small></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b><small id="m-katya">ChatGPT</small></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b><small id="m-katerina">Claude</small></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -126,14 +126,14 @@ const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const prog = (T, id, lead = 0) => clamp((T - at(id) + lead) / LN[id].dur);
 // где облики в каждой сцене: [x центра, y центра, размер, видимость, подпись модели]
 const POS = {
-  title:  { lira: [960, 380, 380, 1, 0], patrik: [1500, 400, 260, 0, 0] },
-  ask:    { lira: [470, 520, 330, 1, 0], patrik: [1500, 520, 260, 0, 0] },
-  table:  { lira: [700, 470, 300, 1, 1], patrik: [1220, 470, 300, 1, 1] },
-  r1:     { lira: [540, 330, 210, 1, 1], patrik: [1380, 330, 210, 1, 1] },
-  r2:     { lira: [540, 330, 210, 1, 1], patrik: [1380, 330, 210, 1, 1] },
-  sum:    { lira: [250, 520, 200, 1, 0], patrik: [1670, 520, 200, 1, 0] },
-  how:    { lira: [430, 560, 340, 1, 0], patrik: [1670, 520, 200, 0, 0] },
-  end:    { lira: [960, 330, 300, 1, 0], patrik: [1670, 520, 200, 0, 0] },
+  title:  { katya: [960, 380, 380, 1, 0], katerina: [1500, 400, 260, 0, 0] },
+  ask:    { katya: [470, 520, 330, 1, 0], katerina: [1500, 520, 260, 0, 0] },
+  table:  { katya: [700, 470, 300, 1, 1], katerina: [1220, 470, 300, 1, 1] },
+  r1:     { katya: [540, 330, 210, 1, 1], katerina: [1380, 330, 210, 1, 1] },
+  r2:     { katya: [540, 330, 210, 1, 1], katerina: [1380, 330, 210, 1, 1] },
+  sum:    { katya: [250, 520, 200, 1, 0], katerina: [1670, 520, 200, 1, 0] },
+  how:    { katya: [430, 560, 340, 1, 0], katerina: [1670, 520, 200, 0, 0] },
+  end:    { katya: [960, 330, 300, 1, 0], katerina: [1670, 520, 200, 0, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -141,17 +141,17 @@ function seatPos(who, T) {
   const i = sceneAt(T), cur = POS[ORDER[i]][who], prev = i ? POS[ORDER[i - 1]][who] : cur;
   const k = ease((T - SC[ORDER[i]].start) / 1.1);
   let p = cur.map((v, j) => lerp(prev[j], v, k));
-  if (ORDER[i] === "table" && who === "patrik") p[3] = out((T - at("s3b") + 0.6) / 0.8);      // Патрик садится за стол на «а Патрик…»
-  if (ORDER[i] === "table") p[4] = out((T - at("s3b") - (who === "lira" ? 0.8 : 2.4)) / 0.6);  // подписи моделей — на словах
+  if (ORDER[i] === "table" && who === "katerina") p[3] = out((T - at("s3b") + 0.6) / 0.8);      // Катерина садится за стол на «а Катерина…»
+  if (ORDER[i] === "table") p[4] = out((T - at("s3b") - (who === "katya" ? 0.8 : 2.4)) / 0.6);  // подписи моделей — на словах
   return p;
 }
 const ENT = {};
 function makeEnt(who, color, live) {
-  // как в светлом виджете (владелец 29.10: «Лира и Патрик в чёрных кружках — в виджете без чёрного лучше»): без тёмного диска, тон «neu»
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+  // как в светлом виджете (владелец 29.10: «Катя и Катерина в чёрных кружках — в виджете без чёрного лучше»): без тёмного диска, тон «neu»
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
-makeEnt("lira", "#9BD4FF", "lira"); makeEnt("patrik", "#FFB547", "patrik");
+makeEnt("katya", "#9BD4FF", "katya"); makeEnt("katerina", "#FFB547", "katerina");
 
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
 function layer(id, T, from, to) { const k = Math.min(out((T - from) / 0.6), 1 - out((T - to + 0.5) / 0.5)); vis($("#" + id), clamp(k)); return clamp(k); }
@@ -178,8 +178,8 @@ window.render = function (T, f) {
     vis($("#c2"), out((T - at("s4b") + 0.3) / 0.5), 30); typed($("#c2"), "Удалёнка — да. Но сначала договоритесь о графике.", prog(T, "s4b", 0.2) * 1.05);
   } else {
     const sw = out((T - s("r2").start) / 0.5);
-    vis($("#c1"), out((T - at("s5c") + 0.3) / 0.5), 30); typed($("#c1"), "Патрик прав. Значит, начнём с двух дней дома в неделю.", prog(T, "s5c", 0.2) * 1.05);
-    vis($("#c2"), out((T - at("s5b") + 0.3) / 0.5), 30); typed($("#c2"), "Лира, про свободу согласен. Но дома легко выгореть.", prog(T, "s5b", 0.2) * 1.05);
+    vis($("#c1"), out((T - at("s5c") + 0.3) / 0.5), 30); typed($("#c1"), "Катерина прав. Значит, начнём с двух дней дома в неделю.", prog(T, "s5c", 0.2) * 1.05);
+    vis($("#c2"), out((T - at("s5b") + 0.3) / 0.5), 30); typed($("#c2"), "Катя, про свободу согласен. Но дома легко выгореть.", prog(T, "s5b", 0.2) * 1.05);
   }
   vis($("#st-t"), out((T - s("table").start - 0.5) / 0.6) * (1 - out((T - s("sum").start) / 0.5)));
   // шаги «Мнения → Спор → Итог»
@@ -208,7 +208,7 @@ window.render = function (T, f) {
   vis($("#voice"), out((T - at("s7a") + 0.2) / 0.6), 30, .95); vis($("#studio"), out((T - at("s7b") + 0.1) / 0.6), 40, .97);
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
   // облики: место, размер, голос
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o, m] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -223,7 +223,7 @@ window.render = function (T, f) {
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
   if (cur) { sub.style.opacity = 1; 
-    sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+    sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

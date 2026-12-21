@@ -6,10 +6,10 @@
 import json, os, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 src = (ROOT / "tests/company_ui1118_test.py").read_text(encoding="utf-8")
 H = {"__file__": str(ROOT / "tests/company_ui1118_test.py")}
-exec(src.split('SHOT = os.environ.get("DEWIAR_SHOTS")')[0], H)          # тот же стенд: руководитель «Электро Плюс», ядро-заглушка
+exec(src.split('SHOT = os.environ.get("KATYA3_SHOTS")')[0], H)          # тот же стенд: руководитель «Электро Плюс», ядро-заглушка
 OWNER, CORE, SS = H["OWNER"], H["CORE"], H["SS"]
 fails = []
 
@@ -52,9 +52,9 @@ with sync_playwright() as p:
     ok(top < 120, f"…и вплотную к вкладкам, а не за экраном: {top:.0f} px")
     pg.click('#tm-tabs button[data-t="board"]'); pg.wait_for_timeout(200)
     ok(vis("#tm-co .co-ov") and vis("#tm-board"), "назад на «Доску» — всё на месте")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "company-board.png"))
-        pg.click('#tm-tabs button[data-t="people"]'); pg.wait_for_timeout(200); pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "company-people.png"))
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "company-board.png"))
+        pg.click('#tm-tabs button[data-t="people"]'); pg.wait_for_timeout(200); pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "company-people.png"))
     ok(not errs, f"без ошибок на странице: {errs}")
     b.close()
 

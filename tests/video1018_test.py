@@ -1,12 +1,12 @@
 """Конспект видео по ссылке (18.10, комментарий под видео: «вставить ссылку на YouTube или Rutube, сделать конспект и
-сохранить вместе со ссылкой»; ответ автора «должно справляться» — а Лира получала только описание: страница YouTube
+сохранить вместе со ссылкой»; ответ автора «должно справляться» — а Катя получала только описание: страница YouTube
 текста ролика не отдаёт). Теперь read_webpage для ссылки на видео отдаёт текст из субтитров (core/video.py, yt-dlp):
 свои субтитры лучше автоматических, русские — лучше прочих; длинное видео — отрывками по всему ролику с метками
 времени. Субтитров нет — честно: название и описание, «не выдумывай». Новых инструментов и правил в подсказке нет.
 Телефон: страница видео — только описание, и прямо сказано, что текста ролика нет (конспект — компьютеру)."""
 import json, os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -19,8 +19,8 @@ def ok(c, m):
 
 import video as V  # noqa: E402
 urls = {"https://www.youtube.com/watch?v=lXRiHj9j9Pk": True, "https://youtu.be/lXRiHj9j9Pk": True, "https://m.youtube.com/shorts/abc": True,
-        "https://rutube.ru/video/0123abcd/": True, "https://vk.com/video-1_2": True, "https://www.youtube.com/@MrDewiar": False,
-        "https://dewiar.pro/dwrapp/": False, "https://habr.com/ru/articles/1/": False}
+        "https://rutube.ru/video/0123abcd/": True, "https://vk.com/video-1_2": True, "https://www.youtube.com/@MrYaPro Katya_3 Осмысление": False,
+        "https://katya3.local/dwrapp/": False, "https://habr.com/ru/articles/1/": False}
 ok({u: V.is_video(u) for u in urls} == urls, "ссылки на видео узнаются: YouTube (watch, youtu.be, shorts), Rutube, VK; канал и статьи — нет")
 
 j3 = json.dumps({"events": [{"tStartMs": 0, "segs": [{"utf8": "Всем привет."}]}, {"tStartMs": 1500, "segs": [{"utf8": "Всем привет."}]},

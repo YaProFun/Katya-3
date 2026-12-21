@@ -2,12 +2,12 @@
 Мозг (GigaChat) на разбор по теме человека отвечал пустотой — «сервер вернул ответ без текста (модель …)»; в тексте ошибки
 есть слово «модель», и разбор останавливался на ПЕРВОМ материале, не отметив его: следующий заход — снова он. Теперь:
 пустой ответ — материал отмечен («модель промолчала»), очередь идёт дальше; три пустых подряд — заход закончен; облако
-Dewiar подключено вторым мозгом — разбирает оно; «нет модели» — остановка, как раньше."""
+YaPro Katya_3 Осмысление подключено вторым мозгом — разбирает оно; «нет модели» — остановка, как раньше."""
 import json, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -75,10 +75,10 @@ ok([x.get("fail") for x in r4.st.items() if x.get("fail")] == ["фильтр т�
 src = (ROOT / "core/llm.py").read_text(encoding="utf-8")
 ok('col.finish == "content_filter"' in src, "llm: отказ фильтра — сразу, без трёх бесполезных повторов")
 calls.clear()
-r2 = radar({"dw": {"cloud": True, "api_key": "k", "base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "model": "chat"}})
+r2 = radar({"dw": {"cloud": True, "api_key": "k", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "model": "chat"}})
 n2 = r2.analyze(10, paced=False)
-ok(n2 == 8 and not r2.st.queue(20) and all(x.get("a") for x in r2.st.items()), f"облако Dewiar подключено — разбирает оно: {n2}")
-ok(calls.count("https://giga") == 8 and calls.count("https://dewiar.pro/dwrapp/cloud.php?p=") == 8, "сначала свой мозг, промолчал — облако")
+ok(n2 == 8 and not r2.st.queue(20) and all(x.get("a") for x in r2.st.items()), f"облако YaPro Katya_3 Осмысление подключено — разбирает оно: {n2}")
+ok(calls.count("https://giga") == 8 and calls.count("https://katya3.local/dwrapp/cloud.php?p=") == 8, "сначала свой мозг, промолчал — облако")
 
 r3 = radar({})
 r3._ask = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("нет модели — подключите «Мозг»"))

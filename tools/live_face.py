@@ -1,13 +1,13 @@
-"""Живое лицо персонажа из портрета (ui/assets/entities.js → liveFace): слои для Патрика.
+"""Живое лицо персонажа из портрета (ui/assets/entities.js → liveFace): слои для Катерины.
 
-Из data/avatars/patrik.webp (512×512, чёрный фон) собирает в ui/assets/live:
-  patrik.webp         — портрет 360×360 с прозрачным фоном и пустыми глазами (радужку рисует entities.js);
-  patrik-eyes.png     — маска разреза глаз 360×360: зрачок рисуется только внутри неё (веки его прикрывают);
-  patrik-mouth-0..3   — рот: 0 — как на портрете (закрыт), 1–3 — приоткрыт сильнее (нижняя губа опускается,
+Из data/avatars/katerina.webp (512×512, чёрный фон) собирает в ui/assets/live:
+  katerina.webp         — портрет 360×360 с прозрачным фоном и пустыми глазами (радужку рисует entities.js);
+  katerina-eyes.png     — маска разреза глаз 360×360: зрачок рисуется только внутри неё (веки его прикрывают);
+  katerina-mouth-0..3   — рот: 0 — как на портрете (закрыт), 1–3 — приоткрыт сильнее (нижняя губа опускается,
                         между губами — тёмная глубина, на самом большом — край зубов);
-  patrik-smile.webp   — лёгкая улыбка (уголки губ вверх).
+  katerina-smile.webp   — лёгкая улыбка (уголки губ вверх).
 Рот — 3× разрешения портрета, с мягким краем: на портрете он лежит в рамке GEO["mouth"].
-Геометрия (GEO) — та же, что в LIVE_CONF.patrik в entities.js; поменяли здесь — поменяйте и там.
+Геометрия (GEO) — та же, что в LIVE_CONF.katerina в entities.js; поменяли здесь — поменяйте и там.
 Запуск: python3 tools/live_face.py   (нужны Pillow и numpy)."""
 from pathlib import Path
 
@@ -15,11 +15,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "data/avatars/patrik.webp"
+SRC = ROOT / "data/avatars/katerina.webp"
 OUT = ROOT / "ui/assets/live"
 K = 3                                     # рот — в 3× разрешения портрета
 # глаза: центр радужки (найден по тёмным синеватым пикселям), разрез — центр, полуширина, полувысота вверх и вниз
-# Радужка — НАСТОЯЩАЯ, вырезанная с портрета кругом (patrik-iris-l/r.png): в покое лицо в точности как на фото,
+# Радужка — НАСТОЯЩАЯ, вырезанная с портрета кругом (katerina-iris-l/r.png): в покое лицо в точности как на фото,
 # глаза не «нарисованные кружочки». Центр — где радужка на портрете, IRIS_D — диаметр выреза.
 IRIS = [(146.8, 148.9), (212.5, 149.3)]
 IRIS_D = 12.0
@@ -114,7 +114,7 @@ def eye_mask():
 
 
 def iris_crops(big):
-    """Настоящая радужка с портрета: круг IRIS_D, края мягкие — patrik-iris-l.png и patrik-iris-r.png (в 3×)."""
+    """Настоящая радужка с портрета: круг IRIS_D, края мягкие — katerina-iris-l.png и katerina-iris-r.png (в 3×)."""
     arr = np.asarray(big).astype(np.float32)
     D = int(round(IRIS_D * K))
     yy, xx = np.mgrid[0:D, 0:D].astype(np.float32)
@@ -192,13 +192,13 @@ def mouth_layer(big, open_px=0.0, smile_px=0.0):
 def main():
     big = portrait()
     blank = blank_eyes(big)
-    blank.resize((360, 360), Image.LANCZOS).save(OUT / "patrik.webp", quality=92, method=6)
-    eye_mask().save(OUT / "patrik-eyes.png", optimize=True)
+    blank.resize((360, 360), Image.LANCZOS).save(OUT / "katerina.webp", quality=92, method=6)
+    eye_mask().save(OUT / "katerina-eyes.png", optimize=True)
     for side, im in zip("lr", iris_crops(big)):
-        im.save(OUT / f"patrik-iris-{side}.png", optimize=True)
+        im.save(OUT / f"katerina-iris-{side}.png", optimize=True)
     for i, op in enumerate((0.0, 2.4, 4.2, 6.2)):
-        mouth_layer(big, open_px=op).save(OUT / f"patrik-mouth-{i}.webp", quality=92, method=6)
-    mouth_layer(big, smile_px=2.4).save(OUT / "patrik-smile.webp", quality=92, method=6)
+        mouth_layer(big, open_px=op).save(OUT / f"katerina-mouth-{i}.webp", quality=92, method=6)
+    mouth_layer(big, smile_px=2.4).save(OUT / "katerina-smile.webp", quality=92, method=6)
     cx = [(x - IRIS_D / 2, y - IRIS_D / 2) for x, y in IRIS]
     print("eyes (левый верхний угол радужки):", [[round(a, 1), round(b, 1)] for a, b in cx], "iris:", IRIS_D, "mouth:", MOUTH)
 

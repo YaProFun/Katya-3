@@ -7,9 +7,9 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_DRY_TOOLS"] = str(tmp / "dry.jsonl")
+os.environ["KATYA3_DRY_TOOLS"] = str(tmp / "dry.jsonl")
 os.environ["HOME"] = str(tmp)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []

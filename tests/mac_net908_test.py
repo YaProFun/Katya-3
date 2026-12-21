@@ -1,14 +1,14 @@
 """№908 (20.11, Mac, отчёт «Ошибка при установке обновления»): в журнале — «Близкие» и синхронизация падали каждые 6 с
 (FileNotFoundError из load_verify_locations: переменная SSL_CERT_FILE указывала на файл, которого нет), а положение
 виджета и размер студии не запоминались: «message too big — 5 МБ» (ответ ядра на hello больше 1 МБ — предел websockets).
-Теперь: несуществующие пути сертификатов для Dewiar убираются при запуске; разовые вызовы ядра из интерфейса — без предела."""
+Теперь: несуществующие пути сертификатов для YaPro Katya_3 Осмысление убираются при запуске; разовые вызовы ядра из интерфейса — без предела."""
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -21,8 +21,8 @@ def ok(c, m):
 
 import net  # noqa: E402
 real = tempfile.NamedTemporaryFile(delete=False, suffix=".pem").name
-os.environ["SSL_CERT_FILE"] = "/nonexistent/dewiar/cert.pem"
-os.environ["SSL_CERT_DIR"] = "/nonexistent/dewiar/certs"
+os.environ["SSL_CERT_FILE"] = "/nonexistent/katya3/cert.pem"
+os.environ["SSL_CERT_DIR"] = "/nonexistent/katya3/certs"
 os.environ["REQUESTS_CA_BUNDLE"] = real
 gone = net.certs_guard()
 ok(set(gone) == {"SSL_CERT_FILE", "SSL_CERT_DIR"} and "SSL_CERT_FILE" not in os.environ and os.environ.get("REQUESTS_CA_BUNDLE") == real,

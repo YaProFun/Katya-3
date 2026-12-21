@@ -3,8 +3,8 @@
 спросит жанр, «рок» — включит; «дальше» — другая станция; «назад» — прежняя; «выключи музыку». Файл и картинка к вопросу. YouTube — в браузере."""
 import asyncio, base64, http.server, io, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
@@ -43,11 +43,11 @@ import websockets  # noqa: E402
 PORT, LLM_PORT = 8807, 8137
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "workspace": {"path": str(tmp / "ws")}, "radio_url": f"http://127.0.0.1:{WP}/radio.json",
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_RADIO_API=f"http://127.0.0.1:{WP}", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_RADIO_API=f"http://127.0.0.1:{WP}", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 sil = TESTS / "silence90.wav"
 if not sil.exists():
     import wave
@@ -144,7 +144,7 @@ async def run():
     R["light"] = (await call("radio_status"))["data"]
     events.clear()
     await call("say", text="Что в этом документе?", files=[{"name": "Договор.docx", "b64": docx("Срок поставки — 14 дней с даты оплаты.")}],
-               images=["data:image/png;base64," + base64.b64encode(open(ROOT / "icons/dewiar-48.png", "rb").read()).decode()])
+               images=["data:image/png;base64," + base64.b64encode(open(ROOT / "icons/katya3-48.png", "rb").read()).decode()])
     R["doc"] = await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 20)
     R["doc_text"] = next((e["text"] for e in events if e["type"] == "answer" and e.get("done")), "")
     events.clear()

@@ -1,12 +1,12 @@
 """Плагин со своим кодом (владелец 30.10: «у меня готовые модули — тендеры, резюме и кадры; если бы их можно было включать
-как плагины — Лира стала бы масштабируемой»). Код лежит в папке плагина и запускается его MCP-сервером: в command/args
+как плагины — Катя стала бы масштабируемой»). Код лежит в папке плагина и запускается его MCP-сервером: в command/args
 {python} — Python программы, {plugin_dir} — папка плагина; lib/ плагина — в пути модулей. Плагин из zip — ставится,
 его функции видны помощнице и вызываются; удалили — сервер уходит."""
 import io, json, os, shutil, sys, tempfile, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -39,7 +39,7 @@ ok(cfg.get("plugin") == "orders" and cfg.get("command") == "{python}", f"сер�
 x = M.plugin_expand(cfg)
 ok(x["command"] == sys.executable and x["args"][0].endswith("orders/server.py") and Path(x["args"][0]).is_file()
    and x["env"]["PYTHONPATH"].split(os.pathsep)[0].endswith("orders/lib")
-   and Path(x["env"]["DEWIAR_PLUGIN_DATA"]).is_dir() and json.loads(x["env"]["DEWIAR_PLUGIN_SETTINGS"]) == {}, f"{{python}}, {{plugin_dir}} и lib/ подставлены: {x['command']} {x['args']}")
+   and Path(x["env"]["KATYA3_PLUGIN_DATA"]).is_dir() and json.loads(x["env"]["KATYA3_PLUGIN_SETTINGS"]) == {}, f"{{python}}, {{plugin_dir}} и lib/ подставлены: {x['command']} {x['args']}")
 mgr = M.MCPManager(s)
 mgr.reconcile()
 import time  # noqa: E402

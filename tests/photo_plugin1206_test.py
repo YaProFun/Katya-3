@@ -7,7 +7,7 @@
 import base64, io, json, os, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 from PIL import Image  # noqa: E402
 fails = []
 
@@ -53,12 +53,12 @@ class Cloud(BaseHTTPRequestHandler):
 
 srv = ThreadingHTTPServer(("127.0.0.1", 0), Cloud); threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CLOUD_URL=f"http://127.0.0.1:{srv.server_port}/cloud.php?p=", DEWIAR_CLOUD_KEY="dw-k", DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CLOUD_URL=f"http://127.0.0.1:{srv.server_port}/cloud.php?p=", KATYA3_CLOUD_KEY="dw-k", KATYA3_WORKSPACE=str(tmp / "ws"))
 sys.path.insert(0, str(ROOT / "data/plugins/photo"))
 sys.path.append(str(ROOT / "core"))   # ядро — в PYTHONPATH плагина, как в core/mcp.py (sitecall)
 import server as P  # noqa: E402
 
-ok(all((t.get("_meta") or {}).get("dewiar/page") for t in P.TOOLS), "все действия — только для страницы (у помощницы своё «Фото»)")
+ok(all((t.get("_meta") or {}).get("katya3/page") for t in P.TOOLS), "все действия — только для страницы (у помощницы своё «Фото»)")
 ok(P.status() == {"gen": True, "edit": True, "left": 27, "error": ""}, "что умеет облако — из /balance")
 r = P.make("Рыжая лиса в снежном лесу на закате", "4:3", 2, "Лиса")
 gen = [b for p, b in SEEN if p.startswith("/images/generations")][-1]
@@ -98,7 +98,7 @@ try:
 except ValueError as e:
     bad = str(e)
 ok("только свои" in bad, "чужое — не убирается")
-os.environ["DEWIAR_CLOUD_KEY"] = ""
+os.environ["KATYA3_CLOUD_KEY"] = ""
 try:
     P.make("a cat"); bad = ""
 except ValueError as e:
@@ -117,7 +117,7 @@ ok(manifest["ui"]["folder"] == "Рисунки/Фото" and not manifest["words
 
 # облако научилось рисовать — кабинет «Фото» ставится сам, один раз
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("DEWIAR_CONFIG_DIR", str(tmp / "cfg")); os.environ.setdefault("DEWIAR_STATE_DIR", str(tmp / "st"))
+os.environ.setdefault("KATYA3_CONFIG_DIR", str(tmp / "cfg")); os.environ.setdefault("KATYA3_STATE_DIR", str(tmp / "st"))
 import types  # noqa: E402
 import settings as S  # noqa: E402
 import engine as E  # noqa: E402

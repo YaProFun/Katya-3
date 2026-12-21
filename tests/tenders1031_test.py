@@ -7,12 +7,12 @@
 — плагин ставится как встроенный: навык, настройки (по умолчанию из plugin.json), дело по будням; сервер отвечает по MCP."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_PLUGIN_DATA"] = str(tmp / "data")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_PLUGIN_DATA"] = str(tmp / "data")
 FX = ROOT / "tests/fixtures/tenders"
-os.environ["DEWIAR_TENDERS_FIXTURES"] = str(FX)
+os.environ["KATYA3_TENDERS_FIXTURES"] = str(FX)
 fails = []
 
 
@@ -43,7 +43,7 @@ ok(len(cards) == 3 and cards[0]["organization"].startswith("Государств
 ok(TS.parse_page((FX / "own_empty.html").read_text(encoding="utf-8"), G)[1] == "empty", "«ничего не найдено» узнаётся")
 ok(TS.stem("видеонаблюдения") == TS.stem("видеонаблюдение"), "основы слов: «видеонаблюдения» = «видеонаблюдение»")
 
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps({"queries": "видеонаблюдение; информационной безопасности", "plus": "монтаж; Минск",
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps({"queries": "видеонаблюдение; информационной безопасности", "plus": "монтаж; Минск",
                                                    "minus": "продукты питания; ремонт кровли", "own_url": "https://own.example/s?q={QUERY}"})
 ok(TS.settings()["min_score"] == 3 and TS.settings()["goszakupki"] is True, "чего нет в карточке — по умолчанию из plugin.json (порог 3)")
 r = TS.scan()
@@ -67,11 +67,11 @@ ok(gone not in [t["id"] for t in TS.listing(only_new=False, limit=50)["items"]],
 ok(TS.listing(q="обслуживание видеонаблюдения")["total"] >= 1, "поиск по словам в найденном")
 TS.mark("all", "seen")
 ok(TS.listing()["total"] == 0, "«отметь все просмотренными»")
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = "{}"
+os.environ["KATYA3_PLUGIN_SETTINGS"] = "{}"
 ok("Нет запросов" in TS.scan().get("error", ""), "без запросов — понятная подсказка, а не пустота")
 
 # ── MCP по stdio, как его запустит программа ──
-env = dict(os.environ, DEWIAR_PLUGIN_SETTINGS=json.dumps({"queries": "видеонаблюдение"}), DEWIAR_PLUGIN_DATA=str(tmp / "d2"))
+env = dict(os.environ, KATYA3_PLUGIN_SETTINGS=json.dumps({"queries": "видеонаблюдение"}), KATYA3_PLUGIN_DATA=str(tmp / "d2"))
 msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26"}},
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
@@ -79,9 +79,9 @@ msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocol
 p = subprocess.run([sys.executable, str(ROOT / "data/plugins/tenders/server.py")], input="\n".join(json.dumps(m) for m in msgs) + "\n",
                    capture_output=True, text=True, env=env, timeout=60)
 out = [json.loads(x) for x in p.stdout.splitlines() if x.strip()]
-ok(len(out) == 3 and out[0]["result"]["serverInfo"]["name"] == "dewiar-tenders", f"MCP: initialize (уведомление без ответа): {p.stderr[-300:]}")
+ok(len(out) == 3 and out[0]["result"]["serverInfo"]["name"] == "katya3-tenders", f"MCP: initialize (уведомление без ответа): {p.stderr[-300:]}")
 tl = out[1]["result"]["tools"] if len(out) > 1 else []
-ok({t["name"] for t in tl if not (t.get("_meta") or {}).get("dewiar/page")} == {"tenders_scan", "tenders_list", "tenders_mark"}
+ok({t["name"] for t in tl if not (t.get("_meta") or {}).get("katya3/page")} == {"tenders_scan", "tenders_list", "tenders_mark"}
    and all(t["annotations"]["readOnlyHint"] for t in tl), "три действия для помощницы (остальные — только для страницы плагина), без лишних «Выполнить?»")
 res = json.loads(out[2]["result"]["content"][0]["text"]) if len(out) > 2 else {}
 ok(res.get("new", 0) >= 5, f"tenders_scan через MCP — находит: {str(res)[:120]}")
@@ -100,7 +100,7 @@ ok(p and p["builtin"] and p["skill_dirs"] and p["jobs"][0]["when"] == "по бу
 P.install("tenders", {"queries": "видеонаблюдение; сервер", "min_score": 4})
 cfg = (s.get("mcp", "servers") or {}).get("tenders-main") or {}
 x = M.plugin_expand(dict(cfg, _values={"queries": "видеонаблюдение; сервер"}))
-ok(x["args"][0].endswith(os.path.join("tenders", "server.py")) and json.loads(x["env"]["DEWIAR_PLUGIN_SETTINGS"])["queries"] == "видеонаблюдение; сервер",
+ok(x["args"][0].endswith(os.path.join("tenders", "server.py")) and json.loads(x["env"]["KATYA3_PLUGIN_SETTINGS"])["queries"] == "видеонаблюдение; сервер",
    "сервер плагина запускается Python программы и получает его настройки")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

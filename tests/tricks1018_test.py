@@ -6,8 +6,8 @@
 import asyncio, json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -35,7 +35,7 @@ shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 (www / "radio.js").write_text("window.RADIO_LIST = " + (ROOT / "data/radio.json").read_text(encoding="utf-8") + ";", encoding="utf-8")
-(www / "tricks.js").write_text("window.DEWIAR_TRICKS = " + (ROOT / "data/tricks.json").read_text(encoding="utf-8") + ";", encoding="utf-8")
+(www / "tricks.js").write_text("window.KATYA3_TRICKS = " + (ROOT / "data/tricks.json").read_text(encoding="utf-8") + ";", encoding="utf-8")
 phone = [x["say"] for x in items if "phone" in x.get("quick", [])]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 412, "height": 880}); errs = []
@@ -74,10 +74,10 @@ def free():
 ctmp = Path(tempfile.mkdtemp()); (ctmp / "cfg").mkdir()
 PORT, LLM = free(), free()
 (ctmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "disable_thinking": True}}},
+    "persona": "katya", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "disable_thinking": True}}},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(ctmp / "cfg"), DEWIAR_STATE_DIR=str(ctmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(ctmp / "ws"), DEWIAR_DRY_TOOLS=str(ctmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(ctmp / "cfg"), KATYA3_STATE_DIR=str(ctmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(ctmp / "ws"), KATYA3_DRY_TOOLS=str(ctmp / "dry.jsonl"))
 mock = subprocess.Popen([sys.executable, str(ROOT / "tests/mock_llm.py"), str(LLM)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(ctmp / "core.log", "w"), stderr=subprocess.STDOUT)

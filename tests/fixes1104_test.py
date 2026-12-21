@@ -13,12 +13,12 @@
 - №526: прокси «адрес:порт:логин:пароль» и 407 — понятная подсказка.
 - «PermissionError … close.tmp»: своё имя временного файла и повторы (core/atomicio.py).
 - телефон: «ResizeObserver loop …» — шум, не сбой.
-- идея №128: своё имя близкого; №131: dewiar-server со своей моделью — вход на dewiar.pro необязателен."""
+- идея №128: своё имя близкого; №131: katya3-server со своей моделью — вход на katya3.local необязателен."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, sys, tempfile, threading, types
 from pathlib import Path
 from unittest import mock
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 TMP = Path(tempfile.mkdtemp())
 fails = []
@@ -270,21 +270,21 @@ ok('core.call("close_rename"' in (ROOT / "ui/studio/close.js").read_text(encodin
    and 'id="cl-ren"' in (ROOT / "ui/settings.html").read_text(encoding="utf-8")
    and 'cmd == "close_rename"' in srctext.text(ROOT, "core/engine_commands.py"), "студия: кнопка «Переименовать» в переписке")
 
-# ---------- идея №131: dewiar-server со своей моделью — без входа ----------
+# ---------- идея №131: katya3-server со своей моделью — без входа ----------
 import importlib.machinery, importlib.util  # noqa: E401,E402
-ld = importlib.machinery.SourceFileLoader("dewiar_server", str(ROOT / "packaging/dewiar-server"))
-ds = importlib.util.module_from_spec(importlib.util.spec_from_loader("dewiar_server", ld)); ld.exec_module(ds)
+ld = importlib.machinery.SourceFileLoader("katya3_server", str(ROOT / "packaging/katya3-server"))
+ds = importlib.util.module_from_spec(importlib.util.spec_from_loader("katya3_server", ld)); ld.exec_module(ds)
 runs = []
-envs = {"DEWIAR_LLM_URL": "http://127.0.0.1:11434/v1", "DEWIAR_LLM_MODEL": "qwen-test", "DEWIAR_LLM_KEY": "", "DEWIAR_LOGIN": ""}
+envs = {"KATYA3_LLM_URL": "http://127.0.0.1:11434/v1", "KATYA3_LLM_MODEL": "qwen-test", "KATYA3_LLM_KEY": "", "KATYA3_LOGIN": ""}
 with mock.patch.dict(os.environ, envs), mock.patch.object(ds.subprocess, "run", lambda cmd, **k: runs.append(k.get("input")) or
                                                           types.SimpleNamespace(returncode=0, stdout="", stderr="")):
     acc = ds.configure()
 job = json.loads(runs[-1])
 ok(acc is False and job["login"] == "" and job["url"].endswith("/v1"), "своя модель (Ollama), логин пустой — настройка идёт без входа")
-src = (ROOT / "packaging/dewiar-server").read_text(encoding="utf-8")
-ok(src.index('ask("Адрес модели"') < src.index('ask("Логин на dewiar.pro"') and "необязательно" in src,
+src = (ROOT / "packaging/katya3-server").read_text(encoding="utf-8")
+ok(src.index('ask("Адрес модели"') < src.index('ask("Логин на katya3.local"') and "необязательно" in src,
    "сначала модель, вход — необязательно (Enter — пропустить)")
-with mock.patch.dict(os.environ, {"DEWIAR_LLM_URL": "", "DEWIAR_LOGIN": ""}):
+with mock.patch.dict(os.environ, {"KATYA3_LLM_URL": "", "KATYA3_LOGIN": ""}):
     try:
         ds.configure(); quit_ = ""
     except SystemExit as x:

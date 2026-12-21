@@ -28,7 +28,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-log = logging.getLogger("dewiar.ocr")
+log = logging.getLogger("katya3.ocr")
 WIN = os.name == "nt"
 NO_WINDOW = 0x08000000 if WIN else 0
 
@@ -161,7 +161,7 @@ def _rapid_engine():
     from rapidocr import RapidOCR
     # Папку моделей называем каждый раз явно: rapidocr держит настройки в общем объекте, и раз заданная папка
     # остаётся и для следующего движка. Встроенные в пакет модели (поиск строк и поворот) берём из пакета —
-    # скачивается только русская модель распознавания, в нашу папку (в /opt/dewiar писать нельзя).
+    # скачивается только русская модель распознавания, в нашу папку (в /opt/katya3 писать нельзя).
     pkg = Path(rapidocr.__file__).parent / "models"
     base = {"Global.log_level": "error", "Global.model_root_dir": str(pkg)}
     eng, ru = None, False

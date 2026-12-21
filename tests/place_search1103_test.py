@@ -1,5 +1,5 @@
 """№510 (ПК 0.76, 03.11): «Задание найти в Праге номер гостиницы с ванной на неточное время с 1 по 14 января…» (текстом).
-Лира искала «Протвин гостиница с ванной номер цена за сутки 2026» и рассказала про гостиницы в Протвино, да ещё «с 1 по
+Катя искала «Протвин гостиница с ванной номер цена за сутки 2026» и рассказала про гостиницы в Протвино, да ещё «с 1 по
 14 января 2026 года» — а сейчас ноябрь 2026, значит, январь 2027.
 Теперь:
 - место из вопроса («в Праге») должно быть в запросе поиска; его нет, а есть другое слово с большой буквы — поиск не
@@ -12,11 +12,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "ust"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "ucfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "ust"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "ucfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -114,12 +114,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False}, "tools": {"search_url": f"http://127.0.0.1:{UP}"},
     "llm": {"active": "m", "tools_probe_v": 5, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}, ensure_ascii=False), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 R, EV = {}, []
 
 

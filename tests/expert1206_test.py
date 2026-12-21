@@ -5,9 +5,9 @@ import asyncio, json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -91,10 +91,10 @@ def run(expert, ask):
            "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}
     llm["expert"], llm["expert_v"] = bool(expert), 1          # с 1.1.47 эксперт по умолчанию — «без» задаём явно
     (tmp / "cfg/settings.json").write_text(json.dumps({
-        "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+        "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
         "report": {"pulse": False}, "team": {"route": False}, "llm": llm}))
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-               DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+               KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 
     async def session():
         core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
@@ -146,7 +146,7 @@ ok(tk and ("start_task" in tk[0] or "tasks" in tk[0]) and "run_command" not in t
    f"эксперт задач видит запуск задачи (с 1.1.76 — крупные «Задачи»), а не терминал и всё подряд: {tk[0] if tk else []}")
 # 1.1.47 (стенд 06.12 ×5 — не хуже): эксперт всем. До 1.1.47 файл настроек хранил «expert: false» из умолчаний —
 # переключаем один раз (expert_v); после этого выбор (стенд, настройки) не трогаем
-os.environ.setdefault("DEWIAR_CONFIG_DIR", tempfile.mkdtemp())
+os.environ.setdefault("KATYA3_CONFIG_DIR", tempfile.mkdtemp())
 import settings as ST  # noqa: E402
 
 

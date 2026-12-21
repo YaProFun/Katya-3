@@ -1,13 +1,13 @@
 /* Студия, «Устройства» (0.56; письмо пользователя 28.10: «хрен найдёшь, где эта синхронизация… почему нельзя вынести
    синхронизацию отдельно… на компе настроил — другие компы надо легко подключить… «Синхронизировать сейчас»…
-   визуальное состояние подключённых юнитов»). Одна страница: карта — Лира в середине, вокруг все ваши устройства (на
+   визуальное состояние подключённых юнитов»). Одна страница: карта — Катя в середине, вокруг все ваши устройства (на
    связи — яркая линия); это устройство — имя, синхронизация, «Синхронизировать сейчас»; «Подключить ещё устройство» —
    6 цифр и QR на 10 минут (подключилось — видно сразу); «Ввести код»; список всех устройств — вид, версия, когда было на
    связи, «Убрать из списка». Ядро: devices_get {fresh}, device_rename {name}, device_forget {id}, pair_new, pair_claim
    {code}, sync_now, sync_set {on}, sync_e2e {on}. */
 let DV = null, DV_CODE = null, DV_TICK = 0, DV_POLL = 0;
 const DV_ONLINE = 180;                                   // на связи — синхронизировался за последние 3 минуты
-const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако Dewiar" };
+const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако YaPro Katya_3 Осмысление" };
 const DV_IC = {
   pc: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
   phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 18h2"/>',
@@ -44,7 +44,7 @@ async function dvRefresh() {
   try { DV = await core.call("devices_get", { fresh: true }); } catch (e) { return; }
   const fresh = (DV.devices || []).filter(d => !was.has(d.id) && !d.me);
   if (fresh.length && DV_CODE) {                         // по коду подключилось новое устройство — код больше не нужен
-    toast(`Подключилось: ${fresh.map(d => d.name || DV_APP[d.app]).join(", ")} — теперь это одна Лира`, 4000);
+    toast(`Подключилось: ${fresh.map(d => d.name || DV_APP[d.app]).join(", ")} — теперь это одна Катя`, 4000);
     dvCodeHide();
   }
   dvRender();
@@ -54,9 +54,9 @@ async function dvRefresh() {
 function dvSyncHuman(msg) {
   const m = String(msg || "");
   if (/fetch|network|timeout|timed out|сеть|сети|ssl|соедин|unreachable|connect/i.test(m))
-    return "Нет связи с dewiar.pro — проверьте интернет на компьютере. Ничего не потеряется: правки уйдут сами, как только связь появится.";
-  if (/\b40[13]\b|ключ dewiar|вход|token|авториз/i.test(m)) return "Вход в Dewiar на этом компьютере устарел — войдите снова в «Мозге». Всё, что здесь, сохранится.";
-  if (/\b5\d\d\b|занят|busy|перегруж/i.test(m)) return "dewiar.pro сейчас занят — повторю сама через минуту.";
+    return "Нет связи с katya3.pro — проверьте интернет на компьютере. Ничего не потеряется: правки уйдут сами, как только связь появится.";
+  if (/\b40[13]\b|ключ katya3|вход|token|авториз/i.test(m)) return "Вход в YaPro Katya_3 Осмысление на этом компьютере устарел — войдите снова в «Мозге». Всё, что здесь, сохранится.";
+  if (/\b5\d\d\b|занят|busy|перегруж/i.test(m)) return "katya3.pro сейчас занят — повторю сама через минуту.";
   if (/шифр|decrypt|расшифр/i.test(m)) return "Ключ шифрования здесь не совпадает с другими устройствами — подключите это устройство заново кодом.";
   return "Не синхронизировалось: " + m;
 }
@@ -67,29 +67,29 @@ function dvRender() {
   $("#dv-myname").textContent = d.me.name || "Этот компьютер";
   const t = st.at ? new Date(st.at * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
   $("#dv-sync-st").className = "dv-st " + (!st.available || !st.on ? "" : st.ok === false ? "bad" : st.ok ? "ok" : "");
-  $("#dv-sync-st").textContent = !st.available ? "Синхронизации нет: здесь ещё нет входа в Dewiar — введите код с другого устройства или подключите Dewiar в «Мозге»."
+  $("#dv-sync-st").textContent = !st.available ? "Синхронизации нет: здесь ещё нет входа в YaPro Katya_3 Осмысление — введите код с другого устройства или подключите YaPro Katya_3 Осмысление в «Мозге»."
     : !st.on ? "Синхронизация выключена." : st.ok === false ? dvSyncHuman(st.error) : t ? `Синхронизировано в ${t}` : "Первая синхронизация — в течение минуты.";
   $("#dv-now").disabled = false; $("#dv-now").classList.toggle("ghost", !st.available || !st.on);   // не серая кнопка без объяснения: нажали — скажем, что сделать
   $("#dv-sync-on").checked = !!st.on; $("#dv-sync-on").disabled = !st.available;
   DV_LOGIN = d.mode === "account" ? String(d.login || "") : "";      // и под облаком на схеме — чей это аккаунт (отзыв 10.12)
-  $("#dv-via").textContent = st.available ? (d.mode === "account" ? `по аккаунту${d.login ? " " + d.login : ""} на dewiar.pro` : "по ключу Dewiar") : "нужен вход в Dewiar";
+  $("#dv-via").textContent = st.available ? (d.mode === "account" ? `по аккаунту${d.login ? " " + d.login : ""} на katya3.pro` : "по ключу YaPro Katya_3 Осмысление") : "нужен вход в YaPro Katya_3 Осмысление";
   $("#dv-e2e").checked = !!(st.e2e || {}).on; $("#dv-e2e").disabled = !st.available || !st.on;
   // подключить ещё: есть вход — код; нет — подсказка
   $("#dv-give-go").disabled = false; $("#dv-give-go").classList.toggle("ghost", !d.can_pair);
-  $("#dv-give-hint").textContent = d.can_pair ? "Покажите код другому компьютеру или телефону — он станет той же Лирой: общая память, заметки и дела."
-    : "Здесь ещё нет входа в Dewiar. Если Dewiar уже работает на другом устройстве — введите его код справа. Если это первое устройство — подключите Dewiar в «Мозге».";
+  $("#dv-give-hint").textContent = d.can_pair ? "Покажите код другому компьютеру или телефону — он станет той же Катей: общая память, заметки и дела."
+    : "Здесь ещё нет входа в YaPro Katya_3 Осмысление. Если YaPro Katya_3 Осмысление уже работает на другом устройстве — введите его код справа. Если это первое устройство — подключите YaPro Katya_3 Осмысление в «Мозге».";
   const others = devs.filter(x => !x.me), on = others.filter(dvOn).length;
   $("#dv-count").textContent = others.length ? `ещё ${others.length} · на связи сейчас: ${on}` : "пока только это";
   $("#dv-list").innerHTML = devs.map(x => {
     const live = dvOn(x), app = x.app || "pc";
     return `<li class="${live ? "on" : ""}${x.me ? " me" : ""}"><span class="dv-ic ${escH(app)}"><svg viewBox="0 0 24 24">${DV_IC[app] || DV_IC.pc}</svg></span>`
       + `<div class="dv-row"><b>${escH(x.name || DV_APP[app])}${x.me ? '<em class="dv-chip">это устройство</em>' : ""}</b>`
-      + `<small>${DV_APP[app] || "Устройство"}${x.home ? " · по Wi-Fi" : ""}${x.ver ? " · Dewiar " + escH(x.ver) : ""} · <span class="dv-dot"></span>${escH(dvState(x))}</small></div>`
+      + `<small>${DV_APP[app] || "Устройство"}${x.home ? " · по Wi-Fi" : ""}${x.ver ? " · YaPro Katya_3 Осмысление " + escH(x.ver) : ""} · <span class="dv-dot"></span>${escH(dvState(x))}</small></div>`
       + (x.me || app === "cloud" || x.home ? "" : `<button class="btn small" data-forget="${escH(x.id)}" type="button" title="Убрать из списка — выйдет на связь снова, появится снова">Убрать</button>`) + `</li>`;
   }).join("") || `<li class="dv-empty">Пока только это устройство. Подключите ещё одно кодом — и оно появится здесь.</li>`;
   $$("#dv-list [data-forget]").forEach(b => b.onclick = async () => {
     const x = devs.find(y => y.id === b.dataset.forget);
-    if (!await ask(`Убрать «${x ? x.name : "устройство"}» из списка? Если оно снова выйдет на связь, то снова появится. Чтобы отключить насовсем — выйдите из Dewiar на нём.`, { ok: "Убрать" })) return;
+    if (!await ask(`Убрать «${x ? x.name : "устройство"}» из списка? Если оно снова выйдет на связь, то снова появится. Чтобы отключить насовсем — выйдите из YaPro Katya_3 Осмысление на нём.`, { ok: "Убрать" })) return;
     try { DV = await core.call("device_forget", { id: b.dataset.forget }); dvRender(); toast("Убрано из списка"); } catch (e) { toast(e.message, 3500); }
   });
   dvMap(devs);
@@ -97,17 +97,17 @@ function dvRender() {
   if (d.home) dvHome(d.home);
   dvWay(DV_WAY || ((d.home && d.home.on) || !d.can_pair ? "home" : "cloud"));
   const h = d.home || {};
-  if (!st.available && h.on) {                             // входа в Dewiar нет, но телефон по Wi-Fi — синхронизация идёт
+  if (!st.available && h.on) {                             // входа в YaPro Katya_3 Осмысление нет, но телефон по Wi-Fi — синхронизация идёт
     const ht = h.at ? new Date(h.at * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
     $("#dv-sync-st").className = "dv-st " + (h.ok === false ? "bad" : h.ok ? "ok" : "");
     $("#dv-sync-st").textContent = h.ok === false ? "По Wi-Fi не синхронизировалось: " + h.error : (h.phones || []).length ? `Телефон по Wi-Fi${ht ? " · обмен в " + ht : ""}` : "Дома по Wi-Fi: включено — покажите телефону код ниже.";
-    $("#dv-via").textContent = "через dewiar.pro — нужен вход; по Wi-Fi — включено ниже";
+    $("#dv-via").textContent = "через katya3.pro — нужен вход; по Wi-Fi — включено ниже";
   }
 }
 
-/* «Рядом — ещё одна Лира» (1.0.36; письмо 18.11: «у меня 4 Лиры… частично синхронизированы… не вижу, кто с кем
-   контачит»): сервер видит устройства из этой же сети, чьи данные пока отдельно (near.php). Здесь — «Сделать одной Лирой»
-   (на том устройстве появится вопрос) или «Это не моё» (устройство кого-то из семьи — больше не показывать); пришло предложение — «Да, одна Лира» / «Нет». Слияние — на сервере:
+/* «Рядом — ещё одна Катя» (1.0.36; письмо 18.11: «у меня 4 Кати… частично синхронизированы… не вижу, кто с кем
+   контачит»): сервер видит устройства из этой же сети, чьи данные пока отдельно (near.php). Здесь — «Сделать одной Катей»
+   (на том устройстве появится вопрос) или «Это не моё» (устройство кого-то из семьи — больше не показывать); пришло предложение — «Да, одна Катя» / «Нет». Слияние — на сервере:
    ключи и балансы у каждого свои, общими становятся память, заметки, дела и напоминания. Ядро: near_ask, near_answer, near_hide. */
 const DV_WORD = { pc: "Компьютер", phone: "Телефон", web: "Браузер" };
 function dvNear(st) {
@@ -116,13 +116,13 @@ function dvNear(st) {
   box.hidden = !asks.length && !near.length;
   if (box.hidden) { box.innerHTML = ""; return; }
   const ic = (app) => `<span class="dv-ic ${escH(app || "pc")}"><svg viewBox="0 0 24 24">${DV_IC[app] || DV_IC.pc}</svg></span>`;
-  box.innerHTML = asks.map(a => `<div class="dv-nr ask">${ic(a.app)}<div class="dv-nt"><b>«${escH(a.from || "Устройство")}» предлагает стать одной Лирой</b>
+  box.innerHTML = asks.map(a => `<div class="dv-nr ask">${ic(a.app)}<div class="dv-nt"><b>«${escH(a.from || "Устройство")}» предлагает стать одной Катей</b>
       <small>Оно в этой же сети. Соглашайтесь, только если это ваше устройство: память, заметки, дневник, дела и напоминания станут общими. Баланс у каждого останется свой.</small></div>
-      <div class="dv-nb"><button class="btn primary" type="button" data-nyes="${escH(a.id)}">Да, одна Лира</button><button class="btn" type="button" data-nno="${escH(a.id)}">Нет</button></div></div>`).join("")
-    + near.map(x => `<div class="dv-nr">${ic(x.app)}<div class="dv-nt"><b>Рядом — ещё одна Лира: «${escH(x.name || DV_APP[x.app] || "Устройство")}»</b>
-      <small>${escH(DV_WORD[x.app] || "Устройство")} в этой же сети, ${escH(dvAgo(x.seen))}. Если это тоже ваше — сделайте их одной Лирой. Если это устройство кого-то из семьи — «Это не моё»: Лира у каждого своя.</small></div>
+      <div class="dv-nb"><button class="btn primary" type="button" data-nyes="${escH(a.id)}">Да, одна Катя</button><button class="btn" type="button" data-nno="${escH(a.id)}">Нет</button></div></div>`).join("")
+    + near.map(x => `<div class="dv-nr">${ic(x.app)}<div class="dv-nt"><b>Рядом — ещё одна Катя: «${escH(x.name || DV_APP[x.app] || "Устройство")}»</b>
+      <small>${escH(DV_WORD[x.app] || "Устройство")} в этой же сети, ${escH(dvAgo(x.seen))}. Если это тоже ваше — сделайте их одной Катей. Если это устройство кого-то из семьи — «Это не моё»: Катя у каждого своя.</small></div>
       <div class="dv-nb">${x.asked ? `<span class="dv-nw">Ждёт ответа на «${escH(x.name || "том устройстве")}»</span>`
-        : `<button class="btn primary" type="button" data-nask="${escH(x.id)}">Сделать одной Лирой</button><button class="btn" type="button" data-nhide="${escH(x.id)}">Это не моё</button>`}</div></div>`).join("");
+        : `<button class="btn primary" type="button" data-nask="${escH(x.id)}">Сделать одной Катей</button><button class="btn" type="button" data-nhide="${escH(x.id)}">Это не моё</button>`}</div></div>`).join("");
   const busy = (on) => $$("#dv-near button").forEach(b => { b.disabled = on; });
   $$("#dv-near [data-nask]").forEach(b => b.onclick = async () => {
     busy(true);
@@ -133,27 +133,27 @@ function dvNear(st) {
   $$("#dv-near [data-nyes], #dv-near [data-nno]").forEach(b => b.onclick = async () => {
     busy(true);
     try { DV = await core.call("near_answer", { id: b.dataset.nyes || b.dataset.nno, yes: !!b.dataset.nyes }); dvRender();
-      if (DV.linked) toast(`Теперь это одна Лира с «${DV.with_name || "тем устройством"}» — забираю общее`, 5000); }
+      if (DV.linked) toast(`Теперь это одна Катя с «${DV.with_name || "тем устройством"}» — забираю общее`, 5000); }
     catch (e) { busy(false); toast(e.message, 4500); }
   });
 }
 
-/* карта: Лира в середине, устройства по кругу (0.66, владелец: «схему — немножко красивее и аккуратнее»; обводки он не
+/* карта: Катя в середине, устройства по кругу (0.66, владелец: «схему — немножко красивее и аккуратнее»; обводки он не
    любит): устройства — плитки с цветом своего вида (компьютер, телефон, браузер, облако) и белым значком, без рамок;
-   на связи — точка-огонёк и плавная линия к Лире, по которой бегут искры; давно не было — бледная плитка и пунктир.
-   Под плиткой — имя и состояние. Лира — светящийся шар с мягкими кругами вокруг. */
+   на связи — точка-огонёк и плавная линия к Кате, по которой бегут искры; давно не было — бледная плитка и пунктир.
+   Под плиткой — имя и состояние. Катя — светящийся шар с мягкими кругами вокруг. */
 const DV_TONE = { pc: ["#9a8cff", "#6a55e6"], phone: ["#5fdcb6", "#1fa585"], web: ["#7fc8ff", "#4a86ee"], cloud: ["#a8c0ff", "#7b8ff5"] };
 let DV_LOGIN = "";
 function dvMap(devs) {
   const W = 560, H = 390, cx = W / 2, cy = H / 2 + 2, n = Math.max(devs.length, 1), RX = 210, RY = 128, T = 50;
   const all = typeof personas !== "undefined" && Array.isArray(personas) ? personas : [];
   const who = all.find(p => p.id === (typeof active !== "undefined" && active ? active : S && S.persona)) || null;
-  const nm = ((who && who.name) || "Лира").slice(0, 9);
+  const nm = ((who && who.name) || "Катя").slice(0, 9);
   let lines = "", nodes = "", defs = "";
   devs.forEach((d, i) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n + (n === 2 ? Math.PI / 2 : 0);
     const x = cx + RX * Math.cos(a), y = cy + RY * Math.sin(a), on = dvOn(d), app = d.app || "pc", tone = DV_TONE[app] || DV_TONE.pc;
-    // линия — мягкой дугой от края облика Лиры: середина чуть отведена в сторону, к Лире подходит не по прямой
+    // линия — мягкой дугой от края облика Кати: середина чуть отведена в сторону, к Кате подходит не по прямой
     const L = Math.hypot(x - cx, y - cy) || 1, sx = cx + (x - cx) / L * 58, sy = cy + (y - cy) / L * 58;
     const mx = (sx + x) / 2 + (y - cy) * 0.1, my = (sy + y) / 2 - (x - cx) * 0.1;
     defs += `<linearGradient id="dvg${i}" gradientUnits="userSpaceOnUse" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"><stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="${tone[0]}"/></linearGradient>`
@@ -181,26 +181,26 @@ function dvMap(devs) {
   // в середине — сам облик персонажа (тот же, что в виджете: стиль, цвет, своё фото), а не шар с надписью (владелец 28.10)
   if (DV_ENT) { try { DV_ENT.destroy(); } catch (e) { } DV_ENT = null; }
   const cv = $("#dv-map .dv-ent");
-  if (cv && typeof DewiarEntity === "function") {
+  if (cv && typeof Katya3Entity === "function") {
     const p = who || {};
-    try { DV_ENT = new DewiarEntity(cv, { style: p.avatar_url && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#8B7CFF",
+    try { DV_ENT = new Katya3Entity(cv, { style: p.avatar_url && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#8B7CFF",
       image: p.avatar_url || null, live: p.live || "", ring: false, soft: !!p.kids }); DV_ENT.set({ state: "idle", level: 0 }); } catch (e) { DV_ENT = null; }
   }
 }
 let DV_ENT = null;
 
-/* «Подключить ещё устройство»: код, QR (печать Dewiar или обычный), обратный отсчёт; подключилось — сразу видно */
+/* «Подключить ещё устройство»: код, QR (печать YaPro Katya_3 Осмысление или обычный), обратный отсчёт; подключилось — сразу видно */
 function dvCodeHide() { clearInterval(DV_TICK); DV_CODE = null; $("#dv-code").hidden = true; $("#dv-give-go").textContent = "Показать код"; loadMyDevices(false); }
 $("#dv-give-go").onclick = async (ev) => {
   const r = $("#dv-give-res");
-  if (DV && !DV.can_pair) { r.className = "res bad"; r.textContent = "Сначала нужен вход в Dewiar: введите код с другого устройства справа или подключите Dewiar в «Мозге»."; return; }
+  if (DV && !DV.can_pair) { r.className = "res bad"; r.textContent = "Сначала нужен вход в YaPro Katya_3 Осмысление: введите код с другого устройства справа или подключите YaPro Katya_3 Осмысление в «Мозге»."; return; }
   ev.target.disabled = true; r.className = "res"; r.textContent = "";
   try {
     const d = await core.call("pair_new");
     if (!d.code) { r.className = "res bad"; r.textContent = d.text || "Код не выдан."; return; }
     DV_CODE = { code: d.code, until: Date.now() + (d.expires || 600) * 1000, known: ((DV && DV.devices) || []).map(x => x.id) };
     $("#dv-digits").textContent = d.code.slice(0, 3) + " " + d.code.slice(3);
-    const link = d.link || ("dewiar://pair?c=" + d.code), seal = window.DewiarCodes ? DewiarCodes.seal(link) : "";
+    const link = d.link || ("katya3://pair?c=" + d.code), seal = window.Katya3Codes ? Katya3Codes.seal(link) : "";
     $("#dv-qr").innerHTML = seal || (typeof qrSvg === "function" ? qrSvg(link) : ""); $("#dv-qr").classList.toggle("seal", !!seal);
     $("#dv-code").hidden = false; ev.target.textContent = "Новый код";
     const tick = () => { const s = Math.round((DV_CODE.until - Date.now()) / 1000); if (s <= 0) { dvCodeHide(); r.className = "res"; r.textContent = "Код устарел — покажите новый."; return; }
@@ -218,8 +218,8 @@ $("#dv-take-go").onclick = async (ev) => {
   try {
     const d = await core.call("pair_claim", { code });
     $("#dv-codein").value = "";
-    r.className = "res ok"; r.textContent = (d.account ? "Готово — вход тем же аккаунтом. " : "Готово. ") + "Это устройство — та же Лира: память, заметки и дела придут в течение минуты."
-      + (d.brain_kept ? " Ваша модель осталась главной." : " Отвечают модели Dewiar.");
+    r.className = "res ok"; r.textContent = (d.account ? "Готово — вход тем же аккаунтом. " : "Готово. ") + "Это устройство — та же Катя: память, заметки и дела придут в течение минуты."
+      + (d.brain_kept ? " Ваша модель осталась главной." : " Отвечают модели YaPro Katya_3 Осмысление.");
     setTimeout(() => loadMyDevices(true), 2500);
   } catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; }
 };
@@ -230,7 +230,7 @@ $("#dv-rename").onclick = async () => {
 };
 $("#dv-now").onclick = async (ev) => {
   const st = (DV && DV.sync) || {};
-  if (!st.available || !st.on) { toast(!st.available ? "Синхронизации пока нет: нужен вход в Dewiar — введите код с другого устройства" : "Синхронизация выключена — включите переключатель рядом", 4000); return; }
+  if (!st.available || !st.on) { toast(!st.available ? "Синхронизации пока нет: нужен вход в YaPro Katya_3 Осмысление — введите код с другого устройства" : "Синхронизация выключена — включите переключатель рядом", 4000); return; }
   ev.target.disabled = true; $("#dv-sync-st").textContent = "Синхронизирую…";
   try { await core.call("sync_now"); } catch (e) { toast(e.message); }
   await loadMyDevices(true);
@@ -242,8 +242,8 @@ $("#dv-e2e").onchange = async (ev) => {
   try { await core.call("sync_e2e", { on }); } catch (x) { toast(x.message); } loadMyDevices(false);
 };
 
-/* «Телефон по Wi-Fi — без dewiar.pro» (0.59, core/homehub.py): переключатель — компьютер слушает домашнюю сеть; «Показать
-   код» — QR со ссылкой dewiar://home (адреса, номер ключа, ключ) на 10 минут; подключился — телефон в списке («Отключить»
+/* «Телефон по Wi-Fi — без katya3.pro» (0.59, core/homehub.py): переключатель — компьютер слушает домашнюю сеть; «Показать
+   код» — QR со ссылкой katya3://home (адреса, номер ключа, ключ) на 10 минут; подключился — телефон в списке («Отключить»
    — ключ удалён). Ядро: homelan_get, homelan_set {on, tasks}, homelan_pair, homelan_forget {tid} (home_* — умный дом Яндекса). */
 let DV_HOME = null, DV_HTICK = 0, DV_HPOLL = 0;
 /* №1200 (30.11): телефон «по Wi-Fi» сутки «был 23 ч назад», заметки не доходят — а почему, не сказано (на телефоне был VPN:
@@ -260,7 +260,7 @@ function dvHome(h) {
     r.textContent = !h.on ? "" : !h.running ? "Не получилось слушать сеть — " + (h.error || "порт занят") : !h.ips.length ? "Этот компьютер сейчас не в домашней сети."
       : h.ok === false ? "Не синхронизировалось: " + h.error
       : `Включено${t ? " · обмен в " + t : ""} · адрес компьютера в сети: ${h.ips[0]}${h.win && !(h.phones || []).length ? ". Если Windows спросит про доступ к сети — разрешите для частной сети." : ""}`
-        + (dvHomeStale(h) ? `. Телефон давно не заходил — он не видит компьютер: выключите на телефоне VPN (значок ключа) или разрешите в нём доступ к локальной сети${h.win ? ", в брандмауэре Windows разрешите Dewiar для частной сети" : ""}; телефон и компьютер — в одной сети Wi-Fi.` : ""); }
+        + (dvHomeStale(h) ? `. Телефон давно не заходил — он не видит компьютер: выключите на телефоне VPN (значок ключа) или разрешите в нём доступ к локальной сети${h.win ? ", в брандмауэре Windows разрешите YaPro Katya_3 Осмысление для частной сети" : ""}; телефон и компьютер — в одной сети Wi-Fi.` : ""); }
   $("#dv-home-list").innerHTML = (h.phones || []).map(p => { const on = Date.now() / 1000 - (p.seen || 0) < DV_ONLINE;
     return `<li class="${on ? "on" : ""}"><span class="dv-ic phone"><svg viewBox="0 0 24 24">${DV_IC.phone}</svg></span><div class="dv-row"><b>${escH(p.name || "Телефон")}</b>`
       + `<small><span class="dv-dot"></span>${on ? "на связи сейчас" : dvAgo(p.seen)}</small></div><button class="btn small" type="button" data-hforget="${escH(p.tid)}">Отключить</button></li>`; }).join("");
@@ -270,7 +270,7 @@ function dvHome(h) {
     try { dvHome(await core.call("homelan_forget", { tid: b.dataset.hforget })); toast("Телефон отключён"); } catch (e) { toast(e.message); }
   });
 }
-/* способ связи: вкладки «Через dewiar.pro» / «Дома по Wi-Fi»; по умолчанию — включённый (Wi-Fi включён или входа в Dewiar нет) */
+/* способ связи: вкладки «Через katya3.pro» / «Дома по Wi-Fi»; по умолчанию — включённый (Wi-Fi включён или входа в YaPro Katya_3 Осмысление нет) */
 let DV_WAY = null;
 try { DV_WAY = localStorage.getItem("dv-way"); } catch (e) { }
 function dvWay(w, user) {
@@ -305,7 +305,7 @@ $("#dv-home-go").onclick = async (ev) => {
       let x; try { x = await core.call("homelan_get"); } catch (e) { return; }
       const fresh = (x.phones || []).find(q => q.tid === p.tid);
       dvHome(x);
-      if (fresh) { dvHomeCodeHide(); toast(`Подключился «${fresh.name || "телефон"}» — теперь это одна Лира`, 4000); loadMyDevices(false); }
+      if (fresh) { dvHomeCodeHide(); toast(`Подключился «${fresh.name || "телефон"}» — теперь это одна Катя`, 4000); loadMyDevices(false); }
     }, 3000);
   } catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; }
 };
@@ -317,7 +317,7 @@ $("#dv-brains-go").onclick = async (ev) => {
   const r = $("#dv-brains-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "Спрашиваю ваши устройства…";
   try {
     const d = await core.call("brains_pull");
-    if (!d.sent) { r.className = "res bad"; r.textContent = "Других ваших устройств с Dewiar пока не видно — подключите их кодом выше, и пусть одно из них будет включено."; ev.target.disabled = false; return; }
+    if (!d.sent) { r.className = "res bad"; r.textContent = "Других ваших устройств с YaPro Katya_3 Осмысление пока не видно — подключите их кодом выше, и пусть одно из них будет включено."; ev.target.disabled = false; return; }
     r.textContent = "Жду ответа — устройство с мозгами должно быть включено (до 10 минут)…";
     clearInterval(DV_BR); let n = 0;
     DV_BR = setInterval(async () => { if (++n > 120) { clearInterval(DV_BR); ev.target.disabled = false; if (!r.classList.contains("ok")) r.textContent = "Ответа не было — включите устройство с мозгами и попробуйте ещё раз."; return; }
@@ -334,5 +334,5 @@ function dvBrains(st) {
   $("#dv-brains-go").disabled = false; clearInterval(DV_BR);
 }
 core.on("brains", (e) => dvBrains(e.data));
-// синхронизация принесла «давай станем одной Лирой» — раздел открыт: показать сразу
+// синхронизация принесла «давай станем одной Катей» — раздел открыт: показать сразу
 core.on("devices_near", () => { if ($("#p-devices") && $("#p-devices").classList.contains("cur")) loadMyDevices(false); });

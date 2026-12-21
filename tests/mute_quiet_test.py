@@ -1,4 +1,4 @@
-"""Микрофон выключен и ложные срабатывания (отзыв 14.10: «часто удобно, чтобы Лира была, но не слушала фон — выключаю
+"""Микрофон выключен и ложные срабатывания (отзыв 14.10: «часто удобно, чтобы Катя была, но не слушала фон — выключаю
 микрофон, а виджет темнеет и некрасив»; «ложно сработала — нажимаю на лицо, замолкает, и опять начинает»):
 — «микрофон выключен»: портрет в полную яркость и цвет, как в покое (видно по значку и подписи); «нет связи» — тусклый;
 — остановили нажатием ответ, начатый по голосу, в первые секунды — минуту не откликаемся на голос, нажатие работает;
@@ -7,7 +7,7 @@ import io, os, shutil, subprocess, sys, tempfile, time
 from PIL import Image, ImageStat
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -29,7 +29,7 @@ shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 240, "height": 240})
-    pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(2500)          # Лира с живым лицом, как в приложении
+    pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(2500)          # Катя с живым лицом, как в приложении
     def lum(state):
         pg.evaluate(f"() => {{ orb.set({{ state: '{state}' }}); }}"); pg.wait_for_timeout(1800)
         img = Image.open(io.BytesIO(pg.locator("#orb").screenshot())).convert("L")      # file:// — getImageData нельзя

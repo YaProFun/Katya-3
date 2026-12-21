@@ -18,70 +18,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson twenty-five — “A studio that fits you”.",
-   "tts": "This is Lira's Academy, lesson twenty-five — A studio that fits you."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson twenty-five — “A studio that fits you”.",
+   "tts": "This is Katya's Academy, lesson twenty-five — A studio that fits you."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "All I need is tasks, notes and my people. And here — clients, mailings, websites…",
    "tts": "All I need is tasks, notes and my people. And here — clients, mailings, websites…"
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Tap “Minimum” — and the menu shows only what's yours. Hidden sections don't even load.",
    "tts": "Tap Minimum — and the menu shows only what's yours. Hidden sections don't even load."
   },
   {
    "id": "s3a",
    "scene": "sets",
-   "who": "lira",
+   "who": "katya",
    "sub": "In “Appearance” — “What to show”: “Everything”, “For myself” — without work — and “Minimum”.",
    "tts": "In Appearance — What to show: Everything, For myself — without work — and Minimum."
   },
   {
    "id": "s4a",
    "scene": "hide",
-   "who": "lira",
+   "who": "katya",
    "sub": "Or with switches — a whole group or a single section. Hidden things keep working: reminders still arrive.",
    "tts": "Or with switches — a whole group or a single section. Hidden things keep working: reminders still arrive."
   },
   {
    "id": "s5a",
    "scene": "find",
-   "who": "lira",
+   "who": "katya",
    "sub": "Need a hidden section? Find it with search on “Home” and bring it back in one tap.",
    "tts": "Need a hidden section? Find it with search on Home and bring it back in one tap."
   },
   {
    "id": "s6a",
    "scene": "lite",
-   "who": "lira",
+   "who": "katya",
    "sub": "Slow computer? “Light view”: no blur or glass — and the studio responds faster.",
    "tts": "Slow computer? Light view: no blur or glass — and the studio responds faster."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All of this is in the studio, the “Appearance” section, at the very top.",
    "tts": "All of this is in the studio, the Appearance section, at the very top."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

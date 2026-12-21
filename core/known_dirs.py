@@ -1,6 +1,6 @@
 """Известные папки человека по имени: «Загрузки», «Документы», «Рабочий стол», «Музыка», «Изображения», «Видео» — и их
 английские имена. Стенд 08.12 («Почисти мне папку Загрузки от дубликатов» — 0 из 5): модель давала задаче «~/Загрузки», а на
-компьютере папка называлась «Downloads» (или её не было) — задача не запускалась, Лира говорила «папка не найдена».
+компьютере папка называлась «Downloads» (или её не было) — задача не запускалась, Катя говорила «папка не найдена».
 Один слой для всех: имя известной папки → настоящий путь (Windows — SHGetKnownFolderPath, Linux — xdg-user-dir, иначе
 ~/Имя или ~/Name — какая есть). Используют задачи (tasks.create) и разбор папок из цели (tools_tasks.guess_folders)."""
 import os
@@ -35,8 +35,8 @@ def resolve(name, home=None, create=True):
     if not v:
         return None
     win, xdg, ru, en = v
-    if xdg == "DOWNLOAD" and home is None and os.environ.get("DEWIAR_DOWNLOADS"):
-        d = Path(os.environ["DEWIAR_DOWNLOADS"])           # своя папка загрузок (как export.downloads_dir; экзамен — песочница)
+    if xdg == "DOWNLOAD" and home is None and os.environ.get("KATYA3_DOWNLOADS"):
+        d = Path(os.environ["KATYA3_DOWNLOADS"])           # своя папка загрузок (как export.downloads_dir; экзамен — песочница)
         if create:
             d.mkdir(parents=True, exist_ok=True)
         return d if d.is_dir() else None

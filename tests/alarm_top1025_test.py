@@ -1,10 +1,10 @@
 """Окно напоминания — над своими окнами (25.10, владелец: «включил компьютер… звук „Пропущено напоминание“ играл и играл,
-а окошко пряталось под виджетом Лиры и под текстовым редактором — я его не видел»). Пока напоминание открыто, оно
+а окошко пряталось под виджетом Кати и под текстовым редактором — я его не видел»). Пока напоминание открыто, оно
 каждые 1,5 с поднимается наверх без кражи фокуса (Linux — keep_above + raise, Windows — HWND_TOPMOST и SWP_NOACTIVATE);
 закрыли или пришло новое — подъёмы прекращаются."""
 import os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -1,11 +1,11 @@
-"""№834 (17.11, Windows, масштаб 80 %): «открываешь главное окно — шрифт крупный, сворачиваешь Лиру — шрифт уменьшается,
+"""№834 (17.11, Windows, масштаб 80 %): «открываешь главное окно — шрифт крупный, сворачиваешь Катю — шрифт уменьшается,
 что-то исчезает из меню». Масштаб из настроек и видимость разделов ставились только при ответе ядра (hello), а если там
 что-то падало — только при первом изменении настроек (свернули виджет — сохранилось его место). Теперь масштаб — сразу
 из адреса окна (ui/app.py, macui: &zoom=…&text=…) или из запомненного, а refreshStatic в hello — первым и отдельно."""
 import json, os, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     z2 = pg.evaluate("() => document.documentElement.style.zoom")
     ok(z2 == "0.9", f"без адреса — последний запомненный масштаб: {z2}")
     b.close()
-dj = (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8")
+dj = (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 ok("for (const f of [refreshStatic, renderPersonas" in dj, "в hello масштаб и разделы — первыми, сбой отрисовки их не отменяет")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

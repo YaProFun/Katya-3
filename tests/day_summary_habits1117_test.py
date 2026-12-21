@@ -7,7 +7,7 @@
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -18,7 +18,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), HOME=str(tmp / "home"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), HOME=str(tmp / "home"))
 (tmp / "home").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 import acts_day  # noqa: E402
@@ -70,7 +70,7 @@ ok("Обед не забудь взять карту" in plain, "вне итог
 prompt = EM.MusicMixin._job_prompt(types.SimpleNamespace(_routine_note=types.MethodType(EM.MusicMixin._routine_note, e),
                                                          _habits=e._habits), items[2])
 ok(EA.HABIT_TURN_RX.search(prompt.split("»", 1)[0]), "поручение «Итог дня» в 21:00 — ход-итог")
-for t in ("Итог дня", "Лира, подведи итоги дня", "что я сегодня сделал?"):
+for t in ("Итог дня", "Катя, подведи итоги дня", "что я сегодня сделал?"):
     ok(EA.HABIT_TURN_RX.search(t), f"«{t}» словами — тоже ход-итог")
 for t in ("Проверь почту и скажи, если пришло важное", "Напомни завтра в 9 позвонить маме"):
     ok(not EA.HABIT_TURN_RX.search(t), f"«{t}» — не итог")
@@ -90,7 +90,7 @@ src = (ROOT / "core/answer_prompt.py").read_text(encoding="utf-8")
 ok("now_line(self.done, skip=self._habit_pred()" in src, "справка разговора — всегда без привычек")
 
 # ответ, который пришёл владельцу, — переспрос и не вслух
-said = ("Сегодня сделано: обед с картой (отмечено), плюс заметки по АИГЕН, регистрации ЦОД на Девиар ПРО, правкам Лиры и "
+said = ("Сегодня сделано: обед с картой (отмечено), плюс заметки по АИГЕН, регистрации ЦОД на Девиар ПРО, правкам Кати и "
         "плану обновлений. Трат за день нет. На завтра разовых дел нет.")
 fix = Q.habit_said(said, e.turn.habit)
 ok(fix and "Обед не забудь взять карту".lower() in fix.lower(), "«обед с картой (отмечено)» — названа привычка: переделать")

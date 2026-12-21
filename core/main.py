@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ядро Dewiar: настройки, персонажи, Engine (слух, мозг, голос) и Bridge — WebSocket для интерфейса на 127.0.0.1.
+"""Ядро YaPro Katya_3 Осмысление: настройки, персонажи, Engine (слух, мозг, голос) и Bridge — WebSocket для интерфейса на 127.0.0.1.
 Linux: служба пользователя (systemd --user); Windows: ядро запускает интерфейс (ui/app.py), без консоли.
 
     python3 core/main.py              # обычный запуск
@@ -23,8 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))      # модули я�
 
 def own_python(exe=None, here=None):
     """№761–764 (16.11, Windows): ядро запустили вручную «python main.py --debug» — системным Python 3.11, а не тем, что
-    поставил установщик (<папка Dewiar>\\python): нет vosk и других библиотек, слух падает, студия — «нет связи с ядром».
-    -> путь к своему python.exe, если Dewiar установлен установщиком и запущен чужим Python; иначе None."""
+    поставил установщик (<папка YaPro Katya_3 Осмысление>\\python): нет vosk и других библиотек, слух падает, студия — «нет связи с ядром».
+    -> путь к своему python.exe, если YaPro Katya_3 Осмысление установлен установщиком и запущен чужим Python; иначе None."""
     here = Path(here or __file__).resolve()
     exe = Path(exe or sys.executable)
     own = here.parent.parent.parent / "python" / "python.exe"        # <папка>\app\core\main.py -> <папка>\python
@@ -61,13 +61,13 @@ def main():
     ap.add_argument("--log", help="писать журнал в файл (Windows: без консоли)")
     ap.add_argument("--server", action="store_true",
                     help="режим сервера: без микрофона и звука — задачи с телефона, синхронизация, Telegram, напоминания "
-                         "круглосуточно (packaging/dewiar-server.service)")
+                         "круглосуточно (packaging/katya3-server.service)")
     args = ap.parse_args()
 
     own = own_python() if os.name == "nt" else None
     if own is not None:                         # чужой Python — перезапуск своим, с теми же ключами
-        print(f"Dewiar: ядро запущено не тем Python ({sys.executable}). Запускаю своим: {own}\n"
-              "Обычно Dewiar запускают ярлыком «Dewiar» в меню «Пуск» — ядро и окна поднимаются сами.", flush=True)
+        print(f"YaPro Katya_3 Осмысление: ядро запущено не тем Python ({sys.executable}). Запускаю своим: {own}\n"
+              "Обычно приложение запускают ярлыком «YaPro Katya_3 Осмысление» в меню «Пуск» — ядро и окна поднимаются сами.", flush=True)
         import subprocess
         sys.exit(subprocess.call([str(own), "-X", "utf8", str(Path(__file__).resolve()), *sys.argv[1:]]))
 
@@ -96,7 +96,7 @@ def main():
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO, handlers=handlers)
     for noisy in ("httpx", "httpcore", "websockets", "huggingface_hub"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
-    log = logging.getLogger("dewiar")
+    log = logging.getLogger("katya3")
 
     if args.devices:
         from audio_io import list_devices
@@ -117,16 +117,16 @@ def main():
     except Exception:  # noqa: BLE001
         pass
     import ortcfg
-    ortcfg.limit()                             # DEWIAR_ORT_THREADS — своё число потоков ONNX (голоса), иначе как есть
+    ortcfg.limit()                             # KATYA3_ORT_THREADS — своё число потоков ONNX (голоса), иначе как есть
     fail = STATE_DIR / "core.fail"            # почему ядро не запустилось — интерфейс прочтёт и объяснит (антивирус?); удачный запуск его стирает
     try:
         import net
-        net.install()                          # прокси для серверов Dewiar — во всех запросах программы
+        net.install()                          # прокси для серверов YaPro Katya_3 Осмысление — во всех запросах программы
         from bridge import Bridge
         from engine import Engine
         from personas import Personas
 
-        log.info("Dewiar %s — запуск ядра", VERSION)
+        log.info("YaPro Katya_3 Осмысление %s — запуск ядра", VERSION)
         try:                                   # №521, №523: прошлый запуск упал посреди работы — сторож окна (ui/app.py core_guard)
             import json as _json               # записал код выхода: оставим его в журнале — он уходит в отчёт
             ex = STATE_DIR / "core.exit"
@@ -141,7 +141,7 @@ def main():
         egress.install(settings, STATE_DIR / "egress.json")
         egress.set_local_only(bool(settings.get("privacy", "local_only")))
         bridge = Bridge(ensure_token(), port=WS_PORT)
-        server = args.server or os.environ.get("DEWIAR_SERVER") == "1"
+        server = args.server or os.environ.get("KATYA3_SERVER") == "1"
         engine = Engine(settings, Personas(), bridge, wav_input=args.wav, null_player=args.null_audio or server, server=server)
         bridge.handler = engine.command
         bridge.start()

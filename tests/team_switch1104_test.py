@@ -1,15 +1,15 @@
-"""№515 (пакет 04.11, компьютер 0.80.0): «нужно научить модели Джарвис, Кодер, Лира понимать, что они переходят от одной
+"""№515 (пакет 04.11, компьютер 0.80.0): «нужно научить модели Джарвис, Кодер, Катя понимать, что они переходят от одной
 модели к другой». У каждого персонажа свой разговор (23.10) — чужой в окно модели не попадал вовсе, и Кодер не знал,
-что до него говорила Лира («Кодер и Лира, вы работаете сообща?»). Теперь на месте чужого разговора — пометка «до этого
-пользователь говорил с коллегой — Лира; дальше отвечаешь ты — Кодер» (без самого разговора), а смена модели у персонажа
+что до него говорила Катя («Кодер и Катя, вы работаете сообща?»). Теперь на месте чужого разговора — пометка «до этого
+пользователь говорил с коллегой — Катя; дальше отвечаешь ты — Кодер» (без самого разговора), а смена модели у персонажа
 — пометка «до этого отвечала модель A, дальше — B». Модель ответа хранится в истории и переживает перезапуск."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -20,8 +20,8 @@ def ok(c, m):
 
 
 import engine_answer as EA  # noqa: E402
-NAMES = {"lira": "Лира", "coder": "Кодер", "jarvis": "Джарвис"}
-H = [{"role": "user", "content": "Лира, привет"}, {"role": "assistant", "content": "Привет! Чем займёмся?", "who": "lira", "model": "gemma4:12b"},
+NAMES = {"katya": "Катя", "coder": "Кодер", "jarvis": "Джарвис"}
+H = [{"role": "user", "content": "Катя, привет"}, {"role": "assistant", "content": "Привет! Чем займёмся?", "who": "katya", "model": "gemma4:12b"},
      {"role": "user", "content": "Кодер, помоги с сервером"}, {"role": "assistant", "content": "Покажи конфиг nginx.", "who": "coder", "model": "qwen2.5-coder:14b"},
      {"role": "user", "content": "Вот он"}, {"role": "assistant", "content": "Порт 9000 занят — смени на 9001.", "who": "coder", "model": "qwen2.5-coder:14b"},
      {"role": "user", "content": "Джарвис, проверь папку"}, {"role": "assistant", "content": "Папка проверена: 120 файлов.", "who": "jarvis", "model": "gemma4:12b"}]
@@ -29,8 +29,8 @@ H = [{"role": "user", "content": "Лира, привет"}, {"role": "assistant"
 # 1) Кодер: его разговор + пометки, кто говорил до и после
 w = EA.team_window(H, "coder", NAMES.get, model="qwen2.5-coder:14b")
 marks = [m["content"] for m in w if m.get("team")]
-ok(len(marks) == 2, f"две пометки о коллегах (Лира до, Джарвис после): {len(marks)}")
-ok("с коллегой — Лира (1 реплика)" in marks[0] and "дальше отвечаешь ты — Кодер" in marks[0], "до Кодера говорила Лира — Кодер это знает")
+ok(len(marks) == 2, f"две пометки о коллегах (Катя до, Джарвис после): {len(marks)}")
+ok("с коллегой — Катя (1 реплика)" in marks[0] and "дальше отвечаешь ты — Кодер" in marks[0], "до Кодера говорила Катя — Кодер это знает")
 ok("с коллегой — Джарвис" in marks[1] and "дальше отвечаешь ты — Кодер" in marks[1], "после — Джарвис, а теперь снова Кодер")
 ok(not any("Чем займёмся" in m["content"] or "120 файлов" in m["content"] for m in w), "чужих ответов в окне нет (решение 23.10 в силе)")
 ok(w[-1].get("team"), "последним — пометка о Джарвисе: вопрос дальше явно к Кодеру")
@@ -52,25 +52,25 @@ class C:
 
 eng = type("E", (), {"s": S("coder"), "conv": C(), "history": H, "personas": P()})()
 cls = next(v for v in vars(EA).values() if isinstance(v, type) and "_messages" in vars(v))
-msgs = cls._messages(eng, "Кодер и Лира, вы работаете сообща?", (), {"model": "qwen2.5-coder:14b"})
+msgs = cls._messages(eng, "Кодер и Катя, вы работаете сообща?", (), {"model": "qwen2.5-coder:14b"})
 last = msgs[-1]["content"]
-ok("Джарвис" in last and "[Теперь пользователь обращается к тебе:]\nКодер и Лира, вы работаете сообща?" in last, "вопрос — после пометки, явно Кодеру")
+ok("Джарвис" in last and "[Теперь пользователь обращается к тебе:]\nКодер и Катя, вы работаете сообща?" in last, "вопрос — после пометки, явно Кодеру")
 ok(all(set(m) == {"role", "content"} for m in msgs) and all(a["role"] != b["role"] or a["role"] == "assistant" for a, b in zip(msgs, msgs[1:])),
    "служебные поля не уходят модели, роли чередуются")
 
 # 3) смена модели у того же персонажа
-H2 = [{"role": "user", "content": "Лира, привет"}, {"role": "assistant", "content": "Привет!", "who": "lira", "model": "gemma4:12b"},
-      {"role": "user", "content": "Как дела?"}, {"role": "assistant", "content": "Отлично.", "who": "lira", "model": "gemma4:12b"}]
-w = EA.team_window(H2, "lira", NAMES.get, model="DWR Chat Qwen")
-ok(w[-1].get("mark") and "до этого отвечала «gemma4:12b», дальше — «DWR Chat Qwen»" in w[-1]["content"] and "тот же разговор с тобой, Лира" in w[-1]["content"],
-   "сменили мозг Лиры — пометка «до этого модель gemma, дальше — новая»")
-ok(not any(m.get("mark") for m in EA.team_window(H2, "lira", NAMES.get, model="gemma4:12b")), "модель та же — пометки нет")
-H3 = H2 + [{"role": "user", "content": "А теперь?"}, {"role": "assistant", "content": "Тоже хорошо.", "who": "lira", "model": "DWR Chat Qwen"}]
-w = EA.team_window(H3, "lira", NAMES.get, model="DWR Chat Qwen")
+H2 = [{"role": "user", "content": "Катя, привет"}, {"role": "assistant", "content": "Привет!", "who": "katya", "model": "gemma4:12b"},
+      {"role": "user", "content": "Как дела?"}, {"role": "assistant", "content": "Отлично.", "who": "katya", "model": "gemma4:12b"}]
+w = EA.team_window(H2, "katya", NAMES.get, model="DWR Chat Qwen")
+ok(w[-1].get("mark") and "до этого отвечала «gemma4:12b», дальше — «DWR Chat Qwen»" in w[-1]["content"] and "тот же разговор с тобой, Катя" in w[-1]["content"],
+   "сменили мозг Кати — пометка «до этого модель gemma, дальше — новая»")
+ok(not any(m.get("mark") for m in EA.team_window(H2, "katya", NAMES.get, model="gemma4:12b")), "модель та же — пометки нет")
+H3 = H2 + [{"role": "user", "content": "А теперь?"}, {"role": "assistant", "content": "Тоже хорошо.", "who": "katya", "model": "DWR Chat Qwen"}]
+w = EA.team_window(H3, "katya", NAMES.get, model="DWR Chat Qwen")
 k = next(i for i, m in enumerate(w) if m.get("mark"))
 ok(w[k - 1]["content"] == "Отлично." and w[k + 1]["content"] == "А теперь?" and w[k + 2]["content"] == "Тоже хорошо." and sum(1 for m in w if m.get("mark")) == 1,
    "смена посреди истории — пометка ровно на месте смены")
-ok(not any(m.get("mark") for m in EA.team_window([{"role": "user", "content": "x"}, {"role": "assistant", "content": "y", "who": "lira"}], "lira", NAMES.get, model="m")),
+ok(not any(m.get("mark") for m in EA.team_window([{"role": "user", "content": "x"}, {"role": "assistant", "content": "y", "who": "katya"}], "katya", NAMES.get, model="m")),
    "старая история без модели — без пометок")
 ok(EA.model_label({"model": "chat", "title": "DWR Chat Qwen 3.8"}) == "DWR Chat Qwen 3.8" and EA.model_label({"model": "gemma4:12b"}) == "gemma4:12b",
    "имя модели: облачная — по названию, своя — по модели")
@@ -93,7 +93,7 @@ ok("дальше отвечаешь ты]» значит: слово перех�
 # 5) экзамен: новый персонаж знает, кто говорил до него
 sc = {s["id"]: s for s in json.loads((ROOT / "data/exam/scenarios.json").read_text(encoding="utf-8"))["scenarios"]}
 t = sc.get("team_knows_switch") or {}
-ok([s.get("persona") for s in t.get("steps", [])] == ["lira", "patrik"] and "Лир" in t.get("expect", {}).get("any", []),
+ok([s.get("persona") for s in t.get("steps", [])] == ["katya", "katerina"] and "Лир" in t.get("expect", {}).get("any", []),
    "сценарий экзамена «Новый персонаж знает, кто говорил до него»")
 print("ИТОГ:", "OK" if not fails else f"{len(fails)} ошибок")
 sys.exit(1 if fails else 0)

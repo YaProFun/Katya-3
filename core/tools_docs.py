@@ -26,7 +26,7 @@ def t_search_documents(a, ctx):
         return _doc_read(kn, a, q, mine)
     if not q:
         raise ToolError("что искать? Назови ключевые слова (query) или файл (file), чтобы читать его подряд")
-    try:                                           # мозг — облако Dewiar: кандидатов больше, лучшие выберет реранкер
+    try:                                           # мозг — Legasy Brain 🧠: кандидатов больше, лучшие выберет реранкер
         rr = (ctx.get("kb_rerank") or (lambda: None))()
     except Exception:  # noqa: BLE001
         rr = None
@@ -89,7 +89,7 @@ def _doc_read(kn, a, q, mine):
 
 
 def t_ask_knowledge(a, ctx):
-    """Вопрос к Знаниям на сайте Dewiar (account.py); base — база или раздел библиотеки по названию."""
+    """Вопрос к Знаниям на сайте YaPro Katya_3 Осмысление (account.py); base — база или раздел библиотеки по названию."""
     acc = ctx.get("account")
     if not acc:
         raise ToolError("аккаунт недоступен")
@@ -421,7 +421,7 @@ def _transcripts(ctx):
 
 
 def t_transcribe(a, ctx):
-    """Плагин «Расшифровка» (1.0.33): аудио или видео -> текст с метками времени и .srt; идёт в фоне, готово — Лира скажет."""
+    """Плагин «Расшифровка» (1.0.33): аудио или видео -> текст с метками времени и .srt; идёт в фоне, готово — Катя скажет."""
     try:
         return _transcripts(ctx).tool_start(a.get("path") or "", a.get("name") or "")
     except ValueError as e:

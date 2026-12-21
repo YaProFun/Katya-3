@@ -9,7 +9,7 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -27,7 +27,7 @@ ok('id: "pinball"' in shelf and "Звёздный пинбол" in shelf, "пи�
 gj = (ARC / "pinball/game.js").read_text(encoding="utf-8")
 ok(not re.search(r"https?://", gj), "игра не ходит в интернет")
 import engine_base as EB  # noqa: E402
-for t in ("давай поиграем в пинбол", "открой пинбол", "лира, сыграем в звёздный пинбол"):
+for t in ("давай поиграем в пинбол", "открой пинбол", "катя, сыграем в звёздный пинбол"):
     ok(EB.window_phrase(t) == "play" and EB.play_game(t) == "pinball", f"«{t}» → пинбол")
 ok('"pinball": "«Звёздный пинбол»"' in srctext.text(ROOT, "core/engine_commands.py"), "ядро говорит «Открываю «Звёздный пинбол»»")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")

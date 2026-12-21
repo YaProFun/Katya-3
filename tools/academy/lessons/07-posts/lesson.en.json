@@ -19,84 +19,84 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson seven — “Posts in Telegram”.",
    "tts": "Hi! This is AI Academy, lesson seven — Posts in Telegram."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "You have a channel, but no time to write. The last post was a month ago.",
    "tts": "You have a channel, but no time to write. The last post was a month ago."
   },
   {
    "id": "s3a",
    "scene": "write",
-   "who": "lira",
+   "who": "katya",
    "sub": "Make the character's bot an administrator of the channel — and I'll publish.",
    "tts": "Make the character's bot an administrator of the channel — and I'll publish."
   },
   {
    "id": "s3b",
    "scene": "write",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Come up with a post about the new oolong” — I'll write it in my own character, from your knowledge.",
    "tts": "Come up with a post about the new oolong — I'll write it in my own character, from your knowledge."
   },
   {
    "id": "s4a",
    "scene": "when",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll publish it right away or on schedule — say, Friday at ten.",
    "tts": "I'll publish it right away or on schedule — say, Friday at ten."
   },
   {
    "id": "s5a",
    "scene": "rubric",
-   "who": "lira",
+   "who": "katya",
    "sub": "A column like “weekdays at ten — tip of the day” writes itself. All you do is tap “Publish”.",
    "tts": "A column like weekdays at ten — tip of the day writes itself. All you do is tap Publish."
   },
   {
    "id": "s6a",
    "scene": "poll",
-   "who": "lira",
+   "who": "katya",
    "sub": "A poll works too: “Which tea should we bring next time?”",
    "tts": "A poll works too: Which tea should we bring next time?"
   },
   {
    "id": "s7a",
    "scene": "group",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll welcome newcomers to the group — with one message for everyone.",
    "tts": "I'll welcome newcomers to the group — with one message for everyone."
   },
   {
    "id": "s7b",
    "scene": "group",
-   "who": "lira",
+   "who": "katya",
    "sub": "And honestly: on behalf of the channel, with no made-up reviews or people.",
    "tts": "And honestly: on behalf of the channel, with no made-up reviews or people."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All of this is in the studio: “Telegram bot” → “Posts”.",
    "tts": "All of this is in the studio: Telegram bot, Posts."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

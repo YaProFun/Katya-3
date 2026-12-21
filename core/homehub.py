@@ -1,4 +1,4 @@
-"""«Дома по Wi-Fi» — синхронизация телефона и компьютера напрямую, без dewiar.pro (0.59; владелец 28.10: «Свой сервер
+"""«Дома по Wi-Fi» — синхронизация телефона и компьютера напрямую, без katya3.local (0.59; владелец 28.10: «Свой сервер
 в телефоне — не нужно», напрямую по домашнему Wi-Fi — «подойдёт»).
 
 Компьютер становится маленьким узлом синхронизации: тот же обмен, что ?p=/sync в cloud.php (формат запросов и ответов
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import closecrypto as CC
 
-log = logging.getLogger("dewiar.homehub")
+log = logging.getLogger("katya3.homehub")
 
 PORT = 8766
 PORTS = 10                                   # занят — следующий, до 8775
@@ -134,11 +134,11 @@ class HomeHub:
             return {"tid": tid, "k": k, "until": now + PAIR_TTL}
 
     def pair_link(self, p):
-        """Ссылка для кода на экране: dewiar://home?u=<адреса через запятую>&t=<номер>&k=<ключ>&h=<узел>&n=<имя>."""
+        """Ссылка для кода на экране: katya3://home?u=<адреса через запятую>&t=<номер>&k=<ключ>&h=<узел>&n=<имя>."""
         from urllib.parse import quote
         ips = lan_addresses()
         us = ",".join(f"http://{ip}:{self.port}/" for ip in ips)
-        return (f"dewiar://home?u={quote(us, safe='')}&t={p['tid']}&k={quote(p['k'], safe='')}&h={self.hub_id()}"
+        return (f"katya3://home?u={quote(us, safe='')}&t={p['tid']}&k={quote(p['k'], safe='')}&h={self.hub_id()}"
                 f"&n={quote(str(self.name() or 'Компьютер')[:40], safe='')}")
 
     def phones(self):
@@ -272,7 +272,7 @@ class HomeHub:
                 old = [d for d in self._devs() if isinstance(d, dict)]
                 devs = [d for d in old if d.get("id") != dev and d.get("seen", 0) > self.now() - 90 * 86400]
                 if dev:
-                    try:                                 # когда говорили с Лирой на телефоне (1.0.36) — приветствию компьютера
+                    try:                                 # когда говорили с Катей на телефоне (1.0.36) — приветствию компьютера
                         act = min(int(body.get("act") or 0), int(self.now()))
                     except (TypeError, ValueError):
                         act = 0
@@ -356,7 +356,7 @@ class HomeHub:
 
 def _handler(hub):
     class H(BaseHTTPRequestHandler):
-        server_version = "Dewiar"
+        server_version = "YaPro Katya_3 Осмысление"
         sys_version = ""
 
         def log_message(self, *a):            # без строк о каждом запросе
@@ -390,7 +390,7 @@ def _handler(hub):
 
         def do_GET(self):                      # «жив ли узел» — без данных
             if self.path.split("?")[0] in ("/", "/hello"):
-                return self._send(200, json.dumps({"dewiar": "home", "id": hub.hub_id()}))
+                return self._send(200, json.dumps({"katya3": "home", "id": hub.hub_id()}))
             return self._err(404, "нет такого адреса")
 
         def do_POST(self):

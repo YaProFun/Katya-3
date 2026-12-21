@@ -1,10 +1,10 @@
 """№843 (17.11, телефон 0.9.51): «При попытке подключить мозги из компьютера пишет, что других устройств не обнаружено,
 хотя на скрине видно, что комп подключён». Синхронизация и передача мозгов — разные каналы: второй открывается, когда
 компьютер сам представится серверу. Теперь: список своих устройств перед ответом «нет» спрашивается заново, а если
-компьютер виден в «Все устройства» — ответ называет его и говорит, что сделать (запустить Dewiar, обновить)."""
+компьютер виден в «Все устройства» — ответ называет его и говорит, что сделать (запустить YaPro Katya_3 Осмысление, обновить)."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -16,7 +16,7 @@ def ok(c, m):
 
 js = r"""const src = require('fs').readFileSync(process.argv[1], 'utf8');
 const cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
-globalThis.DEV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако Dewiar" };
+globalThis.DEV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако YaPro Katya_3 Осмысление" };
 globalThis.DEVS = null; globalThis.syncStatus = { all: [] };
 let hellos = 0, devs = [];
 globalThis.syncCred = () => ({ token: "x" }); globalThis.DC = () => ({ b64d: (x) => x, encryptFor: () => "env" });
@@ -43,7 +43,7 @@ if not d:
     print(r.stderr[-1500:])
 ok(d.get("none") is False and d.get("hellosNone") == 1, "никого — список своих устройств спрошен заново, и только потом «нет»")
 ok("подключите их кодом" in (d.get("missEmpty") or ""), "других устройств и правда нет — прежний совет")
-ok("«N95» связан с этим телефоном" in (d.get("missPc") or "") and "1.0.22" in d["missPc"] and "Запустите на нём Dewiar" in d["missPc"],
+ok("«N95» связан с этим телефоном" in (d.get("missPc") or "") and "1.0.22" in d["missPc"] and "Запустите на нём YaPro Katya_3 Осмысление" in d["missPc"],
    f"компьютер виден в «Все устройства» — назван по имени и что сделать: {d.get('missPc')}")
 ok(d.get("late") is True and d.get("hellosLate") == 1 and d.get("posted") == 1, "компьютер представился позже — заново спрошенный список его находит, просьба уходит")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")

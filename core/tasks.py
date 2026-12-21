@@ -145,7 +145,7 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
         """№1123 (26.11, ключ Yandex AI Studio, DeepSeek): «сделать из документа на 2 страницы красивее — через полчаса
         выдал версию, а я попал на круглую сумму: более 11 млн токенов». Бюджет задачи был «без предела», а каждый шаг
         большой задачи шлёт модели всё сделанное заново. Теперь «Бюджет задачи: сам» — у платного ключа сервиса (не
-        Dewiar, не своя модель и не сервер дома) задача на 1,5 млн токенов: на половине — весточка, на 80 % — итог и
+        YaPro Katya_3 Осмысление, не своя модель и не сервер дома) задача на 1,5 млн токенов: на половине — весточка, на 80 % — итог и
         пауза, «продолжи» — ещё столько же. «Без предела» — только если выбрать его явно. -> токенов или 0."""
         try:
             import health
@@ -542,7 +542,7 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
 
     # ---------- выпуск 5: песочница, служебные файлы, снимки и откат ----------
 
-    # служебное в папке задачи, которое код задачи только читает: ведёт Dewiar (подделка учёта, критериев, опоры проверки)
+    # служебное в папке задачи, которое код задачи только читает: ведёт YaPro Katya_3 Осмысление (подделка учёта, критериев, опоры проверки)
     PROTECT = tuple(dict.fromkeys(tuple(Q.SERVICE) + (SNAP.DIR, "код.json")))
     SVC_RESTORE = ("задачи.json", "критерии.json", "план.md", "блокнот.md", "итог.md", "код.json")
     MAX_BYTES = None                                   # потолок папки задачи на один запуск кода (облако — свой)
@@ -701,7 +701,7 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
                     t.save()
                 notes = t.data.pop("sys_notes", None)
                 if notes:                                         # выпуск 5: человек откатил результаты, дал или закрыл сеть
-                    self._add_user(msgs, "Сообщение Dewiar:\n" + "\n".join(f"— {x}" for x in notes))
+                    self._add_user(msgs, "Сообщение YaPro Katya_3 Осмысление:\n" + "\n".join(f"— {x}" for x in notes))
                     t.save()
                 lim = t.data.get("limits") or {}
                 if t.data.get("parent") and lim:               # выпуск 6: бюджет части — шаги и токены
@@ -863,7 +863,7 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
                         continue
                     if idle >= 3:                                   # три ответа подряд без действий
                         if not acted:                               # модель вообще не вызывает инструменты — это провал
-                            raise LLMError(("модель пишет действия в виде, который Dewiar не смог разобрать, — ни одно не выполнилось. "
+                            raise LLMError(("модель пишет действия в виде, который YaPro Katya_3 Осмысление не смог разобрать, — ни одно не выполнилось. "
                                             if bad >= 2 else "модель так и не взялась за дело — только рассуждала, ни одного действия. ") +
                                            "Выберите в «Мозге» модель, которая умеет действия (инструменты), и запустите задачу снова")
                         if not chance:
@@ -889,7 +889,7 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
                     r = self._tool(t, c["name"], c.get("args") or {})
                     self._beat(t)
                     q["tools"][c["name"]] = q["tools"].get(c["name"], 0) + 1
-                    if isinstance(r, str) and r.startswith(("Ошибка", "Защита Dewiar")):
+                    if isinstance(r, str) and r.startswith(("Ошибка", "Защита YaPro Katya_3 Осмысление")):
                         q["errors"] = (q["errors"] + [{"tool": c["name"], "text": r[:240]}])[-10:]
                     loop = guard.observe(c["name"], c.get("args") or {}, r)
                     if loop == "warn":
@@ -918,11 +918,11 @@ class TaskManager(SchedMixin, PlanMixin, VerifyMixin, LoopMixin, ToolsMixin, Fil
                     results.append(r)
                     if t.data.get("looped"):
                         break
-                    if c["name"] in PROGRESS_TOOLS and isinstance(r, str) and not r.startswith(("Ошибка", "Защита Dewiar")):
+                    if c["name"] in PROGRESS_TOOLS and isinstance(r, str) and not r.startswith(("Ошибка", "Защита YaPro Katya_3 Осмысление")):
                         prog_step = int(t.data["steps"])
                     if t.data.get("finished") or t.cancel.is_set() or t.data.get("sleep_now") or t.data.get("pause_now"):
                         break
-                fail_run = fail_run + 1 if results and all(isinstance(r, str) and r.startswith(("Ошибка", "Защита Dewiar"))
+                fail_run = fail_run + 1 if results and all(isinstance(r, str) and r.startswith(("Ошибка", "Защита YaPro Katya_3 Осмысление"))
                                                            for r in results) else 0
                 # на каждый вызов нужен ответ, иначе модель отвергнет историю — невыполненные закрываем заглушкой
                 results += ["(не выполнено: задача ушла ждать — повтори после пробуждения, если нужно)"] * (len(calls) - len(results))

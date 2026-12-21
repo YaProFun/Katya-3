@@ -1,7 +1,7 @@
 /* Текст для русского синтеза речи — то же, что core/speechnorm.py (числа словами, даты и время, суммы, проценты, латиница
    русскими буквами), чтобы телефон отдавал серверу голоса уже «читаемый» текст и не зависел от того, обновлена ли служба
    голосов (отзыв 16.10: «спросил время — написала 14:10, а произнесла „ствисе“»). Меняешь здесь — меняй и там:
-   tests/speechnorm_js_test.py сверяет оба на одних фразах. window.DewiarSpeech.norm(text, latin = true). */
+   tests/speechnorm_js_test.py сверяет оба на одних фразах. window.Katya3Speech.norm(text, latin = true). */
 (function () {
   /* Старый Safari (iPhone и Mac до 16.4) не знает «взгляда назад» (?<= ?<!) в регулярных выражениях — литерал с ним
      ронял весь файл, а с ним и веб-версию (жалоба 28.10: «не работает совсем, не отвечает»). Здесь его нет: символ перед
@@ -62,7 +62,7 @@
   const TR1 = { a: "а", b: "б", c: "к", d: "д", e: "е", f: "ф", g: "г", h: "х", i: "и", j: "дж", k: "к", l: "л", m: "м", n: "н", o: "о",
     p: "п", q: "к", r: "р", s: "с", t: "т", u: "у", v: "в", w: "в", x: "кс", y: "и", z: "з" };
   // как core/speechnorm.py _KNOWN (№1111, 26.11: «Deep Space One» — «дип спейс уан», а не «дип спаке оне»)
-  const KNOWN = { linux: "линукс", ubuntu: "убунту", windows: "виндоус", telegram: "телеграм", max: "макс", dewiar: "дэвиаар", youtube: "ютуб", google:
+  const KNOWN = { linux: "линукс", ubuntu: "убунту", windows: "виндоус", telegram: "телеграм", max: "макс", katya3: "дэвиаар", youtube: "ютуб", google:
     "гугл", yandex: "яндекс", wifi: "вай-фай", "wi-fi": "вай-фай", ok: "окей", email: "имейл", sudo: "судо", python: "пайтон", chrome: "хром",
     obsidian: "обсидиан", android: "андроид", iphone: "айфон", bluetooth: "блютус", hdmi: "эйч-ди-эм-ай", jazz: "джаз", relax: "релакс", fm:
     "эф-эм", deep: "дип", space: "спейс", one: "уан", two: "ту", three: "фри", the: "зэ", of: "оф", and: "энд", radio: "радио", rock: "рок",
@@ -268,5 +268,5 @@
   }
   // фраза без точки в конце — с точкой: иначе голос сервера глотал последнее слово («…равно два» — без «два»)
   const end = (t) => t && /[0-9A-Za-zА-Яа-яЁё»)"']$/.test(t) ? t + "." : t;
-  window.DewiarSpeech = { norm, clean, numberWords, ordinalWords };
+  window.Katya3Speech = { norm, clean, numberWords, ordinalWords };
 })();

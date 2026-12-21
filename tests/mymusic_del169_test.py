@@ -1,11 +1,11 @@
-"""Идея №169 (09.11): «попалась песня, которая раздражает, — „Лира, удали эту песню“, а она отвечает, что не знает, что
-играет». Теперь Лира знает, что играет из «Моей музыки» (строка справки к вопросу про музыку — с названием и файлом),
+"""Идея №169 (09.11): «попалась песня, которая раздражает, — „Катя, удали эту песню“, а она отвечает, что не знает, что
+играет». Теперь Катя знает, что играет из «Моей музыки» (строка справки к вопросу про музыку — с названием и файлом),
 «удали эту песню» — вопрос «да / нет», после «да» включается следующая (играющий файл на Windows занят), песня уходит в
 корзину и пропадает из библиотеки, очереди и любимого; «нет» — остаётся. Удаление моделью (delete_files) играющей
 песни — тоже сначала следующая."""
 import os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
 os.environ["XDG_DATA_HOME"] = str(tmp / "xdg")                    # корзина — во временной папке
 os.environ["PATH"] = "/nonexistent"                                # без gio: своя корзина freedesktop
@@ -111,7 +111,7 @@ ok(any("корзин" in x for x in e.said), f"сказала, что удали
 e2 = E(False)
 e2.dj.queue, e2.dj.pos = list(e2.mylib.tracks), 0
 e2._mine_play(e2.dj.current()); c2 = e2.dj.current()
-e2._mine_cmd("Лира удали этот трек")
+e2._mine_cmd("Катя удали этот трек")
 wait(lambda: any("оставляю" in x for x in e2.said))
 ok(Path(c2["path"]).exists() and any("оставляю" in x for x in e2.said), "«нет» — песня остаётся")
 ok(e2._mine_cmd("удали эту песню из любимого") in (True, False) and Path(c2["path"]).exists(), "«удали из любимого» — не удаление файла")

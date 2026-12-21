@@ -1,4 +1,4 @@
-"""«Дела» одним инструментом (CORE2, шаг 3; владелец 06.12: «Лира — лучшая в мире: умная и надёжная» — ~15 крупных
+"""«Дела» одним инструментом (CORE2, шаг 3; владелец 06.12: «Катя — лучшая в мире: умная и надёжная» — ~15 крупных
 инструментов с честным результатом вместо 110 узких). dela(op=add|move|cancel|done|list) делает то же, что шесть узких
 (set_reminder, change_reminder, cancel_reminder, mark_done, list_reminders, done_report), и в ответ добавляет «что
 впереди» — модель видит настоящее состояние, а не угадывает его. Проверяем: каждая операция — настоящий результат и
@@ -8,7 +8,7 @@
 import os, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tools_remind as TR  # noqa: E402
 import fast_confirm as F  # noqa: E402

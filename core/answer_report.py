@@ -35,9 +35,9 @@ class ReportMixin:
         if self.cloud.key:
             c = self.cloud.refresh()
             if c.get("error") and c.get("percent") is None:
-                add("Заряд Dewiar Облака", False, c["error"], "Проверьте интернет или ключ в «Мозге».", "brain")
+                add("Заряд YaPro Katya_3 Осмысление Облака", False, c["error"], "Проверьте интернет или ключ в «Мозге».", "brain")
             else:
-                add("Заряд Dewiar Облака", not c.get("low") and not c.get("empty") and not c.get("frozen"),
+                add("Заряд YaPro Katya_3 Осмысление Облака", not c.get("low") and not c.get("empty") and not c.get("frozen"),
                     f"{c.get('percent', 0)}% · хватит примерно на {c.get('turns', 0)} ответов", c.get("topup") or "Пополните заряд.", "brain",
                     warn=not c.get("empty") and not c.get("frozen"))
         add("Распознавание речи", st.get("stt_ready"), (st.get("stt") or "—") + ("" if st.get("stt_ready") else " — ещё загружается"),
@@ -46,9 +46,9 @@ class ReportMixin:
         try:
             t0 = time.monotonic()
             r = httpx.get(self.updater.url, timeout=6)
-            add("Интернет и сайт Dewiar", r.status_code < 500, f"на связи, {int((time.monotonic() - t0) * 1000)} мс")
+            add("Интернет и сайт YaPro Katya_3 Осмысление", r.status_code < 500, f"на связи, {int((time.monotonic() - t0) * 1000)} мс")
         except Exception as e:  # noqa: BLE001
-            add("Интернет и сайт Dewiar", False, f"нет связи ({type(e).__name__})",
+            add("Интернет и сайт YaPro Katya_3 Осмысление", False, f"нет связи ({type(e).__name__})",
                 "Без интернета работают локальные модели; обновления и облако — нет.", "", warn=True)
         try:
             free = _sh.disk_usage(str(STATE_DIR)).free / 2 ** 30
@@ -56,7 +56,7 @@ class ReportMixin:
         except OSError:
             pass
         u = self.updater.public()
-        add("Версия", not u.get("available"), f"Dewiar {VERSION}" + (f" — есть {(u['available'] or {}).get('version', '') if isinstance(u['available'], dict) else u['available']}"   # №913: не весь словарь
+        add("Версия", not u.get("available"), f"YaPro Katya_3 Осмысление {VERSION}" + (f" — есть {(u['available'] or {}).get('version', '') if isinstance(u['available'], dict) else u['available']}"   # №913: не весь словарь
                                                if u.get("available") else " — последняя"),
             "Обновите: «О программе» → «Обновить».", "about", warn=True)
         if st.get("meeting"):
@@ -81,7 +81,7 @@ class ReportMixin:
             if isinstance(x, list):
                 return [clean(v) for v in x]
             return x
-        lines = [f"Dewiar {VERSION} — отчёт {datetime.now():%Y-%m-%d %H:%M}", f"Система: {OS_NAME}; Python {platform.python_version()}; "
+        lines = [f"YaPro Katya_3 Осмысление {VERSION} — отчёт {datetime.now():%Y-%m-%d %H:%M}", f"Система: {OS_NAME}; Python {platform.python_version()}; "
                  f"{platform.machine()}; ядер: {os.cpu_count()}",
                  # №937 (21.11: напоминание с Mac на 9:00 пришло на телефон на 6:00) — часовой пояс этого компьютера, как его
                  # видит программа: по нему время напоминаний переводится в общее для всех устройств
@@ -229,7 +229,7 @@ class ReportMixin:
                 pass
         if not desk.is_dir():
             desk = Path.home()
-        out = desk / f"Dewiar — отчёт {datetime.now():%Y-%m-%d %H-%M}.txt"
+        out = desk / f"YaPro Katya_3 Осмысление — отчёт {datetime.now():%Y-%m-%d %H-%M}.txt"
         out.write_text(text, encoding="utf-8")
         log.info("Отчёт сохранён: %s", out)
         return str(out)
@@ -242,17 +242,17 @@ class ReportMixin:
 
     def report_send(self, note="", auto=False, summary="", shot=None, who="", plain=False, talk=True):
         """«Отправить отчёт разработчику»: отчёт сразу появляется в управлении облаком (cloud.php → «Здоровье»).
-        Ключ Dewiar — если есть (по нему видно, чей отчёт); без него тоже принимается. shot — снимок экрана (JPEG) и
+        Ключ YaPro Katya_3 Осмысление — если есть (по нему видно, чей отчёт); без него тоже принимается. shot — снимок экрана (JPEG) и
         who — подпись автора: это жалоба (core/health.py). plain — только note и сведения о программе, без журнала
-        (ночной разбор, night.py: в журнале есть реплики человека). DEWIAR_REPORT_URL — адрес для тестов.
+        (ночной разбор, night.py: в журнале есть реплики человека). KATYA3_REPORT_URL — адрес для тестов.
         -> {"id", "secret"}; ошибка связи или отказ сервера — ValueError с понятным текстом."""
         import platform
         import httpx
         from cloud import DEFAULT_URL, base_of, norm_key
         note = (note or "").strip()[:2000]
-        text = (f"Dewiar {VERSION} — {OS_NAME} {platform.machine()}\n\n{note}" if plain
+        text = (f"YaPro Katya_3 Осмысление {VERSION} — {OS_NAME} {platform.machine()}\n\n{note}" if plain
                 else self.build_report(note, tail_lines=600 if auto else 1500, fresh=not shot and not who, **({} if talk else {"talk": False})))
-        url = os.environ.get("DEWIAR_REPORT_URL") or base_of(self.s.get("cloud", "url") or DEFAULT_URL)
+        url = os.environ.get("KATYA3_REPORT_URL") or base_of(self.s.get("cloud", "url") or DEFAULT_URL)
         key = (self.s.get("cloud", "key") or "").strip()
         body = {"kind": "auto" if auto else "manual", "app": "desktop", "version": VERSION, "os": f"{OS_NAME} {platform.machine()}",
                 "device": platform.node()[:60], "summary": (summary or self._report_summary())[:500], "note": note, "text": text}
@@ -270,7 +270,7 @@ class ReportMixin:
             d = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
         except (httpx.HTTPError, ValueError) as e:
             from net import blocked_hint
-            raise ValueError("не удалось отправить отчёт: нет связи с dewiar.pro." + blocked_hint()
+            raise ValueError("не удалось отправить отчёт: нет связи с katya3.local." + blocked_hint()
                              + " Можно «Сохранить в файл» и прислать его.") from e
         if r.status_code >= 400 or not d.get("ok"):
             msg = ((d.get("error") or {}).get("message") if isinstance(d.get("error"), dict) else "") or f"сервер ответил {r.status_code}"
@@ -285,7 +285,7 @@ class ReportMixin:
         несколько сбоев подряд — одним отчётом через 20 с); не спрашивали — один раз за запуск предлагаем.
         sig — подпись беды: цифры в ней заменяются на #, чтобы одна ошибка с разными числами считалась одной.
         Учёт отправленного — report_sent.json в STATE_DIR (переживает перезапуск)."""
-        if self.wav_input and not os.environ.get("DEWIAR_REPORT_URL"):
+        if self.wav_input and not os.environ.get("KATYA3_REPORT_URL"):
             return                                       # прогон тестов по wav-файлу — отчёты только на тестовый адрес
         auto = self.s.get("report", "auto")             # True — согласие, False — отказ, None — ещё не спрашивали
         if auto is False:
@@ -316,7 +316,7 @@ class ReportMixin:
                 return                                   # уже ждём — уйдёт одним отчётом
 
         def later():
-            time.sleep(float(os.environ.get("DEWIAR_REPORT_WAIT", "20")))   # дать журналу дописать, что было после сбоя
+            time.sleep(float(os.environ.get("KATYA3_REPORT_WAIT", "20")))   # дать журналу дописать, что было после сбоя
             with self._report_lock:
                 items = dict(self._report_pending)
                 self._report_pending.clear()
@@ -336,7 +336,7 @@ class ReportMixin:
             def emit(self, rec):
                 if rec.name.endswith("report") or getattr(_report_tls, "busy", False):
                     return
-                # пакет 04.11 («dewiar.sync: OSError: [Errno 28] No space left on device»): диск заполнен — не ошибка программы,
+                # пакет 04.11 («katya3.sync: OSError: [Errno 28] No space left on device»): диск заполнен — не ошибка программы,
                 # отчёт разработчику не нужен; человеку — честно «на диске нет места» (раз в 10 минут), остальное ждёт места
                 err = rec.exc_info[1] if rec.exc_info else None
                 if (err is not None and disk_full(err)) or disk_full(rec.getMessage()):

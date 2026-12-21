@@ -6,7 +6,7 @@ USB-канал, — микрофон отваливается до ручног�
 — ffmpeg, не успевший снять кадр, сначала просят закончить («q») — он закрывает камеру сам, и лишь потом убивают."""
 import os, stat, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -36,7 +36,7 @@ fake.write_text("#!/usr/bin/env python3\nimport sys\nline = sys.stdin.read(1)\n"
                 f"open({str(mark)!r}, 'w').write('q' if line == 'q' else 'eof')\nsys.exit(0)\n", encoding="utf-8")
 fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
 eyes.ffmpeg_path = lambda: str(fake)
-os.environ["DEWIAR_FAKE_CAMERA"] = "1"
+os.environ["KATYA3_FAKE_CAMERA"] = "1"
 t0 = time.monotonic()
 try:
     eyes.capture_camera(timeout=1)

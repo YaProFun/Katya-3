@@ -1,4 +1,4 @@
-/* Студия Dewiar, «Клиенты» → вкладка «CRM» (0.69; запрос бизнеса 29.10: «связать с лидами в CRM — Битрикс24»).
+/* Студия YaPro Katya_3 Осмысление, «Клиенты» → вкладка «CRM» (0.69; запрос бизнеса 29.10: «связать с лидами в CRM — Битрикс24»).
    Не подключено — два пути: Битрикс24 (входящий вебхук: три шага, где его взять) и свой вебхук (Make, n8n, обработчик
    amoCRM — POST JSON). Подключено — адрес портала (ключ студия не видит), «Новых клиентов — сразу в CRM», «Проверить»,
    «Отключить». В карточке клиента — кнопка «В Битрикс24» и отметка «лид №…». Ядро — crm.py: crm_get/connect/forget/auto/test/send. */
@@ -25,7 +25,7 @@ async function crmLoad() {
         <label class="f">Ссылка вебхука<input type="url" id="crm-wh-url" spellcheck="false" autocomplete="off" placeholder="https://hook.eu1.make.com/…"></label>
         <button class="btn" type="submit">Подключить</button></form>
     </div>
-    <p class="crm-note">Ссылка — это ключ к вашей CRM. Она хранится только на этом компьютере и в Dewiar больше никуда не уходит.</p>`;
+    <p class="crm-note">Ссылка — это ключ к вашей CRM. Она хранится только на этом компьютере и в YaPro Katya_3 Осмысление больше никуда не уходит.</p>`;
     const go = (kind, inp) => async (e) => {
       e.preventDefault(); const url = $(inp).value.trim(); if (!url) return $(inp).focus();
       const b = e.target.querySelector("button"); b.disabled = true; b.textContent = "Проверяю…";
@@ -47,7 +47,7 @@ async function crmLoad() {
     <div class="actions"><button class="btn" id="crm-test">Проверить связь</button><button class="btn danger" id="crm-off">Отключить</button></div></div>`;
   $("#crm-auto").onchange = (e) => core.call("crm_auto", { on: e.target.checked }).then(() => toast(e.target.checked ? "Новые клиенты будут уходить сами" : "Только по кнопке")).catch(er => toast(er.message));
   $("#crm-test").onclick = () => core.call("crm_test").then(() => toast("Связь есть")).catch(er => toast(er.message, 5000));
-  $("#crm-off").onclick = async () => { if (!await ask(`Отключить ${st.name}? Клиенты в Dewiar останутся, в CRM — тоже.`, { ok: "Отключить" })) return;
+  $("#crm-off").onclick = async () => { if (!await ask(`Отключить ${st.name}? Клиенты в YaPro Katya_3 Осмысление останутся, в CRM — тоже.`, { ok: "Отключить" })) return;
     core.call("crm_forget").then(() => { toast("Отключено"); crmLoad(); }).catch(er => toast(er.message)); };
 }
 

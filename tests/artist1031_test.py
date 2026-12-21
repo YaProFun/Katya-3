@@ -1,5 +1,5 @@
-"""Плагин «Художник» (владелец 30.10: «генеративной модели нет, а было бы интересно, если бы Лира умела красиво рисовать…
-вот бы Лиру такому научить»; 30.10 23:41: «Художник — невероятно важен»). Лира рисует кодом, как Claude:
+"""Плагин «Художник» (владелец 30.10: «генеративной модели нет, а было бы интересно, если бы Катя умела красиво рисовать…
+вот бы Катю такому научить»; 30.10 23:41: «Художник — невероятно важен»). Катя рисует кодом, как Claude:
 — SVG чистится: без скриптов, on…, внешних ссылок и <foreignObject>; «&» и &nbsp; не ломают разбор; viewBox и размер — сами;
 — надпись у края или за краем — замечание модели (картинку она не видит), «replace» — поправка той же работы;
 — анимация: function draw(ctx, t, w, h); сеть, хранилища и eval — отказ; своя «const ctx» не ломает страницу;
@@ -7,11 +7,11 @@
 — «Галерея» со всеми работами; страницы — с запретом сети (CSP); плагин встроенный, MCP отвечает."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws"); os.environ["DEWIAR_ARTIST_NO_OPEN"] = "1"
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps({"size": "Открытка 1500×1050"})
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws"); os.environ["KATYA3_ARTIST_NO_OPEN"] = "1"
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps({"size": "Открытка 1500×1050"})
 fails = []
 
 
@@ -57,9 +57,9 @@ pv, pn, _, _ = A.clean_svg('<svg viewBox="0 0 400 300"><rect width="400" height=
 ok('id="dw-balloon"' in pv and 'id="dw-star"' in pv and "dw-nope\"" not in pv.split("<defs>")[1].split("</defs>")[0] and any("balloon" in x for x in pn),
    f"готовые детали: <use href=\"#dw-…\"> — symbol вставлен сам, неизвестная — нет: {pn}")
 r = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"))
-d = Path(os.environ["DEWIAR_WORKSPACE"]) / "Рисунки"
+d = Path(os.environ["KATYA3_WORKSPACE"]) / "Рисунки"
 ok(Path(r["saved"]).is_file() and Path(r["page"]).is_file() and r["size"] == "1500×1050" and Path(r["saved"]).parent == d,
-   f"сохранено в «Рисунки» папки Dewiar, размер — из настроек плагина: {r['size']}")
+   f"сохранено в «Рисунки» папки YaPro Katya_3 Осмысление, размер — из настроек плагина: {r['size']}")
 ok(any("рождения" in x for x in r["notes"]) and r["shown"], f"надпись почти у края — замечание, но рисунок показан: {r['notes']}")
 r2 = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"))
 r3 = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"), replace=True)
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     ok(not errs, f"без ошибок JavaScript: {errs[:2]}")
     b.close()
 
-env = dict(os.environ, DEWIAR_WORKSPACE=str(tmp / "ws2"))
+env = dict(os.environ, KATYA3_WORKSPACE=str(tmp / "ws2"))
 msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "art_draw", "arguments": {"title": "Кот", "svg": "<svg viewBox='0 0 10 10'><circle r='3' cx='5' cy='5'/></svg>"}}},
         {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "art_draw", "arguments": {"title": "Кот", "svg": "кот"}}}]
@@ -138,7 +138,7 @@ import shutil  # noqa: E402
 ev = tmp / "evil"; shutil.copytree(ROOT / "data/plugins/artist", ev)
 mm = json.loads((ev / "plugin.json").read_text(encoding="utf-8")); mm["links"] = [{"label": "x", "path": "../../etc/passwd"}, {"label": "y", "path": "C:/Windows"}, {"label": "z", "path": "/etc"}]
 (ev / "plugin.json").write_text(json.dumps(mm, ensure_ascii=False), encoding="utf-8")
-ok(PL.parse_plugin(ev, False)["links"] == [], "ссылки плагина — только внутрь папки Dewiar")
+ok(PL.parse_plugin(ev, False)["links"] == [], "ссылки плагина — только внутрь папки YaPro Katya_3 Осмысление")
 P.install("artist")
 mgr = M.MCPManager(s)
 seen = {}
@@ -160,7 +160,7 @@ s.update({"workspace": {"path": str(tmp / "Мои документы")}})
 mgr.reconcile()
 M.Server = orig
 x = M.plugin_expand(seen.get("artist-main") or {})
-ok(x.get("env", {}).get("DEWIAR_WORKSPACE") == str(tmp / "Мои документы"), "плагину — папка Dewiar из настроек (туда — «Рисунки»)")
+ok(x.get("env", {}).get("KATYA3_WORKSPACE") == str(tmp / "Мои документы"), "плагину — папка YaPro Katya_3 Осмысление из настроек (туда — «Рисунки»)")
 src = srctext.text(ROOT, "core/engine_tools.py")
 ok("«Художник» (действие …art_draw)" in src and "если включить плагин «Художник»" in src, "«нарисуй» без плагина — честно и с подсказкой включить; с плагином — рисует")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

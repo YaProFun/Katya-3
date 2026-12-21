@@ -1,5 +1,5 @@
 """Лёгкая студия (группа Telegram 03.11, идея №60: «программа становится перегруженной… скрывать ненужный функционал…
-полная оболочка Dewiar подтормаживает»).
+полная оболочка YaPro Katya_3 Осмысление подтормаживает»).
 1. Разделы ленивые: «Персонажи» (карточки, галерея с обликами), «Подключение» (календари, умный дом), голоса Vosk — не
    грузятся при запуске, а при первом открытии раздела.
 2. Облики в закрытых разделах не крутят кадры: в простое на «Главной» — единицы кадров requestAnimationFrame в секунду,
@@ -12,9 +12,9 @@ SHOW_SHOTS=<папка> — снимки экрана «Что показыва�
 import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 SHOTS = os.environ.get("SHOW_SHOTS")
 fails = []
 
@@ -33,12 +33,12 @@ tmp = Path(tempfile.mkdtemp())
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "dewiar", "audio": {"sounds": False},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya3", "audio": {"sounds": False},
     "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off", "studio_lite": "off"},
     "features": {"clients": True, "team": True}, "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -157,7 +157,7 @@ try:
         blur = "[...document.querySelectorAll('*')].filter(e => { const c = getComputedStyle(e); return c.backdropFilter && c.backdropFilter !== 'none'; }).length"
         b0 = pg.evaluate(blur)
         pg.evaluate("document.querySelector('#lite-seg [data-v=\"on\"]').click()"); time.sleep(0.8)
-        ok(pg.evaluate("document.documentElement.classList.contains('st-lite') && DewiarEntity.lite"), "«Облегчённый вид» включён — класс st-lite, облики реже")
+        ok(pg.evaluate("document.documentElement.classList.contains('st-lite') && Katya3Entity.lite"), "«Облегчённый вид» включён — класс st-lite, облики реже")
         b1 = pg.evaluate(blur)
         ok(b0 > 0 and b1 == 0, f"размытие (backdrop-filter): было {b0} элементов — стало {b1}")
         ok("fixed" not in pg.evaluate("getComputedStyle(document.querySelector('nav')).backgroundAttachment") and

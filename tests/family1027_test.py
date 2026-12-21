@@ -1,4 +1,4 @@
-"""Семейный бюджет (27.10, решение владельца по макету «Dewiar — новые режимы»): общий месяц с близкими.
+"""Семейный бюджет (27.10, решение владельца по макету «YaPro Katya_3 Осмысление — новые режимы»): общий месяц с близкими.
 Часть 1 — две семьи (Михаил и Анна), связанные поддельными «Близкими» (сообщения вида fam идут сразу к другому):
 - приглашение → у Анны «приглашает вас»; принять → оба «в семье», Анне приходят уже заведённые платежи и лимит;
 - трата у Михаила («Деньги» → on_add) — в ленте у обоих, итог месяца по людям; доход и «не делиться» — не уходят;
@@ -8,9 +8,9 @@
 import asyncio, json, os, socket, subprocess, sys, tempfile, time, types
 from datetime import date
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 import family as fammod  # noqa: E402
 import money as moneymod  # noqa: E402
@@ -142,7 +142,7 @@ LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg, stdir = tmp / "cfg", tmp / "st"
 cfg.mkdir(); stdir.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False, "follow_up_seconds": 0},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False, "follow_up_seconds": 0},
                                                "ui": {"news_seen": "99.0.0", "welcome": "done"}, "stt": {"engine": "vosk"},
                                                "tts": {"engine": "off"}, "updates": {"auto_check": False}, "features": {"family": True},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
@@ -154,8 +154,8 @@ now = int(time.time() * 1000)
     "ledger": [{"id": "a1", "who": "pA", "name": "Анна", "amount": 690, "cur": "BYN", "note": "продукты", "said": "продукты шестьсот девяносто", "date": TODAY, "ts": now - 60000}],
     "bills": {"b1": {"id": "b1", "name": "Газ", "amount": 38, "due": TODAY, "payer": "Анна", "paid_by": "", "paid_at": 0, "at": 1}},
     "limit": {"v": 2500, "at": 1}, "share": True}, ensure_ascii=False))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(stdir), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(stdir), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 R = {}
@@ -216,8 +216,8 @@ with sync_playwright() as p:
         if w == 1400:
             pg.click('nav button[data-p="home"]'); time.sleep(1)
             ok(pg.locator('.hm-app[data-app="family"]').count() == 1, "на «Главной» — значок «Семья»")
-            if os.environ.get("DEWIAR_SHOTS"):
-                pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/family-home.png")
+            if os.environ.get("KATYA3_SHOTS"):
+                pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/family-home.png")
         # 19.11 (вычитание меню): «Семья» — вкладка «Платежей»; точка «зовут в семью» — у «Платежей» слева
         ok(pg.evaluate("[...document.querySelectorAll('nav button[data-p=pay] .ndot')].some(x => x.classList.contains('on'))"), f"{w}: точка у «Платежей» — Дима приглашает")
         pg.click('nav button[data-p="pay"]'); time.sleep(0.6)
@@ -230,11 +230,11 @@ with sync_playwright() as p:
         ok(pg.locator("#fm-month .fm-bar i").count() == 2 and "Газ" not in t and "#fm-feed" not in pg.content(), f"{w}: полоса по людям; платежей и ленты здесь больше нет")
         sw = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         ok(sw <= 0, f"{w}: без горизонтальной прокрутки ({sw})")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + f"/family-{w}.png", full_page=True)
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.screenshot(path=os.environ["KATYA3_SHOTS"] + f"/family-{w}.png", full_page=True)
         pg.click("#fm-go-bills"); time.sleep(1.2)
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + f"/family-bills-{w}.png", full_page=True)
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.screenshot(path=os.environ["KATYA3_SHOTS"] + f"/family-bills-{w}.png", full_page=True)
         tb = pg.inner_text("#py-body") if pg.is_visible("#py-body") else ""
         ok(pg.evaluate("document.querySelector('#p-pay').classList.contains('cur')") and "Общие платежи семьи" in tb and "Газ" in tb and "Напомнить" in tb,
            f"{w}: «Общие платежи» — в «Платежи» → «Обязательные»: {tb[-200:]!r}")

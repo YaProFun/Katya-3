@@ -1,5 +1,5 @@
 """№468 (01.11, телефон 0.9.16): «Дозор включил на компьютере, а на телефоне спрашиваю, как там статус дозора, не
-изменился ли, — а Лира просто выдумывает что попало». Телефон знал о дозоре только «готово».
+изменился ли, — а Катя просто выдумывает что попало». Телефон знал о дозоре только «готово».
 — компьютер шлёт своим телефонам снимок дозоров {watch: …} (постановка, остановка, срабатывание, конец срока, раз в
   10 минут, пока идёт, и по просьбе {want: ["watch"]});
 — телефон на «как там дозор?» отвечает по снимку без модели, а снимка нет (старый компьютер) — честно: отсюда не видно,
@@ -7,9 +7,9 @@
 import json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -83,7 +83,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { window.ownSent = []; devOwnSend = async (b) => { ownSent.push(b); return true; }; }")
     q = "как там статус дозора, не изменился?"
     r = pg.evaluate("(q) => pcWatchQuick(q)", q)
-    ok(r and "не вижу" in r["say"] and "студия → «Дозор»" in r["say"] and "Обновите Dewiar на компьютере" in r["say"],
+    ok(r and "не вижу" in r["say"] and "студия → «Дозор»" in r["say"] and "Обновите YaPro Katya_3 Осмысление на компьютере" in r["say"],
        f"снимков нет — честно: отсюда не видно, где посмотреть: {r}")
     pg.wait_for_timeout(100)
     ok(pg.evaluate("ownSent.some(b => (b.want || []).includes('watch'))"), "и попросили компьютер прислать дозоры")
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     pg.evaluate("(w) => ownApply({ ts: Date.now(), watch: w })", SNAP)
     r = pg.evaluate("(q) => pcWatchQuick(q)", q)
     ok(r and "идёт дозор" in r["say"].lower() and "««" not in r["say"] and "Одобрено" in r["say"] and "пока нет" in r["say"] and "смотрит" in r["say"], f"снимок есть — отвечает по нему: {r}")
-    r = pg.evaluate("async () => quick('Лира, как там статус дозора, не изменился?')")
+    r = pg.evaluate("async () => quick('Катя, как там статус дозора, не изменился?')")
     ok(r and "идёт дозор" in r["say"].lower(), f"через quick() — до модели, не выдумка: {r and r['say'][:80]}")
     r = pg.evaluate("(q) => pcWatchQuick(q)", "я включил дозор на компе — как там, сработал?")
     ok(r and "идёт дозор" in r["say"].lower(), "«я включил дозор — как там?» — это вопрос о статусе")

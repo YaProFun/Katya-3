@@ -40,7 +40,7 @@
     document.head.appendChild(s);
   }
   function open(text, opts, input) {
-    if (window.DEWIAR_AUTO_ASK) return Promise.resolve(input ? (window.DEWIAR_AUTO_ASK === true ? input.value : window.DEWIAR_AUTO_ASK) : true);  // проверки (tests/)
+    if (window.KATYA3_AUTO_ASK) return Promise.resolve(input ? (window.KATYA3_AUTO_ASK === true ? input.value : window.KATYA3_AUTO_ASK) : true);  // проверки (tests/)
     style();
     return new Promise((resolve) => {
       /* 30.10 (владелец: «Удалить все повторы» в календаре только затемняет экран — окошко вопроса под окном дня): окно дня —

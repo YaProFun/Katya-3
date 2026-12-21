@@ -1,4 +1,4 @@
-# Библиотеки сборки для Mac (Dewiar.app, tools/build_mac.sh): ставятся в свой Python внутри приложения.
+# Библиотеки сборки для Mac (YaPro Katya_3 Осмысление.app, tools/build_mac.sh): ставятся в свой Python внутри приложения.
 # Закреплённые версии — requirements-mac.lock; ставятся с --no-deps ровно по нему (tools/build_mac.sh). Обновить:
 #   uv pip compile requirements-mac.txt --python-platform aarch64-apple-darwin --python-version 3.12 --no-header
 #     --no-annotate --no-emit-package sympy --no-emit-package mpmath --no-emit-package coloredlogs

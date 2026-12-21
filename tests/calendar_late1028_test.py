@@ -1,6 +1,6 @@
 """Календарь после ночи с выключенным компьютером (28.10, владелец: «в 8:56 у меня утренняя сводка — не понимаю, где я её
 включал, пытался изменить время — не понимаю как… «Зарядить наручные часы» вчера срабатывало на 20:56, а сегодня вижу на
-8:56… «Итог дня» — какой может быть итог в 8 утра… Календарь, задачи и заметки — самая главная часть Лиры»).
+8:56… «Итог дня» — какой может быть итог в 8 утра… Календарь, задачи и заметки — самая главная часть Кати»).
 1. Проснулись (или запустились) — опоздавшие напоминания ждут сверки с телефоном: удалённое там (прозвенело на телефоне)
    здесь уже не звенит; остальное звенит после сверки.
 2. Дело по расписанию, опоздавшее больше 2 часов, не выполняется («пропущено — компьютер был выключен»).
@@ -10,17 +10,17 @@
 # Ночью (после полуночи до 3 и после 22) сдвиги «−50 минут», «вчера в 21», «завтра» переходят через полночь — проверка
 # падала сама, а не программа (31.10, прогон в 00:43). Тогда — перезапуск в поясе, где сейчас полдень.
 import os as _os, sys as _sys, time as _time  # noqa: E401
-if not _os.environ.get("DEWIAR_TZ_NOON") and not (3 <= _time.localtime().tm_hour < 22):
+if not _os.environ.get("KATYA3_TZ_NOON") and not (3 <= _time.localtime().tm_hour < 22):
     _off = 12 - _time.gmtime().tm_hour
     _off = _off - 24 if _off > 14 else _off + 24 if _off < -12 else _off
-    _os.execve(_sys.executable, [_sys.executable] + _sys.argv, dict(_os.environ, DEWIAR_TZ_NOON="1",
+    _os.execve(_sys.executable, [_sys.executable] + _sys.argv, dict(_os.environ, KATYA3_TZ_NOON="1",
                TZ="UTC" if _off == 0 else f"Etc/GMT{'-' if _off > 0 else '+'}{abs(_off)}"))
 import json, os, re, sys, tempfile, threading, time, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_HOME=str(tmp / "home"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_HOME=str(tmp / "home"))
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -181,7 +181,7 @@ with sync_playwright() as p:
     ed = pg.inner_text("#dd-body .remed")
     ok("Дело по расписанию · каждый день в 21:00 · голосом" in ed and EVE in ed and "Выполнить сейчас" in ed and "Выключить" in ed and "Все дела по расписанию" in ed,
        f"нажали — что это за дело и что с ним сделать: {ed[:120]!r}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-calendar-edit.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-calendar-edit.png"))
     pg.fill("#dd-body #re-time", "22:15"); pg.click("#dd-body #re-save"); pg.wait_for_timeout(300)
     ok(any(c[0] == "reminder_update" and c[1]["id"] == "j1" and c[1]["patch"]["at"].endswith("T22:15:00") for c in pg.evaluate("calls")) and "каждый день в 22:15" in pg.inner_text("#toast"),
        "сменить время — reminder_update, «Теперь каждый день в 22:15»")
@@ -196,7 +196,7 @@ with sync_playwright() as p:
     pg.locator("#dd-body .cit", has_text="Пора выключать компьютер").locator(".t").click(); pg.wait_for_timeout(250)
     chips = pg.evaluate("[...document.querySelectorAll('#dd-body .remed-days .rd')].map(b => [b.textContent, b.classList.contains('on')])")
     only = pg.inner_text("#dd-body .remed-only") if pg.locator("#dd-body .remed-only").count() else ""
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-calendar-days.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-calendar-days.png"))
     wdi = datetime.fromisoformat(D).weekday()
     ok([c[0] for c in chips] == ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] and [c[1] for c in chips] == [True] * 5 + [False] * 2
        and (wdi > 4 or f"только по {wd}" in only), f"повтор по дням — кнопки дней (будни включены) и «только по {wd}»: {chips}, {only!r}")
@@ -213,7 +213,7 @@ with sync_playwright() as p:
     pg.click("#dd-body #re-del"); pg.wait_for_timeout(300)
     top = pg.evaluate("""(() => { const y = document.querySelector('.dwq button.yes'); if (!y) return 'нет окна';
       const r = y.getBoundingClientRect(), el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return el === y ? 'сверху' : (el && (el.id || el.className)) || '?'; })()""")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-calendar-ask.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-calendar-ask.png"))
     ok(top == "сверху", f"вопрос «Удалить со всеми повторами?» — поверх окна дня, его можно нажать: {top}")
     pg.click(".dwq button.yes"); pg.wait_for_timeout(400)
     ok(["reminder_cancel", {"id": "r3"}] in pg.evaluate("calls") and pg.locator(".dwq-back").count() == 0 and pg.evaluate("document.querySelector('#day-dlg').open"),

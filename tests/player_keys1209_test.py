@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -50,7 +50,7 @@ print("()")
 ''', encoding="utf-8")
 fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
 os.environ["PATH"] = f"{fake.parent}:{os.environ['PATH']}"
-os.environ.pop("DEWIAR_DRY_TOOLS", None)
+os.environ.pop("KATYA3_DRY_TOOLS", None)
 
 import sysmusic as SM  # noqa: E402
 import tools_base  # noqa: E402,F401

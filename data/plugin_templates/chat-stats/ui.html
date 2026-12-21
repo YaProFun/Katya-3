@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root { --you: var(--accent); --lira: color-mix(in oklab, var(--accent) 38%, transparent); --r: 18px; }
+  :root { --you: var(--accent); --katya: color-mix(in oklab, var(--accent) 38%, transparent); --r: 18px; }
   body { padding: 0 0 28px; }
   .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 2px 2px 18px; }
   .top h1 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 4px; }
@@ -85,34 +85,34 @@ function partOfDay(h) { return h < 5 ? "ночью" : h < 12 ? "утром" : h 
 function render() {
   const app = $("#app");
   const days = S.days.slice(-period);
-  const you = days.reduce((s, d) => s + d.you, 0), lira = days.reduce((s, d) => s + d.lira, 0);
-  if (!S.total.you && !S.total.lira) {
-    app.innerHTML = `<div class="state"><div class="big">💬</div><h2>Разговоров пока нет</h2><p>Поговорите с Лирой голосом или напишите в «Чате» — здесь появятся графики: по дням, по часам, с кем и о чём.</p>
-      <button class="btn primary" id="hi">Написать Лире «Привет!»</button></div>`;
-    $("#hi").onclick = () => dewiar.ask("Привет! Как дела?").catch(e => dewiar.toast(e.message));
+  const you = days.reduce((s, d) => s + d.you, 0), katya = days.reduce((s, d) => s + d.katya, 0);
+  if (!S.total.you && !S.total.katya) {
+    app.innerHTML = `<div class="state"><div class="big">💬</div><h2>Разговоров пока нет</h2><p>Поговорите с Катей голосом или напишите в «Чате» — здесь появятся графики: по дням, по часам, с кем и о чём.</p>
+      <button class="btn primary" id="hi">Написать Кате «Привет!»</button></div>`;
+    $("#hi").onclick = () => katya3.ask("Привет! Как дела?").catch(e => katya3.toast(e.message));
     return;
   }
-  const active = days.filter(d => d.you || d.lira).length;
+  const active = days.filter(d => d.you || d.katya).length;
   const hmax = Math.max(...S.hours), hbest = S.hours.indexOf(hmax);
   const wbest = S.weekdays.indexOf(Math.max(...S.weekdays));
-  const peak = days.reduce((a, d) => (d.you + d.lira > a.you + a.lira ? d : a), days[0]);
+  const peak = days.reduce((a, d) => (d.you + d.katya > a.you + a.katya ? d : a), days[0]);
   app.innerHTML = `
     <div class="top"><div><h1>Наши разговоры</h1>
       <p>${S.since ? `Вместе с ${esc(dayLabel(S.since, { day: "numeric", month: "long", year: "numeric" }).replace(/\.$/, ""))}. ` : ""}Чаще всего вы пишете <b>${partOfDay(hbest)}</b>, больше всего — по ${WDL[wbest]}.</p></div>
       <div class="seg" role="group" aria-label="Период">${[7, 30, 60].map(p => `<button data-p="${p}" aria-pressed="${p === period}">${p} дней</button>`).join("")}</div></div>
     <div class="kpis">
-      <div class="kpi hero"><i class="ico" aria-hidden="true">💬</i><small>Сообщений</small><b>${n(you + lira)}</b><span>${n(you)} ваших · ${n(lira)} ответов</span></div>
+      <div class="kpi hero"><i class="ico" aria-hidden="true">💬</i><small>Сообщений</small><b>${n(you + katya)}</b><span>${n(you)} ваших · ${n(katya)} ответов</span></div>
       <div class="kpi"><i class="ico" aria-hidden="true">📅</i><small>Дней с разговором</small><b>${active}</b><span>из ${period}</span></div>
       <div class="kpi"><i class="ico" aria-hidden="true">🔥</i><small>Серия</small><b>${S.streak}</b><span>${plural(S.streak, "день", "дня", "дней")} подряд</span></div>
       <div class="kpi"><i class="ico" aria-hidden="true">⏰</i><small>Любимое время</small><b>${String(hbest).padStart(2, "0")}:00</b><span>${partOfDay(hbest)}</span></div>
     </div>
     <div class="grid">
       <section class="card wide" style="background:var(--panel)"><h2>По дням</h2><p class="sub">Сколько сообщений за день — ваших и ответов</p>
-        <div class="legend"><span><i style="background:var(--you)"></i>Вы</span><span><i style="background:var(--lira)"></i>Ответы</span></div>
+        <div class="legend"><span><i style="background:var(--you)"></i>Вы</span><span><i style="background:var(--katya)"></i>Ответы</span></div>
         <div class="chart" id="daily"></div>
-        <p class="note">Самый разговорчивый день — <b>${esc(dayLabel(peak.date, { day: "numeric", month: "long" }))}</b>: ${n(peak.you + peak.lira)} ${plural(peak.you + peak.lira, "сообщение", "сообщения", "сообщений")}.</p>
+        <p class="note">Самый разговорчивый день — <b>${esc(dayLabel(peak.date, { day: "numeric", month: "long" }))}</b>: ${n(peak.you + peak.katya)} ${plural(peak.you + peak.katya, "сообщение", "сообщения", "сообщений")}.</p>
         <details class="tbl"><summary>Таблица по дням</summary><table><thead><tr><th>День</th><th class="n">Вы</th><th class="n">Ответы</th></tr></thead>
-          <tbody>${days.slice().reverse().filter(d => d.you || d.lira).map(d => `<tr><td>${esc(dayLabel(d.date, { weekday: "short", day: "numeric", month: "short" }))}</td><td class="n">${d.you}</td><td class="n">${d.lira}</td></tr>`).join("")}</tbody></table></details>
+          <tbody>${days.slice().reverse().filter(d => d.you || d.katya).map(d => `<tr><td>${esc(dayLabel(d.date, { weekday: "short", day: "numeric", month: "short" }))}</td><td class="n">${d.you}</td><td class="n">${d.katya}</td></tr>`).join("")}</tbody></table></details>
       </section>
       <section class="card" style="background:var(--panel)"><h2>Когда вы пишете</h2><p class="sub">Ваши сообщения за 60 дней — по часам и дням недели</p>
         <div class="hours" role="img" aria-label="Сообщения по часам">${S.hours.map((v, h) => `<div class="${h === hbest ? "best" : ""}" style="--v:${hmax ? (v / hmax).toFixed(2) : 0}" title="${String(h).padStart(2, "0")}:00 — ${n(v)} ${plural(v, "сообщение", "сообщения", "сообщений")}"></div>`).join("")}</div>
@@ -127,7 +127,7 @@ function render() {
         <div class="topics">${S.topics.length ? S.topics.map(t => `<span style="--w:${(t.count / S.topics[0].count).toFixed(2)}" title="в ${n(t.count)} ${plural(t.count, "сообщении", "сообщениях", "сообщениях")}">${esc(t.word)}</span>`).join("") : `<span class="hint" style="--w:0;background:none">Пока мало слов</span>`}</div>
       </section>
     </div>`;
-  app.querySelectorAll(".seg button").forEach(b => b.onclick = () => { period = +b.dataset.p; dewiar.store.set("period", period).catch(() => {}); render(); });
+  app.querySelectorAll(".seg button").forEach(b => b.onclick = () => { period = +b.dataset.p; katya3.store.set("period", period).catch(() => {}); render(); });
   daily(days);
 }
 
@@ -135,7 +135,7 @@ function render() {
 function daily(days) {
   const box = $("#daily"); if (!box) return;
   const W = Math.max(280, box.clientWidth), H = 190, L = 30, B = 22, T = 8;
-  const max = Math.max(4, ...days.map(d => d.you + d.lira));
+  const max = Math.max(4, ...days.map(d => d.you + d.katya));
   const raw = max / 3, mag = Math.pow(10, Math.floor(Math.log10(raw)));
   const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(x => x >= raw && Number.isInteger(x)) || Math.ceil(raw), top = step * Math.ceil(max / step);
   const bw = (W - L) / days.length, w = Math.max(2, Math.min(22, bw * 0.62));
@@ -148,30 +148,30 @@ function daily(days) {
   const bar = (x, y0, y1, fill, round) => { const h = Math.max(0, y0 - y1); if (h < .5) return ""; const r = round ? Math.min(4, w / 2, h) : 0;
     return `<path d="M${x},${y0} V${y1 + r} Q${x},${y1} ${x + r},${y1} H${x + w - r} Q${x + w},${y1} ${x + w},${y1 + r} V${y0} Z" fill="${fill}"/>`; };
   days.forEach((d, i) => {
-    const x = L + bw * i + (bw - w) / 2, y0 = y(0), y1 = y(d.you), y2 = y(d.you + d.lira);
-    g += bar(x, y0, y1, "var(--you)", !d.lira) + bar(x, d.you ? y1 - 2 : y0, y2, "var(--lira)", true);
+    const x = L + bw * i + (bw - w) / 2, y0 = y(0), y1 = y(d.you), y2 = y(d.you + d.katya);
+    g += bar(x, y0, y1, "var(--you)", !d.katya) + bar(x, d.you ? y1 - 2 : y0, y2, "var(--katya)", true);
     g += `<rect class="hit" x="${L + bw * i}" y="${T}" width="${bw}" height="${H - T - B}" data-i="${i}"/>`;
   });
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Сообщения по дням за ${days.length} дней">${g}</svg>`;
   const tip = $("#tip");
   box.querySelectorAll(".hit").forEach(r => {
     r.onmouseenter = () => { const d = days[+r.dataset.i], rb = r.getBoundingClientRect();
-      tip.innerHTML = `<b>${esc(dayLabel(d.date, { weekday: "long", day: "numeric", month: "long" }))}</b><i style="background:var(--you)"></i>Вы: ${d.you}<br><i style="background:var(--lira)"></i>Ответы: ${d.lira}`;
-      tip.style.left = (rb.left + rb.width / 2 + scrollX) + "px"; tip.style.top = (box.getBoundingClientRect().top + scrollY + y(d.you + d.lira)) + "px"; tip.classList.add("on"); };
+      tip.innerHTML = `<b>${esc(dayLabel(d.date, { weekday: "long", day: "numeric", month: "long" }))}</b><i style="background:var(--you)"></i>Вы: ${d.you}<br><i style="background:var(--katya)"></i>Ответы: ${d.katya}`;
+      tip.style.left = (rb.left + rb.width / 2 + scrollX) + "px"; tip.style.top = (box.getBoundingClientRect().top + scrollY + y(d.you + d.katya)) + "px"; tip.classList.add("on"); };
     r.onmouseleave = () => tip.classList.remove("on");
   });
 }
 
 function needAccess(msg) {
   $("#app").innerHTML = `<div class="state"><div class="big">🔒</div><h2>Нужен доступ к статистике разговоров</h2>
-    <p>Плагин покажет, сколько и когда вы говорите с Лирой, с кем из персонажей и частые слова. Текст сообщений он не видит, а у страницы нет интернета.</p>
+    <p>Плагин покажет, сколько и когда вы говорите с Катей, с кем из персонажей и частые слова. Текст сообщений он не видит, а у страницы нет интернета.</p>
     <button class="btn primary" id="again">Разрешить и показать</button><p class="hint" style="margin-top:12px">${esc(msg)}</p></div>`;
   $("#again").onclick = load;
 }
 
 async function load() {
-  try { period = (await dewiar.store.get("period")) || 30; } catch (e) { }
-  try { S = await dewiar.data("chat_stats"); }
+  try { period = (await katya3.store.get("period")) || 30; } catch (e) { }
+  try { S = await katya3.data("chat_stats"); }
   catch (e) { needAccess(e.message); return; }
   render();
 }

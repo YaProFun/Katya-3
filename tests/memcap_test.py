@@ -1,4 +1,4 @@
-"""Dewiar не может «положить» компьютер: у ядра и окон — свои потолки памяти (systemd), программы, открытые Лирой,
+"""YaPro Katya_3 Осмысление не может «положить» компьютер: у ядра и окон — свои потолки памяти (systemd), программы, открытые Катей,
 живут отдельно от ядра, голоса уступают процессор. Без настоящего systemd: systemd-run подменяется скриптом."""
 import os
 import subprocess
@@ -7,7 +7,7 @@ import tempfile
 import time
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -23,7 +23,7 @@ import memcap as M  # noqa: E402
 # мягкий потолок — в 0,5 ГБ от жёсткого: заранее ядро не тормозим (отчёт 11.10: фразы терялись)
 for t, core, ui in ((8, (3.5, 4.0), (2.0, 2.5)), (16, (6.7, 7.2), (3.5, 4.0)), (64, (7.5, 8.0), (4.5, 5.0))):
     ok(M.caps("core", t) == core and M.caps("ui", t) == ui, f"{t} ГБ памяти: ядро {M.caps('core', t)}, окна {M.caps('ui', t)}")
-os.environ["DEWIAR_FAKE_RAM_GB"] = "16"
+os.environ["KATYA3_FAKE_RAM_GB"] = "16"
 ok(M.props("core") == ["MemoryHigh=6860M", "MemoryMax=7372M", "MemorySwapMax=1G"], f"свойства службы: {M.props('core')}")
 
 # systemd-run есть — запуск в своей коробке; нет — как раньше
@@ -36,35 +36,35 @@ fake.chmod(0o755)
 (tmp / "run" / "systemd").mkdir(parents=True)
 env0 = dict(os.environ)
 os.environ.update(PATH=f"{fake.parent}:{os.environ['PATH']}", XDG_RUNTIME_DIR=str(tmp / "run"))
-os.environ.pop("DEWIAR_NO_SCOPE", None)
+os.environ.pop("KATYA3_NO_SCOPE", None)
 M._SCOPE.clear()
-cmd = M.scope_cmd(["python3", "ui/app.py"], "ui", "Dewiar — окна")
+cmd = M.scope_cmd(["python3", "ui/app.py"], "ui", "YaPro Katya_3 Осмысление — окна")
 ok(cmd[:5] == ["systemd-run", "--user", "--scope", "--quiet", "--collect"] and "MemoryMax=4096M" in cmd and "MemoryHigh=3584M" in cmd
    and cmd[-2:] == ["python3", "ui/app.py"], f"окна — в коробке с потолком: {' '.join(cmd)}")
 app = M.scope_cmd(["xdg-open", "https://ya.ru"])
-ok(app[0] == "systemd-run" and not any(x.startswith("Memory") for x in app), "программа, открытая Лирой, — отдельно и без потолка")
+ok(app[0] == "systemd-run" and not any(x.startswith("Memory") for x in app), "программа, открытая Катей, — отдельно и без потолка")
 ok("--scope" in log.read_text(), "возможность проверена пробным запуском")
-os.environ["DEWIAR_NO_SCOPE"] = "1"
+os.environ["KATYA3_NO_SCOPE"] = "1"
 M._SCOPE.clear()
 ok(M.scope_cmd(["xdg-open", "x"]) == ["xdg-open", "x"], "без systemd — запуск как раньше")
-os.environ.pop("DEWIAR_NO_SCOPE")
+os.environ.pop("KATYA3_NO_SCOPE")
 M._SCOPE.clear()
 
-# launch() Лиры идёт через systemd-run (и не закроется при перезапуске ядра)
-os.environ.pop("DEWIAR_DRY_TOOLS", None)
+# launch() Кати идёт через systemd-run (и не закроется при перезапуске ядра)
+os.environ.pop("KATYA3_DRY_TOOLS", None)
 import tools  # noqa: E402
 log.write_text("")
 tools.launch(["xdg-open", "https://ya.ru"])
 time.sleep(0.5)
 ok("xdg-open https://ya.ru" in log.read_text() and "--scope" in log.read_text(), f"launch: {log.read_text().strip()}")
 
-# сколько занимает сам Dewiar: ядро с потомками и окна (ui/app.py) с их WebKit
+# сколько занимает сам YaPro Katya_3 Осмысление: ядро с потомками и окна (ui/app.py) с их WebKit
 kid = subprocess.Popen([sys.executable, "-c", "import time; x = bytearray(300 * 2**20); x[::4096] = b'1' * len(x[::4096]); time.sleep(20)"])
 (tmp / "ui").mkdir()
 (tmp / "ui" / "app.py").write_text("import time\nx = bytearray(200 * 2**20)\nx[::4096] = b'1' * len(x[::4096])\ntime.sleep(20)\n")
 ui = subprocess.Popen([sys.executable, str(tmp / "ui" / "app.py")])
 time.sleep(2.5)
-m = M.dewiar_memory()
+m = M.katya3_memory()
 ok(m["core"] >= 0.3 and m["ui"] >= 0.19 and m["biggest"][1] >= 0.29, f"замер: {m}")
 ok(M.tree_gb(os.getpid()) >= 0.3, "ядро считается вместе с процессами, которые запустило")
 kid.kill()
@@ -73,8 +73,8 @@ ui.kill()
 # служба ядра: потолок памяти, скромная доля процессора; голоса — с пониженным приоритетом
 os.environ.clear()
 os.environ.update(env0)
-os.environ["DEWIAR_FAKE_RAM_GB"] = "16"
-setup = SourceFileLoader("dewiar_setup", str(ROOT / "packaging" / "dewiar-setup")).load_module()
+os.environ["KATYA3_FAKE_RAM_GB"] = "16"
+setup = SourceFileLoader("katya3_setup", str(ROOT / "packaging" / "katya3-setup")).load_module()
 u = setup.UNIT_TEXT
 ok("MemoryHigh=6860M" in u and "MemoryMax=7372M" in u and "MemorySwapMax=1G" in u and "CPUWeight=50" in u
    and "IOWeight=50" in u and "Nice=5" in u, "служба ядра с потолком памяти и скромной долей процессора")

@@ -8,7 +8,7 @@
 - пароль слепка запоминается на этом компьютере и в слепок не попадает; автокопия с ним — закрытая."""
 import io, json, os, shutil, sys, tempfile, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -22,7 +22,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 import backup as B  # noqa: E402
 from vault import Vault  # noqa: E402
 cfg, st, ws, out = tmp / "cfg", tmp / "st", tmp / "ws", tmp / "out"
@@ -30,7 +30,7 @@ for d in (cfg / "personas", st, ws / "Заметки", out):
     d.mkdir(parents=True, exist_ok=True)
 (cfg / "settings.json").write_text(json.dumps({"user_name": "Миша", "llm": {"profiles": {"x": {"api_key": "sk-SECRET"}}}}), encoding="utf-8")
 (cfg / "payments.json").write_text(json.dumps({"bills": [{"id": "b1", "name": "Газ"}, {"id": "b2", "name": "Свет"}], "pays": [{"id": "p1", "bill": "b1", "amount": 10}]}), encoding="utf-8")
-(cfg / "personas" / "lira.json").write_text("{}", encoding="utf-8")
+(cfg / "personas" / "katya.json").write_text("{}", encoding="utf-8")
 (st / "reminders.json").write_text(json.dumps([{"id": "r1", "text": "позвонить"}]), encoding="utf-8")
 (ws / "Заметки" / "Дача.md").write_text("# Дача\nкупить семена", encoding="utf-8")
 (ws / "Заметки" / "Ремонт.md").write_text("# Ремонт\nобои", encoding="utf-8")
@@ -61,7 +61,7 @@ with zipfile.ZipFile(io.BytesIO(B.unseal_pw(raw[raw.index(b"\n", len(B.HEAD)) + 
 lst = [x["format"] for x in bk.list(out)]
 ok(sorted(lst) == ["dwr", "zip"], f"в списке — оба слепка: {lst}")
 # старая копия .dwbak
-old = out / "Dewiar — копия 2026-10-01 10-00.dwbak"; shutil.copy(d["path"], old)
+old = out / "YaPro Katya_3 Осмысление — копия 2026-10-01 10-00.dwbak"; shutil.copy(d["path"], old)
 ok(any(x["name"] == old.name for x in bk.list(out)) and bk.open(old, "слепок-пароль")[0]["encrypted"], "старые копии .dwbak видны и открываются")
 # чужой zip
 fz = out / "чужой.zip"
@@ -70,7 +70,7 @@ with zipfile.ZipFile(fz, "w") as zz:
 try:
     bk.describe(fz); ok(False, "чужой zip")
 except B.BackupError as e:
-    ok("не слепок" in str(e), f"чужой zip — «это не слепок Dewiar»: {e}")
+    ok("не слепок" in str(e), f"чужой zip — «это не слепок YaPro Katya_3 Осмысление»: {e}")
 # изменения после слепка
 (ws / "Заметки" / "Дача.md").unlink()
 (ws / "Заметки" / "Ремонт.md").write_text("# Ремонт\nобои и плитка — новое", encoding="utf-8")

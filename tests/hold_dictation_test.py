@@ -2,7 +2,7 @@
 компьютере она прерывает; нажал — диктуешь сколько хочешь — отправилось, надёжно и предсказуемо»). Настоящее ядро:
 — hold_start: ответ замолкает, состояние «слушаю», событие hold; звук берётся с самого нажатия (back_ms из кольца);
 — hold_end: весь звук — одним запросом распознавания (паузы не обрывают), текст — вопросом без имени; имя первым
-  словом («Патрик, …») переключает персонажа; отмена (увели палец, Esc) — ничего не уходит, «не слушаю»;
+  словом («Катерина, …») переключает персонажа; отмена (увели палец, Esc) — ничего не уходит, «не слушаю»;
 — длинная запись режется по самым тихим местам на куски до 20 с, текст склеивается; кусок не распознался — Vosk;
 — виджет: удержание облика дольше 0,3 с — hold_start, отпустили — hold_end; короткое нажатие — как раньше (ptt);
   увели в сторону — «Отпустите — отменить» и отмена; пробел — то же удержание; таймер записи в подписи."""
@@ -10,9 +10,9 @@ import asyncio, http.server, io, json, os, re, shutil, socket, subprocess, sys, 
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -85,12 +85,12 @@ tmp = Path(tempfile.mkdtemp())
 PORT, LLM = free(), free()
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya", "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "ui": {"welcome": "done"},
     "stt": {"engine": "remote", "remote": {"base_url": f"http://127.0.0.1:{stt_srv.server_address[1]}/v1", "model": "whisper-1"}},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost", MOCK_LOG_FULL=str(tmp / "llm.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost", MOCK_LOG_FULL=str(tmp / "llm.jsonl"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], env=env)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -147,10 +147,10 @@ async def run():
     R["stt1"] = list(STT_SEEN)
     await asyncio.sleep(1)
     # имя первым словом — другой персонаж
-    SCRIPT.append("Патрик, расскажи короткий анекдот")
+    SCRIPT.append("Катерина, расскажи короткий анекдот")
     events.clear()
     await call("hold_start"); await asyncio.sleep(1.5); await call("hold_end")
-    R["persona"] = await wait_for(lambda e: e["type"] == "persona" or (e["type"] == "state" and e.get("persona") == "patrik"), 15)
+    R["persona"] = await wait_for(lambda e: e["type"] == "persona" or (e["type"] == "state" and e.get("persona") == "katerina"), 15)
     await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 30)
     await asyncio.sleep(1)
     # отмена
@@ -201,7 +201,7 @@ ok(len(R.get("stt1") or []) == 1 and 1.5 <= R["stt1"][0] <= 4.6, f"распоз�
 asked = [json.loads(x) for x in (tmp / "llm.jsonl").read_text(encoding="utf-8").splitlines()] if (tmp / "llm.jsonl").exists() else []
 users = [m["content"] if isinstance(m["content"], str) else json.dumps(m["content"], ensure_ascii=False) for x in asked for m in x["messages"] if m["role"] == "user"]
 ok(any("письмо Игорю о встрече в четверг" in u for u in users), "текст диктовки ушёл вопросом — без имени и без «разговор не со мной»")
-ok(R.get("persona") is not None and any("расскажи короткий анекдот" in u and not re.search(r"Патрик[,\s]+расскажи", u) for u in users), "«Патрик, …» первым словом — отвечает Патрик, имя из вопроса убрано")
+ok(R.get("persona") is not None and any("расскажи короткий анекдот" in u and not re.search(r"Катерина[,\s]+расскажи", u) for u in users), "«Катерина, …» первым словом — отвечает Катерина, имя из вопроса убрано")
 c = (R.get("cancel") or {}).get("data") or {}
 ok(c.get("cancel") and not c.get("ok") and R.get("st_idle") and not R.get("stt_after_cancel"), f"отмена — ничего не распознаётся и не уходит: {c} {R.get('stt_after_cancel')}")
 ok("Диктовка удержанием" in log and "Traceback" not in log, "в журнале — понятные строки, без ошибок")
@@ -213,7 +213,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 380, "height": 560})
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.add_init_script("""window.__calls = [];
-      window.DewiarCore = null;""")
+      window.Katya3Core = null;""")
     pg.goto((ROOT / "ui/hud.html").as_uri() + "?token=x&port=1"); pg.wait_for_timeout(800)
     # подменяем связь с ядром: запоминаем вызовы, состояние — «покой»
     pg.evaluate("""() => { core.call = (cmd, args) => { window.__calls.push([cmd, args || {}]); return Promise.resolve(cmd === "hold_end" ? { ok: true } : true); };

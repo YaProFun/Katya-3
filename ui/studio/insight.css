@@ -1,7 +1,7 @@
 /* Студия → «Работа» → «Радар» (docs/RADAR.md): разметка — ui/settings.html #p-insight, код — studio/insight.js.
-   Вид — из того же материала, что вся студия (владелец 12.11: «в стиле дизайна Лиры, не тёмно-сиреневый»): панели —
+   Вид — из того же материала, что вся студия (владелец 12.11: «в стиле дизайна Кати, не тёмно-сиреневый»): панели —
    --glass и тени темы (в «Неоморфизме» — выпуклые, поля вдавлены), вкладки — .stabs, кнопки — .btn, переключатели — .tg.
-   Свой здесь только цвет сигнала: слабый → сильный — светлый → глубокий фирменный синий Лиры, срочное — розовый
+   Свой здесь только цвет сигнала: слабый → сильный — светлый → глубокий фирменный синий Кати, срочное — розовый
    (как значок непрочитанного на «Главной»). Цвета холста (поле, галактика) insight.js берёт из этих же переменных. */
 #p-insight {
   /* фирменная (тёмная) и тёмные темы: сильное — ярче */
@@ -225,7 +225,7 @@ html.st-neu .rd-mode.on small { color: var(--muted); }
 .rd-ticks td { padding: 9px 6px; border-bottom: 1px solid var(--rd-grid); font-variant-numeric: tabular-nums; }
 .rd-ticks tr:last-child td { border-bottom: 0; }
 
-/* ---------- «Спросите Лиру о теме» — в «Пульсе», над трендами ---------- */
+/* ---------- «Спросите Катю о теме» — в «Пульсе», над трендами ---------- */
 .rd-side { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .rd-askc h3 { margin-bottom: 4px; }
 .rd-askf { display: flex; gap: 8px; align-items: center; }
@@ -287,9 +287,9 @@ html.st-neu .rd-sg:active { box-shadow: var(--press); }
 .rd-reader .rr-sig b { color: var(--c); font: 700 15px/1 "Unbounded", "Manrope", sans-serif; }
 .rd-reader h2 { font: 600 21px/1.32 "Unbounded", "Manrope", sans-serif; margin: 0 0 16px; color: var(--ink); text-wrap: balance; }
 .rd-reader h4 { font-size: 12px; font-weight: 700; color: var(--muted); margin: 14px 0 6px; }
-.rd-reader .rr-lira { padding: 4px 18px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 8%, transparent);
+.rd-reader .rr-katya { padding: 4px 18px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
-.rd-reader .rr-lira p { margin: 0; line-height: 1.55; color: var(--ink); }
+.rd-reader .rr-katya p { margin: 0; line-height: 1.55; color: var(--ink); }
 .rd-reader .rr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .rd-reader .rr-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
 .rd-reader .rr-w.on { color: var(--accent); }

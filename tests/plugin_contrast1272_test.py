@@ -1,9 +1,9 @@
-"""№1272 (02.12): плагин «Художник», сделанный Лирой («сделай на жёлтом фоне»), — «в тёмных темах надписи на холсте
+"""№1272 (02.12): плагин «Художник», сделанный Катей («сделай на жёлтом фоне»), — «в тёмных темах надписи на холсте
 в углу слева вверху не видно». Холст стал жёлтым, а надписи на нём остались var(--ink) — в тёмной теме светлые.
 Теперь в правилах для плагинов: свой постоянный фон — можно, но всё, что на нём, — контрастным к нему цветом."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import plugin_maker as PM  # noqa: E402
 fails = []

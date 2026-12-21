@@ -18,98 +18,98 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson five — “Working with clients”.",
    "tts": "Hi! This is AI Academy, lesson five — Working with clients."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Who did I promise to call back? Who owes money? It's all in my head — and it all gets forgotten.",
    "tts": "Who did I promise to call back? Who owes money? It's all in my head — and it all gets forgotten."
   },
   {
    "id": "s3a",
    "scene": "card",
-   "who": "lira",
+   "who": "katya",
    "sub": "Just say: “Note: Ivanov from Romashka wants two hundred boxes by Friday.”",
    "tts": "Just say: Note: Ivanov from Romashka wants two hundred boxes by Friday."
   },
   {
    "id": "s3b",
    "scene": "card",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll create a card and remember the agreement.",
    "tts": "I'll create a card and remember the agreement."
   },
   {
    "id": "s4a",
    "scene": "card",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Call Ivanov back on Thursday at eleven” — and I'll remind you.",
    "tts": "Call Ivanov back on Thursday at eleven — and I'll remind you."
   },
   {
    "id": "s5a",
    "scene": "ask",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "What's up with Ivanov?",
    "tts": "What's up with Ivanov?"
   },
   {
    "id": "s5b",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "He wants two hundred boxes by Friday. The call — Thursday at eleven.",
    "tts": "He wants two hundred boxes by Friday. The call — Thursday at eleven."
   },
   {
    "id": "s6a",
    "scene": "deals",
-   "who": "lira",
+   "who": "katya",
    "sub": "Deals go by stages: request, offer, invoice, paid.",
    "tts": "Deals go by stages: request, offer, invoice, paid."
   },
   {
    "id": "s6b",
    "scene": "deals",
-   "who": "lira",
+   "who": "katya",
    "sub": "Who owes and who's overdue — you see it at once. I'll remind the client about payment by email.",
    "tts": "Who owes and who's overdue — you see it at once. I'll remind the client about payment by email."
   },
   {
    "id": "s7a",
    "scene": "paid",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Romashka has paid!",
    "tts": "Romashka has paid!"
   },
   {
    "id": "s7b",
    "scene": "paid",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll mark it — and the money goes straight to income.",
    "tts": "I'll mark it — and the money goes straight to income."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "To turn it on — in the studio: “Features” → “Clients”.",
    "tts": "To turn it on — in the studio: Features, Clients."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

@@ -1,11 +1,11 @@
 """Стенд «Живые просьбы» 15–16.12 шёл ночью (22:57–02:38) — экзамен сам себе испортил замер:
 1) сценарии отмены («отмени ужин», «про цветы больше не нужно») требовали ещё и «напоминание поставлено как надо» —
    0/5 при судье 10/10: у отмены (только gone) такой проверки нет;
-2) после полуночи «завтра» у Лиры — наступающий день (№1253), а проверки ждали календарное «завтра» и {date+N} от
-   календарной даты: день сценария ночью — day0 (вчерашняя дата), как у Лиры; судье — то же правило словами."""
+2) после полуночи «завтра» у Кати — наступающий день (№1253), а проверки ждали календарное «завтра» и {date+N} от
+   календарной даты: день сценария ночью — day0 (вчерашняя дата), как у Кати; судье — то же правило словами."""
 import asyncio, datetime as dt, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -21,7 +21,7 @@ import when  # noqa: E402
 night, day = dt.datetime(2026, 12, 16, 1, 30), dt.datetime(2026, 12, 16, 14, 0)
 ok(exam.day0(night) == dt.date(2026, 12, 15) and exam.day0(day) == dt.date(2026, 12, 16) and exam.day0(night.timestamp()) == dt.date(2026, 12, 15),
    "day0: ночью — вчерашняя дата, днём — сегодняшняя (и по отметке времени)")
-ok(exam.day0(night) + dt.timedelta(days=1) == when.word_day("завтра", night), "«завтра» экзамена ночью = «завтра» Лиры (when.word_day)")
+ok(exam.day0(night) + dt.timedelta(days=1) == when.word_day("завтра", night), "«завтра» экзамена ночью = «завтра» Кати (when.word_day)")
 ok(exam.fill("на {date+1}", dt.date(2026, 12, 15)) == "на 16 декабря", "{date+N} — от дня, который дали")
 
 

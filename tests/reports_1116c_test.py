@@ -1,13 +1,13 @@
 """Пачка 16.11, 13:05:
-№778 (Mac): бот Dewiar «на старт не реагирует, и пропал раздел подключиться к своему боту» — пока ждём «Запустить», настройка
+№778 (Mac): бот YaPro Katya_3 Осмысление «на старт не реагирует, и пропал раздел подключиться к своему боту» — пока ждём «Запустить», настройка
      была спрятана; теперь «Отменить — подключить иначе». «Telegram ответил 302» — понятным текстом.
 №780: удалённый рабочий стол — «Удалённое аудио»: что включить в подключении, а не «поднимите громкость».
 №776 (телефон): «напоминание в четверг 6:00 и 7:00» — модель поставила «завтра» и оба на 6:00. День недели — из слов
      человека; два времени в одной фразе — не сводим к первому.
-№770: «убрал настройки внутреннего сервиса Dewiar — как вернуть?» — кнопка «Вернуть настройки Dewiar» в профиле моделей Dewiar."""
+№770: «убрал настройки внутреннего сервиса YaPro Katya_3 Осмысление — как вернуть?» — кнопка «Вернуть настройки YaPro Katya_3 Осмысление» в профиле моделей YaPro Katya_3 Осмысление."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -26,7 +26,7 @@ ok('id="tg-pair-cancel"' in st and '$("#tg-pair-cancel").onclick' in ln and 'cor
    "№778: ждём «Запустить» — можно отменить и подключить своего бота или прокси")
 import telegram as TG  # noqa: E402
 b = TG.Telegram.__new__(TG.Telegram)
-b.data = {"mode": "dewiar"}
+b.data = {"mode": "katya3"}
 ok("перенаправляет" in b._bad_status(302) and "302" not in b._bad_status(302), f"№778: 302 общего бота — по-человечески: {b._bad_status(302)}")
 b.data = {"mode": ""}
 ok("прокси" in b._bad_status(302) and b._bad_status(500) == "Telegram ответил 500", "свой бот: перенаправление — про прокси; прочее — как было")
@@ -52,6 +52,6 @@ ok(len(res) == 4 and res[1] == [2, 17, 6] and res[2][0] == 5 and res[3] == [2, 1
 ok("|| []).length === 1 && !/кажд|по будн|по выходн/i.test(said)" in app, "два времени в одной фразе — второе не сводится к первому")
 
 br = (ROOT / "ui/studio/brain.js").read_text(encoding="utf-8")
-ok('data-a="cloud-reset"' in br and 'core.call("cloud_connect", { use: true })' in br, "№770: «Вернуть настройки Dewiar» — тем же ключом или входом")
+ok('data-a="cloud-reset"' in br and 'core.call("cloud_connect", { use: true })' in br, "№770: «Вернуть настройки YaPro Katya_3 Осмысление» — тем же ключом или входом")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

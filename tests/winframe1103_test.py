@@ -3,7 +3,7 @@
 Mica (DWMWA_SYSTEMBACKDROP_TYPE = 2), а Windows 11 рисует его на весь прямоугольник окна, не по форме SetWindowRgn —
 в углах тёмная подложка. Теперь каждой форме окна — flat_frame (без подложки, своего скругления и рамки DWM), а сторож
 формы снимает подложку снова, если pywebview вернул её при смене темы.
-№453: «на панели задач значок Python, а не Dewiar» — ID приложения ставится первым делом (до значка в трее), а ярлыкам
+№453: «на панели задач значок Python, а не YaPro Katya_3 Осмысление» — ID приложения ставится первым делом (до значка в трее), а ярлыкам
 «Пуска» записывается тот же System.AppUserModel.ID: по нему панель задач Windows 11 и берёт значок.
 №476 (журнал): «ctypes.ArgumentError: argument 5: TypeError: 'NoneType' object cannot be interpreted as an integer» —
 наши argtypes на ОБЩЕМ ctypes.windll.user32.SetWindowPos ломали window.move у pywebview (он передаёт размер None):
@@ -11,7 +11,7 @@ Mica (DWMWA_SYSTEMBACKDROP_TYPE = 2), а Windows 11 рисует его на в�
 Windows здесь нет — ctypes подменяем: смотрим, что зовётся и что остаётся нетронутым."""
 import ctypes, os, re, sys, types, uuid
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -91,7 +91,7 @@ g = winshell.guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3")
 ok(ctypes.string_at(ctypes.addressof(g), 16) == uuid.UUID("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3").bytes_le, "GUID ключа собирается байт в байт (как в Windows)")
 ok(winshell.PKEY_AppUserModel_ID[1] == 5 and winshell.VT_LPWSTR == 31 and winshell.GPS_READWRITE == 2, "ключ System.AppUserModel.ID и тип строки — верные")
 ok(ctypes.sizeof(winshell.PROPVARIANT) == (24 if ctypes.sizeof(ctypes.c_void_p) == 8 else 16), "PROPVARIANT нужного размера")
-lk = src_ws[src_ws.index("def link_app_id"):src_ws.index("def dewiar_links")]
+lk = src_ws[src_ws.index("def link_app_id"):src_ws.index("def katya3_links")]
 ok("method(5," in lk and "method(6," in lk and "method(7)" in lk and "method(2," in lk, "IPropertyStore: Get 5, Set 6, Commit 7, Release 2")
 ok("if now == aumid:" in lk, "ярлык с нашим ID не переписываем каждый запуск")
 # масштаб экрана: тот же режим, что у pywebview (system aware), но до первого окна — значка в трее
@@ -100,6 +100,6 @@ ok(winshell.dpi_aware() and any(c[1] == "SetProcessDpiAwarenessContext" and c[2]
    "процесс «знает масштаб» (DPI_AWARENESS_CONTEXT_SYSTEM_AWARE) — как pywebview, без смены размеров")
 ok(mw.index("winshell.dpi_aware()") < mw.index("winshell.Tray("), "и это — до значка в трее (первого окна процесса)")
 os.environ["APPDATA"] = str(ROOT / "tests" / "__no_such_dir__")
-ok(winshell.dewiar_links() == [], "нет ярлыков — нечего и править")
+ok(winshell.katya3_links() == [], "нет ярлыков — нечего и править")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

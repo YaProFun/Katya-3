@@ -4,7 +4,7 @@
 проверка раз в 10 минут предупреждает заранее (не чаще раза в 6 ч)."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -24,11 +24,11 @@ ok("Диск заполнен" in EB.disk_full_note() and "МБ" in EB.disk_full
 import engine_brain as BR  # noqa: E402
 notes, pushes = [], []
 me = types.SimpleNamespace(note=notes.append, push=lambda *a, **k: pushes.append(a))
-os.environ["DEWIAR_DISK_MIN_MB"] = str(10 ** 12)                      # «места мало» при любом диске
+os.environ["KATYA3_DISK_MIN_MB"] = str(10 ** 12)                      # «места мало» при любом диске
 ok(BR.BrainMixin._disk_check(me) and len(notes) == 1 and pushes and "диск заполнен" in pushes[0][0], "мало места — сказали в виджете и уведомлением")
 BR.BrainMixin._disk_check(me)
 ok(len(notes) == 1, "повторно — не раньше чем через 6 часов")
-os.environ["DEWIAR_DISK_MIN_MB"] = "0"
+os.environ["KATYA3_DISK_MIN_MB"] = "0"
 ok(BR.BrainMixin._disk_check(types.SimpleNamespace()) is False, "места хватает — молчим")
 au = srctext.text(ROOT, "core/engine_audio.py")
 ok("elif last_err and disk_full(last_err):" in au and "self.note(disk_full_note())" in au, "звук: при заполненном диске — не «микрофон недоступен», а про диск")

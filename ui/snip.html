@@ -3,7 +3,7 @@
 <head>
 <base href="snip.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar — вырезать с экрана</title>
+<title>YaPro Katya_3 Осмысление — вырезать с экрана</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <style>
   /* «Вырезать кусок экрана» (идея №83, 03.11): окно на весь экран (ui/app.py snip_open / snip_show) со снимком экрана,
@@ -68,7 +68,7 @@
   <button id="x" title="Отмена (Esc)" aria-label="Отмена"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <div id="msg" role="alert"><b id="msg-t"></b><p id="msg-p"></p><button id="msg-b" hidden>Закрыть</button></div>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const S = { id: "", w: 0, h: 0, k: 1, ox: 0, oy: 0, a: null, b: null, busy: false, shown: false };
@@ -149,7 +149,7 @@ async function start() {
 let started = false;
 const go = () => { if (started) return; started = true; start(); };
 if (window.pywebview && window.pywebview.api) setTimeout(go, 50); else addEventListener("pywebviewready", go);
-setTimeout(go, 1500);                                       // открыли не в окне Dewiar (проверки) — всё равно начать
+setTimeout(go, 1500);                                       // открыли не в окне YaPro Katya_3 Осмысление (проверки) — всё равно начать
 </script>
 </body>
 </html>

@@ -36,8 +36,8 @@ def run(p):
     t = time.time()
     with tempfile.TemporaryDirectory() as ws:
         os.makedirs(ws + "/tmp")
-        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1", DEWIAR_SYS_LANG=os.environ.get("DEWIAR_TEST_LANG", "ru"),
-                   DEWIAR_PY=sys.executable, DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_WORKSPACE_DIR=ws, TMPDIR=ws + "/tmp")
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1", KATYA3_SYS_LANG=os.environ.get("KATYA3_TEST_LANG", "ru"),
+                   KATYA3_PY=sys.executable, KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_WORKSPACE_DIR=ws, TMPDIR=ws + "/tmp")
         try:
             r = subprocess.run([sys.executable, str(p)], capture_output=True, text=True, timeout=240, cwd=str(ROOT), env=env)
             out = (r.stdout + r.stderr).replace("\r", "")
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     tests = fast_tests(sys.argv[1] if len(sys.argv) > 1 else "")
     t0 = time.time()
     bad = []
-    with ThreadPoolExecutor(max_workers=int(os.environ.get("DEWIAR_JOBS") or os.cpu_count() or 2)) as ex:
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("KATYA3_JOBS") or os.cpu_count() or 2)) as ex:
         for name, rc, sec, out in ex.map(run, tests):
             if rc:
                 bad.append(name)

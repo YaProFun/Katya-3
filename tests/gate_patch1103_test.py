@@ -4,7 +4,7 @@
 чужая версия — не трогает."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as t:
     after = subprocess.run(["php", str(g)], capture_output=True, text=True).stdout
     ok("close_wave" in after and "Помахала" in after, "после — вызов идёт клиенту в потоке, текст как был")
     r2 = subprocess.run(["php", str(P), str(g)], capture_output=True, text=True)
-    ok(r2.returncode == 0 and "Уже исправлено" in r2.stdout and g.read_text(encoding="utf-8").count("DEWIAR-TOOLCALLS") == 2, "повторный запуск ничего не меняет")
+    ok(r2.returncode == 0 and "Уже исправлено" in r2.stdout and g.read_text(encoding="utf-8").count("KATYA3-TOOLCALLS") == 2, "повторный запуск ничего не меняет")
     o = Path(t) / "other.php"; o.write_text("<?php echo 1;\n", encoding="utf-8")
     r3 = subprocess.run(["php", str(P), str(o)], capture_output=True, text=True)
     ok(r3.returncode == 1 and o.read_text(encoding="utf-8") == "<?php echo 1;\n" and "версия шлюза другая" in r3.stderr, "чужая версия шлюза — не трогает, говорит, что делать")

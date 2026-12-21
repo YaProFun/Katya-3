@@ -1,4 +1,4 @@
-"""«Клиенты» — Лира как личная CRM (28.10, владелец: «Лира как личная CRM… что ещё нужно бизнесу»; первое из списка идей
+"""«Клиенты» — Катя как личная CRM (28.10, владелец: «Катя как личная CRM… что ещё нужно бизнесу»; первое из списка идей
 в docs/RESTART.md). Карточка клиента: кто это (имя, компания), как связаться (телефон, почта), о чём договорились —
 история записей, и следующий шаг (что и когда; когда — напоминание в «Делах»).
 
@@ -21,7 +21,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-log = logging.getLogger("dewiar.clients")
+log = logging.getLogger("katya3.clients")
 
 
 class ClientError(Exception):

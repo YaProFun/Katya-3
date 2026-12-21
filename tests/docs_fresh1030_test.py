@@ -1,9 +1,9 @@
 """№428 (30.10): «файлы в Документы добавляются через раз или вообще не добавляются». Своя папка («Документы» →
-«Добавить папку») сверялась раз в 20 минут: файл, положенный в неё проводником, Лира не видела — «ничего не нашлось
+«Добавить папку») сверялась раз в 20 минут: файл, положенный в неё проводником, Катя не видела — «ничего не нашлось
 (файлов в поиске: 0)». Теперь своя папка сверяется перед поиском (давно не сверялась — сразу) и раз в 2 минуты."""
 import os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import knowledge as K  # noqa: E402
 fails = []
@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-own = tmp / "Документы_Dewiar"; own.mkdir()
+own = tmp / "Документы_YaPro Katya_3 Осмысление"; own.mkdir()
 (own / "старый.txt").write_text("Договор аренды склада на Ленина, 5: оплата до десятого числа.", encoding="utf-8")
 ws = types = None
 import types as T  # noqa: E402

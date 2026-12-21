@@ -1,17 +1,17 @@
-/* Смайлы Dewiar картинками (0.63; владелец 28.10: «смайлы в Близких и группах — ограниченное количество, не особо
+/* Смайлы YaPro Katya_3 Осмысление картинками (0.63; владелец 28.10: «смайлы в Близких и группах — ограниченное количество, не особо
    симпатичные»): Fluent Emoji 3D (Microsoft, MIT) — одинаково красиво в Ubuntu, Windows и на телефоне, где шрифт со
    смайлами свой или вовсе чёрно-белый. Данные — emoji-data.js (tools/emoji_build.py): 9 разделов, ~1650 смайлов,
    названия по-русски для поиска. Текст сообщений остаётся обычным Юникодом — картинки только при показе.
 
-   DewiarEmoji.html(экранированный текст) — смайлы в тексте картинками; .img(смайл) — одна картинка;
+   Katya3Emoji.html(экранированный текст) — смайлы в тексте картинками; .img(смайл) — одна картинка;
    .only(текст) — только смайлы (крупно); .picker(узел, {onPick}) — выбор: «Недавние», разделы, поиск.
-   Адрес картинок — window.DEWIAR_EMOJI_BASE (студия — assets/emoji/, телефон — emoji/).
+   Адрес картинок — window.KATYA3_EMOJI_BASE (студия — assets/emoji/, телефон — emoji/).
    Регулярное выражение с \p{…} создаётся через new RegExp в try: старый Safari (веб-версия) его не знает — тогда
    смайлы остаются шрифтом, а страница работает. */
 (function () {
   "use strict";
-  const DATA = window.DEWIAR_EMOJI_DATA || [];
-  const base = () => window.DEWIAR_EMOJI_BASE || "assets/emoji/";
+  const DATA = window.KATYA3_EMOJI_DATA || [];
+  const base = () => window.KATYA3_EMOJI_BASE || "assets/emoji/";
   const norm = (s) => String(s || "").replace(/️/g, "");
   const map = new Map(), info = new Map();
   DATA.forEach(([, items]) => items.forEach((it) => { map.set(norm(it[0]), it[1]); info.set(it[1], it); }));
@@ -41,7 +41,7 @@
   }
 
   /* ---------- выбор смайла ---------- */
-  const RECENT = "dewiar_emoji_recent";
+  const RECENT = "katya3_emoji_recent";
   const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT) || "[]").filter((c) => keyOf(c)).slice(0, 32); } catch (e) { return []; } };
   const remember = (ch) => { try { localStorage.setItem(RECENT, JSON.stringify([ch].concat(recent().filter((x) => x !== ch)).slice(0, 32))); } catch (e) { } };
   const ICON = { "Смайлы": "😀", "Люди": "👋", "Природа": "🐱", "Еда": "🍕", "Места": "🏠", "Занятия": "⚽", "Предметы": "💡", "Символы": "❤️", "Флаги": "🏁" };
@@ -73,5 +73,5 @@
     const q = el.querySelector(".emo-q");
     q.oninput = () => { const pos = q.selectionStart; st.q = q.value; picker(el, opts); const q2 = el.querySelector(".emo-q"); q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (e) { } };
   }
-  window.DewiarEmoji = { html, img, only, picker, keyOf, remember, recent, search, ready: !!(RX && map.size) };
+  window.Katya3Emoji = { html, img, only, picker, keyOf, remember, recent, search, ready: !!(RX && map.size) };
 })();

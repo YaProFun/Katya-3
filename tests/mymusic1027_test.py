@@ -1,4 +1,4 @@
-"""Моя музыка (27.10, идея владельца: «папка с музыкой — Лира как диджей»; «главное — с разъяснением для пользователей
+"""Моя музыка (27.10, идея владельца: «папка с музыкой — Катя как диджей»; «главное — с разъяснением для пользователей
 и в разделе общих умений, где радио»). Теги без сторонних библиотек (mp3, flac, opus) и имена файлов; подборки по
 настроению; фразы голосом; очередь доигрывает сама (radio.on_end); ведущий — не каждый трек; студия и «Что я умею»."""
 import json
@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -147,7 +147,7 @@ for _ in range(50):
     if e.mylib.tracks:
         break
     time.sleep(0.1)
-ok(e._mine_cmd("Лира, поставь мою музыку") and e.radio.station and e.radio.station.get("_mine"), "«поставь мою музыку» — играет трек из папки")
+ok(e._mine_cmd("Катя, поставь мою музыку") and e.radio.station and e.radio.station.get("_mine"), "«поставь мою музыку» — играет трек из папки")
 ok(e.said and any(w in e.said[-1] for w in ("Включаю", "поехали", "Ставлю")) and "»" in e.said[-1] and "не нашёл" not in e.said[-1]
    and e.dj.what == "", f"ведущий называет первый трек: {e.said[-1:]}")
 cur = e.dj.current()

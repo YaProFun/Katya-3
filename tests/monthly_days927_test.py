@@ -4,7 +4,7 @@
 import os, sys, tempfile
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from when import after_done, describe_repeat, next_time, parse  # noqa: E402
 
@@ -43,7 +43,7 @@ ok(after_done({"kind": "daily", "time": "19:00"}, datetime(2026, 11, 21, 19, 0),
 ok(after_done({"kind": "interval", "minutes": 60}, datetime(2026, 11, 20, 19, 0), now) is None, "простой интервал — как раньше")
 
 # хранилище: «Сделано» двигает напоминание, во всех путях (кнопка, голос, инструмент)
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 import tools_remind as TR  # noqa: E402
 st = TR.Reminders(lambda x: None) if hasattr(TR, "Reminders") else None
 if st is not None:

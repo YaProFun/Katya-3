@@ -1,11 +1,11 @@
-"""№1351 (пакет 06.12, телефон 1.0.19): человек спросил «зачем ты лазишь в Wi‑Fi?», а Патрик полез в настройки и нажал
+"""№1351 (пакет 06.12, телефон 1.0.19): человек спросил «зачем ты лазишь в Wi‑Fi?», а Катерина полез в настройки и нажал
 «Мобильный интернет», «Изменить сеть» — интернет на телефоне перестал работать. Теперь переключатели и правки сети в системных
 настройках нажимаются, только если человек в этом ходе просит поменять («выключи…», «настрой…», «сделай…») или отвечает «да».
 Решает программа (handsSettingsGuard в 12-tools.js) по экрану, который видела модель; в других приложениях — как раньше."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,7 +22,7 @@ shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 JS = """async ([said, plan, app]) => {
-  Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
+  Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
   S.onboarded = true; window.resolveModel = async () => "chat"; window.sleep = (ms) => new Promise(r => setTimeout(r, 5));
   const acts = [];
   const SCR = app === "tg" ? "Приложение: Telegram (org.telegram.messenger)\\n[1] текст «Мама» — нажимается\\n[2] флажок «Без звука» — выключено\\n"

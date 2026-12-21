@@ -1,14 +1,14 @@
 """Плагин «Фото» — MCP-сервер (stdio) для своей страницы (ui.html). Владелец 06.12: «генерация изображений должна входить
-в Лиру как постоянный обязательный компонент… плагин сделать красивым и удобным», образец — его NeuroTouch: холст,
+в Катю как постоянный обязательный компонент… плагин сделать красивым и удобным», образец — его NeuroTouch: холст,
 пропорции и количество, подсказка, «Волшебные команды», кисть-маска, несколько образцов, плёнка результатов.
 
-Рисует и правит облако Dewiar (?p=/images/generations, ?p=/images/edits — генератор из «Мощностей», FLUX.2 [klein]).
+Рисует и правит облако YaPro Katya_3 Осмысление (?p=/images/generations, ?p=/images/edits — генератор из «Мощностей», FLUX.2 [klein]).
 В разговоре то же умеет действие ядра photo (core/tools_photo.py); здесь — страница для работы руками. Все действия —
-только для страницы (_meta dewiar/page): помощнице их не показываем, у неё есть своё.
+только для страницы (_meta katya3/page): помощнице их не показываем, у неё есть своё.
 
 Подсказку генератор понимает лучше по-английски: русскую переводим мозгом облака (тот же ключ) — коротким запросом.
 Готовое — в «Рисунки/Фото» папки ассистента (видно в «Моих файлах»), рядом — .json с подсказкой и образцами (история).
-Для проверок: DEWIAR_CLOUD_URL (…cloud.php?p=) и DEWIAR_CLOUD_KEY дает ядро, DEWIAR_WORKSPACE — папка ассистента."""
+Для проверок: KATYA3_CLOUD_URL (…cloud.php?p=) и KATYA3_CLOUD_KEY дает ядро, KATYA3_WORKSPACE — папка ассистента."""
 import base64
 import io
 import json
@@ -23,11 +23,11 @@ ASPECTS = {"1:1": (1024, 1024), "4:3": (1152, 864), "3:4": (864, 1152), "16:9": 
            "3:2": (1216, 816), "2:3": (816, 1216)}
 CYR = re.compile(r"[а-яё]", re.I)
 SIDE = 1024
-PAGE = {"dewiar/page": True}
+PAGE = {"katya3/page": True}
 
 
 def folder():
-    base = os.environ.get("DEWIAR_WORKSPACE") or str(Path.home() / "Dewiar")
+    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "YaPro Katya_3 Осмысление")
     d = Path(base) / "Рисунки" / "Фото"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -36,7 +36,7 @@ def folder():
 def cloud():
     import sitecall                                     # ядро — в PYTHONPATH плагина (core/mcp.py)
     if not sitecall.ready():
-        raise ValueError("рисует облако Dewiar, а оно не подключено — студия → «Мозг» → «Облако Dewiar»")
+        raise ValueError("рисует облако YaPro Katya_3 Осмысление, а оно не подключено — студия → «Мозг» → «Облако YaPro Katya_3 Осмысление»")
 
 
 def call(path, body=None, timeout=300):
@@ -80,7 +80,7 @@ def img_of(x):
     if s.startswith("data:image/"):
         raw = base64.b64decode(s.split(",", 1)[1])
     else:
-        root = Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar").resolve()
+        root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление").resolve()
         p = (root / s).resolve() if not Path(s).is_absolute() else Path(s).resolve()
         if not p.is_relative_to(root) or not p.is_file():
             raise ValueError("фото — только из папки ассистента или загруженное сюда")
@@ -137,7 +137,7 @@ def save(pics, title, meta):
 
 
 def item(f, im, meta=None, full=True):
-    root = Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar")
+    root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление")
     try:
         rel = f.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
@@ -196,7 +196,7 @@ def banner_mod():
     try:
         import banner
     except ImportError as e:
-        raise ValueError("обложки появятся после обновления Dewiar") from e
+        raise ValueError("обложки появятся после обновления YaPro Katya_3 Осмысление") from e
     return banner
 
 
@@ -207,7 +207,7 @@ def banner(fmt, prompt="", title="", sub="", font="bright", place="center", bg="
     B = banner_mod()
     if fmt not in B.FORMATS:
         raise ValueError("нет такого формата")
-    spec, root, t0, en = B.FORMATS[fmt], Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar").resolve(), time.time(), ""
+    spec, root, t0, en = B.FORMATS[fmt], Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление").resolve(), time.time(), ""
     d = folder()
     if bg:
         p = (root / str(bg)).resolve()
@@ -287,7 +287,7 @@ def get(path):
     """Одна картинка целиком (для просмотра и правки) — по нажатию в ленте."""
     from PIL import Image
     root = folder().resolve()
-    f = (Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
     if not f.is_relative_to(root) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("такой картинки в «Рисунки/Фото» нет")
     try:
@@ -302,7 +302,7 @@ def original(path):
     """Файл целиком, как лежит на диске (1.1.52, владелец 07.12: «не хватает иконки „Скачать“»): обложка — ровно своего
     размера (2560×1440 и т. п.), а не уменьшенная для показа копия."""
     root = folder().resolve()
-    f = (Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
     if not f.is_relative_to(root) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("такой картинки в «Рисунки/Фото» нет")
     return {"data": "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode("ascii"), "name": f.name}
@@ -310,7 +310,7 @@ def original(path):
 
 def remove(path):
     """Убрать картинку из ленты (и с диска): любую из «Рисунки/Фото» — нарисованную, правку, загруженное фото, обложку."""
-    f = (Path(os.environ.get("DEWIAR_WORKSPACE") or Path.home() / "Dewiar") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
     if not f.is_relative_to(folder().resolve()) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("убрать можно только свои картинки из «Рисунков»")
     f.unlink()
@@ -381,7 +381,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-photo", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-photo", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

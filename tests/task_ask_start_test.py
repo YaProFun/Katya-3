@@ -1,11 +1,11 @@
-"""HARNESS, выпуск 7 «Бюджет и голос» (docs/HARNESS.md; владелец 12.11: «харнесс — важнейшее»): большую задачу Лира не
+"""HARNESS, выпуск 7 «Бюджет и голос» (docs/HARNESS.md; владелец 12.11: «харнесс — важнейшее»): большую задачу Катя не
 запускает молча — по завершённым задачам того же вида знает, сколько такая обычно идёт и стоит, и сначала говорит
 человеку «план в двух фразах, срок, цена — начинаю?». Простые и без истории — сразу; «да» — start_task с confirmed;
 дело по расписанию — спросить некого, запускаем."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import datetime as dt, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

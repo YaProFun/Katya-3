@@ -1,4 +1,4 @@
-"""«Радар» — Лира-аналитик ниши (владелец 12.11.2026; устройство — docs/RADAR.md).
+"""«Радар» — Катя-аналитик ниши (владелец 12.11.2026; устройство — docs/RADAR.md).
 
 Здесь всё без движка: источники (что за ссылка и где у неё лента), разбор лент и страниц, хранилище, подсказки модели
 и разбор её ответов, тренды, поле сигналов, «Галактика», срочное. Сеть и модель дают снаружи (engine_insight.py), поэтому
@@ -885,14 +885,14 @@ def ask_context(items, tr, brief, mind, query="", limit=12):
 
 
 def question_prompt(question, ctx, mission="", lang="ru"):
-    """«Спросите Лиру о теме» прямо в «Радаре»: ответ только по разобранному, со ссылками [n] на материалы."""
+    """«Спросите Катю о теме» прямо в «Радаре»: ответ только по разобранному, со ссылками [n] на материалы."""
     en = (lang or "ru").startswith("en")
     rows = "\n".join(f"[{i + 1}] {x['date']} · {x['source']} · signal {x['signal']} — {x['title']}: {x['summary']} {x.get('why') or ''}".strip()
                      for i, x in enumerate(ctx.get("items") or []))
     tr = ", ".join(f"{t['name']} ({t['status']}, {t['day']}/{t['norm']})" for t in ctx.get("trends") or [])
     b = ctx.get("brief") or {}
     if en:
-        system = ("You are Lira, a calm analyst of the user's field. Answer ONLY from the Radar data below — no outside facts, no guesses. "
+        system = ("You are Katya, a calm analyst of the user's field. Answer ONLY from the Radar data below — no outside facts, no guesses. "
                   "Format, plain text, no Markdown:\n"
                   "line 1 — the main point in one short sentence;\n"
                   "then 2–5 lines, each starting with “• ”: a short topic (2–5 words), “ — ”, one or two sentences, citation [n];\n"
@@ -900,7 +900,7 @@ def question_prompt(question, ctx, mission="", lang="ru"):
                   "If the data does not answer the question, say so honestly and suggest which sources to add. Answer in English.")
     else:
         # владелец 14.11: ответ «весь такой неструктурированный, как каша… сложно читать» — главное, пункты, что сделать
-        system = ("Ты — Лира, спокойный аналитик темы человека. Отвечай ТОЛЬКО по данным Радара ниже — без фактов со стороны и без "
+        system = ("Ты — Катя, спокойный аналитик темы человека. Отвечай ТОЛЬКО по данным Радара ниже — без фактов со стороны и без "
                   "догадок. Формат, простым текстом, без Markdown:\n"
                   "строка 1 — главное одним коротким предложением;\n"
                   "дальше 2–5 строк, каждая с «• »: короткая тема (2–5 слов), « — », одно-два предложения, ссылка [n];\n"

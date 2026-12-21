@@ -90,7 +90,7 @@ class ConfirmMixin:
         if wt is None or len(re.findall(r"[\wё]+", text)) > 40:
             return False
         if find_name(text, self.aliases, strict=True)[0]:
-            return False                                   # «Патрик, …» — это разговор с персонажем
+            return False                                   # «Катерина, …» — это разговор с персонажем
         if self._task_stop_cmd(text, how):
             return True                                    # №1410: «завершим» — не ответ задаче, а «останови её»
         fresh = time.monotonic() < getattr(self, "task_answer_until", 0.0)

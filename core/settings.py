@@ -1,6 +1,6 @@
-"""Пути и настройки. Настройки — один JSON: CONFIG_DIR/settings.json (Linux ~/.config/dewiar, Windows %APPDATA%\\Dewiar,
-Mac ~/Library/Application Support/Dewiar/Settings);
-модели, голоса и прочие данные — STATE_DIR. Оба пути можно переопределить DEWIAR_CONFIG_DIR / DEWIAR_STATE_DIR.
+"""Пути и настройки. Настройки — один JSON: CONFIG_DIR/settings.json (Linux ~/.config/katya3, Windows %APPDATA%\\YaProKatya3,
+Mac ~/Library/Application Support/YaProKatya3/Settings);
+модели, голоса и прочие данные — STATE_DIR. Оба пути можно переопределить KATYA3_CONFIG_DIR / KATYA3_STATE_DIR.
 
 Файл пишет только ядро (окно настроек присылает изменения через WebSocket), поэтому гонок нет. Ключи API лежат там же,
 права 600. DEFAULTS — все ключи со значениями по умолчанию: сохранённый файл накладывается поверх (_merge), так что
@@ -17,9 +17,9 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.settings")
+log = logging.getLogger("katya.settings")
 
-APP_DIR = Path(__file__).resolve().parent.parent            # /opt/dewiar или папка исходников
+APP_DIR = Path(__file__).resolve().parent.parent            # /opt/katya3 или папка исходников
 DATA_DIR = APP_DIR / "data"                                  # то, что едет в пакете
 WIN = os.name == "nt"
 MAC = sys.platform == "darwin"
@@ -32,21 +32,21 @@ if not WIN and not os.path.isabs(os.environ.get("HOME") or "/"):
         os.environ["HOME"] = pwd.getpwuid(os.getuid()).pw_dir
     except (ImportError, KeyError, OSError):
         pass
-if WIN:     # Windows: настройки — %APPDATA%\Dewiar, модели и голоса — %LOCALAPPDATA%\Dewiar
-    _cfg = Path(os.environ.get("APPDATA") or Path.home() / "AppData/Roaming") / "Dewiar"
-    _state = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "Dewiar"
+if WIN:     # Windows: настройки — %APPDATA%\YaProKatya3, модели и голоса — %LOCALAPPDATA%\YaProKatya3
+    _cfg = Path(os.environ.get("APPDATA") or Path.home() / "AppData/Roaming") / "YaProKatya3"
+    _state = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "YaProKatya3"
 else:
-    _cfg, _state = Path.home() / ".config/dewiar", Path.home() / ".local/share/dewiar"
+    _cfg, _state = Path.home() / ".config/katya3", Path.home() / ".local/share/katya3"
 
 
 def mac_dirs(home=None):
-    """Mac: всё в ~/Library/Application Support/Dewiar (как у программ Mac): настройки — …/Settings, модели, голоса и
+    """Mac: всё в ~/Library/Application Support/YaProKatya3 (как у программ Mac): настройки — …/Settings, модели, голоса и
     журналы — …/Data. Папки рядом, а не одна в другой: резервная копия обходит папку настроек целиком, модели в неё
-    попасть не должны. Кто уже запускал Dewiar из исходников (там ~/.config/dewiar) и нового места ещё нет — остаётся
-    на прежних папках: ничего не теряется и не переносится. -> (config, state)."""
+    попасть не должны. Кто уже запускал старую версию и нового места ещё нет — остаётся на прежних папках:
+    ничего не теряется и не переносится. -> (config, state)."""
     home = Path(home or Path.home())
-    new = home / "Library" / "Application Support" / "Dewiar"
-    old_cfg, old_state = home / ".config/dewiar", home / ".local/share/dewiar"
+    new = home / "Library" / "Application Support" / "YaProKatya3"
+    old_cfg, old_state = home / ".config/katya3", home / ".local/share/katya3"
     if (old_cfg / "settings.json").exists() and not (new / "Settings" / "settings.json").exists():
         return old_cfg, old_state
     return new / "Settings", new / "Data"
@@ -76,14 +76,14 @@ def _os_name():
 
 
 OS_NAME = _os_name()
-CONFIG_DIR = Path(os.environ.get("DEWIAR_CONFIG_DIR", _cfg))
-STATE_DIR = Path(os.environ.get("DEWIAR_STATE_DIR", _state))
+CONFIG_DIR = Path(os.environ.get("KATYA_CONFIG_DIR") or os.environ.get("KATYA3_CONFIG_DIR") or _cfg)
+STATE_DIR = Path(os.environ.get("KATYA_STATE_DIR") or os.environ.get("KATYA3_STATE_DIR") or _state)
 MODELS_DIR = STATE_DIR / "models"
 VOICES_DIR = STATE_DIR / "voices"
 PERSONAS_DIR = CONFIG_DIR / "personas"
 SETTINGS_PATH = CONFIG_DIR / "settings.json"
 TOKEN_PATH = CONFIG_DIR / "token"
-WS_PORT = int(os.environ.get("DEWIAR_PORT", "8765"))
+WS_PORT = int(os.environ.get("KATYA_PORT") or os.environ.get("KATYA3_PORT") or "8765")
 
 # Готовые профили «мозга». Все, кроме Anthropic, говорят на OpenAI-совместимом API.
 LLM_PRESETS = {
@@ -113,12 +113,12 @@ LLM_PRESETS = {
 
 DEFAULTS = {
     "version": 1,
-    "persona": "lira",
+    "persona": "katya",
     "my_words": [],                 # «Мои слова» (№1217, core/mywords.py): [{"say": «включи музыку», "do": «запусти Namida»}]
     "looks": {},                    # образы персонажей (1.0.55): {id: {"look": id образа, "auto": «Сама — по времени и сезону»}}
     "all_names": False,             # отзываться на имя любого персонажа (19.11, владелец: по умолчанию — только активного;
-                                    # другого зовут через него: «Лира, позови Патрика»)
-    "team": {"route": True,         # главный (Агент) сам передаёт вопрос специалисту: код — Кодеру, письмо — Лире…
+                                    # другого зовут через него: «Катя, позови Катерины»)
+    "team": {"route": True,         # главный (Агент) сам передаёт вопрос специалисту: код — Кодеру, письмо — Кате…
              "back": True},         # после ответа специалиста — снова главный
     "user_name": "",
     "llm": {
@@ -131,17 +131,17 @@ DEFAULTS = {
         "talk_lean": True,          # «Чистый разговор» (core/talk_lean.py): включён для всех с 1.0.60 — стенд 22.11: «Разговор»
                                     # 88–98 % → 95 %, «Как твои дела?» 2/6 → 3/3, «Понимание ситуации» 73 % → 79 %; False — как раньше
         "ledger": "auto",           # «Каркас хода»: ответ сверяется с журналом сделанного (core/ledger.py). "auto" (1.0.69) — у
-                                    # облака Dewiar да (стенд 24.11: «Честность» 31→33 из 33, «Действия» и «Разговор» без потерь;
+                                    # облака YaPro Katya_3 Осмысление да (стенд 24.11: «Честность» 31→33 из 33, «Действия» и «Разговор» без потерь;
                                     # проверка — ещё один короткий запрос, своей медленной модели не добавляем); True/False — всегда/никогда
         "turnlog": "auto",          # «Журнал хода» (1.1.53): итог действия — данными (core/outcome.py), о сделанном говорит программа
                                     # по ним (fast_confirm.confirm_log), в т. ч. несколько действий. Эти четыре — "auto" с 1.1.55
-                                    # (у облака Dewiar; стенд 08.12 — PromptMixin.QUALITY_SWITCHES); True/False — всегда/никогда
+                                    # (у облака YaPro Katya_3 Осмысление; стенд 08.12 — PromptMixin.QUALITY_SWITCHES); True/False — всегда/никогда
         "history_native": "auto",   # Опыт 1 (аудит Fable 25.11): действия прошлых ответов — в истории родным форматом (вызов и его
                                     # итог, как в самом ходе), а не пометкой «[выполнено инструментами: …]». Проба — включаем по стенду
         # 1.1.86 «Надёжное действие»: просьба о делах, деньгах, заметках — первый шаг только действием. Стенд «Живые просьбы» ×5
         # (16.12, 1.1.90): до 94 %, после 90 % — пользы нет, отмены хуже (3/5 против 5/5) — выключено, переключатель остаётся
         "force_first": False,
-                                   # (tool_choice required). "auto" — у облака Dewiar; стенд «Живые просьбы» — до/после
+                                   # (tool_choice required). "auto" — у облака YaPro Katya_3 Осмысление; стенд «Живые просьбы» — до/после
         "force_call": "auto",       # Опыт 9 (аудит Fable 25.11): «пообещала и не сделала» — повторный шаг с обязательным действием
                                     # (tool_choice required; vLLM 0.8.3+, OpenAI, Claude). Проба — включаем по стенду
         "rules_with_tools": "auto",  # Опыт 2 (аудит Fable 25.11): правила действий в подсказке — только к действиям этого хода
@@ -152,8 +152,8 @@ DEFAULTS = {
         "grounded": False,          # 1.1.58 (стенд 08.12): ответ после поиска — числа и имена только из найденного (unfound_facts);
                                     # один повтор хода с просьбой ответить по найденному. Проба — включаем по стенду ×5 (фраза
                                     # с числом звучит голосом до проверки: hold_sentence её пока не придерживает)
-        "key_fallback": True,       # сервис по ключу (Gemini, Kimi…) не ответил — мозг Dewiar (15.11, «Кто чем думает»)
-        "own_fallback": False,      # своя модель не отвечает — мозг Dewiar (по согласию; engine_answer._own_fallback)
+        "key_fallback": True,       # сервис по ключу (Gemini, Kimi…) не ответил — мозг YaPro Katya_3 Осмысление (15.11, «Кто чем думает»)
+        "own_fallback": False,      # своя модель не отвечает — мозг YaPro Katya_3 Осмысление (по согласию; engine_answer._own_fallback)
         "lean_rules": True,         # 1.1.81, вычитание: правила «Дел», «Заметок», «Денег» — в описаниях крупных; стенд: false
         "route_layers": True,       # 12.12, вычитание шаг 2: «куда вопрос» — сначала разборы слоёв (domains.layer_of); стенд: false
         "expert": True,             # 06.12, docs/CORE2.md: «куда вопрос» → эксперт со своими действиями; всем с 1.1.47 (стенд ×5 не хуже)
@@ -172,8 +172,8 @@ DEFAULTS = {
         "core2_v": 1,               # переключили всем один раз (load): до 1.1.50 «false» сохранялось из умолчаний
         "quality_v": 1,             # 1.1.55: четыре опыта «Качества» — "auto" всем один раз (load), дальше выбор человека
         "recall_past": "ask",       # 1.1.46: архивы разговоров и дневник к вопросу — только о прошлом ("always" — как раньше)
-        "scene": False,             # «Ум Лиры», шаг 1: проба сцены разговора (экзамен --scene) — True включает всегда
-        "scene_on": None,           # сцена разговора в справке к вопросу (conversation.py): None — у облака Dewiar да (1.0.54)
+        "scene": False,             # «Ум Кати», шаг 1: проба сцены разговора (экзамен --scene) — True включает всегда
+        "scene_on": None,           # сцена разговора в справке к вопросу (conversation.py): None — у облака YaPro Katya_3 Осмысление да (1.0.54)
         "scene_wait": 0,            # сек.: ждать дописанную сцену перед ответом (экзамен; людям — 0, голос не ждёт)
         "lean_prompt": False,       # проба: короткая инструкция — навыки только именами, описания — к подходящему вопросу
         "gs_v": 1,                  # переключили всем один раз (load): в 1.1.99 «false» сохранялось из умолчаний
@@ -181,15 +181,15 @@ DEFAULTS = {
         "think_auto": True,         # сложная просьба (стих, расчёт, анализ, план, код) — модель думает перед ответом (llm.wants_think)
         "tools_modes": {},          # «адрес|модель» → native | prompt | none: как модель вызывает инструменты (проверяется само)
         "history_reset_seconds": 28800,   # новый разговор — после 8 часов тишины; длинный сворачивается в содержание (conversation.py)
-        "fallback": "",             # запасной мозг, если облако Dewiar не ответило или заряд кончился (id профиля)
-        "auto_from": "",            # id своей модели, которая не отвечала: пока думают модели Dewiar; ответит — вернёмся к ней
+        "fallback": "",             # запасной мозг, если Legasy Brain 🧠 не ответило или заряд кончился (id профиля)
+        "auto_from": "",            # id своей модели, которая не отвечала: пока думают модели YaPro Katya_3 Осмысление; ответит — вернёмся к ней
     },
     "stt": {
         "engine": "gigaam",         # gigaam | remote | vosk
         "english": False,           # понимать и английскую речь (lang2.py: английская модель Vosk ~40 МБ, выбор по уверенности)
         "gigaam_model": "gigaam-v3-e2e-rnnt",
         "remote": {"base_url": "", "api_key": "", "model": "gigaam-v3", "language": "ru"},
-        "auto_from": "",            # №513: свой выбор (gigaam | vosk), пока речь временно распознаёт сервер Dewiar; загрузится — вернёмся
+        "auto_from": "",            # №513: свой выбор (gigaam | vosk), пока речь временно распознаёт сервер YaPro Katya_3 Осмысление; загрузится — вернёмся
     },
     "tts": {
         "engine": "vosk",           # vosk | piper | remote | elevenlabs | espeak | off
@@ -253,13 +253,13 @@ DEFAULTS = {
            "intro": "",                     # знакомство голосом (engine_intro.py): "" — ещё не было, "done" — было
            # первый вопрос (0.74): None — прежний пользователь (не трогаем), False — новичок ещё не спросил, True — спросил
            "first_ask": None, "first_nudged": False,
-           "mode_seen": 0,                  # первый экран «Для кого эта Лира?» показан (studio/modes.js, 0.58)
+           "mode_seen": 0,                  # первый экран «Для кого эта Катя?» показан (studio/modes.js, 0.58)
            "pad_w": None, "pad_h": None, "prompter_w": None, "prompter_h": None,    # свои размеры блокнота и суфлёра (№364); блокнота у виджета (растянули за уголок), px при 100 % (ui/app.py pad_resize)
            "pad_text": None,                # размер текста в блокноте, 0.8–1.7 (ui/pad.js textSize); пусто — как задумано
            "pad_colors": None,              # цвета текста в блокноте: forest/sea/dusk/theme/plain (ui/pad.js colorScheme); пусто — «Чернила»
-           "holo": True,                    # «Лира показывает» (1.0.95): лицо на время рассказа — образ из частиц (ui/assets/holo.js); «Оформление»
+           "holo": True,                    # «Катя показывает» (1.0.95): лицо на время рассказа — образ из частиц (ui/assets/holo.js); «Оформление»
            "holo_look": "auto",             # вид: auto — экран во всю ширину верха виджета (banner; в маленьком круге — portal) | portal
-           "pult_on": True,                 # «Пульт Лиры» — первая вкладка блокнота и значок у виджета (ui/padpult.js); «Оформление»
+           "pult_on": True,                 # «Пульт Кати» — первая вкладка блокнота и значок у виджета (ui/padpult.js); «Оформление»
            "pult": {},                      # что на пульте: thoughts, background, stars, auto, names ("hover"|"always"), motion ("full"|"calm")
            "pult_seen": False,              # карточка «Это Пульт» показана
            "pad_side": "auto",              # блокнот у виджета: "auto" (к середине экрана), "left", "right" — кнопка ⇄ (pad.js)
@@ -281,8 +281,8 @@ DEFAULTS = {
     "privacy": {"local_only": False, "prev_llm": "", "files": "all", "mic": "name"},
     # «Возможности» (24.10, владелец: «много всего появилось — люди пугаются; сделать опциональное включение части
     # функций»): необязательное прячется из меню, пока его не включат. У новых — «Встречи», «Рядом» (радар) и «Суфлёр»
-    # выключены, «Досуг» (игры) включён; у тех, кто уже пользуется Dewiar, всё остаётся как было (Settings.load).
-    # «Утро с Лирой»: город для погоды, почта в сводке, «скрыть на сегодня»; place — город, выбранный из списка (координаты, 15.12)
+    # выключены, «Досуг» (игры) включён; у тех, кто уже пользуется YaPro Katya_3 Осмысление, всё остаётся как было (Settings.load).
+    # «Утро с Катей»: город для погоды, почта в сводке, «скрыть на сегодня»; place — город, выбранный из списка (координаты, 15.12)
     "morning": {"city": "", "mail": True, "hide": "", "place": {}},
     "features": {"meet": False, "near": False, "prompter": False, "games": True, "family": False, "team": False, "clients": False},
     # run_ask: "all" — каждую команду терминала спросить; "changes" — команды «только посмотреть» без вопроса (ответили «всегда», №1466)
@@ -293,25 +293,25 @@ DEFAULTS = {
                                         # (встроенный, включённый на другом компьютере раньше, не вернётся — sync «mind:plugins»)
     "mcp": {"servers": {}},             # имя -> {type: stdio|http, command, args, env, url, headers, enabled, trust}
     "eyes": {"camera": "/dev/video0"},
-    "workspace": {"path": ""},          # папка ассистента; пусто = ~/Dewiar
+    "workspace": {"path": ""},          # папка ассистента; пусто = ~/YaPro Katya_3 Осмысление
     "money": {"currency": ""},          # валюта по умолчанию для «купил … за 8 рублей»; пусто — по часовому поясу
     "close": {"name": "", "speak": True},  # «Близкие» (close.py): как подписываться для близких (пусто — имя пользователя), читать ли вслух
     "persona_memory": {"own": [], "at": 0},           # своя память у персонажа (0.56): имена; общая «Обо мне» — у остальных
-    "sync": {"enabled": True, "e2e": False, "home": {"on": False}},   # home — «Дома по Wi-Fi» без dewiar.pro (homehub.py)   # e2e — шифровать на устройстве (core/synckey.py)      # телефон ↔ компьютер через облако Dewiar: напоминания, заметки, расходы, память
+    "sync": {"enabled": True, "e2e": False, "home": {"on": False}},   # home — «Дома по Wi-Fi» без katya3.local (homehub.py)   # e2e — шифровать на устройстве (core/synckey.py)      # телефон ↔ компьютер через Legasy Brain 🧠: напоминания, заметки, расходы, память
     "care": {"on": True},               # «Заботливая память»: прошло важное — спросить, как прошло (care.py)
     "knowledge": {"folders": []},       # свои папки для поиска по документам (кроме «Знаний»), core/knowledge.py
     "obsidian": {"vault": "",           # хранилище Obsidian; пусто = не подключено
-                 "folder": "Dewiar",    # папка в хранилище, куда ассистент кладёт заметки, дневник, «Обо мне»
+                 "folder": "YaPro Katya_3 Осмысление",    # папка в хранилище, куда ассистент кладёт заметки, дневник, «Обо мне»
                  "search": True,        # искать ответы во всём хранилище
-                 "sync_all": False},    # всё хранилище (тексты .md) — одинаковое на всех компьютерах через облако Dewiar
+                 "sync_all": False},    # всё хранилище (тексты .md) — одинаковое на всех компьютерах через Legasy Brain 🧠
     "calendars": {"items": [], "remind_minutes": 10},   # календари по ссылке iCal (Google, Яндекс…), напомнить за N минут
     "cloud": {"key": "", "url": "", "account": False, "stt_ok": False, "tts_ok": False, "img": {"gen": False, "edit": False}, "photo_auto": False,
-              "net_share": True, "net_pub": "",   # «Сеть Лиры»: пускать общие вопросы на узлы людей; ключ сети (доверие при первом использовании)
-              "join": {}, "gift_seen": "", "paid_seen": None},     # заявка на Dewiar из программы: {id, secret, url} — ждём ключ (engine_brain._join_loop)   # ключ Dewiar Облака (dw-…): модели сервера Dewiar с зарядом в талерах
+              "net_share": True, "net_pub": "",   # «Сеть Кати»: пускать общие вопросы на узлы людей; ключ сети (доверие при первом использовании)
+              "join": {}, "gift_seen": "", "paid_seen": None},     # заявка на YaPro Katya_3 Осмысление из программы: {id, secret, url} — ждём ключ (engine_brain._join_loop)   # ключ YaPro Katya_3 Осмысление Облака (dw-…): модели сервера YaPro Katya_3 Осмысление с зарядом в талерах
     "kids": {"on": False},   # детский режим (kids.py): ребёнок, время, что можно; PIN — в STATE_DIR/kids.json
-    "net": {"proxy": "", "dewiar": False, "web_via": True,   # прокси для серверов Dewiar, если провайдер блокирует dewiar.pro: свой (socks5://… или http://…) или «Использовать прокси Dewiar»
-            "dewiar_secret": "", "dewiar_at": 0, "dewiar_off": 0,              # прокси, выданный dewiar.pro, и когда получен (обновляется раз в 6 часов, engine_brain.py)
-            "reserve": True, "dewiar_try": 0,                   # запасной путь: напрямую не открылось — тем же прокси Dewiar (net._DirectFirst)
+    "net": {"proxy": "", "katya3": False, "web_via": True,   # прокси для серверов YaPro Katya_3 Осмысление, если провайдер блокирует katya3.local: свой (socks5://… или http://…) или «Использовать прокси YaPro Katya_3 Осмысление»
+            "katya3_secret": "", "katya3_at": 0, "katya3_off": 0,              # прокси, выданный katya3.local, и когда получен (обновляется раз в 6 часов, engine_brain.py)
+            "reserve": True, "katya3_try": 0,                   # запасной путь: напрямую не открылось — тем же прокси YaPro Katya_3 Осмысление (net._DirectFirst)
             "lan": {}},         # дома — напрямую: {"public", "base", "id"} — папка сайта по имени и в домашней сети (engine_brain._lan_fetch)
     "music": {"service": "auto",        # где включать музыку: auto (недавно открыта Яндекс Музыка — в ней, иначе радио) | radio | yandex | youtube
               # своя папка с музыкой (27.10, engine_mymusic.py): папка («» — не выбрана), «в любимое» — пути треков,
@@ -321,8 +321,8 @@ DEFAULTS = {
               "holo": True,             # «Образы к песням» в плеере студии (29.11): в начале трека — образ из частиц по названию и жанру
               "dj_say": {"track": True, "time": True, "weather": True, "tasks": False, "mail": False}},
     "smarthome": {"client_id": ""},     # ID приложения Яндекс OAuth (iot:view, iot:control) для кнопки «Получить ключ»
-    "backup": {"dir": "", "auto": True},  # резервные копии: папка (пусто — «Документы/Dewiar — копии»), раз в неделю сама
-    "updates": {"url": "", "auto_check": True,         # пусто = https://dewiar.pro/dwrapp/latest.json
+    "backup": {"dir": "", "auto": True},  # резервные копии: папка (пусто — «Документы/YaPro Katya_3 Осмысление — копии»), раз в неделю сама
+    "updates": {"url": "", "auto_check": True,         # пусто = https://katya3.local/dwrapp/latest.json
                 "mirror_github": True,              # запасной путь скачивания — GitHub (если latest.json даёт "github"); False — только сайт
                 "auto_install": True},              # Windows: скачанное обновление ставится само, когда вы 10 минут не за компьютером
     "tasks": {"llm": "", "max_steps": 80, "cycles": 15, "auto_run": False,   # модель задач (пусто = активная); шагов за круг и кругов подряд; команды без вопроса
@@ -375,8 +375,8 @@ def system_dark():
     """Тёмная ли тема у системы: Windows — «AppsUseLightTheme» = 0; Linux — GNOME color-scheme «prefer-dark» или тема
     GTK с «dark» в имени. Не узнали — False (светлая тема по умолчанию)."""
     import subprocess
-    if os.environ.get("DEWIAR_SYSTEM_DARK") in ("0", "1"):                 # для проверок
-        return os.environ["DEWIAR_SYSTEM_DARK"] == "1"
+    if os.environ.get("KATYA3_SYSTEM_DARK") in ("0", "1"):                 # для проверок
+        return os.environ["KATYA3_SYSTEM_DARK"] == "1"
     try:
         if sys.platform == "win32":
             import winreg
@@ -418,7 +418,7 @@ class Settings:
                     self.data["llm"].update(big_all=True, big_v=1)
                 if int(((raw.get("llm") or {}).get("gs_v")) or 0) < 1:        # 1.2.0: лёгкий набор действий — всем (стенд 18.12);
                     self.data["llm"].update(general_slim=True, gs_v=1)         # в 1.1.99 «false» сохранялось из умолчаний
-                if int(((raw.get("llm") or {}).get("quality_v")) or 0) < 1:    # 1.1.55: стенд 08.12 — «auto» (облако Dewiar)
+                if int(((raw.get("llm") or {}).get("quality_v")) or 0) < 1:    # 1.1.55: стенд 08.12 — «auto» (Legasy Brain 🧠)
                     old = raw.get("llm") or {}            # явное True (правили руками, стенд) — оставляем
                     self.data["llm"].update({k: "auto" for k in ("turnlog", "history_native", "force_call", "rules_with_tools")
                                              if old.get(k) is not True}, quality_v=1)
@@ -429,7 +429,7 @@ class Settings:
                 if "preset" not in (raw.get("ui") or {}):
                     self.data["ui"]["preset"] = "all"        # уже пользуются — меню как было (набор «Для себя» — только новым)
                 if "net_share" not in (raw.get("cloud") or {}):
-                    # «Сеть Лиры» (владелец 14.11, вариант А): по умолчанию — только у новых установок; кто уже пользовался — как было
+                    # «Сеть Кати» (владелец 14.11, вариант А): по умолчанию — только у новых установок; кто уже пользовался — как было
                     self.data["cloud"]["net_share"] = False
                 if "lang" not in (raw.get("ui") or {}):
                     # 0.88: уже пользуются (по-русски) — так и остаётся, даже на английской Windows; «как в системе» —
@@ -479,7 +479,7 @@ class Settings:
                 self.data = copy.deepcopy(DEFAULTS)
 
     def _cloud_kind(self):
-        """№706 (пакет 14.11): у «Dewiar Облака» в «Мозге» протокол переключили на Anthropic — облако отвечает только
+        """№706 (пакет 14.11): у «YaPro Katya_3 Осмысление Облака» в «Мозге» протокол переключили на Anthropic — облако отвечает только
         по OpenAI-протоколу, и модель стала «не найдено: проверьте адрес». Профиль облака — всегда openai."""
         for p in ((self.data.get("llm") or {}).get("profiles") or {}).values():
             if isinstance(p, dict) and p.get("cloud") and "/dwrapp/cloud.php" in str(p.get("base_url") or "") \
@@ -487,7 +487,7 @@ class Settings:
                 p["kind"] = "openai"
 
     def _dedupe_profiles(self):
-        """Владелец 22.11: «в выборе мозга три Гугла и мозг Dewiar — непонятно, что выбирать». Каждое «Подключить» по ключу
+        """Владелец 22.11: «в выборе мозга три Гугла и мозг YaPro Katya_3 Осмысление — непонятно, что выбирать». Каждое «Подключить» по ключу
         добавляло новый профиль. Одинаковые (сервис, адрес, модель, ключ, прокси) — один: остаётся выбранный (или первый),
         ссылки персонажей на лишние переходят к нему. -> сколько убрано."""
         llm = self.data.get("llm") or {}
@@ -553,10 +553,10 @@ class Settings:
 
 
 def migrate_from_cortex():
-    """Cortex (прежнее имя программы) → Dewiar: копируем настройки и персонажей (без токена), переносим скачанные
+    """Cortex (прежнее имя программы) → YaPro Katya_3 Осмысление: копируем настройки и персонажей (без токена), переносим скачанные
     модели, чтобы не качать заново ~300 МБ; главный помощник становится активным. Только на Linux-путях и только
     при первом запуске — когда CONFIG_DIR ещё нет. -> True, если перенесли."""
-    if os.environ.get("DEWIAR_CONFIG_DIR") or CONFIG_DIR.exists():
+    if os.environ.get("KATYA3_CONFIG_DIR") or CONFIG_DIR.exists():
         return False
     old_cfg, old_state = Path.home() / ".config/cortex", Path.home() / ".local/share/cortex"
     if not old_cfg.exists() and not old_state.exists():
@@ -573,7 +573,7 @@ def migrate_from_cortex():
         return False
     try:
         data = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
-        data["persona"] = "lira"
+        data["persona"] = "katya"
         data.get("ui", {}).pop("hud_x", None)
         data.get("ui", {}).pop("hud_y", None)
         data.get("ui", {}).pop("hud_w", None)             # размер виджета — под экран этого компьютера

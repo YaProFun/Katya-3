@@ -1,11 +1,11 @@
 """№467 (01.11, ПК 0.71): «На „Главной“ при нажатии на „Почта“ открывается страница настроек, а не список писем.
-Календарь при этом открывает „Календарь“». Строка «Почта: N новых» в «Утре с Лирой» (studio/morning.js) вела в
+Календарь при этом открывает „Календарь“». Строка «Почта: N новых» в «Утре с Катей» (studio/morning.js) вела в
 «Подключение». Теперь: почта подключена — к письмам на «Главной» (карточка «Почта», свежая проверка, подсветка);
 не подключена — к её настройке («Подключение» → почта)."""
 import datetime as dt, json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

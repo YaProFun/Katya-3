@@ -1,10 +1,10 @@
-/* Студия: «Чат» — вся переписка с персонажами (просьба 14.10: «на компьютере не понятно, где наша с Лирой переписка; на
+/* Студия: «Чат» — вся переписка с персонажами (просьба 14.10: «на компьютере не понятно, где наша с Катей переписка; на
    телефоне это есть»). Лента — из ядра (chat_list, core/chatlog.py): что человек сказал голосом или написал и что ответили,
    по дням, старые сверху; «Показать раньше» подгружает предыдущие. Новые реплики приходят событием chat; пока модель
    отвечает — живой пузырь из событий answer. Внизу — поле: написать текстом (то же, что сказать, — команда say).
    Пузыри — те же, что в «Близких» (.cl-m), чтобы переписка везде выглядела одинаково. */
 const CH = { items: [], more: false, loaded: false, live: null, busy: false, view: {}, info: new Set(), editing: "", regen: "", threads: [], tid: "", notes: [] };
-/* «Сообщения Лиры» (владелец 01.12: «мало памяти и такого рода сообщения… появилось на виджете и исчезло; идёт в
+/* «Сообщения Кати» (владелец 01.12: «мало памяти и такого рода сообщения… появилось на виджете и исчезло; идёт в
    переписку посмотреть, а там нет»): строки под обликом (core/notices.py) — в ленте по времени, тихой серой строкой.
    Модели они не уходят; в беседе-ветке не показываются (они общие, а не про беседу). */
 function chatNoteHtml(n) {
@@ -20,7 +20,7 @@ function chatDay(ts) {
 }
 const chatSize = (n) => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " КБ" : (n / 1048576).toFixed(1).replace(".", ",") + " МБ";
 /* 0.86 (пользователь: «стандартные для всех чатов вещи — остановка, перегенерация, исправление и метрики»):
-   «Ещё раз» кладёт новый ответ в ту же запись, прежние — в x.vars; листать ‹ 1/2 › — только просмотр (Лира продолжает
+   «Ещё раз» кладёт новый ответ в ту же запись, прежние — в x.vars; листать ‹ 1/2 › — только просмотр (Катя продолжает
    от последнего варианта). chatShown — запись с тем вариантом, что сейчас на экране. */
 function chatShown(x) {
   if (!x.vars || !x.vars.length) return x;
@@ -43,7 +43,7 @@ const chNum = (v) => Number(v).toLocaleString("ru-RU");
 function chatMeta(s) {
   const m = s.meta || {}, p = chatWho(s.who), rows = [];
   if (m.model) rows.push(["Модель", `<span class="ch-mono">${escH(m.model)}</span>`]);
-  // владелец 21.11 («через Лиру — как у 4B»): у облака профиль один, а отвечать может лёгкий мозг — кто ответил на самом деле
+  // владелец 21.11 («через Катю — как у 4B»): у облака профиль один, а отвечать может лёгкий мозг — кто ответил на самом деле
   if (m.brain) rows.push(["Ответил", escH(m.brain)]);
   if (m.first != null) rows.push(["Первое слово", `через ${chSec(m.first)}`]);
   if (m.total != null) {
@@ -71,7 +71,7 @@ function chatActs(x, s, lastA, lastU) {
     + `<button class="ch-a" type="button" data-copy="${id}" title="Скопировать текст ответа">${chIco("copy")}<span>Копировать</span></button>`
     + (lastA ? `<button class="ch-a" type="button" data-regen="${id}" ${CH.busy ? "disabled" : ""} title="Спросить модель ещё раз тем же вопросом — новый ответ появится вариантом рядом">${chIco("again")}Ещё раз</button>` : "")
     + (info ? `<button class="ch-a" type="button" data-info="${id}" aria-expanded="${open ? "true" : "false"}" aria-controls="ch-meta-${id}">${chIco("info")}Подробности</button>` : "")
-    + (s.meta && s.meta.xray ? `<button class="ch-a" type="button" data-xray="${escH(s.meta.xray)}" title="Как Лира шла к этому ответу: что услышала, как поняла, что ушло в модель, что сделала и проверила">${chIco("xray")}Рентген</button>` : "")
+    + (s.meta && s.meta.xray ? `<button class="ch-a" type="button" data-xray="${escH(s.meta.xray)}" title="Как Катя шла к этому ответу: что услышала, как поняла, что ушло в модель, что сделала и проверила">${chIco("xray")}Рентген</button>` : "")
     + `</div>${open && info ? chatMeta(s) : ""}`;
 }
 function chatBubble(x0, lastWho, lastA, lastU) {
@@ -99,8 +99,8 @@ function chatBubble1(x, lastWho) {
   // вложения: картинки — миниатюрами, файлы — плашками; нажать — открыть из «Входящих» папки ассистента
   // картинки к рассказу (show_images) — миниатюры со ссылкой на источник, лентой; свои вложения — из «Входящих»
   const web = (x.att || []).filter(a => a.kind === "image" && a.url && !a.path);
-  const gal = web.length && window.DewiarRich ? DewiarRich.gallery(web.map(a => ({ src: a.thumb, page: a.url, full: a.full, title: a.name, author: a.author, license: a.license, site: a.site, source: a.source }))) : "";
-  const att = (x.att || []).filter(a => !web.includes(a)).map(a => a.kind === "plugin"     // плагин, сделанный Лирой в этом ответе, — «Открыть»
+  const gal = web.length && window.Katya3Rich ? Katya3Rich.gallery(web.map(a => ({ src: a.thumb, page: a.url, full: a.full, title: a.name, author: a.author, license: a.license, site: a.site, source: a.source }))) : "";
+  const att = (x.att || []).filter(a => !web.includes(a)).map(a => a.kind === "plugin"     // плагин, сделанный Катей в этом ответе, — «Открыть»
     ? `<button class="ch-plg" data-plg="${escH(a.plugin || "")}" title="Открыть страницу плагина"><i aria-hidden="true">${escH(a.icon || "🧩")}</i><span><b>${escH(a.name)}</b><small>Плагин в студии</small></span><em>Открыть</em></button>`
     : a.kind === "image" && a.thumb
     ? `<button class="ch-img" data-pic="${escH(a.path || "")}" title="${escH(a.name)} — на весь экран"><img src="${escH(a.thumb)}" alt="${escH(a.name)}"></button>`
@@ -123,7 +123,7 @@ function chatSteps(steps, id) {
    ответ готов (событие chat). */
 const chatLiveHtml = () => `<div class="cl-m ch-live${CH.live.media ? " wide" : ""}" id="ch-live">${chatLiveInner()}</div>`;
 const chatLiveInner = () => chatSteps(CH.live.steps, "live") + (CH.live.text ? `<div class="tx md" translate="no">${md(CH.live.text)}</div>` : `<div class="ch-dots"><i></i><i></i><i></i></div>`)
-  + (CH.live.media && window.DewiarRich ? DewiarRich.gallery(CH.live.media) : "");
+  + (CH.live.media && window.Katya3Rich ? Katya3Rich.gallery(CH.live.media) : "");
 let chLiveRaf = 0;
 function chatLive() {
   if (!$("#p-chat").classList.contains("cur")) return;
@@ -172,7 +172,7 @@ function chatRender(keep) {
   else if (keep !== "stay" || atBottom) box.scrollTop = box.scrollHeight;
   const o = $("#ch-older"); if (o) o.onclick = chatOlder;
   $$("#ch-msgs .ch-more").forEach(b => b.onclick = () => { CH_OPEN.add(b.dataset.open); chatRender("stay"); });
-  if (window.DewiarRich) DewiarRich.diagrams(box);      // ```mermaid в ответах — схемами
+  if (window.Katya3Rich) Katya3Rich.diagrams(box);      // ```mermaid в ответах — схемами
   $$("#ch-msgs [data-plg]").forEach(b => b.onclick = () => { if (window.plpOpen && b.dataset.plg) plpOpen(b.dataset.plg, "page"); });
   $$("#ch-msgs [data-pic]").forEach(b => b.onclick = () => { const im = b.querySelector("img"); picOpen(b.dataset.pic, im && im.alt, im && im.src); });
   $$("#ch-msgs .dw-pic[data-path]").forEach(b => b.onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation();
@@ -287,7 +287,7 @@ core.on("task", e => chatTaskQ(e.task)).on("tasks", e => { const w = (e.tasks ||
 // вопрос, заданный до открытия «Чата», — спрашиваем, только когда «Чат» открыли (лёгкая студия не грузит скрытое)
 const chatTaskQLoad = () => core.call("tasks_list").then(list => chatTaskQ((list || []).find(x => x.status === "waiting") || null)).catch(() => {});
 // текстовый режим: без микрофона и голоса (ядро запоминает прежний голос), «Выполнить?» — здесь, а не во всплывающем виджете
-/* 30.10 (владелец, №421: «Лира перестала говорить» — режим включился случайным кликом): пока режим включён — строка
+/* 30.10 (владелец, №421: «Катя перестала говорить» — режим включился случайным кликом): пока режим включён — строка
    над лентой с кнопкой «Включить голос»; включить — только после вопроса */
 function chatTmSync() {
   const c = $("#ch-tm"), on = !!(typeof S !== "undefined" && S && S.ui && S.ui.text_mode);
@@ -546,7 +546,7 @@ $("#ch-new").onclick = () => chatThreadDo("chat_thread_new", {}, "").then(() => 
 $("#ch-thp").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const t = CH.threads.find(x => x.id === (b.dataset.open || b.dataset.ren || b.dataset.del));
-  if (b.dataset.open) { if (t && !t.active) chatThreadDo("chat_thread_open", { id: t.id }, `Открыта беседа «${t.title}» — Лира помнит её.`); else chatThreadsClose(); }
+  if (b.dataset.open) { if (t && !t.active) chatThreadDo("chat_thread_open", { id: t.id }, `Открыта беседа «${t.title}» — Катя помнит её.`); else chatThreadsClose(); }
   else if (b.dataset.ren && t) {
     const v = await askText("Название беседы", t.named ? t.title : "", { ok: "Переименовать", ph: t.title });
     if (v == null) return;

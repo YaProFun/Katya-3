@@ -1,12 +1,12 @@
 """Сквозное шифрование «Близких» (сообщения и файлы между помощниками разных людей) — только стандартный Python,
-как crypt.py: сервер dewiar.pro хранит и пересылает лишь шифротекст.
+как crypt.py: сервер katya3.local хранит и пересылает лишь шифротекст.
 
 Тот же формат — в ui/assets/closecrypto.js (телефон); tests/close_crypto_test.py сверяет обе стороны и векторы RFC.
   • ключи устройств — X25519 (RFC 7748), открытый ключ — 32 байта, в base64url без «=»;
   • seal(K, data) — K 32 байта: nonce 16 ‖ шифротекст ‖ тег 32. Поток ключа — HMAC-SHA256(Kenc, nonce ‖ номер блока, 4 байта),
-    по 32 байта на блок; тег — HMAC-SHA256(Kmac, nonce ‖ шифротекст) (encrypt-then-MAC); Kenc/Kmac — HMAC(K, "dewiar-enc"/"-mac");
+    по 32 байта на блок; тег — HMAC-SHA256(Kmac, nonce ‖ шифротекст) (encrypt-then-MAC); Kenc/Kmac — HMAC(K, "katya3-enc"/"-mac");
   • сообщение: случайный ключ K шифрует содержимое, а K «заворачивается» для каждого устройства получателя (и других устройств
-    отправителя): W = HMAC(X25519(свой закрытый, его открытый), "dewiar-close-v1|<от>|<кому>"), обёртка = seal(W, K).
+    отправителя): W = HMAC(X25519(свой закрытый, его открытый), "katya3-close-v1|<от>|<кому>"), обёртка = seal(W, K).
 Формат лежит на сервере у людей: менять — только с новой версией v в конверте."""
 
 import base64
@@ -101,7 +101,7 @@ def seal(key: bytes, data: bytes, nonce: bytes = None) -> bytes:
     if len(key) != 32:
         raise CloseCryptoError("ключ — 32 байта")
     nonce = nonce or os.urandom(16)
-    kenc, kmac = _h(key, b"dewiar-enc"), _h(key, b"dewiar-mac")
+    kenc, kmac = _h(key, b"katya3-enc"), _h(key, b"katya3-mac")
     ct = _xor(data, _stream(kenc, nonce, len(data)))
     return nonce + ct + _h(kmac, nonce + ct)
 
@@ -110,7 +110,7 @@ def unseal(key: bytes, blob: bytes) -> bytes:
     if len(key) != 32 or len(blob) < 48:
         raise CloseCryptoError("повреждённые данные")
     nonce, ct, tag = blob[:16], blob[16:-32], blob[-32:]
-    kenc, kmac = _h(key, b"dewiar-enc"), _h(key, b"dewiar-mac")
+    kenc, kmac = _h(key, b"katya3-enc"), _h(key, b"katya3-mac")
     if not hmac.compare_digest(tag, _h(kmac, nonce + ct)):
         raise CloseCryptoError("не сходится подпись — данные изменены или ключ не тот")
     return _xor(ct, _stream(kenc, nonce, len(ct)))
@@ -120,7 +120,7 @@ def wrap_key(priv: bytes, their_pub: bytes, from_dev: str, to_dev: str) -> bytes
     s = x25519(priv, their_pub)
     if not any(s):
         raise CloseCryptoError("плохой открытый ключ")
-    return _h(s, f"dewiar-close-v1|{from_dev}|{to_dev}".encode())
+    return _h(s, f"katya3-close-v1|{from_dev}|{to_dev}".encode())
 
 
 def encrypt_for(payload: dict, priv: bytes, my_dev: str, targets: dict) -> dict:
@@ -133,7 +133,7 @@ def encrypt_for(payload: dict, priv: bytes, my_dev: str, targets: dict) -> dict:
 
 def decrypt_from(env: dict, priv: bytes, my_dev: str, sender_pub: bytes) -> dict:
     if int(env.get("v") or 0) != VERSION:
-        raise CloseCryptoError("сообщение новой версии — обновите Dewiar")
+        raise CloseCryptoError("сообщение новой версии — обновите YaPro Katya_3 Осмысление")
     w = (env.get("k") or {}).get(my_dev)
     if not w:
         raise CloseCryptoError("сообщение не для этого устройства")

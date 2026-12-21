@@ -5,7 +5,7 @@
 /* Урок 7 · Посты в Telegram. Светлый неоморфизм серии. Главная вещь урока — лента канала на телефоне: посты появляются
    один за другим (пост, по расписанию, рубрика, опрос), у каждого растут просмотры — канал оживает. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,18 +87,18 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 7 · Посты в Telegram</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 7 · Посты в Telegram</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.2L18 7l-7 7.6.4 5.4 3-3.6L19 20z"/></svg></div>
     <div id="t-title"><h1>Посты в Telegram</h1><p>Канал живёт сам — вы только одобряете</p></div></div>
 
   <div class="layer" id="L-left">
     <div id="mess"><small>КАНАЛ «ЧАЙНЫЙ ДВОР»</small><b>Последний пост —<br>27 сентября</b></div>
     <div class="steps" id="steps"><div class="st tg"><i>1</i>Канал → «Администраторы» → бот</div><div class="st"><i>2</i>«Придумай пост про новый улун»</div></div>
-    <div id="write"><small>ЛИРА ПИШЕТ</small>Привезли новый улун «Молочный» 🍵 Мягкий, сливочный, раскрывается на третьей заварке. Пробовали такие? Расскажите в комментариях!</div>
+    <div id="write"><small>КАТЯ ПИШЕТ</small>Привезли новый улун «Молочный» 🍵 Мягкий, сливочный, раскрывается на третьей заварке. Пробовали такие? Расскажите в комментариях!</div>
     <div id="cal"><h4>Рубрика «Совет дня»</h4><div id="days"><span id="d0">Пн<small>10:00</small></span><span id="d1">Вт<small>10:00</small></span><span id="d2">Ср<small>10:00</small></span><span id="d3">Чт<small>10:00</small></span><span id="d4">Пт<small>10:00</small></span></div></div>
     <div id="appr"><div>Пост ждёт одобрения<small>«Совет дня: воду для улуна — 90°»</small></div><b id="ap">Опубликовать</b></div>
     <div id="pollc"><small>ОПРОС В КАНАЛ</small><h4>Какой чай привезти в следующий раз?</h4><i>Да Хун Пао</i><i>Габа</i><i>Белый пион</i><b id="pb">Отправить</b></div>
-    <div id="hello"><small>ГРУППА «ЛЮБИТЕЛИ ЧАЯ»</small><p>Анна, Сергей и Мария, добро пожаловать! Я — Лира. Спрашивайте — отвечу.</p></div>
+    <div id="hello"><small>ГРУППА «ЛЮБИТЕЛИ ЧАЯ»</small><p>Анна, Сергей и Мария, добро пожаловать! Я — Катя. Спрашивайте — отвечу.</p></div>
     <div id="honest"><span>✓ от имени канала</span><span class="no">выдуманные отзывы</span><span class="no">фальшивые собеседники</span></div>
     <div id="studio"><h3>Бот в Telegram → Посты</h3><div class="chs"><span>Чайный двор · канал</span><span>Любители чая · группа</span></div>
       <div class="box">О чём пост — например: как заваривать улун</div><div class="row"><span>Придумать</span><span class="p">Опубликовать</span><span>Опрос</span></div></div>
@@ -115,10 +115,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
           <div class="meta"><span id="v3">👁 0</span><span>опрос</span></div></div>
       </div></div></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -134,15 +134,15 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title:   { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 470, 280, 0], patrik: [330, 470, 300, 1] },
-  write:   { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  when:    { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  rubric:  { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  poll:    { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  group:   { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  how:     { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end:     { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title:   { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 470, 280, 0], katerina: [330, 470, 300, 1] },
+  write:   { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  when:    { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  rubric:  { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  poll:    { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  group:   { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  how:     { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end:     { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -151,8 +151,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -191,7 +191,7 @@ window.render = function (T, f) {
   const vote = clamp((T - at("s6a") - 2.8) / 3.5);
   [[1, 46], [2, 31], [3, 23]].forEach(([i, p]) => { $("#o" + i).style.width = (p * vote) + "%"; $("#e" + i).textContent = vote > 0 ? Math.round(p * vote) + "%" : ""; });
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -203,7 +203,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

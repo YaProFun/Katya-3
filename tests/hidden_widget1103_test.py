@@ -1,6 +1,6 @@
-"""№512 (ПК 0.79, Windows 11, 03.11): «Dewiar не запускается (диагностика)». По журналу ядро и виджет работали: ui.pid
+"""№512 (ПК 0.79, Windows 11, 03.11): «YaPro Katya_3 Осмысление не запускается (диагностика)». По журналу ядро и виджет работали: ui.pid
 живой, в ui.log раз за разом «студия: открыть»; в 22:22 восстановлен слепок (с другого компьютера), ядро перезапустилось,
-дальше раз в минуту «Telegram: этого бота уже слушает другая программа (или второй Dewiar)».
+дальше раз в минуту «Telegram: этого бота уже слушает другая программа (или второй YaPro Katya_3 Осмысление)».
 Что сделано:
 (а) восстановление слепка с другого компьютера не переносит положение виджета (hud_x, hud_y) — остаётся этого компьютера;
 (б) повторный запуск ярлыка на Windows не только будит интерфейс: виджет — на видимом месте рабочей области и поверх окон
@@ -9,9 +9,9 @@
     компьютер — бот отвечает оттуда», дальше опрос раз в 10 минут, без записи в журнал каждую минуту."""
 import json, logging, os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -52,7 +52,7 @@ w = w[w.index("def watch():"):w.index("def remember_fail")]
 ok("api.from_tray()\n                    api.bring_back()" in w and "повторный запуск: показать виджет" in w,
    "сигнал «покажись» (повторный запуск ярлыка) — и виджет на видное место, и запись в ui.log")
 sys.path.insert(0, str(ROOT / "ui"))
-os.environ.setdefault("DEWIAR_NO_GTK", "1")
+os.environ.setdefault("KATYA3_NO_GTK", "1")
 try:
     import app as UI  # noqa: E402
     ok(UI.fit_visible(3200, 1500, 360, 220, lambda: (1540, 820)) == (1540, 820), "за краем экрана — на место, которое дал монитор")
@@ -70,8 +70,8 @@ class Cap(logging.Handler):
         recs.append(r.getMessage())
 
 
-logging.getLogger("dewiar.telegram").addHandler(Cap())
-logging.getLogger("dewiar.telegram").setLevel(logging.INFO)
+logging.getLogger("katya3.telegram").addHandler(Cap())
+logging.getLogger("katya3.telegram").setLevel(logging.INFO)
 t = T.Telegram(on_message=lambda k, d: got.append((k, d)), path=tmp / "tg.json")
 t.data = {"token": "123456789:" + "A" * 35, "owner": {"id": 1, "chat": 1}}
 

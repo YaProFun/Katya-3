@@ -2,14 +2,14 @@
 распознавание — подставной текст к каждой фразе, голоса — espeak-ng («ru» — вы, «ru+f3» — собеседница).
 Запомнить голос (четыре фразы) → очная встреча: одна дорожка микрофона, кто говорит — по голосу; собеседница спросила
 и вы молчите — подсказка выделяется («Начните так»); «ну, э-э, как бы, вот» — подсказка; пауза — тихая подсказка;
-онлайн-встреча: чужой голос в микрофоне отбрасывается. Модель голоса (28 МБ) — из ~/.cache/dewiar-test или с GitHub."""
+онлайн-встреча: чужой голос в микрофоне отбрасывается. Модель голоса (28 МБ) — из ~/.cache/katya3-test или с GitHub."""
 import json, os, shutil, subprocess, sys, tempfile, threading, time, wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 import prompter as P  # noqa: E402
 import speaker as S  # noqa: E402
@@ -28,7 +28,7 @@ ok(not P.stalling("как это сделать в срок") and not P.wants_hi
 ok("пауза" in P.Prompter._ask_line("pause", "") and "замешкался" in P.Prompter._ask_line("stuck", "Сколько стоит?"), "у пауз и заминок свои просьбы к модели")
 
 # ---------- модель голоса ----------
-cache = Path.home() / ".cache/dewiar-test" / S.MODEL_NAME
+cache = Path.home() / ".cache/katya3-test" / S.MODEL_NAME
 sp = S.Speaker()
 if cache.is_file():
     sp.path.parent.mkdir(parents=True, exist_ok=True)
@@ -179,7 +179,7 @@ pr.stop(summary=False)
 silent = tmp / "quiet.wav"
 with wave.open(str(silent), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(b"\0\0" * 16000 * 30)
-os.environ["DEWIAR_PROMPTER_WAV"] = str(silent)                  # «звук компьютера» — тишина
+os.environ["KATYA3_PROMPTER_WAV"] = str(silent)                  # «звук компьютера» — тишина
 for them, want in ((True, [("me", "Сейчас расскажу про ")]), (False, [("them", "Сколько стоит подклю"), ("me", "Сейчас расскажу про ")])):
     eng.events.clear()
     pr.start(title="Онлайн", place="online", them=them)

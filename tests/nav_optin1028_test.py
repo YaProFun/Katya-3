@@ -5,7 +5,7 @@
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     r = pg.evaluate("() => [...document.querySelectorAll('nav .nopt')].filter(x => !x.hidden).map(x => x.textContent)")
     ok(set(r) == {"+Компания", "+Клиенты"}, f"выключенные разделы «по желанию» — тихими строками «+ …» на своём месте («+ Семья» — вкладкой «Платежей», 19.11; «Поручения» — теперь «Компания», 1.1.8): {r}")
     ok(pg.evaluate("document.querySelector('nav button[data-p=team]').hidden"), "сам раздел, пока выключен, — скрыт")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-nav-optin.png"), clip={"x": 0, "y": 0, "width": 260, "height": 1000})
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-nav-optin.png"), clip={"x": 0, "y": 0, "width": 260, "height": 1000})
     pg.click("nav .nopt[data-feat=team]"); pg.wait_for_timeout(500)
     ok({"features": {"team": True}} in pg.evaluate("_saves") and pg.evaluate("!document.querySelector('nav button[data-p=team]').hidden && document.querySelector('nav button[data-p=team]').classList.contains('cur')"),
        "нажали «+ Компания» — включено и открыто")

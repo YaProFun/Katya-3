@@ -4,7 +4,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -45,12 +45,12 @@ with sync_playwright() as p:
     pg.evaluate("cancelAlarm(_base)")
     ids = pg.evaluate("JSON.parse(D.alarms()).map(x => x.id)")
     ok(not any(i.startswith(pg.evaluate("_base")) for i in ids), f"«Отменить» — сняты и отложенные копии: {ids}")
-    # №301/№304: open-meteo не открывается — погода через сервер Dewiar
+    # №301/№304: open-meteo не открывается — погода через сервер YaPro Katya_3 Осмысление
     w = pg.evaluate("""async () => { const h = window.http; window.http = async (m, u, o) => { if (/open-meteo/.test(u)) throw new Error('сервер долго не отвечает'); return h(m, u, o); };
-      window.dewiarWeb = async (k, u) => ({ text: JSON.stringify(/geocoding/.test(u) ? { results: [{ name: 'Москва', latitude: 55.7, longitude: 37.6 }] }
+      window.katya3Web = async (k, u) => ({ text: JSON.stringify(/geocoding/.test(u) ? { results: [{ name: 'Москва', latitude: 55.7, longitude: 37.6 }] }
         : { current: { temperature_2m: 7.2, apparent_temperature: 4, weather_code: 3, wind_speed_10m: 11 }, daily: {} }) });
       try { return await weather('Москва', 1); } finally { window.http = h; } }""")
-    ok(w.startswith("Москва: сейчас 7°"), f"погода на телефоне — через сервер Dewiar: {w[:60]!r}")
+    ok(w.startswith("Москва: сейчас 7°"), f"погода на телефоне — через сервер YaPro Katya_3 Осмысление: {w[:60]!r}")
     # №333: «включи пожалуйста фонарик» — без модели
     r = pg.evaluate("""async () => { window._torch = []; window.devTorch = (on) => { _torch.push(on); return true; };
       const a = await quick('включи пожалуйста фонарик'), b = await quick('Выключи, пожалуйста, фонарик'); return [a && a.say, b && b.say, _torch]; }""")

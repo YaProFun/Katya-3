@@ -3,8 +3,8 @@
 файлы близким — только с подтверждением, ключи и пароли не уходят вовсе. Без сервера: запросы подменены."""
 import logging, os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.setdefault("DEWIAR_CONFIG_DIR", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.setdefault("KATYA3_CONFIG_DIR", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 import closecrypto as CC  # noqa: E402
 import close as C  # noqa: E402
@@ -77,7 +77,7 @@ ok(C.safe_name("CON") == "без имени" and C.safe_name(" ..мама.. ") =
 
 # журнал: только длина, без текста
 logs = []
-h = logging.Handler(); h.emit = lambda r: logs.append(r.getMessage()); logging.getLogger("dewiar.close").addHandler(h); logging.getLogger("dewiar.close").setLevel(logging.INFO)
+h = logging.Handler(); h.emit = lambda r: logs.append(r.getMessage()); logging.getLogger("katya3.close").addHandler(h); logging.getLogger("katya3.close").setLevel(logging.INFO)
 c.st["people"][0]["name"] = "Анна"
 sent = []
 c._req = lambda m, p, body=None, raw=None, params=None, timeout=20: (sent.append(p), R({"ok": True}))[1]

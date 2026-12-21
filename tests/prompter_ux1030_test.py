@@ -7,7 +7,7 @@
 «Собеседник / Вы — слышу / тишина» и «распознаю речь…»; окно — в теме виджета и студии (светлый «Небесный» и др.)."""
 import os, shutil, sys, tempfile, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -70,7 +70,7 @@ ok(p.hearing()["them"] == "talk" and p.hearing()["me"] == "talk", "говоря�
 from playwright.sync_api import sync_playwright  # noqa: E402
 tmp = Path(tempfile.mkdtemp()) / "ui"
 shutil.copytree(ROOT / "ui", tmp)
-(tmp / "assets/dewiar.js").write_text("""
+(tmp / "assets/katya3.js").write_text("""
 window.CALLS = [];
 window.pywebview = { api: { close_prompter() {}, open_settings() {} } };
 window.api = () => window.pywebview.api;
@@ -82,7 +82,7 @@ window.core = { _on: {}, on(k, f) { (this._on[k] = this._on[k] || []).push(f); }
   async call(cmd, a) { window.CALLS.push([cmd, a || {}]); if (cmd === 'prompter_state') return ST; return { id: 1, busy: true }; } };
 setTimeout(() => core.emit('hello', { settings: { ui: { skin: 'neusky' } } }), 50);
 """, encoding="utf-8")
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as pw:
     b = pw.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 440, "height": 690}); pg.on("pageerror", lambda e: errs.append(str(e)))

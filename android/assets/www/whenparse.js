@@ -5,8 +5,8 @@
    прошло) — молча на завтра. Теперь логика одна; набор data/dela_phrases.json обязан разбираться одинаково здесь и в
    core/when.py — сверяет tests/dela_layer1208_test.py. Меняете разбор — меняйте в обоих местах и добавляйте фразу в набор.
    Без «взгляда назад» в выражениях (старый Safari в веб-версии): начало слова — явным символом перед словом.
-   DewiarWhen.parse(text, now) -> {text, at: Date, repeat: {kind, days?, time?, minutes?, day?, to_day?, from?, to?} | null,
-   kind: "reminder"|"alarm"|"timer", guessed?: ["05:30", "17:30"]} | null; DewiarWhen.nextTime(repeat, after) -> Date. */
+   Katya3When.parse(text, now) -> {text, at: Date, repeat: {kind, days?, time?, minutes?, day?, to_day?, from?, to?} | null,
+   kind: "reminder"|"alarm"|"timer", guessed?: ["05:30", "17:30"]} | null; Katya3When.nextTime(repeat, after) -> Date. */
 (function () {
   const L = "а-яёa-z0-9_";
   const B = "(?:^|[^" + L + "])";                          // начало слова (символ перед ним поглощается)
@@ -83,7 +83,7 @@
       .replace(HOUR1_RX, (x, pre, prep, mm) => pre + prep + "1:" + String(+mm).padStart(2, "0")).replace(HOUR1_PART, "$1$21");
   }
   // 1.1.97, набор «Дел»: обращение и вежливость перед просьбой — та же просьба (как when._lead)
-  const LEAD_NAME = new RegExp("^(?:(?:эй|слушай|привет)\\s+)?(?:лира|патрик|ева|джарвис)\\s+");
+  const LEAD_NAME = new RegExp("^(?:(?:эй|слушай|привет)\\s+)?(?:катя|катерина|ева|джарвис)\\s+");
   const LEAD_POLITE = new RegExp("^(?:(?:пожалуйста|будь\\s+добр[аы]?|будьте\\s+добры|если\\s+(?:не\\s+трудно|не\\s+сложно|можно))\\s+)+");
   const LEAD_MODAL = new RegExp("^(?:(?:ты|вы)\\s+)?(?:можешь|можете|сможешь|сможете|(?:не\\s+)?(?:мог|могла|могли)\\s+бы(?:\\s+(?:ты|вы))?|"
     + "не\\s+забудь(?:те)?)\\s+(?:мне\\s+)?(напомнить|поставить|сделать|завести|создать)(?=\\s|$)");
@@ -338,7 +338,7 @@
   }
 
   // 18.12: отдельная фраза-вопрос (с «?» и вопросительным словом, без «напомни») рядом с просьбой — две просьбы (как when.other_question)
-  // вопрос до просьбы — всегда второй; после — только обращённый к Лире или о своём («…спросить у шефа. Когда отпуск?» — текст; как when.other_question)
+  // вопрос до просьбы — всегда второй; после — только обращённый к Кате или о своём («…спросить у шефа. Когда отпуск?» — текст; как when.other_question)
   function otherQuestion(text) {
     const parts = String(text || "").toLowerCase().replace(/ё/g, "е").trim().split(/([.?!…])\s+/).reduce((a, x, i, arr) => { if (i % 2 === 0) a.push(x + (arr[i + 1] || "")); return a; }, []);
     const REM = /напомин|напомни|разбуди|будильник|таймер|засеки/, rem = parts.findIndex(x => REM.test(x));
@@ -540,6 +540,6 @@
     return { alarm: alarm && !rem, day: d ? d[2] : null };
   }
   const api = { parse, nextTime, cancelAsk, cancelPick, listAsk, otherQuestion };
-  if (typeof window !== "undefined") window.DewiarWhen = api;
+  if (typeof window !== "undefined") window.Katya3When = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

@@ -1,11 +1,11 @@
-"""Владелец, 02.12, 20:22: «„Лира, включи музыку“ — спрашивает какую. Отвечаю — а она спросила и не слушает. Снова
+"""Владелец, 02.12, 20:22: «„Катя, включи музыку“ — спрашивает какую. Отвечаю — а она спросила и не слушает. Снова
 прошу — опять спрашивает и опять не слушает». Быстрый ответ без модели («Какую музыку включить? …») после озвучки ставил
 «жду имя» — ответ без имени не слышали. Теперь быстрый ответ-вопрос открывает «ваша очередь» (не меньше 8 с), как ответ
 модели; утверждение («Включаю «Рок FM».») — нет; микрофон выключен или фразу перебили — тоже нет. И весь путь:
 «включи музыку» → вопрос → «рок» без имени (как продолжение разговора) → играет станция с роком."""
 import os, sys, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine_base as EB  # noqa: E402
 import acts_quick as AQ  # noqa: E402
@@ -68,14 +68,14 @@ ok(src.count('self._say_quick("Какую музыку включить?') == 1 
    "оба вопроса про музыку — быстрым ответом, значит, теперь и с «ваша очередь»")
 ok('if op == "ask" and asked or op == "ask" and re.search(' in src, "спросили, а человек снова «включи музыку» — играет последняя станция, второй раз не спрашиваем")
 
-# ---------- ответ модели с вопросом (владелец 02.12, 20:25: «если Лира спрашивает — она должна слушать ответ») ----------
+# ---------- ответ модели с вопросом (владелец 02.12, 20:25: «если Катя спрашивает — она должна слушать ответ») ----------
 import engine_answer as EA  # noqa: E402
 
 
 class S2:
     def __init__(self, sec): self.sec = sec
     def get(self, a, k=None):
-        return {"audio": {"follow_up_seconds": self.sec, "turn_tone": False}, "llm": {}}.get(a, {}).get(k) if k else "lira"
+        return {"audio": {"follow_up_seconds": self.sec, "turn_tone": False}, "llm": {}}.get(a, {}).get(k) if k else "katya"
 
 
 def fin(full, sec, **tk):

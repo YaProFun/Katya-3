@@ -1,8 +1,8 @@
-"""Генерирует тестовые аудиосценарии (espeak-ng + ffmpeg) в папку $DEWIAR_TEST_AUDIO (по умолчанию /tmp/dewiar-test-audio)."""
+"""Генерирует тестовые аудиосценарии (espeak-ng + ffmpeg) в папку $KATYA3_TEST_AUDIO (по умолчанию /tmp/katya3-test-audio)."""
 import os, subprocess, wave
 from pathlib import Path
-D = Path(os.environ.get("DEWIAR_TEST_AUDIO", "/tmp/dewiar-test-audio")); D.mkdir(parents=True, exist_ok=True)
-PH = {"a": ("Патрик, сколько будет два плюс два", 150), "b": ("Патрик, расскажи сказку", 150), "c": ("Лира, привет", 150),
+D = Path(os.environ.get("KATYA3_TEST_AUDIO", "/tmp/katya3-test-audio")); D.mkdir(parents=True, exist_ok=True)
+PH = {"a": ("Катерина, сколько будет два плюс два", 150), "b": ("Катерина, расскажи сказку", 150), "c": ("Катя, привет", 150),
       "d": ("как дела", 150), "n0": ("Игра была отличной", 160), "a2": ("Девиар, сколько будет два плюс два", 170),
       "g": ("Девиар, привет", 160), "lb": ("Девиар, подожди, расскажи лучше про космос и звёзды", 140), "yes": ("Да, выполняй", 150),
       "st": ("Хватит", 140), "nq": ("Подожди, лучше расскажи про космос", 150)}

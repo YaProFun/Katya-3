@@ -2,9 +2,9 @@
 <html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../../../ui/assets/fonts.css">
 <style>
-/* Урок 33 · Диктофон Лиры. Светлый неоморфизм серии. Владелец 16.12: «протестировал диктофон в Лире — это изумительно… снять новый ролик про диктофон, и про транскрибацию уже записанных аудио упомянуть». Настоящие части программы: кольцо волны и плашка записи — ui/assets/recui.js (уровень — громкость голоса Лиры в кадре), карточка выжимки — ui/assets/recbrief.js; студия — «Диктофон» (1.1.95). */
+/* Урок 33 · Диктофон Кати. Светлый неоморфизм серии. Владелец 16.12: «протестировал диктофон в Кате — это изумительно… снять новый ролик про диктофон, и про транскрибацию уже записанных аудио упомянуть». Настоящие части программы: кольцо волны и плашка записи — ui/assets/recui.js (уровень — громкость голоса Кати в кадре), карточка выжимки — ui/assets/recbrief.js; студия — «Диктофон» (1.1.95). */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -141,16 +141,16 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 33 · Диктофон Лиры</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 33 · Диктофон Кати</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6"/></svg></div>
-    <div id="t-title"><h1>Диктофон Лиры</h1><p>Запись любой длины — и одним нажатием суть: договорённости и задачи</p></div></div>
+    <div id="t-title"><h1>Диктофон Кати</h1><p>Запись любой длины — и одним нажатием суть: договорённости и задачи</p></div></div>
 
   <script src="../../../../ui/assets/recui.js"></script><script src="../../../../ui/assets/recbrief.js"></script>
   <div class="layer" id="L-left"><div class="mess" id="mess"><span style="left:0px;top:0px">Кто готовит смету?</span><span style="left:420px;top:50px">А что решили по срокам?</span><span style="left:800px;top:10px">Я думал, это Анна…</span><span style="left:120px;top:170px">Где запись совещания?</span><span style="left:560px;top:200px">Давайте ещё раз созвонимся</span><b>Через день никто не помнит</b></div></div>
 
   <div class="layer" id="Ph"><div class="phone"><div class="scr">
-    <div class="tb"><span class="ch"><img src="../../../../data/avatars/lira.webp" alt="">Лира</span></div>
-    <div id="avw"><div id="ava"><img src="../../../../data/avatars/lira.webp" alt=""></div></div>
+    <div class="tb"><span class="ch"><img src="../../../../data/avatars/katya.webp" alt="">Катя</span></div>
+    <div id="avw"><div id="ava"><img src="../../../../data/avatars/katya.webp" alt=""></div></div>
     <div id="rp"></div>
     <div class="bb"><span>⌨️</span><span class="mic">🎙</span><span id="clip">📎</span></div>
     <div id="am"><div><i>📷</i>Сфотографировать</div><div><i>🖼</i>Фото или файл</div><div><i>🎵</i>Аудиофайл</div><div class="tap" id="amR"><i>🔴</i>Записать звук</div></div>
@@ -158,7 +158,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   </div></div></div>
   <div class="say2" id="k1">Скрепка → <b>«Записать звук»</b><small>на компьютере и телефоне</small></div>
   <div class="say2" id="k2">Хоть час, хоть три<small>на телефоне — и с погасшим экраном</small></div>
-  <div class="say2" id="k3"><b>«Стоп»</b> → «Расшифровать и сделать выжимку»<small>запись уже в «Облаке Лиры»</small></div>
+  <div class="say2" id="k3"><b>«Стоп»</b> → «Расшифровать и сделать выжимку»<small>запись уже в «Облаке Кати»</small></div>
   <div class="say2" id="k4">Суть · договорились · задачи<small>кто, что и к какому сроку</small></div>
   <div class="say2" id="k5">«В заметки» · «Напомнить о задачах»<small>заметка в папке «Записи», напоминания — на сроки</small></div>
 
@@ -178,13 +178,13 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   <div class="layer" id="Ho"><div class="card" id="how"><h3>Где диктофон</h3>
     <div class="row"><i>📎</i>Виджет и телефон: скрепка → «Записать звук»<em class="ok">до 6 часов</em></div>
     <div class="row"><i>🎙</i>Студия: «Диктофон» — записать или расшифровать файл<em>аудио и видео</em></div>
-    <div class="row"><i>📂</i>Все записи — в «Облаке Лиры»<em>на всех устройствах</em></div>
-    <div class="row"><i>💬</i>«О чём договорились на планёрке?» — спросите Лиру<em>по вашим записям</em></div></div></div>
+    <div class="row"><i>📂</i>Все записи — в «Облаке Кати»<em>на всех устройствах</em></div>
+    <div class="row"><i>💬</i>«О чём договорились на планёрке?» — спросите Катю<em>по вашим записям</em></div></div></div>
 <svg id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#24324a" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -200,15 +200,15 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  rec: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  stop: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  brief: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  keep: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  file: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  how: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end: { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  rec: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  stop: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  brief: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  keep: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  file: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  how: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end: { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -217,8 +217,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -251,20 +251,20 @@ window.render = function (T, f) {
   const S = (id) => s(id).start, E = (id) => s(ORDER[ORDER.indexOf(id) + 1]).start;
   const win = (el, a, b, dy) => vis(el, Math.min(out((T - a) / 0.4), 1 - out((T - b + 0.35) / 0.35)), dy || 0);
   layer("L-left", T, s("problem").start + 0.2, s("rec").start);
-  // телефон: скрепка → «Записать звук» → запись (кольцо — громкость голоса Лиры) → «Стоп» → выжимка → «В заметки»
+  // телефон: скрепка → «Записать звук» → запись (кольцо — громкость голоса Кати) → «Стоп» → выжимка → «В заметки»
   layer("Ph", T, S("rec") + 0.1, E("keep"));
   const r0 = S("rec"), tMenu = r0 + 0.5, tRec = r0 + 2.1, tStop = S("stop") + LN.s4a.dur * 0.25, tGo = S("stop") + LN.s4a.dur * 0.75;
   vis($("#am"), Math.min(out((T - tMenu) / 0.3), 1 - out((T - tRec - 0.15) / 0.25)), 16, .96);
   tap($("#amR"), tRec - 0.35); $("#amR").classList.toggle("on", T > tRec - 0.35);
-  if (!window.RC) { window.RC = DewiarRec.mount({ ring: $("#avw"), panel: $("#rp"), scale: 1.62, focus: false }); window.RCst = ""; }
+  if (!window.RC) { window.RC = Katya3Rec.mount({ ring: $("#avw"), panel: $("#rp"), scale: 1.62, focus: false }); window.RCst = ""; }
   const ph = T < tRec ? "" : T < tStop ? "rec" : T < tGo ? "saved" : "";
   if (ph !== RCst) { if (ph === "rec") RC.start(); else if (ph === "saved") RC.saved({ sec: 2723, size: 10900000 }); else RC.hide(); RCst = ph; }
-  if (ph === "rec") RC.update({ sec: 2700 + (T - tRec) * 1.0, level: Math.min(1, (TL.env.lira[f + 1] || 0) * 1.7) });
+  if (ph === "rec") RC.update({ sec: 2700 + (T - tRec) * 1.0, level: Math.min(1, (TL.env.katya[f + 1] || 0) * 1.7) });
   // выжимка: «Расшифровываю…» → карточка по частям
   const b0 = tGo + 0.2, bOk = S("brief") + 0.6;
   vis($("#bs"), out((T - b0) / 0.45), 120);
   $("#avw").style.opacity = (1 - out((T - b0) / 0.45)).toFixed(3);
-  if (!window.BX) { $("#bx").innerHTML = DewiarBrief.html({"id": "x", "name": "Запись 17.12 10-02", "dur": 2723, "state": "done", "bstate": "done", "brief": {"title": "Планёрка по запуску", "summary": "Запуск переносим на март; бюджет утверждён, дизайн — к 20 января.", "points": ["Бюджет утверждён", "Дизайн — к 20 января"], "decisions": ["Запуск — в марте"], "tasks": [{"what": "Подготовить смету", "who": "Олег", "when": "до пятницы"}, {"what": "Позвонить юристу", "who": "Анна", "when": "завтра"}]}}, ""); window.BX = 1; }
+  if (!window.BX) { $("#bx").innerHTML = Katya3Brief.html({"id": "x", "name": "Запись 17.12 10-02", "dur": 2723, "state": "done", "bstate": "done", "brief": {"title": "Планёрка по запуску", "summary": "Запуск переносим на март; бюджет утверждён, дизайн — к 20 января.", "points": ["Бюджет утверждён", "Дизайн — к 20 января"], "decisions": ["Запуск — в марте"], "tasks": [{"what": "Подготовить смету", "who": "Олег", "when": "до пятницы"}, {"what": "Позвонить юристу", "who": "Анна", "when": "завтра"}]}}, ""); window.BX = 1; }
   $("#ldb").style.width = (100 * clamp((T - b0) / (bOk - b0))).toFixed(1) + "%";
   vis($("#ld"), 1 - out((T - bOk) / 0.3), 0);
   const parts = [...$("#bx .dwb").children];
@@ -300,7 +300,7 @@ window.render = function (T, f) {
   [...$("#how").querySelectorAll(".row")].forEach((c, i) => vis(c, out((T - S("how") - 0.4 - i * 0.45) / 0.4), 12));
 
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -312,7 +312,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

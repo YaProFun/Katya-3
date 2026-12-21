@@ -4,11 +4,11 @@
 - «Поручения» (руководитель): котёл, места с расходом за месяц и «на связи», «Пригласить сотрудника» → код на 14 дней,
   лимит человеку, «Убрать» — через вопрос; разговоров нет;
 - впервые увидели свою компанию — набор «Для работы»: рабочее на виду и первым на «Главной», личное скрыто (раз и молча).
-DEWIAR_SHOTS=<папка> — снимки company-team.png, company-brain.png."""
+KATYA3_SHOTS=<папка> — снимки company-team.png, company-brain.png."""
 import copy, json, os, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from settings import DEFAULTS  # noqa: E402
 SS = copy.deepcopy(DEFAULTS); SS["ui"]["preset"] = "done"; SS["ui"]["welcome"] = "done"
@@ -32,7 +32,7 @@ OWNER = {"connected": True, "tail": "ab12", "active": True, "percent": 80, "bala
                      "invites": [{"code": "ABCD-EFGH", "name": "Пётр", "until": now + 86400 * 10}]}}
 MEMBER = dict(OWNER, company=dict(OWNER["company"], role="member", lim=5, spent_month=4.6, seats=None, invites=None))
 NONE = {"connected": True, "tail": "zz99", "active": True, "percent": 60, "balance": 3, "turns": 600, "per_taler": 200, "label": "Мой ключ",
-        "service": "Dewiar Облако", "pay": [], "topup": ""}
+        "service": "YaPro Katya_3 Осмысление Облако", "pay": [], "topup": ""}
 CORE = r"""
 (() => { window.calls = []; window.__CS = %s; window.SS = %s;
   const merge = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object") merge(a[k], b[k]); else a[k] = b[k]; } return a; };
@@ -40,22 +40,22 @@ CORE = r"""
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
     core.call = async (c, a) => { calls.push([c, a]);
       if (c === "cloud_status") return window.__CS;
-      if (c === "sitechat_get") return { kb_chars: 640, remote: { id: "abc", link: "https://dewiar.pro/dwrapp/sitechat.php?id=abc", tg: "" } };
+      if (c === "sitechat_get") return { kb_chars: 640, remote: { id: "abc", link: "https://katya3.local/dwrapp/sitechat.php?id=abc", tg: "" } };
       if (c === "team_set") return { members: [{ id: "m1", name: "Сергей" }, { id: "m2", name: "Олег" }], leads_to: a.leads_to || "" };
-      if (c === "team_hire") return a.name ? { members: [], hired: { id: "m9", name: a.name, link: "https://dewiar.pro/dwrapp/download.php?work=Tok123456789", expires: Date.now() / 1000 + 14 * 86400 } } : Promise.reject(new Error("впишите имя"));
+      if (c === "team_hire") return a.name ? { members: [], hired: { id: "m9", name: a.name, link: "https://katya3.local/dwrapp/download.php?work=Tok123456789", expires: Date.now() / 1000 + 14 * 86400 } } : Promise.reject(new Error("впишите имя"));
       if (c === "cloud_company") {
-        if (a.op === "invite") return { ok: true, code: "QWER-TY23", until: Date.now() / 1000 + 14 * 86400, how: "Сотрудник вводит код в Лире: «Мозг» → «Баланс» → «Ввести код компании»." };
+        if (a.op === "invite") return { ok: true, code: "QWER-TY23", until: Date.now() / 1000 + 14 * 86400, how: "Сотрудник вводит код в Кате: «Мозг» → «Баланс» → «Ввести код компании»." };
         if (a.op === "create") return { ok: true, moved: 3, message: `Компания «${a.name}» создана, ваш баланс — в её котле. Дальше — «Поручения»: там «Запуск компании».`, company: {} };
-        if (a.op === "join") { if (a.code.replace("-", "").length !== 8) throw new Error("Код компании не подошёл или устарел — попросите у руководителя новый."); return { ok: true, message: "Вы в компании «Электро Плюс»: ответы Лиры теперь оплачивает компания. Ваш собственный баланс сохранится.", company: {} }; }
+        if (a.op === "join") { if (a.code.replace("-", "").length !== 8) throw new Error("Код компании не подошёл или устарел — попросите у руководителя новый."); return { ok: true, message: "Вы в компании «Электро Плюс»: ответы Кати теперь оплачивает компания. Ваш собственный баланс сохранится.", company: {} }; }
         if (a.op === "seat") { const co = JSON.parse(JSON.stringify(window.__CS.company)); co.seats.find(s => s.key === a.key).lim = +a.lim; return { ok: true, company: co }; }
         return { ok: true, company: window.__CS.company }; }
       if (c === "settings_save") { merge(SS, a.patch || {}); return JSON.parse(JSON.stringify(SS)); }
       if (c === "settings") return SS;
       return {}; };
-    setTimeout(() => core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: [], persona: "lira", presets: {}, piper_voices: [], voice_fx: [] }), 200); };
+    setTimeout(() => core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: [], persona: "katya", presets: {}, piper_voices: [], voice_fx: [] }), 200); };
   ready(); })();
 """
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
 
@@ -130,7 +130,7 @@ with sync_playwright() as p:
     # ---------- сотрудник ----------
     pg = page(MEMBER)
     t = pg.inner_text("#cloud-card")
-    ok("За ответы Лиры платит компания «Электро Плюс»" in t and "лимит — 5 тал. в месяц, потрачено 4,6" in t and "Выйти из компании" in t, "сотрудник: платит компания, свой лимит и потрачено")
+    ok("За ответы Кати платит компания «Электро Плюс»" in t and "лимит — 5 тал. в месяц, потрачено 4,6" in t and "Выйти из компании" in t, "сотрудник: платит компания, свой лимит и потрачено")
     ok(pg.is_hidden("#cc-top") and pg.is_hidden("#tm-co"), "сотруднику «Пополнить» не нужно — пополняет руководитель; котла с местами не видит")
     pg.close()
     # ---------- без компании ----------
@@ -144,8 +144,8 @@ with sync_playwright() as p:
     ok(pg.is_visible("#cc-new-open") and pg.locator("#cc-new-go").count() == 0, "«Мозг»: руководителю — кнопка «Открыть «Компанию»», создания здесь нет")
     pg.click("#cc-new-open"); pg.wait_for_timeout(500)
     st = pg.inner_text("#tm-co")
-    ok(pg.is_visible("#p-team") and "Лира для компании" in st and "Назовите компанию" in st and "Пригласите сотрудников" in st
-       and "Откуда придут клиенты" in st and "Расскажите Лире о компании" in st and "0" in pg.inner_text("#tm-co .cz-ring"),
+    ok(pg.is_visible("#p-team") and "Катя для компании" in st and "Назовите компанию" in st and "Пригласите сотрудников" in st
+       and "Откуда придут клиенты" in st and "Расскажите Кате о компании" in st and "0" in pg.inner_text("#tm-co .cz-ring"),
        "«Компания» без компании — экран запуска: что это даст, четыре шага, кольцо 0 из 4")
     ok(pg.is_visible("#cz-go") and pg.is_visible("#cz-mv") and pg.locator("#tm-co .cz-path li.now").count() == 1, "первый шаг — прямо здесь; баланс есть — галочка «Перенести мой баланс»")
     pg.click("#cz-go"); pg.wait_for_timeout(100)
@@ -162,23 +162,23 @@ with sync_playwright() as p:
     if SHOT:
         pg.locator("#tm-co").screenshot(path=str(Path(SHOT) / "company-create.png"))
     pg.close()
-    # 30.11 (владелец: «Лира давно работает на мозгах Dewiar — а первый шаг велит открыть „Мозг“ и подключить модель… дальше
-    # не понимаю»): вошедший аккаунтом dewiar.pro заводит компанию прямо здесь, как и с ключом
+    # 30.11 (владелец: «Катя давно работает на мозгах YaPro Katya_3 Осмысление — а первый шаг велит открыть „Мозг“ и подключить модель… дальше
+    # не понимаю»): вошедший аккаунтом katya3.local заводит компанию прямо здесь, как и с ключом
     pg = page(dict(NONE, account=True, site=True, tail=""))
     pg.evaluate("() => { const b = document.querySelector('nav button[data-p=team]'); b.hidden = false; b.click(); }"); pg.wait_for_timeout(500)
     ok(pg.is_visible("#cz-name") and pg.is_visible("#cz-go") and pg.locator("#cz-brain").count() == 0 and "Сначала подключите" not in pg.inner_text("#tm-co"),
-       "вход аккаунтом dewiar.pro — первый шаг «Назовите компанию» прямо здесь, без отправки в «Мозг»")
+       "вход аккаунтом katya3.local — первый шаг «Назовите компанию» прямо здесь, без отправки в «Мозг»")
     pg.close()
     pg = page({"connected": False})
     pg.evaluate("() => { const b = document.querySelector('nav button[data-p=team]'); b.hidden = false; b.click(); }"); pg.wait_for_timeout(500)
-    ok(pg.is_visible("#cz-brain") and "Подключить облако Dewiar" in pg.inner_text("#cz-brain") and "счёт Dewiar" in pg.inner_text("#tm-co"),
-       "облака Dewiar нет — сказано зачем (счёт для ответов сотрудников) и одна кнопка «Подключить облако Dewiar»")
+    ok(pg.is_visible("#cz-brain") and "Подключить облако YaPro Katya_3 Осмысление" in pg.inner_text("#cz-brain") and "счёт YaPro Katya_3 Осмысление" in pg.inner_text("#tm-co"),
+       "облака YaPro Katya_3 Осмысление нет — сказано зачем (счёт для ответов сотрудников) и одна кнопка «Подключить облако YaPro Katya_3 Осмысление»")
     pg.click("#cz-brain"); pg.wait_for_timeout(500)
-    ok(pg.is_visible("#p-brain"), "кнопка ведёт прямо в подключение облака (раздел «Мозг», мастер «Подключить мозг Dewiar»)")
+    ok(pg.is_visible("#p-brain"), "кнопка ведёт прямо в подключение облака (раздел «Мозг», мастер «Подключить мозг YaPro Katya_3 Осмысление»)")
     pg.close()
     pg = page(dict(OWNER, site=True, account=True, company=dict(OWNER["company"], own_wallet=True)))
     t = pg.inner_text("#cloud-card")
-    ok("за себя вы платите со своего счёта dewiar.pro" in t, "руководитель со счётом сайта: сотрудники — из котла, сам — со своего счёта")
+    ok("за себя вы платите со своего счёта katya3.local" in t, "руководитель со счётом сайта: сотрудники — из котла, сам — со своего счёта")
     pg.close()
     # ---------- телефон ----------
     import subprocess, tempfile
@@ -192,7 +192,7 @@ with sync_playwright() as p:
     if ph.locator("#cl-card").count():
         ph.evaluate("(c) => cloudFill(c)", MEMBER); ph.wait_for_timeout(150)
         t = ph.inner_text("#cl-card")
-        ok("За ответы Лиры платит компания «Электро Плюс»" in t and "Выйти из компании" in t and ph.is_hidden("#cl-how") and ph.is_hidden("#cl-join"),
+        ok("За ответы Кати платит компания «Электро Плюс»" in t and "Выйти из компании" in t and ph.is_hidden("#cl-how") and ph.is_hidden("#cl-join"),
            "телефон: сотрудник — платит компания, «Пополнить» спрятано, «Выйти»")
         ph.evaluate("(c) => cloudFill(c)", NONE); ph.wait_for_timeout(150)
         ok(ph.locator("#cl-join").count() == 1 and not ph.evaluate("document.getElementById('cl-join').hidden"), "телефон: без компании — «Код от компании»")

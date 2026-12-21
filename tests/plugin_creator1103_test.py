@@ -1,4 +1,4 @@
-"""Лира делает плагин по описанию словами (Creator, 03.11 — владелец: «у DeepSeek Creator Mode: человек описывает идею, агент
+"""Катя делает плагин по описанию словами (Creator, 03.11 — владелец: «у DeepSeek Creator Mode: человек описывает идею, агент
 пишет плагин и встраивает в интерфейс; сделайте не хуже»):
 — ядро: ответ модели разделами → plugin.json + ui.html (+ skill.md) → проверка → плагин в своей папке, установлен;
   плохой ответ (не JSON, fetch, внешний скрипт, localStorage) — одна повторная попытка с перечнем ошибок, потом понятная
@@ -14,12 +14,12 @@ CREATOR_SHOTS=<папка> — снимки страницы «Создать п
 import json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 SHOTS = os.environ.get("CREATOR_SHOTS")
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -49,9 +49,9 @@ def page(title, data=None, extra=""):
 <p class="hint" id="err"></p></section></div>
 <script>
 let n = 0;
-dewiar.store.get("n").then(v => {{ n = v || 0; document.getElementById("n").textContent = n; }});
-document.getElementById("add").onclick = async () => {{ n++; await dewiar.store.set("n", n); document.getElementById("n").textContent = n; }};
-document.getElementById("nt").onclick = async () => {{ try {{ const d = await dewiar.data("notes"); document.getElementById("err").textContent = "заметок: " + d.items.length; }}
+katya3.store.get("n").then(v => {{ n = v || 0; document.getElementById("n").textContent = n; }});
+document.getElementById("add").onclick = async () => {{ n++; await katya3.store.set("n", n); document.getElementById("n").textContent = n; }};
+document.getElementById("nt").onclick = async () => {{ try {{ const d = await katya3.data("notes"); document.getElementById("err").textContent = "заметок: " + d.items.length; }}
   catch (e) {{ document.getElementById("err").textContent = e.message; }} }};
 {extra}
 </script></body></html>"""
@@ -90,7 +90,7 @@ f = MK.parse_reply(reply("Привычки", "Привычки"))
 ok(set(f) == {"plugin.json", "ui.html", "skill.md"} and f["ui.html"].startswith("<!doctype") and json.loads(f["plugin.json"])["name"] == "Привычки",
    f"ответ модели разделами (с ``` вокруг) — файлы: {sorted(f)}")
 ok(MK.slug("Статистика разговоров") == "statistika-razgovorov", f"id из русского названия — латиницей: {MK.slug('Статистика разговоров')}")
-for t in ("Сделай плагин, который показывает статистику наших разговоров", "Лира, создай мне плагин читалку", "хочу панель расходов в студии"):
+for t in ("Сделай плагин, который показывает статистику наших разговоров", "Катя, создай мне плагин читалку", "хочу панель расходов в студии"):
     ok(bool(Q.PLUGIN_ASK.search(t)), f"«{t}» — просьба сделать плагин")
 for t in ("в моём плагине сделай крупнее", "плагин привычек сделай ярче", "верни плагин как было"):
     ok(bool(Q.PLUGIN_EDIT_ASK.search(t)), f"«{t}» — правка плагина")
@@ -103,8 +103,8 @@ d = PL.USER_DIR / r["id"]
 ok(r["id"] == "habits" and p and p["made"] and not p["builtin"] and p["page"] and "habits" in (s.get("plugins", "on") or {}),
    f"плагин по описанию: в своей папке, установлен ({r})")
 ok(p["data"] == ["notes"] and (d / "skills/habits/SKILL.md").read_text(encoding="utf-8").startswith("---\nname: habits"), "data из страницы, навык с шапкой")
-ok("var(--" in (d / "ui.html").read_text(encoding="utf-8") and "dewiar.store" in (d / "ui.html").read_text(encoding="utf-8"), "страница — как прислала модель")
-ok("мост window.dewiar" in CALLS[0][0] and "chat_stats" in CALLS[0][0] and "=== plugin.json ===" in CALLS[0][0] and "Трекер привычек" in CALLS[0][1],
+ok("var(--" in (d / "ui.html").read_text(encoding="utf-8") and "katya3.store" in (d / "ui.html").read_text(encoding="utf-8"), "страница — как прислала модель")
+ok("мост window.katya3" in CALLS[0][0] and "chat_stats" in CALLS[0][0] and "=== plugin.json ===" in CALLS[0][0] and "Трекер привычек" in CALLS[0][1],
    "системный промпт: правила моста, данные, формат; описание человека — в просьбе")
 ok(M.versions("habits")["current"] == 1 and P.catalog()[-1]["made"] is not None, "первая версия")
 
@@ -197,7 +197,7 @@ class Chat:
 
 class Pers:
     def get(self, pid):
-        return {"lira": {"name": "Лира"}, "patrick": {"name": "Патрик"}}.get(pid)
+        return {"katya": {"name": "Катя"}, "patrick": {"name": "Катерина"}}.get(pid)
 
 
 import random  # noqa: E402
@@ -212,7 +212,7 @@ for day in range(58):                                  # живые данные
         hour = rnd.choice([8, 9, 12, 13, 18, 19, 20, 20, 21, 21, 22, 23])
         ts = now - 86400 * day - (time.localtime(now).tm_hour - hour) * 3600 - rnd.randint(0, 3000)
         Chat.items += [{"ts": ts, "role": "user", "text": f"Подскажи про {rnd.choice(THEMES)} {SECRET if N_YOU == 3 else ''}"},
-                       {"ts": ts + 5, "role": "assistant", "who": "patrick" if j % 4 == 3 else "lira", "text": "Готово"}]
+                       {"ts": ts + 5, "role": "assistant", "who": "patrick" if j % 4 == 3 else "katya", "text": "Готово"}]
         N_YOU += 1
 Chat.items.sort(key=lambda x: x["ts"])
 
@@ -241,7 +241,7 @@ except B.BridgeError:
     ok(True, "разрешить можно только объявленное")
 st = B.chat_stats(Chat.items, Pers())
 raw = json.dumps(st, ensure_ascii=False)
-ok(st["total"]["you"] == N_YOU and sum(st["hours"]) == N_YOU and {x["name"] for x in st["personas"]} == {"Лира", "Патрик"} and SECRET not in raw
+ok(st["total"]["you"] == N_YOU and sum(st["hours"]) == N_YOU and {x["name"] for x in st["personas"]} == {"Катя", "Катерина"} and SECRET not in raw
    and "путешествия" in [t["word"] for t in st["topics"]] and "подскажи" not in raw and len(st["days"]) == 60 and st["streak"] >= 1,
    f"chat_stats: числа по дням, часам и персонажам, частые слова — без текста сообщений ({st['total']}, {st['topics'][:3]})")
 
@@ -378,7 +378,7 @@ FAKE = """(() => { window.calls = []; window.asked = [];
     core.call = async (c, a) => { calls.push([c, a]);
       if (c === "settings_save") return S;
       const r = await window.pyCall(c, a || {}); if (r && r.__err) throw new Error(r.__err); return r; };
-    setTimeout(() => core.emit("hello", { settings: { llm: {}, ui: { intro: "done" }, plugins: { on: {} } }, personas: [], persona: "lira", presets: {}, piper_voices: {}, status: {} }), 200); };
+    setTimeout(() => core.emit("hello", { settings: { llm: {}, ui: { intro: "done" }, plugins: { on: {} } }, personas: [], persona: "katya", presets: {}, piper_voices: {}, status: {} }), 200); };
   ready(); })();"""
 errs = []
 shots = Path(SHOTS) if SHOTS else tmp / "shots"
@@ -439,8 +439,8 @@ with sync_playwright() as pw:
     nav = st.evaluate("() => [...document.querySelectorAll('#nav-plugins .nav-plg')].map(b => b.textContent.trim())")
     ok(any("Вода" in x for x in nav), f"плагин — в меню «Плагины»: {nav}")
     tabs = st.inner_text("#plp .plp-tabs")
-    ok("Изменить и версии" in tabs and "Доступ" in tabs and "Сделать сейчас" not in tabs, f"вкладки сделанного Лирой: {tabs!r}")
-    ok("Сделан Лирой" in st.inner_text("#plp-head"), "в шапке — «Сделан Лирой … версия 1»")
+    ok("Изменить и версии" in tabs and "Доступ" in tabs and "Сделать сейчас" not in tabs, f"вкладки сделанного Катей: {tabs!r}")
+    ok("Сделан Катей" in st.inner_text("#plp-head"), "в шапке — «Сделан Катей … версия 1»")
     # store из страницы
     fr.locator("#add").click(); st.wait_for_timeout(400); fr.locator("#add").click(); st.wait_for_timeout(600)
     ok(B.store_get("water", "n") == 2, f"store: отметки страницы — в хранилище плагина ({B.store_get('water', 'n')})")
@@ -484,7 +484,7 @@ with sync_playwright() as pw:
        "панель: четыре числа, график по дням")
     ok(B.grants(s, "chat-stats") == {"chat_stats": True}, "разрешение запомнено")
     txt = fs.locator("body").inner_text()
-    ok("Лира" in txt and "Патрик" in txt and "путешествия" in txt and SECRET not in txt, "с кем и о чём — без текста сообщений")
+    ok("Катя" in txt and "Катерина" in txt and "путешествия" in txt and SECRET not in txt, "с кем и о чём — без текста сообщений")
     fs.locator('.seg [data-p="7"]').click(); st.wait_for_timeout(400)
     ok(B.store_get("chat-stats", "period") == 7, "период запомнен в store")
     fs.locator('.seg [data-p="30"]').click(); st.wait_for_timeout(500)
@@ -508,7 +508,7 @@ with sync_playwright() as pw:
     st.click("#lk-pt-reset"); st.wait_for_timeout(500)
     ok(not s.get("ui", "plugin_theme") and not st.evaluate("document.documentElement.dataset.ptheme") and not st.locator("#plg-theme").count()
        and st.locator("#lk-pt").is_hidden(), "«Сбросить тему» — как было")
-    # «Читалка статей»: вставили текст — чистое чтение, «Пересказать» — Лире
+    # «Читалка статей»: вставили текст — чистое чтение, «Пересказать» — Кате
     st.click("#nav-plg-new"); st.wait_for_timeout(700)
     st.click('#pmk-tpls [data-add="reader"]'); st.wait_for_timeout(2000)
     frd = st.frame_locator("#plp-frame")
@@ -519,7 +519,7 @@ with sync_playwright() as pw:
     frd.locator('.bar [data-t="paper"]').click(); st.wait_for_timeout(400)
     shot("creator-reader.png", 1100)
     frd.locator("#sum").click(); st.wait_for_timeout(500)
-    ok(any(a.startswith("Перескажи коротко") and "вертикально" in a for a in st.evaluate("asked")), "«Пересказать» — Лире в «Чат» вместе с текстом")
+    ok(any(a.startswith("Перескажи коротко") and "вертикально" in a for a in st.evaluate("asked")), "«Пересказать» — Кате в «Чат» вместе с текстом")
     ok(len(B.store_get("article-reader", "recent") or []) == 1, "статья — в «Недавних» (store)")
     # «Чат»: под ответом — «Открыть»
     h = st.evaluate("() => chatBubble({ id: 'x', role: 'assistant', ts: Date.now() / 1000, text: 'Готово', att: [{ kind: 'plugin', plugin: 'water', name: 'Вода', icon: '💧' }] }, null)")
@@ -527,8 +527,8 @@ with sync_playwright() as pw:
     # каталог «Плагины» — кнопка «Создать плагин словами»
     st.evaluate("navGo('skills')"); st.wait_for_timeout(600)   # №907 (1.0.47): каталог — «Плагины» → «Все плагины», пункт в «Настройке» скрыт
     st.click("#plg-new"); st.wait_for_timeout(500)
-    ok(st.evaluate("document.querySelector('#p-plgnew').classList.contains('cur')") and "Сделанные Лирой" in st.inner_text("#pmk") and "Вода" in st.inner_text("#pmk-mine"),
-       "из каталога — «Создать плагин словами»; «Сделанные Лирой» — список")
+    ok(st.evaluate("document.querySelector('#p-plgnew').classList.contains('cur')") and "Сделанные Катей" in st.inner_text("#pmk") and "Вода" in st.inner_text("#pmk-mine"),
+       "из каталога — «Создать плагин словами»; «Сделанные Катей» — список")
     st.set_viewport_size({"width": 760, "height": 900}); st.wait_for_timeout(300)
     ok(st.evaluate("document.querySelector('main').scrollWidth <= document.querySelector('main').clientWidth + 2"), "узкое окно — без вылезания")
     mine = [e for e in errs if "plugpage" in e or "plugmake" in e or "srcdoc" in e or "about:" in e or "@ []" in e or "look" in e]

@@ -7,9 +7,9 @@
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -49,7 +49,7 @@ if now.hour >= 4:                                    # ночью «завтра
         base = base.replace(year=(now + timedelta(days=1)).year, month=(now + timedelta(days=1)).month, day=(now + timedelta(days=1)).day, hour=23, minute=59)
     a, b = base.strftime("%H:%M"), (base - timedelta(minutes=10)).strftime("%H:%M")
     for ph in (f"Перенеси выход на автобус завтра с {a} на {b}",
-               f"Лира, перенеси выход на автобус завтра с {a} на {b}",
+               f"Катя, перенеси выход на автобус завтра с {a} на {b}",
                f"перенеси, пожалуйста, выход на автобус завтра с {a} на {b}",
                f"Пожалуйста, перенеси завтрашний выход на автобус с {a} на {b}",
                f"Перенеси завтра выход на автобус с {a} на {b}.",

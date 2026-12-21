@@ -1,5 +1,5 @@
 """«Сайты» — наружу (часть Sites, чистое ядро 1.0.18): вёрстка и сборка, архив для своего хостинга, проверка
-продвижения, публикация на dewiar.pro и проверка адреса, заявки с формы, «Статьи», фоновый цикл."""
+продвижения, публикация на katya3.local и проверка адреса, заявки с формы, «Статьи», фоновый цикл."""
 import base64
 import json
 import re
@@ -53,9 +53,9 @@ class OutMixin:
         return d / "index.html"
 
     def export_zip(self, sid, folder=None):
-        """Сайт архивом для своего сервера и домена (15.11, люди: «можно ли сайты из Лиры ставить на свой сервер под свой
+        """Сайт архивом для своего сервера и домена (15.11, люди: «можно ли сайты из Кати ставить на свой сервер под свой
         домен?»): те же файлы, что «Открыть с диска» (ссылки на .html — работает на любом хостинге без настроек), zip в
-        «Загрузки». Заявки с формы идут в Dewiar, пока сайт опубликован и здесь. -> путь к .zip."""
+        «Загрузки». Заявки с формы идут в YaPro Katya_3 Осмысление, пока сайт опубликован и здесь. -> путь к .zip."""
         import zipfile
         import export as X
         s = self.get(sid)
@@ -69,21 +69,21 @@ class OutMixin:
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for k, v in sorted(files.items()):
                 z.writestr(k, v)
-            z.writestr("КАК-ПОСТАВИТЬ.txt", ("Сайт «" + str(s.get("name") or "") + "» из Dewiar.\n\nПоложите все файлы архива в корень сайта на своём "
+            z.writestr("КАК-ПОСТАВИТЬ.txt", ("Сайт «" + str(s.get("name") or "") + "» из YaPro Katya_3 Осмысление.\n\nПоложите все файлы архива в корень сайта на своём "
                        "хостинге (папка public_html, www или htdocs) — так, чтобы index.html лежал сверху. Свой домен направьте на этот "
                        "хостинг у регистратора. Больше ничего настраивать не нужно.\n\n"
-                       + ("Кнопка заявки ведёт к форме сайта на dewiar.pro — заявки приходят в Dewiar («Клиенты»), пока сайт там опубликован.\n"
+                       + ("Кнопка заявки ведёт к форме сайта на katya3.local — заявки приходят в YaPro Katya_3 Осмысление («Клиенты»), пока сайт там опубликован.\n"
                           if (s.get("published") or {}).get("url") else
-                          "Форма заявки работает только у сайта, опубликованного в Dewiar: опубликуйте его и скачайте архив снова — "
+                          "Форма заявки работает только у сайта, опубликованного в YaPro Katya_3 Осмысление: опубликуйте его и скачайте архив снова — "
                           "кнопка заявки поведёт к форме, а заявки придут в «Клиенты».\n")
-                       + "\nИзменили сайт в Dewiar — скачайте архив снова и замените файлы.\n").encode("utf-8"))
+                       + "\nИзменили сайт в YaPro Katya_3 Осмысление — скачайте архив снова и замените файлы.\n").encode("utf-8"))
         return out
 
     # ---------- продвижение ----------
 
     def audit(self, sid):
         """Проверка продвижения без внешних служб: заголовки и описания страниц, h1/h2, alt, вес, контакты и форма,
-        Open Graph, заглушки. -> {score, items: [{ok, level, title, detail, fix}]} — fix: фраза для Лиры."""
+        Open Graph, заглушки. -> {score, items: [{ok, level, title, detail, fix}]} — fix: фраза для Кати."""
         s = self.get(sid)
         files = self.build(sid, "publish", (s.get("published") or {}).get("url") or "")
         pages = [(i, pg, files.get(R.slug_of(pg, i) + ".html", b"").decode("utf-8", "replace")) for i, pg in enumerate(s.get("pages") or [])]
@@ -127,7 +127,7 @@ class OutMixin:
         add("lead" in types, "важно", "Форма заявки", "есть — заявки придут в «Клиенты»" if "lead" in types else "нет формы — посетителю сложнее оставить заявку",
             "Добавь форму заявки перед контактами")
         pol = R.legal_href(s, "privacy")
-        draft = " (черновик Лиры — проверьте с юристом)" if pol.endswith(".html") and (((s.get("legal") or {}).get("docs") or {}).get("privacy") or {}).get("draft") else ""
+        draft = " (черновик Кати — проверьте с юристом)" if pol.endswith(".html") and (((s.get("legal") or {}).get("docs") or {}).get("privacy") or {}).get("draft") else ""
         if pol:
             pdet = ("есть, в форме заявки — галочка согласия" if "lead" in types else "есть") + draft
         else:
@@ -165,7 +165,7 @@ class OutMixin:
             add(bool(seo.get("verify_google")), "полезно", "Google Search Console", "сайт подтверждён" if seo.get("verify_google")
                 else "не подтверждён — подтвердите, чтобы видеть, по каким запросам вас находят в Google", "@verify")
             bl = s.get("blog") or {}
-            add(bool(bl.get("on")), "полезно", "Статьи", f"Лира ведёт статьи: на сайте {bl.get('live') or 0}" if bl.get("on")
+            add(bool(bl.get("on")), "полезно", "Статьи", f"Катя ведёт статьи: на сайте {bl.get('live') or 0}" if bl.get("on")
                 else "статей нет — статьи по вопросам клиентов приводят людей из поиска", "@blog")
         add(bool(pub), "важно", "Сайт в интернете", f"опубликован: {pub}" if pub else "ещё не опубликован — поисковики его не видят",
             "Опубликуй сайт")
@@ -174,7 +174,7 @@ class OutMixin:
         score = round(100 * sum(w[x["level"]] for x in items if x["ok"]) / tot) if tot else 0
         return {"score": score, "items": sorted(items, key=lambda x: (x["ok"], x["level"] != "важно")), "size": size, "fonts": fonts}
 
-    # ---------- dewiar.pro ----------
+    # ---------- katya3.local ----------
 
     def _key(self):
         return (getattr(getattr(self.host, "cloud", None), "key", "") or "").strip()
@@ -182,7 +182,7 @@ class OutMixin:
     def _fetch(self, path, body=None, timeout=40):
         from cloud import CloudError, fetch
         if not self._key():
-            raise SiteError("нужен вход аккаунтом dewiar.pro или ключ Dewiar — студия → «Мозг»")
+            raise SiteError("нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — студия → «Мозг»")
         try:
             return fetch(self.host.cloud.url, self._key(), path, timeout=timeout, body=body)
         except CloudError as e:
@@ -209,7 +209,7 @@ class OutMixin:
         p = name_problem(n)
         if p:
             raise SiteError(p)
-        files = self.build(sid, "publish", f"https://{n}.dewiar.pro")
+        files = self.build(sid, "publish", f"https://{n}.katya3.local")
         total = sum(len(v) for v in files.values())
         if total > 8 * 1024 * 1024:
             raise SiteError(f"сайт весит {total // 1024 // 1024} МБ, а можно до 8 — уменьшите или уберите часть фото")
@@ -217,7 +217,7 @@ class OutMixin:
         body = {"name": n, "title": R.seo_title(s, 0)[:160], "description": R.seo_desc(s, 0)[:300], "site": sid, "from": was,
                 "files": {k: ({"t": v.decode("utf-8")} if k.endswith((".html", ".css")) else {"b": base64.b64encode(v).decode()}) for k, v in files.items()}}
         d = self._fetch("/sites/publish", body, timeout=90)
-        s["published"] = {"name": d.get("name") or n, "url": d.get("url") or f"https://{n}.dewiar.pro", "ts": _now(), "status": "live", "reason": ""}
+        s["published"] = {"name": d.get("name") or n, "url": d.get("url") or f"https://{n}.katya3.local", "ts": _now(), "status": "live", "reason": ""}
         old = (self.get(sid).get("published") or {}).get("name")
         if old and old != n:
             try:
@@ -228,7 +228,7 @@ class OutMixin:
         self._save(s, f"Опубликован: {s['published']['url']}")
         if not s["published"]["reach"]["ok"]:
             # новый адрес часто открывается через несколько секунд (DNS, сертификат) — проверить ещё раз скоро, а не через полчаса
-            # (владелец 14.11: «домен сразу стал открываться в браузере, а в Лире — „ждёт адреса“»)
+            # (владелец 14.11: «домен сразу стал открываться в браузере, а в Кате — „ждёт адреса“»)
             threading.Thread(target=self._reach_soon, args=(sid,), name="site-reach", daemon=True).start()
         log.info("🌐 Сайт опубликован: %s%s", s["published"]["url"],
                  "" if s["published"]["reach"]["ok"] else f" — по адресу пока не открывается ({s['published']['reach']['why']})")
@@ -303,7 +303,7 @@ class OutMixin:
         return d
 
     def sync_status(self):
-        """Состояние своих сайтов на dewiar.pro (блокировка администратором и причина) -> обновить у себя."""
+        """Состояние своих сайтов на katya3.local (блокировка администратором и причина) -> обновить у себя."""
         if not any((self.get(i).get("published") or {}).get("name") for i in self.ids()):
             return 0
         d = self._fetch("/sites/mine", {})
@@ -343,7 +343,7 @@ class OutMixin:
         contact = str(lead.get("contact") or "").strip()
         m1, m2 = EMAIL_RX.search(contact), PHONE_RX.search(contact)
         when = datetime.fromtimestamp(lead.get("ts") or time.time()).strftime("%d.%m %H:%M")
-        text = (f"Заявка с сайта {lead.get('site')}.dewiar.pro ({when}): {contact}" + (f" — {lead['note']}" if lead.get("note") else "")
+        text = (f"Заявка с сайта {lead.get('site')}.katya3.local ({when}): {contact}" + (f" — {lead['note']}" if lead.get("note") else "")
                 + (f" (страница {lead['page']})" if lead.get("page") and lead.get("page") != "index" else ""))
         cid = h.sitechat._find_client(contact) if getattr(h, "sitechat", None) else None
         if cid:
@@ -446,7 +446,7 @@ class OutMixin:
         import sites_blog as B
         p = B.clean_patch(patch or {})
         if p.get("mode") == "auto" and B.conf(self.get(sid))["approved"] < B.AUTO_AFTER:
-            raise SiteError(f"«Публиковать сразу» откроется после {B.AUTO_AFTER} одобренных черновиков — сначала посмотрите, как пишет Лира")
+            raise SiteError(f"«Публиковать сразу» откроется после {B.AUTO_AFTER} одобренных черновиков — сначала посмотрите, как пишет Катя")
         was = B.conf(self.get(sid))
         b = self.blog_save_conf(sid, p)
         if p.get("on") and not was["on"]:                 # включили: Радар — сам, план — сразу, первый черновик — по расписанию

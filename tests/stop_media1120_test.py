@@ -1,9 +1,9 @@
-"""Владелец 20.11: «ложное "стой"… всегда ставит музыку на паузу» (музыка в другой программе, Лира в фоне).
+"""Владелец 20.11: «ложное "стой"… всегда ставит музыку на паузу» (музыка в другой программе, Катя в фоне).
 Слово-стоп без имени: своё радио — пауза сразу; чужая музыка — только короткая фраза, которую подтвердила точная
 модель (или, если её нет, сама короткая фраза). Слово посреди разговора и «постой, Вань» — не трогаем."""
 import os, queue, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from answer_direct import DirectMixin  # noqa: E402
 from ears_echo import EchoMixin  # noqa: E402

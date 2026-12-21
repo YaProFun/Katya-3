@@ -1,16 +1,16 @@
-"""Сеть Dewiar: прокси только для серверов Dewiar (dewiar.pro, его поддомены и свой сайт из аккаунта/облака/обновлений).
-Бывает, что провайдер блокирует dewiar.pro — тогда вход, облако, Знания, речь на сервере, обновления и модели идут
+"""Сеть YaPro Katya_3 Осмысление: прокси только для серверов YaPro Katya_3 Осмысление (katya3.local, его поддомены и свой сайт из аккаунта/облака/обновлений).
+Бывает, что провайдер блокирует katya3.local — тогда вход, облако, Знания, речь на сервере, обновления и модели идут
 через прокси, а всё остальное (свой сервер моделей, радио, поиск) — напрямую. У Telegram свой прокси (telegram.py).
 
 Как: httpx для каждого запроса выбирает «транспорт» по адресу (mounts). install() (из main.py) подменяет
-httpx.Client.__init__ и добавляет каждому клиенту транспорт через прокси для адресов Dewiar — так это работает во всех
+httpx.Client.__init__ и добавляет каждому клиенту транспорт через прокси для адресов YaPro Katya_3 Осмысление — так это работает во всех
 модулях сразу, включая httpx.get/post/stream (они создают Client внутри). httpx.AsyncClient не затронут.
 Настройки берутся при создании клиента из bind(provider) — смена прокси действует со следующего запроса.
 check() — проверка связи для студии: напрямую и через прокси.
 
-Дома — напрямую (set_lan): сайт Dewiar стоит дома, а снаружи к нему ходят по имени через прокси или VPN; дома так медленно
+Дома — напрямую (set_lan): сайт YaPro Katya_3 Осмысление стоит дома, а снаружи к нему ходят по имени через прокси или VPN; дома так медленно
 (ответ модели — минута вместо секунд), а то и вовсе не открывается. Сайт сообщает внутренний адрес своей папки
-(cloud.php ?p=/lan: http://192.168.x.x:порт/dwrapp/ и метку). Запросы к той же папке по имени (https://dewiar.pro/dwrapp/…)
+(cloud.php ?p=/lan: http://192.168.x.x:порт/dwrapp/ и метку). Запросы к той же папке по имени (https://katya3.local/dwrapp/…)
 идут на внутренний адрес, если он отвечает и это именно наш сайт (подпись метки на случайное число — чужой сервер с тем же
 адресом в другой сети ответить так не сможет). Не отвечает — как обычно (прокси или напрямую); проверка — не чаще раза в
 LAN_OK_SEC, неудача — снова не раньше чем через LAN_BAD_SEC."""
@@ -23,17 +23,17 @@ from urllib.parse import parse_qs, quote, urlparse
 
 import httpx
 
-log = logging.getLogger("dewiar.net")
+log = logging.getLogger("katya3.net")
 
-BASE_HOSTS = ("dewiar.pro",)
+BASE_HOSTS = ("katya3.local",)
 RETRIES = 3                            # прокси нередко пускает «не с первого раза» — сколько раз повторить
 BACKOFF = (0.4, 1.2, 2.5)              # паузы между повторами, секунды
 DIRECT_SEC = 900                       # прокси подвёл, а напрямую работает — столько секунд ходим напрямую
-RESERVE_SEC = 900                      # напрямую dewiar.pro не открылся, а запасным путём — да: столько секунд сразу запасным
+RESERVE_SEC = 900                      # напрямую katya3.local не открылся, а запасным путём — да: столько секунд сразу запасным
 _state = {"proxy": "", "hosts": BASE_HOSTS, "provider": None, "reserve": ""}
 _reserve_bad = {}                      # хост -> до какого времени напрямую не пробуем (запасной путь, _DirectFirst)
 on_reserve = None                      # engine: «перешёл на запасной путь» — сказать человеку один раз
-on_proxy_auth = None                   # engine: прокси ответил 407 — логин прокси Dewiar устарел, взять свежий (12.11)
+on_proxy_auth = None                   # engine: прокси ответил 407 — логин прокси YaPro Katya_3 Осмысление устарел, взять свежий (12.11)
 _direct_ok = {}                        # адрес -> до какого времени ходить к нему напрямую
 _tl = threading.local()                # _tl.off = True — клиенты этого потока без прокси (на время check())
 _orig_init = httpx.Client.__init__
@@ -55,7 +55,7 @@ _lan_bg = {"busy": False}
 
 
 def set_lan(public="", base="", lid=""):
-    """Папка сайта по имени (https://dewiar.pro/dwrapp/) и она же в домашней сети (http://192.168.1.46:9099/dwrapp/) с меткой
+    """Папка сайта по имени (https://katya3.local/dwrapp/) и она же в домашней сети (http://192.168.1.46:9099/dwrapp/) с меткой
     сайта; пусто — выключить. Новый адрес проверяется заново при первом запросе."""
     public, base = (public or "").strip(), (base or "").strip()
     if public and not public.endswith("/"):
@@ -91,7 +91,7 @@ def lan_status():
 def home_of(url):
     """Тот же адрес сайта в домашней сети — для тех, кто ходит к сайту мимо httpx ядра (плагины — отдельные процессы,
     core/sitecall.py). №1377 (07.12): ядро дома ходило к сайту напрямую (192.168.1.46:9099), а «Фото» — по имени
-    dewiar.pro, и роутер отказывал («Connection refused»: петли через внешний адрес у него нет).
+    katya3.local, и роутер отказывал («Connection refused»: петли через внешний адрес у него нет).
     -> {"url": адрес дома, "base": папка сайта дома, "id": метка для проверки «это наш сайт», "first": дома сейчас} или None."""
     url = str(url or "")
     st = _lan
@@ -270,13 +270,13 @@ class _SysProxy(httpx.BaseTransport):
 
 
 SOCKS4 = {"seen": ""}      # системный прокси SOCKS4 (Windows) — его показывает «Сеть» (net_cmd: sys_socks4)
-SOCKS4_HINT = ("Прокси компьютера — SOCKS4 ({px}): Dewiar его не умеет и ходит через этот адрес как через SOCKS5 (программы VPN — "
+SOCKS4_HINT = ("Прокси компьютера — SOCKS4 ({px}): YaPro Katya_3 Осмысление его не умеет и ходит через этот адрес как через SOCKS5 (программы VPN — "
                "v2rayN, Clash, Nekoray — обычно понимают оба). Если связи нет — в программе VPN включите SOCKS5 или HTTP-прокси "
                "или впишите прокси здесь: socks5://адрес:порт или http://адрес:порт.")
 
 
 def _socks4_fix(env):
-    """Сбой 04.11 (8 раз, 4 компьютера): «dewiar.sync: ValueError: Unknown scheme for proxy URL socks4://127.0.0.1:10808».
+    """Сбой 04.11 (8 раз, 4 компьютера): «katya3.sync: ValueError: Unknown scheme for proxy URL socks4://127.0.0.1:10808».
     Windows отдаёт прокси «socks=адрес:порт» (v2rayN, Clash) как socks4:// — httpx такого не знает и не создавал ни одного
     соединения: синхронизация, облако, обновления падали. Берём тот же адрес как SOCKS5 и запоминаем — «Сеть» скажет."""
     out = {}
@@ -378,13 +378,13 @@ def host_of(url):
         return ""
 
 
-# «Где сейчас Лира» (core/where.py, владелец 03.12): сайт переехал на другой домен — подписанный файл в открытом репозитории
-# называет новый; все запросы к dewiar.pro и его поддоменам идут туда (тот же путь, те же прокси). "" — живём на dewiar.pro
+# «Где сейчас Катя» (core/where.py, владелец 03.12): сайт переехал на другой домен — подписанный файл в открытом репозитории
+# называет новый; все запросы к katya3.local и его поддоменам идут туда (тот же путь, те же прокси). "" — живём на katya3.local
 _moved = {"host": ""}
 
 
 def set_moved(host=""):
-    """Новый адрес сайта из проверенного where.txt ("" или dewiar.pro — переезда нет)."""
+    """Новый адрес сайта из проверенного where.txt ("" или katya3.local — переезда нет)."""
     h = (host or "").lower().strip(".")
     _moved["host"] = "" if not h or h in BASE_HOSTS else h
 
@@ -394,8 +394,8 @@ def moved():
 
 
 def moved_url(url):
-    """https://dewiar.pro/… и https://x.dewiar.pro/… -> тот же путь на новом адресе (без переезда — как было).
-    Для мест мимо httpx: «Канал Лиры» (wss://), urllib."""
+    """https://katya3.local/… и https://x.katya3.local/… -> тот же путь на новом адресе (без переезда — как было).
+    Для мест мимо httpx: «Канал Кати» (wss://), urllib."""
     new = _moved["host"]
     if not new or not url:
         return url
@@ -412,7 +412,7 @@ def moved_url(url):
 
 
 class _Moved(httpx.BaseTransport):
-    """Запрос к dewiar.pro -> на новый адрес сайта (заголовок Host — новый), дальше — как к новому адресу."""
+    """Запрос к katya3.local -> на новый адрес сайта (заголовок Host — новый), дальше — как к новому адресу."""
 
     def __init__(self, inner):
         self.inner = inner
@@ -427,7 +427,7 @@ class _Moved(httpx.BaseTransport):
 
 
 def _hosts(extra):
-    """dewiar.pro + дополнительные адреса (ссылки или имена) -> кортеж имён. Свой компьютер через прокси не пускаем."""
+    """katya3.local + дополнительные адреса (ссылки или имена) -> кортеж имён. Свой компьютер через прокси не пускаем."""
     hosts = list(BASE_HOSTS) + ([_moved["host"]] if _moved["host"] else [])
     for h in extra or ():
         h = host_of(h) if "/" in (h or "") or ":" in (h or "") else (h or "").lower().strip(".")
@@ -437,7 +437,7 @@ def _hosts(extra):
 
 
 def configure(proxy="", extra_hosts=()):
-    """Прокси для серверов Dewiar ("" — напрямую) и дополнительные адреса (свой сайт, свой сервер облака).
+    """Прокси для серверов YaPro Katya_3 Осмысление ("" — напрямую) и дополнительные адреса (свой сайт, свой сервер облака).
     Отменяет bind(): дальше действуют эти постоянные значения."""
     _state.update(proxy=proxy or "", hosts=_hosts(extra_hosts), provider=None)
 
@@ -455,7 +455,7 @@ def _conf():
         try:
             r = f()
             px, extra = r[0], r[1]
-            _state["px_dewiar"] = bool(len(r) > 3 and r[3])
+            _state["px_katya3"] = bool(len(r) > 3 and r[3])
             return px or "", _hosts(extra), (r[2] if len(r) > 2 else "") or ""
         except Exception:  # noqa: BLE001
             log.debug("net: настройки не прочитались", exc_info=True)
@@ -463,17 +463,17 @@ def _conf():
 
 
 def current():
-    """-> (прокси, адреса Dewiar). Если provider упал — последние значения из configure()."""
+    """-> (прокси, адреса YaPro Katya_3 Осмысление). Если provider упал — последние значения из configure()."""
     px, hosts, _ = _conf()
     return px, hosts
 
 
 def wake_reset():
-    """Компьютер проснулся (или сеть сменилась): что запомнили про пути к серверам Dewiar до сна — «напрямую не открывается»,
+    """Компьютер проснулся (или сеть сменилась): что запомнили про пути к серверам YaPro Katya_3 Осмысление до сна — «напрямую не открывается»,
     «прокси подвёл» — уже неправда; заново, с прямого пути (13.11)."""
     _direct_ok.clear()
     _reserve_bad.clear()
-    # 15.11 (владелец, Ubuntu после сна: «Connection refused» на https://dewiar.pro, а в браузере открывается): «дома —
+    # 15.11 (владелец, Ubuntu после сна: «Connection refused» на https://katya3.local, а в браузере открывается): «дома —
     # напрямую» проверили, когда сеть ещё не поднялась, и 3 минуты не пробовали; а по имени изнутри дома роутер часто не
     # пускает (нет «петли») — отсюда отказ. После сна — проверить домашний адрес заново, при первом же запросе
     for st in (_lan, _ssh):
@@ -481,8 +481,8 @@ def wake_reset():
 
 
 def reserve():
-    """Запасной путь к серверам Dewiar — прокси Dewiar, полученный заранее, пока сайт открывался; действует, только
-    когда свой прокси не задан и галочка «Использовать прокси Dewiar» не стоит (тогда и так всё через прокси)."""
+    """Запасной путь к серверам YaPro Katya_3 Осмысление — прокси YaPro Katya_3 Осмысление, полученный заранее, пока сайт открывался; действует, только
+    когда свой прокси не задан и галочка «Использовать прокси YaPro Katya_3 Осмысление» не стоит (тогда и так всё через прокси)."""
     px, _, rv = _conf()
     return "" if px else rv
 
@@ -530,8 +530,8 @@ class _Lazy(httpx.BaseTransport):
         return self.d.handle_request(request)
 
     def handle_request(self, request):
-        """Прокси не пускает к серверу Dewiar (403, обрыв TLS, молчит), а напрямую сервер доступен — идём напрямую и
-        помним это DIRECT_SEC: прокси нужен только там, где dewiar.pro заблокирован, а не чтобы ломать связь там, где нет.
+        """Прокси не пускает к серверу YaPro Katya_3 Осмысление (403, обрыв TLS, молчит), а напрямую сервер доступен — идём напрямую и
+        помним это DIRECT_SEC: прокси нужен только там, где katya3.local заблокирован, а не чтобы ломать связь там, где нет.
         strict — свой прокси профиля модели: только через него. Владелец 26.11 (судья стенда — Gemini через купленный прокси —
         «давал отказы»): прокси перегружен, запрос шёл напрямую, и 15 минут все запросы — мимо прокси, а напрямую Google
         отвечает «страна не поддерживается» (соединение-то есть). Сервер модели за таким прокси напрямую недоступен
@@ -603,7 +603,7 @@ class _Lazy(httpx.BaseTransport):
                     continue
                 if "407" in str(e):
                     # владелец 12.11, утренняя сводка: «Не получилось: 407 Proxy Authentication Required» дважды — логин
-                    # прокси Dewiar, полученный заранее, устарел; повтор с ним бесполезен — взять свежий и не повторять
+                    # прокси YaPro Katya_3 Осмысление, полученный заранее, устарел; повтор с ним бесполезен — взять свежий и не повторять
                     if on_proxy_auth:
                         try:
                             on_proxy_auth()
@@ -626,9 +626,9 @@ class _Lazy(httpx.BaseTransport):
 
 
 class _DirectFirst(httpx.BaseTransport):
-    """Запасной путь (27.10, отчёт №362: «облако Dewiar не ответило» весь вечер — провайдер не пускал к dewiar.pro, а
+    """Запасной путь (27.10, отчёт №362: «Legasy Brain 🧠 не ответило» весь вечер — провайдер не пускал к katya3.local, а
     прокси человек не включал). Сначала напрямую; не соединилось (нет ответа, отказ, имя не находится) — тот же запрос
-    через прокси Dewiar, полученный заранее, и RESERVE_SEC сразу через него. До сервера ничего не дошло — повтор безопасен."""
+    через прокси YaPro Katya_3 Осмысление, полученный заранее, и RESERVE_SEC сразу через него. До сервера ничего не дошло — повтор безопасен."""
 
     def __init__(self, proxy, verify, cert):
         self.lazy = _Lazy(proxy, verify, cert)
@@ -650,7 +650,7 @@ class _DirectFirst(httpx.BaseTransport):
                 raise e from None
             first = h not in _reserve_bad
             _reserve_bad[h] = time.time() + RESERVE_SEC
-            log.info("🌐 %s напрямую не открывается (%s) — запасной путь: прокси Dewiar", h, e or type(e).__name__)
+            log.info("🌐 %s напрямую не открывается (%s) — запасной путь: прокси YaPro Katya_3 Осмысление", h, e or type(e).__name__)
             if first and on_reserve:
                 try:
                     on_reserve(h)
@@ -704,7 +704,7 @@ class profile_proxy:
 
 
 def _patched_init(self, *a, **kw):
-    """Замена httpx.Client.__init__: адреса Dewiar (и их поддомены) — через прокси.
+    """Замена httpx.Client.__init__: адреса YaPro Katya_3 Осмысление (и их поддомены) — через прокси.
     mounts, переданные вызывающим явно, важнее наших."""
     off = getattr(_tl, "off", False)
     px, hosts, rv = _conf() if not off else ("", (), "")
@@ -721,7 +721,7 @@ def _patched_init(self, *a, **kw):
         inner = m.get(f"all://{lh}") or _Plain(kw.get("verify", True), kw.get("cert"), kw.get("trust_env", True))
         m[f"all://{lh}"] = _LanFirst(inner, kw.get("verify", True), kw.get("cert"))
     mh = _moved["host"] if not off else ""
-    if mh:                                            # сайт переехал: dewiar.pro -> новый адрес тем же путём, что и к нему
+    if mh:                                            # сайт переехал: katya3.local -> новый адрес тем же путём, что и к нему
         mv = _Moved(m.get(f"all://{mh}") or _Plain(kw.get("verify", True), kw.get("cert"), kw.get("trust_env", True)))
         for h in BASE_HOSTS:
             m[f"all://{h}"] = m[f"all://*.{h}"] = mv
@@ -742,7 +742,7 @@ def keylog_guard():
     """Отчёт 656 (0.87.2): у человека в системе задана SSLKEYLOGFILE (её ставят отладчики сети, некоторые VPN и
     антивирусы) с путём, куда писать нельзя (диск без буквы: …Volume{…}/virtual_file.log). Python открывает этот файл при
     каждом защищённом соединении — и вся сеть падала «Permission denied»: облако, синхронизация, «Близкие», модели.
-    Файл недоступен — переменную для Dewiar убираем (система и другие программы не затронуты). -> убрали ли."""
+    Файл недоступен — переменную для YaPro Katya_3 Осмысление убираем (система и другие программы не затронуты). -> убрали ли."""
     path = os.environ.get("SSLKEYLOGFILE")
     if not path:
         return False
@@ -752,7 +752,7 @@ def keylog_guard():
         return False
     except (OSError, ValueError) as e:
         os.environ.pop("SSLKEYLOGFILE", None)
-        log.warning("SSLKEYLOGFILE указывает на файл, куда нельзя писать (%s) — для Dewiar отключена, иначе не работала бы сеть",
+        log.warning("SSLKEYLOGFILE указывает на файл, куда нельзя писать (%s) — для YaPro Katya_3 Осмысление отключена, иначе не работала бы сеть",
                     type(e).__name__)
         return True
 
@@ -761,7 +761,7 @@ def certs_guard():
     """№908 (20.11, Mac): «Близкие», синхронизация и обновление падали каждые 6 с: FileNotFoundError из
     load_verify_locations — у человека в окружении SSL_CERT_FILE (или SSL_CERT_DIR) указывает на файл, которого нет
     (так бывает после удаления Homebrew, conda, старого Python), а httpx берёт сертификаты оттуда. Нет такого файла —
-    переменную для Dewiar убираем (сертификаты — из системы и встроенные). -> что убрали."""
+    переменную для YaPro Katya_3 Осмысление убираем (сертификаты — из системы и встроенные). -> что убрали."""
     gone = []
     for k in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
         v = os.environ.get(k)
@@ -769,7 +769,7 @@ def certs_guard():
             os.environ.pop(k, None)
             gone.append(k)
     if gone:
-        log.warning("%s указывает на несуществующий путь — для Dewiar отключено, иначе не работала бы сеть", ", ".join(gone))
+        log.warning("%s указывает на несуществующий путь — для YaPro Katya_3 Осмысление отключено, иначе не работала бы сеть", ", ".join(gone))
     return gone
 
 
@@ -816,7 +816,7 @@ def _probe_try(url, proxy, timeout):
     признаки блокировки (DNS не находит адрес, подменённый сертификат)."""
     _tl.off = True
     try:
-        kw = {"timeout": timeout, "follow_redirects": True, "headers": {"User-Agent": "Dewiar net check", "Cache-Control": "no-cache"}}
+        kw = {"timeout": timeout, "follow_redirects": True, "headers": {"User-Agent": "YaPro Katya_3 Осмысление net check", "Cache-Control": "no-cache"}}
         if proxy:
             kw["mounts"] = {"all://": httpx.HTTPTransport(proxy=proxy)}
         else:
@@ -843,7 +843,7 @@ def _probe_try(url, proxy, timeout):
     except httpx.TimeoutException:
         return False, "нет ответа (время вышло)"
     except ImportError:
-        return False, "для SOCKS-прокси не хватает модуля socksio — переустановите Dewiar"
+        return False, "для SOCKS-прокси не хватает модуля socksio — переустановите YaPro Katya_3 Осмысление"
     except Exception as e:  # noqa: BLE001
         return False, str(e)[:160]
     finally:
@@ -851,7 +851,7 @@ def _probe_try(url, proxy, timeout):
 
 
 def check(url, proxy="", timeout=8.0):
-    """Проверка связи с сервером Dewiar: напрямую и (если задан) через прокси.
+    """Проверка связи с сервером YaPro Katya_3 Осмысление: напрямую и (если задан) через прокси.
     -> {"direct": [ок, текст], "proxy": [ок, текст] | None, "advice": текст}"""
     d = _probe_once(url, "", timeout)
     p = _probe_once(url, proxy, timeout) if proxy else None
@@ -859,7 +859,7 @@ def check(url, proxy="", timeout=8.0):
     if d[0] and (p is None or p[0]):
         advice = f"{host} открывается напрямую" + (" и через прокси." if p else ".")
     elif p and p[0]:
-        advice = f"Напрямую {host} недоступен ({d[1]}), через прокси — работает. Dewiar ходит к нему через прокси."
+        advice = f"Напрямую {host} недоступен ({d[1]}), через прокси — работает. YaPro Katya_3 Осмысление ходит к нему через прокси."
     elif p:
         advice = f"Не открывается ни напрямую ({d[1]}), ни через прокси ({p[1]}). Проверьте адрес и порт прокси или включите VPN."
     else:
@@ -869,15 +869,15 @@ def check(url, proxy="", timeout=8.0):
 
 
 def blocked_hint():
-    """Добавка к сообщению «нет связи с сервером Dewiar»: что делать, если сайт блокирует провайдер."""
+    """Добавка к сообщению «нет связи с сервером YaPro Katya_3 Осмысление»: что делать, если сайт блокирует провайдер."""
     px, _ = current()
-    if px and _state.get("px_dewiar"):
-        # прокси, выданный Dewiar (28.10, снимок владельца: в «Рефералах» был виден его адрес с логином) — без адреса
-        return " Сейчас Dewiar ходит туда через прокси Dewiar — попробуйте ещё раз через минуту; не выйдет — выключите «Использовать прокси Dewiar» (студия → «Dewiar.pro» → «Компьютер, сеть…» → «Сеть»)."
+    if px and _state.get("px_katya3"):
+        # прокси, выданный YaPro Katya_3 Осмысление (28.10, снимок владельца: в «Рефералах» был виден его адрес с логином) — без адреса
+        return " Сейчас YaPro Katya_3 Осмысление ходит туда через прокси YaPro Katya_3 Осмысление — попробуйте ещё раз через минуту; не выйдет — выключите «Использовать прокси YaPro Katya_3 Осмысление» (студия → «YaPro Katya_3 Осмысление.pro» → «Компьютер, сеть…» → «Сеть»)."
     if px:
         where = host_of(px) + (f":{urlparse(px).port}" if urlparse(px).port else "")   # свой прокси — только адрес и порт, без логина
-        return f" Сейчас Dewiar ходит туда через ваш прокси {where} — проверьте, что он работает (студия → «Dewiar.pro» → «Компьютер, сеть…» → «Сеть»)."
-    return " Если dewiar.pro у вас блокирует провайдер — укажите прокси: студия → «Dewiar.pro» → «Компьютер, сеть…» → «Сеть»."
+        return f" Сейчас YaPro Katya_3 Осмысление ходит туда через ваш прокси {where} — проверьте, что он работает (студия → «YaPro Katya_3 Осмысление.pro» → «Компьютер, сеть…» → «Сеть»)."
+    return " Если katya3.local у вас блокирует провайдер — укажите прокси: студия → «YaPro Katya_3 Осмысление.pro» → «Компьютер, сеть…» → «Сеть»."
 
 
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "0.0.0.0", "::1")

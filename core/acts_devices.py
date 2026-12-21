@@ -6,7 +6,7 @@ from engine_base import *  # noqa: F401,F403 — общие импорты и п
 class DevicesMixin:
     def credentials(self):
         """Чем входить в облако. -> (токен, ключ_для_связки, базовый адрес cloud.php).
-        Токен — вход в аккаунт dewiar.pro, иначе ключ Dewiar. Если есть и то и другое, ключ отдаётся вторым, чтобы
+        Токен — вход в аккаунт katya3.local, иначе ключ YaPro Katya_3 Осмысление. Если есть и то и другое, ключ отдаётся вторым, чтобы
         сервер связал его с аккаунтом. Адрес — из настроек, иначе из данных аккаунта (services.cloud)."""
         from cloud import base_of
         acc = self.account.token() if self.account.logged_in() else ""
@@ -14,19 +14,19 @@ class DevicesMixin:
         url = self.s.get("cloud", "url") or ""
         if not url and acc:
             svc = (self.account.data.get("services") or {}).get("cloud") or "/dwrapp/cloud.php"
-            url = svc if svc.startswith("http") else (self.account.data.get("server") or "https://dewiar.pro").rstrip("/") + "/" + svc.lstrip("/")
+            url = svc if svc.startswith("http") else (self.account.data.get("server") or "https://katya3.local").rstrip("/") + "/" + svc.lstrip("/")
         token = acc or key
         return token, (key if acc else ""), base_of(url)
 
-    def _dewiar_web(self, kind, value):
+    def _katya3_web(self, kind, value):
         """Поиск (kind="search"), картинки (kind="images") или текст страницы (kind="fetch") через cloud.php — когда провайдер режет поисковик или сайт.
-        Нужен вход в аккаунт dewiar.pro или ключ Dewiar, иначе RuntimeError. -> список результатов / текст."""
+        Нужен вход в аккаунт katya3.local или ключ YaPro Katya_3 Осмысление, иначе RuntimeError. -> список результатов / текст."""
         import httpx
         if self.s.get("net", "web_via") is False:      # человек выключил запасной путь (письмо 19.10: рабочие данные — только напрямую)
-            raise RuntimeError("запасной путь через сервер Dewiar выключен в настройках")
+            raise RuntimeError("запасной путь через сервер YaPro Katya_3 Осмысление выключен в настройках")
         token, _, url = self.credentials()
         if not token:
-            raise RuntimeError("нет входа в аккаунт dewiar.pro и ключа Dewiar")
+            raise RuntimeError("нет входа в аккаунт katya3.local и ключа YaPro Katya_3 Осмысление")
         p = {"p": "/" + kind, "q": value} if kind in ("search", "images") else {"p": "/fetch", "url": value}
         r = httpx.get(url, params=p, headers={"Authorization": "Bearer " + token}, timeout=40)
         try:
@@ -410,7 +410,7 @@ class DevicesMixin:
         return out
 
     def _talers_for_tokens(self, tokens):
-        """Примерная цена задачи в талерах облака Dewiar (HARNESS 7: «план, срок, цена — начинаю?»): токены задачи — в
+        """Примерная цена задачи в талерах облака YaPro Katya_3 Осмысление (HARNESS 7: «план, срок, цена — начинаю?»): токены задачи — в
         основном вход (большая часть — из кэша), цены — те же, что у «Подкастов». Своя модель или цен нет — 0."""
         pc = getattr(self, "podcasts", None)
         if pc is None:
@@ -436,7 +436,7 @@ class DevicesMixin:
         if not c["on"] and if_off not in ("wait", "cloud"):
             ago = int((time.time() - c["seen"]) // 3600) if c["seen"] else 0
             return (f"Компьютер «{c['name']}» сейчас не на связи" + (f" (был {ago} ч назад)" if ago else "") + ". Спроси коротко: сделать, когда он "
-                    "включится, или сейчас в облаке Dewiar? Ответ — снова start_task с тем же on и if_off: wait (когда включится) или cloud.")
+                    "включится, или сейчас в облаке YaPro Katya_3 Осмысление? Ответ — снова start_task с тем же on и if_off: wait (когда включится) или cloud.")
         data = {"title": (title or goal[:50])[:80], "goal": goal[:4000]}
         if if_off == "cloud" and not c["on"]:
             data["cloud"] = True
@@ -447,7 +447,7 @@ class DevicesMixin:
         except SyncError as e:
             raise ValueError(str(e)) from e
         if data.get("cloud"):
-            return f"Задача «{data['title']}» ушла в облако Dewiar — «{c['name']}» не на связи. Результат появится в «Задачах». Скажи коротко, что взялась."
+            return f"Задача «{data['title']}» ушла в Legasy Brain 🧠 — «{c['name']}» не на связи. Результат появится в «Задачах». Скажи коротко, что взялась."
         return (f"Задача «{data['title']}» передана компьютеру «{c['name']}»" + (" — он возьмётся, как только включится." if not c["on"] else " — он уже берётся.")
                 + " Ход и результат — на нём, в «Задачах». Результата ЕЩЁ НЕТ — скажи одной фразой, что передала.")
 
@@ -502,20 +502,20 @@ class DevicesMixin:
         return {"me": me, "devices": devs, "sync": st, "home": self.home_public() if hasattr(self, "home_public") else None, "mode": "account" if self.account.logged_in() else ("key" if tok else ""),
                 "login": (self.account.data.get("login") or "") if self.account.logged_in() else "", "can_pair": bool(tok), "error": err}
 
-    # ---------- «Рядом — ещё одна Лира» (1.0.36; near.php) ----------
+    # ---------- «Рядом — ещё одна Катя» (1.0.36; near.php) ----------
 
     def _near_post(self, path, body):
         import httpx
         tok, link, url = self.credentials()
         if not tok:
-            raise ValueError("здесь нет входа в Dewiar")
+            raise ValueError("здесь нет входа в YaPro Katya_3 Осмысление")
         h = {"Authorization": "Bearer " + tok}
         if link and link != tok:
             h["X-Sync-Link"] = link
         try:
             r = httpx.post(url, params={"p": path}, json=dict(body, device=self.sync.state.get("device", "")), headers=h, timeout=20)
         except httpx.HTTPError as e:
-            raise ValueError("сайт Dewiar не ответил — попробуйте через минуту") from e
+            raise ValueError("сайт YaPro Katya_3 Осмысление не ответил — попробуйте через минуту") from e
         try:
             d = r.json()
         except ValueError:
@@ -525,17 +525,17 @@ class DevicesMixin:
         return d
 
     def near_ask(self, to):
-        """Предложить устройству из той же сети стать одной Лирой: на нём появится вопрос, ответят там."""
+        """Предложить устройству из той же сети стать одной Катей: на нём появится вопрос, ответят там."""
         self._near_post("/sync/near/ask", {"to": to})
         n = next((x for x in self.sync.status.get("near") or [] if x.get("id") == to), {})
         for x in self.sync.status.get("near") or []:
             if x.get("id") == to:
                 x["asked"] = int(time.time())
-        log.info("🔗 Предложила «%s» стать одной Лирой", n.get("name") or to)
+        log.info("🔗 Предложила «%s» стать одной Катей", n.get("name") or to)
         return dict(self.devices_public(fresh=False), asked=n.get("name") or "")
 
     def near_answer(self, ask_id, yes):
-        """Ответ на «давай станем одной Лирой». Да — данные этого устройства и того сливаются на сервере (ключи и балансы —
+        """Ответ на «давай станем одной Катей». Да — данные этого устройства и того сливаются на сервере (ключи и балансы —
         у каждого свои), и синхронизация сразу забирает всё общее с начала."""
         d = self._near_post("/sync/near/answer", {"id": ask_id, "yes": bool(yes)})
         ask = next((x for x in self.sync.status.get("asks") or [] if x.get("id") == ask_id), {})
@@ -545,22 +545,22 @@ class DevicesMixin:
             if d.get("sid"):
                 self.sync.state["sid"] = d["sid"]
             self.sync.soon.set()
-            log.info("🔗 Одна Лира с «%s» — забираю общее", ask.get("from") or "другим устройством")
+            log.info("🔗 Одна Катя с «%s» — забираю общее", ask.get("from") or "другим устройством")
         return dict(self.devices_public(fresh=False), linked=bool(d.get("linked")), with_name=ask.get("from") or "")
 
     def near_asked(self, asks):
-        """Синхронизация принесла новое «давай станем одной Лирой» — сказать человеку (раз на просьбу)."""
+        """Синхронизация принесла новое «давай станем одной Катей» — сказать человеку (раз на просьбу)."""
         for a in asks[:2]:
             name = a.get("from") or "другое устройство"
             try:
-                self.chat.notify(f"🔗 «{name}» в этой же сети предлагает стать одной Лирой. Если это ваше устройство — ответьте "
+                self.chat.notify(f"🔗 «{name}» в этой же сети предлагает стать одной Катей. Если это ваше устройство — ответьте "
                                  f"в студии, «Устройства»: память, заметки, дела и напоминания станут общими.")
             except Exception:  # noqa: BLE001
-                log.info("🔗 «%s» предлагает стать одной Лирой", name)
+                log.info("🔗 «%s» предлагает стать одной Катей", name)
             self.emit("devices_near", asks=asks)
 
     def last_act(self):
-        """Когда человек последний раз говорил с Лирой здесь (сам, не через Telegram) — секунды эпохи или 0."""
+        """Когда человек последний раз говорил с Катей здесь (сам, не через Telegram) — секунды эпохи или 0."""
         return int(getattr(self, "local_act", 0) or 0)
 
     def others_act(self):
@@ -580,7 +580,7 @@ class DevicesMixin:
         st["available"] = bool(tok)
         st["on"] = self.s.get("sync", "enabled") is not False
         st["e2e"] = self.sync.e2e_status()
-        st["via"] = "аккаунту dewiar.pro" if self.account.logged_in() else ("ключу Dewiar …" + (self.s.get("cloud", "key") or "")[-4:] if tok else "")
+        st["via"] = "аккаунту katya3.local" if self.account.logged_in() else ("ключу YaPro Katya_3 Осмысление …" + (self.s.get("cloud", "key") or "")[-4:] if tok else "")
         hid = self.s.get("sync", "near_hide") or {}
         st["near"] = [x for x in st.get("near") or [] if x.get("id") not in hid]
         return st

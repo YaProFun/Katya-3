@@ -6,9 +6,9 @@
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -49,7 +49,7 @@ def run(phrase, items=None):
 # класс фраз: тот же перенос разными словами
 for ph in (f"Там я оставлял напоминание про столик на {ds(A)}, нужно перенести на {ds(T)}",
            f"нужно перенести столик на {ds(T)}",
-           f"Лира, давай перенесём напоминание про столик на {ds(T)}",
+           f"Катя, давай перенесём напоминание про столик на {ds(T)}",
            f"столик надо перенести на {ds(T)}, пожалуйста",
            f"Напоминание на {ds(A)} перенеси на {ds(T)}",
            f"можешь передвинуть напоминание про столик на {ds(T)}?",

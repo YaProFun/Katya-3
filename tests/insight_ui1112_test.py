@@ -3,7 +3,7 @@
 
 import json, os, random, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -138,7 +138,7 @@ ok("Поле сигналов" in ru["pulse"] and "Signal field" in en["pulse"] 
 ok("Радар · бриф дня" in ru["home"] and "Разблокировка GPU" in ru["home"] and "⚡ 9,4" in ru["home"], f"«Главная»: бриф дня и сильный сигнал: {ru['home']!r}")
 ok("Radar · daily brief" in en["home"] and "⚡ 9.4" in en["home"], f"Home in English: {en['home']!r}")
 ok("Главное за неделю" in ru["ans"] and ru["refs"] == 2 and ru["ans"].count("Материал") + ru["ans"].count("Утечка") >= 2 and not ru["askbar"],
-   f"«Спросите Лиру о теме»: готовый вопрос — ответ здесь же, ссылки на материалы; старой строки внизу нет: {ru['ans'][:120]!r}")
+   f"«Спросите Катю о теме»: готовый вопрос — ответ здесь же, ссылки на материалы; старой строки внизу нет: {ru['ans'][:120]!r}")
 ok("Continue in chat" in en["ans"], "ответ и по-английски — с переходом в чат")
 e = run("ru", EMPTY)
 ok(not e["home"], "источников нет — карточки Радара на «Главной» нет")

@@ -4,8 +4,8 @@
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT, LLM = 8793, 8123
@@ -19,8 +19,8 @@ def ok(c, m):
 sil = tmp / "sil.wav"
 subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "40", "-sample_fmt", "s16", str(sil)])
 # sounddevice без звуковой карты (контейнер): RawOutputStream падает так же, как на Windows без устройства
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_AUDIO_BACKEND="sounddevice", PULSE_SERVER="unix:/nonexistent")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_AUDIO_BACKEND="sounddevice", PULSE_SERVER="unix:/nonexistent")
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM), "Первая фраза ответа. Вторая фраза ответа. Третья фраза ответа."])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(sil)], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 events = []
@@ -60,5 +60,5 @@ ok(any("Звук не выводится" in n for n in notes), f"в видже�
 ok(log.count("Вывод звука не открылся") == 1, f"в журнале — одна понятная запись (а не «синтез не удался» на каждую фразу): {log.count('Вывод звука не открылся')}")
 ok("не удался" not in log or "Синтез" not in log.split("Вывод звука")[1][:2000] if "Вывод звука" in log else False, "голоса не перебирались зря")
 if fails or os.environ.get("SHOWLOG"):
-    print("\n".join(l for l in log.splitlines() if "dewiar" in l)[-4000:])
+    print("\n".join(l for l in log.splitlines() if "katya3" in l)[-4000:])
 sys.exit(1 if fails else 0)

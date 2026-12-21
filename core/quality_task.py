@@ -508,13 +508,13 @@ def html_check(pages, width=375, roots=None):
     Сеть страницам не даётся (рецензия 0.84): запросы не к file:/data: обрываются — без обращений к локальной сети и
     без зависаний на шрифтах. -> {путь: {"errors": [...], "soft": bool, "unchecked": "", "overflow": bool, "text": "…"}}
     или None — браузера нет. soft — ошибки могли быть из-за внешних ресурсов (шрифт, CDN): замечание, а не брак.
-    unchecked — страница не загрузилась вовремя: «не проверено». DEWIAR_TASK_BROWSER=0 — не запускать.
+    unchecked — страница не загрузилась вовремя: «не проверено». KATYA3_TASK_BROWSER=0 — не запускать.
     Файлы (file:) странице — только из папок roots (папка задачи, рабочая копия; по умолчанию — папка самой страницы),
     после всех ссылок: рецензия выпуска 5 — <script src="file:///home/u/.env"> давал ошибку «SECRET is not defined»,
     и она уходила модели. Ошибки — одной строкой, не длиннее 200 знаков."""
     import os
     from urllib.parse import unquote, urlparse
-    if os.environ.get("DEWIAR_TASK_BROWSER", "1") == "0" or not pages:
+    if os.environ.get("KATYA3_TASK_BROWSER", "1") == "0" or not pages:
         return None
     try:
         from playwright.sync_api import sync_playwright

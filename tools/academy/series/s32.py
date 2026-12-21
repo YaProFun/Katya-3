@@ -1,17 +1,17 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS, mess, MESS_JS, qr
-TITLE = "Урок 32 · Лира в салоне"
-IDEA = ("Второй набор для бизнеса (владелец 30.11: «в какие ещё виды бизнесов внедрять Лиру уже сегодня»; «по каждому — урок, "
+TITLE = "Урок 32 · Катя в салоне"
+IDEA = ("Второй набор для бизнеса (владелец 30.11: «в какие ещё виды бизнесов внедрять Катю уже сегодня»; «по каждому — урок, "
         "чтобы было просто и понятно»): ссылка и QR — клиент сам выбирает услугу, мастера и свободное время; двое на одно окно не "
         "попадут; мастеру — запись в Telegram с «Подтвердить»; клиенту — напоминание за 2 часа и «Отменить»; расписание по "
         "мастерам; закрыть время голосом. Настройка — пять шагов в «Компании» → «Наборы для бизнеса».")
-H1 = "Лира в салоне"
+H1 = "Катя в салоне"
 TAG = "Запись к мастеру: клиенты записываются сами — круглые сутки"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.5 15l2 2 3.5-4"/></svg>')
 SCENES = ["title", "problem", "setup", "masters", "link", "client", "master", "remind", "sched", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "sched": TWO}
 
 V = "Лаванда"
@@ -214,9 +214,9 @@ HTML = PROBLEM + """
       </div></div>
     <div id="post" class="card"><div><div class="v">""" + V + """</div><h4>Записаться онлайн</h4><ul><li>свободное время всех мастеров</li><li>запись за минуту — без звонка</li><li>напоминание в Telegram</li></ul></div>
       <div class="q">""" + qr(25, 8, 32) + """</div></div>
-    <div class="toast" id="lnk"><i>🔗</i><div><small>ОДНА ССЫЛКА — ДЛЯ ВСЕХ</small><b>dewiar.pro/book?id=lavanda</b></div></div>
+    <div class="toast" id="lnk"><i>🔗</i><div><small>ОДНА ССЫЛКА — ДЛЯ ВСЕХ</small><b>katya3.local/book?id=lavanda</b></div></div>
     <div id="ig" class="card"><div class="hd"><i>Л</i><div><b>lavanda.studio</b><small>Салон красоты · у метро</small></div></div>
-      <p>Стрижки, окрашивание, маникюр ✂️<br>Запись онлайн 24/7 👇<br><a>dewiar.pro/book?id=lavanda</a></p><div class="ib"><span class="on">Записаться</span><span>Сообщение</span></div></div>
+      <p>Стрижки, окрашивание, маникюр ✂️<br>Запись онлайн 24/7 👇<br><a>katya3.local/book?id=lavanda</a></p><div class="ib"><span class="on">Записаться</span><span>Сообщение</span></div></div>
     <div class="toast" id="mir"><i>🪞</i><div><small>НА СТОЙКУ И ЗЕРКАЛА · A4</small><b>Плакат и четыре карточки с QR</b></div></div>
     <div class="card" id="chk2"><h3>Двое на одно окно не попадут</h3><small>время проверяется в момент записи</small>
       <div class="row"><i>✅</i>Суббота 15:00 · Анна — Ольга<em class="ok">записана</em></div>
@@ -226,12 +226,12 @@ HTML = PROBLEM + """
     <div class="card" id="slt"><small>Что видят другие клиенты</small><div class="sl2"><span>14:00</span><span id="f15">15:00</span><span>16:00</span><span>17:30</span></div></div>
     <div class="toast" id="bl"><i>🚧</i><div><small>ОЛЕГ · ЗАВТРА · ГОЛОСОМ</small><b>12:00–14:00 — закрыто</b></div></div>
     <div class="toast" id="td"><i>⏳</i><div><small>ЕЩЁ НЕ ПОДТВЕРЖДЕНЫ</small><b>Марина 15:00 · Денис 16:30</b></div></div>
-    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Лира в салоне</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Запись к мастеру»</small></div>
+    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Катя в салоне</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Запись к мастеру»</small></div>
       <div class="ring lg" id="hR"><b id="hN">0<small>из 5</small></b></div></div>
       <div class="chk" id="chk">""" + "".join(f'<span><i>✓</i>{t}</span>' for t in STEPS) + """</div>
       <div class="row"><i>📱</i>Клиент: услуга, мастер, свободное время<em>по ссылке или QR</em></div>
       <div class="row"><i>✂️</i>Мастер: запись в Telegram, «Подтвердить»<em>клиент сразу узнаёт</em></div>
-      <div class="row"><i>☁️</i>Работает на сервере Dewiar<em class="ok">компьютер можно выключить</em></div></div>
+      <div class="row"><i>☁️</i>Работает на сервере YaPro Katya_3 Осмысление<em class="ok">компьютер можно выключить</em></div></div>
   </div>
   <div class="layer" id="Cp"><div class="phone cp"><div class="scr">
     <span class="bd">📅 Онлайн-запись</span><h4>""" + V + """</h4><div class="ab">ул. Садовая, 12 · 10:00–20:00</div>

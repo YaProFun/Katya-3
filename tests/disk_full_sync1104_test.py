@@ -1,13 +1,13 @@
-"""Сбой пакета 04.11 (компьютер 0.81.2): «dewiar.sync: Синхронизация — OSError: [Errno 28] No space left on device».
+"""Сбой пакета 04.11 (компьютер 0.81.2): «katya3.sync: Синхронизация — OSError: [Errno 28] No space left on device».
 Диск заполнен — это не ошибка программы: раньше запись шла в «частые сбои» и автоотчётом разработчику, а в студии в карточке
 синхронизации висело «[Errno 28] No space left on device». Теперь любая ошибка «нет места» в журнале ядра — без отчёта,
 человеку честно «Диск заполнен… освободите хотя бы 1 ГБ» (раз в 10 минут), в карточке — «на диске нет места — синхронизация
 ждёт». Ничего не падает: обмен просто повторится, когда место появится."""
 import errno, logging, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -43,7 +43,7 @@ class Eng:
 
 e = Eng()
 h = EA.AnswerMixin._install_report_hook(e)
-lg = logging.getLogger("dewiar.sync")
+lg = logging.getLogger("katya3.sync")
 try:
     try:
         raise OSError(errno.ENOSPC, "No space left on device")
@@ -56,7 +56,7 @@ try:
     ok(not e.reports and not e.problems, "диск заполнен — не «сбой программы»: ни автоотчёта, ни строки в пульсе")
     ok(len(e.notes) == 1 and "Диск заполнен" in e.notes[0] and "1 ГБ" in e.notes[0], f"человеку — честно и один раз: {e.notes[:1]}")
     ok(e.pushes == ["На диске нет места"], "и уведомлением")
-    logging.getLogger("dewiar.notes").error("Заметка не сохранилась: [Errno 28] No space left on device")
+    logging.getLogger("katya3.notes").error("Заметка не сохранилась: [Errno 28] No space left on device")
     ok(not e.reports and len(e.notes) == 1, "то же из другого места — без отчёта и без повтора в те же 10 минут")
     try:
         raise ValueError("настоящая ошибка")

@@ -6,7 +6,7 @@
 import os, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
 os.environ.update(TTS_FAKE="1", TTS_DATA=str(tmp / "data"), TTS_MAX_MODELS="2", TTS_PRELOAD="none")
 sys.path.insert(0, str(ROOT / "server/voices"))

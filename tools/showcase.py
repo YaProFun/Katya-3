@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Витрина Лиры (1.1.95, владелец 16.12: «обновить, где рассказывается о Лире… прикрепив новые изображения красивые: какая
-Лира красивая сейчас в разных образах, как работает в виде диктофона и других функций, которые ещё не были показаны»).
+"""Витрина Кати (1.1.95, владелец 16.12: «обновить, где рассказывается о Кате… прикрепив новые изображения красивые: какая
+Катя красивая сейчас в разных образах, как работает в виде диктофона и других функций, которые ещё не были показаны»).
 Картинки для README на GitHub и страницы «Скачать» — из НАСТОЯЩЕГО интерфейса (телефон — android/assets/www, студия —
 ui/settings.html) на подменённом мосте и ядре, плюс сцены в общем стиле tools/readme_images.py:
 
     python3 tools/showcase.py [папка, по умолчанию docs/img] [только: looks,recorder,studio,cloud,consult]
 
-looks.webp — Лира и Патрик в своих образах; recorder.webp — диктофон на телефоне: запись с кольцом волны и выжимка;
-dictophone.webp — «Диктофон» в студии с выжимкой; cloud.webp — «Облако Лиры»; consult.webp — «Консультант по ссылке».
+looks.webp — Катя и Катерина в своих образах; recorder.webp — диктофон на телефоне: запись с кольцом волны и выжимка;
+dictophone.webp — «Диктофон» в студии с выжимкой; cloud.webp — «Облако Кати»; consult.webp — «Консультант по ссылке».
 Сеть не нужна. Ширина — 880 точек в двойной чёткости, как у остальных картинок README.
 """
 import json
@@ -56,18 +56,18 @@ def scene(tmp, name, body, css="", wait=1500, js=""):
     save(png, name)
 
 
-# ---------- Лира в образах ----------
+# ---------- Катя в образах ----------
 def looks(tmp):
     def cell(pid, look):
         f = f"av/{pid}-{look['id']}.webp" if look["id"] else f"av/{pid}.webp"
         return f'<figure><img src="{f}" alt=""><figcaption>{look["name"]}</figcaption></figure>'
-    lira = [{"id": "", "name": "Лира"}] + [x for x in P.LOOKS["lira"] if (ROOT / f"data/avatars/lira-{x['id']}.webp").exists()]
-    pat = [{"id": "", "name": "Патрик"}] + [x for x in P.LOOKS["patrik"] if (ROOT / f"data/avatars/patrik-{x['id']}.webp").exists()]
-    body = f"""<div class="lk-h"><h2>Одна Лира — много образов</h2><p>То же лицо, голос и характер — другая причёска, наряд и настроение.
-      «Сама — по времени»: вечером Лира переодевается в домашнее. Образ меняется кнопкой или словами «смени образ».</p></div>
-      <div class="lk-g">{''.join(cell('lira', x) for x in lira)}</div>
-      <div class="lk-h2"><b>Патрик</b><span>деловой собеседник — тоже в образах</span></div>
-      <div class="lk-g lk-p">{''.join(cell('patrik', x) for x in pat)}</div>"""
+    katya = [{"id": "", "name": "Катя"}] + [x for x in P.LOOKS["katya"] if (ROOT / f"data/avatars/katya-{x['id']}.webp").exists()]
+    pat = [{"id": "", "name": "Катерина"}] + [x for x in P.LOOKS["katerina"] if (ROOT / f"data/avatars/katerina-{x['id']}.webp").exists()]
+    body = f"""<div class="lk-h"><h2>Одна Катя — много образов</h2><p>То же лицо, голос и характер — другая причёска, наряд и настроение.
+      «Сама — по времени»: вечером Катя переодевается в домашнее. Образ меняется кнопкой или словами «смени образ».</p></div>
+      <div class="lk-g">{''.join(cell('katya', x) for x in katya)}</div>
+      <div class="lk-h2"><b>Катерина</b><span>деловой собеседник — тоже в образах</span></div>
+      <div class="lk-g lk-p">{''.join(cell('katerina', x) for x in pat)}</div>"""
     css = """
 .scene { padding: 34px 34px 30px; }
 .lk-h h2 { font-size: 26px; margin-bottom: 8px; }
@@ -114,8 +114,8 @@ def phone_www(tmp):
     shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
     (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                     capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-    (www / "radio.js").write_text("window.DEWIAR_RADIO = [];", encoding="utf-8")
-    (www / "briefspec.js").write_text("window.DEWIAR_BRIEF = " + json.dumps(json.loads((ROOT / "data/recbrief.json").read_text(encoding="utf-8")),
+    (www / "radio.js").write_text("window.KATYA3_RADIO = [];", encoding="utf-8")
+    (www / "briefspec.js").write_text("window.KATYA3_BRIEF = " + json.dumps(json.loads((ROOT / "data/recbrief.json").read_text(encoding="utf-8")),
                                       ensure_ascii=False) + ";", encoding="utf-8")
     return www
 
@@ -144,9 +144,9 @@ def recorder(tmp):
         pg.wait_for_timeout(1200)
         pg.screenshot(path=str(tmp / "ph-brief.png"))
         b.close()
-    body = """<div class="rc-h"><h2>Диктофон: запись — и сразу суть</h2><p>Скрепка → «Записать звук»: хоть час, хоть три. Вокруг Лиры — кольцо
+    body = """<div class="rc-h"><h2>Диктофон: запись — и сразу суть</h2><p>Скрепка → «Записать звук»: хоть час, хоть три. Вокруг Кати — кольцо
       волны голоса, на телефоне запись идёт и с погасшим экраном. «Стоп» — и одним нажатием расшифровка и выжимка: суть, о чём
-      договорились, задачи с ответственными и сроками. «В заметки» и «Напомнить о задачах». Записи — в «Облаке Лиры».</p></div>
+      договорились, задачи с ответственными и сроками. «В заметки» и «Напомнить о задачах». Записи — в «Облаке Кати».</p></div>
       <div class="rc-row"><figure><img src="ph-rec.png"><figcaption>Идёт запись</figcaption></figure>
       <figure><img src="ph-brief.png"><figcaption>Выжимка через минуту</figcaption></figure></div>"""
     css = """
@@ -163,11 +163,11 @@ def recorder(tmp):
 
 # ---------- студия: «Диктофон», «Консультант по ссылке» ----------
 def shots(tmp, test):
-    """Кадры проверки студии (DEWIAR_SHOTS): она сама ставит подменённое ядро и данные. -> папка кадров."""
+    """Кадры проверки студии (KATYA3_SHOTS): она сама ставит подменённое ядро и данные. -> папка кадров."""
     import os
     d = tmp / "shots"; d.mkdir(exist_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tests" / test)], capture_output=True, text=True,
-                       env=dict(os.environ, DEWIAR_SHOTS=str(d), DEWIAR_SYS_LANG="ru", PYTHONDONTWRITEBYTECODE="1"))
+                       env=dict(os.environ, KATYA3_SHOTS=str(d), KATYA3_SYS_LANG="ru", PYTHONDONTWRITEBYTECODE="1"))
     if r.returncode:
         print(f"{test}: {r.stdout[-600:]}{r.stderr[-300:]}")
     return d
@@ -178,7 +178,7 @@ def consult(tmp):
     shutil.copy(d / "consult-prev.png", tmp / "consult-prev.png")
     im = Image.open(d / "consult-live.png")                    # карточка — до «И в Telegram»: ссылка, QR-код, заявки, код для сайта
     im.crop((0, 0, im.width, round(im.height * .735))).save(tmp / "consult-live.png")
-    body = """<div class="cs-h"><h2>Консультант по ссылке</h2><p>Настроенную Лиру можно дать другим людям: ссылка — в соцсети и
+    body = """<div class="cs-h"><h2>Консультант по ссылке</h2><p>Настроенную Катю можно дать другим людям: ссылка — в соцсети и
       мессенджер, QR-код — на визитку и витрину. Она отвечает вашим клиентам своим характером и по вашим знаниям — цены, адрес,
       доставка, — даже когда компьютер выключен. Оставили контакт — заявка приходит вам. И кнопкой в углу вашего сайта.</p></div>
       <div class="cs-row"><figure class="cs-prev"><img src="consult-prev.png"><figcaption>Так видит человек по ссылке</figcaption></figure>
@@ -225,11 +225,11 @@ def main():
         dictophone(tmp)
     if want("consult"):
         consult(tmp)
-    site = ROOT / "server/dwrapp"                       # страница «Скачать» → «Что Лира умеет сейчас» (в открытой копии сайта нет)
+    site = ROOT / "server/dwrapp"                       # страница «Скачать» → «Что Катя умеет сейчас» (в открытой копии сайта нет)
     if site.is_dir():
         for k in ("looks", "recorder", "consult"):
             if (OUT / f"{k}.webp").exists():
-                shutil.copy(OUT / f"{k}.webp", site / f"dewiar_{k}.webp")
+                shutil.copy(OUT / f"{k}.webp", site / f"katya3_{k}.webp")
     return 0
 
 

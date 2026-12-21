@@ -3,7 +3,7 @@
 огоньки по связям. №1447 (Mac): «Запись экрана» включена, а проверка macOS «нет» — снимок всё равно делается (mac1104)."""
 import os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

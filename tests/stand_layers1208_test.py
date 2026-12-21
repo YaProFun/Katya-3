@@ -3,7 +3,7 @@
    а на диске «Downloads» — задача не запускалась. Имя известной папки → настоящий путь; папку, названную словом в цели, задача
    видит сама; «загрузки сайта» — не папка.
 2. Понимание просьбы не только в первом предложении (domains.head_of): «Ты с почтой работаешь? Напиши моему начальнику
-   письмо…» — почта не узнавалась, и Лира не видела, что почта не подключена («Да, с почтой работаю» — 1–3 из 5).
+   письмо…» — почта не узнавалась, и Катя не видела, что почта не подключена («Да, с почтой работаю» — 1–3 из 5).
 3. «Что я умею здесь» — по настоящим настройкам (domains.state_line): почта не подключена — так и сказано к вопросу; свой
    навык, которого нет, — список своих навыков («Прочитай мой навык про проводку» — 0–3 из 5: пустой run_command и «нажми
    Выполнить»).
@@ -11,9 +11,9 @@
    которых нет в найденном, — один повтор с просьбой ответить по найденному («Сапсан» 2–3 из 5, «что хорошего в мире» 2 из 5)."""
 import os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

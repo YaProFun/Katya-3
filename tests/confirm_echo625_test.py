@@ -10,7 +10,7 @@
 — сценарий экзамена confirm_cut_yes."""
 import json, os, sys, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -35,9 +35,9 @@ ok(quality.strip_confirm_echo("Ещё команда — выполнить? С�
 # история для модели: старые записи с вопросом программы
 import engine_answer  # noqa: E402
 hist = [{"role": "user", "content": "сделай всё"},
-        {"role": "assistant", "content": model + " …(меня перебили)", "who": "lira"},
+        {"role": "assistant", "content": model + " …(меня перебили)", "who": "katya"},
         {"role": "user", "content": "Да."}]
-out = engine_answer.team_window(hist, "lira", lambda p: "Лира")
+out = engine_answer.team_window(hist, "katya", lambda p: "Катя")
 ok(all("Скажите «да»" not in m["content"] and "Выполнить действие" not in m["content"] for m in out),
    f"старый вопрос программы в истории модель не видит: {out[1]['content']!r}")
 
@@ -49,7 +49,7 @@ from engine_base import Turn  # noqa: E402
 class Eng(engine_remote.RemoteMixin, engine_tools.ToolsMixin):
     def __init__(self):
         self.history, self.player, self.turn = [], None, None
-        self.s = types.SimpleNamespace(get=lambda *a: "lira")
+        self.s = types.SimpleNamespace(get=lambda *a: "katya")
         self.pending_confirm = None
         self.last_turn_time = time.monotonic()
 

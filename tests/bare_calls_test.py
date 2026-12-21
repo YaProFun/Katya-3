@@ -7,9 +7,9 @@
 import json, os, re, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 import llm  # noqa: E402
 from workspace import Workspace  # noqa: E402
@@ -125,7 +125,7 @@ class Host:
     def __init__(self):
         self.workspace = Workspace(None); self.s = FakeS(); self.toolbox = T.Toolbox(self.s, None); self.toolbox.hooks["workspace"] = self.workspace
         self.said, self.stopping = [], threading.Event()
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return dict(PROF)
     def max_steps(self): return 30

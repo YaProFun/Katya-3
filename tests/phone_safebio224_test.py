@@ -6,7 +6,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -80,12 +80,12 @@ with sync_playwright() as p:
     ok(not errs, f"без ошибок JavaScript {errs[:3]}")
     b.close()
 shutil.rmtree(tmp, ignore_errors=True)
-J = (ROOT / "android/src/pro/dewiar/app/SafeKey.java").read_text(encoding="utf-8")
+J = (ROOT / "android/src/pro/katya3/app/SafeKey.java").read_text(encoding="utf-8")
 ok("replace('-', '+').replace('_', '/')" in J and "raw.length != 32" in J, "Android принимает оба вида base64 и не сохраняет ключ не той длины (№961)")
 ok("setUserAuthenticationRequired(true)" in J and "AndroidKeyStore" in J and "createConfirmDeviceCredentialIntent" in J and "KeyPermanentlyInvalidatedException" in J,
    "Android: ключ в хранилище ключей, только после подтверждения себя; сменились отпечатки — ключ негоден")
-M = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
-Br = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+M = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
+Br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok("SafeKey.onResult(this, res == RESULT_OK)" in M and all(f"public {t} {n}(" in Br for t, n in (("String", "safeBioState"), ("void", "safeBioSave"), ("void", "safeBioOpen"), ("void", "safeBioForget"))),
    "мост: состояние, включить, открыть, забыть; ответ системного экрана — в SafeKey")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

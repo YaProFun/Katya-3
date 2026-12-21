@@ -1,5 +1,5 @@
 """Частый сбой пакета 30.11: «инструмент read_emails — UnicodeEncodeError: 'ascii' codec can't encode characters». В логине
-или пароле почты — русские буквы, а imaplib.login и smtplib.login шлют только ASCII: Лира падала непонятной ошибкой.
+или пароле почты — русские буквы, а imaplib.login и smtplib.login шлют только ASCII: Катя падала непонятной ошибкой.
 Теперь IMAP входит через AUTHENTICATE PLAIN в UTF-8; не приняли — понятный совет про раскладку. SMTP — тот же совет."""
 import imaplib
 import os
@@ -7,7 +7,7 @@ import smtplib
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import mail as M  # noqa: E402
 

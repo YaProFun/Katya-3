@@ -1,15 +1,15 @@
 """Обновление 1.1.56 (владелец 08.12, 22:58: «обновление полностью сломало пульт и всё»): установщик перезапустил ядро, оно
 остановилось через 4 с после запуска, и 5 с до выхода на каждую команду окон отвечало «cannot schedule new futures after
-shutdown». Окна считали ядро живым, к новому не переподключались — Пульт так и стоял пустой с «Нет связи с Dewiar».
+shutdown». Окна считали ядро живым, к новому не переподключались — Пульт так и стоял пустой с «Нет связи с YaPro Katya_3 Осмысление».
 Класс — перезапуск ядра при открытых окнах (обновление, «отключись», выход из меню):
 — ядро, начав останавливаться, сразу закрывает подключения окон — окна переподключаются к следующему ядру;
 — команды прежнему ядру после остановки не превращаются в «cannot schedule…»;
 — Пульт после переподключения перечитывает вкладки, даже если первое чтение не удалось."""
 import asyncio, json, os, re, signal, subprocess, sys, tempfile, time, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = ROOT / "tests"
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails, errs = [], []
 
 
@@ -22,11 +22,11 @@ def ok(c, m):
 import websockets  # noqa: E402
 tmp = Path(tempfile.mkdtemp()); PORT, LLM_PORT = 8833, 8163
 (tmp / "cfg").mkdir()
-(tmp / "cfg/settings.json").write_text(json.dumps({"persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
+(tmp / "cfg/settings.json").write_text(json.dumps({"persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
     "audio": {"sounds": False, "follow_up_seconds": 0},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -113,8 +113,8 @@ with sync_playwright() as p:
     st0 = pg.evaluate("document.body.innerText")
     pg.evaluate("() => { window.__dead = false; core.emit('hello', { settings: { ui: { pult_seen: true }, features: {} } }); }"); pg.wait_for_timeout(900)
     txt = pg.evaluate("document.body.innerText")
-    ok("Нет связи с Dewiar" in st0, "прежнее ядро на выходе — Пульт пишет «Нет связи»")
-    ok("Купить хлеб" in txt and "Нет связи с Dewiar" not in txt, "новое ядро подключилось — Пульт сам перечитал вкладку и убрал «Нет связи»")
+    ok("Нет связи с YaPro Katya_3 Осмысление" in st0, "прежнее ядро на выходе — Пульт пишет «Нет связи»")
+    ok("Купить хлеб" in txt and "Нет связи с YaPro Katya_3 Осмысление" not in txt, "новое ядро подключилось — Пульт сам перечитал вкладку и убрал «Нет связи»")
     ok(not errs, f"без ошибок JavaScript: {errs[:2]}")
     b.close()
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

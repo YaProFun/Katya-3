@@ -5,7 +5,7 @@
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,8 +25,8 @@ with sync_playwright() as p:
         r = pg.evaluate("""() => { const n = document.querySelector('nav'); const cs = getComputedStyle(n);
             return { over: n.scrollHeight > n.clientHeight, bar: n.offsetWidth - n.clientWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth), sw: cs.scrollbarWidth, sc: cs.scrollbarColor }; }""")
         ok(r["over"] and r["bar"] >= 4 and r["sw"] != "none", f"[{skin}] маленькое окно: у меню видна полоса прокрутки: {r}")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / f"studio-nav605-{skin}.png"), clip={"x": 0, "y": 0, "width": 300, "height": 560})
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / f"studio-nav605-{skin}.png"), clip={"x": 0, "y": 0, "width": 300, "height": 560})
         # масштаб: Ctrl + колесо и Ctrl + — сохраняется в настройки
         pg.evaluate("() => { window._saved = []; window.save = (patch) => { _saved.push(patch); return Promise.resolve(); }; }")
         pg.mouse.move(600, 300); pg.keyboard.down("Control"); pg.mouse.wheel(0, -100); pg.keyboard.up("Control"); pg.wait_for_timeout(600)

@@ -1,11 +1,11 @@
 """Владелец 24.11 (Ubuntu): «виджет всегда выше всех — открываю студию, она под виджетом… на чём фокус, то и выше».
 16:49 (1.0.66, «стало только хуже»): нажал «Студия» в виджете — виджет мигнул, блокнот остался сверху, студия вышла и тут же
 спряталась под виджет; выбираю студию — всё равно под ним. Причины: открытие снимало «поверх» со студии через 0,7 с, даже когда
-в ней уже работают, а окна Лиры опускались (кроме блокнота). Теперь окна Лиры не трогаем вовсе: пока студия активна, она сама
-«поверх всех» и впереди них; ушли — обычное окно. «Поверх всех» у Лиры выключено — не трогаем."""
+в ней уже работают, а окна Кати опускались (кроме блокнота). Теперь окна Кати не трогаем вовсе: пока студия активна, она сама
+«поверх всех» и впереди них; ушли — обычное окно. «Поверх всех» у Кати выключено — не трогаем."""
 import os, re, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -39,16 +39,16 @@ exec("class A:\n" + hook + "\n", ns)
 a = ns["A"](); g = GW()
 a._studio_gw = lambda: g
 a._studio_focus_hook()
-ok(g.above is False and FRONT[0] is False, "студия не в фокусе — обычное окно, Лира поверх")
+ok(g.above is False and FRONT[0] is False, "студия не в фокусе — обычное окно, Катя поверх")
 g.act = True; g.h["notify::is-active"](g)
 ok(g.above is True and FRONT[0] is True, "студия в фокусе — сама «поверх всех», впереди виджета и блокнота")
 g.act = False; g.h["notify::is-active"](g)
 ok(g.above is False and FRONT[0] is False, "ушли из студии — снова обычное окно")
-ok("wins" not in hook and "set_keep_above(above)" not in hook, "окна Лиры (виджет, блокнот) студия не трогает — не мигают")
+ok("wins" not in hook and "set_keep_above(above)" not in hook, "окна Кати (виджет, блокнот) студия не трогает — не мигают")
 ON_TOP[0] = False; g.above = "x"; g.act = True; g.h["notify::is-active"](g)
-ok(g.above == "x" and FRONT[0] is False, "«поверх всех» у Лиры выключено — студии слой не нужен")
+ok(g.above == "x" and FRONT[0] is False, "«поверх всех» у Кати выключено — студии слой не нужен")
 ON_TOP[0] = True; g.act = True; g.h["notify::is-active"](g); g.h["destroy"]()
-ok(FRONT[0] is False, "студию закрыли — сторож снова следит за окнами Лиры")
+ok(FRONT[0] is False, "студию закрыли — сторож снова следит за окнами Кати")
 a._studio_focus_hook()
 ok(len(g.h) == 2, "к окну студии подключаемся один раз")
 
@@ -57,7 +57,7 @@ r = src[src.index("    def _raise_studio(self):"):src.index("    def _studio_res
 ok("ON_TOP[0] and gw.is_active()" in r, "открытие: «поверх» со студии не снимается, пока в ней работают")
 # сторож «поверх окон» не переподнимает виджет над активной студией
 gsrc = src[src.index("def keep_above_guard"):src.index("def keep_above_guard") + 2500]
-ok("if STUDIO_FRONT[0]:" in gsrc, "сторож «поверх окон» не поднимает Лиру над активной студией")
+ok("if STUDIO_FRONT[0]:" in gsrc, "сторож «поверх окон» не поднимает Катю над активной студией")
 ok(re.search(r"win\.events\.shown \+= lift", src) is not None, "Linux: подключение при показе студии")
 
 # Windows: «студия впереди» убрана (25.11: №1059, №1093, №1096, №1060 — зависания, виджет не нажимается и пропадает)

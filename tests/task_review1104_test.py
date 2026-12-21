@@ -2,7 +2,7 @@
 человека, экзамен и исполнитель. Каждый пункт рецензии — здесь (сценарии рецензента: sec1, cloud, win, cons, skill, prompt).
 1. «..» и полный путь в шаблоне file_grep/file_glob, ссылка (symlink) наружу — не выводят из области задачи.
 2. Папки задаче даёт человек: start_task(folders) от модели — только после «да» с перечнем; весь диск и домашняя папка —
-   нельзя; детский режим и замок «только папка Dewiar» — нельзя; части получают папки основной задачи.
+   нельзя; детский режим и замок «только папка YaPro Katya_3 Осмысление» — нельзя; части получают папки основной задачи.
 3. Облако: download, run_python, ask_user, transcribe — ни в профиле, ни через find_tool, ни вызовом по имени.
 4–5. file_edit сохраняет кодировку (cp1251, BOM) и CRLF; неточный поиск правит найденное место, а не первое вхождение.
 6. Окно 4 тыс. — задача доходит до finish (max_tokens = место под ответ, описания инструментов — до первой фразы);
@@ -99,7 +99,7 @@ tk = T.Toolbox(S(), None)
 tk.hooks["kids"] = Kids()
 ok("детском режиме" in (tk.guard("start_task", {"goal": "x", "folders": [str(mine)]})[0] or ""), "детский режим — папки не даются вовсе")
 tl = T.Toolbox(S("folder"), None)
-ok("замок" in (tl.guard("start_task", {"goal": "x", "folders": [str(mine)]})[0] or ""), "замок «Файлы: только папка Dewiar» — папку вне её не дать")
+ok("замок" in (tl.guard("start_task", {"goal": "x", "folders": [str(mine)]})[0] or ""), "замок «Файлы: только папка YaPro Katya_3 Осмысление» — папку вне её не дать")
 try:
     tm.create("Весь диск", "x", start=False, folders=["/"])
     ok(False, "весь диск — отказ и при создании")
@@ -122,7 +122,7 @@ ch.confirm = lambda q, cancel=None: False
 ch.skills_prompt = lambda: ""
 ctm = CR.CloudTasks(ch)
 ct = ctm.create("Облако", "цель", start=False)
-os.environ["DEWIAR_SANDBOX"] = "guard"         # выпуск 5: без bubblewrap кода в облаке нет (с ним — sandbox_test)
+os.environ["KATYA3_SANDBOX"] = "guard"         # выпуск 5: без bubblewrap кода в облаке нет (с ним — sandbox_test)
 ok(CR.cloud_skip() == CR.CLOUD_SKIP and "run_shell" in CR.CLOUD_SKIP, "облако без bubblewrap: run_python и run_shell недоступны")
 cat = ctm._catalog(ct)
 ok(not (set(cat) & CR.CLOUD_SKIP) and not ({x["name"] for x in ctm._specs(ct)} & CR.CLOUD_SKIP), "облако: download, run_python, ask_user, transcribe — нет в каталоге")
@@ -135,7 +135,7 @@ for name in sorted(CR.CLOUD_SKIP):
     t0 = time.time()
     r = ctm._tool(ct, name, {"url": "http://127.0.0.1:1/x", "question": "?", "code": "print(1)", "path": "a"})
     ok("в облаке недоступен" in r and time.time() - t0 < 2, f"облако: вызов {name} по имени — «недоступен», сразу")
-os.environ.pop("DEWIAR_SANDBOX", None)
+os.environ.pop("KATYA3_SANDBOX", None)
 
 # ---------- 4–5. кодировка, CRLF, неточный поиск ----------
 f = t.dir / "outputs" / "win.txt"

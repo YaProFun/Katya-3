@@ -1,9 +1,9 @@
 """Радио, когда системный ffmpeg сломан (например, после сбоя обновления падает SIGSEGV на каждой станции:
-«ffmpeg -11», все станции молчат). Dewiar сам проверяет ffmpeg и берёт встроенный (imageio-ffmpeg); упавший на деле
+«ffmpeg -11», все станции молчат). YaPro Katya_3 Осмысление сам проверяет ffmpeg и берёт встроенный (imageio-ffmpeg); упавший на деле
 ffmpeg помечается и больше не используется; если молчат все станции — проверка говорит, где поломка."""
 import http.server, os, shutil, socket, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 sys.path.insert(0, str(ROOT / "core"))
 try:
@@ -38,7 +38,7 @@ from radio import Radio, diagnose  # noqa: E402
 
 ok(shutil.which("ffmpeg") == str(fake / "ffmpeg"), "в системе «сломанный» ffmpeg (падает сразу)")
 ok(not eyes.ffmpeg_works(str(fake / "ffmpeg")) and eyes.ffmpeg_works(bundled), "проверка ffmpeg отличает сломанный от рабочего")
-ok(eyes.ffmpeg_path() == bundled, "Dewiar сам взял встроенный ffmpeg")
+ok(eyes.ffmpeg_path() == bundled, "YaPro Katya_3 Осмысление сам взял встроенный ffmpeg")
 
 # ffmpeg упал на деле → помечаем и дальше берём другой
 eyes._FF.clear()

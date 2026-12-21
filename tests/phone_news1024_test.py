@@ -4,7 +4,7 @@
 import json, os, re, subprocess, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -15,7 +15,7 @@ def ok(c, m):
 
 
 NEWS = [{"id": 7, "ts": 1761300000, "title": "Новая сказка «Огонёк»", "text": "В «Досуге» — атмосферная сказка.\nПопробуйте!", "level": "info",
-         "link": "https://dewiar.pro/", "link_label": "Посмотреть", "until": 0, "img": "/news/img&id=7"},
+         "link": "https://katya3.local/", "link_label": "Посмотреть", "until": 0, "img": "/news/img&id=7"},
         {"id": 6, "ts": 1761290000, "title": "Сегодня экзамен", "text": "Ответы медленнее.", "level": "warn", "link": "", "link_label": "", "until": 0, "img": ""}]
 tmp = Path(tempfile.mkdtemp()); www = tmp / "www"
 subprocess.run(["bash", str(ROOT / "android/tools/www_assemble.sh"), str(www)], check=True, capture_output=True)
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("asked[0]").endswith("cloud.php?p=/news") and pg.evaluate("$('#ann-body .nw-img').getAttribute('src')").endswith("cloud.php?p=/news/img&id=7"),
        "спрашивает ?p=/news без входа; фото — с того же облака")
     ok("Попробуйте!" in pg.inner_text("#ann-body .nw-t") and pg.evaluate("getComputedStyle($('#ann-body .nw-t')).whiteSpace") == "pre-wrap", "текст — с переносами строк")
-    pg.click("#an-go"); ok(pg.evaluate("opened") == ["https://dewiar.pro/"], "кнопка ссылки открывает видео или страницу")
+    pg.click("#an-go"); ok(pg.evaluate("opened") == ["https://katya3.local/"], "кнопка ссылки открывает видео или страницу")
     pg.click("#an-ok"); pg.wait_for_timeout(300)
     ok(not pg.evaluate("$('#sh-ann').classList.contains('on')") and pg.evaluate("S.annSeen") == 7, "«Понятно» — закрыто, номер запомнен")
     pg.evaluate("annAt = 0; annCheck(false)"); pg.wait_for_timeout(400)
@@ -54,9 +54,9 @@ with sync_playwright() as p:
 import collections
 ids = collections.Counter(re.findall(r'\bid="([^"]+)"', (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")))
 ok(not [k for k, v in ids.items() if v > 1], f"в index.html нет повторяющихся id (лист «Что нового» и лист объявления — разные): {[k for k, v in ids.items() if v > 1]}")
-cl = (ROOT / "android/src/pro/dewiar/app/CloseLive.java").read_text(encoding="utf-8")
-ok('d.optJSONObject("news")' in cl and 'pr.getLong("news_notified", 0)' in cl and '"pro.dewiar.NEWS"' in cl, "служба: уведомление объявления один раз по номеру")
-ma = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
-ok('"pro.dewiar.NEWS".equals(a)' in ma and '.put("action", "news")' in ma, "нажатие уведомления — открывает объявление в приложении")
+cl = (ROOT / "android/src/pro/katya3/app/CloseLive.java").read_text(encoding="utf-8")
+ok('d.optJSONObject("news")' in cl and 'pr.getLong("news_notified", 0)' in cl and '"pro.katya3.NEWS"' in cl, "служба: уведомление объявления один раз по номеру")
+ma = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
+ok('"pro.katya3.NEWS".equals(a)' in ma and '.put("action", "news")' in ma, "нажатие уведомления — открывает объявление в приложении")
 if fails:
     raise SystemExit(1)

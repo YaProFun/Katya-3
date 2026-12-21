@@ -7,7 +7,7 @@
 код сценариев под отпечатком, стиль кнопок — нет."""
 import hashlib, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 KEEP = {  # файл → отпечаток (01.12, 1.1.12 = вид 1.1.9; в holo.js с 1.1.10 добавлены только _news/_weather для «Образов»)
     "ui/assets/holo/morph-core.js": "1c015fd47a175c5c92ae22057f97d60387f1ff6eca19ace4baaea4ee8bc00cfb",   # 01.12, 23:00: + деталь field (точки от генератора — «Космос»); motion eq и setBands; прежние образы не тронуты (снимки сверены)
     "ui/assets/holo.js": "0a4e34f992f0884c21eccf25b1b4c0f6cfd51a0f8f646da7bbdad20f1ed2c61b",   # 17.12 (1.1.98, №1513): только Holo.ok() — на программном WebGL образов нет (окно вставало); вид на видеокарте не тронут

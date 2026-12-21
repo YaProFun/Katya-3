@@ -1,15 +1,15 @@
-"""24.10, владелец: «Досуг» — «сидишь в очереди к врачу: „Лира, давай поиграем“ — и набор миленьких игр прямо в
-интерфейсе Лиры… на компьютере — в похожем формате, как блокнот; можно в него игры». Пять игр (ui/assets/arcade):
+"""24.10, владелец: «Досуг» — «сидишь в очереди к врачу: „Катя, давай поиграем“ — и набор миленьких игр прямо в
+интерфейсе Кати… на компьютере — в похожем формате, как блокнот; можно в него игры». Пять игр (ui/assets/arcade):
 - блокнот у виджета: кнопка 🎮 → полка игр (assets/arcade/shelf.js), игра во фрейме; «Игры» в игре — снова полка,
   «к блокноту» — снова заметки; фрейм пустеет (музыка не играет в фоне); светлая тема — ?light=1;
 - «Возможности» → «Досуг» выключен — кнопки нет, режим не открывается;
-- голосом: «Лира, давай поиграем», «поиграем в змейку» — window_phrase "play", play_game; «сыграем в города» — модели;
+- голосом: «Катя, давай поиграем», «поиграем в змейку» — window_phrase "play", play_game; «сыграем в города» — модели;
 - игры без сети: шрифт Rubik свой, ни одного адреса в интернете."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, sys, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -27,9 +27,9 @@ ok(all((ARC / g / "index.html").is_file() and (ARC / g / "cover.jpg").is_file() 
    and (ARC / "shared/fonts/OFL-Rubik.txt").is_file(), "семнадцать игр с обложками, лицензия шрифта рядом")
 
 import engine_base as EB  # noqa: E402
-for t, k, g in (("Лира, давай поиграем", "play", ""), ("хочу поиграть", "play", ""), ("поиграем в змейку", "play", "snake"),
+for t, k, g in (("Катя, давай поиграем", "play", ""), ("хочу поиграть", "play", ""), ("поиграем в змейку", "play", "snake"),
                 ("открой гонку", "play", "racer"), ("поиграем в судоку", "play", "sudoku"), ("давай в тетрис поиграем", None, ""), ("открой блокнот", None, ""), ("давай сыграем в города", None, ""), ("спрячься", "tray", ""),
-                ("давай поиграем в крестики нолики", "play", "tictac"), ("лира, сыграем в кроссворд", "play", "crossword"), ("хочу поиграть в пять букв", "play", "words"),
+                ("давай поиграем в крестики нолики", "play", "tictac"), ("катя, сыграем в кроссворд", "play", "crossword"), ("хочу поиграть в пять букв", "play", "words"),
                 ("давай поиграем в пять в ряд", "play", "five"), ("сыграем в гомоку", "play", "five"), ("открой найди пару", "play", "pairs"), ("поиграем в пары", "play", "pairs"),
                 ("давай поиграем пару минут", None, "")):
     ok(EB.window_phrase(t) == k and (k != "play" or EB.play_game(t) == g), f"«{t}» → {EB.window_phrase(t)} {EB.play_game(t)!r}")
@@ -123,7 +123,7 @@ with sync_playwright() as p:
         ok(wide and not ge and bx["width"] > 640, f"«{gid}» в широком окне: своя раскладка 1280×720, поле {int(bx['width'])} px шириной, без ошибок {ge[:1]}")
         gp.close()
     # 24.10, владелец: «игра должна занимать ширину блока», «окна белые размытые» — поле в широком окне «разлито» цветами
-    # своих краёв, экраны меню — в тон игры (тёмная Бип — тёмное стекло и в светлой теме Dewiar)
+    # своих краёв, экраны меню — в тон игры (тёмная Бип — тёмное стекло и в светлой теме YaPro Katya_3 Осмысление)
     gp = b.new_page(viewport={"width": 727, "height": 560}); ge = []; gp.on("pageerror", lambda e, ge=ge: ge.append(str(e)))
     gp.goto((ARC / "sudoku/index.html").as_uri() + "?light=1"); gp.wait_for_timeout(700); gp.click("#aGo"); gp.wait_for_timeout(2200)
     ok(gp.evaluate("document.getElementById('aWrap').classList.contains('tinted')") and "gradient" in gp.evaluate("getComputedStyle(document.getElementById('aWrap')).backgroundImage")
@@ -143,7 +143,7 @@ with sync_playwright() as p:
         a = i * .25; gp.mouse.move(*P(360 + 55 * math.cos(a), 630 + 50 * math.sin(a))); gp.wait_for_timeout(16)
     gp.mouse.up(); gp.wait_for_timeout(1900)
     st = gp.evaluate("(() => { const {S, T} = __tictac(); return {sym: T.sym, c4: S.cells[4] && S.cells[4].who, free: S.cells.findIndex(c => !c)}; })()")
-    ok(st["sym"] == "o" and st["c4"] == "p", f"нарисованная петля — нолик игрока, Лира ответила: {st}")
+    ok(st["sym"] == "o" and st["c4"] == "p", f"нарисованная петля — нолик игрока, Катя ответила: {st}")
     f = st["free"]; x0, y0 = 90 + (f % 3 + .5) * 180, 360 + (f // 3 + .5) * 180
     for (ax, ay), (bx2, by2) in (((x0 - 50, y0 - 50), (x0 + 50, y0 + 50)), ((x0 + 50, y0 - 50), (x0 - 50, y0 + 50))):
         gp.mouse.move(*P(ax, ay)); gp.mouse.down()

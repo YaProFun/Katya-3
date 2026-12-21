@@ -3,10 +3,10 @@
 только внутри папки задачи; браузера нет — понятный совет."""
 import glob, json, os, shutil, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_DOWNLOADS=str(tmp / "Загрузки"), DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_DOWNLOADS=str(tmp / "Загрузки"), KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ p2 = X.export(d / "outputs/slides.html", "Погода в Минске · 3–4 
 ok(p2.name == "Погода в Минске · 3–4 октября (2).html", f"второй раз — не затирает: {p2.name}")
 ok(X.export(d / "outputs/картинка.png", "Рисунок", "file").name == "Рисунок.png", "картинка — как есть")
 if br:
-    os.environ["DEWIAR_PDF_BROWSER"] = br
+    os.environ["KATYA3_PDF_BROWSER"] = br
     pdf = X.export(d / "outputs/slides.html", "Погода", "pdf")
     data = pdf.read_bytes()
     pages = data.count(b"/Type /Page") - data.count(b"/Type /Pages")
@@ -45,7 +45,7 @@ if br:
        f"презентация, которую модель собрала сама (слайды листаются скриптом), — каждый слайд на своей странице ({pages}), временный файл убран")
 else:
     print("⚠ браузера нет — PDF не проверен")
-os.environ["DEWIAR_PDF_BROWSER"] = ""
+os.environ["KATYA3_PDF_BROWSER"] = ""
 saved, saved_pw = shutil.which, X._pw_pdf
 shutil.which = lambda *a, **k: None
 X._pw_pdf = lambda *a, **k: None                       # и Chromium от Playwright тоже нет

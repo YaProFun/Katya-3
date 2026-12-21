@@ -1,11 +1,11 @@
 TITLE = "Урок 13 · Деньги голосом"
-IDEA = "Главная вещь урока — записи справа: сказали трату — строка появилась; спросили — Лира посчитала; в начале месяца — полосы «куда ушли деньги»."
+IDEA = "Главная вещь урока — записи справа: сказали трату — строка появилась; спросили — Катя посчитала; в начале месяца — полосы «куда ушли деньги»."
 H1 = "Деньги голосом"
 TAG = "Сказали трату — записано, спросили — посчитано"
 NEXT = "Следующий урок — «Большие задачи»"
 ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>'
 SCENES = ["title", "problem", "say", "income", "ask", "month", "family", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = """
 #plane svg { stroke: #2fb383; }
 .say { position: absolute; left: 620px; top: 200px; max-width: 640px; padding: 20px 26px; border-radius: 26px 26px 8px 26px; background: var(--brand); color: #fff; font-size: 26px; font-weight: 700; line-height: 1.35; }

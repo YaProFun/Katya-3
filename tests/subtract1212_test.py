@@ -6,7 +6,7 @@
 слоёв (data/*_phrases.json) — эксперт угадан у каждой."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import json  # noqa: E402
 import re  # noqa: E402

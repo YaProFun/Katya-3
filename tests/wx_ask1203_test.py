@@ -3,7 +3,7 @@
 (core/weatherq.py) и на телефоне (app.js wqParse/wqSay): сначала ответ («Зонт пригодится», «Вряд ли»), потом прогноз дня."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import weatherq as W  # noqa: E402
 fails = []
@@ -37,7 +37,7 @@ import acts_quick as AQ  # noqa: E402
 e = types.SimpleNamespace(said=[]); e._say_quick = lambda msg, said, via=None, **k: e.said.append(msg)
 clock = types.MethodType(AQ.QuickMixin._clock_cmd, e)
 WD = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
-for t, k, n in (("Какое завтра число?", "Завтра", 1), ("Лира, какой день будет послезавтра", "Послезавтра", 2), ("какой завтра день недели", "Завтра", 1)):
+for t, k, n in (("Какое завтра число?", "Завтра", 1), ("Катя, какой день будет послезавтра", "Послезавтра", 2), ("какой завтра день недели", "Завтра", 1)):
     d = dt.date.today() + dt.timedelta(days=n)
     ok(clock(t) and e.said[-1].startswith(f"{k} {WD[d.weekday()]}, {d.day} "), f"компьютер: «{t}» — {e.said[-1:]}")
 ok(clock("какое сегодня число") and e.said[-1].startswith("Сегодня "), "«какое сегодня число» — как раньше")
@@ -63,11 +63,11 @@ with sync_playwright() as p:
         ok(r and r.get("city") == city and r.get("day") == day and r.get("ask") == ask, f"телефон: «{t}» — {r}")
     ok(pg.evaluate("wqParse('сколько градусов в бутылке водки')") is None, "телефон: «сколько градусов в бутылке водки» — не погода")
     r = pg.evaluate("""async () => { S.weatherCity = 'в Москве'; saveS();
-      window.dewiarWeb = async (k, u) => ({ text: JSON.stringify(/geocoding/.test(u) ? { results: [{ name: 'Москва', latitude: 55.7, longitude: 37.6 }] }
+      window.katya3Web = async (k, u) => ({ text: JSON.stringify(/geocoding/.test(u) ? { results: [{ name: 'Москва', latitude: 55.7, longitude: 37.6 }] }
         : { current: { temperature_2m: -3, apparent_temperature: -7, weather_code: 3, wind_speed_10m: 4 },
             daily: { time: ['a', 'b', 'c'], temperature_2m_min: [-5, 2, 1], temperature_2m_max: [-1, 6, 3], weather_code: [71, 0, 3], precipitation_probability_max: [60, 5, 10] } }) });
       const h = window.http; window.http = async (m, u, o) => { if (/open-meteo/.test(u)) throw new Error('нет'); return h(m, u, o); };
-      try { const a = await quick('Лира, нужен ли зонт?'), b = await quick('будет ли завтра дождь'), c = await quick('сколько градусов');
+      try { const a = await quick('Катя, нужен ли зонт?'), b = await quick('будет ли завтра дождь'), c = await quick('сколько градусов');
         return [a && a.say, b && b.say, c && c.say]; } finally { window.http = h; } }""")
     ok(r[0] and r[0].startswith("Зонт пригодится: сегодня в Москве"), f"телефон: «нужен ли зонт?» — {r[0]!r}")
     ok(r[1] and r[1].startswith("Вряд ли: завтра в Москве ясно"), f"телефон: «будет ли завтра дождь» — {r[1]!r}")

@@ -3,7 +3,7 @@
 «Promise: No Listener: tabs:outgoing.message.ready» — сообщение расширения браузера, не наш сбой — разработчику не шлём."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -22,6 +22,6 @@ for code, body in ((413, {"error": {"message": "[groq/openai/gpt-oss-120b] [413]
     t = llm._humanize(httpx.HTTPStatusError("x", request=req, response=httpx.Response(code, request=req, json=body)), "http://127.0.0.1:4000/v1", "gpt-oss")
     ok("лимит" in t and "токенов в минуту" in t and "org_" not in t and "«Мозге»" in t, f"{code}: понятно, без сырого текста: {t}")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("No Listener: tabs:" in app and "Extension context" in app, "веб: сообщения расширений браузера — не сбой Dewiar")
+ok("No Listener: tabs:" in app and "Extension context" in app, "веб: сообщения расширений браузера — не сбой YaPro Katya_3 Осмысление")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

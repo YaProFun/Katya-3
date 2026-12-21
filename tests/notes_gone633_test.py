@@ -1,11 +1,11 @@
-"""№633 (ПК 0.84.2, 09.11): «раздел „Заметки“. Удалённая заметка не пропадает из списка заметок». По журналу: Лира по
+"""№633 (ПК 0.84.2, 09.11): «раздел „Заметки“. Удалённая заметка не пропадает из списка заметок». По журналу: Катя по
 просьбе «лишнюю заметку убери» удалила её инструментом delete_files (в корзину), а открытый список «Заметок» не узнал —
 карточка осталась, щелчок по ней — «файла нет». Теперь: после инструментов, что меняют «Заметки», ядро шлёт notes_changed
 (список освежается сам), а карточка удалённой мимо студии заметки по щелчку убирается из списка без «файла нет»."""
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -80,7 +80,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(700)
     rows = lambda: pg.evaluate("() => [...document.querySelectorAll('#nt-list .nt-row b')].map(x => x.textContent)")
     ok(rows() == ["СПИСОК ДЕЛ", "Лишняя"], f"две заметки в списке: {rows()}")
-    # Лира удалила «Лишнюю» — ядро сообщает notes_changed
+    # Катя удалила «Лишнюю» — ядро сообщает notes_changed
     pg.evaluate("() => { _notes = _notes.filter(n => n.title !== 'Лишняя'); (core.handlers['notes_changed'] || []).forEach(f => f({})); }")
     pg.wait_for_timeout(800)
     live = rows()

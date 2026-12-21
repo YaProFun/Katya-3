@@ -1,10 +1,10 @@
-"""«Спор моделей» (0.62; план «Идей Лиры»: «две модели обсуждают трудный вопрос, а Лира подводит итог: где они согласны и
+"""«Спор моделей» (0.62; план «Идей Кати»: «две модели обсуждают трудный вопрос, а Катя подводит итог: где они согласны и
 в чём разошлись»). Вторая модель — другой профиль «Мозга», иначе другая модель того же сервиса; нет — подсказка, где
 добавить. Два круга (сначала каждая сама, потом — ответ на доводы другой); итог — модели разговора, с именами моделей."""
 import json, os, socket, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

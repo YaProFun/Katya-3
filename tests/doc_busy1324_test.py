@@ -5,7 +5,7 @@
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
     setup = """(m) => { S.sync.on = true; window.syncChan = () => ({ url: "x" }); window.docList = () => [];
-      syncStatus.devices = [{ name: "LIRA_DOM", pc: true, seen: Date.now() / 1000 }]; syncStatus.all = [{ id: "pc-1", name: "LIRA_DOM", app: "pc" }];
+      syncStatus.devices = [{ name: "KATYA_DOM", pc: true, seen: Date.now() / 1000 }]; syncStatus.all = [{ id: "pc-1", name: "KATYA_DOM", app: "pc" }];
       prefSet("taskq", "[]"); saveMind(Object.assign(mind(), { tasks: m })); }"""
     run = "async () => ({ r: await runTool('pc_documents', { question: 'какой остаток в выписке' }), q: qGet('taskq').length })"
     pg.evaluate(setup, {})

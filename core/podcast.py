@@ -1,6 +1,6 @@
 """«Подкасты» (0.87; владелец 11.11, ориентир — Audio Overview в Google NotebookLM). Человек даёт материал — файлы (PDF,
 Word, текст, книга EPUB/FB2), ссылку на страницу или видео YouTube, или просто тему словами — и через несколько минут
-получает выпуск: двое ведущих (по умолчанию Лира и Патрик, их голосами) живо обсуждают тему, плюс текст выпуска.
+получает выпуск: двое ведущих (по умолчанию Катя и Катерина, их голосами) живо обсуждают тему, плюс текст выпуска.
 
 Путь выпуска (поток «podcast», один выпуск за раз; ход — событием «podcast» {id, stage, pct, note, status}):
   read    — материал → текст (knowledge.extract с его пределами, EPUB/FB2/RTF — здесь; ссылки — httpx с пределом размера,
@@ -10,7 +10,7 @@ Word, текст, книга EPUB/FB2), ссылку на страницу ил�
   plan    — план выпуска одним JSON: название, «крючок», 3–8 смысловых блоков, что унести;
   script  — сценарий по ролям частями (длинный — 2–4 захода с концом предыдущего), разбор parse_script;
   check   — второй проход: нет ли выдумок сверх материала и ошибок в фактах (только если материал есть) — правки по номерам;
-  voice   — каждая реплика своим голосом (голос персонажа: облако Dewiar, если подключено, иначе голос этого компьютера;
+  voice   — каждая реплика своим голосом (голос персонажа: Legasy Brain 🧠, если подключено, иначе голос этого компьютера;
             свой сервер голоса или ElevenLabs — если человек выбрал их);
   mix     — паузы (короче на подхватах), ровная громкость ведущих, заставка по желанию, ffmpeg: громкость по EBU R128
             (loudnorm) и MP3 (нет lame — M4A, нет ffmpeg — WAV).
@@ -184,11 +184,11 @@ class Podcasts(MakeMixin, VoiceMixin):
     # ---------- кто ведёт ----------
 
     def hosts(self, pick=None):
-        """-> [{id, name, gender, color}, …] ×2: выбранные, иначе Лира и Патрик; нет их — первая героиня и первый герой."""
+        """-> [{id, name, gender, color}, …] ×2: выбранные, иначе Катя и Катерина; нет их — первая героиня и первый герой."""
         ps = [p for p in self.host.personas.all() if not p.get("kids")]
         by = {p["id"]: p for p in ps}
         want = [x for x in (pick or []) if x in by][:2]
-        for d in ("lira", "patrik"):
+        for d in ("katya", "katerina"):
             if len(want) < 2 and d in by and d not in want:
                 want.append(d)
         for g in ("female", "male"):
@@ -210,7 +210,7 @@ class Podcasts(MakeMixin, VoiceMixin):
         h = self.host
         prof = h.llm_profile() if hasattr(h, "llm_profile") else h.s.active_llm()
         if not prof or not prof.get("base_url") or prof.get("trial"):
-            raise PodcastError("для подкаста нужен мозг — подключите облако Dewiar или свою модель: студия → «Мозг»")
+            raise PodcastError("для подкаста нужен мозг — подключите Legasy Brain 🧠 или свою модель: студия → «Мозг»")
         return dict(prof)
 
     def _cloud(self):
@@ -236,7 +236,7 @@ class Podcasts(MakeMixin, VoiceMixin):
         return pin, pout, got.get("tts", 0.002)
 
     def _voice_cloud(self):
-        """Голос облака Dewiar для выпуска -> RemoteTTS или None (облако не подключено, стоп-кран, голос выбран свой)."""
+        """Голос облака YaPro Katya_3 Осмысление для выпуска -> RemoteTTS или None (облако не подключено, стоп-кран, голос выбран свой)."""
         tt = self.host.s.get("tts") or {}
         if (self.host.s.get("privacy") or {}).get("local_only"):
             return None
@@ -273,7 +273,7 @@ class Podcasts(MakeMixin, VoiceMixin):
         pr = self._price(prof)
         cloud_voice = self._voice_cloud() is not None
         eng = (self.host.s.get("tts") or {}).get("engine")
-        out["voice"] = "голоса Dewiar" if cloud_voice else "голоса ElevenLabs" if eng == "elevenlabs" else \
+        out["voice"] = "голоса YaPro Katya_3 Осмысление" if cloud_voice else "голоса ElevenLabs" if eng == "elevenlabs" else \
             "голоса вашего сервера голоса" if eng == "remote" else "голоса этого компьютера"
         tal = 0.0
         if pr:
@@ -338,7 +338,7 @@ class Podcasts(MakeMixin, VoiceMixin):
             info = getattr(self._cloud(), "info", None) or {}
             from cloud import is_cloud
             if is_cloud(prof) and info.get("empty"):
-                raise PodcastError("на ИИ-балансе пусто — пополните его (студия → «Dewiar.pro»), и подкаст получится")
+                raise PodcastError("на ИИ-балансе пусто — пополните его (студия → «YaPro Katya_3 Осмысление.pro»), и подкаст получится")
             if resume:
                 d = self._find(resume)
                 meta = self._meta(d)

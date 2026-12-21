@@ -11,7 +11,7 @@
   выгрузка .md / .txt; «вспомни, что я говорил» видит и отложенные беседы;
 — №156: Ctrl+B прячет меню слева (раздел на всю ширину), выбор помнится;
 — №164: файлы к новой задаче — во «Входящие» папки задачи (у документов — их текст рядом), задача знает о них;
-— №154: сочетание «Позвать Лиру» (Ctrl+Alt+Space; GNOME — своё сочетание с «--mic», Windows — второй RegisterHotKey),
+— №154: сочетание «Позвать Катю» (Ctrl+Alt+Space; GNOME — своё сочетание с «--mic», Windows — второй RegisterHotKey),
   команда mute_toggle;
 — №155: карточка виджета — текст крупнее вместе с ней, уголок для растягивания виден, место запоминается при «спрятать»/выходе;
 — №159: Джарвис — ворчливый дворецкий с сухой иронией (новый текст, прежний — в OLD_DEFAULTS), сценарий экзамена."""
@@ -20,9 +20,9 @@ import base64, json, os, re, socket, stat, subprocess, sys, tempfile, threading,
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 SHOT = os.environ.get("CHAT086_SHOT")           # папка — снимки всех новых элементов в светлой и тёмной теме
 fails = []
 
@@ -78,12 +78,12 @@ srv = ThreadingHTTPServer(("127.0.0.1", UP), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
     "ui": {"intro": "done", "welcome": "done", "news_seen": "99.0.0"},
     "report": {"pulse": False}, "team": {"route": False}, "tools": {"enabled_all": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{UP}/v1", "model": "qwen-mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_DRY_TOOLS="1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_DRY_TOOLS="1")
 
 
 def texts(msgs):
@@ -134,16 +134,16 @@ try:
         nwords = len(re.findall(r"Слово\d+", S["last"][0] or ""))
         ok(0 < nwords < 40, f"остановлено на полпути ({nwords} из 40 слов)")
         # ── обычный ответ: «Подробности» ──
-        pg.fill("#ch-text", "Как дела у Лиры?"); pg.press("#ch-text", "Enter")
+        pg.fill("#ch-text", "Как дела у Кати?"); pg.press("#ch-text", "Enter")
         pg.wait_for_selector("#ch-msgs .ch-acts.last [data-regen]", timeout=20000); pg.wait_for_timeout(500)
         L = call("chat_list", {"limit": 10})["items"]
         a1 = L[-1]
         m = a1.get("meta") or {}
-        ok(m.get("model") == "qwen-mock" and m.get("tin") == 1234 and m.get("tout") == 56 and 0 <= m.get("first", -1) <= m.get("total", -1) and a1.get("who") == "lira",
+        ok(m.get("model") == "qwen-mock" and m.get("tin") == 1234 and m.get("tout") == 56 and 0 <= m.get("first", -1) <= m.get("total", -1) and a1.get("who") == "katya",
            f"у ответа — метрики: модель, первое слово, весь ответ, токены: {m}")
         pg.click(f"#ch-msgs [data-info='{a1['id']}']"); pg.wait_for_timeout(300)
         dl = pg.inner_text(f"#ch-meta-{a1['id']}")
-        ok("qwen-mock" in dl and "1 234 на входе" in dl.replace(" ", " ") and "56 в ответе" in dl and "Лира" in dl and "через" in dl and pg.locator(".ch-tl i").count() == 1,
+        ok("qwen-mock" in dl and "1 234 на входе" in dl.replace(" ", " ") and "56 в ответе" in dl and "Катя" in dl and "через" in dl and pg.locator(".ch-tl i").count() == 1,
            f"«Подробности» раскрылись: {dl!r}")
         ok(pg.get_attribute(f"#ch-msgs [data-info='{a1['id']}']", "aria-expanded") == "true", "у кнопки — aria-expanded")
         shot("details")
@@ -159,10 +159,10 @@ try:
         L = call("chat_list", {"limit": 10})["items"]
         a2 = L[-1]
         ok(a2["id"] == a1["id"] and len(a2.get("vars") or []) == 1 and a2["vars"][0]["text"] == a1["text"] and a2["text"] != a1["text"]
-           and sum(1 for x in L if x["role"] == "user" and x["text"] == "Как дела у Лиры?") == 1,
+           and sum(1 for x in L if x["role"] == "user" and x["text"] == "Как дела у Кати?") == 1,
            f"«Ещё раз» — новый ответ вариантом той же записи, вопрос не задвоился: {a2['text']!r} / {[v['text'] for v in a2.get('vars') or []]}")
         rq = REQ[nreq] if len(REQ) > nreq else []
-        ok("Как дела у Лиры?" in texts(rq) and a1["text"] not in texts(rq), "модель переспросили тем же вопросом, прежнего ответа она не видит")
+        ok("Как дела у Кати?" in texts(rq) and a1["text"] not in texts(rq), "модель переспросили тем же вопросом, прежнего ответа она не видит")
         shot("variants")
         pg.click(f"#ch-msgs [data-vp='{a1['id']}'][data-d='-1']"); pg.wait_for_timeout(200)
         V = pg.evaluate(f"() => [document.querySelector('#ch-msgs .ch-pg b').textContent, [...document.querySelectorAll('#ch-msgs .cl-m:not(.out) .tx')].pop().textContent]")
@@ -171,19 +171,19 @@ try:
         # ── «Изменить» ──
         u = [x for x in L if x["role"] == "user"][-1]
         pg.click(f"#ch-msgs [data-edit='{u['id']}']"); pg.wait_for_timeout(200)
-        ok(pg.is_visible("#ch-edit") and pg.input_value("#ch-edit") == "Как дела у Лиры?", "«Изменить» — поле с текстом вопроса прямо в пузыре")
+        ok(pg.is_visible("#ch-edit") and pg.input_value("#ch-edit") == "Как дела у Кати?", "«Изменить» — поле с текстом вопроса прямо в пузыре")
         shot("edit")
         nreq = len(REQ)
-        pg.fill("#ch-edit", "Как дела у Патрика?"); pg.press("#ch-edit", "Enter")
-        pg.wait_for_function("() => [...document.querySelectorAll('#ch-msgs .cl-m:not(.out) .tx')].pop().textContent.includes('Патрика')", timeout=20000)
+        pg.fill("#ch-edit", "Как дела у Катерины?"); pg.press("#ch-edit", "Enter")
+        pg.wait_for_function("() => [...document.querySelectorAll('#ch-msgs .cl-m:not(.out) .tx')].pop().textContent.includes('Катерины')", timeout=20000)
         pg.wait_for_timeout(500)
         L = call("chat_list", {"limit": 10})["items"]
         users = [x for x in L if x["role"] == "user"]
-        ok(users[-1]["id"] == u["id"] and users[-1]["text"] == "Как дела у Патрика?" and users[-1].get("edited")
-           and not any(x["id"] == a1["id"] for x in L) and L[-1]["role"] == "assistant" and "Патрика" in L[-1]["text"],
+        ok(users[-1]["id"] == u["id"] and users[-1]["text"] == "Как дела у Катерины?" and users[-1].get("edited")
+           and not any(x["id"] == a1["id"] for x in L) and L[-1]["role"] == "assistant" and "Катерины" in L[-1]["text"],
            f"вопрос исправлен, прежний ответ убран, новый — после него: {[(x['role'], x['text'][:30]) for x in L[-3:]]}")
         rq = texts(REQ[nreq]) if len(REQ) > nreq else ""
-        ok("Как дела у Патрика?" in rq and "Как дела у Лиры?" not in rq and a2["text"] not in rq, f"модель видит исправленный вопрос, а не прежний: {rq[-200:]!r}")
+        ok("Как дела у Катерины?" in rq and "Как дела у Кати?" not in rq and a2["text"] not in rq, f"модель видит исправленный вопрос, а не прежний: {rq[-200:]!r}")
         ok("изменено" in pg.inner_text("#ch-msgs"), "у исправленного вопроса — «изменено»")
         # ── беседы ──
         th0 = call("chat_threads")["threads"]
@@ -194,19 +194,19 @@ try:
         pg.fill("#ch-text", "Меня зовут Пётр, запомни для этой беседы"); pg.press("#ch-text", "Enter")
         pg.wait_for_selector("#ch-msgs .cl-m:not(.out) >> text=Ответ", timeout=20000); pg.wait_for_timeout(600)
         rq = texts(REQ[nreq])
-        ok("Патрика" not in rq and "Лиры" not in rq, "в новой беседе модель не видит прежнюю")
+        ok("Катерины" not in rq and "Кати" not in rq, "в новой беседе модель не видит прежнюю")
         pg.click("#ch-th"); pg.wait_for_timeout(300)
         rows = pg.evaluate("() => [...document.querySelectorAll('#ch-thl li')].map(li => [li.classList.contains('on'), li.querySelector('b').textContent])")
         ok(len(rows) == 2 and rows[0][0] and rows[0][1].startswith("Меня зовут Пётр") and rows[1][1].startswith("Расскажи медленно"),
            f"список бесед: открытая первой, прежняя — ниже: {rows}")
         shot("threads")
         pg.click("#ch-thl li:nth-child(2) .ch-tho"); pg.wait_for_timeout(1200)
-        ok("Как дела у Патрика?" in pg.inner_text("#ch-msgs") and "Пётр" not in pg.inner_text("#ch-msgs"), "открыли прежнюю — её лента")
+        ok("Как дела у Катерины?" in pg.inner_text("#ch-msgs") and "Пётр" not in pg.inner_text("#ch-msgs"), "открыли прежнюю — её лента")
         nreq = len(REQ)
         pg.fill("#ch-text", "А что я спрашивал?"); pg.press("#ch-text", "Enter")
         pg.wait_for_function("() => [...document.querySelectorAll('#ch-msgs .cl-m:not(.out) .tx')].pop().textContent.includes('что я спрашивал')", timeout=20000)
         rq = texts(REQ[nreq])
-        ok("Как дела у Патрика?" in rq and "Пётр" not in rq, f"память модели — своей беседы: {rq[-240:]!r}")
+        ok("Как дела у Катерины?" in rq and "Пётр" not in rq, f"память модели — своей беседы: {rq[-240:]!r}")
         th = call("chat_threads")["threads"]
         pid = [t for t in th if not t["active"]][0]["id"]
         call("chat_thread_rename", {"id": pid, "title": "Про Петра"})
@@ -214,7 +214,7 @@ try:
         ok(any(t["title"] == "Про Петра" and t["named"] for t in th), "переименовали")
         # выгрузка
         md = call("chat_export", {"fmt": "md"}); tx = call("chat_export", {"id": pid, "fmt": "txt"})
-        ok(md["name"].endswith(".md") and md["text"].startswith("# Расскажи медленно") and "**Вы**" in md["text"] and "**Лира**" in md["text"] and "Как дела у Патрика?" in md["text"],
+        ok(md["name"].endswith(".md") and md["text"].startswith("# Расскажи медленно") and "**Вы**" in md["text"] and "**Катя**" in md["text"] and "Как дела у Катерины?" in md["text"],
            f"выгрузка .md: {md['name']} {md['text'][:120]!r}")
         ok(tx["name"] == "Про Петра.txt" and "Вы:" in tx["text"] and "Меня зовут Пётр" in tx["text"] and "**" not in tx["text"], f"выгрузка .txt другой беседы: {tx['text'][:120]!r}")
         pg.click("#ch-exp summary"); pg.wait_for_timeout(200)
@@ -222,7 +222,7 @@ try:
         with pg.expect_download() as dl_info:
             pg.click("#ch-exp [data-fmt='txt']")
         dl = dl_info.value; raw = Path(dl.path()).read_bytes()
-        ok(dl.suggested_filename.endswith(".txt") and raw.startswith(b"\xef\xbb\xbf") and "Как дела у Патрика?" in raw.decode("utf-8-sig"),
+        ok(dl.suggested_filename.endswith(".txt") and raw.startswith(b"\xef\xbb\xbf") and "Как дела у Катерины?" in raw.decode("utf-8-sig"),
            f"«Сохранить → .txt» — файл с меткой UTF-8 (Блокнот Windows): {dl.suggested_filename}")
         # «вспомни, что я говорил» видит отложенную беседу
         sys.path.insert(0, str(ROOT / "core"))
@@ -269,7 +269,7 @@ try:
                                     {"name": "x", "b64": "@@@"}])
     ok(got[0] == "Входящие/отчёт.html" and any(g.endswith("(текст).txt") for g in got) and "Выручка" in (d / "Входящие/отчёт (текст).txt").read_text(encoding="utf-8")
        and not (tmp / "отчёт.html").exists(), f"у документа — его текст рядом, путь из имени не выходит из папки: {got}")
-    # ── №154: «Позвать Лиру» ──
+    # ── №154: «Позвать Катю» ──
     from websockets.sync.client import connect
     ws = connect(f"ws://127.0.0.1:{PORT}", open_timeout=5).__enter__()
     ws.send(json.dumps({"cmd": "hello", "token": (tmp / "cfg/token").read_text().strip()})); ws.recv(timeout=10)
@@ -311,7 +311,7 @@ r1 = HK.gnome_set(True, "Ctrl+Alt+N", HK.command(ROOT))
 r2 = HK.gnome_set(True, "Ctrl+Alt+Space", HK.command(ROOT, "mic"), "mic")
 st = HK.gnome_state("Ctrl+Alt+Space", "mic")
 lst = json.loads(db.read_text())[f"{HK.GN_SCHEMA}|custom-keybindings"]
-ok(r1[0] and r2[0] and st["on"] and st["binding"] == "<Control><Alt>space" and st["command"].endswith("--mic") and lst.count("dewiar-") == 2,
+ok(r1[0] and r2[0] and st["on"] and st["binding"] == "<Control><Alt>space" and st["command"].endswith("--mic") and lst.count("katya3-") == 2,
    f"GNOME: оба сочетания рядом: {r2} {st}")
 r3 = HK.gnome_set(True, "Ctrl+Alt+N", HK.command(ROOT, "mic"), "mic")
 ok(not r3[0] and "закинуть идею" in r3[1], f"та же клавиша, что у «Закинуть идею», — не отбираем: {r3}")

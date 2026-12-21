@@ -5,7 +5,7 @@ beat и силой kick (звук компьютера и свой плеер); 
 «Образов» вздрагивают (stage.kick), «Музыка» спрашивает ядро чаще."""
 import json, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import numpy as np  # noqa: E402
 import sysmusic as SM  # noqa: E402
@@ -47,7 +47,7 @@ b = SM.Beat(); b.beat, b.kick = 5, 0.8
 ok(b.out(True) == {"beat": 5, "kick": 0.8} and b.out(False)["kick"] == 0.0, "в ответе — счётчик ударов и сила (тишина — сила 0)")
 sm = (ROOT / "core/sysmusic.py").read_text(encoding="utf-8"); rd = (ROOT / "core/radio.py").read_text(encoding="utf-8")
 ok("**self._beat.out(self.playing)" in sm and "self._beat.feed(buf, np, 16000)" in sm, "звук компьютера: удары — в mm_vis")
-ok("**self._beat.out(self.sounding)" in rd and "self._beat.feed(xm, np, RATE)" in rd, "свой плеер Лиры: удары — в mm_vis")
+ok("**self._beat.out(self.sounding)" in rd and "self._beat.feed(xm, np, RATE)" in rd, "свой плеер Кати: удары — в mm_vis")
 
 sj = (ROOT / "ui/assets/scene.js").read_text(encoding="utf-8")
 ok("vis.beat !== beatN) stage.kick(" in sj, "частицы «Образов» на удар вздрагивают (stage.kick)")

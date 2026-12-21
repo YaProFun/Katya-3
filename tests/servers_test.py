@@ -1,16 +1,16 @@
 """Серверы по SSH: разбор команд (разрушительное — нельзя, опасное — с предупреждением, «только посмотреть» — отдельно);
-добавить сервер по паролю один раз → дальше вход по ключу Dewiar, пароль нигде не сохранён; команда на сервере;
+добавить сервер по паролю один раз → дальше вход по ключу YaPro Katya_3 Осмысление, пароль нигде не сохранён; команда на сервере;
 подмена сервера (другой отпечаток) — отказ; через ассистента: команда только после «да», «снеси всё» — защита
 не спрашивая; «только посмотреть» без вопроса — если так настроено. Сервер — настоящий sshd на 127.0.0.1."""
 import asyncio, json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 os.chmod(tmp, 0o755)
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 from servers import Servers, ServerError, check  # noqa: E402
 
@@ -26,7 +26,7 @@ ok(all(W(c) for c in ["reboot", "sudo systemctl reboot", "rm -rf /var/www/old", 
    "опасное — только с предупреждением: перезагрузка, удаление папки, DROP DATABASE, брандмауэр, остановка ssh")
 ok(all(RO(c) for c in ["df -h", "free -m", "uptime", "systemctl status nginx --no-pager", "journalctl -u nginx -n 50 --no-pager",
                        "tail -n 100 /var/log/nginx/error.log | grep -i error", "docker ps -a", "sudo nginx -t", "ss -tlnp",
-                       "du -sh /var/log/* 2>/dev/null | sort -h | tail", "curl -sI https://dewiar.pro", "ls -la /var/www"]),
+                       "du -sh /var/log/* 2>/dev/null | sort -h | tail", "curl -sI https://katya3.local", "ls -la /var/www"]),
    "«только посмотреть»: df, free, status, journalctl, tail|grep, docker ps, nginx -t, ss, du|sort, curl -I")
 ok(all(CH(c) for c in ["systemctl restart nginx", "echo 1 > /etc/x", "apt install htop", "docker restart web", "find /tmp -delete",
                        "journalctl --vacuum-size=200M", "certbot renew", "curl -d x=1 https://a", "sed -i s/a/b/ f", "mysql -e 'DELETE FROM t'"]),
@@ -84,16 +84,16 @@ try:
     except ServerError as e:
         bad = str(e)
     ok("не принял пароль" in bad and not sv.items, f"неверный пароль — понятная ошибка, сервер не добавлен ({bad[:60]}…)")
-    s = sv.add("сайт", "127.0.0.1", USER, SPORT, password=PW, aliases=["dewiar.pro"])
+    s = sv.add("сайт", "127.0.0.1", USER, SPORT, password=PW, aliases=["katya3.local"])
     saved = (tmp / "cfg/servers.json").read_text(encoding="utf-8")
     ok(s["fingerprint"].startswith("SHA256:") and PW not in saved and "password" not in saved
        and (tmp / "cfg/ssh/id_ed25519").exists() and oct((tmp / "cfg/ssh/id_ed25519").stat().st_mode)[-3:] == "600",
-       f"сервер добавлен: ключ Dewiar поставлен, отпечаток {s['fingerprint'][:20]}…; пароль нигде не сохранён")
+       f"сервер добавлен: ключ YaPro Katya_3 Осмысление поставлен, отпечаток {s['fingerprint'][:20]}…; пароль нигде не сохранён")
     auth = Path(f"/home/{USER}/.ssh/authorized_keys").read_text()
-    ok(sv.pubkey() in auth and auth.count(sv.pubkey()) == 1, "на сервере — один ключ Dewiar (повторно не дописывается)")
+    ok(sv.pubkey() in auth and auth.count(sv.pubkey()) == 1, "на сервере — один ключ YaPro Katya_3 Осмысление (повторно не дописывается)")
     r = sv.run("сайт", "df -h / && whoami")
     ok(r["code"] == 0 and "Filesystem" in r["output"] and USER in r["output"], "команда на сервере по ключу, без пароля")
-    ok(sv.run("dewiar.pro", "echo привет")["output"] == "привет" and sv.find("сервер сайта")["id"] == s["id"],
+    ok(sv.run("katya3.local", "echo привет")["output"] == "привет" and sv.find("сервер сайта")["id"] == s["id"],
        "сервер находится по имени, адресу-псевдониму и «сервер сайта»")
     r = sv.run("сайт", "exit 3")
     ok(r["code"] == 3, "код выхода команды виден")
@@ -127,10 +127,10 @@ try:
     import websockets  # noqa: E402
     LLM, PORT = free_port(), free_port()
     (tmp / "cfg/settings.json").write_text(json.dumps({
-        "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+        "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
         "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "chat"}}}}))
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-               DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+               KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
     mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
     core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                             stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)

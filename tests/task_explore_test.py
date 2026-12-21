@@ -14,7 +14,7 @@ import os
 import tempfile
 from pathlib import Path
 
-os.environ["DEWIAR_TASK_BROWSER"] = "0"
+os.environ["KATYA3_TASK_BROWSER"] = "0"
 from task_mock import Host, Mock, done, ok, wait_for  # noqa: E402
 import tasks as TK  # noqa: E402
 import tasks_base as TKB  # noqa: E402 — подменяемые имена задач живут здесь (чистое ядро 1.0.10)
@@ -268,8 +268,8 @@ if sync_playwright:
             ok(pg.locator("#t-view .hlp").count() == len(d["helpers"]) and "ПОМОЩНИКИ" in txt.upper() and "Разведчик" in txt
                and "вернул на доработку" in txt and "шагов 12 из 60" in txt, f"студия ({skin or 'по умолчанию'}): помощники в карточке задачи")
             ok(pg.locator("#t-view .fhead .tbud.half").inner_text() == "бюджет 54 %", "бюджет задачи — в шапке карточки (половина — янтарным)")
-            if os.environ.get("DEWIAR_SHOTS"):
-                pg.locator("#t-view").screenshot(path=os.environ["DEWIAR_SHOTS"] + f"/task-helpers-{skin or 'default'}.png")
+            if os.environ.get("KATYA3_SHOTS"):
+                pg.locator("#t-view").screenshot(path=os.environ["KATYA3_SHOTS"] + f"/task-helpers-{skin or 'default'}.png")
             if not skin:
                 pg.evaluate("S = S || {}; S.ui = S.ui || {}; S.llm = S.llm || { profiles: {} }; S.tasks = S.tasks || {}; loadTasks()")
                 pg.wait_for_timeout(300)
@@ -282,8 +282,8 @@ if sync_playwright:
                 pg.evaluate("openTask('%s')" % te.id)
                 pg.wait_for_timeout(400)
                 ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "узкое окно — без горизонтальной прокрутки")
-                if os.environ.get("DEWIAR_SHOTS"):
-                    pg.locator("#t-view").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/task-helpers-narrow.png")
+                if os.environ.get("KATYA3_SHOTS"):
+                    pg.locator("#t-view").screenshot(path=os.environ["KATYA3_SHOTS"] + "/task-helpers-narrow.png")
             ok(not errs, f"без ошибок на странице ({skin or 'по умолчанию'}): {errs[:2]}")
             pg.close()
         b.close()

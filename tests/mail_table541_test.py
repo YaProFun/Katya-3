@@ -5,10 +5,10 @@
 без библиотек), инструмент mail_table и быстрый путь без модели. Поддельный IMAP — с литералом имени файла в BODYSTRUCTURE."""
 import email.utils, os, socket, socketserver, sys, tempfile, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_DOWNLOADS=str(tmp / "dl"),
-                  DEWIAR_DRY_TOOLS="1")
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_DOWNLOADS=str(tmp / "dl"),
+                  KATYA3_DRY_TOOLS="1")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -17,105 +17,105 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson two — “Watch”.",
    "tts": "Hi! This is AI Academy, lesson two — Watch."
   },
   {
    "id": "s2a",
    "scene": "wait",
-   "who": "lira",
+   "who": "katya",
    "sub": "Sometimes you just wait: for a movie to download, a neural network to answer, an application to be approved.",
    "tts": "Sometimes you just wait: for a movie to download, a neural network to answer, an application to be approved."
   },
   {
    "id": "s2b",
    "scene": "wait",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "And you sit there staring at the screen. Every two minutes.",
    "tts": "And you sit there staring at the screen. Every two minutes."
   },
   {
    "id": "s3a",
    "scene": "ask",
-   "who": "lira",
-   "sub": "Don't sit there. Tell me: “Lira, tell me when the movie has downloaded.”",
-   "tts": "Don't sit there. Tell me: Lira, tell me when the movie has downloaded."
+   "who": "katya",
+   "sub": "Don't sit there. Tell me: “Katya, tell me when the movie has downloaded.”",
+   "tts": "Don't sit there. Tell me: Katya, tell me when the movie has downloaded."
   },
   {
    "id": "s3b",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll keep watch, and you get on with your day.",
    "tts": "I'll keep watch, and you get on with your day."
   },
   {
    "id": "s4a",
    "scene": "kinds",
-   "who": "lira",
+   "who": "katya",
    "sub": "I keep an eye on the screen — and notice when what you're waiting for appears.",
    "tts": "I keep an eye on the screen — and notice when what you're waiting for appears."
   },
   {
    "id": "s4b",
    "scene": "kinds",
-   "who": "lira",
+   "who": "katya",
    "sub": "On a folder — when a file appears in “Downloads”.",
    "tts": "On a folder — when a file appears in Downloads."
   },
   {
    "id": "s4c",
    "scene": "kinds",
-   "who": "lira",
+   "who": "katya",
    "sub": "And on a web page — when the right word shows up. For example, “Approved”.",
    "tts": "And on a web page — when the right word shows up. For example, Approved."
   },
   {
    "id": "s5a",
    "scene": "done",
-   "who": "patrik",
-   "sub": "And while Lira keeps watch, you can have a cup of tea.",
-   "tts": "And while Lira keeps watch, you can have a cup of tea."
+   "who": "katerina",
+   "sub": "And while Katya keeps watch, you can have a cup of tea.",
+   "tts": "And while Katya keeps watch, you can have a cup of tea."
   },
   {
    "id": "s5b",
    "scene": "done",
-   "who": "lira",
+   "who": "katya",
    "sub": "Done — the movie has downloaded!",
    "tts": "Done — the movie has downloaded!"
   },
   {
    "id": "s5c",
    "scene": "done",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll say it out loud and send it to your phone — even if you're in another room.",
    "tts": "I'll say it out loud and send it to your phone — even if you're in another room."
   },
   {
    "id": "s6a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All watches are in the studio, in the “Watch” section: what we're waiting for and how long I'll keep waiting.",
    "tts": "All watches are in the studio, in the Watch section: what we're waiting for and how long I'll keep waiting."
   },
   {
    "id": "s6b",
    "scene": "how",
-   "who": "lira",
-   "sub": "To stop a watch — right there, or by voice: “Lira, stop watching.”",
-   "tts": "To stop a watch — right there, or by voice: Lira, stop watching."
+   "who": "katya",
+   "sub": "To stop a watch — right there, or by voice: “Katya, stop watching.”",
+   "tts": "To stop a watch — right there, or by voice: Katya, stop watching."
   },
   {
    "id": "s7a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s7b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

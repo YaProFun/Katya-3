@@ -1,12 +1,12 @@
 """Отчёт №362 (27.10): «Не может сказать температуру в спальне, 2 дня назад умела». Показания датчиков умного дома
-Яндекса (properties: температура, влажность, CO2…) Dewiar не читал вовсе — ни быстрой командой, ни инструментом.
+Яндекса (properties: температура, влажность, CO2…) YaPro Katya_3 Осмысление не читал вовсе — ни быстрой командой, ни инструментом.
 Теперь: «какая температура в спальне», «сколько градусов в детской», «в спальне какая влажность» — сразу, без модели
 (компьютер и телефон); нет датчика в комнате — так и сказать; давно не обновлялся — сказать, от какого времени данные;
 «температура в Москве» — не умный дом (погода); у модели smart_home list — с показаниями."""
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

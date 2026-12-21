@@ -2,7 +2,7 @@
 обрезанным на 60 знаках посреди слова («…внести в базу з»). Теперь — по слову и без предлога в хвосте; короткие — как были."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from tasks_base import _clean  # noqa: E402
 fails = []

@@ -8,7 +8,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -31,7 +31,7 @@ STUB = """(say) => { window._sys = []; window._srv = 0;
   D.recognizer = () => true;
   D.toast = (t) => toasts.push(t);
   D.listenServer = (g) => { window._srv++; setTimeout(() => N.ev(JSON.stringify({ type: 'stt_error', g, code: -2,
-      msg: 'сервер распознавания ответил 402: Заряд Dewiar Облака закончился. Пополнить — в кабинете.' })), 30); };
+      msg: 'сервер распознавания ответил 402: Заряд YaPro Katya_3 Осмысление Облака закончился. Пополнить — в кабинете.' })), 30); };
   D.listen = (g) => { window._sys.push(g); setTimeout(() => { N.ev(JSON.stringify({ type: 'stt_start', g }));
       N.ev(JSON.stringify({ type: 'stt_result', g, text: say.shift() || '' })); }, 30); };
 }"""
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { sttSysUntil = 0; D.recognizer = () => false; S.stt = { engine: 'server', url: 'http://127.0.0.1:9/v1', key: 'k' }; }")
     pg.evaluate("() => listen()"); pg.wait_for_timeout(400)
     bot = pg.evaluate("document.querySelector('#bot').textContent")
-    ok("Заряд Dewiar Облака закончился" in bot and "напишите текстом" in bot, f"нет своего распознавания — сказано, что ответил сервер: {bot!r}")
+    ok("Заряд YaPro Katya_3 Осмысление Облака закончился" in bot and "напишите текстом" in bot, f"нет своего распознавания — сказано, что ответил сервер: {bot!r}")
     # 1.0.95: сервер молчит (500, нет связи) — слушает телефон (tests/fallback1129_test.py); отказ 400 — как раньше
     pg.evaluate("""() => { D.recognizer = () => true; D.listenServer = (g) => setTimeout(() => N.ev(JSON.stringify({ type: 'stt_error', g, code: -2, msg: 'сервер распознавания ответил 400: bad audio' })), 20); }""")
     pg.evaluate("() => listen()"); pg.wait_for_timeout(300)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { const c = document.querySelector('#wg-on'); c.checked = false; c.dispatchEvent(new Event('change')); }"); pg.wait_for_timeout(100)
     ok(pg.evaluate("JSON.parse(D.widgetState()).on") is False and not pg.evaluate("!!document.querySelector('#wg-pin')"), "выключили — значок убран из системы")
     b.close()
-src = (ROOT / "android/src/pro/dewiar/app/Net.java").read_text(encoding="utf-8")
+src = (ROOT / "android/src/pro/katya3/app/Net.java").read_text(encoding="utf-8")
 ok('getJSONObject("error").optString("message"' in src, "Android: в ошибке распознавания — и что сказал сервер")
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
 ok(".CaptureWidget" in man and "@xml/widget_capture" in man, "Android: значок «Записать» объявлен")

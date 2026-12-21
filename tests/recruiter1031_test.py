@@ -3,14 +3,14 @@
 — резюме из папки: Word, RTF, текст (PDF — тем же knowledge.extract ядра); повтор не заводится;
 — без модели: ФИО, телефон, почта, Telegram, город, возраст, стаж, должность, зарплата, языки (rabota.by / hh и свободные);
 — сигналы «уточнить»: стаж больше возможного по возрасту, senior при малом стаже, нет контактов;
-— вакансия и отбор по словам (технологии весят больше); оценка Лиры по пяти критериям — итог по весам 40/30/13/10/7;
+— вакансия и отбор по словам (технологии весят больше); оценка Кати по пяти критериям — итог по весам 40/30/13/10/7;
 — воронка этапов и заметки; плагин встроенный, дело по будням, MCP отвечает."""
 import json, os, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_PLUGIN_DATA"] = str(tmp / "data")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_PLUGIN_DATA"] = str(tmp / "data")
 fails = []
 
 
@@ -49,7 +49,7 @@ sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(ROOT / "data/plugins/recruiter"))
 import server as R  # noqa: E402
 
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps({"folder": str(CV)})
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps({"folder": str(CV)})
 r = R.add("")
 names = sorted(x["name"] for x in r["added"])
 ok(names == ["Sidorov Ivan", "Иванов Пётр Сергеевич", "Петрова Анна Викторовна"], f"три резюме из папки настроек (Word, RTF, текст): {names}")
@@ -97,14 +97,14 @@ ok(R.lst(q="python")["total"] == 1, "поиск по словам в резюм�
 R.update(si["id"], remove=True)
 ok(len(R.load()["cands"]) == 2, "кандидата можно удалить")
 
-env = dict(os.environ, DEWIAR_PLUGIN_DATA=str(tmp / "d2"), PYTHONPATH=str(ROOT / "core"))
+env = dict(os.environ, KATYA3_PLUGIN_DATA=str(tmp / "d2"), PYTHONPATH=str(ROOT / "core"))
 msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "recruit_add", "arguments": {}}}]
 p = subprocess.run([sys.executable, str(ROOT / "data/plugins/recruiter/server.py")], input="\n".join(json.dumps(x) for x in msgs) + "\n",
                    capture_output=True, text=True, env=env, timeout=60)
 out = [json.loads(x) for x in p.stdout.splitlines() if x.strip()]
 tl = out[1]["result"]["tools"] if len(out) > 1 else []
-tm = [t for t in tl if not (t.get("_meta") or {}).get("dewiar/page")]     # 03.11: действия только для страницы плагина модели не видны
+tm = [t for t in tl if not (t.get("_meta") or {}).get("katya3/page")]     # 03.11: действия только для страницы плагина модели не видны
 ok(len(tm) == 9 and all(t["annotations"]["readOnlyHint"] for t in tl) and sum(len(t["description"]) for t in tm) < 1400,
    f"девять действий для помощницы, короткие описания (подсказка модели не раздувается): {len(tm)}, {sum(len(t['description']) for t in tm)}")
 res = json.loads(out[2]["result"]["content"][0]["text"]) if len(out) > 2 else {}

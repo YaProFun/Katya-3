@@ -10,7 +10,7 @@ import json, os, shutil, subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     ok("ПЛАНЫ ПОЛЬЗОВАТЕЛЯ на этот день" in sysm and "подрядчик" in sysm, "«что у меня в среду?» — модель сразу видит запомненную встречу")
     # проверка «обещала программу»
     MOM = "Вот вариант — тёплый, без пафоса, можно отправить в мессенджер или написать на открытке: «Мам, с днём рождения!»"
-    K = pg.evaluate("""([m]) => [claimedAction(m, new Set(), 'Лира, помоги придумать короткое тёплое поздравление для мамы с днём рождения.'),
+    K = pg.evaluate("""([m]) => [claimedAction(m, new Set(), 'Катя, помоги придумать короткое тёплое поздравление для мамы с днём рождения.'),
         (claimedAction('Готово, калькулятор сделан — он уже на экране.', new Set(), 'Сделай калькулятор чаевых') || {}).tool]""", [MOM])
     ok(K[0] is None and K[1] == "make_app", f"поздравление «на открытке» — не обещание программы; «калькулятор готов» без make_app — да: {K}")
     # схема — не программой

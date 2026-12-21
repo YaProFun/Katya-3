@@ -27,11 +27,11 @@ from collections import Counter
 
 from settings import STATE_DIR
 
-log = logging.getLogger("dewiar.night")
+log = logging.getLogger("katya3.night")
 KIND_RU = {"error": "ошибки программы", "task": "задачи", "job": "дела по расписанию", "llm": "связь с моделью"}
 NO_RETRY = ("bug", "loop", "idle_model", "access")
 # Не ошибки программы, а состояние модели и сети человека: заряд, ключ, связь, занятость, окно контекста.
-# №235 (24.10): «Дело по расписанию не удалось: Заряд Dewiar Облака закончился» уходило разработчику отчётом «при сбое».
+# №235 (24.10): «Дело по расписанию не удалось: Заряд YaPro Katya_3 Осмысление Облака закончился» уходило разработчику отчётом «при сбое».
 SETUP_RX = re.compile(r"заряд|талер|баланс|credits|quota|402|max_tokens|ключ|401|403|forbidden|подключ|connect|интернет|сеть|network|"
                       r"resolve|много людей|занят|перегруж|429|503|busy|не ответил вовремя|timed? ?out|таймаут|окна контекста|context|"
                       r"не запущена|не отвечает|недоступ", re.I)

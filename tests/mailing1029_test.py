@@ -5,7 +5,7 @@
 отправить. Сотрудникам — по почте из карточки (team_member_set). Инструмент модели — с подтверждением."""
 import os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import mailing  # noqa: E402
 from mailing import Mailing, MailingError, parse_list, render  # noqa: E402

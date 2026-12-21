@@ -8,7 +8,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -41,7 +41,7 @@ with sync_playwright() as p:
           if (!msgs.some(m => m.role === "tool")) return { text: "", calls: [{ id: "c1", name: "make_app", args: JSON.stringify({ title: "Калькулятор", html: HTML }) }], finish: "tool_calls" };
           return { text: "", calls: [], finish: "stop" };
         }
-        if (mode === "net1") { mode = "ok"; throw Object.assign(new Error("связь с сервером оборвалась"), { net: true, raw: "failed to connect to dewiar.pro after 15000ms", url: "https://dewiar.pro/dwrapp/cloud.php" }); }
+        if (mode === "net1") { mode = "ok"; throw Object.assign(new Error("связь с сервером оборвалась"), { net: true, raw: "failed to connect to katya3.local after 15000ms", url: "https://katya3.local/dwrapp/cloud.php" }); }
         onText("Фотосинтез — это когда растение делает сахар из света."); return { text: "Фотосинтез — это когда растение делает сахар из света.", calls: [], finish: "stop" };
       };
       await ask("Кодер, сделай калькулятор на html");
@@ -68,9 +68,9 @@ with sync_playwright() as p:
       let saved = null; D.saveDownloadB64 = (n, m, b) => { saved = [n, m, b]; return "Загрузки/" + n; };
       savePhoto(); R.saved = saved;
       // связь
-      R.errCity = netErr("failed to connect to dewiar.pro/1.2.3.4 (port 443) after 15000ms", "https://dewiar.pro/dwrapp/cloud.php");
+      R.errCity = netErr("failed to connect to katya3.local/1.2.3.4 (port 443) after 15000ms", "https://katya3.local/dwrapp/cloud.php");
       R.errHome = netErr("failed to connect to /192.168.1.46 (port 9099)", "http://192.168.1.46:9099/dwrapp/cloud.php");
-      R.errRefused = netErr("ECONNREFUSED", "https://dewiar.pro/x");
+      R.errRefused = netErr("ECONNREFUSED", "https://katya3.local/x");
       D.setPref("net_inc", "[]");
       mode = "net1";
       const n0 = seen.length;

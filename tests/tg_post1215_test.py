@@ -1,4 +1,4 @@
-"""Идея №623 (14.12): «изучи идеи из поста t.me/bezsmuzi/20241» — Лира не могла прочитать пост: страница Telegram
+"""Идея №623 (14.12): «изучи идеи из поста t.me/bezsmuzi/20241» — Катя не могла прочитать пост: страница Telegram
 подгружает текст скриптом. У публичного поста есть открытая версия без скриптов (?embed=1), у канала — лента t.me/s/канал.
 Чтение страницы (компьютер — tools_web.read_webpage, телефон — readPage) идёт туда; служебные ссылки (joinchat, proxy,
 addstickers…) и не-Telegram — как были. Текст поста из открытой версии достаётся обычным разбором страницы."""
@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tools_web as W  # noqa: E402
 fails = []

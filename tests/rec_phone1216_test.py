@@ -1,12 +1,12 @@
 """1.1.93 «Аудио» на телефоне (26-rec.js; RecService.java, AudioFile.java; общие ui/assets/recui.js и recbrief.js):
-скрепка — «Записать звук» и «Аудиофайл»; запись — кольцо волны вокруг Лиры, время, «Пауза» / «Стоп», пока пишет — Лира не
+скрепка — «Записать звук» и «Аудиофайл»; запись — кольцо волны вокруг Кати, время, «Пауза» / «Стоп», пока пишет — Катя не
 слушает; «Стоп» — «Запись сохранена» и «Расшифровать и сделать выжимку»; расшифровка — сервер распознавания (transcribeFile),
-выжимка — модель по data/recbrief.json (window.DEWIAR_BRIEF); лист «Запись»: суть, задачи, «В заметки» (папка «Записи»),
+выжимка — модель по data/recbrief.json (window.KATYA3_BRIEF); лист «Запись»: суть, задачи, «В заметки» (папка «Записи»),
 «Напомнить о задачах» (по сроку — напоминания), «Весь текст»; «Аудиофайл» — та же дорога. Сборка: файлы в APK."""
 import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -24,7 +24,7 @@ for x in ("entities.js", "rich.js", "skins.js", "skins.css", "recui.js", "recbri
 shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-(www / "briefspec.js").write_text("window.DEWIAR_BRIEF = " + json.dumps(json.loads((ROOT / "data/recbrief.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";", encoding="utf-8")
+(www / "briefspec.js").write_text("window.KATYA3_BRIEF = " + json.dumps(json.loads((ROOT / "data/recbrief.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";", encoding="utf-8")
 GOOD = {"title": "Планёрка по запуску", "summary": "Обсудили запуск, перенесли на март.", "points": ["Бюджет утверждён"], "decisions": ["Запуск — в марте"],
         "tasks": [{"what": "Подготовить смету", "who": "Олег", "when": "до пятницы"}, {"what": "Позвонить юристу", "who": "", "when": ""}]}
 SETUP = """(good) => {
@@ -41,20 +41,20 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 844}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1200)
-    ok(pg.evaluate("!!window.DewiarRec && !!window.DewiarBrief && !!window.DEWIAR_BRIEF"), "общие recui.js, recbrief.js и описание выжимки загружены")
+    ok(pg.evaluate("!!window.Katya3Rec && !!window.Katya3Brief && !!window.KATYA3_BRIEF"), "общие recui.js, recbrief.js и описание выжимки загружены")
     pg.evaluate(SETUP, GOOD)
     pg.evaluate("() => { document.querySelector('#b-att').click(); }"); pg.wait_for_timeout(200)
     items = pg.evaluate("[...document.querySelectorAll('#att-menu button')].map(b => b.textContent.trim())")
     ok(items == ["Сфотографировать", "Фото или файл", "Аудиофайл", "Записать звук"], f"скрепка: {items}")
     pg.evaluate("() => document.querySelector('#att-menu [data-a=rec]').click()"); pg.wait_for_timeout(300)
     st = pg.evaluate("() => ({ rec: document.body.classList.contains('recording'), panel: !!document.querySelector('#recpanel .dwrec-p.on'), ring: !!document.querySelector('#orbwrap .dwrec-ring.on'), file: document.querySelector('#att-file').value })")
-    ok(st["rec"] and st["panel"] and st["ring"] and pg.evaluate("calls[0][0]") == "start", f"«Записать звук» — запись, кольцо вокруг Лиры и плашка: {st}")
+    ok(st["rec"] and st["panel"] and st["ring"] and pg.evaluate("calls[0][0]") == "start", f"«Записать звук» — запись, кольцо вокруг Кати и плашка: {st}")
     pg.evaluate("() => { for (let i = 1; i <= 20; i++) ev({ type: 'rec', state: 'rec', sec: 3600 + i * 0.1, level: (i % 5) / 5 }); }"); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.querySelector('.dwrec-t').textContent") == "1:00:02", "время записи — крупно, с часами")
     pg.evaluate("() => document.querySelector('.dwrec-pz').click()")
     ok(pg.evaluate("calls.some(c => c[0] === 'pause' && c[1] === true)"), "«Пауза» — в службу записи")
     pg.evaluate("() => listen()"); pg.wait_for_timeout(150)
-    ok("Идёт запись" in pg.evaluate("document.querySelector('#bot').textContent"), "пока пишет — Лира не слушает и говорит почему")
+    ok("Идёт запись" in pg.evaluate("document.querySelector('#bot').textContent"), "пока пишет — Катя не слушает и говорит почему")
     pg.evaluate("() => document.querySelector('.dwrec-st').click()")
     pg.evaluate("() => ev({ type: 'rec', state: 'idle', done: { path: '/data/rec/Запись 16.12 15-40.aac', name: 'Запись 16.12 15-40.aac', sec: 754, size: 3100000 } })"); pg.wait_for_timeout(200)
     st = pg.evaluate("() => ({ done: !!document.querySelector('#recpanel .dwrec-p.done'), info: document.querySelector('.dwrec-info').textContent, go: document.querySelector('.dwrec-go').offsetParent !== null })")
@@ -119,12 +119,12 @@ asm = (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8")
 ok("recui.js" in asm and "briefspec.js" in asm, "сборка телефона берёт recui.js, recbrief.js и описание выжимки")
 idx = (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")
 ok(idx.index('src="recui.js"') < idx.index('src="app.js"') and idx.index('src="briefspec.js"') < idx.index('src="app.js"'), "скрипты — раньше app.js")
-java = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+java = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok("getCanonicalFile" in java and "recFile(path)" in java, "мост читает и удаляет только свои записи (files/rec)")
-rs = (ROOT / "android/src/pro/dewiar/app/RecService.java").read_text(encoding="utf-8")
+rs = (ROOT / "android/src/pro/katya3/app/RecService.java").read_text(encoding="utf-8")
 ok("MainActivity.live.get()" in rs and "lastDone" in rs and "ACT_START.equals(action)) Context.class" in rs,
    "служба шлёт события в живой экран, помнит последнюю запись, «на переднем плане» — только для начала записи")
-ma = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
+ma = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
 ok("if (f != null) f.delete();" in ma, "не прочиталась копия выбранного файла — недописанное удалено")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

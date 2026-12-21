@@ -4,7 +4,7 @@
 вопросом системы с найденными записями, а не на слово модели."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money  # noqa: E402
 import tools as T  # noqa: E402

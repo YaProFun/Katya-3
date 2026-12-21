@@ -1,27 +1,27 @@
 """Сквозной тест «Рук» (этап 4): модель вызывает инструменты, ядро их выполняет.
-Программы не запускаются — DEWIAR_DRY_TOOLS пишет команды в файл.
-    python3 tests/e2e_tools_test.py [/tmp/dewiar-test-audio/tools.wav]   (WAV: тишина + «да, выполняй» на 12-й секунде;
+Программы не запускаются — KATYA3_DRY_TOOLS пишет команды в файл.
+    python3 tests/e2e_tools_test.py [/tmp/katya3-test-audio/tools.wav]   (WAV: тишина + «да, выполняй» на 12-й секунде;
     без аргумента — этот файл, его сделает tests/make_audio.py)"""
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 PORT, LLM_PORT = 8796, 8126
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 dry = tmp / "launched.jsonl"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar",
+    "persona": "katya3",
     "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1"}}},
     "stt": {"engine": "remote", "remote": {"base_url": f"http://127.0.0.1:{LLM_PORT}/v1"}}, "tts": {"engine": "espeak"},
     "audio": {"sounds": False, "follow_up_seconds": 0},
     "tools": {"enabled": {"run_command": True}, "search_url": f"http://127.0.0.1:{LLM_PORT}"}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_DRY_TOOLS=str(dry), DEWIAR_WORKSPACE=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_DRY_TOOLS=str(dry), KATYA3_WORKSPACE=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT), "Да, выполняй."])
-# без аргумента — тот же файл, что даёт run_all.sh ($DEWIAR_TEST_AUDIO/tools.wav); нет его — сделаем (make_audio.py)
-WAV = sys.argv[1] if len(sys.argv) > 1 else str(Path(os.environ.get("DEWIAR_TEST_AUDIO", "/tmp/dewiar-test-audio")) / "tools.wav")
+# без аргумента — тот же файл, что даёт run_all.sh ($KATYA3_TEST_AUDIO/tools.wav); нет его — сделаем (make_audio.py)
+WAV = sys.argv[1] if len(sys.argv) > 1 else str(Path(os.environ.get("KATYA3_TEST_AUDIO", "/tmp/katya3-test-audio")) / "tools.wav")
 if not Path(WAV).exists():
     subprocess.run([sys.executable, str(TESTS / "make_audio.py")], check=True, stdout=subprocess.DEVNULL)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", WAV, "--null-audio"], env=env,
@@ -70,9 +70,9 @@ async def run():
     await wait_for(lambda e: e["type"] == "answer" and "Напоминание:" in e.get("text", ""), 15)
     await say("Запиши список покупок")
     await wait_for(lambda e: e["type"] == "answer" and e.get("done") and "Покупки" in e["text"], 15)
-    await say("Позови Лиру")
-    await wait_for(lambda e: e["type"] == "persona" and e.get("persona") == "lira", 15)
-    await wait_for(lambda e: e["type"] == "answer" and e.get("done") and "Я Лира" in e["text"], 15)
+    await say("Позови Катю")
+    await wait_for(lambda e: e["type"] == "persona" and e.get("persona") == "katya", 15)
+    await wait_for(lambda e: e["type"] == "answer" and e.get("done") and "Я Катя" in e["text"], 15)
     rd.cancel()
 
 try:
@@ -93,8 +93,8 @@ checks = {
     "напоминание сработало и прозвучало": any(e["type"] == "reminder" for e in events) and any("Напоминание: Про чайник" in a or "Напоминание: проверить чайник" in a for a in answers),
     "«запиши…»: заметка в папке ассистента": (tmp / "ws/Заметки/Покупки.md").exists() and "молоко" in (tmp / "ws/Заметки/Покупки.md").read_text(),
     "папка создана, напоминания в Напоминания.md": (tmp / "ws/Напоминания.md").exists() and (tmp / "ws/Память/Обо мне.md").exists(),
-    "«позови Лиру»: сменился персонаж": any(e["type"] == "persona" and e.get("persona") == "lira" for e in events),
-    "Лира откликнулась сама, без «Вы: …» в виджете": any(e["type"] == "answer" and e.get("done") and "Я Лира" in e["text"] for e in events)
+    "«позови Катю»: сменился персонаж": any(e["type"] == "persona" and e.get("persona") == "katya" for e in events),
+    "Катя откликнулась сама, без «Вы: …» в виджете": any(e["type"] == "answer" and e.get("done") and "Я Катя" in e["text"] for e in events)
         and not any(e["type"] == "heard" and "позвал" in e.get("text", "") for e in events),
     "в виджет шли события инструментов": any(e["type"] == "tool" and e.get("status") == "done" for e in events),
 }

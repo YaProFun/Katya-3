@@ -1,11 +1,11 @@
-/* Студия Dewiar: раздел «Календарь» (месяц, деньги, лента), окно установки обновления, «Dewiar на телефоне» (QR-коды),
+/* Студия YaPro Katya_3 Осмысление: раздел «Календарь» (месяц, деньги, лента), окно установки обновления, «YaPro Katya_3 Осмысление на телефоне» (QR-коды),
    умный дом Яндекса, Home Assistant и подключённые календари Google/Яндекс (ссылки iCal).
    Команды ядра: calendar_month, money_summary/list/add/delete, reminder_add/cancel, phone_config,
    home_connect/refresh/forget, ha_get/connect/refresh/forget, cal_add/remove/toggle; события money_saved, reminders,
    note_saved (перерисовка календаря), calendars и ha. Ход установки обновления спрашиваем у окна (api().update_progress), а не у ядра: установку
    ведёт ui/app.py, ядро на это время останавливается или перезапускается.
    Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область: qrPretty отсюда нужен
-   links.js и dewiar.js, phFill/shFill/haFill/csFill зовёт dewiar.js после связи с ядром; escH, SVG, I_DEL — из файлов ниже,
+   links.js и katya3.js, phFill/shFill/haFill/csFill зовёт katya3.js после связи с ядром; escH, SVG, I_DEL — из файлов ниже,
    но нужны только при отрисовке. */
 /* ---------- календарь, деньги, список ---------- */
 const CT = { event: ["Встречи", "#4FC3FF"], reminder: ["Напоминания", "#FFC978"], money: ["Деньги", "#4BE3A1"], note: ["Заметки", "#8B8CF7"],
@@ -16,10 +16,10 @@ const CUR_SIGN = { BYN: "руб.", RUB: "₽", USD: "$", EUR: "€", PLN: "zł",
 // выбор валюты в «Деньгах» (30.10, №422: «на ПК валюту не переопределяет — и нет возможности самому выбирать валюту»)
 const CUR_NAME = { BYN: "Белорусский рубль", RUB: "Российский рубль", UAH: "Гривна", KZT: "Тенге", USD: "Доллар США", EUR: "Евро",
   PLN: "Злотый", UZS: "Узбекский сум", KGS: "Киргизский сом", AMD: "Армянский драм", GEL: "Грузинский лари", AZN: "Азербайджанский манат",
-  MDL: "Молдавский лей", GBP: "Фунт стерлингов", ILS: "Шекель", CZK: "Чешская крона", TRY: "Турецкая лира", CNY: "Юань" };
+  MDL: "Молдавский лей", GBP: "Фунт стерлингов", ILS: "Шекель", CZK: "Чешская крона", TRY: "Турецкая катя", CNY: "Юань" };
 const CUR_MANY = { BYN: "белорусских рублях", RUB: "российских рублях", UAH: "гривнах", KZT: "тенге", USD: "долларах", EUR: "евро",
   PLN: "злотых", UZS: "сумах", KGS: "сомах", AMD: "драмах", GEL: "лари", AZN: "манатах", MDL: "леях", GBP: "фунтах", ILS: "шекелях",
-  CZK: "кронах", TRY: "лирах", CNY: "юанях" };
+  CZK: "кронах", TRY: "катях", CNY: "юанях" };
 function moCurFill() {
   const sel = $("#mo-cur"); if (!sel || !calData) return;
   const auto = calData.currency_auto || calData.currency || "RUB", set = calData.currency_set || "";
@@ -298,7 +298,7 @@ function renderDay() {
   sec("Весь день", its.filter(it => (it.type === "event" || it.type === "reminder") && !it.time));
   DAY_GROUPS.forEach(([t, f]) => sec(t, its.filter(f)));
   sec("Деньги", its.filter(it => it.type === "money"));
-  if (!its.length) body.innerHTML = `<p class="dd-empty">В этот день ничего нет. Добавьте напоминание ниже или скажите Лире: «напомни ${d === today ? "сегодня" : dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} в 18:00 позвонить маме».</p>`;
+  if (!its.length) body.innerHTML = `<p class="dd-empty">В этот день ничего нет. Добавьте напоминание ниже или скажите Кате: «напомни ${d === today ? "сегодня" : dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} в 18:00 позвонить маме».</p>`;
   $("#dd-add").innerHTML = addForm("dd", true); bindAdd("dd", d);
 }
 $("#dd-prev").onclick = () => dayShift(-1);
@@ -423,7 +423,7 @@ core.on("money_saved", calRefresh); core.on("reminders", calRefresh); core.on("n
 let updTimer = null, updShown = 0, updStart = 0;
 function updShow(ver, stage, err, u) {
   const o = $("#upd");
-  o.classList.add("on"); $("#upd-ver").textContent = ver ? `Dewiar ${ver}` : "Dewiar";
+  o.classList.add("on"); $("#upd-ver").textContent = ver ? `YaPro Katya_3 Осмысление ${ver}` : "YaPro Katya_3 Осмысление";
   if (!updStart) updStart = Date.now();
   const win = navigator.platform.startsWith("Win");
   const steps = { auth: 0, install: 1, restart: 2, error: -1 }, k = steps[stage] ?? 1;
@@ -454,7 +454,7 @@ function updPoll(ver) {
 }
 $("#upd-x").onclick = () => { clearInterval(updTimer); updStart = 0; updShown = 0; $("#upd").classList.remove("on"); };
 
-/* ---------- Dewiar на телефоне ---------- */
+/* ---------- YaPro Katya_3 Осмысление на телефоне ---------- */
 /* QR-код поаккуратнее: скруглённые точки и «глазки» (сканируется так же — тёмное на белом).
    ec — уровень коррекции ошибок: для длинного текста "L", иначе точек столько, что телефон не разберёт код с экрана.
    -> строка SVG; "" если библиотека assets/qrcode.js не загрузилась. */
@@ -481,9 +481,9 @@ function qrPretty(text, ec) {
 function qrSvg(text) {
   let s = "";
   try { s = qrPretty(String(text || "")); } catch (e) { console.warn("QR:", e); }
-  return s || `<div class="qr-fail">Код не нарисовался. Обновите студию (Ctrl+R) или перезапустите Dewiar.</div>`;
+  return s || `<div class="qr-fail">Код не нарисовался. Обновите студию (Ctrl+R) или перезапустите YaPro Katya_3 Осмысление.</div>`;
 }
-/* Первый код — ссылка на Dewiar.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
+/* Первый код — ссылка на YaPro Katya_3 Осмысление.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
    поэтому рисуется только по кнопке «Показать код». */
 async function phFill() {
   try {
@@ -500,7 +500,7 @@ const SH_ICON = { light: "💡", socket: "🔌", "thermostat": "🌡", cooking: 
 function shFill(h) {
   if (!h) return;
   $("#sh-setup").style.display = h.connected ? "none" : ""; $("#sh-on").style.display = h.connected ? "" : "none";
-  // вход в Яндекс — через общее приложение Dewiar (или своё, если ClientID задан в «Своё приложение»)
+  // вход в Яндекс — через общее приложение YaPro Katya_3 Осмысление (или своё, если ClientID задан в «Своё приложение»)
   const a = $("#sh-auth"); a.href = h.auth_url || "https://oauth.yandex.ru/client/new/";
   a.textContent = h.auth_url ? "Получить ключ" : "Создать приложение Яндекса"; if (!h.auth_url) $("#sh-own").open = true;
   if (document.activeElement !== $("#sh-cid")) $("#sh-cid").value = (S.smarthome && S.smarthome.client_id) || "";
@@ -520,13 +520,13 @@ $("#sh-go").onclick = async (ev) => { const r = $("#sh-res"); ev.target.disabled
   catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; } };
 $("#sh-token").onkeydown = (e) => { if (e.key === "Enter") $("#sh-go").click(); };
 $("#sh-auth").addEventListener("click", () => setTimeout(() => $("#sh-token").focus(), 400));
-// своё приложение Яндекса: ClientID — 32 знака; пусто — общее приложение Dewiar
+// своё приложение Яндекса: ClientID — 32 знака; пусто — общее приложение YaPro Katya_3 Осмысление
 $("#sh-cid").onchange = async () => { const v = $("#sh-cid").value.trim().toLowerCase(), r = $("#sh-res");
   if (v && !/^[0-9a-f]{32}$/.test(v)) { r.className = "res bad"; r.textContent = "ClientID — 32 латинские буквы и цифры, как на странице приложения Яндекса"; return; }
   await save({ smarthome: { client_id: v } }, true); S.smarthome = Object.assign({}, S.smarthome, { client_id: v });
-  shFill(await core.call("home_get")); r.className = "res ok"; r.textContent = v ? "ClientID сохранён — теперь «Получить ключ»." : "Используется общее приложение Dewiar."; };
+  shFill(await core.call("home_get")); r.className = "res ok"; r.textContent = v ? "ClientID сохранён — теперь «Получить ключ»." : "Используется общее приложение YaPro Katya_3 Осмысление."; };
 $("#sh-refresh").onclick = () => core.call("home_refresh").then(shFill).catch(e => toast(e.message));
-// умный дом — на телефон QR-кодом (только ключ дома; через сервер ключ не ходит): dewiar://import?c=… с одним «home»
+// умный дом — на телефон QR-кодом (только ключ дома; через сервер ключ не ходит): katya3://import?c=… с одним «home»
 $("#sh-phone").onclick = async () => { const box = $("#sh-qrbox"); if (box.style.display !== "none") { box.style.display = "none"; $("#sh-qr").innerHTML = ""; return; }
   try { const d = await core.call("phone_home"); $("#sh-qr").innerHTML = qrSvg(d.url); box.style.display = ""; } catch (e) { toast(e.message); } };
 $("#sh-off").onclick = async () => { if (await ask("Отключить умный дом?")) core.call("home_forget").then(shFill).catch(e => toast(e.message)); };

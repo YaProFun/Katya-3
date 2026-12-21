@@ -3,9 +3,9 @@
 import os, sys, threading, time
 from pathlib import Path
 import numpy as np
-ROOT = Path(os.environ.get("DEWIAR_ROOT", Path(__file__).resolve().parent.parent))
+ROOT = Path(os.environ.get("KATYA3_ROOT", Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_AUDIO_BACKEND"] = "libpulse"
+os.environ["KATYA3_AUDIO_BACKEND"] = "libpulse"
 import audio_io as A, pulse, eyes  # noqa: E402
 
 def ok(c, m):
@@ -17,7 +17,7 @@ try:
 except Exception as e:  # noqa: BLE001
     print(f"нет звукового сервера ({e}) — пропускаю\nALL OK"); sys.exit(0)
 
-sink = os.environ.get("DEWIAR_TEST_SINK", info.default_sink_name)
+sink = os.environ.get("KATYA3_TEST_SINK", info.default_sink_name)
 ok(pulse.available(), "libpulse-simple загружается")
 devs = A.list_devices(); ok(any(d["kind"] == "sink" for d in devs), f"устройства без pactl: {len(devs)}")
 cap = A.Capture(device=sink + ".monitor"); cap.open()

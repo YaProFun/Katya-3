@@ -1,10 +1,10 @@
 """Шлюз, который молча выбрасывает поле tools (модель отвечает «не могу»), и шлюз, который на tools отвечает пустотой:
-Dewiar сам определяет, как с ними работать, и действия выполняются."""
+YaPro Katya_3 Осмысление сам определяет, как с ними работать, и действия выполняются."""
 import http.server, json, os, re, socket, sys, tempfile, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 import llm  # noqa: E402
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)

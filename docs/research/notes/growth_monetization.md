@@ -1,6 +1,6 @@
-# Growth channels and monetization for consumer AI assistants / freemium productivity apps (2025–2026) — playbook inputs for Dewiar ("Лира")
+# Growth channels and monetization for consumer AI assistants / freemium productivity apps (2025–2026) — playbook inputs for YaPro Katya_3 Осмысление ("Катя")
 
-Research date: 2026-11-20. Every number is dated where the source gives a date. "(est.)" = estimate or vendor/secondary claim; "(promo)" = source sells something related, treat with caution. Dewiar baseline for comparison (from brief): ~1,500 new PCs/month (RU-speaking), week-1 retention ~34% PC / ~20% phone, prepaid credits ("талеры").
+Research date: 2026-11-20. Every number is dated where the source gives a date. "(est.)" = estimate or vendor/secondary claim; "(promo)" = source sells something related, treat with caution. YaPro Katya_3 Осмысление baseline for comparison (from brief): ~1,500 new PCs/month (RU-speaking), week-1 retention ~34% PC / ~20% phone, prepaid credits ("талеры").
 
 ---
 
@@ -43,9 +43,9 @@ Hard paywalls convert ~5x better and earn ~8x more revenue per install by day 60
 - RevenueCat notes heavy users can cost "dozens of times" more to serve than casual users (no number) — [RevenueCat, Oct 2025](https://www.revenuecat.com/blog/growth/ai-subscription-app-pricing.md).
 
 ### Inferences
-- For Dewiar, pure prepaid credits resemble the "hybrid/consumables" pattern that correlates with lower retention in RevenueCat data; a simple subscription (with credits only as a top-up for heavy use) is the better-evidenced default for consumer AI. Credits remain reasonable for B2B/SMB usage (messages, calls).
+- For YaPro Katya_3 Осмысление, pure prepaid credits resemble the "hybrid/consumables" pattern that correlates with lower retention in RevenueCat data; a simple subscription (with credits only as a top-up for heavy use) is the better-evidenced default for consumer AI. Credits remain reasonable for B2B/SMB usage (messages, calls).
 - Realistic targets for a freemium AI assistant: 2–3% of new installs → paid within ~35 days (RevenueCat freemium median 2.1%); a 7-day trial of the paid tier; push annual plans (AI annual ~21% 1-yr retention vs monthly ~6%).
-- Global anchor price ladder in 2026: ~$5 (Google AI Plus) → $8 (ChatGPT Go) → $20 (Plus/Pro). A Dewiar personal plan at $5–8/mo would sit in the "low price band" that correlates with high retention. In Russia, Yandex's mass AI bundle is 648 ₽/mo (~$7–8, est. rate), with a free tier — Dewiar's RU price should be at or below that.
+- Global anchor price ladder in 2026: ~$5 (Google AI Plus) → $8 (ChatGPT Go) → $20 (Plus/Pro). A YaPro Katya_3 Осмысление personal plan at $5–8/mo would sit in the "low price band" that correlates with high retention. In Russia, Yandex's mass AI bundle is 648 ₽/mo (~$7–8, est. rate), with a free tier — YaPro Katya_3 Осмысление's RU price should be at or below that.
 - Android payments: invest in billing retry/grace (31% of Play cancellations involuntary).
 - Weekly plans should be avoided.
 
@@ -71,7 +71,7 @@ Public numbers for AI-app activation are scarce; the best general benchmark is L
 - Product Hunt example: 400 signups → 98% activation → 1 paying customer (0.25%) — [Product Hunt / Rankfender post (promo)](https://www.producthunt.com/p/rankfender/we-tracked-1-000-product-hunt-launches-here-s-what-the-top-10-did-differently).
 
 ### Inferences
-- Dewiar's week-1 retention (34% PC, 20% phone) is roughly at Lenny's average activation range, but phone is notably weaker — phone first session is the higher-leverage fix.
+- YaPro Katya_3 Осмысление's week-1 retention (34% PC, 20% phone) is roughly at Lenny's average activation range, but phone is notably weaker — phone first session is the higher-leverage fix.
 - Define one "aha" event (e.g., first completed task by voice: an added to-do, a reminder that actually fires the next day, or a site generated in one phrase) and measure D7/D30 for users who hit it vs not (ChartMogul method).
 - Trials should start after the aha moment, not at install.
 
@@ -93,7 +93,7 @@ Duolingo's growth came from optimizing one metric — CURR (current-user retenti
 - OpenClaw (an always-on personal agent) reports ~92% retention and ~45-min sessions (est., vendor page, definitions unclear) — [OpenclawVPS stats (promo)](https://openclawvps.io/blog/openclaw-statistics).
 
 ### Inferences
-- For Dewiar: "Мой день" (дела, заметки, календарь) + a proactive morning briefing is the natural daily trigger; streaks only make sense if tied to a real habit (e.g., "день спланирован N дней подряд"), not to chatting. Use the CURR framing: measure the share of last week's active users who are active this week, and optimize that first.
+- For YaPro Katya_3 Осмысление: "Мой день" (дела, заметки, календарь) + a proactive morning briefing is the natural daily trigger; streaks only make sense if tied to a real habit (e.g., "день спланирован N дней подряд"), not to chatting. Use the CURR framing: measure the share of last week's active users who are active this week, and optimize that first.
 - Referral programs are low-lift for single-user apps (Duolingo +3%); family invitation ("Близкие") is more promising because value is inherently multi-user — but no measured data found.
 
 ### Gaps
@@ -135,7 +135,7 @@ Open source + a technical community launch (Show HN + Reddit) is the strongest p
 - Duolingo referral (free month of Super): +3% new users only — [Lenny's Newsletter](https://lennysnewsletter.com/p/how-duolingo-reignited-user-growth).
 
 ### Inferences
-- For Dewiar's English launch, the best-evidenced small-team sequence: (1) open-source repo `dewiar-app` polished as the distribution asset → (2) Show HN (Tue/Wed 9–10 AM ET) + r/LocalLLaMA / r/selfhosted on the "private, on-device voice assistant" angle → (3) Product Hunt mainly for backlinks and LLM visibility (expect signups, not payments).
+- For YaPro Katya_3 Осмысление's English launch, the best-evidenced small-team sequence: (1) open-source repo `katya3-app` polished as the distribution asset → (2) Show HN (Tue/Wed 9–10 AM ET) + r/LocalLLaMA / r/selfhosted on the "private, on-device voice assistant" angle → (3) Product Hunt mainly for backlinks and LLM visibility (expect signups, not payments).
 - Telecom-bundle analogue for UAE/CIS: possible only via partners (operators, PC OEMs); Airtel case shows ~9x install spike but ~90% fall-off when the offer stops and slow monetization — treat as brand/awareness, not revenue.
 - Referral incentives are low-lift; invest in "invite a close one" only where the feature itself needs two people.
 
@@ -157,7 +157,7 @@ SMBs pay $20–$200/mo for chat/voice AI front-desk tools (with usage caps and o
 - Further pricing guides (not fetched): [CloudTalk AI answering service cost](https://www.cloudtalk.io/blog/how-much-does-ai-answering-service-cost/), [Dupple: AI receptionist cost at 100/300/1,000 calls](https://dupple.com/learn/how-much-does-an-ai-receptionist-cost), [Tidio chatbot pricing](https://tidio.com/blog/chatbot-pricing/), [Landbot WhatsApp chatbot cost](https://landbot.io/whatsapp-business-automation/whatsapp-chatbot-cost), [SleekFlow AI agent cost](https://sleekflow.io/en-us/blog/ai-agent-cost).
 
 ### Inferences
-- Dewiar's SMB features (website chat bot, messenger bot, clients) can be priced as a separate business tier in the $20–100/mo band with included message volume and credit top-ups — credits fit B2B usage better than consumer use.
+- YaPro Katya_3 Осмысление's SMB features (website chat bot, messenger bot, clients) can be priced as a separate business tier in the $20–100/mo band with included message volume and credit top-ups — credits fit B2B usage better than consumer use.
 - The selling comparison is "vs human receptionist/answering service" (20–100x cheaper per vendor claims).
 
 ### Gaps
@@ -179,7 +179,7 @@ Family sharing is a gap among AI assistants: ChatGPT and Claude have no family p
 - Russia: Яндекс Плюс 449 ₽/mo + Алиса Плюс 199 ₽/mo = 648 ₽/mo; annual Плюс 4,490 ₽; free Alice AI and free Alice Pro basic (50 requests/mo) — [checkroi.ru 2026](https://checkroi.ru/blog/alisa-plyus-vs-alisa-pro/).
 
 ### Inferences
-- A Dewiar family plan (e.g., 1 payer + up to 5 "Близкие") is a real differentiator vs ChatGPT/Claude; family plans typically price at ~1.5–2x the individual price (Spotify/Apple pattern — est., not verified in this research).
+- A YaPro Katya_3 Осмысление family plan (e.g., 1 payer + up to 5 "Близкие") is a real differentiator vs ChatGPT/Claude; family plans typically price at ~1.5–2x the individual price (Spotify/Apple pattern — est., not verified in this research).
 - Regional price ladder suggestion (est.): RU/CIS ≈ 300–600 ₽/mo (below Yandex 648 ₽ bundle); US/EU $5–8 personal; UAE ≈ US price (high-income market) — the UAE figure is an inference, not sourced.
 
 ### Gaps

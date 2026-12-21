@@ -1,5 +1,5 @@
 """Страница плагина в студии (владелец 03.11: «плагин включён — появляются команды, а должен быть целый раздел под плагин,
-где его можно настраивать и взаимодействовать… Лира что-то начинает делать — и на этом всё, не работает НИЧЕГО»).
+где его можно настраивать и взаимодействовать… Катя что-то начинает делать — и на этом всё, не работает НИЧЕГО»).
 
 Студия → группа «Плагины» в меню → страница плагина (ui/studio/plugpage.js). Здесь — то, что ей нужно от ядра:
   page()      — шапка (значок, название, состояние серверов и причина, если не запустились), действия плагина из MCP
@@ -7,9 +7,9 @@
   run()       — действие плагина НАПРЯМУЮ, без модели (кнопка «Выполнить» и мост своей страницы ui.html): только среди
                 серверов этого плагина (MCPManager.plugin_call) — чужое действие не вызвать; ответ разобран для показа:
                 JSON — данными, текст — Markdown, картинки — data:, пути к файлам — кнопками «Открыть»;
-  files()     — последние файлы плагина: его папка данных (DEWIAR_PLUGIN_DATA), его папка в папке Dewiar (ui.folder,
+  files()     — последние файлы плагина: его папка данных (KATYA3_PLUGIN_DATA), его папка в папке YaPro Katya_3 Осмысление (ui.folder,
                 «Рисунки») и папки из его настроек (тип folder: «Папка с резюме»);
-  open_path() — открыть файл только внутри этих папок или папки Dewiar;
+  open_path() — открыть файл только внутри этих папок или папки YaPro Katya_3 Осмысление;
   ui_html()   — текст своей страницы плагина (ui.html) для фрейма-песочницы.
 Ключи облака и чужие настройки сюда не попадают: страница получает только значения настроек своего плагина."""
 
@@ -72,7 +72,7 @@ def roots(P, pid, ws_root):
     if ws:
         if p["ui"]["folder"]:
             out.append((ws / p["ui"]["folder"], p["ui"]["folder"]))
-        out.append((ws, "Папка Dewiar"))
+        out.append((ws, "Папка YaPro Katya_3 Осмысление"))
     vals = P.values(pid)
     for s in p["settings"]:
         v = str(vals.get(s["key"]) or "").strip()
@@ -82,8 +82,8 @@ def roots(P, pid, ws_root):
 
 
 def safe_path(P, pid, ws_root, path):
-    """Путь внутри папок плагина или папки Dewiar -> Path; иначе PageError. resolve() раскрывает «..» и ссылки до
-    проверки. Относительный путь — от папки Dewiar (как у ws_open), затем от папки данных плагина."""
+    """Путь внутри папок плагина или папки YaPro Katya_3 Осмысление -> Path; иначе PageError. resolve() раскрывает «..» и ссылки до
+    проверки. Относительный путь — от папки YaPro Katya_3 Осмысление (как у ws_open), затем от папки данных плагина."""
     raw = str(path or "").strip()
     if not raw or "\x00" in raw:
         raise PageError("не указан файл")
@@ -120,8 +120,8 @@ def files(P, pid, ws_root, limit=12):
     _plugin(P, pid)
     seen, items, folders = set(), [], []
     for root, label in roots(P, pid, ws_root):
-        if label == "Папка Dewiar" or not root.is_dir():
-            continue                                  # вся папка Dewiar — не «файлы плагина»: только его подпапка
+        if label == "Папка YaPro Katya_3 Осмысление" or not root.is_dir():
+            continue                                  # вся папка YaPro Katya_3 Осмысление — не «файлы плагина»: только его подпапка
         folders.append({"path": str(root), "label": label})
         n = 0
         for dp, dns, fns in os.walk(root):
@@ -156,7 +156,7 @@ def _tool_view(t, ui):
     ann = t.get("annotations") or {}
     return {"name": t.get("name"), "title": u.get("title") or ann.get("title") or human_name(t.get("name")),
             "hint": u.get("hint") or "", "description": str(t.get("description") or "")[:600], "button": u.get("button") or "",
-            "hidden": bool(u.get("hidden")), "page_only": bool((t.get("_meta") or {}).get("dewiar/page")),
+            "hidden": bool(u.get("hidden")), "page_only": bool((t.get("_meta") or {}).get("katya3/page")),
             "schema": t.get("inputSchema") or {"type": "object", "properties": {}}, "fields": u.get("fields") or {},
             "readonly": bool(ann.get("readOnlyHint"))}
 
@@ -233,7 +233,7 @@ def run(P, mcp, pid, tool, args, ws_root):
     """Действие плагина без модели -> {ok, is_error, error, parts, files: [{path, name, kind, preview?}], ms}."""
     p = _plugin(P, pid)
     if not p["mcp"]:
-        raise PageError("у этого плагина нет своих действий — он работает через разговор с Лирой")
+        raise PageError("у этого плагина нет своих действий — он работает через разговор с Катей")
     if not re.fullmatch(r"[\w.-]{1,64}", str(tool or "")):
         raise PageError("нет такого действия")
     if not isinstance(args, dict):

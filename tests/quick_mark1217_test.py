@@ -4,7 +4,7 @@
 истории «уже сделано — не повторяй»; вопрос программы («Какую сумму записать?») — без пометки."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import answer_rules as A  # noqa: E402
 
@@ -18,10 +18,10 @@ def ok(c, m):
 
 
 h = [{"role": "user", "content": "Напоминай каждую пятницу в 18:00 проверять расходы"},
-     {"role": "assistant", "content": "Хорошо, буду напоминать по пт в 18:00: Проверять расходы.", "quick": True, "who": "lira"},
-     {"role": "user", "content": "Запиши в расходы"}, {"role": "assistant", "content": "Какую сумму записать?", "quick": True, "who": "lira"},
-     {"role": "user", "content": "как дела?"}, {"role": "assistant", "content": "Отлично!", "who": "lira"}]
-out = A.team_window(h, "lira", lambda x: x)
+     {"role": "assistant", "content": "Хорошо, буду напоминать по пт в 18:00: Проверять расходы.", "quick": True, "who": "katya"},
+     {"role": "user", "content": "Запиши в расходы"}, {"role": "assistant", "content": "Какую сумму записать?", "quick": True, "who": "katya"},
+     {"role": "user", "content": "как дела?"}, {"role": "assistant", "content": "Отлично!", "who": "katya"}]
+out = A.team_window(h, "katya", lambda x: x)
 ok("уже сделано — не повторяй" in out[1]["content"], "сделанное программой — с пометкой «уже сделано»")
 ok("уже сделано" not in out[3]["content"], "вопрос программы — без пометки")
 ok("уже сделано" not in out[5]["content"], "ответ модели — без пометки")

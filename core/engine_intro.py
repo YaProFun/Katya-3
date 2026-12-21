@@ -1,4 +1,4 @@
-"""Знакомство при первом запуске: персонаж (по умолчанию Лира) сам представляется голосом, проверяет микрофон,
+"""Знакомство при первом запуске: персонаж (по умолчанию Катя) сам представляется голосом, проверяет микрофон,
 показывает кнопки виджета и предлагает фразы попробовать. Без модели — текст готовый, говорит голос персонажа.
 
 Запуск: сам — при первом запуске (настройка ui.intro == "", у прежних пользователей при обновлении ставится "done"),
@@ -15,7 +15,7 @@ import re
 
 YES_RX = re.compile(r"\b(да|давай|хочу|конечно|можно|ага|угу|хорошо|ладно|окей|ок)\b", re.I)
 NO_RX = re.compile(r"\b(нет|не\s+надо|не\s+нужно|не\s+хочу|потом|не\s+сейчас)\b", re.I)
-_NOT_NAME = {"привет", "здравствуй", "здравствуйте", "алло", "да", "нет", "лира", "патрик", "ок", "хорошо", "слышишь", "спасибо",
+_NOT_NAME = {"привет", "здравствуй", "здравствуйте", "алло", "да", "нет", "катя", "катерина", "ок", "хорошо", "слышишь", "спасибо",
              "меня", "зовут", "я", "это", "микрофон", "проверка", "раз", "два", "три"}
 
 
@@ -248,7 +248,7 @@ class IntroMixin:
             self._first_nudging = False
 
     def _intro_more(self, hearing):
-        """Город (для погоды и «Утра с Лирой») и утро по расписанию. -> False, если знакомство прервали."""
+        """Город (для погоды и «Утра с Катей») и утро по расписанию. -> False, если знакомство прервали."""
         if (self.s.get("morning") or {}).get("city"):
             city = (self.s.get("morning") or {}).get("city")
         else:
@@ -259,9 +259,9 @@ class IntroMixin:
                 return False
             city, said = intro_city(text)
             if city:
-                try:                                   # «в Минске» → «Минск»: так город и покажется в «Утре с Лирой»
+                try:                                   # «в Минске» → «Минск»: так город и покажется в «Утре с Катей»
                     import weatherq
-                    g = weatherq.geocode(city, via=(getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("dewiar_web"))
+                    g = weatherq.geocode(city, via=(getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("katya3_web"))
                     if g and g.get("name"):
                         city = g["name"]
                 except Exception:  # noqa: BLE001
@@ -383,14 +383,14 @@ class IntroMixin:
                                buttons=["b-mic", "b-voice", "b-type"]):
             return
         # --- мозг и что попробовать ---
-        auto_ok = self.s.get("llm", "trial") is not False and (not getattr(self, "wav_input", None) or bool(os.environ.get("DEWIAR_TRIAL")))
+        auto_ok = self.s.get("llm", "trial") is not False and (not getattr(self, "wav_input", None) or bool(os.environ.get("KATYA3_TRIAL")))
         if not self.s.active_llm() and not auto_ok:
             self._intro_say("Чтобы думать и отвечать, мне нужен мозг. Выбери любой: модель на этом компьютере, ключ "
-                            "любимого сервиса — OpenAI или Claude — или мозг Dewiar — на старте подарок. Раздел «Мозг» в студии я открыл.",
+                            "любимого сервиса — OpenAI или Claude — или мозг YaPro Katya_3 Осмысление — на старте подарок. Раздел «Мозг» в студии я открыл.",
                             "brain", page="brain")
             return
-        if not self.s.active_llm():                # 0.69: мозг Dewiar подключается сам, а пока — пробный разговор
-            if not self._intro_say("Мой мозг Dewiar подключается сам — на старте подарок, а отвечать я могу уже сейчас. Захочешь свою "
+        if not self.s.active_llm():                # 0.69: мозг YaPro Katya_3 Осмысление подключается сам, а пока — пробный разговор
+            if not self._intro_say("Мой мозг YaPro Katya_3 Осмысление подключается сам — на старте подарок, а отвечать я могу уже сейчас. Захочешь свою "
                                    "модель или ключ сервиса — раздел «Мозг» в студии.", "brain_auto"):
                 return
         tries = [f"{name}, который час?", "Напомни через пять минут проверить чайник", f"{name}, что ты умеешь?"]

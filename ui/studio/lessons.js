@@ -1,5 +1,5 @@
 /* Студия → «Обучение» → «Видеоуроки» (0.69; владелец 29.10: «показывать их в приложении», видео — с его сервера).
-   Сетка обложек с номером, названием и длительностью; нажали — плеер поверх (видео с dewiar.pro/dwrapp/academy/ или
+   Сетка обложек с номером, названием и длительностью; нажали — плеер поверх (видео с katya3.pro/dwrapp/academy/ или
    YouTube в браузере). Список — academy_list (cloud.php ?p=/academy: только уроки, чьё видео уже загружено). */
 const LSN = { items: null, files: {} };
 /* Файл урока — через ядро, на диск (academy_file; 30.10, владелец, Ubuntu: «„Смотреть“ — бесполезно, обложки нет; может,
@@ -91,13 +91,13 @@ async function lsPlay(l) {
   v.onloadeddata = () => clearTimeout(LSN.t);
 }
 /* Кнопка «Установить видеокодек» (30.10, владелец, Ubuntu: «не открывается видео, только в браузере»): система спросит пароль,
-   поставит gstreamer1.0-libav — и «Перезапустить Dewiar», чтобы окно его увидело. */
+   поставит gstreamer1.0-libav — и «Перезапустить YaPro Katya_3 Осмысление», чтобы окно его увидело. */
 const LS_CODEC_WHY = "Окну программы в Linux не хватает видеокодека — его можно поставить одной кнопкой (система спросит пароль от компьютера). Или смотрите в браузере.";
 function lsCodecBtn(linux) {
   const b = $("#ls-codec"), a = window.api && window.api();
   if (!b) return;
   b.hidden = !(linux && a && a.install_codec);
-  if (LSN.codec === "done") { b.textContent = "Перезапустить Dewiar"; return; }
+  if (LSN.codec === "done") { b.textContent = "Перезапустить YaPro Katya_3 Осмысление"; return; }
   b.textContent = "Установить видеокодек"; b.disabled = false;
 }
 async function lsCodec() {
@@ -107,7 +107,7 @@ async function lsCodec() {
   b.disabled = true; b.textContent = "Ставлю… введите пароль в окне системы";
   let r; try { r = await a.install_codec(); } catch (e) { r = { ok: false, error: String(e && e.message || e) }; }
   b.disabled = false;
-  if (r && r.ok) { LSN.codec = "done"; b.textContent = "Перезапустить Dewiar"; why.textContent = "Видеокодек установлен. Перезапустите Dewiar — и уроки будут играть прямо здесь."; return; }
+  if (r && r.ok) { LSN.codec = "done"; b.textContent = "Перезапустить YaPro Katya_3 Осмысление"; why.textContent = "Видеокодек установлен. Перезапустите YaPro Katya_3 Осмысление — и уроки будут играть прямо здесь."; return; }
   b.textContent = "Установить видеокодек"; why.textContent = "Не получилось: " + ((r && r.error) || "неизвестная ошибка") + ". Пока можно смотреть в браузере.";
 }
 

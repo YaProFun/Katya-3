@@ -14,12 +14,12 @@ function coPhoneFill(c) {
   const lim = +co.lim || 0;
   $("#cl-sub").textContent = `Компания «${co.name}»`;
   $("#cl-co-t").textContent = co.role === "owner"
-    ? `Вы — руководитель. На балансе компании — ${coNumP(co.left)} тал.: с него идут ответы Лиры у всех ${co.seats_n} человек. Сотрудники и приглашения — в Лире на компьютере: «Поручения».`
-    : `За ответы Лиры платит компания «${co.name}». ` + (lim ? `Ваш лимит — ${coNumP(lim)} тал. в месяц, потрачено ${coNumP(co.spent_month)}.` : `Потрачено в этом месяце: ${coNumP(co.spent_month)} тал.`);
+    ? `Вы — руководитель. На балансе компании — ${coNumP(co.left)} тал.: с него идут ответы Кати у всех ${co.seats_n} человек. Сотрудники и приглашения — в Кате на компьютере: «Поручения».`
+    : `За ответы Кати платит компания «${co.name}». ` + (lim ? `Ваш лимит — ${coNumP(lim)} тал. в месяц, потрачено ${coNumP(co.spent_month)}.` : `Потрачено в этом месяце: ${coNumP(co.spent_month)} тал.`);
   const go = $("#cl-co-go");
   go.hidden = co.role === "owner";
   go.onclick = async () => {
-    if (!confirm(`Выйти из компании «${co.name}»? Ответы Лиры снова будет оплачивать ваш собственный баланс.`)) return;
+    if (!confirm(`Выйти из компании «${co.name}»? Ответы Кати снова будет оплачивать ваш собственный баланс.`)) return;
     try { await cloudPost("/company", { op: "leave" }); toast("Вы вышли из компании"); cloudBalance(true).then(cloudFill).catch(() => {}); } catch (e) { toast(e.message); }
   };
   if (co.role !== "owner") { const how = $("#cl-how"); if (how) how.style.display = "none"; const pay = $("#cl-pay"); if (pay) pay.style.display = "none"; }

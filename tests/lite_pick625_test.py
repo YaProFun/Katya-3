@@ -5,8 +5,8 @@
 (фирменная, тёмная, светлая, неоморфизм): у панели непрозрачный фон и в обычном, и в облегчённом виде."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS") or ""
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS") or ""
 fails = []
 
 
@@ -50,8 +50,8 @@ with sync_playwright() as p:
     pg.add_init_script("window.pywebview = { api: new Proxy({}, { get: (t, k) => (...a) => Promise.resolve(true) }) };")
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1200)
     pg.evaluate("() => { const w = document.querySelector('#wlc'); if (w) w.remove(); }")
-    pg.evaluate("() => { personas = [{ id: 'lira', name: 'Лира', color: '#8A9BFF' }, { id: 'patrick', name: 'Патрик', color: '#FFB547' }]; active = 'lira'; }")
-    skins = pg.evaluate("() => (window.DEWIAR_SKINS || []).map(s => s.id)") or []
+    pg.evaluate("() => { personas = [{ id: 'katya', name: 'Катя', color: '#8A9BFF' }, { id: 'patrick', name: 'Катерина', color: '#FFB547' }]; active = 'katya'; }")
+    skins = pg.evaluate("() => (window.KATYA3_SKINS || []).map(s => s.id)") or []
     want = [s for s in ("neusky", "vision", "brand", "snow", "neu", "glass", "skynight") if s in skins]
     ok(len(want) >= 5, f"темы студии на месте: {want}")
     for lite in (False, True):

@@ -1,16 +1,16 @@
-"""№516 и №517 (пакет 04.11, компьютер 0.80.0, Xubuntu): «попросил Лиру сделать краткое описание статьи из заметки, где
+"""№516 и №517 (пакет 04.11, компьютер 0.80.0, Xubuntu): «попросил Катю сделать краткое описание статьи из заметки, где
 есть ссылка — статью прочла, саммари создала, но не смогла сохранить результат в мою же заметку» и «заметка сохранилась,
-ошибка в выводе: Лира писала, что сохранить не смогла». Журнал задачи: save_note(append) дописал в «Заметки/5 Things
+ошибка в выводе: Катя писала, что сохранить не смогла». Журнал задачи: save_note(append) дописал в «Заметки/5 Things
 World-Class Engineers Do That You Don't.md», а проверка итога читала имя как «t.md» (апостроф обрывал имя), трижды
 отклонила итог и остановила задачу «не выполнено». Теперь: update_note — дописать в существующую заметку по пути или
 названию, с однозначным ответом; save_note(append) ищет заметку так же; проверка итога понимает апострофы; read_file в
 задаче читает и заметки из папки ассистента; сценарий экзамена «краткое описание — в ту же заметку»."""
 import datetime as dt, json, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -99,7 +99,7 @@ ok(out.startswith("Готово, сохранено") and "Ещё строка" 
    and not any(p.name.startswith(NAME[:20]) and p != note for p in (root / "Заметки").iterdir()), "save_note(append) с «’» — дописал в ту же")
 out = tools.t_save_note({"title": "Новая мысль", "text": "текст", "append": True}, {"workspace": ws})
 ok(out.startswith("Такой заметки не было — создал новую") and (root / "Заметки" / "Новая мысль.md").exists(), "дописать некуда — честно: создал новую")
-ok(tools.t_save_note({"title": "Покупки", "text": "молоко"}, {"workspace": ws}).startswith("Записал в папку Dewiar: Заметки/Покупки.md"), "обычная новая заметка — как раньше")
+ok(tools.t_save_note({"title": "Покупки", "text": "молоко"}, {"workspace": ws}).startswith("Записал в папку YaPro Katya_3 Осмысление: Заметки/Покупки.md"), "обычная новая заметка — как раньше")
 
 # 4) инструмент виден модели: в списке, в «только безопасном», в главных; просьба «добавь в ту же заметку» — не отбрасывается
 ok("update_note" in tools.TOOLS and tools.TOOLS["update_note"][2] == "safe" and "update_note" in tools.SAFE_CORE, "update_note — безопасный инструмент")

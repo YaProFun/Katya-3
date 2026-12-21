@@ -2,13 +2,13 @@
 некуда, и слово пропадало молча; теперь — громкость системы, как с именем); «„Назад“ не понимает» — «назад» и
 «предыдущая» без имени возвращают станцию, что играла до «дальше» (на компьютере, как «дальше»); «„Играй“ не работает» —
 после «стоп» «играй» / «продолжи» без имени снова включают радио (10 минут после паузы); «„стоп“ перестал работать, а через
-время заработал» — «стоп», пока Лира говорит «Переключаю: …», обрывал только фразу, радио играло дальше: теперь и радио на
+время заработал» — «стоп», пока Катя говорит «Переключаю: …», обрывал только фразу, радио играло дальше: теперь и радио на
 паузу; «стоп стоп» — тоже «стоп». «Чтобы работали и там, где плеер есть управляющий» — открыт плеер «Образы» → «Музыка»:
-«дальше», «назад», «громче», «играй» без имени — кнопки открытого плеера и громкость компьютера. «Лира, продолжай
+«дальше», «назад», «громче», «играй» без имени — кнопки открытого плеера и громкость компьютера. «Катя, продолжай
 играть», «играй дальше» — снова играет (было: вызов и отбой)."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import answer_direct as AD  # noqa: E402
 import listen  # noqa: E402
@@ -61,7 +61,7 @@ el = (ROOT / "core/ears_listen.py").read_text(encoding="utf-8")
 ok("fin.strip() in RESUME_WORDS and not self.radio.playing" in el and "< RESUME_S" in el and "or self._music_view()" in el,
    "слух: «играй» без имени — только когда своё радио недавно на паузе или открыт плеер «Образов»")
 ok('if phrase in MEDIA_STOP and self.radio.playing and not self.meeting:' in el and "all(w in MEDIA_STOP for w in fw)" in el,
-   "«стоп», пока Лира говорит при музыке, — и радио на паузу; «стоп стоп» — тоже пауза")
+   "«стоп», пока Катя говорит при музыке, — и радио на паузу; «стоп стоп» — тоже пауза")
 rd = (ROOT / "core/radio.py").read_text(encoding="utf-8")
 ok("self.paused_at = time.monotonic()" in rd, "радио помнит, когда поставили на паузу")
 ad = (ROOT / "core/answer_direct.py").read_text(encoding="utf-8")
@@ -85,7 +85,7 @@ mm = (ROOT / "core/engine_mymusic.py").read_text(encoding="utf-8")
 ok("self._music_view_at = time.monotonic()" in mm, "сцена «Музыка» спрашивает спектр — ядро знает, что плеер открыт")
 import answer_rules as AR  # noqa: E402
 for t in ["продолжи", "продолжай играть", "играй дальше", "включи обратно", "верни радио", "давай продолжай", "сними с паузы"]:
-    ok(AR.RESUME_RX.match(t) is not None, f"«Лира, {t}» на паузе — снова играет")
+    ok(AR.RESUME_RX.match(t) is not None, f"«Катя, {t}» на паузе — снова играет")
 ok(AR.RESUME_RX.match("продолжи рассказ") is None, "«продолжи рассказ» — не про радио")
 src = (ROOT / "core/engine_music.py").read_text(encoding="utf-8")
 ok('if op == "prev":' in src and "self._rd_back" in src, "«дальше» запоминает станцию — «назад» её возвращает")

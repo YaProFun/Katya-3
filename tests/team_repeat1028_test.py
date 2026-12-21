@@ -6,8 +6,8 @@
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.setdefault("DEWIAR_HOME", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.setdefault("KATYA3_HOME", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

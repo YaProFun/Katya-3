@@ -7,10 +7,10 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import base64, json, os, re, subprocess, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -134,9 +134,9 @@ with sync_playwright() as p:
              "1. первый\n2. второй\n",
              "- [ ] купить хлеб\n- [x] отправить счёт\n",
              "> цитата\n> в две строки\n",
-             "| Имя | Телефон |\n| --- | --- |\n| Лира | 123 |\n| Патрик | 456 |\n",
+             "| Имя | Телефон |\n| --- | --- |\n| Катя | 123 |\n| Катерина | 456 |\n",
              "```python\nprint('x')\n```\n",
-             "Ссылки: [видео](https://youtu.be/lXRiHj9j9Pk) и https://dewiar.pro/dwrapp/\n",
+             "Ссылки: [видео](https://youtu.be/lXRiHj9j9Pk) и https://katya3.local/dwrapp/\n",
              "![скрин](Вложения/скрин%201.png)\n",
              "---\n"]
     rt = pg.evaluate("(cs) => cs.map(c => PadMD.html2md(PadMD.md2html(c)))", cases)

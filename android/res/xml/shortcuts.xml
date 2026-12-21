@@ -2,10 +2,10 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="listen" android:enabled="true" android:icon="@mipmap/ic_launcher"
         android:shortcutShortLabel="@string/sc_listen" android:shortcutLongLabel="@string/sc_listen_long">
-        <intent android:action="pro.dewiar.LISTEN" android:targetPackage="pro.dewiar.app" android:targetClass="pro.dewiar.app.MainActivity"/>
+        <intent android:action="pro.katya3.LISTEN" android:targetPackage="pro.yapro.katya3" android:targetClass="pro.yapro.katya3.MainActivity"/>
     </shortcut>
     <shortcut android:shortcutId="type" android:enabled="true" android:icon="@mipmap/ic_launcher"
         android:shortcutShortLabel="@string/sc_type" android:shortcutLongLabel="@string/sc_type">
-        <intent android:action="pro.dewiar.TYPE" android:targetPackage="pro.dewiar.app" android:targetClass="pro.dewiar.app.MainActivity"/>
+        <intent android:action="pro.katya3.TYPE" android:targetPackage="pro.yapro.katya3" android:targetClass="pro.yapro.katya3.MainActivity"/>
     </shortcut>
 </shortcuts>

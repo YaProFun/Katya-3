@@ -1,7 +1,7 @@
 /* Сквозное шифрование «Близких» — тот же формат, что core/closecrypto.py (описание — там): X25519, seal = поток
    HMAC-SHA256 + тег HMAC-SHA256, ключ сообщения завёрнут для каждого устройства. Без WebCrypto: SHA-256 и X25519 —
    свои, синхронные (WebCrypto асинхронный и бывает недоступен в WebView), чтобы телефон и компьютер считали одинаково.
-   window.DewiarCrypto: keypair, x25519, seal, unseal, encryptFor, decryptFrom, b64e, b64d, utf8, fromUtf8, randomBytes;
+   window.Katya3Crypto: keypair, x25519, seal, unseal, encryptFor, decryptFrom, b64e, b64d, utf8, fromUtf8, randomBytes;
    hmacKey(key) -> (сообщение -> HMAC) — подготовленный ключ, для многих сообщений (PBKDF2 сейфа, safe.js). */
 (function (root) {
   "use strict";
@@ -105,14 +105,14 @@
   function seal(key, data, nonce) {
     if (key.length !== 32) throw new Error("ключ — 32 байта");
     nonce = nonce || randomBytes(16);
-    const kenc = hmac(key, utf8("dewiar-enc")), kmac = hmac(key, utf8("dewiar-mac")), ks = stream(kenc, nonce, data.length);
+    const kenc = hmac(key, utf8("katya3-enc")), kmac = hmac(key, utf8("katya3-mac")), ks = stream(kenc, nonce, data.length);
     const ct = new Uint8Array(data.length); for (let i = 0; i < data.length; i++) ct[i] = data[i] ^ ks[i];
     return cat(nonce, ct, hmac(kmac, cat(nonce, ct)));
   }
   function unseal(key, blob) {
     if (key.length !== 32 || blob.length < 48) throw new Error("повреждённые данные");
     const nonce = blob.subarray(0, 16), ct = blob.subarray(16, blob.length - 32), tag = blob.subarray(blob.length - 32);
-    const kenc = hmac(key, utf8("dewiar-enc")), kmac = hmac(key, utf8("dewiar-mac")), want = hmac(kmac, cat(nonce, ct));
+    const kenc = hmac(key, utf8("katya3-enc")), kmac = hmac(key, utf8("katya3-mac")), want = hmac(kmac, cat(nonce, ct));
     let diff = 0; for (let i = 0; i < 32; i++) diff |= want[i] ^ tag[i];
     if (diff) throw new Error("не сходится подпись — данные изменены или ключ не тот");
     const ks = stream(kenc, nonce, ct.length), out = new Uint8Array(ct.length);
@@ -121,7 +121,7 @@
   }
   function wrapKey(priv, pub, from, to) {
     const s = x25519(priv, pub); if (!s.some(x => x)) throw new Error("плохой открытый ключ");
-    return hmac(s, utf8(`dewiar-close-v1|${from}|${to}`));
+    return hmac(s, utf8(`katya3-close-v1|${from}|${to}`));
   }
   function keypair() { const priv = randomBytes(32); return { priv, pub: x25519(priv, BASE) }; }
   function encryptFor(payload, priv, myDev, targets) {    // targets — {устройство: открытый ключ (Uint8Array)}
@@ -130,10 +130,10 @@
     return { v: 1, fd: myDev, k: keys, c: b64e(seal(k, utf8(JSON.stringify(payload)))) };
   }
   function decryptFrom(env, priv, myDev, senderPub) {
-    if ((+env.v || 0) !== 1) throw new Error("сообщение новой версии — обновите Dewiar");
+    if ((+env.v || 0) !== 1) throw new Error("сообщение новой версии — обновите YaPro Katya_3 Осмысление");
     const w = (env.k || {})[myDev]; if (!w) throw new Error("сообщение не для этого устройства");
     const k = unseal(wrapKey(priv, senderPub, env.fd || "", myDev), b64d(w));
     return JSON.parse(fromUtf8(unseal(k, b64d(env.c || ""))));
   }
-  root.DewiarCrypto = { sha256, hmac, hmacKey, x25519, keypair, seal, unseal, wrapKey, encryptFor, decryptFrom, b64e, b64d, utf8, fromUtf8, randomBytes, BASE };
+  root.Katya3Crypto = { sha256, hmac, hmacKey, x25519, keypair, seal, unseal, wrapKey, encryptFor, decryptFrom, b64e, b64d, utf8, fromUtf8, randomBytes, BASE };
 })(typeof window !== "undefined" ? window : globalThis);

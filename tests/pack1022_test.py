@@ -10,11 +10,11 @@
 import json, os, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
-os.environ["DEWIAR_RATE_WAIT"] = "5,5,5"
+os.environ["KATYA3_RATE_WAIT"] = "5,5,5"
 fails = []
 
 
@@ -84,7 +84,7 @@ ok("openrouter.ai/settings/keys" in (ROOT / "ui/studio/connect.js").read_text(en
 
 # №185: Vosk TTS не успевал — сам перешёл на Piper (auto_piper); лёгкий режим выключился — Piper остаётся
 import tempfile as _tf, types as _ty  # noqa: E402
-os.environ["DEWIAR_CONFIG_DIR"], os.environ["DEWIAR_STATE_DIR"] = _tf.mkdtemp(), _tf.mkdtemp()
+os.environ["KATYA3_CONFIG_DIR"], os.environ["KATYA3_STATE_DIR"] = _tf.mkdtemp(), _tf.mkdtemp()
 from settings import Settings  # noqa: E402
 import engine_brain as EB  # noqa: E402
 for auto, want in ((1792600000, "piper"), (0, "vosk")):

@@ -1,5 +1,5 @@
 """«Подкасты» (0.87) на настоящем ядре и студии: мозг — заглушка, голос — свой сервер голоса (заглушка /v1/audio/speech:
-Лира — 440 Гц, Патрик — 180 Гц). В студии: тема → «Сделать подкаст» → ход по этапам → готовый выпуск с проигрывателем;
+Катя — 440 Гц, Катерина — 180 Гц). В студии: тема → «Сделать подкаст» → ход по этапам → готовый выпуск с проигрывателем;
 в папке ассистента — «Подкасты/…/*.mp3» и «Текст выпуска.md»; запросы голоса — с персонажем каждой реплики
 (_voice_cfg → _engines_for_speech → _synth_mixed ядра); звук открывается в проигрывателе; podcast_delete убирает выпуск."""
 import io
@@ -16,10 +16,10 @@ import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 FAILS = []
 
 
@@ -43,9 +43,9 @@ def free():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
 
-SCRIPT = ("Лира: Почему небо голубое, а закат красный?\nПатрик: Ого. Правда, почему?\nЛира: Солнечный свет рассеивается в воздухе, "
-          "и синий рассеивается сильнее красного.\nПатрик: То есть синего вокруг просто больше?\nЛира: Именно! А на закате свет идёт "
-          "через толстый слой воздуха, и синий теряется по дороге.\nПатрик: Ага, понял.\nЛира: Главное: небо голубое из-за рассеяния, "
+SCRIPT = ("Катя: Почему небо голубое, а закат красный?\nКатерина: Ого. Правда, почему?\nКатя: Солнечный свет рассеивается в воздухе, "
+          "и синий рассеивается сильнее красного.\nКатерина: То есть синего вокруг просто больше?\nКатя: Именно! А на закате свет идёт "
+          "через толстый слой воздуха, и синий теряется по дороге.\nКатерина: Ага, понял.\nКатя: Главное: небо голубое из-за рассеяния, "
           "закат красный из-за длинного пути света. До встречи!")
 
 
@@ -62,7 +62,7 @@ class M(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
         if self.path.endswith("/audio/speech"):
             SPEECH.append((body.get("persona"), body.get("input")))
-            f = 440.0 if body.get("persona") == "lira" else 180.0
+            f = 440.0 if body.get("persona") == "katya" else 180.0
             n = int(24000 * min(3.0, 0.3 + 0.02 * len(body.get("input") or "")))
             pcm = (np.sin(2 * np.pi * f * np.arange(n) / 24000) * 8000).astype(np.int16).tobytes()
             buf = io.BytesIO()
@@ -94,13 +94,13 @@ U = f"http://127.0.0.1:{srv.server_address[1]}/v1"
 tmp = Path(tempfile.mkdtemp()); cfg = tmp / "cfg"; cfg.mkdir()
 PORT = free()
 (cfg / "settings.json").write_text(json.dumps({
-    "persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "mode_seen": 1},
+    "persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "mode_seen": 1},
     "stt": {"engine": "vosk"}, "tts": {"engine": "remote", "remote": {"base_url": U, "model": "tts-1", "sample_rate": 24000}},
     "updates": {"auto_check": False}, "workspace": {"path": str(tmp / "ws")},
     "llm": {"active": "g", "profiles": {"g": {"name": "Мозг", "kind": "openai", "base_url": U, "model": "mock"}}}}), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_FAKE_OUTPUT_MUTED="0")
-env.pop("DEWIAR_WORKSPACE", None)
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_FAKE_OUTPUT_MUTED="0")
+env.pop("KATYA3_WORKSPACE", None)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -117,8 +117,8 @@ try:
         pg.goto((ROOT / "ui/settings.html").as_uri() + f"?token={tok}&port={PORT}"); time.sleep(3)
         pg.click('nav button[data-p="podcast"]'); time.sleep(1.5)
         ok("первый выпуск" in pg.inner_text("#pd-main"), "пустая страница — приглашение")
-        ok(pg.eval_on_selector('#pd-hosts select[data-k="0"]', "s => s.value") == "lira"
-           and pg.eval_on_selector('#pd-hosts select[data-k="1"]', "s => s.value") == "patrik", "ведут по умолчанию Лира и Патрик")
+        ok(pg.eval_on_selector('#pd-hosts select[data-k="0"]', "s => s.value") == "katya"
+           and pg.eval_on_selector('#pd-hosts select[data-k="1"]', "s => s.value") == "katerina", "ведут по умолчанию Катя и Катерина")
         pg.fill("#pd-topic", "Почему небо голубое")
         pg.click('#pd-len button[data-m="5"]')
         time.sleep(1.0)
@@ -132,11 +132,11 @@ try:
         pg.wait_for_function("document.querySelector('#pd-main audio').readyState >= 1", timeout=10000)
         d = pg.evaluate("document.querySelector('#pd-main audio').duration")
         ok(d > 5, f"звук открылся в проигрывателе: {d:.1f} с")
-        ok([x[0] for x in SPEECH[:2]] == ["lira", "patrik"] and all((x[0] == "lira") == x[1].startswith(("Почему", "Солнечный", "Именно", "Главное"))
+        ok([x[0] for x in SPEECH[:2]] == ["katya", "katerina"] and all((x[0] == "katya") == x[1].startswith(("Почему", "Солнечный", "Именно", "Главное"))
                                                                      for x in SPEECH), f"голос — каждой реплике свой персонаж: {[x[0] for x in SPEECH]}")
         mp3 = list((tmp / "ws" / "Подкасты").rglob("*.mp3"))
         md = list((tmp / "ws" / "Подкасты").rglob("Текст выпуска.md"))
-        ok(len(mp3) == 1 and mp3[0].stat().st_size > 5000 and md and "**Патрик:**" in md[0].read_text(encoding="utf-8"),
+        ok(len(mp3) == 1 and mp3[0].stat().st_size > 5000 and md and "**Катерина:**" in md[0].read_text(encoding="utf-8"),
            f"в папке ассистента — MP3 и текст выпуска: {mp3}")
         idx = json.loads((tmp / "st" / "podcasts.json").read_text(encoding="utf-8"))
         ok(len(idx) == 1 and Path(next(iter(idx.values()))) == mp3[0].resolve(), "список для сервера окон — путь к звуку")

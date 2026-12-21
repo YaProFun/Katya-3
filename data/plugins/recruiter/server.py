@@ -1,15 +1,15 @@
 """Плагин «Рекрутер» — MCP-сервер (stdio). Суть модуля владельца AI Recruiter (PHP, 30.10) на Python без своих библиотек:
 
-  • резюме из файла или папки (PDF, Word, ODT, текст) — текст через knowledge.extract ядра Dewiar; одно резюме дважды
+  • резюме из файла или папки (PDF, Word, ODT, текст) — текст через knowledge.extract ядра YaPro Katya_3 Осмысление; одно резюме дважды
     не заводится (по содержимому);
   • без модели достаются ФИО, телефон, почта, Telegram, город, возраст, стаж, желаемая должность и зарплата (форматы
     rabota.by / hh и свободные) и «сигналы честности»: стаж больше возможного по возрасту, senior при малом стаже;
   • вакансии; предварительный отбор кандидатов под вакансию по словам (основы слов, технологии весят больше);
-  • оценку по пяти критериям ставит Лира (она читает резюме), а итог считается здесь по весам — воспроизводимо и
+  • оценку по пяти критериям ставит Катя (она читает резюме), а итог считается здесь по весам — воспроизводимо и
     одинаково для всех кандидатов, как в модуле владельца (навыки 40, опыт 30, формат 13, образование 10, языки 7);
   • воронка: новый → интересен → собеседование → оффер → принят / отказ, заметки с датой.
 
-Все данные — в DEWIAR_PLUGIN_DATA на этом компьютере. Настройки — DEWIAR_PLUGIN_SETTINGS."""
+Все данные — в KATYA3_PLUGIN_DATA на этом компьютере. Настройки — KATYA3_PLUGIN_SETTINGS."""
 
 import hashlib
 import json
@@ -19,7 +19,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or Path.home() / ".dewiar-recruiter")
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or Path.home() / ".katya3-recruiter")
 DATA.mkdir(parents=True, exist_ok=True)
 DB = DATA / "recruiter.json"
 EXTS = {".pdf", ".docx", ".odt", ".txt", ".md", ".rtf", ".html", ".htm"}
@@ -37,7 +37,7 @@ def settings():
     except (OSError, ValueError, KeyError, TypeError):
         pass
     try:
-        s = json.loads(os.environ.get("DEWIAR_PLUGIN_SETTINGS") or "{}")
+        s = json.loads(os.environ.get("KATYA3_PLUGIN_SETTINGS") or "{}")
     except ValueError:
         s = {}
     out.update(s if isinstance(s, dict) else {})
@@ -439,9 +439,9 @@ def assess(c, v, d=None):
            "total": total, "breakdown": bd, "honesty": honesty, "has": got[:12], "missing": miss[:12], "need_years": need,
            "years": round(yrs, 1) if c.get("exp_months") else None, "city": c.get("city") or "", "salary": c.get("salary") or "",
            "languages": c.get("languages") or [], "flags": c.get("flags") or [], "education": has_edu}
-    lira = (c.get("scores") or {}).get(v.get("id"))
-    if lira:
-        out["lira"] = lira["total"]
+    katya = (c.get("scores") or {}).get(v.get("id"))
+    if katya:
+        out["katya"] = katya["total"]
     return out
 
 
@@ -582,7 +582,7 @@ def get(cid):
 
 def board():
     """Всё для своей страницы плагина (ui.html) одним ответом: кандидаты с фактами и оценками, вакансии, этапы.
-    Только для страницы — помощнице не показывается (_meta dewiar/page)."""
+    Только для страницы — помощнице не показывается (_meta katya3/page)."""
     d = load()
     vac = {v["id"]: v["title"] for v in d["vacs"].values()}
     cands = []
@@ -702,7 +702,7 @@ def update(cid, stage="", note="", remove=False):
 def T(name, title, desc, props=None, req=None, page=False):
     return {"name": name, "description": desc, "annotations": {"readOnlyHint": True, "title": title},
             "inputSchema": {"type": "object", "properties": props or {}, **({"required": req} if req else {})},
-            **({"_meta": {"dewiar/page": True}} if page else {})}
+            **({"_meta": {"katya3/page": True}} if page else {})}
 
 
 S_ = {"type": "string"}
@@ -768,7 +768,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-recruiter", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-recruiter", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

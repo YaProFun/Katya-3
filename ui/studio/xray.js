@@ -1,5 +1,5 @@
 /* «Рентген» ответа (план «Качество», владелец 21.11: «пользователь в простой красивой структурированной форме видит, что
-   увидела Лира, как она думала… картой принятия решений, графовыми узлами… мысли Лиры видимыми»). Кнопка «Рентген» под
+   увидела Катя, как она думала… картой принятия решений, графовыми узлами… мысли Кати видимыми»). Кнопка «Рентген» под
    ответом в «Чате» → по центру карта хода: услышала → поняла → собрала → модель → сделала → проверила → ответила.
    Узел — что было на этом шаге одной строкой и цветом: всё хорошо, поправила, не вышло, не понадобилось. Нажали на узел —
    подробности ниже: из чего подсказка (полоса по весу частей), какие действия и чем кончились, какие проверки сработали,
@@ -7,7 +7,7 @@
    (core/xray.py: xray_get). */
 const XR = { cur: null, sel: "route" };
 const XR_PARTS = [["sys", "Правила и персонаж"], ["tools", "Описания действий"], ["prof", "О человеке"], ["hist", "Разговор"], ["ask", "Справка к вопросу"]];
-const XR_KIND = { dewiar: "облако Dewiar", cloud: "сервис по ключу", local: "своя модель", server: "сервер Dewiar дома", none: "мозг не подключён" };
+const XR_KIND = { katya3: "облако YaPro Katya_3 Осмысление", cloud: "сервис по ключу", local: "своя модель", server: "сервер YaPro Katya_3 Осмысление дома", none: "мозг не подключён" };
 const XR_ST = { heard: "Услышала", route: "Поняла", prompt: "Собрала", model: "Модель", acts: "Сделала", checks: "Проверила", answer: "Ответила" };
 const XR_ICO = {
   heard: '<path d="M12 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5v3"/>',
@@ -79,7 +79,7 @@ function xrShow() {
     ov.innerHTML = `<article class="xr-card"><header><div><h2 id="xr-h">Рентген ответа</h2><p class="xr-q"></p></div>`
       + `<button class="xr-save" type="button" title="Весь ход одним файлом: подсказка целиком, действия, проверки, журнал, кто ответил, настройки — без паролей и ключей">Сохранить для разработчика</button>`
       + `<button class="xr-x" aria-label="Закрыть">✕</button></header>
-      <ol class="xr-map" aria-label="Как Лира шла к ответу"></ol><div class="xr-det" aria-live="polite"></div></article>`;
+      <ol class="xr-map" aria-label="Как Катя шла к ответу"></ol><div class="xr-det" aria-live="polite"></div></article>`;
     document.body.appendChild(ov);
     ov.addEventListener("click", (e) => {
       if (e.target === ov || e.target.closest(".xr-x")) return xrClose();
@@ -120,8 +120,8 @@ function xrDetail(r, k) {
   if (k === "heard") return `<h3>Что услышала</h3><blockquote>${escH(r.q || "")}</blockquote><p class="xr-mute">Откуда: ${escH(r.src || "")}. ${new Date((r.ts || 0) * 1000).toLocaleString("ru-RU")}</p>` + xrLog(r, "heard");
   if (k === "route") {
     const path = (r.path || []).length ? `<p class="xr-mute">По пути сработало ещё: ${escH(r.path.join(", "))}</p>` : "";
-    return `<h3>Как поняла вопрос</h3><p>${rt.kind === "cmd" ? `Это быстрая команда «${escH(rt.label)}». Лира выполнила её сама, без модели: так быстрее и надёжнее.`
-      : rt.kind === "model" ? "Быстрой команды для этих слов нет, поэтому Лира собрала подсказку и спросила модель."
+    return `<h3>Как поняла вопрос</h3><p>${rt.kind === "cmd" ? `Это быстрая команда «${escH(rt.label)}». Катя выполнила её сама, без модели: так быстрее и надёжнее.`
+      : rt.kind === "model" ? "Быстрой команды для этих слов нет, поэтому Катя собрала подсказку и спросила модель."
       : "Ни одна команда не подошла, а модель не ответила."}</p>${path}` + xrLog(r, "");
   }
   if (k === "prompt") {
@@ -135,7 +135,7 @@ function xrDetail(r, k) {
     const ctx = (p.ctx || []).length ? `<h4>Справка к вопросу</h4><ul class="xr-list">${p.ctx.map(c => `<li>${escH(c)}</li>`).join("")}</ul>` : "";
     const tools = (p.tools || []).length ? `<h4>Действия на выбор · ${p.tools.length}</h4><p class="xr-tags">${p.tools.map(t => `<code>${escH(t)}</code>`).join(" ")}</p>` : "";
     const full = r.full ? `<button class="btn small" type="button" data-xfull aria-expanded="false">Что ушло в модель — целиком</button><div class="xr-full" hidden>`
-      + `<h4>Инструкция модели</h4><pre>${escH(r.full.system || "")}</pre>${(r.full.msgs || []).map(mm => `<h4>${mm.role === "user" ? "Человек" : mm.role === "assistant" ? "Лира" : escH(mm.role)}</h4><pre>${escH(mm.text)}</pre>`).join("")}</div>`
+      + `<h4>Инструкция модели</h4><pre>${escH(r.full.system || "")}</pre>${(r.full.msgs || []).map(mm => `<h4>${mm.role === "user" ? "Человек" : mm.role === "assistant" ? "Катя" : escH(mm.role)}</h4><pre>${escH(mm.text)}</pre>`).join("")}</div>`
       : `<p class="xr-mute">Полный текст подсказки хранится только для последних ответов.</p>`;
     return `<h3>Из чего собрана подсказка · ≈ ${xrTok(total)} токенов${win ? ` из ${xrTok(win)}` : ""}</h3>`
       + (p.lean ? `<p class="xr-mute">Просто разговор — без правил действий: характер, разговор и главное. Понадобится дело — модель попросит действия.</p>` : "") + `${bar}${legend}${ctx}${tools}${full}` + xrLog(r, "prompt");
@@ -143,19 +143,19 @@ function xrDetail(r, k) {
   if (k === "model") {
     if (!m) return `<h3>Модель</h3><p class="xr-mute">Не понадобилась — ответила быстрая команда.</p>`;
     return `<h3>Кто думал</h3><dl class="xr-dl"><dt>Модель</dt><dd><code>${escH(m.model || "")}</code></dd><dt>Профиль</dt><dd>${escH(m.name || "")}</dd>`
-      + (m.served ? `<dt>Ответил</dt><dd>${escH(m.served)}</dd>` : "")   // облако Dewiar: кто ответил на самом деле (21.11)
+      + (m.served ? `<dt>Ответил</dt><dd>${escH(m.served)}</dd>` : "")   // облако YaPro Katya_3 Осмысление: кто ответил на самом деле (21.11)
       + `<dt>Где думает</dt><dd>${escH(XR_KIND[m.kind] || m.kind || "")}</dd><dt>Окно</dt><dd>${m.window ? xrTok(m.window) + " токенов" : "неизвестно"}</dd>`
       + (r.answer && r.answer.tokens ? `<dt>Токены</dt><dd>${Object.entries(r.answer.tokens).map(([a, b]) => `${a} ${xrTok(b)}`).join(", ")}</dd>` : "") + `</dl>` + xrLog(r, "model");
   }
   if (k === "acts") {
     const acts = r.acts || [];
-    if (!acts.length) return `<h3>Действия</h3><p class="xr-mute">В этом ответе Лира ничего не выполняла — только говорила.</p>` + xrLog(r, "acts");
+    if (!acts.length) return `<h3>Действия</h3><p class="xr-mute">В этом ответе Катя ничего не выполняла — только говорила.</p>` + xrLog(r, "acts");
     return `<h3>Что сделала</h3><ol class="xr-acts">${acts.map(a => `<li class="${a.ok ? "ok" : "fail"}"><b>${escH(a.title || a.name)}</b> <code>${escH(a.name)}</code>`
       + `<span class="xr-st">${a.ok ? "получилось" : "не вышло"} · ${xrSec(a.t)}</span>${a.args ? `<pre>${escH(a.args)}</pre>` : ""}${a.result ? `<p>${escH(a.result)}</p>` : ""}</li>`).join("")}</ol>` + xrLog(r, "acts");
   }
   if (k === "checks") {
     const ch = r.checks || [];
-    return `<h3>Проверки ответа</h3>` + (ch.length ? `<p>Лира проверила свой ответ и поправила ${ch.length === 1 ? "одно место" : `места: ${ch.length}`}:</p><ul class="xr-list">${ch.map(c => `<li>${escH(c.replace(/^✋\s*/, ""))}</li>`).join("")}</ul>`
+    return `<h3>Проверки ответа</h3>` + (ch.length ? `<p>Катя проверила свой ответ и поправила ${ch.length === 1 ? "одно место" : `места: ${ch.length}`}:</p><ul class="xr-list">${ch.map(c => `<li>${escH(c.replace(/^✋\s*/, ""))}</li>`).join("")}</ul>`
       : `<p class="xr-mute">Проверки (обещала — сделала, правда о сделанном, повторы, язык) ничего не нашли.</p>`);
   }
   if (k === "answer") {

@@ -5,7 +5,7 @@
 буфер через 30 с. Теперь argtypes заданы, а в окне программы страница буфер не читает."""
 import imaplib, os, re, smtplib, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import mail as M  # noqa: E402
 fails = []

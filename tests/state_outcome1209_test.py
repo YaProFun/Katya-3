@@ -16,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -27,8 +27,8 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
-os.environ.pop("DEWIAR_DRY_TOOLS", None)
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
+os.environ.pop("KATYA3_DRY_TOOLS", None)
 
 from outcome import count, out_of, say_of  # noqa: E402
 import fast_confirm as F  # noqa: E402

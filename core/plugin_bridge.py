@@ -1,11 +1,11 @@
 """Мост своей страницы плагина — расширение (Creator, 03.11: «чтобы мы были не хуже DeepSeek Creator Mode»).
 
 Страница плагина (ui.html) живёт во фрейме-песочнице студии без сети и без доступа к студии (ui/studio/plugpage.js);
-всё, что ей можно, идёт через window.dewiar → студия → команды ядра. Здесь — то, что добавлено к run/settings/open/ask:
+всё, что ей можно, идёт через window.katya3 → студия → команды ядра. Здесь — то, что добавлено к run/settings/open/ask:
 
   store       — своё хранилище страницы: JSON в папке данных плагина (plugins.data_dir — переживает переустановку и
                 правки словами), не больше STORE_MAX байт; ключ — до 80 знаков, значение null — удалить ключ;
-  data(scope) — данные Лиры, только объявленные в plugin.json ("data": [...]) и только с разрешения человека: студия
+  data(scope) — данные Кати, только объявленные в plugin.json ("data": [...]) и только с разрешения человека: студия
                 спрашивает при первом обращении, выбор хранится в settings.plugins.grants[id][scope] (True / False) и
                 отзывается на странице плагина («Доступ»). Ядро проверяет разрешение ещё раз — студия не может обойти.
                 Области: notes, reminders, money, chat_stats (сколько сообщений по дням и часам, с кем, частые слова —
@@ -106,10 +106,10 @@ def forget(s, pid):
         s.update({"plugins": {"grants": allg}})
 
 
-# ---------- данные Лиры ----------
+# ---------- данные Кати ----------
 _STOP = set("""это как что так вот где когда или если чтобы потом тоже очень можно нужно надо есть был была было были будет
 этот эта эти того тебя меня мне тебе себя свой своя свои наши ваши который которая которые просто сейчас сегодня завтра
-вчера давай сделай скажи покажи пожалуйста спасибо привет хорошо ладно лира лиру лире лирой dewiar почему зачем какой какая
+вчера давай сделай скажи покажи пожалуйста спасибо привет хорошо ладно катя Катю Кате Катей katya3 почему зачем какой какая
 расскажи расскажите подскажи подскажите напомни найди открой включи выключи поставь запиши посмотри можешь сможешь хочу
 какие сколько много мало ещё еще уже только даже потому через после перед около между""".split())
 
@@ -122,9 +122,9 @@ def chat_stats(items, personas=None, days=60):
     """Статистика разговоров без текста: по дням (вы / ответы), по часам и дням недели, по персонажам, частые слова."""
     now = datetime.now()
     start = (now - timedelta(days=days - 1)).date()
-    per_day = {(start + timedelta(days=i)).isoformat(): {"you": 0, "lira": 0} for i in range(days)}
+    per_day = {(start + timedelta(days=i)).isoformat(): {"you": 0, "katya": 0} for i in range(days)}
     hours, week, who, words = [0] * 24, [0] * 7, Counter(), Counter()
-    total = {"you": 0, "lira": 0, "voice": 0, "messenger": 0}
+    total = {"you": 0, "katya": 0, "voice": 0, "messenger": 0}
     first = None
     for x in items:
         try:
@@ -133,12 +133,12 @@ def chat_stats(items, personas=None, days=60):
             continue
         first = dt if first is None or dt < first else first
         mine = x.get("role") == "user"
-        total["you" if mine else "lira"] += 1
+        total["you" if mine else "katya"] += 1
         if mine and x.get("via") == "message":
             total["messenger"] += 1
         key = dt.date().isoformat()
         if key in per_day:
-            per_day[key]["you" if mine else "lira"] += 1
+            per_day[key]["you" if mine else "katya"] += 1
         if mine:
             hours[dt.hour] += 1
             week[dt.weekday()] += 1
@@ -152,7 +152,7 @@ def chat_stats(items, personas=None, days=60):
         except Exception:  # noqa: BLE001
             names[pid] = pid or "Ассистент"
     # серия дней подряд (до сегодня или вчера)
-    active = {k for k, v in per_day.items() if v["you"] or v["lira"]}
+    active = {k for k, v in per_day.items() if v["you"] or v["katya"]}
     streak, d = 0, now.date()
     if d.isoformat() not in active:
         d -= timedelta(days=1)
@@ -173,7 +173,7 @@ def collect(h, scope):
         return chat_stats(items, getattr(h, "personas", None))
     if scope == "chat":
         items = list(getattr(getattr(h, "chatlog", None), "items", []) or [])[-400:]
-        return {"items": [{"at": int(x.get("ts") or 0), "role": "you" if x.get("role") == "user" else "lira",
+        return {"items": [{"at": int(x.get("ts") or 0), "role": "you" if x.get("role") == "user" else "katya",
                            "who": x.get("who") or "", "text": str(x.get("text") or "")[:4000]} for x in items]}
     if scope == "reminders":
         R = getattr(h, "reminders", None)

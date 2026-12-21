@@ -21,4 +21,4 @@
 Повторно запускать не нужно — раскладка уже сделана. Новый план: тот же формат; сначала без `--write` (отчёт), потом
 с ним; заголовки разделов — `python3 tools/split_headers.py <копия прежнего файла> <исходный> <модули…>`; проверки,
 читающие исходник текстом, — `python3 tools/srctext_tests.py core/X.py --write` и строка в `tests/srctext.py`; затем
-`tests/core_snap_test.py` и `tests/run_fast.py` (отдельные проверки вне набора — с `DEWIAR_SYS_LANG=ru`).
+`tests/core_snap_test.py` и `tests/run_fast.py` (отдельные проверки вне набора — с `KATYA3_SYS_LANG=ru`).

@@ -8,7 +8,7 @@ TAG = "Один сейф паролей — на всех ваших устро�
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="12" height="9" rx="1.6"/><path d="M1 17h15"/><rect x="16" y="8" width="6" height="11" rx="1.6"/><path d="M6.4 9.6V8.4a2.1 2.1 0 0 1 4.2 0v1.2"/><rect x="5.6" y="9.6" width="5.8" height="3.2" rx=".8"/></svg>'
 SCENES = ["title", "problem", "sync", "master", "phone", "guard", "how", "end"]
-POS = {"problem": "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"}
+POS = {"problem": "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"}
 CSS = KIT_CSS + KIT2_CSS + """
 #shop { left: 640px; top: 200px; width: 700px; }
 #shop .pg { padding: 30px 34px 34px; border-radius: 16px; background: #fff; }
@@ -67,7 +67,7 @@ APPS = [("📝", "Заметки"), ("⏰", "Дела"), ("💬", "Чат"), ("�
 HTML = """
   <div class="layer" id="L-left">
     <div class="win" id="shop"><div class="bar"><i></i><i></i><i></i><span>🔒 <b>Интернет-магазин «Дом и сад»</b></span></div>
-      <div class="pg"><h4>Вход</h4><small>Чтобы оплатить заказ — войдите</small><label>ЛОГИН</label><div class="f">patrik</div>
+      <div class="pg"><h4>Вход</h4><small>Чтобы оплатить заказ — войдите</small><label>ЛОГИН</label><div class="f">katerina</div>
         <label>ПАРОЛЬ</label><div class="f pw" id="spw"></div><div class="go" id="sgo">Войти и оплатить</div></div></div>
     <div class="card" id="syn"><h3>Сейф паролей</h3>
       <div class="sw" id="sw"><div><b>Один сейф на всех моих устройствах</b><span>Записи уходят на ваши устройства только шифром</span></div><span class="tgl" id="tg1"><i></i></span></div>
@@ -79,7 +79,7 @@ HTML = """
       <div class="dv" style="left:10px;top:30px"><i>💻</i>Ноутбук<small>🔑 ключ здесь</small></div>
       <div class="dv" style="left:440px;top:30px"><i>🖥</i>Рабочий<small>🔑 ключ здесь</small></div>
       <div class="dv" style="left:225px;top:470px"><i>📱</i>Телефон<small>🔑 ключ здесь</small></div>
-      <div class="sv"><b>dewiar.pro</b><code id="hex"></code><small>видит только шифр</small></div></div>
+      <div class="sv"><b>katya3.local</b><code id="hex"></code><small>видит только шифр</small></div></div>
     <div class="card" id="edit"><small>ПОПРАВИЛИ НА КОМПЬЮТЕРЕ</small><div class="row"><i>📶</i>Вайфай дома — новый пароль<em>12:04</em></div>
       <div class="ar">↓</div><div class="row"><i>📱</i>На телефоне — уже новый<em class="ok">✓</em></div>
       <div class="row"><i>🗑</i>Удалили старый домофон — не вернётся<em class="ok">✓</em></div></div>
@@ -93,7 +93,7 @@ HTML = """
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr">
     <div class="pn" id="pA"><h5>🔐 Сейф<small>● открыт</small></h5><div class="srch">🔎 магазин</div>
-      <div class="rec"><div class="t"><i>🛒</i><div><b>Дом и сад</b><small>интернет-магазин</small></div></div><label>ЛОГИН</label><div class="v">patrik</div>
+      <div class="rec"><div class="t"><i>🛒</i><div><b>Дом и сад</b><small>интернет-магазин</small></div></div><label>ЛОГИН</label><div class="v">katerina</div>
         <label>ПАРОЛЬ</label><div class="v">• • • • • • • •</div><div class="bts"><span>👁 Показать</span><span id="cpy">📋 Скопировать</span></div></div>
       <div class="clip" id="clip">""" + RING.format(id="r1") + """<div><b id="clipb">Скопировано</b><span id="clips">сотрётся из буфера через 30 с</span></div></div></div>
     <div class="pn" id="pB1"><h5>Всё</h5><div class="apps">""" + "".join(f'<span class="{"on" if n == "Сейф" else ""}"><i>{e}</i>{n}</span>' for e, n in APPS) + """</div></div>

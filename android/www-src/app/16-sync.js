@@ -1,6 +1,6 @@
 //@ Телефон и веб-версия, часть 16: синхронизация с компьютером через облако.
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
-/* ---------- синхронизация с компьютером через облако Dewiar (cloud.php ?p=/sync) ----------
+/* ---------- синхронизация с компьютером через облако YaPro Katya_3 Осмысление (cloud.php ?p=/sync) ----------
    Напоминания и будильники, заметки, расходы, память «Обо мне» — одинаковые на телефоне и компьютере. Раз в минуту, пока
    приложение открыто, при открытии и сразу после своих изменений: отправляем то, что поменялось с прошлого раза
    (отпечатки — в pref «sync»), и забираем чужое. Одну запись правили на двух устройствах — остаётся более поздняя правка.
@@ -36,17 +36,17 @@ function e2eEnable(on) {
   syncSoon();
 }
 let syncTimer = null, syncBusy = false, syncStatus = { ok: null, at: 0, error: "", devices: [], counts: {} };
-/* Чьи данные: аккаунт dewiar.pro (если вошли) или ключ Dewiar (dw-…). Есть и то и другое — ключ уходит в link
+/* Чьи данные: аккаунт katya3.local (если вошли) или ключ YaPro Katya_3 Осмысление (dw-…). Есть и то и другое — ключ уходит в link
    (X-Sync-Link): сервер связывает их в одно пространство. -> {token, link, base, via} или null — синхронизировать нечем. */
 function syncCred() {
   const key = S.llm.cloud && !S.llm.account && /^dw-/.test(S.llm.api_key || "") ? S.llm.api_key : (S.sync && S.sync.key) || "";
   if (loggedIn()) return { token: S.account.token, link: key, base: ((S.accCloud && S.accCloud.base) || siteUrl("dwrapp/cloud.php")).split("?")[0], via: "аккаунт " + (S.account.login || "") };
-  if (key) return { token: key, link: "", base: (S.llm.cloud ? cloudBase() : CLOUD_URL).split("?")[0], via: "ключ Dewiar …" + key.slice(-4) };
+  if (key) return { token: key, link: "", base: (S.llm.cloud ? cloudBase() : CLOUD_URL).split("?")[0], via: "ключ YaPro Katya_3 Осмысление …" + key.slice(-4) };
   return null;
 }
 const syncSt = () => { try { return JSON.parse(prefGet("sync") || "") || null; } catch (e) { return null; } };
-/* «Дома по Wi-Fi» (0.59, core/homehub.py): синхронизация напрямую с компьютером дома, без dewiar.pro. Подключение — код с
-   экрана компьютера («Устройства» → «Дома по Wi-Fi»): dewiar://home?u=адреса&t=номер ключа&k=ключ&h=узел&n=имя.
+/* «Дома по Wi-Fi» (0.59, core/homehub.py): синхронизация напрямую с компьютером дома, без katya3.local. Подключение — код с
+   экрана компьютера («Устройства» → «Дома по Wi-Fi»): katya3://home?u=адреса&t=номер ключа&k=ключ&h=узел&n=имя.
    S.sync.home {u: [адреса], t, k, h, n}. Каждый запрос — seal(K, {ts, n, body}) с заголовком X-Home, ответ — seal(K, …):
    соседи по Wi-Fi не прочтут и не подделают. Компьютер не в той же сети — обмен ждёт; правки копятся и уйдут потом. */
 /* Чем синхронизироваться (syncChans): облако (syncCred), если есть вход, и компьютер по Wi-Fi, если подключён. До 04.11
@@ -58,14 +58,14 @@ function syncChans() {
   if (homeOn()) { const h = S.sync.home; out.push({ key: "sync_home:" + (h.h || h.t), home: true, token: "home:" + h.h + ":" + h.t, link: "", base: (h.u || [])[0] || "", via: `напрямую по Wi-Fi с «${h.n || "компьютер"}»` }); }
   return out;
 }
-/* Главный канал (04.11): вход в Dewiar есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
+/* Главный канал (04.11): вход в YaPro Katya_3 Осмысление есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
 function syncChan() {
   const cs = syncChans(); if (!cs.length) return null;
   return cs.length > 1 ? Object.assign({}, cs[0], { via: cs[0].via + ` · дома ещё и по Wi-Fi с «${S.sync.home.n || "компьютер"}»`, both: true }) : cs[0];
 }
 const homeOn = () => !!(S.sync && S.sync.home && S.sync.home.t && S.sync.home.k);
 function homeLinkParse(link) {
-  const m = /^dewiar:\/\/home\?(.+)$/.exec(String(link || "").trim()); if (!m) return null;
+  const m = /^katya3:\/\/home\?(.+)$/.exec(String(link || "").trim()); if (!m) return null;
   const q = {}; m[1].split("&").forEach(p => { const i = p.indexOf("="); if (i > 0) q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
   const u = String(q.u || "").split(",").filter(x => /^http:\/\/[\d.]+:\d+\/$/.test(x));
   if (!u.length || !/^[0-9a-f]{6,20}$/.test(q.t || "") || !q.k) return null;
@@ -74,7 +74,7 @@ function homeLinkParse(link) {
 }
 /* Роутер выдал компьютеру другой адрес (0.65; «Дома по Wi-Fi» дальше по списку): прежние адреса молчат — ищем узел в
    своей сети Wi-Fi. Только сеть телефона (/24 его адреса в Wi-Fi; на мобильной связи не ищем), порты — прежние и 8766;
-   узнаём по /hello: {dewiar: "home", id} — id узла из кода. Не чаще раза в 10 минут, по 32 запроса разом. -> адрес или "". */
+   узнаём по /hello: {katya3: "home", id} — id узла из кода. Не чаще раза в 10 минут, по 32 запроса разом. -> адрес или "". */
 let homeSeekAt = 0;
 async function homeSeek() {
   const h = S.sync && S.sync.home;
@@ -88,7 +88,7 @@ async function homeSeek() {
   nets.forEach(n => { for (let i = 1; i < 255; i++) ports.forEach(pt => { const u = `http://${n}.${i}:${pt}/`; if (!(h.u || []).includes(u)) cands.push(u); }); });
   for (let i = 0; i < cands.length; i += 32) {
     const hit = await Promise.all(cands.slice(i, i + 32).map(async (u) => {
-      try { const r = await http("GET", u + "hello", { timeout: 1500 }); const d = JSON.parse(r.body || "{}"); return r.status === 200 && d.dewiar === "home" && d.id === h.h ? u : ""; }
+      try { const r = await http("GET", u + "hello", { timeout: 1500 }); const d = JSON.parse(r.body || "{}"); return r.status === 200 && d.katya3 === "home" && d.id === h.h ? u : ""; }
       catch (e) { return ""; } }));
     const f = hit.find(Boolean);
     if (f) { plog("info", "🏠 компьютер нашёлся по новому адресу в сети Wi-Fi"); return f; }
@@ -115,7 +115,7 @@ async function homePost(c, body, again) {          // c.quick — облако �
     if (f) { h.u = [f].concat((h.u || []).filter(x => x !== f)).slice(0, 6); saveS(); return homePost(Object.assign({}, c, { base: f }), body, true); }
   }
   throw Object.assign(new Error(`компьютер «${h.n || "дома"}» не в этой сети — синхронизируется, когда телефон и компьютер будут в одном Wi-Fi`
-    + (lanAway(c.base) === "wifi" ? " (сейчас телефон в другой сети Wi-Fi — в гостях напрямую компьютер не виден, так и задумано; связь везде — «Устройства» → «Через dewiar.pro»)" : "")), { home: true, net: true, cause: last });
+    + (lanAway(c.base) === "wifi" ? " (сейчас телефон в другой сети Wi-Fi — в гостях напрямую компьютер не виден, так и задумано; связь везде — «Устройства» → «Через katya3.local»)" : "")), { home: true, net: true, cause: last });
 }
 async function homeClaim(link) {
   const p = homeLinkParse(link); if (!p) throw new Error("это не код компьютера для синхронизации по Wi-Fi");
@@ -131,9 +131,9 @@ function homeForget() { S.sync = Object.assign({}, S.sync, { home: null }); save
 async function homeClaimFlow(link) {
   if (kidsOn()) { showBot("В детском режиме устройства подключает взрослый.", "err"); return; }
   const p = homeLinkParse(link); if (!p) { showBot("Это не код компьютера для синхронизации по Wi-Fi.", "err"); return; }
-  if (!confirm(`Синхронизировать этот телефон с компьютером «${p.n}» напрямую по Wi-Fi? Память, заметки и дела станут общими — без интернета и dewiar.pro.`)) return;
+  if (!confirm(`Синхронизировать этот телефон с компьютером «${p.n}» напрямую по Wi-Fi? Память, заметки и дела станут общими — без интернета и katya3.local.`)) return;
   showBot("Подключаюсь к компьютеру…");
-  try { await homeClaim(link); showBot(`Готово — телефон и «${p.n}» теперь одна Лира. Синхронизация идёт сама, когда вы дома в одном Wi-Fi.`); say("Готово!"); }
+  try { await homeClaim(link); showBot(`Готово — телефон и «${p.n}» теперь одна Катя. Синхронизация идёт сама, когда вы дома в одном Wi-Fi.`); say("Готово!"); }
   catch (e) { showBot("Не подключилось: " + (e.message || e) + ". Телефон и компьютер должны быть в одном Wi-Fi.", "err"); }
 }
 function syncHash(o) {                         // FNV-1a по каноническому JSON — отпечаток «как запись лежит у нас»
@@ -235,7 +235,7 @@ function dayTurn(you, bot) {
 }
 function taskToPc(title, goal, to, extra) {
   if (!syncChan() || !S.sync.on) throw new Error("передать задачу компьютеру можно, когда включена синхронизация (Настройки → Ещё)");
-  // cloud — компьютера нет на связи: задачу сделает облако Dewiar (исполнитель на сервере, см. core/cloudrunner.py)
+  // cloud — компьютера нет на связи: задачу сделает облако YaPro Katya_3 Осмысление (исполнитель на сервере, см. core/cloudrunner.py)
   const q = qGet("taskq"); q.push(Object.assign({ id: "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), title: String(title || goal).slice(0, 80), goal: String(goal || title).slice(0, 4000), ts: Date.now() },
     to ? { to, from: devMyName() } : { cloud: true }, extra || {}));       // to — названный компьютер (0.56): облако и другие компьютеры её не берут
   qSet("taskq", q); syncSoon();
@@ -250,7 +250,7 @@ function docTaskBusy() {
     && fresh(Date.parse(x.updated || x.created || "") || 0));
   return t ? { title: t.title, status: t.status, question: t.question } : null;
 }
-const pcOnline = () => (syncStatus.devices || []).some(x => x.pc && x.name !== "Облако Dewiar" && Date.now() / 1000 - (x.seen || 0) < 180);
+const pcOnline = () => (syncStatus.devices || []).some(x => x.pc && x.name !== "Облако YaPro Katya_3 Осмысление" && Date.now() / 1000 - (x.seen || 0) < 180);
 const pcSeen = () => (syncStatus.devices || []).some(x => x.pc && Date.now() / 1000 - (x.seen || 0) < 14 * 86400);   // компьютер на связи (за 2 недели)
 const mindBody = (t) => String(t || "").replace(/^\s*#[^\n]*\n+/, "").replace(/^_[^\n]*_\s*\n+/gm, "").trim();
 /* конституция — правила (честность, подтверждение необратимого, «не помогаю вредить»): в самой подсказке (systemStable) */
@@ -297,7 +297,7 @@ function syncSnapshot(st) {
   }
   if (ks.includes("dayturn")) qGet("dayq").forEach(x => { out["dayturn:" + x.id] = { ts: x.ts, who: x.who, you: x.you, bot: x.bot }; });
   if (ks.includes("taskreq")) qGet("taskq").forEach(x => { out["taskreq:" + x.id] = Object.assign({ title: x.title, goal: x.goal, ts: x.ts, cloud: !!x.cloud }, x.to ? { to: x.to, from: x.from || "" } : {},
-    x.print ? { print: x.print } : {}); });   // print — «распечатай» с телефона: файл в «Облаке Лиры» (id, имя, копий)
+    x.print ? { print: x.print } : {}); });   // print — «распечатай» с телефона: файл в «Облаке Кати» (id, имя, копий)
   if (ks.includes("task")) qGet("taskcmd").forEach(x => { out["task:" + x.id] = Object.assign({}, x.data, { want: x.want, text: x.text, at: x.ts }); });   // «удалить», «ответ» — компьютеру
   if (ks.includes("done")) doneList().forEach(x => { out["done:" + x.id] = { title: x.title, at: +x.at, src: x.src || "", rid: x.rid || "" }; });   // сделанные дела (core/done.py)
   if (ks.includes("persona")) myPersonas().forEach(x => { out["persona:" + x.id] = { name: x.name, gender: x.gender || "female", role: x.role || "", about: x.about || "", color: x.color || "", avatar: x.avatar || "" }; });   // свои персонажи — и на компьютер
@@ -332,7 +332,7 @@ function syncApply(it) {
     if (d.paused) { if (exists) D.alarmCancel(it.id); return true; }
     const was = exists ? JSON.parse(D.alarms() || "[]").find(x => x.id === it.id) : null, note = "note" in d ? d.note : was && was.note;
     // №980 (третий раз, 25.11): кто ставил — приходит с компьютера (d.who); нет — прежний; нет и его — тот, кто главный сейчас
-    // (S.persona), а не «текущий облик» уведомлений, который мог остаться от Патрика
+    // (S.persona), а не «текущий облик» уведомлений, который мог остаться от Катерины
     const who = [d.who, was && was.who, S.persona].find(w => w && PERSONAS.some(p => p.id === w)) || "";
     D.alarmSet(JSON.stringify(Object.assign({ id: it.id, title: d.text || "Напоминание", at: +d.at, kind: ["alarm", "timer"].includes(d.kind) ? d.kind : "reminder", repeat: repFromDict(d.repeat) }, who ? { who } : {},
       note ? { note } : {})));
@@ -370,7 +370,7 @@ function syncApply(it) {
     // душа и конституция идут в подсказку модели: из облака — только текст разумной длины без невидимых знаков (как sync._mind_text)
     if (it.kind === "soul") { const t = mindText(d); if (!t) return false; m.souls[it.id] = { text: t, u: it.updated }; }
     else if (it.kind === "mind" && it.id === "constitution") { const t = mindText(d); if (!t) return false; m.constitution = t; }
-    else if (it.kind === "mind" && it.id === "radarhl") {          // №1299: бриф Радара компьютера — Лире в подсказку (mindPrompt)
+    else if (it.kind === "mind" && it.id === "radarhl") {          // №1299: бриф Радара компьютера — Кате в подсказку (mindPrompt)
       m.radarhl = { day: String(d.day || ""), headline: String(d.headline || "").slice(0, 200),
         items: (Array.isArray(d.items) ? d.items : []).slice(0, 4).map(x => ({ title: String(x.title || "").slice(0, 140), why: String(x.why || "").slice(0, 160) })) };
       saveMind(m); return false; }
@@ -403,7 +403,7 @@ function syncApply(it) {
   return true;
 }
 /* Обмен по всем каналам (04.11, жалоба: «смартфон видит только тот компьютер, с которым синхронизировал по Wi-Fi»):
-   вход в Dewiar есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
+   вход в YaPro Katya_3 Осмысление есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
    своё состояние (pref «sync» — облако, «sync_home:<узел>» — Wi-Fi: rev и отпечатки idx не сбрасываются при смене),
    а очереди (dayturn, taskreq, task) — только в первый удавшийся: их забирает компьютер, второй раз в дневнике не нужно.
    Облако — первым и под syncBusy; Wi-Fi — следом, под своим homeBusy: облако его не ждёт (рецензия 04.11). Облако живо —
@@ -469,7 +469,7 @@ async function syncRun(manual) {
     syncStatus = Object.assign(syncStatus, { ok: false, at: Date.now(), error: bad.err.message, via: bad.c.via, chans: chs });
   }
   // облако не ответило, а по Wi-Fi всё прошло — так и сказать (было «Синхронизация: нет сети» при удачном обмене)
-  if (manual && bad && !bad.err.home) toast(first ? `Синхронизировано по Wi-Fi с «${(S.sync.home || {}).n || "компьютером"}» — dewiar.pro сейчас не ответил`
+  if (manual && bad && !bad.err.home) toast(first ? `Синхронизировано по Wi-Fi с «${(S.sync.home || {}).n || "компьютером"}» — katya3.local сейчас не ответил`
     : typeof devSyncHuman === "function" ? devSyncHuman(bad.err.message) : "Синхронизация: " + bad.err.message);
 }
 /* Состояние обмена канала: облако — pref «sync» (там же шифрование: e2eRemote, resealAll), Wi-Fi — «sync_home:<узел>».
@@ -491,7 +491,7 @@ function syncDevice() {
   cl.device = "phone-" + Math.random().toString(36).slice(2, 12); cl.rev = cl.rev || 0; cl.idx = cl.idx || {}; cl.who = cl.who || "";
   prefSet("sync", JSON.stringify(cl)); return cl.device;
 }
-/* Новый канал (вход в Dewiar у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
+/* Новый канал (вход в YaPro Katya_3 Осмысление у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
    отпечатков: всё уходило заново со временем «сейчас», перебивало правки других устройств и воскрешало удалённое
    (рецензия 04.11: расход, удалённый на «Рабочем», вернулся). Теперь его состояние засевается отпечатками другого канала
    (seed): ушло только то, что и правда изменилось, а из облака пришло всё, включая удаления. Чего в канале после полного
@@ -535,9 +535,9 @@ function noteGlue(st, it, dup) {
 /* дома ли (облако живо — Wi-Fi не ждём): один быстрый запрос к первому адресу */
 async function homeHello(u) {
   const h = S.sync.home; let ok = false;
-  try { const r = await http("GET", u + "hello", { timeout: 3000 }); const d = JSON.parse(r.body || "{}"); ok = r.status === 200 && d.dewiar === "home" && (!h.h || d.id === h.h); }
+  try { const r = await http("GET", u + "hello", { timeout: 3000 }); const d = JSON.parse(r.body || "{}"); ok = r.status === 200 && d.katya3 === "home" && (!h.h || d.id === h.h); }
   catch (e) { ok = false; }
-  if (!ok) throw Object.assign(new Error(`компьютер «${h.n || "дома"}» не в этой сети — всё идёт через dewiar.pro`), { home: true, net: true });
+  if (!ok) throw Object.assign(new Error(`компьютер «${h.n || "дома"}» не в этой сети — всё идёт через katya3.local`), { home: true, net: true });
 }
 /* Один обмен с каналом c: отправить свои изменения и удаления, забрать чужие начиная с номера st.rev — порциями, пока
    сервер отвечает more (не больше 20 порций). Сменился аккаунт или ключ (who) — состояние новое, засеянное другим каналом
@@ -604,9 +604,9 @@ async function syncOne(c, opts) {
     if (qdone.task.length) qSet("taskcmd", qGet("taskcmd").filter(x => !qdone.task.includes(x.id)));   // команда задаче ушла — дальше решает компьютер
     body.changes = [];
     if (srv.some(k => !(st.kinds || []).includes(k))) { st.kinds = srv; st.rev = 0; body.since = 0; save(); continue; }   // сервер узнал новое — история с начала
-    if (!c.home && d.sid && st.sid !== d.sid) {     // 1.0.36: данные слились с другой Лирой («Рядом — ещё одна Лира») — номер rev прежний
+    if (!c.home && d.sid && st.sid !== d.sid) {     // 1.0.36: данные слились с другой Катей («Рядом — ещё одна Катя») — номер rev прежний
       const old = st.sid; st.sid = d.sid; save();
-      if (old) { st.rev = 0; body.since = 0; save(); plog("info", "🔗 одна Лира с другими устройствами — забираю всё с начала"); continue; }
+      if (old) { st.rev = 0; body.since = 0; save(); plog("info", "🔗 одна Катя с другими устройствами — забираю всё с начала"); continue; }
     }
     let nIt = 0;
     for (let it of d.items || []) {
@@ -704,17 +704,17 @@ const wgLook = (w) => { const p = String(prefGet("widget_look") || ""); return W
 function widgetCard() {
   let w = {}; try { w = JSON.parse(D.widgetState ? D.widgetState() : "{}") || {}; } catch (e) { }
   if (w.on === undefined) return `<p class="hint" style="margin:0">Обновите приложение — в этой версии значка ещё нет.</p>`;
-  return `<div class="sw"><div>Значок на рабочем столе<small class="hint" style="display:block;margin:2px 0 0">одно нажатие — Dewiar слушает и записывает мысль в «Идеи» или ставит напоминание («напомни завтра в 10…»), потом сам уходит</small></div>
+  return `<div class="sw"><div>Значок на рабочем столе<small class="hint" style="display:block;margin:2px 0 0">одно нажатие — YaPro Katya_3 Осмысление слушает и записывает мысль в «Идеи» или ставит напоминание («напомни завтра в 10…»), потом сам уходит</small></div>
     <label class="tg"><input type="checkbox" id="wg-on" ${w.on ? "checked" : ""}><i></i></label></div>`
     + (w.on && w.look ? `<div class="sw wglook"><div>Вид<small class="hint" style="display:block;margin:2px 0 0">${WG_LOOKS.find(l => l[0] === wgLook(w))[2]}</small></div>
     <div class="seg" id="wg-look" role="radiogroup" aria-label="Вид значка">${WG_LOOKS.map(([id, t]) => `<button role="radio" data-l="${id}" class="${wgLook(w) === id ? "on" : ""}" aria-checked="${wgLook(w) === id}">${t}</button>`).join("")}</div></div>` : "")
     + (w.on ? (w.placed ? `<div class="res ok">На рабочем столе: ${w.placed}</div>`
       : w.pin ? `<button class="btn w" id="wg-pin" style="margin-top:8px">Добавить на рабочий стол</button><div class="res" id="wg-res"></div>`
-      : `<p class="hint" style="margin:8px 0 0">Добавить: долгое нажатие на рабочем столе → «Виджеты» → Dewiar → «Записать».</p>`) : "");
+      : `<p class="hint" style="margin:8px 0 0">Добавить: долгое нажатие на рабочем столе → «Виджеты» → YaPro Katya_3 Осмысление → «Записать».</p>`) : "");
 }
 function syncCard() {                             // 0.56: синхронизация и подключение устройств — во вкладке «Устройства» (devices.js)
   const c = syncChan(), st = syncStatus, t = st.at ? new Date(st.at) : null;
-  return `<p class="hint" style="margin-top:0">${!c ? "Телефон и компьютер — одна Лира: напоминания, заметки, расходы и память общие. Подключается кодом из 6 цифр."
+  return `<p class="hint" style="margin-top:0">${!c ? "Телефон и компьютер — одна Катя: напоминания, заметки, расходы и память общие. Подключается кодом из 6 цифр."
     : !S.sync.on ? "Синхронизация выключена." : st.ok === false ? "Не синхронизировалось: " + esc(st.error)
     : st.e2e && st.e2e.undec ? "Часть записей с других устройств не открывается — ключ шифрования здесь другой. Сверяю ключ сам; не помогло за 10 минут — подключите телефон заново кодом с компьютера («Устройства» → «Подключить ещё устройство»)." : t ? `Синхронизировано в ${pad(t.getHours())}:${pad(t.getMinutes())}.` : "Синхронизация включена."}</p>
     <button class="btn w p" id="sy-open">Устройства и синхронизация</button>`;

@@ -1,13 +1,13 @@
-"""Экономный режим (0.63; план «Идей Лиры»: «простые вопросы — недорогой модели, трудные — сильной: тот же ответ дешевле»).
+"""Экономный режим (0.63; план «Идей Кати»: «простые вопросы — недорогой модели, трудные — сильной: тот же ответ дешевле»).
 Свой ключ сервиса: в профиле «Мозга» economy — недорогая модель того же сервиса. «Привет, как дела?» — ей; поручения,
 длинное, сложное, с вложениями и после действий — основной; дешёвая не ответила — тот же вопрос основной, человек не
-замечает; облаку Dewiar поле не нужно (делит само). Студия — поле и «Подобрать»; телефон — переключатель в «Мозге»."""
+замечает; облаку YaPro Katya_3 Осмысление поле не нужно (делит само). Студия — поле и «Подобрать»; телефон — переключатель в «Мозге»."""
 import json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -30,7 +30,7 @@ ok(EC.model_for(P, "привет", images=True) == "" and EC.model_for(P, "чт�
 ok(EC.model_for(P, "ок", [{"role": "assistant", "content": "Поставила", "acts": ["set_reminder"]}]) == "", "сразу после действий — основной")
 ok(EC.model_for(P, "привет", think=True) == "" and EC.model_for(dict(P, economy=""), "привет") == ""
    and EC.model_for(dict(P, cloud=True), "привет") == "" and EC.model_for(dict(P, economy="openai/gpt-4o"), "привет") == "",
-   "выключен, облако Dewiar, та же модель или «подумать» — основной")
+   "выключен, облако YaPro Katya_3 Осмысление, та же модель или «подумать» — основной")
 ok(EC.suggest(["openai/gpt-4o", "openai/gpt-4o-mini", "anthropic/claude-3.5-haiku"], "openai/gpt-4o") == "openai/gpt-4o-mini"
    and EC.suggest(["claude-sonnet-4-5", "claude-haiku-4-5"], "claude-sonnet-4-5") == "claude-haiku-4-5"
    and EC.suggest(["deepseek-reasoner", "deepseek-chat"], "deepseek-reasoner") == "deepseek-chat"
@@ -75,8 +75,8 @@ cfg = tmp / "cfg"; cfg.mkdir(); st = tmp / "st"; st.mkdir()
                                                "tts": {"engine": "off"}, "tools": {"enabled_all": False},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Сервис", "kind": "openai", "base_url": f"http://127.0.0.1:{UP}/v1",
                                                                                           "model": "big", "economy": "small-mini"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 try:
@@ -134,8 +134,8 @@ try:
         pg.click('#profiles [data-a="econ"]'); time.sleep(2)
         ok(pg.input_value('#profiles [data-f="economy"]') == "small-mini" and "экономно" in pg.inner_text("#profiles .prof .head"),
            "«Подобрать» — вписала недорогую модель сервиса")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.locator("#profiles .prof").first.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "economy-studio.png"))
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.locator("#profiles .prof").first.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "economy-studio.png"))
         b.close()
     ok(not serr, "студия без ошибок" + (f": {serr[:2]}" if serr else ""))
 finally:
@@ -160,8 +160,8 @@ with sync_playwright() as p:
     pg.evaluate("() => { S.llm.cloud = false; openSettings('brain'); }"); pg.wait_for_timeout(500)
     t = pg.inner_text("#br-econ") if pg.locator("#br-econ").count() else ""
     ok("Экономный режим" in t and "openai/gpt-4o-mini" in t and pg.is_checked("#br-econ-on"), f"телефон: в «Мозге» — «Экономный режим», включён, видно модель: {t[:90]!r}")
-    pg.evaluate("() => { S.llm = Object.assign({}, DEF.llm, { cloud: true, base_url: 'https://dewiar.pro/dwrapp/cloud.php?p=', api_key: 'dw-x', model: 'x' }); openSettings('brain'); }"); pg.wait_for_timeout(400)
-    ok(pg.locator("#br-econ").count() == 0, "облако Dewiar — переключателя нет (делит само)")
+    pg.evaluate("() => { S.llm = Object.assign({}, DEF.llm, { cloud: true, base_url: 'https://katya3.local/dwrapp/cloud.php?p=', api_key: 'dw-x', model: 'x' }); openSettings('brain'); }"); pg.wait_for_timeout(400)
+    ok(pg.locator("#br-econ").count() == 0, "облако YaPro Katya_3 Осмысление — переключателя нет (делит само)")
     b.close()
 ok(not errs, "без ошибок JavaScript" + (f": {errs[:2]}" if errs else ""))
 import shutil  # noqa: E402

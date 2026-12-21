@@ -2,7 +2,7 @@
 часть STATE_DIR (напоминания, знания, отпечатки голоса) и рабочая папка (заметки, дневник, «Обо мне», финансы,
 результаты задач). Модели и голоса не входят — они скачаются заново.
 
-Файл «Dewiar — копия ГГГГ-ММ-ДД ЧЧ-ММ.dwbak»: строка HEAD, описание (JSON в одну строку) и zip — открытый или
+Файл «YaPro Katya_3 Осмысление — копия ГГГГ-ММ-ДД ЧЧ-ММ.dwbak»: строка HEAD, описание (JSON в одну строку) и zip — открытый или
 зашифрованный паролем (crypt.seal_pw). Без пароля в копию не попадают сейф, ключи серверов (ssh/) и никакие ключи,
 токены и пароли из JSON-настроек (scrub) — открыто их хранить нельзя; при восстановлении остаются те, что уже есть
 на компьютере (keep_secrets). С паролем попадает всё, кроме CONFIG_SKIP (ключ сейфа и токен — привязаны к компьютеру).
@@ -29,14 +29,14 @@ from pathlib import Path
 
 from crypt import CryptError, seal_pw, unseal_pw
 
-log = logging.getLogger("dewiar.backup")
-HEAD = b"DEWIAR-BACKUP 1\n"            # 1 — версия формата файла копии
+log = logging.getLogger("katya3.backup")
+HEAD = b"KATYA3-BACKUP 1\n"            # 1 — версия формата файла копии
 EXT = ".dwbak"                       # старые копии (до 0.45.2) — только читаем
 EXT_DWR = ".dwr"                     # закрытый слепок
 EXTS = (".dwr", ".dwbak", ".zip")
-README = """Слепок знаний Dewiar — открытый формат ({time}, Dewiar {version})
+README = """Слепок знаний YaPro Katya_3 Осмысление — открытый формат ({time}, YaPro Katya_3 Осмысление {version})
 
-Это обычный zip-архив. Его можно открыть любой программой, даже если Dewiar больше нет.
+Это обычный zip-архив. Его можно открыть любой программой, даже если YaPro Katya_3 Осмысление больше нет.
 
   workspace/   — заметки (Markdown, .md: их читают Obsidian, Typora, любой текстовый редактор), дневник, файлы
   config/      — платежи (payments.json), персонажи (personas/), календарь, настройки — в формате JSON
@@ -44,7 +44,7 @@ README = """Слепок знаний Dewiar — открытый формат (
   manifest.json — что это за слепок
 
 Паролей, ключей и сейфа паролей здесь нет — они только в закрытом слепке (.dwr) под паролем.
-Восстановить: Dewiar → «Главная» → «Слепок знаний» → «Восстановить…» и выберите этот файл.
+Восстановить: YaPro Katya_3 Осмысление → «Главная» → «Слепок знаний» → «Восстановить…» и выберите этот файл.
 """
 STATE_FILES = ["reminders.json", "reminders-log.json", "knowledge.json", "radio.json"]
 STATE_DIRS = ["voiceprints"]
@@ -108,16 +108,16 @@ def documents_dir():
 
 
 def default_dir():
-    return documents_dir() / "Dewiar — копии"
+    return documents_dir() / "YaPro Katya_3 Осмысление — копии"
 
 
 def _walk(root, skip_dirs=()):
-    """Файлы для копии: без skip_dirs и служебных «.dewiar…», временных и замков, ссылок и файлов больше BIG."""
+    """Файлы для копии: без skip_dirs и служебных «.katya3…», временных и замков, ссылок и файлов больше BIG."""
     root = Path(root)
     if not root.is_dir():
         return
     for dp, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in skip_dirs and not d.startswith(".dewiar")]
+        dirs[:] = [d for d in dirs if d not in skip_dirs and not d.startswith(".katya3")]
         for f in files:
             p = Path(dp) / f
             if f.endswith((".tmp", ".lock", ".pid")):
@@ -230,7 +230,7 @@ class Backup:
     @staticmethod
     def _name(folder, auto, label, ext, tail=""):
         stamp = datetime.now().strftime("%Y-%m-%d %H-%M")
-        name = f"Dewiar — {'авто' if auto else label or 'слепок'} {stamp}{tail}{ext}"
+        name = f"YaPro Katya_3 Осмысление — {'авто' if auto else label or 'слепок'} {stamp}{tail}{ext}"
         out, k = folder / name, 2
         while out.exists():
             out = folder / name.replace(ext, f" ({k}){ext}")
@@ -243,7 +243,7 @@ class Backup:
         и сейфа). Автокопии сверх четырёх последних удаляются. -> describe() нового файла."""
         folder = Path(folder) if folder else default_dir()
         folder.mkdir(parents=True, exist_ok=True)
-        man = {"app": "Dewiar", "version": self.version, "time": datetime.now().isoformat(timespec="seconds"),
+        man = {"app": "YaPro Katya_3 Осмысление", "version": self.version, "time": datetime.now().isoformat(timespec="seconds"),
                "host": self.host, "os": "windows" if os.name == "nt" else "linux", "auto": bool(auto), "label": label}
         if fmt == "zip":
             out = self._name(folder, auto, label, ".zip", " (открытый)")
@@ -279,7 +279,7 @@ class Backup:
 
     def _prune(self, folder, keep=4):
         """Удаляет старые автокопии, оставляя keep последних; копии, сделанные вручную, не трогает."""
-        autos = sorted((p for e in EXTS for p in Path(folder).glob(f"Dewiar — авто *{e}")), key=lambda p: p.stat().st_mtime, reverse=True)
+        autos = sorted((p for e in EXTS for p in Path(folder).glob(f"YaPro Katya_3 Осмысление — авто *{e}")), key=lambda p: p.stat().st_mtime, reverse=True)
         for p in autos[keep:]:
             try:
                 p.unlink()
@@ -299,12 +299,12 @@ class Backup:
                     with zipfile.ZipFile(p) as z:
                         man = json.loads(z.read("manifest.json").decode("utf-8"))
                 except (KeyError, zipfile.BadZipFile, ValueError) as e:
-                    raise BackupError("это не слепок Dewiar (в архиве нет manifest.json)") from e
-                if not isinstance(man, dict) or man.get("app") != "Dewiar":
-                    raise BackupError("это не слепок Dewiar")
+                    raise BackupError("это не слепок YaPro Katya_3 Осмысление (в архиве нет manifest.json)") from e
+                if not isinstance(man, dict) or man.get("app") != "YaPro Katya_3 Осмысление":
+                    raise BackupError("это не слепок YaPro Katya_3 Осмысление")
                 return dict(man, format="zip"), None
             if first != HEAD:
-                raise BackupError("это не резервная копия Dewiar")
+                raise BackupError("это не резервная копия YaPro Katya_3 Осмысление")
             man = json.loads(f.readline().decode("utf-8"))
             off = f.tell()
         return man, off
@@ -496,7 +496,7 @@ class Backup:
         """Правит восстановленный settings.json под этот компьютер: несуществующие здесь папки (рабочая, Obsidian)
         и, если копия с другого компьютера (other), микрофон и динамики — по умолчанию. Описание железа (device, лёгкий
         режим) — от этого компьютера (here — его настройки до восстановления), на слабом не включаем тяжёлые голос и
-        распознавание. Ключ облака и профиль «dewiar-cloud» в «Мозге» приводятся в согласие."""
+        распознавание. Ключ облака и профиль «katya3-cloud» в «Мозге» приводятся в согласие."""
         sp = self.cfg / "settings.json"
         try:
             s = json.loads(sp.read_text(encoding="utf-8"))
@@ -520,12 +520,12 @@ class Backup:
         if key and not key.lower().startswith("dw-") and not cl.get("account"):
             s["cloud"]["account"] = True                   # токен входа аккаунта, а не ключ dw-
             ch = True
-        hp = ((here.get("llm") or {}).get("profiles") or {}).get("dewiar-cloud")
+        hp = ((here.get("llm") or {}).get("profiles") or {}).get("katya3-cloud")
         llm = s.setdefault("llm", {})
-        if key and hp and "dewiar-cloud" not in (llm.get("profiles") or {}) and str(hp.get("api_key") or "") == key:
-            llm.setdefault("profiles", {})["dewiar-cloud"] = hp     # модели Dewiar этого компьютера — к его ключу
+        if key and hp and "katya3-cloud" not in (llm.get("profiles") or {}) and str(hp.get("api_key") or "") == key:
+            llm.setdefault("profiles", {})["katya3-cloud"] = hp     # модели YaPro Katya_3 Осмысление этого компьютера — к его ключу
             if not llm.get("active"):
-                llm["active"] = "dewiar-cloud"
+                llm["active"] = "katya3-cloud"
             ch = True
         wp = (s.get("workspace") or {}).get("path")
         if wp and not Path(os.path.expanduser(wp)).is_dir():

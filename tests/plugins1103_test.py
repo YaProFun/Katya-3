@@ -1,4 +1,4 @@
-"""№461, №463, №483 (ПК 0.76, 01–02.11): «плагины не работают — Лира говорит „сейчас всё сделаю / собираю список / сейчас
+"""№461, №463, №483 (ПК 0.76, 01–02.11): «плагины не работают — Катя говорит „сейчас всё сделаю / собираю список / сейчас
 посмотрю“ (бывает дважды) — и больше ничего: ни статуса работы, ни ответа». По журналам: модель (облако, «chat») ни разу не
 вызвала ни навык, ни действие плагина — отвечала обещанием. Проверка «обещал, но не сделал» не узнавала «Собираю список.»,
 «Смотрю, что лежит в папке…», «Сейчас нарисую…», а после одной просьбы сделать сдавалась — и ход кончался обещанием.
@@ -11,11 +11,11 @@ import asyncio, json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "ust"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "ucfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "ust"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "ucfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -40,7 +40,7 @@ ok(not looks_like_promise("Смотрю в окно и жду тебя.", "Чт�
    "«что делаешь?» — «смотрю в окно» — ответ о себе, а не обещание")
 n2 = promise_nudge(False, again=True, hint="Это просьба к плагину «Рекрутер»")
 ok("снова" in n2 and "ТОЛЬКО" in n2 and "«Рекрутер»" in n2, "второй раз за ход — жёстче и с действиями плагина")
-ok("ничего не сделано" in PROMISE_GIVEUP and "взял" not in PROMISE_GIVEUP, "не взялась — честная фраза (без рода: и для Патрика)")
+ok("ничего не сделано" in PROMISE_GIVEUP and "взял" not in PROMISE_GIVEUP, "не взялась — честная фраза (без рода: и для Катерины)")
 
 # ---------- просьба к плагину: какой и чем делать ----------
 import settings as ST  # noqa: E402
@@ -153,15 +153,15 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 (tmp / "cv/Кандидат.txt").write_text("Петров Пётр\nБухгалтер\nОпыт работы — 5 лет\n1С, отчётность\n", encoding="utf-8")
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False},
     "plugins": {"on": {"recruiter": {"at": 1, "values": {"folder": str(tmp / "cv")}, "jobs": {}}, "travel": {"at": 1, "values": {}, "jobs": {}}}},
     "mcp": {"servers": {"recruiter-main": {"type": "stdio", "command": "{python}", "args": ["{plugin_dir}/server.py"], "env": {},
                                            "plugin": "recruiter", "enabled": True}}},
     "llm": {"active": "m", "tools_probe_v": 5, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}, ensure_ascii=False), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 R, EV = {}, []
 
 

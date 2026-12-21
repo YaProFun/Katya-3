@@ -1,5 +1,5 @@
 {
- "title": "Lesson 26 · Lira's node",
+ "title": "Lesson 26 · Katya's node",
  "fps": 30,
  "gap_in": 0.32,
  "gap_scene": 1.0,
@@ -19,84 +19,84 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson twenty-six — “Lira's node”.",
-   "tts": "This is Lira's Academy, lesson twenty-six — Lira's node."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson twenty-six — “Katya's node”.",
+   "tts": "This is Katya's Academy, lesson twenty-six — Katya's node."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
-   "sub": "The Dewiar server carries thousands of people. How can I help?",
+   "who": "katerina",
+   "sub": "The YaPro Katya_3 Осмысление server carries thousands of people. How can I help?",
    "tts": "The Deviar server carries thousands of people. How can I help?"
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "A check — and “Become a node”. That's it: your computer answers people and earns thalers.",
    "tts": "A check — and Become a node. That's it: your computer answers people and earns thalers."
   },
   {
    "id": "s3a",
    "scene": "check",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Check computer” finds the model and the graphics card and measures how fast it answers.",
    "tts": "Check computer finds the model and the graphics card and measures how fast it answers."
   },
   {
    "id": "s4a",
    "scene": "when",
-   "who": "lira",
+   "who": "katya",
    "sub": "When to work — while the computer is idle, or at night. And how much to give.",
    "tts": "When to work — while the computer is idle, or at night. And how much to give."
   },
   {
    "id": "s5a",
    "scene": "earn",
-   "who": "lira",
+   "who": "katya",
    "sub": "For accepted answers — thalers on your AI balance: for models, voices and cloud tasks.",
    "tts": "For accepted answers — thalers on your AI balance: for models, voices and cloud tasks."
   },
   {
    "id": "s6a",
    "scene": "safe",
-   "who": "lira",
+   "who": "katya",
    "sub": "Nothing personal goes to the node, and one button turns it off. Gaming or on battery — it pauses itself.",
    "tts": "Nothing personal goes to the node, and one button turns it off. Gaming or on battery — it pauses itself."
   },
   {
    "id": "s7a",
    "scene": "net",
-   "who": "patrik",
-   "sub": "So my computer is now a little piece of Lira?",
-   "tts": "So my computer is now a little piece of Lira?"
+   "who": "katerina",
+   "sub": "So my computer is now a little piece of Katya?",
+   "tts": "So my computer is now a little piece of Katya?"
   },
   {
    "id": "s7b",
    "scene": "net",
-   "who": "lira",
-   "sub": "Yes. Thousands of computers — one Lira that can't be switched off.",
-   "tts": "Yes. Thousands of computers — one Lira that can't be switched off."
+   "who": "katya",
+   "sub": "Yes. Thousands of computers — one Katya that can't be switched off.",
+   "tts": "Yes. Thousands of computers — one Katya that can't be switched off."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
-   "sub": "All of this is in the studio, “Lira's node”. You need a graphics card with 8 GB or more and your own model.",
-   "tts": "All of this is in the studio, Lira's node. You need a graphics card with 8 GB or more and your own model."
+   "who": "katya",
+   "sub": "All of this is in the studio, “Katya's node”. You need a graphics card with 8 GB or more and your own model.",
+   "tts": "All of this is in the studio, Katya's node. You need a graphics card with 8 GB or more and your own model."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

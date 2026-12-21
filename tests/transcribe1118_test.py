@@ -3,13 +3,13 @@
 - с 1.1.93 встроена: работает и без плагина (плагин — только страница со списком);
 - файл — в очередь, ход работы событием, готово — текст с метками [мм:сс], .srt и копии в «Мои файлы» → «Расшифровки»;
 - не аудио — отказ; две подряд — по очереди; «Стоп» — сохраняет, что успела; поиск по тексту всех записей с метками;
-- действия модели: transcribe (начала — скажу, когда готово; голосом — Лира говорит сама), transcripts (список, поиск, текст);
+- действия модели: transcribe (начала — скажу, когда готово; голосом — Катя говорит сама), transcripts (список, поиск, текст);
 - перетащили небольшой файл — копия у нас и расшифровка.
 Студия: вкладка «Расшифровки» на странице плагина — пусто, ход с «Стоп», готовая запись с метками, поиск с переходом к месту.
-DEWIAR_SHOTS=<папка> — снимки transcribe-list.png, transcribe-rec.png."""
+KATYA3_SHOTS=<папка> — снимки transcribe-list.png, transcribe-rec.png."""
 import base64, json, os, re, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -99,7 +99,7 @@ srt = T.text(x["id"], "srt")
 ok("1\n00:00:00,000 --> 00:00:21,500\nДобрый день" in srt and "3\n00:00:43,000 --> 00:01:10,200" in srt, "субтитры .srt по правилам")
 ok(x["files"] == ["Расшифровки/Созвон с юристом.txt", "Расшифровки/Созвон с юристом.srt"]
    and (WS.root / "Расшифровки" / "Созвон с юристом.srt").read_text(encoding="utf-8") == srt, f"копии в «Мои файлы» → «Расшифровки»: {x['files']}")
-ok(not H.said, "из студии — Лира молчит (студия покажет сама)")
+ok(not H.said, "из студии — Катя молчит (студия покажет сама)")
 s = T.list("сроки пятниц")
 ok(len(s["hits"]) == 1 and s["hits"][0]["t"] == "00:21" and s["hits"][0]["name"] == "Созвон с юристом", f"поиск по тексту — место и время: {s['hits']}")
 ok(T.list("кошка")["hits"] == [], "нет такого — пусто")
@@ -115,7 +115,7 @@ ok(T.get(r2["id"])["state"] == "stop", "«Убрать» из очереди —
 H.gate.set()
 x2 = wait_state(first["id"], ("done",))
 time.sleep(0.2)
-ok(x2["state"] == "done" and any("Расшифровала «Планёрка»" in t for t in H.said), f"голосом — готово, Лира говорит сама: {H.said}")
+ok(x2["state"] == "done" and any("Расшифровала «Планёрка»" in t for t in H.said), f"голосом — готово, Катя говорит сама: {H.said}")
 ok((WS.root / "Расшифровки" / "Планёрка.txt").is_file(), "своё имя — свой файл")
 found = json.loads(T.tool_find(q="договор"))
 ok(found["hits"] and found["hits"][0]["t"] == "00:43", "transcripts query — место с меткой времени")
@@ -163,7 +163,7 @@ CORE = r"""
   ready(); })();
 """ % (json.dumps(items, ensure_ascii=False), json.dumps(REC, ensure_ascii=False))
 FAKE = "window.pywebview = { api: new Proxy({}, { get: (_, k) => k === 'pick_file' ? (() => Promise.resolve('/home/u/Лекция.mp4')) : (...a) => Promise.resolve(true) }) };"
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 1280, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e)))

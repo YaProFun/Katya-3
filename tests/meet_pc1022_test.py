@@ -4,7 +4,7 @@
 отсюда; отметиться с компьютера — по месту телефона (свежее 30 минут), продлить и изменить — без места (сайт берёт прежнее)."""
 import json, os, re, shutil, socket, subprocess, sys, tempfile, time, types, urllib.request
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

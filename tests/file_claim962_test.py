@@ -3,9 +3,9 @@
 справочные действия — переспрос с честным путём (doc_replace точечно или «сама не меняю» + большая задача)."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 import quality as Q  # noqa: E402
 fails = []
@@ -29,7 +29,7 @@ ok(Q.saved_claim("Хотя нет, давай заложим 70 тысяч", "Х
    and "ничего не вызвал" in Q.saved_claim("Хотя нет, давай заложим 70 тысяч", "Хорошо, меняю.", ()),
    "без действий — как раньше")
 # Стенд 28.11 (Gemini): «Человек, который изменил всё» — название фильма; проверка нашла «изменил», вырезала фразу с фильмом
-# и дописала «до дела так и не дошло». Названия в кавычках — не слова Лиры о себе
+# и дописала «до дела так и не дошло». Названия в кавычках — не слова Кати о себе
 film = "Для вечера — «Человек, который изменил всё» с Брэдом Питтом: спорт, где побеждает расчёт."
 ok(not Q.saved_claim("Посоветуй, что посмотреть вечером.", film, ()) and not Q.action_claim("Посоветуй, что посмотреть вечером.", film, ()),
    "название в кавычках («…изменил всё») — не «сделала без действия»")

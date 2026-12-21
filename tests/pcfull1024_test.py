@@ -3,7 +3,7 @@
 экран (Api.pad_full), ещё раз или Esc — обратно; «домой» из полного экрана — тоже обратно."""
 import json, os, re, sys, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

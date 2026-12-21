@@ -235,7 +235,7 @@ const bannerOn = () => !!S.fmt;                                  // «Для п�
 
 function note(t, bad) { const n = $("#note"); n.textContent = t || ""; n.className = "note" + (bad ? " bad" : ""); }
 async function run(tool, args) {
-  const r = await dewiar.run(tool, args); if (!r.ok) throw new Error(r.error || "не получилось");
+  const r = await katya3.run(tool, args); if (!r.ok) throw new Error(r.error || "не получилось");
   if (r.data == null) throw new Error(r.text ? r.text.slice(0, 200) : "ответ не дошёл до страницы — готовое ищите во «Всех рисунках»");
   return r.data;
 }
@@ -400,7 +400,7 @@ $("#t-before").onclick = () => { S.cmpOn = $("#cmp").classList.contains("hide");
 /* ---------- скачать, во весь экран ---------- */
 async function download(it) {
   if (!it || !it.path) return;
-  try { const f = await run("photo_file", { path: it.path }); const w = await dewiar.download(f.data, f.name); if (w) note("Сохранено: " + w); }
+  try { const f = await run("photo_file", { path: it.path }); const w = await katya3.download(f.data, f.name); if (w) note("Сохранено: " + w); }
   catch (e) { note(e.message, true); }
 }
 $("#s-dl").onclick = (e) => { e.stopPropagation(); download(S.cur); };
@@ -457,7 +457,7 @@ function renderRefs() {
   const a = $("#add"); if (a) a.onclick = () => { S.fileRef = true; $("#file").click(); };
 }
 $("#file").onchange = (e) => { upload(e.target.files, !!S.fileRef); S.fileRef = false; e.target.value = ""; };
-const DRAG = "text/x-dewiar-pic";
+const DRAG = "text/x-katya3-pic";
 function dropTarget(el, onItem, onFiles) {
   el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("over"); });
   el.addEventListener("dragleave", () => el.classList.remove("over"));
@@ -510,12 +510,12 @@ async function removeItem(it) {
 async function caps() {
   const box = $("#st");
   try {
-    S.caps = S.caps || await dewiar.run("photo_status", {}).then(r => {
-      if (!r.ok || !r.data) throw new Error(r.error || "облако Dewiar сейчас не ответило — попробуйте через минуту"); return r.data; });
+    S.caps = S.caps || await katya3.run("photo_status", {}).then(r => {
+      if (!r.ok || !r.data) throw new Error(r.error || "облако YaPro Katya_3 Осмысление сейчас не ответило — попробуйте через минуту"); return r.data; });
     const c = S.caps, can = editing() ? c.edit : c.gen;
     box.className = "st " + (can ? "ok" : "bad");
     box.querySelector("span").textContent = can ? (editing() ? "облако правит картинку" : "облако рисует") + (c.left >= 0 ? ` · сегодня ещё ${c.left}` : "")
-      : (c.error || (editing() && c.gen ? "править облако пока не умеет — только рисовать" : "генератор картинок в облаке Dewiar пока не подключён"));
+      : (c.error || (editing() && c.gen ? "править облако пока не умеет — только рисовать" : "генератор картинок в облаке YaPro Katya_3 Осмысление пока не подключён"));
     $("#go").disabled = !can;
   } catch (e) { box.className = "st bad"; box.querySelector("span").textContent = e.message; }
 }

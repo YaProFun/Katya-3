@@ -6,9 +6,9 @@
 import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -25,11 +25,11 @@ def free():
 tmp = Path(tempfile.mkdtemp())
 PORT = free()
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "stt": {"engine": "vosk"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "stt": {"engine": "vosk"},
                                                "ui": {"news_seen": "99.0.0", "welcome": "done", "mic_off": True},
                                                "tts": {"engine": "off"}, "updates": {"auto_check": False}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 try:
@@ -62,8 +62,8 @@ try:
         ok(s2["on"] and s2["slash"], f"ещё нажатие — снова выключен и перечёркнут {s2}")
         sj = json.loads((cfg / "settings.json").read_text(encoding="utf-8"))
         ok((sj.get("ui") or {}).get("mic_off") is True, "выключили — помнится до следующего запуска")
-        if os.environ.get("DEWIAR_SHOTS"):
-            hud.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/mic-off-1227.png")
+        if os.environ.get("KATYA3_SHOTS"):
+            hud.screenshot(path=os.environ["KATYA3_SHOTS"] + "/mic-off-1227.png")
         b.close()
 finally:
     core.terminate()

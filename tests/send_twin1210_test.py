@@ -4,9 +4,9 @@
 журнал хода не считает это «отправила сейчас»); «отправь ещё раз» — шлём; та же задача в работе — вторую не запускаем."""
 import os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -22,7 +22,7 @@ import tools_people as TP  # noqa: E402
 import tools_mail as TMa  # noqa: E402
 import tools_tasks as TT  # noqa: E402
 
-for t, want in (("отправь ещё раз", True), ("продублируй маме", True), ("повтори сообщение", True), ("отправь снова", True),
+for t, want in (("отправь ещё раз", True), ("продубКатюй маме", True), ("повтори сообщение", True), ("отправь снова", True),
                 ("ты же не отправила!", False), ("так и не отправила маме", False), ("напиши маме: буду в 7", False),
                 ("ничего не отправила, отправь ещё раз", False)):
     ok(idem.again(t) == want, f"«{t}» — {'просит ещё раз' if want else 'не просьба повторить'}")

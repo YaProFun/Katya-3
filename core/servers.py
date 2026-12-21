@@ -1,9 +1,9 @@
 """Серверы пользователя по SSH: «проверь место на сервере сайта», «почему не открывается сайт — посмотри nginx».
 
-Профиль сервера — имя («сайт»), адрес, порт, пользователь. Вход — по ключу Dewiar (ed25519, создаётся один раз и лежит
+Профиль сервера — имя («сайт»), адрес, порт, пользователь. Вход — по ключу YaPro Katya_3 Осмысление (ed25519, создаётся один раз и лежит
 в папке настроек, в копию без пароля не попадает). Пароль сервера спрашивается один раз — чтобы положить ключ на
 сервер, — и нигде не хранится. Отпечаток сервера запоминается при первом входе: если он потом сменится (подмена
-сервера), Dewiar откажется подключаться.
+сервера), YaPro Katya_3 Осмысление откажется подключаться.
 
 Каждая команда — только после «Выполнить?»; для сервера можно выбрать ask="changes" — тогда без вопроса идут команды,
 которые readonly() признал только смотрящими (df, free, systemctl status, journalctl…; решает tools.auto_ok).
@@ -28,7 +28,7 @@ from pathlib import Path
 
 from settings import CONFIG_DIR
 
-log = logging.getLogger("dewiar.servers")
+log = logging.getLogger("katya3.servers")
 WIN = os.name == "nt"
 NO_WINDOW = 0x08000000 if WIN else 0     # CREATE_NO_WINDOW: без мелькающего окна консоли на Windows
 PATH = CONFIG_DIR / "servers.json"
@@ -253,7 +253,7 @@ def _slug(name):
 
 
 class Servers:
-    """Список серверов (servers.json: id, name, host, user, port, aliases, notes, ask, fingerprint…), ключ Dewiar
+    """Список серверов (servers.json: id, name, host, user, port, aliases, notes, ask, fingerprint…), ключ YaPro Katya_3 Осмысление
     и запуск команд. Паролей и закрытых ключей в servers.json нет."""
 
     def __init__(self, path=PATH, ssh_dir=SSH_DIR):
@@ -298,7 +298,7 @@ class Servers:
     def names(self):
         return ", ".join(f"«{x['name']}» ({x['user']}@{x['host']})" for x in self.items)
 
-    # ---------- ключ Dewiar ----------
+    # ---------- ключ YaPro Katya_3 Осмысление ----------
 
     @property
     def key_path(self):
@@ -311,7 +311,7 @@ class Servers:
             return ""
 
     def ensure_key(self):
-        """Ключ Dewiar (ed25519, без парольной фразы — ssh работает без человека) -> открытая часть.
+        """Ключ YaPro Katya_3 Осмысление (ed25519, без парольной фразы — ssh работает без человека) -> открытая часть.
         Создаётся один раз; папка ssh/ — 0700, закрытый ключ — только владельцу."""
         if self.key_path.exists() and self.pubkey():
             return self.pubkey()
@@ -324,12 +324,12 @@ class Servers:
             os.chmod(self.dir, 0o700)
         except OSError:
             pass
-        r = subprocess.run([kg, "-q", "-t", "ed25519", "-N", "", "-C", f"dewiar@{socket.gethostname()}", "-f", str(self.key_path)],
+        r = subprocess.run([kg, "-q", "-t", "ed25519", "-N", "", "-C", f"katya3@{socket.gethostname()}", "-f", str(self.key_path)],
                            capture_output=True, text=True, timeout=30, creationflags=NO_WINDOW, stdin=subprocess.DEVNULL)
         if r.returncode != 0:
             raise ServerError(f"ключ не создался: {(r.stderr or r.stdout).strip()[:300]}")
         self._protect(self.key_path)
-        log.info("🔑 Ключ Dewiar для серверов создан")
+        log.info("🔑 Ключ YaPro Katya_3 Осмысление для серверов создан")
         return self.pubkey()
 
     @staticmethod
@@ -385,7 +385,7 @@ class Servers:
             return ("отпечаток сервера изменился с прошлого раза — возможна подмена сервера. Если сервер переустанавливали, "
                     "удалите его в студии («Серверы») и добавьте заново")
         if "Permission denied" in e:
-            return "сервер не пустил по ключу Dewiar — поставьте ключ заново (студия → «Серверы» → «Поставить ключ»)"
+            return "сервер не пустил по ключу YaPro Katya_3 Осмысление — поставьте ключ заново (студия → «Серверы» → «Поставить ключ»)"
         if "Could not resolve hostname" in e or "Name or service not known" in e:
             return "не нашёл такой адрес сервера — проверьте имя"
         if "Connection refused" in e:
@@ -405,7 +405,7 @@ class Servers:
             raise ServerError("пустая команда")
         v = check(command)
         if v["level"] == "block":
-            raise ServerError(f"защита Dewiar не выполнит это на сервере: {v['reason']}")
+            raise ServerError(f"защита YaPro Katya_3 Осмысление не выполнит это на сервере: {v['reason']}")
         timeout = max(5, min(int(timeout or 60), 600))
         code, out, err = self._run(self._base(s) + [command], timeout)
         if code == 255 and not out:
@@ -422,7 +422,7 @@ class Servers:
     # ---------- добавить / проверить / убрать ----------
 
     def add(self, name, host, user, port=22, password="", keyfile="", aliases=None, notes=""):
-        """Добавить сервер -> его запись. Понимает «user@host» и «host:порт». С паролем — сначала кладёт ключ Dewiar
+        """Добавить сервер -> его запись. Понимает «user@host» и «host:порт». С паролем — сначала кладёт ключ YaPro Katya_3 Осмысление
         (install_key), затем проверяет вход по ключу и запоминает отпечаток. Тот же host+user+port заменяется.
         Адрес и пользователь проверяются строго: они попадают в командную строку ssh."""
         name, host, user = (name or "").strip(), (host or "").strip(), (user or "").strip()
@@ -460,7 +460,7 @@ class Servers:
         return s
 
     def install_key(self, s, password):
-        """Положить ключ Dewiar на сервер: один вход по паролю. Пароль передаётся ssh через SSH_ASKPASS: маленький
+        """Положить ключ YaPro Katya_3 Осмысление на сервер: один вход по паролю. Пароль передаётся ssh через SSH_ASKPASS: маленький
         скрипт во временной папке печатает его из переменной окружения; на диск пароль не пишется, папка удаляется.
         SSH_ASKPASS_REQUIRE=force и DISPLAY — иначе ssh без терминала не спросит askpass. Ключ дописывается
         в authorized_keys, только если его там ещё нет."""
@@ -468,7 +468,7 @@ class Servers:
         helper_dir = Path(tempfile.mkdtemp(prefix="dwssh"))
         try:
             py = helper_dir / "askpass.py"
-            py.write_text("import os, sys\nsys.stdout.write(os.environ.get('DEWIAR_SSH_PASS', '') + '\\n')\n", encoding="utf-8")
+            py.write_text("import os, sys\nsys.stdout.write(os.environ.get('KATYA3_SSH_PASS', '') + '\\n')\n", encoding="utf-8")
             if WIN:
                 ask = helper_dir / "askpass.cmd"
                 pyw = Path(sys.executable)
@@ -478,30 +478,30 @@ class Servers:
                 ask.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{py}"\n', encoding="utf-8")
                 os.chmod(ask, 0o700)
             env = dict(os.environ, SSH_ASKPASS=str(ask), SSH_ASKPASS_REQUIRE="force", DISPLAY=os.environ.get("DISPLAY") or ":0",
-                       DEWIAR_SSH_PASS=password)
+                       KATYA3_SSH_PASS=password)
             args = self._base(s, batch=False, accept_new=True)
             args[1:1] = ["-o", "PreferredAuthentications=password,keyboard-interactive", "-o", "PubkeyAuthentication=no",
                          "-o", "NumberOfPasswordPrompts=1"]
             remote = ("umask 077; mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys && "
-                      f"(grep -qxF {shlex.quote(pub)} ~/.ssh/authorized_keys || echo {shlex.quote(pub)} >> ~/.ssh/authorized_keys) && echo DEWIAR-KEY-OK")
+                      f"(grep -qxF {shlex.quote(pub)} ~/.ssh/authorized_keys || echo {shlex.quote(pub)} >> ~/.ssh/authorized_keys) && echo KATYA3-KEY-OK")
             code, out, err = self._run(args + [remote], 40, env=env)
         finally:
             shutil.rmtree(helper_dir, ignore_errors=True)
-        if "DEWIAR-KEY-OK" not in out:
+        if "KATYA3-KEY-OK" not in out:
             if "Permission denied" in err:
                 raise ServerError("сервер не принял пароль (или вход по паролю на нём выключен — тогда добавьте ключ вручную: "
                                   "он показан в студии, строку нужно дописать в ~/.ssh/authorized_keys на сервере)")
             raise ServerError(self._human_err(err, code))
-        log.info("🔑 Ключ Dewiar поставлен на %s@%s", s["user"], s["host"])
+        log.info("🔑 Ключ YaPro Katya_3 Осмысление поставлен на %s@%s", s["user"], s["host"])
 
     def test(self, s):
         """Войти по ключу и узнать систему; отпечаток сервера запоминается при первом входе."""
         code, out, err = self._run(self._base(s, accept_new=True) +
-                                   ["echo DEWIAR-OK; (cat /etc/os-release 2>/dev/null | grep ^PRETTY_NAME= | cut -d= -f2 | tr -d '\"') "
+                                   ["echo KATYA3-OK; (cat /etc/os-release 2>/dev/null | grep ^PRETTY_NAME= | cut -d= -f2 | tr -d '\"') "
                                     "|| uname -sr; uptime -p 2>/dev/null || uptime"], 30)
-        if "DEWIAR-OK" not in out:
+        if "KATYA3-OK" not in out:
             raise ServerError(self._human_err(err, code))
-        lines = [x for x in out.splitlines() if x.strip() and x.strip() != "DEWIAR-OK"]
+        lines = [x for x in out.splitlines() if x.strip() and x.strip() != "KATYA3-OK"]
         return {"ok": True, "system": lines[0] if lines else "", "uptime": lines[1] if len(lines) > 1 else "",
                 "fingerprint": self._fingerprint(s)}
 

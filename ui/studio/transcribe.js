@@ -1,11 +1,11 @@
 /* «Диктофон» (до 1.1.95 — плагин «Расшифровка», 1.0.33) — вкладка «Записи» на странице плагина (plugpage.js → trPage).
-   1.1.95 (владелец 16.12: «в Студию Лиры — кнопку диктофон или транскрибация, подумай как лучше»): сверху две плитки —
+   1.1.95 (владелец 16.12: «в Студию Кати — кнопку диктофон или транскрибация, подумай как лучше»): сверху две плитки —
    «Записать звук» (то же ядро, что скрепка виджета: rec_start / rec_pause / rec_stop / rec_cancel, событие «rec»; вид —
    assets/recui.js) и «Расшифровать файл»; у записей — «Выжимка» общим окном (rbOpen, assets/recbrief.js) — тем же, что
-   в «Облаке Лиры».
+   в «Облаке Кати».
    Ядро — core/transcribe.py (команды transcribe_*, событие «transcribe» с ходом работы). Здесь: принять файл (кнопка,
    перетаскивание, на Linux — путь от окна), список с ходом и «Стоп», поиск по тексту всех записей, запись целиком:
-   метки времени, «Скопировать текст», «Субтитры .srt», «В «Моих файлах»», «Спросить Лиру», переименовать, удалить. */
+   метки времени, «Скопировать текст», «Субтитры .srt», «В «Моих файлах»», «Спросить Катю», переименовать, удалить. */
 const TR = { box: null, items: [], q: "", hits: null, open: null, rec: null, timer: 0, done: new Set(), ui: null, saved: null };
 const TR_EXT = /\.(mp3|wav|m4a|ogg|oga|opus|flac|aac|wma|amr|webm|mp4|mkv|mov|avi|wmv|m4v|3gp|mpe?g|ts)$/i;
 const trEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -79,7 +79,7 @@ function trList() {
   const b = $("#tr-body"); if (!b) return;
   const q = TR.q, hits = TR.hits;
   if (!TR.items.length && !q) {
-    b.innerHTML = `<div class="plp-none tr-none"><b>Записей пока нет</b><span>Выберите файл выше или скажите Лире: «Расшифруй запись созвона». Готовый текст и субтитры появятся здесь и в «Моих файлах» → «Расшифровки».</span></div>`;
+    b.innerHTML = `<div class="plp-none tr-none"><b>Записей пока нет</b><span>Выберите файл выше или скажите Кате: «Расшифруй запись созвона». Готовый текст и субтитры появятся здесь и в «Моих файлах» → «Расшифровки».</span></div>`;
     return;
   }
   let html = "";
@@ -119,7 +119,7 @@ async function trOpen(id, at) {
       <p class="tr-meta">${[trDur(x.dur), `${x.words} слов`, trWhen(x.at)].filter(Boolean).join(" · ")}${x.state === "stop" ? " · " + trEsc(x.err) : ""}</p>
       <div class="tr-acts">
         <button class="btn primary" id="tr-brief">Выжимка</button>
-        <button class="btn" id="tr-ask">Спросить Лиру</button>
+        <button class="btn" id="tr-ask">Спросить Катю</button>
         <button class="btn" id="tr-copy">Скопировать текст</button>
         ${(x.files || []).length ? `<button class="btn" id="tr-srt">Субтитры .srt</button><button class="btn ghost" id="tr-dir">В «Моих файлах»</button>` : ""}
         <span class="grow"></span><button class="btn ghost danger" id="tr-del">Удалить</button>
@@ -200,16 +200,16 @@ window.trPage = trPage;
 
 /* ---------- запись из студии (1.1.95): то же ядро и тот же вид, что у скрепки виджета ---------- */
 function trRecMount() {
-  if (!window.DewiarRec || !$("#tr-orb")) return;
+  if (!window.Katya3Rec || !$("#tr-orb")) return;
   if (TR.ui) TR.ui.hide();                                   // прежняя страница: её цикл рисования кольца — остановить
-  TR.ui = DewiarRec.mount({ ring: $("#tr-orb"), panel: $("#tr-recp"), scale: 1.9, focus: false,
+  TR.ui = Katya3Rec.mount({ ring: $("#tr-orb"), panel: $("#tr-recp"), scale: 1.9, focus: false,
     onPause: (on) => core.call("rec_pause", { on }).catch(e => toast(e.message)),
     onStop: () => core.call("rec_stop", {}).then(r => trRecSaved(r && r.path ? r : null, "")).catch(e => { trRecEnd(); toast(e.message); }),
     onCancel: () => core.call("rec_cancel").then(() => { const w = $("#tr-recw"); if (w && w.classList.contains("rec")) toast("Запись удалена"); trRecEnd(); }).catch(e => toast(e.message)),
     onBrief: async () => { const r = TR.saved; trRecEnd(); if (!r) return;
       try { const it = await core.call("transcribe_start", { path: r.path, name: String(r.name || "").replace(/\.[^.]+$/, ""), brief: true }); trLoad(); rbOpen(it); }
       catch (e) { toast(e.message, 5000); } },
-    onClose: () => { const r = TR.saved; trRecEnd(); if (r) toast(`«${r.name}» — в «Облаке Лиры». Расшифровать можно там же или здесь, когда захотите.`, 5000); },
+    onClose: () => { const r = TR.saved; trRecEnd(); if (r) toast(`«${r.name}» — в «Облаке Кати». Расшифровать можно там же или здесь, когда захотите.`, 5000); },
   });
 }
 async function trRecStart() {
@@ -234,13 +234,13 @@ if (window.core) core.on("rec", (e) => {
   else if (e.state === "idle" && $("#tr-recw").classList.contains("rec")) trRecSaved(e.done || null, e.why || "");
 });
 
-/* ---------- выжимка записи — одно окно для «Диктофона» и «Облака Лиры» (карточка — assets/recbrief.js, как в виджете) ---------- */
+/* ---------- выжимка записи — одно окно для «Диктофона» и «Облака Кати» (карточка — assets/recbrief.js, как в виджете) ---------- */
 const RB = { item: null, msg: "", retry: null };
 async function trBrief(id) {
   try { const x = await core.call("transcribe_get", { id }); rbOpen(x); } catch (e) { toast(e.message); }
 }
 function rbOpen(item, o = {}) {
-  if (!item || !window.DewiarBrief) return;
+  if (!item || !window.Katya3Brief) return;
   RB.item = item; RB.msg = ""; RB.retry = o.retry || null;
   let back = document.getElementById("ldb");
   if (!back) {
@@ -251,7 +251,7 @@ function rbOpen(item, o = {}) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && back.classList.contains("on")) rbClose(); });
     const act = (cmd, then) => { const it = RB.item; if (!it) return;   // ответ ядра — только той записи, что была открыта
       core.call(cmd, { id: it.id }).then(r => { if (RB.item !== it) return; then && then(r); rbRender(); }).catch(er => { if (RB.item === it) { RB.msg = er.message; rbRender(); } }); };
-    DewiarBrief.bind(back, {
+    Katya3Brief.bind(back, {
       note: () => act("transcribe_note", r => { RB.item.note = r.note; RB.msg = `Заметка «${r.title}» — в «Заметках», папка «Записи».`; }),
       open_note: () => { const n = RB.item.note; rbClose(); if (window.ntGoto) ntGoto(n); },
       remind: () => act("transcribe_remind", r => { const n = (r.set || []).length; RB.msg = n ? `Поставила напоминаний: ${n}.` : "Сроки не разобрала — задачи остались галочками в заметке."; }),
@@ -267,7 +267,7 @@ function rbOpen(item, o = {}) {
   rbRender(); back.classList.add("on");
   setTimeout(() => { const b = back.querySelector(".ldb-x"); if (b) b.focus({ preventScroll: true }); }, 30);
 }
-function rbRender() { const b = document.querySelector("#ldb .ldb-b"); if (b && RB.item) b.innerHTML = DewiarBrief.html(RB.item, RB.msg); }
+function rbRender() { const b = document.querySelector("#ldb .ldb-b"); if (b && RB.item) b.innerHTML = Katya3Brief.html(RB.item, RB.msg); }
 function rbClose() { const b = document.getElementById("ldb"); if (b) b.classList.remove("on"); RB.item = null; }
 if (window.core) core.on("transcribe", (e) => { if (e.item && RB.item && e.item.id === RB.item.id) { RB.item = e.item; rbRender(); } });
 window.rbOpen = rbOpen;

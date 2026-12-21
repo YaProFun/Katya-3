@@ -1,7 +1,7 @@
-/* Коды Dewiar: «печать» — дизайнерский Aztec (приглашения в «Близкие») и сканер кодов камерой (телефон).
-   Aztec — стандартный код (его читают Google Lens, сканеры ZXing и сам Dewiar): строгие квадратные модули, почти чёрный,
+/* Коды YaPro Katya_3 Осмысление: «печать» — дизайнерский Aztec (приглашения в «Близкие») и сканер кодов камерой (телефон).
+   Aztec — стандартный код (его читают Google Lens, сканеры ZXing и сам YaPro Katya_3 Осмысление): строгие квадратные модули, почти чёрный,
    на белой скруглённой плашке со скруглённой рамкой. Сканер читает и QR, Data Matrix, штрихкоды товаров (EAN/UPC, Code 128…). Кодирование и чтение — @zxing/library (assets/vendor/zxing.min.js, Apache-2.0).
-   DewiarCodes.seal(text, {ink}) -> SVG;  DewiarCodes.scan({onResult(text, format), title}) -> закрыть();  decodeCanvas(canvas) -> текст|null. */
+   Katya3Codes.seal(text, {ink}) -> SVG;  Katya3Codes.scan({onResult(text, format), title}) -> закрыть();  decodeCanvas(canvas) -> текст|null. */
 (function (root) {
   "use strict";
   const Z = () => root.ZXing;
@@ -98,14 +98,14 @@
     const el = document.createElement("div"); el.className = "dwq";
     // poster — прозрачная точка: иначе Android WebView до первого кадра камеры рисует свою серую кнопку «play» на весь экран
     el.innerHTML = `<video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div class="fr"></div>
-      <div class="hd"><b>${o.title || "Наведите на код"}</b><span>${o.sub || "QR, Aztec и печати Dewiar"}</span></div>
+      <div class="hd"><b>${o.title || "Наведите на код"}</b><span>${o.sub || "QR, Aztec и печати YaPro Katya_3 Осмысление"}</span></div>
       <button class="x" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <button class="tl" title="Фонарик" aria-label="Фонарик" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 5H9z"/><path d="M9 8h6v4l-1 1v7a2 2 0 0 1-4 0v-7l-1-1z"/><path d="M12 14.5v1.5"/></svg></button>`;
     document.body.appendChild(el);
     const v = el.querySelector("video"), cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true }),
       wide = document.createElement("canvas");
     let stream = null, timer = 0, done = false, frame = 0;
-    // №634 (09.11, телефон): «в тёмном помещении сканер запущен, а кнопки фонарика нет — или пусть Лира включает его сама».
+    // №634 (09.11, телефон): «в тёмном помещении сканер запущен, а кнопки фонарика нет — или пусть Катя включает его сама».
     // Камера умеет фонарик (torch) — кнопка; темно ~1,5 с подряд и человек фонарик не трогал — включаем сами
     const tl = el.querySelector(".tl"), lum = document.createElement("canvas");
     let torch = false, touched = false, dark = 0;
@@ -156,5 +156,5 @@
   }
 
 
-  root.DewiarCodes = { seal, scan, decodeCanvas, decodeAll, matrix, get format() { return api.format; } };
+  root.Katya3Codes = { seal, scan, decodeCanvas, decodeAll, matrix, get format() { return api.format; } };
 })(typeof window !== "undefined" ? window : globalThis);

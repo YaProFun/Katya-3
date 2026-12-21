@@ -1,7 +1,7 @@
-"""WebSocket (RFC 6455) без сторонних библиотек — клиент для ноды Лиры (core/liranode.py; та же копия — в агенте узла
-server/dwrapp/lira-node.py, там только стандартный Python) и кадры для ретранслятора (core/netrelay.py).
+"""WebSocket (RFC 6455) без сторонних библиотек — клиент для ноды Кати (core/katyanode.py; та же копия — в агенте узла
+server/dwrapp/katya-node.py, там только стандартный Python) и кадры для ретранслятора (core/netrelay.py).
 
-Только то, что нужно сети Лиры: текстовые сообщения JSON до MSG_MAX, ping/pong, close; ws:// и wss://. Клиент маскирует
+Только то, что нужно сети Кати: текстовые сообщения JSON до MSG_MAX, ping/pong, close; ws:// и wss://. Клиент маскирует
 кадры (так требует RFC), сервер — нет. Ошибка связи — WSError: нода сразу возвращается к обычному опросу сайта."""
 import base64
 import hashlib

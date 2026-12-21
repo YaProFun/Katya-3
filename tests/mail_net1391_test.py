@@ -3,9 +3,9 @@
 ошибка протокола) в любом действии с ящиком — понятная MailError; при нескольких ящиках остальные показываются."""
 import imaplib, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("DEWIAR_HOME", tempfile.mkdtemp())
+os.environ.setdefault("KATYA3_HOME", tempfile.mkdtemp())
 import mail as M  # noqa: E402
 import tools_mail  # noqa: E402
 from tools import ToolError  # noqa: E402

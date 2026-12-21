@@ -4,7 +4,7 @@
 ядро отдаёт список командой sapi_voices; студия показывает выбор только на Windows и сохраняет voice.sapi."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tts  # noqa: E402
 fails = []
@@ -76,13 +76,13 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import copy  # noqa: E402
 from settings import DEFAULTS  # noqa: E402
 SS = copy.deepcopy(DEFAULTS); SS["ui"]["preset"] = "done"; SS["ui"]["welcome"] = "done"; SS["tts"]["engine"] = "espeak"
-PER = [{"id": "lira", "name": "Лира", "gender": "female", "wake": ["лира"], "voice": {"piper": "ru_RU-irina-medium", "sapi": ""}, "builtin": True, "style": "orbital", "color": "#8A9BFF"}]
+PER = [{"id": "katya", "name": "Катя", "gender": "female", "wake": ["катя"], "voice": {"piper": "ru_RU-irina-medium", "sapi": ""}, "builtin": True, "style": "orbital", "color": "#8A9BFF"}]
 CORE = r"""(() => { window.calls = []; const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} }
   core.call = async (c, a) => { calls.push([c, a]); if (c === "sapi_voices") return { voices: [{ name: "Microsoft Irina Desktop - Russian", gender: "female" },
       { name: "Microsoft Pavel", gender: "male" }, { name: "Svetlana (offline)", gender: "female" }] };
     if (c === "persona_save") return { id: a.persona.id }; if (c === "settings") return SS0; return {}; };
-  setTimeout(() => core.emit("hello", { settings: SS0, personas: PER0, persona: "lira", presets: {}, piper_voices: {}, voice_fx: [] }), 200); }; ready(); })();"""
+  setTimeout(() => core.emit("hello", { settings: SS0, personas: PER0, persona: "katya", presets: {}, piper_voices: {}, voice_fx: [] }), 200); }; ready(); })();"""
 WIN = "Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }); Object.defineProperty(navigator, 'platform', { get: () => 'Win32' });"
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
@@ -102,7 +102,7 @@ with sync_playwright() as p:
             ok(opts == ["Автоматически по полу", "Irina — женский", "Pavel — мужской", "Svetlana (offline) — женский"], f"имена — коротко, с полом: {opts}")
             pg.select_option("#e-sapi", "Svetlana (offline)"); pg.wait_for_timeout(100)
             ok("«Svetlana (offline)»" in pg.inner_text("#e-vhint"), f"подсказка называет выбранный голос: {pg.inner_text('#e-vhint')!r}")
-            pg.evaluate("ed.id = 'lira'"); pg.click("#e-listen"); pg.wait_for_timeout(200)
+            pg.evaluate("ed.id = 'katya'"); pg.click("#e-listen"); pg.wait_for_timeout(200)
             vt = [a for c, a in pg.evaluate("calls") if c == "voice_test"]
             ok(vt and vt[-1]["voice"].get("sapi") == "Svetlana (offline)", "«Послушать» — выбранным голосом, ещё до сохранения")
             pg.click("#e-save"); pg.wait_for_timeout(300)

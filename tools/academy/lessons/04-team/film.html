@@ -5,7 +5,7 @@
 /* Урок 4 · Поручения сотрудникам. Светлый неоморфизм серии. Главная вещь урока — карточка поручения, которая летит от
    руководителя на телефон Ольги и возвращается «Сделано ✓» с фото — видно, что поручение не теряется. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --late: #e0566e; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --late: #e0566e; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -88,7 +88,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 4 · Поручения сотрудникам</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 4 · Поручения сотрудникам</span></div></div>
 
   <div class="layer" id="L-title"><div id="tick"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
     <div id="t-title"><h1>Поручения</h1><p>Поставить задачу — и видеть, что сделано</p></div></div>
@@ -108,7 +108,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 
   <div class="layer" id="L-flow">
     <div id="voice"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Поручи Ольге обновить прайс до пятницы»</span></div>
-    <div id="chans"><span>Telegram</span><span>MAX</span><span>Приложение Dewiar</span></div>
+    <div id="chans"><span>Telegram</span><span>MAX</span><span>Приложение YaPro Katya_3 Осмысление</span></div>
     <div id="phone"><div class="scr"><div class="who"><i>О</i><div>Ольга<small>бот компании</small></div></div>
       <div class="task" id="task"><small>ПОРУЧЕНИЕ</small><b>Обновить прайс</b><div class="due" id="due">срок — пятница, 18:00</div>
         <div class="btns" id="btns"><span id="b1x">Беру</span></div>
@@ -133,12 +133,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 
   <div class="layer" id="L-how">
     <div id="studio"><nav><h5>Работа</h5><span class="on">Поручения</span><span>Клиенты</span><span>Рассылка</span><span>Чат для сайта</span></nav>
-      <main><h3>Как сотрудники получат поручения</h3><div class="ways"><span>Telegram<small>бот компании</small></span><span>MAX<small>бот компании</small></span><span>Приложение Dewiar<small>по печати</small></span></div></main></div>
+      <main><h3>Как сотрудники получат поручения</h3><div class="ways"><span>Telegram<small>бот компании</small></span><span>MAX<small>бот компании</small></span><span>Приложение YaPro Katya_3 Осмысление<small>по печати</small></span></div></main></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Работа с клиентами»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Работа с клиентами»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -153,26 +153,26 @@ const LN = Object.fromEntries(TL.lines.map(l => [l.id, l]));
 const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const POS = {
-  title:   { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [380, 470, 300, 0], patrik: [380, 470, 320, 1] },
-  assign:  { lira: [330, 470, 300, 1], patrik: [380, 470, 320, 0] },
-  work:    { lira: [330, 470, 300, 1], patrik: [380, 470, 320, 0] },
-  board:   { lira: [330, 330, 240, 1], patrik: [330, 760, 220, 1] },
-  repeat:  { lira: [330, 470, 300, 1], patrik: [330, 760, 220, 0] },
-  how:     { lira: [380, 470, 320, 1], patrik: [330, 760, 220, 0] },
-  end:     { lira: [960, 330, 300, 1], patrik: [330, 760, 220, 0] },
+  title:   { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [380, 470, 300, 0], katerina: [380, 470, 320, 1] },
+  assign:  { katya: [330, 470, 300, 1], katerina: [380, 470, 320, 0] },
+  work:    { katya: [330, 470, 300, 1], katerina: [380, 470, 320, 0] },
+  board:   { katya: [330, 330, 240, 1], katerina: [330, 760, 220, 1] },
+  repeat:  { katya: [330, 470, 300, 1], katerina: [330, 760, 220, 0] },
+  how:     { katya: [380, 470, 320, 1], katerina: [330, 760, 220, 0] },
+  end:     { katya: [960, 330, 300, 1], katerina: [330, 760, 220, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
 function seatPos(who, T) {
   const i = sceneAt(T), cur = POS[ORDER[i]][who], prev = i ? POS[ORDER[i - 1]][who] : cur;
   const p = cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
-  if (ORDER[i] === "board" && who === "patrik") p[3] = out((T - at("s5b") + 0.6) / 0.5);
+  if (ORDER[i] === "board" && who === "katerina") p[3] = out((T - at("s5b") + 0.6) / 0.5);
   return p;
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -218,7 +218,7 @@ window.render = function (T, f) {
   layer("L-how", T, s("how").start + 0.2, s("end").start);
   vis($("#studio"), out((T - at("s7a") + 0.1) / 0.6), 40, .97);
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -230,7 +230,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

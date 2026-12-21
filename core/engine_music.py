@@ -1,4 +1,4 @@
-"""Движок Dewiar: быстрые команды без модели — дела по расписанию и утренняя сводка, музыка и радио, умный дом,
+"""Движок YaPro Katya_3 Осмысление: быстрые команды без модели — дела по расписанию и утренняя сводка, музыка и радио, умный дом,
 сейф, громкость и питание компьютера; плюс фоновые циклы ночного дневника и проверки радиостанций.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Команды *_cmd(text) разбирают фразу своим парсером (jobs.py, music.py, smarthome.py, vault.py, pc.py) и возвращают
@@ -91,11 +91,11 @@ class MusicMixin:
 
     def _wx_city_cmd(self, text, via=None):
         """15.12 (человек из Сибири: прогноз «как будто совсем не тот регион»): «смени город для погоды», «показываешь погоду не
-        того города» — открыть поиск города с областью и страной («Утро с Лирой» в студии), а не гадать словами."""
+        того города» — открыть поиск города с областью и страной («Утро с Катей» в студии), а не гадать словами."""
         if not self.WX_CITY_RX.match(text or ""):
             return False
         if via:
-            self._say_quick("Свой город для погоды выберите в студии: «Главная» → «Утро с Лирой» — найдите город и выберите его из списка с "
+            self._say_quick("Свой город для погоды выберите в студии: «Главная» → «Утро с Катей» — найдите город и выберите его из списка с "
                             "областью.", text, via)
             return True
         self.emit("wxcity")
@@ -117,7 +117,7 @@ class MusicMixin:
                 c = W.parse(f"погода {city} {m.group('day') or ''}".strip())
         if not c:
             return False
-        web = (getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("dewiar_web")   # запасной путь через сервер Dewiar
+        web = (getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("katya3_web")   # запасной путь через сервер YaPro Katya_3 Осмысление
         mine = str((self.s.get("morning") or {}).get("city") or "").strip()
         phrase, pre = c["city"], c.get("pre", False)
         if not phrase:
@@ -161,7 +161,7 @@ class MusicMixin:
         return {"telegram": self.telegram, "max": self.max}.get(deliver or "")
 
     def _brief_context(self, net=True):
-        """Данные для утренней сводки текстом — «Утро с Лирой» (morning.py): дата, погода (числами, если в «Утре» задан
+        """Данные для утренней сводки текстом — «Утро с Катей» (morning.py): дата, погода (числами, если в «Утре» задан
         город), встречи и дела на сегодня, сотрудники, клиенты, почта, деньги, фоновые задачи, ночной обход.
         Заодно — свежее утро своему телефону (конверт own {morning}): там сводка дня дополнится клиентами и почтой."""
         import morning
@@ -285,7 +285,7 @@ class MusicMixin:
         """Поручение модели для дела по расписанию (или утренней сводки) — модель выполняет его сама, без вопросов."""
         if item.get("brief"):
             return (self._brief_context() + "\n\n"
-                    "[Утро с Лирой] Составь по этим данным короткую утреннюю сводку для пользователя: поздоровайся по "
+                    "[Утро с Катей] Составь по этим данным короткую утреннюю сводку для пользователя: поздоровайся по "
                     "имени, если знаешь; погода — только если она есть в данных, числами оттуда; погоды в данных нет — "
                     "пропусти её совсем (не называй город и градусы, не выдумывай); встречи, дела и напоминания на сегодня; "
                     "если есть — сотрудники (что просрочено, что ждёт проверки), клиенты, которые ждут, важные письма от "
@@ -597,7 +597,7 @@ class MusicMixin:
         permanent = CTX_TEXT[:40] in text or NO_MONEY_TEXT[:40] in text or BAD_KEY_TEXT[:30] in text
         if attempt < len(self.JOB_RETRY_MIN) and not permanent:
             log.info("🗓 «%s» не удалось (%s) — повторю через %d мин", title, text[:120], self.JOB_RETRY_MIN[attempt])
-            if not self.stopping.wait(self.JOB_RETRY_MIN[attempt] * 60 * float(os.environ.get("DEWIAR_JOB_RETRY_SCALE", "1"))):
+            if not self.stopping.wait(self.JOB_RETRY_MIN[attempt] * 60 * float(os.environ.get("KATYA3_JOB_RETRY_SCALE", "1"))):
                 self._run_job(item, attempt + 1)
             return
         msg = f"Не получилось выполнить «{title}»: {text[:200]}. Попробую в следующий раз по расписанию."
@@ -666,7 +666,7 @@ class MusicMixin:
     _URL_RX = re.compile(r"https?://[^\s<>\"'«»]+")
     _NAME_DROP = re.compile(r"(?<![\w-])(?:включи(?:те)?|поставь(?:те)?|запусти(?:те)?|играй|сыграй|послушаем|послушать|давай|"
                             r"добавь|запомни|сохрани|пожалуйста|радио|радиостанци\w*|станци\w*|поток\w*|эфир|с|из|по|файла|файл|"
-                            r"ссылк\w*|эту|это|этот|мне|лира|вот|как|под\s+названием|называется|назови|её|ее|его)(?![\w-])", re.I)
+                            r"ссылк\w*|эту|это|этот|мне|катя|вот|как|под\s+названием|называется|назови|её|ее|его)(?![\w-])", re.I)
 
     def radio_custom_save(self, name, url, logo="", tags=""):
         """Своя станция (и ♥ на вкладке «Радио»): та же ссылка или то же название — заменить, новые — сверху (до 30)."""
@@ -830,7 +830,7 @@ class MusicMixin:
             return self._yandex_cmd("", text)
         if op == "play" and c.get("strict") and not c.get("service") and re.match(r"^\W*(?:\w+\W+)?(?:давай|хочу|можно)\b", text.lower()) \
                 and not self._musical(c.get("query") or ""):
-            # №341 (пакет 27.10): «Лира, давай заполним расписание преподавателя» ушло поиском в Яндекс Музыку, «можно
+            # №341 (пакет 27.10): «Катя, давай заполним расписание преподавателя» ушло поиском в Яндекс Музыку, «можно
             # вопрос» и «хочу узнать курс доллара» — тоже «играть». «Давай / хочу / можно» без музыки в запросе — не про
             # музыку: решит модель
             return False
@@ -1120,7 +1120,7 @@ class MusicMixin:
         return True
 
     def _obsidian_index_info(self):
-        """Данные для оглавления DEWIAR.md в хранилище Obsidian: имя персонажа и последние 7 дней дневника."""
+        """Данные для оглавления KATYA3.md в хранилище Obsidian: имя персонажа и последние 7 дней дневника."""
         from diary import human_date
         titles = (getattr(self, "diary", None) and self.diary.data.get("titles")) or {}
         days = []
@@ -1144,8 +1144,8 @@ class MusicMixin:
         """Фоновый поток: ночью (после diary.hour, по умолчанию 3:00) — или утром, как только компьютер проснулся, —
         запись о прожитом дне; раз в неделю по дневнику обновляется «душа» персонажа. Пишем, только когда
         с ассистентом не говорили 10 минут. Проверка — раз в 10 минут; первая — через 90 с после запуска
-        (DEWIAR_DIARY_WAIT — для проверок; при вводе из wav-файла, т. е. в тестах, цикл фактически не работает)."""
-        first = float(os.environ.get("DEWIAR_DIARY_WAIT") or (90 if not self.wav_input else 3600 * 24))
+        (KATYA3_DIARY_WAIT — для проверок; при вводе из wav-файла, т. е. в тестах, цикл фактически не работает)."""
+        first = float(os.environ.get("KATYA3_DIARY_WAIT") or (90 if not self.wav_input else 3600 * 24))
         if self.stopping.wait(first):
             return
         try:
@@ -1154,7 +1154,7 @@ class MusicMixin:
             pass
         # №289, №309 (пакет 27.10): проверка шла раз в 90 с (min(600, first)), а неудачная запись (нет заряда, сетевая папка)
         # тут же повторялась — модель звали каждые полторы минуты часами. Теперь раз в 10 минут, после сбоя — через 30
-        step = float(os.environ.get("DEWIAR_DIARY_WAIT") or 600)
+        step = float(os.environ.get("KATYA3_DIARY_WAIT") or 600)
         while not self.stopping.is_set():
             failed = False
             try:
@@ -1180,7 +1180,7 @@ class MusicMixin:
             except Exception as e:  # noqa: BLE001
                 failed = True
                 log.warning("🌙 ночной обход не получился: %s", e)
-            if self.stopping.wait(step * 3 if failed and not os.environ.get("DEWIAR_DIARY_WAIT") else step):
+            if self.stopping.wait(step * 3 if failed and not os.environ.get("KATYA3_DIARY_WAIT") else step):
                 return
 
     # ---------- «сам замечает и сам начинает»: вернулись к компьютеру — коротко о главном ----------
@@ -1304,12 +1304,12 @@ class MusicMixin:
             return False
         if getattr(self, "_tray_at", 0) > (self.last_turn_time or 0):
             return False                                 # «спрячься» — значит, просили не мешать
-        try:                                             # 1.0.36 «одна Лира»: говорили на телефоне или другом компьютере —
+        try:                                             # 1.0.36 «одна Катя»: говорили на телефоне или другом компьютере —
             other = self.others_act()                    # отлучка — с того разговора, а не «не было 18 часов»
         except Exception:  # noqa: BLE001
             other = 0
         if other and 0 <= time.time() - other < gone:
-            log.info("👋 здесь не было %s, но с Лирой говорили на другом устройстве %s назад", presence._hm(gone), presence._hm(time.time() - other))
+            log.info("👋 здесь не было %s, но с Катей говорили на другом устройстве %s назад", presence._hm(gone), presence._hm(time.time() - other))
             gone = max(0.0, time.time() - other)
         try:
             tasks = self.tasks.list()
@@ -1361,7 +1361,7 @@ class MusicMixin:
                 ctx = self._brief_context()
             except Exception:  # noqa: BLE001
                 ctx = ""
-            try:                                         # курс «Неделя с Лирой»: раз в день — предложить урок
+            try:                                         # курс «Неделя с Катей»: раз в день — предложить урок
                 line = self.course.offer_line() if getattr(self, "course", None) else ""
                 if line:
                     p["facts"].append(line)

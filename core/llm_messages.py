@@ -9,7 +9,7 @@ from llm_base import _llamacpp, _local_base, _no_usage, prompt_tools_mode, _usag
 
 
 # «Голос без пауз» (идея №5, 04.11): личное — память о человеке, его имя, душа, свежие выводы, счётчики дел, свои
-# компьютеры — не в системной подсказке, а справкой в начале первого сообщения разговора. У Qwen (облако Dewiar, vLLM)
+# компьютеры — не в системной подсказке, а справкой в начале первого сообщения разговора. У Qwen (Legasy Brain 🧠, vLLM)
 # описания инструментов идут в шаблоне сразу ПОСЛЕ подсказки: любая личная мелочь в подсказке ломала кэш начала запроса
 # (APC) и для всех ~13 тыс. токенов инструментов, а у разных людей общего начала было ~1,5 тыс. токенов. Теперь подсказка
 # и инструменты одинаковы у всех с одним персонажем и настройками — сервер держит их в кэше один раз для всех.
@@ -150,7 +150,7 @@ def hist_mark(messages, anth=False):
 def cache_key(system):
     """Ключ кэша для OpenAI (prompt_cache_key): одинаковое начало запроса — один ключ, без личного (хэш подсказки)."""
     import hashlib
-    return "dewiar-" + hashlib.sha1((system or "")[:8000].encode("utf-8", "replace")).hexdigest()[:16]
+    return "katya3-" + hashlib.sha1((system or "")[:8000].encode("utf-8", "replace")).hexdigest()[:16]
 
 
 def cache_hints(body, base, model):
@@ -226,12 +226,12 @@ def usage_line(u, sec=None):
 
 def _usage_ok(p, base):
     """Просить ли подсчёт токенов в конце потока (stream_options.include_usage). Только там, где поле точно понимают:
-    облако Dewiar, своя модель (vLLM, llama.cpp, LM Studio, Ollama), OpenAI, OpenRouter, DeepSeek. Незнакомое поле
+    Legasy Brain 🧠, своя модель (vLLM, llama.cpp, LM Studio, Ollama), OpenAI, OpenRouter, DeepSeek. Незнакомое поле
     другим сервисам — ошибка 400, а за ней цепочка упрощений запроса — не рискуем."""
     if p.get("_no_usage") or base in _no_usage or p.get("_whole"):
         return False
     host = re.sub(r"^\w+://", "", base).split("/")[0].split(":")[0].lower()
-    return bool(p.get("cloud") or "dewiar" in host or _local_base(base)
+    return bool(p.get("cloud") or "katya3" in host or _local_base(base)
                 or re.search(r"(^|\.)(openai\.com|openrouter\.ai|deepseek\.com)$", host))
 
 

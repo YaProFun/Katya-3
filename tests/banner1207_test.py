@@ -8,7 +8,7 @@
 import base64, io, json, os, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from PIL import Image  # noqa: E402
 import banner as B  # noqa: E402
@@ -61,7 +61,7 @@ ok(B.compose(bg, "avatar", "АН").size == (800, 800) and B.compose(noisy((864, 
 fc = B.face("elegant", 120)
 lines = B.wrap("Розыгрыш до пятницы", fc, 900, 3)
 ok(lines and len(lines) == 2 and lines[0].endswith("Розыгрыш"), f"строки ровные, без одинокого «до»: {lines}")
-ok(B.face("bright", 60).width("Dewiar Лира") > B.face("bright", 60).width("Лира") + 100, "кириллица и латиница в одной строке — обе шрифтом студии")
+ok(B.face("bright", 60).width("YaPro Katya_3 Осмысление Катя") > B.face("bright", 60).width("Катя") + 100, "кириллица и латиница в одной строке — обе шрифтом студии")
 ok(B.compose(bg, "yt_thumb", "Очень длинное название " * 6, "и подпись " * 20).size == (1280, 720), "длинная надпись не ломает — уменьшается")
 
 # плагин «Фото»: обложка, «обновить надпись» без нового фона
@@ -96,11 +96,11 @@ class Cloud(BaseHTTPRequestHandler):
 
 srv = ThreadingHTTPServer(("127.0.0.1", 0), Cloud); threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CLOUD_URL=f"http://127.0.0.1:{srv.server_port}/cloud.php?p=", DEWIAR_CLOUD_KEY="dw-k", DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CLOUD_URL=f"http://127.0.0.1:{srv.server_port}/cloud.php?p=", KATYA3_CLOUD_KEY="dw-k", KATYA3_WORKSPACE=str(tmp / "ws"))
 sys.path.insert(0, str(ROOT / "data/plugins/photo"))
 import server as P  # noqa: E402
 names = [t["name"] for t in P.TOOLS]
-ok("photo_banner" in names and "photo_formats" in names and all((t.get("_meta") or {}).get("dewiar/page") for t in P.TOOLS),
+ok("photo_banner" in names and "photo_formats" in names and all((t.get("_meta") or {}).get("katya3/page") for t in P.TOOLS),
    "обложки — действия только для страницы")
 ok(len(P.run("photo_formats", {})["formats"]) == len(B.FORMATS) and P.run("photo_formats", {})["fonts"][0]["name"] == "Яркий", "форматы и шрифты — странице")
 r = P.run("photo_banner", {"fmt": "yt_banner", "prompt": "Уютная кухня утром", "title": "Готовим с Аней", "sub": "Рецепты каждую неделю"})
@@ -174,7 +174,7 @@ ok(g and g[0]["size"] == "1536x864" and "no text" in g[0]["prompt"] and out and 
 m = json.loads(out[0].with_suffix(".json").read_text(encoding="utf-8")) if out else {}
 ok(m.get("op") == "banner" and m.get("title") == "Готовим с Аней" and (tmp / "ws2" / m.get("bg", "-")).is_file(),
    "сделанное в разговоре открывается на странице «Рисунков» с надписью (фон сохранён)")
-ok("Шапка YouTube" in res and "2560×1440" in res and "без нового фона" in res, f"Лире — что сделано и где поменять надпись: {res[:120]}")
+ok("Шапка YouTube" in res and "2560×1440" in res and "без нового фона" in res, f"Кате — что сделано и где поменять надпись: {res[:120]}")
 spec = (ROOT / "core/tools.py").read_text(encoding="utf-8")
 ok('"format": {"type": "string", "enum": ["yt_banner"' in spec and "text — надпись дословно" in spec, "действие photo знает форматы и надпись")
 
@@ -190,7 +190,7 @@ if sync_playwright:
     b = io.BytesIO(); B.compose(noisy((1536, 864)), "yt_banner", "Готовим с Аней").resize((1280, 720)).save(b, "JPEG")
     pic = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
     mock = """window.CALLS = []; const FM = %s, PIC = %s;
-window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
+window.katya3 = { run: async (tool, a) => { CALLS.push([tool, a]);
   if (tool === "photo_status") return { ok: true, data: { gen: true, edit: true, left: 9 } };
   if (tool === "photo_formats") return { ok: true, data: FM };
   if (tool === "photo_history") return { ok: true, data: { items: [] } };
@@ -216,7 +216,7 @@ window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
         pg.click('#b-place .chip[data-v="left"]'); pg.wait_for_timeout(900)
         ok([c for c in pg.evaluate("CALLS") if c[0] == "photo_banner"][-1][1]["place"] == "left", "«Слева» — сразу на обложке")
         ok(pg.locator("[id^=m-]").count() == 0, "вкладок «Нарисовать / Обложка / Анимация» нет — один экран (владелец 08.12)")
-        out = os.environ.get("DEWIAR_SHOT_DIR")
+        out = os.environ.get("KATYA3_SHOT_DIR")
         if out:
             pg.screenshot(path=str(Path(out) / "banner_page.png"))
         ok(not errs, f"без ошибок на странице: {errs[:2]}")

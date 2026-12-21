@@ -4,7 +4,7 @@
 Теперь пустые поля серверов не затирают угаданное, а если чего-то не хватает — сказано, чего именно и что такое пароль приложения."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import mail as M  # noqa: E402
 fails = []

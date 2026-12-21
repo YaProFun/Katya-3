@@ -6,7 +6,7 @@
 import os, sys, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402
@@ -73,7 +73,7 @@ ok(habit_said("Добрый вечер, Миша! Завтра нужно взя
 ok(habit_said("Привет, Миша. Скоро обед, не забудь взять карту.", h), "«скоро обед, не забудь взять карту» — тоже")
 ok(not habit_said("С возвращением, Миша! В 21:30 — загрузить видео на Ютуб.", h), "разовое дело — можно")
 src = srctext.text(ROOT, "core/engine_answer.py")
-ok('str(shown or "").startswith("👋") or "[Утро с Лирой]" in text' in src and "turn.no_habits = True" in src,
+ok('str(shown or "").startswith("👋") or "[Утро с Катей]" in text' in src and "turn.no_habits = True" in src,
    "приветствие «С возвращением» и утренняя сводка — ход без привычек (проверка habit_said и тишина фразы)")
 
 if fails:

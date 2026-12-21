@@ -4,7 +4,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
     log = pg.evaluate("""async () => {
-        Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
+        Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
         S.onboarded = true; window.resolveModel = async () => "chat";
         D.ttsReady = () => false; D.mock = false; voiceWarned = false;
         const NL = String.fromCharCode(10, 10);
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     }""")
     print(log)
     ok("📝 какая погода в минске (сервер, 1." in log or "📝 какая погода в минске (сервер," in log, "услышанное и откуда — в журнале")
-    ok("❓ какая погода в минске → Dewiar Облако" in log, "вопрос и куда ушёл")
+    ok("❓ какая погода в минске → YaPro Katya_3 Осмысление Облако" in log, "вопрос и куда ушёл")
     ok("💬 ответ 32 симв." in log, "длина ответа и время")
     ok("голоса нет" in log, "нет русского голоса — строка в журнале")
     ok("ошибка 3 HTTP 502" in log, "ошибка распознавания сервера — в журнале")

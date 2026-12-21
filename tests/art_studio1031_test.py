@@ -1,13 +1,13 @@
-"""«Рисунки» в студии (31.10, владелец: «закрыл открытку, хотел показать — и не знаю, где она; в „Лира делает сама“ и в
+"""«Рисунки» в студии (31.10, владелец: «закрыл открытку, хотел показать — и не знаю, где она; в „Катя делает сама“ и в
 „Задачах“ нет»): раздел «Рисунки» виден, когда установлен «Художник», показывает работы с превью (ядро art_list),
 нажатие — работа в браузере. И сам «Художник»: надпись шире плашки — человеку не показываем, сначала поправить."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws"); os.environ["DEWIAR_ARTIST_NO_OPEN"] = "1"
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws"); os.environ["KATYA3_ARTIST_NO_OPEN"] = "1"
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "data/plugins/artist"))
 fails = []
 

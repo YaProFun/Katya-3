@@ -2,19 +2,19 @@
 <!-- Каркас единственного экрана телефона (открывает MainActivity в WebView): облик персонажа (#orb), строка состояния,
      разговор, нижняя панель с микрофоном и листы снизу. Содержимое листов и всю логику рисует app.js, стили — app.css.
      personas.js и radio.js создаёт сборка (tools/build_apk.sh), entities.js (облики) и skins.css/skins.js/skins (темы) она копирует из ui/assets —
-     в этой папке их нет. Они должны грузиться раньше app.js: он читает window.DEWIAR_PERSONAS, RADIO_LIST, DewiarEntity.
+     в этой папке их нет. Они должны грузиться раньше app.js: он читает window.KATYA3_PERSONAS, RADIO_LIST, Katya3Entity.
      id элементов — договорённость с app.js и app.css. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Dewiar</title>
+<title>YaPro Katya_3 Осмысление</title>
 <link rel="stylesheet" href="skins.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <script>/* тема — до первой отрисовки (app.js запоминает её в look_body): без вспышки тёмного фона у светлых тем */
-try { var lb = (window.Dewiar && Dewiar.pref("look_body")) || localStorage.getItem("p_look_body") || "neusky light neu"; lb = String(lb).split(" ");
+try { var lb = (window.Katya3 && Katya3.pref("look_body")) || localStorage.getItem("p_look_body") || "neusky light neu"; lb = String(lb).split(" ");
   document.body.classList.add("skin-" + lb[0].replace(/[^\w-]/g, "")); if (lb.indexOf("light") > 0) document.body.classList.add("light"); if (lb.indexOf("neu") > 0) document.body.classList.add("neu"); } catch (e) { }</script>
 <div id="scene"></div>
 
@@ -61,7 +61,7 @@ try { var lb = (window.Dewiar && Dewiar.pref("look_body")) || localStorage.getIt
   </div>
   <div id="typebox"><textarea id="typed" rows="1" placeholder="Напишите…" autocomplete="off" enterkeyhint="send" aria-label="Сообщение"></textarea></div>
   <div id="row">
-    <button id="b-att" class="ib soft att" aria-label="Приложить фото или файл" aria-haspopup="menu" aria-expanded="false" title="Фото или файл — показать Лире"><svg viewBox="0 0 24 24"><path d="M20.5 11.5 12.6 19.4a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button><input id="att-file" type="file" accept="image/*,text/*,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet,application/msword,application/vnd.ms-excel,.pdf,.docx,.xlsx,.xlsm,.pptx,.odt,.ods" multiple hidden><input id="att-cam" type="file" accept="image/*" capture="environment" hidden>
+    <button id="b-att" class="ib soft att" aria-label="Приложить фото или файл" aria-haspopup="menu" aria-expanded="false" title="Фото или файл — показать Кате"><svg viewBox="0 0 24 24"><path d="M20.5 11.5 12.6 19.4a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button><input id="att-file" type="file" accept="image/*,text/*,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet,application/msword,application/vnd.ms-excel,.pdf,.docx,.xlsx,.xlsm,.pptx,.odt,.ods" multiple hidden><input id="att-cam" type="file" accept="image/*" capture="environment" hidden>
     <button class="ib soft" id="b-kb" title="Написать"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14.5h9"/></svg></button>
     <button id="mic" title="Говорить"><span class="ring"></span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
     <button class="ib soft" id="b-hist" title="Разговор"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>
@@ -96,7 +96,7 @@ try { var lb = (window.Dewiar && Dewiar.pref("look_body")) || localStorage.getIt
 <section class="sheet tall" id="sh-safe" aria-labelledby="sf-h"><div class="grab"></div><h2 id="sf-h">Сейф<button class="lnk sf-lockbtn" id="sf-lockbtn" hidden aria-label="Закрыть сейф"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Закрыть</button></h2><div id="safe-body"></div></section>
 <section class="sheet tall" id="sh-lessons" aria-labelledby="lsn-h"><div class="grab"></div><h2 id="lsn-h">Видеоуроки</h2><div id="lessons-body"></div></section>
 <section class="sheet tall" id="sh-radio" aria-labelledby="ra-h"><div class="grab"></div><h2 id="ra-h">Радио</h2><div id="radio-body"></div></section>
-<section class="sheet tall" id="sh-ideas" aria-labelledby="id-h"><div class="grab"></div><h2 id="id-h">Идеи Лиры</h2><div id="ideas-body"></div></section>
+<section class="sheet tall" id="sh-ideas" aria-labelledby="id-h"><div class="grab"></div><h2 id="id-h">Идеи Кати</h2><div id="ideas-body"></div></section>
 <section class="sheet tall" id="sh-set"><div class="grab"></div><h2>Настройки</h2><div id="set-body"></div></section>
 <section class="sheet" id="sh-ann" aria-labelledby="an-h"><div class="grab"></div><div id="ann-body"></div></section>
 <section class="sheet tall" id="sh-play" aria-labelledby="pl-h"><div class="grab"></div><h2 id="pl-h">Досуг</h2><div id="play-body"></div></section>
@@ -135,7 +135,7 @@ try { var lb = (window.Dewiar && Dewiar.pref("look_body")) || localStorage.getIt
 <script src="memdates.js"></script>
 <script src="memrules.js"></script>
 <script src="actask.js"></script>
-<script>window.DEWIAR_EMOJI_BASE = "emoji/";</script>
+<script>window.KATYA3_EMOJI_BASE = "emoji/";</script>
 <script src="emoji/emoji-data.js"></script>
 <script src="emoji/emoji.js"></script>
 <script src="closecrypto.js"></script>

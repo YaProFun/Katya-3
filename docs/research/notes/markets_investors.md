@@ -1,4 +1,4 @@
-# Markets and investor path for Dewiar ("Lira"), November 2026: Russia/CIS, English-speaking markets, UAE/Gulf, investors, regulation
+# Markets and investor path for YaPro Katya_3 Осмысление ("Katya"), November 2026: Russia/CIS, English-speaking markets, UAE/Gulf, investors, regulation
 
 Research date: 20 Nov 2026. Each number is dated. (est.) marks an estimate. Some search results came only as titles without page content; those are marked "title only".
 
@@ -36,8 +36,8 @@ By autumn 2026, consumer AI in Russia is mass-market. Mediascope puts monthly re
   - — [vc.ru (secondary source; verify against the bill text)](https://vc.ru/ai/3015854-zapret-chatgpt-v-rossii); also [Mentoday, 22 Jun 2026](https://www.mentoday.ru/life/news/22-06-2026/inostrannye-neiroseti-ostanutsya-zakon-ob-ii-smyagchili-poetomu-zapretov-ne-ojidaetsya/)
 
 ### Inferences
-- In Russia, Dewiar competes for attention with Alice AI, which is built into Yandex Browser, Search and Yandex Station speakers and reaches nearly half the population. Head-on competition as a general-purpose assistant is not viable. The realistic positioning is "any model, including local, plus family plus desktop": Alice and GigaChat do not do task automation on a PC and do not let users pick a model.
-- Dewiar's "any model" architecture (Yandex, GigaChat, local Qwen/DeepSeek) directly addresses the legal risk around foreign AI, a recommendation the vc.ru source itself makes to businesses.
+- In Russia, YaPro Katya_3 Осмысление competes for attention with Alice AI, which is built into Yandex Browser, Search and Yandex Station speakers and reaches nearly half the population. Head-on competition as a general-purpose assistant is not viable. The realistic positioning is "any model, including local, plus family plus desktop": Alice and GigaChat do not do task automation on a PC and do not let users pick a model.
+- YaPro Katya_3 Осмысление's "any model" architecture (Yandex, GigaChat, local Qwen/DeepSeek) directly addresses the legal risk around foreign AI, a recommendation the vc.ru source itself makes to businesses.
 - Payments should go through RuStore billing or SBP. Google Play billing and the App Store are not viable rails for Russian users (inference from the payment shares; Google Play's payment block was not directly confirmed in sources).
 - A realistic price point is ₽299–990/month (est.). 28% are only willing to pay up to ₽1,000, and stated willingness to pay is inflated.
 
@@ -132,7 +132,7 @@ The UAE leads the world in AI adoption: 70.1% in Q1 2026 and 73.3% in Q2 2026. G
 ### Inferences
 - The UAE has very high adoption but a small population (about 10M, est.) that is mostly expatriate. It suits a base for a company, investors and English-speaking pilots, not mass B2C.
 - The Russian-speaking UAE audience is a natural bridge from the Russian product to the global one, but its size is not measured. Geopolitical risk (Iran conflict in 2026) adds volatility.
-- An Arabic voice assistant on open Jais 3 / Jais Speech models is technically feasible for Dewiar ("any model"). Note, however, that the project's strict feature filter argues against adding a language until there is demand.
+- An Arabic voice assistant on open Jais 3 / Jais Speech models is technically feasible for YaPro Katya_3 Осмысление ("any model"). Note, however, that the project's strict feature filter argues against adding a language until there is demand.
 
 ### Gaps
 - No 2026 figures found for the Russian-speaking population of the UAE. Pre-war estimates and the GRC 2023 study were not fetched: [GRC Karolak 2023 (PDF, not fetched)](https://gulfmigration.grc.net/wp-content/uploads/2023/05/Magdalena-Karolak-Migratory-flows-of-Russian-speaking-population-to-the-UAE-Final-2023-05-08.pdf).
@@ -163,7 +163,7 @@ At pre-seed in the US, AI captures about half of all dollars. The average SAFE g
   - Wabi: $55M at a $1.25B valuation — [Magica (title only, secondary)](https://magica.com/news/wabi-raises-55m-at-1-25b-valuation)
 
 ### Inferences
-- A realistic first round for Dewiar (est.): a $250–500k pre-seed via a SAFE. Options are an accelerator (YC standard deal, Hub71 AED 250k cash, Antler) or angels. Without traction, a valuation above about $5–10M cap is unlikely (est., based on Carta averages; no direct figure).
+- A realistic first round for YaPro Katya_3 Осмысление (est.): a $250–500k pre-seed via a SAFE. Options are an accelerator (YC standard deal, Hub71 AED 250k cash, Antler) or angels. Without traction, a valuation above about $5–10M cap is unlikely (est., based on Carta averages; no direct figure).
 - Investors will need, at minimum: M1/M3 retention curves by cohort (a flattening curve by M3), DAU/MAU, share of paying users and ARPU, and organic growth. The weak points of a solo founder are the bus factor and how the founder is spending effort. A product built with AI is now neutral to positive (YC: 1 in 5 solo).
 - Russian origin: Western funds in 2026 typically require the operating entity and IP to be outside Russia. This is not confirmed by sources in this pass; see Gaps. A UAE or other non-Russian entity (for example ADGM via Hub71) is a natural path for the global product.
 
@@ -200,7 +200,7 @@ In the US, the key risk is companion laws for minors: California SB 243 has been
   - — [Goodwin, Aug 2026](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force)
 
 ### Inferences
-- Dewiar's characters (Lira and others) remember the user and support emotional conversation, so they are likely to fall under SB 243 and the New York law. Exclusions apply only to productivity bots and simple voice assistants. Before launching in the US, Dewiar needs:
+- YaPro Katya_3 Осмысление's characters (Katya and others) remember the user and support emotional conversation, so they are likely to fall under SB 243 and the New York law. Exclusions apply only to productivity bots and simple voice assistants. Before launching in the US, YaPro Katya_3 Осмысление needs:
   - an AI disclosure,
   - a crisis protocol published on the website,
   - an age gate or a minor mode (3-hour reminders, content restrictions),

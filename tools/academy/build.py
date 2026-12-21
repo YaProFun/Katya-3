@@ -1,5 +1,5 @@
-"""«ИИ Академия Лиры» — мультфильм-урок из сцены HTML (владелец 28.10: «мультфильмы по 45–90 с — по суперспособности на
-ролик, на YouTube и внутри Лиры»). Один урок — папка lessons/<имя>/: lesson.json (реплики по сценам: кто говорит, титр,
+"""«ИИ Академия Кати» — мультфильм-урок из сцены HTML (владелец 28.10: «мультфильмы по 45–90 с — по суперспособности на
+ролик, на YouTube и внутри Кати»). Один урок — папка lessons/<имя>/: lesson.json (реплики по сценам: кто говорит, титр,
 текст для голоса) и film.html (сцена 1920×1080: window.render(T, кадр) рисует момент T по таймлайну TL).
 
     python3 tools/academy/build.py lessons/01-council            # голос → таймлайн → звук → видео (MP4 1080p)
@@ -8,8 +8,8 @@
     python3 tools/academy/build.py lessons/01-council --en --voices voices-en.zip      # английская: lesson.en.json → out.en/
     python3 tools/academy/build.py lessons/01-council --en --scan     # что на экране осталось по-русски → out.en/missing.json
 
-Голоса — те же, что у персонажей в программе (Piper: Лира — irina, Патрик — denis; core/personas.py). Модели берутся из
-выпусков sherpa-onnx на GitHub в ~/.cache/dewiar-academy. Облики — настоящие (ui/assets/entities.js, живые лица), рот
+Голоса — те же, что у персонажей в программе (Piper: Катя — irina, Катерина — denis; core/personas.py). Модели берутся из
+выпусков sherpa-onnx на GitHub в ~/.cache/katya3-academy. Облики — настоящие (ui/assets/entities.js, живые лица), рот
 движется по громкости реплики. Время в странице подменено (performance.now, rAF, setTimeout): кадры снимаются по одному,
 ровно 30 в секунду, сколько бы ни длился снимок. Музыка — тихий пэд, сам приглушается под голос. Всё — в папке урока: out/.
 """
@@ -23,11 +23,11 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CACHE = Path.home() / ".cache/dewiar-academy"
-VOICES = {"lira": ("ru_RU-irina-medium", 1.0), "patrik": ("ru_RU-denis-medium", 1.02)}
-VOICES_EN = {"lira": ("en_US-amy-medium", 1.0), "patrik": ("en_US-ryan-medium", 1.0)}   # черновой английский — до записи владельца
-EQ = {"lira": "highpass=f=80,equalizer=f=4500:t=q:w=1:g=3,equalizer=f=250:t=q:w=1:g=-2",
-      "patrik": "highpass=f=60,equalizer=f=180:t=q:w=1:g=3,equalizer=f=5000:t=q:w=1:g=-1"}
+CACHE = Path.home() / ".cache/katya3-academy"
+VOICES = {"katya": ("ru_RU-irina-medium", 1.0), "katerina": ("ru_RU-denis-medium", 1.02)}
+VOICES_EN = {"katya": ("en_US-amy-medium", 1.0), "katerina": ("en_US-ryan-medium", 1.0)}   # черновой английский — до записи владельца
+EQ = {"katya": "highpass=f=80,equalizer=f=4500:t=q:w=1:g=3,equalizer=f=250:t=q:w=1:g=-2",
+      "katerina": "highpass=f=60,equalizer=f=180:t=q:w=1:g=3,equalizer=f=5000:t=q:w=1:g=-1"}
 URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-{}.tar.bz2"
 SR = 44100
 

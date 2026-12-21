@@ -1,4 +1,4 @@
-"""GitHub dwr-git/dewiar-app, 24.10: семь ошибок из открытых issues — каждая теперь проверка.
+"""GitHub dwr-git/katya3-app, 24.10: семь ошибок из открытых issues — каждая теперь проверка.
 - #15: «Остановить», а зависший запрос к модели потом упал ReadTimeout — повтор не назначается, задача остаётся остановленной;
 - #14: проект без Git, один файл не прочитался при подготовке копии — «Принять» его не удаляет и не перезаписывает;
 - #16: Git, неотслеживаемый «новый.py» (кириллица) попадает в рабочую копию с содержимым, changes() — настоящее имя;
@@ -8,9 +8,9 @@
 - #19: студия — поздний ответ календаря за другой месяц не затирает записи выбранного дня (оба порядка ответов)."""
 import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

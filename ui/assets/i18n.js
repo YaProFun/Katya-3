@@ -1,4 +1,4 @@
-/* Языки окон Dewiar (0.88; владелец 11.11: «ru.json, en.json — всё в отдельных файлах; нет русского в системе — сразу
+/* Языки окон YaPro Katya_3 Осмысление (0.88; владелец 11.11: «ru.json, en.json — всё в отдельных файлах; нет русского в системе — сразу
    английский, в настройках — переключение»). Словари — data/i18n/<язык>.json, в окна их кладёт ui/assets/i18n.data.js
    (window.DW_I18N; собирает tools/i18n_build.py). Подключается сразу после boot.js — до разметки страницы.
 
@@ -120,7 +120,7 @@
         let ok = true;
         order.forEach((n, i) => {
           let c = m[i + 1];
-          if (CYR.test(c)) {                                // «Утро с Лирой», «2 ядра процессора»: подстановку тоже
+          if (CYR.test(c)) {                                // «Утро с Катей», «2 ядра процессора»: подстановку тоже
             let t = null;
             if (txDepth < 4) { txDepth++; try { t = txOf(c); } finally { txDepth--; } }
             if (t != null) c = t; else if (weak.has(n)) ok = false;

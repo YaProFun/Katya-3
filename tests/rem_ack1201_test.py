@@ -4,9 +4,9 @@
 Проверяем ядро (отметка, синхронизация, приём, замолкание без эха) и телефон (Java, app.js)."""
 import json, os, re, shutil, subprocess, sys, tempfile, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -78,7 +78,7 @@ eng.alarm_finish("ack")
 ok(acked_local == ["r9"], "компьютер: «Готово» здесь — отметка своим устройствам")
 
 # телефон
-java = {n: (ROOT / f"android/src/pro/dewiar/app/{n}.java").read_text(encoding="utf-8") for n in ("RemAck", "AlarmReceiver", "AlarmActivity", "RemWatch", "Bridge")}
+java = {n: (ROOT / f"android/src/pro/katya3/app/{n}.java").read_text(encoding="utf-8") for n in ("RemAck", "AlarmReceiver", "AlarmActivity", "RemWatch", "Bridge")}
 ok("RemAck.send(c, id)" in java["AlarmReceiver"] and java["AlarmReceiver"].count("RemAck.send(c, id)") == 2, "телефон: «Стоп», «Сделано», «Отложить» и смахнули — отметка на компьютер")
 ok("RemAck.send(this, id)" in java["AlarmActivity"], "телефон: кнопки окна будильника — тоже")
 ok("RemAck.shown(c, id, fired)" in java["AlarmReceiver"] and "STEP_MS = 20000L" in java["RemAck"], "телефон: пока показано — проверка раз в 20 с")

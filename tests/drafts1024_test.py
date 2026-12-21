@@ -1,5 +1,5 @@
 """Черновики автора голосом (идеи пользователей 24.10: «отдельная папка для голосовых сообщений — пишу книгу, статью,
-стихи»): «Лира, запиши в книгу: …» — дословно, без модели, в конец заметки «Заметки/Черновики/Книга» со временем;
+стихи»): «Катя, запиши в книгу: …» — дословно, без модели, в конец заметки «Заметки/Черновики/Книга» со временем;
 «запиши в статью «Как мы строили дом» …» — своё название; «запиши в календарь…», «добавь в список покупок…» — не сюда.
 Компьютер (core/engine_tools.py _draft_cmd) и телефон (app.js draftQuick)."""
 import asyncio, json, os, shutil, socket, subprocess, sys, tempfile, time
@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 import engine_tools as T  # noqa: E402
-for t, want in [("Лира, запиши в книгу: герой проснулся рано утром", ("книгу", None, "герой проснулся рано утром")),
+for t, want in [("Катя, запиши в книгу: герой проснулся рано утром", ("книгу", None, "герой проснулся рано утром")),
                 ("запиши в стихи что осень пахнет яблоками", ("стихи", None, "осень пахнет яблоками")),
                 ("добавь в статью «Как мы строили дом» фундамент залили в мае", ("статью", "Как мы строили дом", "фундамент залили в мае")),
                 ("запиши в календарь встречу в пятницу", None), ("добавь в список покупок молоко", None), ("запиши в заметки купить хлеб", None)]:
@@ -32,11 +32,11 @@ def free():
 tmp = Path(tempfile.mkdtemp()); LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)])
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -52,7 +52,7 @@ async def go():
     async with websockets.connect(f"ws://127.0.0.1:{PORT}", max_size=None) as ws:
         await ws.send(json.dumps({"cmd": "hello", "token": tok}))
         n = 0
-        for t in ["Лира, запиши в книгу: герой проснулся рано утром", "запиши в книгу, что за окном шёл снег и пахло хвоей"]:
+        for t in ["Катя, запиши в книгу: герой проснулся рано утром", "запиши в книгу, что за окном шёл снег и пахло хвоей"]:
             n += 1; await ws.send(json.dumps({"id": n, "cmd": "say", "args": {"text": t}}))
             end = time.time() + 15
             while time.time() < end:
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     pg.route("https://**", lambda r: r.abort())
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(900)
     r = pg.evaluate("""async () => { fileSave('notes.json', '[]');
-      const a = await quick('Лира, запиши в книгу: герой проснулся рано утром'), b = await quick('запиши в книгу что за окном шёл снег'),
+      const a = await quick('Катя, запиши в книгу: герой проснулся рано утром'), b = await quick('запиши в книгу что за окном шёл снег'),
             c = await quick('добавь в статью «Как мы строили дом» фундамент залили в мае'), d = await quick('запиши в календарь встречу в пятницу');
       return [a && a.say, b && b.say, c && c.say, d && d.say, notes().map(x => [x.folder, x.title, x.text])]; }""")
     ns = r[4]

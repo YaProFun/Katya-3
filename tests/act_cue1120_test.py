@@ -1,8 +1,8 @@
-"""Голос во время долгого действия (владелец 20.11: «Если действие идёт дольше ~3 секунд, а Лира ещё ничего не сказала,
+"""Голос во время долгого действия (владелец 20.11: «Если действие идёт дольше ~3 секунд, а Катя ещё ничего не сказала,
 она один раз коротко говорит, что именно делает… это ОЧЕНЬ КРУТО! Сделай»)."""
 import os, queue, sys, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import act_cue  # noqa: E402
 from engine_base import Turn  # noqa: E402
@@ -40,7 +40,7 @@ def run(name="web_search", setup=None, text_only=False, wait=0.4, second=None):
         out.append(q.get())
     return out
 
-ok(run() == ["Ищу в интернете…"], "поиск идёт дольше порога, Лира молчит — «Ищу в интернете…»")
+ok(run() == ["Ищу в интернете…"], "поиск идёт дольше порога, Катя молчит — «Ищу в интернете…»")
 ok(run("read_emails") == ["Смотрю почту…"], "почта — «Смотрю почту…»")
 ok(run(second="read_webpage") == ["Ищу в интернете…"], "за ход — не больше одного раза")
 ok(run(setup=lambda t, e: setattr(t, "full", "Сейчас посмотрю. ")) == [], "модель уже сказала «сейчас посмотрю» — молчим")

@@ -10,7 +10,7 @@
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -118,8 +118,8 @@ ok(R["specs"] == ["calendar_list", "calendar_add"] and R["prompt"], "инстр�
 src = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok('if (c.name === "calendar_add" && /^Записано/.test(String(res))) called.add("calendar_write")' in src, "настоящая запись отмечается для проверки честности")
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
-br = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
-cal = (ROOT / "android/src/pro/dewiar/app/Cal.java").read_text(encoding="utf-8")
+br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
+cal = (ROOT / "android/src/pro/katya3/app/Cal.java").read_text(encoding="utf-8")
 ok("READ_CALENDAR" in man and "WRITE_CALENDAR" in man and all(f"public String {m}(" in br or f"public boolean {m}(" in br for m in ("calEvents", "calAdd", "calOpenInsert")),
    "Android: разрешения и мост")
 ok("Instances.CONTENT_URI" in cal and "CAL_ACCESS_CONTRIBUTOR" in cal and "Reminders.MINUTES, 15" in cal and "delete(" not in cal,

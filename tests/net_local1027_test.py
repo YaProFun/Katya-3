@@ -5,7 +5,7 @@
 import json, os, subprocess, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -18,7 +18,7 @@ def ok(c, m):
 sys.path.insert(0, str(ROOT / "core"))
 import net  # noqa: E402
 ok(all(net._private_host(h) for h in ("localhost", "127.0.0.1", "192.168.130.200", "10.0.0.5", "172.20.1.1", "::1", "nas.local"))
-   and not any(net._private_host(h) for h in ("dewiar.pro", "8.8.8.8", "api.openai.com", "172.32.0.1")), "свои адреса узнаются")
+   and not any(net._private_host(h) for h in ("katya3.local", "8.8.8.8", "api.openai.com", "172.32.0.1")), "свои адреса узнаются")
 
 SCRIPT = r'''
 import os, sys, threading, json

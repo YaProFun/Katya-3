@@ -3,7 +3,7 @@
 объяснение, где его включить. Ядро — radar1020_test (close.py geo_state, wave)."""
 import math, os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

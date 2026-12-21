@@ -2,7 +2,7 @@
 совсем не тот регион показывают»). Слой, а не фраза — одинаково на компьютере (core/weatherq) и телефоне (12-tools):
 1) город с одинаковым именем — сначала в своей стране (страна выбранного города, иначе системы), а если тёзок несколько —
    в ответе названа область; ответ модели (weather) идёт тем же поиском, что быстрая погода (было: «первый результат»);
-2) свой город выбирают из списка с областью и страной (студия → «Утро с Лирой», телефон → «Город для погоды») — дальше прогноз
+2) свой город выбирают из списка с областью и страной (студия → «Утро с Катей», телефон → «Город для погоды») — дальше прогноз
    по его координатам, без поиска;
 3) «сейчас» сверяется со вторым сервисом (MET Norway): расходятся на 5° и больше — честно «от … до …, сервисы расходятся»,
    а не одно число как точное; второй сервис не ответил — как раньше."""
@@ -14,9 +14,9 @@ import sys
 import types
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.pop("DEWIAR_WEATHER_API", None)
+os.environ.pop("KATYA3_WEATHER_API", None)
 import weatherq as W  # noqa: E402
 fails = []
 
@@ -89,7 +89,7 @@ ok("count\": 1" not in src.split("def t_weather")[1].split("def home_city")[0], 
 cmd = (ROOT / "core/commands_services.py").read_text(encoding="utf-8")
 ok('cmd == "weather_search"' in cmd and 'patch["place"] = keep' in cmd, "студия: поиск города и выбор с координатами")
 mn = (ROOT / "ui/studio/morning.js").read_text(encoding="utf-8")
-ok('core.call("weather_search"' in mn and 'core.call("morning_set", { place: p })' in mn, "«Утро с Лирой»: город — из списка")
+ok('core.call("weather_search"' in mn and 'core.call("morning_set", { place: p })' in mn, "«Утро с Катей»: город — из списка")
 
 # телефон: те же правила
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
@@ -104,14 +104,14 @@ got = json.loads(r.stdout or "[]")
 ok(len(got) == 2 and "от минус 41 до минус 26" in got[0] and "расходятся" in got[0] and "минус 41°" in got[1], f"телефон: оба числа, когда расходятся: {got} {r.stderr[:200]}")
 # «смени город для погоды» — поиск города с областью, на компьютере и телефоне
 from engine_music import MusicMixin as MM  # noqa: E402
-YES = ["смени город для погоды", "Лира, поменяй мой город", "выбери город для прогноза", "ты показываешь погоду не того города"]
+YES = ["смени город для погоды", "Катя, поменяй мой город", "выбери город для прогноза", "ты показываешь погоду не того города"]
 NO = ["поменяй музыку", "измени город доставки", "какая погода", "смени город на карте маршрута"]
 ok(all(MM.WX_CITY_RX.match(x) for x in YES) and not any(MM.WX_CITY_RX.match(x) for x in NO), "компьютер: «смени город для погоды» — класс фраз")
 m2 = re.search(r"const WX_CITY_RX = (/.*/);", app)
 r2 = subprocess.run(["node", "-e", f"const rx = {m2.group(1) if m2 else '/$^/'}; process.stdout.write(JSON.stringify(JSON.parse(process.argv[1]).map(t => rx.test(t.toLowerCase()))))",
                      json.dumps(YES + NO, ensure_ascii=False)], capture_output=True, text=True, timeout=60)
 ok(json.loads(r2.stdout or "[]") == [True] * len(YES) + [False] * len(NO), f"телефон: так же: {r2.stdout} {r2.stderr[:120]}")
-dw = (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8")
+dw = (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")
 ok('p === "wxcity"' in dw and 'core.on("wxcity"' in hud, "компьютер: голосом — студия на «Утре» с открытым поиском города")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))

@@ -6,7 +6,7 @@
 нажатой кнопкой; запись забирается один раз; содержимое полей ввода в журнал не попадает."""
 import os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -16,8 +16,8 @@ def ok(c, m):
         fails.append(m)
 
 
-ma = (SRC / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
-st = (SRC / "android/src/pro/dewiar/app/Stall.java").read_text(encoding="utf-8")
+ma = (SRC / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
+st = (SRC / "android/src/pro/katya3/app/Stall.java").read_text(encoding="utf-8")
 on_res = ma[ma.find("protected void onResume"):ma.find("protected void onPause")]
 on_pau = ma[ma.find("protected void onPause"):ma.find("protected void onPause") + 400]
 ok("Stall.start(this)" in on_res and "Stall.stop()" in on_pau, "сторож: включается в onResume, выключается в onPause")

@@ -10,7 +10,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -91,7 +91,7 @@ with sync_playwright() as p:
     def px():                                         # цвет чуть левее центра облика (картинка file:// — холст «чужой», читаем снимком)
         im = Image.open(io.BytesIO(pg.screenshot(clip={"x": 120, "y": 150, "width": 4, "height": 4}))).convert("RGB")
         return list(im.getpixel((2, 2)))
-    pg.evaluate("() => { window.E = new DewiarEntity(document.getElementById('c'), { style: 'nexus', color: '#8A9BFF' }); E.vinyl = 'Кино — Группа крови'; E.set({ state: 'idle' }); }")
+    pg.evaluate("() => { window.E = new Katya3Entity(document.getElementById('c'), { style: 'nexus', color: '#8A9BFF' }); E.vinyl = 'Кино — Группа крови'; E.set({ state: 'idle' }); }")
     pg.wait_for_timeout(600)
     v = px()
     pg.evaluate("(u) => { E.cover = u; }", Path(a_mp3).as_uri()); pg.wait_for_timeout(700)

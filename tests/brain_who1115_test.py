@@ -1,17 +1,17 @@
 """«Кто чем думает» на «Главной» (владелец 15.11: «вставить ключ Gemini, потом Kimi или GLM — несколькими кликами, чтобы
 каждый персонаж мог работать на своей модели… гибридные системы»; «важно подрубать любых внешних вендоров, а в них любые
 модели»).
-1. Рядом с «Лира — для меня» — кнопка с моделью, которой думает говорящий персонаж.
+1. Рядом с «Катя — для меня» — кнопка с моделью, которой думает говорящий персонаж.
 2. Окно: «Все» и по строке на персонажа → выбор из подключённых («как у всех» у персонажа) → llm.persona / llm.active.
 3. «Подключить по ключу»: плитка сервиса → ключ → ВЕСЬ список моделей с поиском и «рекомендую» → проверка живым вопросом →
    кому. Та же пара «сервис + ключ + модель» — тот же профиль. «Свой адрес» — любой сервис «как OpenAI».
-4. Подстраховка (llm.key_fallback, по умолчанию да): сервис по ключу не ответил — отвечает Dewiar, одной фразой почему;
+4. Подстраховка (llm.key_fallback, по умолчанию да): сервис по ключу не ответил — отвечает YaPro Katya_3 Осмысление, одной фразой почему;
    своя модель (LM Studio) — по-прежнему только с согласия (own_fallback)."""
 import json, os, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -22,11 +22,11 @@ def ok(c, m):
         fails.append(m)
 
 
-S = {"llm": {"active": "dewiar-cloud", "profiles": {
-    "dewiar-cloud": {"name": "Dewiar Облако", "kind": "openai", "base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "model": "chat", "cloud": True, "title": "DWR Chat Qwen 3.8"},
+S = {"llm": {"active": "katya3-cloud", "profiles": {
+    "katya3-cloud": {"name": "YaPro Katya_3 Осмысление Облако", "kind": "openai", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "model": "chat", "cloud": True, "title": "DWR Chat Qwen 3.8"},
     "lm": {"name": "LM Studio — qwen3-8b", "kind": "openai", "base_url": "http://127.0.0.1:1234/v1", "model": "qwen3-8b"}},
     "persona": {}, "persona_model": {}, "key_fallback": True}, "ui": {"news_seen": "99.0.0", "welcome": "done"}}
-PERS = [{"id": "lira", "name": "Лира", "color": "#7a7ff0", "tagline": "твоя помощница"}, {"id": "patrick", "name": "Патрик", "color": "#4BE3A1", "tagline": "друг"},
+PERS = [{"id": "katya", "name": "Катя", "color": "#7a7ff0", "tagline": "твоя помощница"}, {"id": "patrick", "name": "Катерина", "color": "#4BE3A1", "tagline": "друг"},
         {"id": "themis", "name": "Фемида", "color": "#e8806a", "role": "юрист"}]
 PRESETS = {"gemini": {"name": "Google Gemini", "kind": "openai", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai"},
            "kimi": {"name": "Kimi", "kind": "openai", "base_url": "https://api.moonshot.ai/v1"}}
@@ -43,7 +43,7 @@ CORE = r"""(() => { window.calls = []; const S0 = __S__, PERS = __P__, PRE = __P
       if (c === "llm_test") return a.profile.model === "gemma-3-27b-it" ? { ok: false, error: "модель не поддерживает чат" } : { ok: true, model: a.profile.model, total_ms: 1840, reply: "Привет" };
       if (c === "mail_inbox") return { on: false, items: [] };
       return null; };
-    setTimeout(() => { core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: PERS, persona: "lira", presets: PRE, piper_voices: [], voice_fx: [] }); }, 200); };
+    setTimeout(() => { core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: PERS, persona: "katya", presets: PRE, piper_voices: [], voice_fx: [] }); }, 200); };
   ready(); })();""".replace("__S__", json.dumps(S, ensure_ascii=False)).replace("__P__", json.dumps(PERS, ensure_ascii=False)).replace("__PRE__", json.dumps(PRESETS, ensure_ascii=False))
 errs = []
 with sync_playwright() as p:
@@ -55,8 +55,8 @@ with sync_playwright() as p:
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&skin=neusky")
     pg.wait_for_timeout(1800)
     pg.evaluate("() => { const w = document.querySelector('#wlc'); if (w) w.remove(); }")
-    ok(pg.is_visible("#hm-brain") and pg.inner_text("#hm-brain").strip().endswith("Dewiar") and "Qwen" not in pg.inner_text("#hm-brain"),
-       f"на «Главной» — чем думает Лира; облако — просто «Dewiar», без модели сервера (владелец 15.11): {pg.inner_text('#hm-brain')!r}")
+    ok(pg.is_visible("#hm-brain") and pg.inner_text("#hm-brain").strip().endswith("YaPro Katya_3 Осмысление") and "Qwen" not in pg.inner_text("#hm-brain"),
+       f"на «Главной» — чем думает Катя; облако — просто «YaPro Katya_3 Осмысление», без модели сервера (владелец 15.11): {pg.inner_text('#hm-brain')!r}")
     pg.click("#hm-brain")
     pg.wait_for_timeout(300)
     rows = pg.locator("#br-body .br-row")
@@ -69,8 +69,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     ok(pg.evaluate("SS.llm.persona.themis") == "lm" and pg.evaluate("SS.llm.persona_model.themis") == "" and "Фемида думает" in pg.inner_text("#br-st"),
        "Фемида думает LM Studio — у остальных всё как было")
-    ok(pg.evaluate("SS.llm.active") == "dewiar-cloud", "общий мозг не тронут")
-    # Патрику — Kimi по ключу
+    ok(pg.evaluate("SS.llm.active") == "katya3-cloud", "общий мозг не тронут")
+    # Катерине — Kimi по ключу
     pg.locator("#br-body .br-row").nth(2).click()
     pg.click("#br-body [data-add]")
     pg.wait_for_timeout(200)
@@ -98,9 +98,9 @@ with sync_playwright() as p:
     pid = pg.evaluate("SS.llm.persona.patrick")
     prof = pg.evaluate(f"SS.llm.profiles['{pid}']") if pid else {}
     ok(prof.get("model") == "kimi-k2-0905-preview" and prof.get("api_key") == "sk-good" and "moonshot" in prof.get("base_url", ""),
-       f"Патрик думает Kimi K2 — профиль «сервис + ключ + модель»: {prof.get('name')}")
+       f"Катерина думает Kimi K2 — профиль «сервис + ключ + модель»: {prof.get('name')}")
     ok("ответила за 1,8 с" in pg.inner_text("#br-st") and "llm_test" in [c[0] for c in pg.evaluate("calls")], "проверено живым вопросом — сказано, за сколько")
-    ok(pg.evaluate("SS.llm.persona.lira || ''") == "" and pg.evaluate("SS.llm.active") == "dewiar-cloud", "Лира и общий мозг — как были")
+    ok(pg.evaluate("SS.llm.persona.katya || ''") == "" and pg.evaluate("SS.llm.active") == "katya3-cloud", "Катя и общий мозг — как были")
     # та же модель снова — тот же профиль; Gemini всем; модель, что не отвечает, — не ставится
     n0 = pg.evaluate("Object.keys(SS.llm.profiles).length")
     pg.click("#br-body .br-row >> nth=0")
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     ok(ms[0] == "gemini-flash-latest" and "text-embedding-004" not in ms, f"Gemini: советуемые первыми, поиск по смыслу (не для разговора) — не показываем (владелец 22.11): {ms}")
     pg.click('#br-body [data-m="gemma-3-27b-it"]')
     pg.wait_for_timeout(400)
-    ok("не ответила" in pg.inner_text("#br-st") and pg.evaluate("SS.llm.active") == "dewiar-cloud", "модель не ответила — не ставится, сказано выбрать другую")
+    ok("не ответила" in pg.inner_text("#br-st") and pg.evaluate("SS.llm.active") == "katya3-cloud", "модель не ответила — не ставится, сказано выбрать другую")
     pg.click('#br-body [data-m="gemini-2.5-flash"]')
     pg.wait_for_timeout(400)
     act = pg.evaluate("SS.llm.active")
@@ -159,11 +159,11 @@ class E:
 
 
 e = E()
-dw = {"name": "Dewiar Облако", "base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "cloud": True, "model": "chat"}
-e.s = Sett({"profiles": {"dewiar-cloud": dw}, "key_fallback": True, "own_fallback": False, "tools_modes": {}})
+dw = {"name": "YaPro Katya_3 Осмысление Облако", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True, "model": "chat"}
+e.s = Sett({"profiles": {"katya3-cloud": dw}, "key_fallback": True, "own_fallback": False, "tools_modes": {}})
 kimi = {"name": "Kimi — kimi-k2", "base_url": "https://api.moonshot.ai/v1", "model": "kimi-k2"}
 fb = EA.AnswerMixin._own_fallback(e, kimi, Exception("402 Payment Required: quota exceeded"))
-ok(fb and fb.get("cloud") and notes and "«Kimi» не ответил (кончились деньги на ключе)" in notes[-1], f"Kimi без денег — ответил Dewiar: {notes[-1:]}")
+ok(fb and fb.get("cloud") and notes and "«Kimi» не ответил (кончились деньги на ключе)" in notes[-1], f"Kimi без денег — ответил YaPro Katya_3 Осмысление: {notes[-1:]}")
 ok(EA.AnswerMixin._own_fallback(e, kimi, Exception("400 bad request: messages invalid")) is None, "ошибка запроса (не связь и не ключ) — не подменяем")
 e.s.llm["key_fallback"] = False
 ok(EA.AnswerMixin._own_fallback(e, kimi, Exception("connect error")) is None, "подстраховку выключили — не подменяем")

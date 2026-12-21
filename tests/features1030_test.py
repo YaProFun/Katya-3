@@ -5,7 +5,7 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -28,9 +28,9 @@ CORE = """(() => { window.calls = []; const ready = () => { if (!window.core) re
       if (c === "settings_save") { const m = (o, p) => { for (const k in p) { if (p[k] && typeof p[k] === "object" && !Array.isArray(p[k])) m(o[k] = o[k] || {}, p[k]); else o[k] = p[k]; } return o; };
         return m(JSON.parse(JSON.stringify(S)), a.patch); }
       return null; };
-    setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "lira", presets: {}, piper_voices: [] }), 200); };
+    setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "katya", presets: {}, piper_voices: [] }), 200); };
   ready(); })();""".replace("ST", json.dumps(ST, ensure_ascii=False))
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 1300, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e) + " " + (e.stack or "")[:200]))

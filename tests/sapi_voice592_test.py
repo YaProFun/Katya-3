@@ -1,14 +1,14 @@
 """№592 и №611 (06–07.11, Windows): «любой ассистент читает вслух то, чего нет: ЭСССР ноль градусов, ЭРРРРРР», «при
-замене голоса Лиры и имени Джарвис — РРР сССС, вибро р градусов умножить на рррр градусов». Причины:
+замене голоса Кати и имени Джарвис — РРР сССС, вибро р градусов умножить на рррр градусов». Причины:
 — голос Windows (SAPI, в своём процессе) получал текст в UTF-8, а Python в Windows читает стандартный ввод в кодировке
   системы (cp1251): «а» (D0 B0) превращалась в «Р°» — «эр градусов»; теперь текст уходит только в ASCII (\\uXXXX);
-— №611: в голосе Лиры после правки в «Персонажах» оказался пустой голос Piper («Голос не скачался: not enough values to
+— №611: в голосе Кати после правки в «Персонажах» оказался пустой голос Piper («Голос не скачался: not enough values to
   unpack») — и говорил аварийный голос Windows. Пустое или чужое имя голоса чинится при чтении и при сохранении
   (голос шаблона или по полу), студия не отправляет пустой выбор, Piper отвечает понятной ошибкой."""
 import json, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-d = tempfile.mkdtemp(); os.environ.update(DEWIAR_CONFIG_DIR=d + "/cfg", DEWIAR_STATE_DIR=d + "/st")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+d = tempfile.mkdtemp(); os.environ.update(KATYA3_CONFIG_DIR=d + "/cfg", KATYA3_STATE_DIR=d + "/st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -48,13 +48,13 @@ ok(sent["env"].get("PYTHONIOENCODING") == "utf-8", "процессу голос�
 import personas as P  # noqa: E402
 from settings import PERSONAS_DIR  # noqa: E402
 PERSONAS_DIR.mkdir(parents=True, exist_ok=True)
-(PERSONAS_DIR / "lira.json").write_text(json.dumps({"name": "Лира", "voice": {"piper": "", "length_scale": 1.0, "remote": "serena"}},
+(PERSONAS_DIR / "katya.json").write_text(json.dumps({"name": "Катя", "voice": {"piper": "", "length_scale": 1.0, "remote": "serena"}},
                                                    ensure_ascii=False), encoding="utf-8")
 ps = P.Personas()
-v = ps.get("lira")["voice"]
-ok(v["piper"] == "ru_RU-irina-medium" and v.get("remote") == "serena", f"сохранённый пустой голос Лиры чинится при чтении: {v}")
-pid = ps.save({"id": "lira", "name": "Джарвис", "gender": "male", "wake": ["джарвис"], "voice": {"piper": "", "length_scale": 1}})
-saved = json.loads((PERSONAS_DIR / "lira.json").read_text(encoding="utf-8"))
+v = ps.get("katya")["voice"]
+ok(v["piper"] == "ru_RU-irina-medium" and v.get("remote") == "serena", f"сохранённый пустой голос Кати чинится при чтении: {v}")
+pid = ps.save({"id": "katya", "name": "Джарвис", "gender": "male", "wake": ["джарвис"], "voice": {"piper": "", "length_scale": 1}})
+saved = json.loads((PERSONAS_DIR / "katya.json").read_text(encoding="utf-8"))
 ok(P.piper_ok(saved["voice"]["piper"]), f"студия прислала пустой голос — сохранён настоящий: {saved['voice']}")
 pid2 = ps.save({"name": "Мой", "gender": "male", "voice": {"piper": "ru_RU-ruslan-medium"}})
 ok(ps.get(pid2)["voice"]["piper"] == "ru_RU-ruslan-medium", "выбранный голос не трогаем")

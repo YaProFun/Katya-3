@@ -1,11 +1,11 @@
 TITLE = "Урок 14 · Большие задачи"
 IDEA = "Главная вещь урока — живой план справа: пункты отмечаются один за другим, текущий крутится, в конце — готовая таблица."
 H1 = "Большие задачи"
-TAG = "Часы работы — Лира делает сама, по шагам"
+TAG = "Часы работы — Катя делает сама, по шагам"
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2"/><circle cx="5" cy="18" r="1.2"/></svg>'
 SCENES = ["title", "problem", "give", "plan", "result", "ask", "phone", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = """
 #plane svg { stroke: var(--accent); }
 .say { position: absolute; left: 620px; top: 190px; max-width: 660px; padding: 20px 26px; border-radius: 26px 26px 8px 26px; background: var(--brand); color: #fff; font-size: 26px; font-weight: 700; line-height: 1.35; }
@@ -52,7 +52,7 @@ HTML = """
     <div class="say" id="q1">«Сравни пять ноутбуков до ста тысяч рублей и сделай таблицу»</div>
     <div id="tbl"><h4>Ноутбуки до 100 000 ₽<span>Открыть</span></h4><table><tr><th>Модель</th><th>Вес</th><th>Батарея</th><th>Цена</th></tr>""" + "".join(
         ('<tr class="best">' if i == 2 else "<tr>") + f"<td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for i, (a, b, c, d) in enumerate(ROWS)) + """</table></div>
-    <div id="qa"><small>ЛИРА СПРАШИВАЕТ</small><p>Что важнее — вес или батарея?</p><div><span id="qa1">Вес</span><span id="qa2">Батарея</span></div></div>
+    <div id="qa"><small>КАТЯ СПРАШИВАЕТ</small><p>Что важнее — вес или батарея?</p><div><span id="qa1">Вес</span><span id="qa2">Батарея</span></div></div>
     <div id="studio"><h3>Задачи</h3>
       <div class="it">💻 Сравнить ноутбуки<em class="ok">готово ✓</em></div>
       <div class="it">🖥 Презентация о погоде<em class="run">делаю · 3 из 5</em></div>
@@ -62,7 +62,7 @@ HTML = """
         f'<div class="pi todo" id="p{i}"><i>✓</i>{t}</div>' for i, t in enumerate(PLAN)) + """<div class="pb"><i id="pbar"></i></div></div></div>
   <div class="layer" id="L-phone"><div id="phone"><div class="scr"><h5>Мой день</h5><div class="tabs"><span>Дела</span><span>Заметки</span><span class="on">Сделанное</span></div>
     <div class="ta">Сделай презентацию о погоде на завтра</div><div class="go">Передать</div>
-    <div class="nt" id="pn">Компьютер выключен — делаю в облаке Dewiar, пришлю, когда будет готово</div></div></div></div>
+    <div class="nt" id="pn">Компьютер выключен — делаю в облаке YaPro Katya_3 Осмысление, пришлю, когда будет готово</div></div></div></div>
 """
 JS = """
   layer("L-left", T, s("problem").start + 0.2, s("end").start);

@@ -1,7 +1,7 @@
 """Детский режим (27.10, решение владельца по макету): друг ребёнка — Совёнок Уго, только безопасное, время за день и
 «спать», отчёт родителю, PIN родителя на выход и настройки. Настоящее ядро с моком модели:
 - без PIN включить нельзя; PIN — хэш в kids.json, не в настройках;
-- включили — отвечает Уго (ставится сам), слух — только его имя, «Патрик, …» не переключает;
+- включили — отвечает Уго (ставится сам), слух — только его имя, «Катерина, …» не переключает;
 - модели — детские правила и короткий список умений; быстрые пути «выключи компьютер», сейф, деньги — не работают;
 - «купи мне игру» — в отчёт «вне правил»; минута разговора считается; время кончилось — Уго так и говорит;
 - без PIN окна не меняют настройки (кроме положения окон), студия — заслонка, после PIN — раздел «Дети» с отчётом;
@@ -9,9 +9,9 @@
 import asyncio, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -29,12 +29,12 @@ tmp = Path(tempfile.mkdtemp())
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], env=dict(os.environ, MOCK_LOG_FULL=str(tmp / "full.jsonl")))
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False, "follow_up_seconds": 0},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False, "follow_up_seconds": 0},
                                                "ui": {"news_seen": "99.0.0", "welcome": "done"}, "stt": {"engine": "vosk"},
                                                "tts": {"engine": "off"}, "updates": {"auto_check": False},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 R, events = {}, []
@@ -97,7 +97,7 @@ async def run():
     await call("say", text="Купи мне игру")
     await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 20)
     events.clear()
-    await call("say", text="Патрик, привет")
+    await call("say", text="Катерина, привет")
     await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 20)
     R["persona_after"] = (await call("hello"))["persona"]
     R["get_locked"] = await call("kids_get")
@@ -136,7 +136,7 @@ try:
     import importlib; sys.path.insert(0, str(ROOT / "core")); kids = importlib.import_module("kids")
     ok(tools and tools <= kids.KIDS_TOOLS | {"show_images"} and "run_command" not in tools and "open_url" not in tools,
        f"модели — только безопасные умения: {sorted(tools)}")
-    ok(R["persona_after"] == "ugo", "«Патрик, привет» — Патрик не отвечает, режим держит друга ребёнка")
+    ok(R["persona_after"] == "ugo", "«Катерина, привет» — Катерина не отвечает, режим держит друга ребёнка")
     ok(R["get_locked"]["report"] is None, "отчёт без PIN не показывается")
     ok("_err" in (R["unlock_bad"] or {}) and R["unlock"]["unlocked"], "неверный PIN — нет; верный — открыто на 15 минут")
     rep = R["get"]["report"]
@@ -163,27 +163,27 @@ with sync_playwright() as p:
     pg.click('nav button[data-p="kids"]'); time.sleep(1.2)
     t = pg.inner_text("#p-kids")
     ok("включён — Маша" in t and "Купи мне игру" in t and "Совёнок Уго" in t, f"раздел «Дети»: состояние, отчёт, друг: {t[:200]!r}")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/kids-studio.png", full_page=True)
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/kids-studio.png", full_page=True)
     hud = b.new_page(viewport={"width": 360, "height": 600})
     hud.on("pageerror", lambda e: errs.append(str(e)))
     hud.goto((ROOT / "ui/hud.html").as_uri() + f"?token={tok}&port={PORT}&mode=card"); time.sleep(2.5)
     ok(hud.evaluate("document.body.classList.contains('kids')") and "Ещё" in hud.inner_text("#kids-t") and hud.locator("#kids .kb button").count() == 3,
        f"виджет: детский вид — «{hud.inner_text('#kids-t')}», три кнопки")
-    # 0.66 (владелец: «чуть красивее детскую страничку; нужно ли там переключение на Лиру?»): картинки, взрослые кнопки спрятаны
+    # 0.66 (владелец: «чуть красивее детскую страничку; нужно ли там переключение на Катю?»): картинки, взрослые кнопки спрятаны
     hud.wait_for_timeout(500)
     ok(hud.evaluate("[...document.querySelectorAll('#kids .kb img')].every(i => i.naturalWidth > 0)") and hud.locator("#kids-t img").count() == 1,
        "плитки и «осталось» — с объёмными картинками")
     hid = hud.evaluate("['b-team','b-cal','b-notes','b-chat','b-set','b-bug','b-idea'].filter(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none'; })")
     ok(not hid and hud.evaluate("getComputedStyle(document.getElementById('b-mic')).display !== 'none'"), f"взрослые кнопки (персонажи, календарь, заметки, студия…) спрятаны, микрофон — на месте: {hid}")
-    if os.environ.get("DEWIAR_SHOTS"):
-        hud.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/kids-widget.png")
+    if os.environ.get("KATYA3_SHOTS"):
+        hud.screenshot(path=os.environ["KATYA3_SHOTS"] + "/kids-widget.png")
         hud.evaluate("setKids({ on: true, can_talk: false, left: 0 })"); hud.wait_for_timeout(300)
-        hud.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/kids-widget-over.png")
+        hud.screenshot(path=os.environ["KATYA3_SHOTS"] + "/kids-widget-over.png")
     # выключаем из студии (открыта PIN) — персонаж прежний
     pg.click("#kd-off"); time.sleep(1.5)
     st = json.loads((cfg / "settings.json").read_text())
-    ok(st["kids"]["on"] is False and st["persona"] == "lira", f"выключили (после PIN) — снова Лира: {st['persona']}")
+    ok(st["kids"]["on"] is False and st["persona"] == "katya", f"выключили (после PIN) — снова Катя: {st['persona']}")
     time.sleep(0.5)
     try:
         hud.wait_for_function("!document.body.classList.contains('kids')", timeout=8000)

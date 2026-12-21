@@ -1,11 +1,11 @@
 /* Схема ответа (владелец 06.12: «сложные вопросы — там, где нужно пояснять логику, рисовать красивыми и стильными схемами…
-   на Пульте при пошаговых объяснениях; когда Пульт закрыт — на самой Лире вместо фото в момент объяснений; на телефоне так же»).
+   на Пульте при пошаговых объяснениях; когда Пульт закрыт — на самой Кате вместо фото в момент объяснений; на телефоне так же»).
    Один файл для Пульта (ui/padpult.js), виджета (ui/hud.html, capSet) и телефона (android/www-src/app/05-talk.js, showBot).
    Схему находит программа, а не просьба к модели: блок ```mermaid в ответе — как есть; нет его, а ответ — шаги
    «1. … 2. … 3. …» (3–8) — поток шагов; пункты «— Термин — пояснение» (4–8) — карта разума. Иначе схемы нет.
 
    AnsMap.of(text, q) -> {kind: "model"|"steps"|"points", src, items, title} или null
-   AnsMap.full(box, map) -> Promise: схема Mermaid целиком (через DewiarRich — те же цвета и скругления, что в «Чате»)
+   AnsMap.full(box, map) -> Promise: схема Mermaid целиком (через Katya3Rich — те же цвета и скругления, что в «Чате»)
    AnsMap.split(text, ask) -> {kind, items, before, after} — список шагов/пунктов в ответе; AnsMap.steps(sp) -> элемент «узлы и линия»
    AnsMap.follow(ol, фраза) -> какой шаг звучит (подсвечен); AnsMap.mark(ol, i) — подсветить i-й (-1 — снять)
    Где видно: Пульт — схема целиком на сцене; виджет и телефон — шаги и пункты узлами прямо в ответе (лицо говорит как обычно). */
@@ -155,8 +155,8 @@
       return 1;
     }
     box.querySelector(".am-d").innerHTML = host(box, map);
-    if (!window.DewiarRich) return 0;
-    try { return await DewiarRich.diagrams(box); } catch (e) { return 0; }
+    if (!window.Katya3Rich) return 0;
+    try { return await Katya3Rich.diagrams(box); } catch (e) { return 0; }
   }
 
   const CSS = `

@@ -1,5 +1,5 @@
 """«Поручения» через MAX (28.10, владелец: «не только Telegram… чтобы масштабируемо было»): у каждого мессенджера свой
-бот компании, Team различает каналы. Поддельный Bot API MAX (DEWIAR_MAX_API): бот подключается, ссылка-приглашение
+бот компании, Team различает каналы. Поддельный Bot API MAX (KATYA3_MAX_API): бот подключается, ссылка-приглашение
 max.ru/<бот>?start=<код>, вход по «Запустить» (bot_started), карточка с кнопками-вложениями, «Беру» (нажатие без чата —
 чат берётся у сотрудника), правка кнопок (PUT /messages), «Сделано» с фото по ссылке, перенос; токен личного MAX не
 принимается; ответы уходят в тот канал, откуда пришло событие."""
@@ -7,7 +7,7 @@ import json, os, re, socket, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -96,9 +96,9 @@ class H(BaseHTTPRequestHandler):
 srv = ThreadingHTTPServer(("127.0.0.1", free()), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 API = f"http://127.0.0.1:{srv.server_port}"
-os.environ["DEWIAR_MAX_API"] = API
+os.environ["KATYA3_MAX_API"] = API
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg0")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg0")
 sys.path.insert(0, str(ROOT / "core"))
 import team as T  # noqa: E402
 

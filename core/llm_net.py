@@ -1,4 +1,4 @@
-"""«Сеть Лиры» (llm.py): ответил узел человека — вызовы из текста не разбираем, из tool_calls — только безопасные
+"""«Сеть Кати» (llm.py): ответил узел человека — вызовы из текста не разбираем, из tool_calls — только безопасные
 и с аргументами из самого вопроса."""
 
 import re
@@ -7,14 +7,14 @@ import threading
 from llm_base import log
 
 
-# «Сеть Лиры» (рецензия 04.11, вторая): ответил узел человека (поток помечен «: dewiar-server n…» или заголовок
-# X-Dewiar-Server: n…) — вызовы из ТЕКСТА не разбираем вовсе (<tool_call>, DSML, голый JSON: так узел мог бы запустить
+# «Сеть Кати» (рецензия 04.11, вторая): ответил узел человека (поток помечен «: katya3-server n…» или заголовок
+# X-YaPro Katya_3 Осмысление-Server: n…) — вызовы из ТЕКСТА не разбираем вовсе (<tool_call>, DSML, голый JSON: так узел мог бы запустить
 # любое действие на компьютере), а вызовы из поля tool_calls — только безопасные (как NET_SAFE_TOOLS на сайте) и с
-# аргументами из самого вопроса (как net_args_bad в server/dwrapp/liranet.php).
+# аргументами из самого вопроса (как net_args_bad в server/dwrapp/katyanet.php).
 NET_SAFE_TOOLS = frozenset({"web_search", "weather", "world_time", "calc", "get_time", "media_control", "set_volume", "app_help"})
 
 
-NET_SERVER_RX = re.compile(r"^:\s*dewiar-server\s+n\d")
+NET_SERVER_RX = re.compile(r"^:\s*katya3-server\s+n\d")
 
 
 _NET_MARK_RX = re.compile(r"\[(?:имя|телефон|почта|номер|адрес)\d+\]")
@@ -44,7 +44,7 @@ _net = threading.local()
 
 
 def last_net():
-    """Ответ последнего stream_events в этом потоке дал узел «Сети Лиры» (и он принят)."""
+    """Ответ последнего stream_events в этом потоке дал узел «Сети Кати» (и он принят)."""
     return bool(getattr(_net, "v", False))
 
 
@@ -134,7 +134,7 @@ def net_calls_filter(calls, q, enums=frozenset()):
         run = __import__("domains").lower(c) if c.get("name") in __import__("domains").VIEW_ONLY else c
         why = "не из безопасных" if run.get("name") not in NET_SAFE_TOOLS else net_args_bad(args, q or "", enums)
         if why or not isinstance(c.get("args"), dict):
-            log.warning("🌐 Сеть Лиры: вызов %s от узла не выполнен — %s", c.get("name"), why or "испорченные данные")
+            log.warning("🌐 Сеть Кати: вызов %s от узла не выполнен — %s", c.get("name"), why or "испорченные данные")
             continue
         out.append(c)
     return out

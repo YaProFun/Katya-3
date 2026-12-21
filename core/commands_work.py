@@ -7,7 +7,7 @@ from engine_base import *  # noqa: F401,F403 — общие импорты и п
 
 class WorkCommands:
     def _cmd_work(self, cmd, a):
-        if cmd in ("month_get", "month_say", "month_hide"):   # «Мой месяц с Лирой» (month.py)
+        if cmd in ("month_get", "month_say", "month_hide"):   # «Мой месяц с Катей» (month.py)
             import month as M
             ym = str(a.get("ym") or "") or M.prev_ym()
             if cmd == "month_hide":
@@ -15,10 +15,10 @@ class WorkCommands:
                 return {"ok": True}
             d = M.gather(self, ym)
             if cmd == "month_say":
-                threading.Thread(target=self.ask, args=(M.context(d) + "\n\n" + M.PROMPT,), kwargs={"raw": True, "shown": f"📅 Мой {d['title']} с Лирой"},
+                threading.Thread(target=self.ask, args=(M.context(d) + "\n\n" + M.PROMPT,), kwargs={"raw": True, "shown": f"📅 Мой {d['title']} с Катей"},
                                  daemon=True).start()
             return dict(d, hidden=(self.s.get("ui") or {}).get("month_hide") == ym)
-        if cmd in ("care_get", "care_remove", "care_set"):   # «Лира спросит потом» (care.py)
+        if cmd in ("care_get", "care_remove", "care_set"):   # «Катя спросит потом» (care.py)
             if cmd == "care_remove":
                 self.care.remove(str(a.get("id") or ""))
             if cmd == "care_set":
@@ -27,7 +27,7 @@ class WorkCommands:
         if cmd.startswith("insight_"):           # «Радар» — аналитик ниши (engine_insight.py, docs/RADAR.md)
             import engine_insight
             return engine_insight.command(self, cmd, a)
-        if cmd.startswith("ideas_"):             # «Идеи Лиры»: список, голос, своя идея (ideas.py → сайт)
+        if cmd.startswith("ideas_"):             # «Идеи Кати»: список, голос, своя идея (ideas.py → сайт)
             import ideas
             return ideas.command(self, cmd, a)
         if cmd.startswith("homelan_"):           # «Дома по Wi-Fi» (engine_home.py)
@@ -42,7 +42,7 @@ class WorkCommands:
         if cmd == "watch_stop":
             self.watch_stop(str(a.get("id") or ""))
             return self.watch_public()
-        if cmd == "mode_get":                    # режим Лиры: для меня, ребёнка, старших (engine_senior.py)
+        if cmd == "mode_get":                    # режим Кати: для меня, ребёнка, старших (engine_senior.py)
             return self.mode_public()
         if cmd == "mode_set":
             return self.mode_set(str(a.get("mode") or ""))
@@ -51,10 +51,10 @@ class WorkCommands:
         if cmd == "senior_med_add":
             return {"added": self.senior_med_add(a.get("text"), a.get("times") or []), **self.mode_public()}
         if cmd == "senior_test":                 # «Проверить» — присматривающим приходит пробное сообщение
-            n = self._senior_send(f"Это Лира, помощница. {self.senior.who()} включила режим «Для старших» — сюда я буду "
+            n = self._senior_send(f"Это Катя, помощница. {self.senior.who()} включила режим «Для старших» — сюда я буду "
                                   "писать, если что-то не так, и вечером — как прошёл день.")
             if not n:
-                raise ValueError("не отправилось — у выбранных близких Dewiar ещё не открывался после приглашения")
+                raise ValueError("не отправилось — у выбранных близких YaPro Katya_3 Осмысление ещё не открывался после приглашения")
             return {"sent": n}
         if cmd.startswith("team_"):
             return self.team_cmd(cmd, a)
@@ -301,7 +301,7 @@ class WorkCommands:
                 return T.message(str(a.get("id") or a.get("who") or ""), str(a.get("text") or ""))
             if cmd == "team_hire":                      # «Компания»: одно приглашение — «Поручения» в приложении и место в компании
                 return T.hire(a.get("name"), a.get("role") or "")
-            if cmd == "team_app_invite":                # приложение Dewiar: печать и ссылка сотруднику (renew — новые)
+            if cmd == "team_app_invite":                # приложение YaPro Katya_3 Осмысление: печать и ссылка сотруднику (renew — новые)
                 return T.app_invite(str(a.get("id") or ""), bool(a.get("renew")))
             if cmd == "team_repeat_del":
                 return T.repeat_del(str(a.get("id") or ""))
@@ -324,8 +324,8 @@ class WorkCommands:
             raise ValueError(str(e)) from e
 
     def sites_cmd(self, cmd, a):
-        """«Сайты» (03.11, sites.py) для студии: список, шаблоны, предпросмотр, правки и «Сказать Лире», версии, фото,
-        публикация на имя.dewiar.pro, посещения, проверка продвижения, заявки."""
+        """«Сайты» (03.11, sites.py) для студии: список, шаблоны, предпросмотр, правки и «Сказать Кате», версии, фото,
+        публикация на имя.katya3.local, посещения, проверка продвижения, заявки."""
         from sites import SiteError
         from sites_blog import BlogError as B_ERR
         W = self.sites
@@ -370,7 +370,7 @@ class WorkCommands:
                 return {"ok": True}
             if cmd == "sites_zip":                       # 15.11: сайт архивом — на свой сервер и домен
                 out = W.export_zip(sid)
-                if a.get("reveal", True) and not os.environ.get("DEWIAR_DRY_TOOLS"):
+                if a.get("reveal", True) and not os.environ.get("KATYA3_DRY_TOOLS"):
                     import export as X
                     X.reveal(out)
                 return {"path": str(out), "name": out.name}
@@ -396,7 +396,7 @@ class WorkCommands:
                 return {"items": W.leads(sid)}
             if cmd == "sites_logos":
                 return {"items": W.artist_logos()}
-            if cmd == "sites_chat":                      # 05.11: «Чат Лиры на сайте» — состояние и «Включить» прямо из «Сайтов»
+            if cmd == "sites_chat":                      # 05.11: «Чат Кати на сайте» — состояние и «Включить» прямо из «Сайтов»
                 return self._sites_chat(sid, bool(a.get("on")))
             # «Статьи» (0.93, sites_blog): настройки, план, черновик сейчас, правка, «Опубликовать»
             import sites_blog as B
@@ -416,7 +416,7 @@ class WorkCommands:
                 f = {k: a.get(k) for k in ("title", "descr", "body") if a.get(k) is not None}
                 d = W._fetch("/sites/article/save", dict(f, id=int(a.get("aid") or 0)))
                 return {"article": d.get("article")}
-            if cmd == "sites_blog_fix":                 # «Попросить Лиру поправить»: просьба своими словами
+            if cmd == "sites_blog_fix":                 # «Попросить Катю поправить»: просьба своими словами
                 return {"article": B.fix(W, int(a.get("aid") or 0), str(a.get("text") or "").strip()[:500])}
             if cmd == "sites_blog_status":
                 return {"article": B.set_status(W, sid, int(a.get("aid") or 0), str(a.get("status") or "")), **W.blog_get(sid)}
@@ -460,7 +460,7 @@ class WorkCommands:
         col = str(p.get("color") or "")
         rem = (getattr(SC, "remotes", None) or {}).get(name if own else "") if own else SC.remote
         r = rem if rem and not rem.get("none") else {}
-        return {"available": True, "on": bool(c.get("on")), "signed": bool(SC._key()), "name": p.get("name") or "Лира",
+        return {"available": True, "on": bool(c.get("on")), "signed": bool(SC._key()), "name": p.get("name") or "Катя",
                 "color": readable(col) if re.fullmatch(r"#[0-9a-fA-F]{6}", col) else "#6a5cf0",
                 "knows": bool(str(c.get("kb") or "").strip() or str(c.get("brief") or "").strip()), "link": (r or {}).get("link", ""), "seeded": seeded,
                 "own": own, "site": name}

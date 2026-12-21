@@ -1,9 +1,9 @@
-"""Обновления и модели с вашего сайта (по умолчанию https://dewiar.pro/dwrapp/latest.json).
+"""Обновления и модели с вашего сайта (по умолчанию https://katya3.local/dwrapp/latest.json).
 
 latest.json (его делает tools/publish_update.py):
 {
-  "name": "Dewiar", "version": "0.10.11", "date": "2026-10-01",
-  "deb": "dewiar-assistant_0.10.11_all.deb", "sha256": "…", "size": 2200000,
+  "name": "YaPro Katya_3 Осмысление", "version": "0.10.11", "date": "2026-10-01",
+  "deb": "katya3-assistant_0.10.11_all.deb", "sha256": "…", "size": 2200000,
   "notes": "Что нового — коротко, Markdown",
   "mirrors": {"vosk_tts": "models/vosk-model-tts-ru-0.9-multi.zip"},  # упрощённый вид (только строки) — для старых версий
   "models": {                                                            # все модели со своего сайта
@@ -12,7 +12,7 @@ latest.json (его делает tools/publish_update.py):
     "vosk_tts":   {"url": "models/vosk-model-tts-ru-0.9-multi.zip", "sha256": "…", "name": "vosk-model-tts-ru-0.9-multi"},
     "piper":      {"url": "models/piper/", "files": {"ru_RU-denis-medium.onnx": "sha256…", …}}
   },
-  "windows": {"version": "…", "exe": "Dewiar-Setup-….exe", "sha256": "…"},              # свой раздел для Windows
+  "windows": {"version": "…", "exe": "YaPro Katya_3 Осмысление-Setup-….exe", "sha256": "…"},              # свой раздел для Windows
   "mac": {"version": "…", "arm64": {"dmg": "…", "sha256": "…"}, "x86_64": {…}}           # Mac — по желанию (зеркало)
 }
 Пути — относительно latest.json (или полные адреса). Всё это делает tools/publish_update.py (--models); формат менять
@@ -25,19 +25,19 @@ latest.json (его делает tools/publish_update.py):
 с сайта разом и забивали его канал):
 - фоновая проверка качает новую версию не сразу, а через случайную задержку 0–6 ч (своя на каждом компьютере, помнится
   в updates/spread.json); «Проверить обновления» — сразу;
-- основной источник — сайт (dewiar.pro); оборвалось — докачиваем с места обрыва (Range);
+- основной источник — сайт (katya3.local); оборвалось — докачиваем с места обрыва (Range);
 - GitHub — только запасной путь и только если в разделе latest.json есть поле "github" (адрес того же файла в выпуске
   открытой копии; кабинет и publish_update.py пишут его, только когда sha256 файла на GitHub совпал с опубликованным)
   и не выключена настройка updates.mirror_github. Идём туда, когда сайт не ответил, ответил «занят» (503) или отдаёт
   медленнее ~100 КБ/с дольше минуты. sha256 сверяется всегда;
 - сайт занят или медленный, а запасного пути нет — откладываем на час (не долбим повторами), .part остаётся для докачки;
 - ручная проверка не ждёт скачивания: ответ за секунды, ход — в public()["downloading"] и событии "update"
-  («Скачиваю 0.82.2 — 45 % (с dewiar.pro)»). Устанавливает интерфейс (ui/app.py, он в сеансе рабочего стола): на Linux — pkexec apt-get
+  («Скачиваю 0.82.2 — 45 % (с katya3.local)»). Устанавливает интерфейс (ui/app.py, он в сеансе рабочего стола): на Linux — pkexec apt-get
 install, GNOME спросит пароль.
 
-Mac: раздела "mac" в latest.json нет — сведения с GitHub: Dewiar-mac.json последнего выпуска открытой копии (его кладёт
+Mac: раздела "mac" в latest.json нет — сведения с GitHub: YaPro Katya_3 Осмысление-mac.json последнего выпуска открытой копии (его кладёт
 задание mac в .github/workflows/mac.yml — версия, имя образа и sha256 для Apple Silicon и Intel); образ — с того же
-выпуска. Ставит ui/macui.py (подмена Dewiar.app на месте).
+выпуска. Ставит ui/macui.py (подмена YaPro Katya_3 Осмысление.app на месте).
 """
 
 import hashlib
@@ -55,16 +55,16 @@ from urllib.parse import urljoin, urlparse
 
 WIN = os.name == "nt"
 MAC = sys.platform == "darwin"
-MAC_JSON = "https://github.com/dwr-git/dewiar-app/releases/latest/download/Dewiar-mac.json"
-# 1.0.67 (№1005: «Версия не обновляется» — dewiar.pro из сети человека не открывается, а значит, и о новой версии программа
+MAC_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro Katya_3 Осмысление-mac.json"
+# 1.0.67 (№1005: «Версия не обновляется» — katya3.local из сети человека не открывается, а значит, и о новой версии программа
 # не узнавала): сведения о последнем выпуске открытой копии — их кладёт её release.yml; адреса файлов в нём полные
-GH_JSON = "https://github.com/dwr-git/dewiar-app/releases/latest/download/Dewiar-latest.json"
-MAC_DL = "https://github.com/dwr-git/dewiar-app/releases/download/"
+GH_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro Katya_3 Осмысление-latest.json"
+MAC_DL = "https://github.com/dwr-git/katya3-app/releases/download/"
 
-log = logging.getLogger("dewiar.update")
+log = logging.getLogger("katya3.update")
 
-DEFAULT_URL = "https://dewiar.pro/dwrapp/latest.json"
-OLD_URLS = {"https://dewiar.pro/dwr/latest.json"}          # прежний адрес latest.json — вместо него берём DEFAULT_URL
+DEFAULT_URL = "https://katya3.local/dwrapp/latest.json"
+OLD_URLS = {"https://katya3.local/dwr/latest.json"}          # прежний адрес latest.json — вместо него берём DEFAULT_URL
 
 
 # Блокировка на каждый файл назначения (два потока не качают одно и то же) и когда файл последний раз докачан.
@@ -166,7 +166,7 @@ class _Busy(Exception):
 
 
 def _src_name(url, info=None):
-    """Подпись источника для людей: «GitHub» (запасной путь из поля "github" или адрес GitHub) или имя сайта (dewiar.pro)."""
+    """Подпись источника для людей: «GitHub» (запасной путь из поля "github" или адрес GitHub) или имя сайта (katya3.local)."""
     if info and url == info.get("mirror"):
         return "GitHub"
     host = (urlparse(url).hostname or "").lower()
@@ -223,7 +223,7 @@ WANT = "install.want"          # №1349: просьба поставить ск
 
 def want_install(state_dir, available):
     """Попросить интерфейс поставить скачанное обновление (№1349, 06.12: Windows без окон — WebView2 нет или виджет дважды
-    не загрузился; студия в браузере, плашки «Доступна версия…» нет, и Dewiar 1.1.9 неделю не мог обновиться). Окна есть —
+    не загрузился; студия в браузере, плашки «Доступна версия…» нет, и YaPro Katya_3 Осмысление 1.1.9 неделю не мог обновиться). Окна есть —
     ставит виджет по событию update_auto; окон нет — интерфейс видит этот файл и ставит сам. -> True, если записали."""
     if not available or not available.get("path"):
         return False
@@ -595,7 +595,7 @@ class Updater:
         return at
 
     def _check_mac(self, m, base, download=True, manual=True, wait=True):
-        """Mac: раздел "mac" latest.json (если сайт его публикует) или Dewiar-mac.json с GitHub -> как check()."""
+        """Mac: раздел "mac" latest.json (если сайт его публикует) или YaPro Katya_3 Осмысление-mac.json с GitHub -> как check()."""
         try:
             info = mac_info(m.get("mac") or {}, base, mac_arch())
             if info is None:
@@ -606,7 +606,7 @@ class Updater:
         except Exception as e:  # noqa: BLE001
             if getattr(getattr(e, "response", None), "status_code", 0) == 404:
                 # №1508 (16.12, Mac: «уже обновиться не может… глючная штука»): выпуск на GitHub появляется раньше, чем
-                # собрана программа для Mac (сборка — 15–40 мин), и «последний» выпуск без Dewiar-mac.json давал 404 —
+                # собрана программа для Mac (сборка — 15–40 мин), и «последний» выпуск без YaPro Katya_3 Осмысление-mac.json давал 404 —
                 # в виджете красное «Не получилось проверить». Это не ошибка: обновления для Mac просто ещё нет
                 self.last["error"] = ""                  # «available» не трогаем: скачанное прежде обновление ждёт перезапуска
                 log.info("Обновления (Mac): новый выпуск для Mac ещё собирается — проверю позже")
@@ -627,7 +627,7 @@ class Updater:
         return self._deliver(info, download, manual, wait)
 
     def _dst(self, info):
-        name = info["url"].rsplit("/", 1)[-1].split("?")[0] or f"dewiar-{info['version']}.{'exe' if WIN else 'dmg' if MAC else 'deb'}"
+        name = info["url"].rsplit("/", 1)[-1].split("?")[0] or f"katya3-{info['version']}.{'exe' if WIN else 'dmg' if MAC else 'deb'}"
         return self.dir / name
 
     def _ready(self, info):

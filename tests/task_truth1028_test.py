@@ -1,10 +1,10 @@
 """№390 (28.10, Витаха, llama.cpp): задача «застряла» через две минуты — модель написала вызов run_python текстом, с
-настоящими переводами строк внутри кода, и разбор его не принял («Вызов функции в тексте не разобран»), а Лира на
+настоящими переводами строк внутри кода, и разбор его не принял («Вызов функции в тексте не разобран»), а Катя на
 «проверь задачу» отвечала «работает» — по памяти разговора. Теперь: вызов текстом с переводами строк и «\\'» разбирается;
 к вопросу про задачи — их настоящее состояние (что идёт, что остановилось и почему)."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 import llm  # noqa: E402
-raw = '\n{"name": "run_python", "arguments": {"code": "import os, glob\nbase = r\'C:\\\\Users\\\\ветал\\\\Documents\\\\Dewiar\'\nfor p in glob.glob(os.path.join(base, \'*\')):\n    print(p)"}}'
+raw = '\n{"name": "run_python", "arguments": {"code": "import os, glob\nbase = r\'C:\\\\Users\\\\ветал\\\\Documents\\\\YaPro Katya_3 Осмысление\'\nfor p in glob.glob(os.path.join(base, \'*\')):\n    print(p)"}}'
 c = llm.parse_tool_call(raw)
 ok(c and c["name"] == "run_python" and "glob.glob" in c["args"]["code"] and "\n" in c["args"]["code"], f"вызов текстом с переводами строк в коде — разобран: {c}")
 c = llm.parse_tool_call('{"name": "write_file", "arguments": {"path": "C:\\Users\\a.md", "content": "it\\\'s ok"}}')

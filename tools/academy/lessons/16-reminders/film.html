@@ -4,7 +4,7 @@
 <style>
 /* Урок 16 · Напоминания. Светлый неоморфизм серии. Главная вещь урока — фраза превращается в напоминание с повтором: дни недели загораются сами, как их назвали. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -69,7 +69,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 16 · Напоминания</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 16 · Напоминания</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
     <div id="t-title"><h1>Напоминания</h1><p>Скажите, когда и что, — остальное я</p></div></div>
 
@@ -94,10 +94,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   <div class="layer" id="L-phone"><div class="phone"><div class="scr"><h5>Напоминание</h5><div class="big" style="font-size:72px">9:00</div>
     <div class="bub">📞 Позвонить маме</div><div class="bub" style="color:var(--mut);font-size:16px">Компьютер выключен — звенит телефон</div></div></div></div>
 
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -113,14 +113,14 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  say: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  days: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  ring: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  phone: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  how: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end: { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  say: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  days: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  ring: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  phone: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  how: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end: { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -129,8 +129,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -169,7 +169,7 @@ window.render = function (T, f) {
   [...$("#cal").querySelectorAll(".row")].forEach((c, i) => vis(c, out((T - s("how").start - 0.6 - i * 0.3) / 0.4), 12));
 
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -181,7 +181,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

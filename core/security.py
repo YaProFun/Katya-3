@@ -31,9 +31,9 @@ def _host(url):
 
 
 def _where(url, cloud=False):
-    """-> here (этот компьютер) | home (домашняя сеть) | dewiar (серверы Dewiar) | service (чужой сервис) | none."""
+    """-> here (этот компьютер) | home (домашняя сеть) | katya3 (серверы YaPro Katya_3 Осмысление) | service (чужой сервис) | none."""
     if cloud:
-        return "dewiar"
+        return "katya3"
     h = _host(url)
     if not h:
         return "none"
@@ -41,13 +41,13 @@ def _where(url, cloud=False):
         return "here"
     if egress.local_host(h):
         return "home"
-    if "dewiar" in h:
-        return "dewiar"
+    if "katya3" in h:
+        return "katya3"
     return "service"
 
 
 def local_profiles(s):
-    """Свои модели: профили «Мозга» на этом компьютере или в домашней сети (не облако Dewiar). -> [(id, профиль)]."""
+    """Свои модели: профили «Мозга» на этом компьютере или в домашней сети (не Legasy Brain 🧠). -> [(id, профиль)]."""
     from cloud import is_cloud
     out = []
     for pid, p in (s.get("llm", "profiles") or {}).items():
@@ -62,8 +62,8 @@ def _brain(s):
     p = s.active_llm() or {}
     w = _where(p.get("base_url"), is_cloud(p)) if p else "none"
     name = p.get("name") or ""
-    if w == "dewiar":
-        name = "Dewiar Облако"
+    if w == "katya3":
+        name = "Legasy Brain 🧠"
     elif w == "service":
         name = p.get("name") or _host(p.get("base_url"))
     return {"where": w, "name": name, "host": _host(p.get("base_url")) if w in ("service",) else ""}
@@ -73,9 +73,9 @@ def _stt(s, lo):
     st = s.get("stt") or {}
     if st.get("engine") == "remote" and (st.get("remote") or {}).get("base_url"):
         w = _where(st["remote"]["base_url"])
-        if lo and w in ("dewiar", "service"):
+        if lo and w in ("katya3", "service"):
             return {"where": "here", "name": "свой (на время стоп-крана)"}
-        return {"where": w, "name": "сервер Dewiar" if w == "dewiar" else _host(st["remote"]["base_url"])}
+        return {"where": w, "name": "сервер YaPro Katya_3 Осмысление" if w == "katya3" else _host(st["remote"]["base_url"])}
     return {"where": "here", "name": "GigaAM" if st.get("engine") == "gigaam" else "Vosk"}
 
 
@@ -88,9 +88,9 @@ def _tts(s, lo):
         return {"where": "here" if lo else "service", "name": "свой (на время стоп-крана)" if lo else "ElevenLabs"}
     if e == "remote" and (tt.get("remote") or {}).get("base_url"):
         w = _where(tt["remote"]["base_url"])
-        if lo and w in ("dewiar", "service"):
+        if lo and w in ("katya3", "service"):
             return {"where": "here", "name": "свой (на время стоп-крана)"}
-        return {"where": w, "name": "сервер Dewiar" if w == "dewiar" else _host(tt["remote"]["base_url"])}
+        return {"where": w, "name": "сервер YaPro Katya_3 Осмысление" if w == "katya3" else _host(tt["remote"]["base_url"])}
     return {"where": "here", "name": {"piper": "Piper", "espeak": "eSpeak"}.get(e, "Vosk TTS")}
 
 
@@ -126,7 +126,7 @@ def state(eng):
         "sync": {"on": sync_on, "e2e": bool(s.get("sync", "e2e")), "paused": lo and sync_on},
         "close": {"on": logged, "paused": lo and logged},
         "bots": {"on": tg or mx, "names": [n for n, v in (("Telegram", tg), ("MAX", mx)) if v], "paused": lo and (tg or mx)},
-        "web": {"via_dewiar": s.get("net", "web_via") is not False, "paused": lo},
+        "web": {"via_katya3": s.get("net", "web_via") is not False, "paused": lo},
         "pulse": {"on": (s.get("report") or {}).get("pulse", True) is not False, "paused": lo},
     }
     return {"local_only": lo, "own": [{"id": i, "name": p.get("name") or i} for i, p in own],

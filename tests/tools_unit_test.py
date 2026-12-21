@@ -47,7 +47,7 @@ d = Path(tempfile.mkdtemp())
 (d / "firefox_firefox.desktop").write_text("[Desktop Entry]\nType=Application\nName=Firefox Web Browser\nName[ru]=Веб-браузер Firefox\nExec=firefox\n")
 (d / "org.telegram.desktop.desktop").write_text("[Desktop Entry]\nType=Application\nName=Telegram Desktop\nExec=telegram\n")
 (d / "hidden.desktop").write_text("[Desktop Entry]\nType=Application\nName=Hidden\nNoDisplay=true\n")
-os.environ["DEWIAR_APPS_DIR"] = str(d)
+os.environ["KATYA3_APPS_DIR"] = str(d)
 apps = desktop_apps()
 for q, exp in [("калькулятор", "Calculator"), ("firefox", "Firefox Web Browser"), ("браузер", "Firefox Web Browser"),
                ("телеграм", "Telegram Desktop"), ("фаерфокс", "Firefox Web Browser"), ("telegram", "Telegram Desktop"), ("hidden", None)]:

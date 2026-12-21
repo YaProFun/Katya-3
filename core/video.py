@@ -11,7 +11,7 @@ import re
 
 import httpx
 
-log = logging.getLogger("dewiar.video")
+log = logging.getLogger("katya3.video")
 
 VIDEO_RX = re.compile(r"^https?://(?:www\.|m\.|music\.)?(?:youtube\.com/(?:watch\?|shorts/|live/|embed/)|youtu\.be/|"
                       r"rutube\.ru/(?:video|shorts|play/embed)/|vk\.com/video|vkvideo\.ru/video)", re.I)

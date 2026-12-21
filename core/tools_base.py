@@ -21,18 +21,18 @@ if MAC:
     import macsys
 
 
-log = logging.getLogger("dewiar.tools")
+log = logging.getLogger("katya3.tools")
 
 
 CALL = threading.local()                       # CALL.task — действие зовёт «Задача», а не разговор (money_add, 1.1.65)
-DRY = os.environ.get("DEWIAR_DRY_TOOLS")          # тесты: путь к файлу, куда пишутся команды вместо запуска программ
+DRY = os.environ.get("KATYA3_DRY_TOOLS")          # тесты: путь к файлу, куда пишутся команды вместо запуска программ
 
 
-EXAM_LAUNCH = os.environ.get("DEWIAR_EXAM_LAUNCH")   # экзамен: программы и браузер не запускаем, а записываем (core/exam.py)
+EXAM_LAUNCH = os.environ.get("KATYA3_EXAM_LAUNCH")   # экзамен: программы и браузер не запускаем, а записываем (core/exam.py)
 
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Dewiar/0.12" if WIN else
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Dewiar/0.81" if MAC else "Mozilla/5.0 (X11; Linux x86_64) Dewiar/0.8"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) YaPro Katya_3 Осмысление/0.12" if WIN else
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) YaPro Katya_3 Осмысление/0.81" if MAC else "Mozilla/5.0 (X11; Linux x86_64) YaPro Katya_3 Осмысление/0.8"}
 
 
 class ToolError(Exception):
@@ -48,7 +48,7 @@ def desktop_env():
     """Окружение для запуска программ на рабочем столе. Linux: служба systemd --user может стартовать раньше
     графического сеанса и не знать DISPLAY/WAYLAND_DISPLAY и шины D-Bus — берём их у systemctl --user show-environment."""
     env = dict(os.environ)
-    env.pop("DEWIAR_BOX", None)
+    env.pop("KATYA3_BOX", None)
     if WIN or MAC:
         return env
     if not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):

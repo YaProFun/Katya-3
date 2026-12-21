@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,9 +20,9 @@ app = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 ok('err += ". Можно поставить и в терминале: sudo " + " ".join(shlex.quote(x) for x in cmd[1:]' in app and 'if cmd and cmd[0] == "pkexec":' in app,
    "ошибка установки через pkexec — с командой для терминала")
 import shlex  # noqa: E402
-cmd = ["pkexec", "bash", "/opt/dewiar/install.sh", "--yes", "--no-deps", "--deb", "/home/r/.local/share/dewiar/updates/dewiar-assistant_1.0.48_all.deb"]
+cmd = ["pkexec", "bash", "/opt/katya3/install.sh", "--yes", "--no-deps", "--deb", "/home/r/.local/share/katya3/updates/katya3-assistant_1.0.48_all.deb"]
 line = "sudo " + " ".join(shlex.quote(x) for x in cmd[1:] if x not in ("-o", "APT::Status-Fd=1"))
-ok(line == "sudo bash /opt/dewiar/install.sh --yes --no-deps --deb /home/r/.local/share/dewiar/updates/dewiar-assistant_1.0.48_all.deb", line)
+ok(line == "sudo bash /opt/katya3/install.sh --yes --no-deps --deb /home/r/.local/share/katya3/updates/katya3-assistant_1.0.48_all.deb", line)
 apt = ["pkexec", "apt-get", "install", "-y", "--allow-downgrades", "-o", "APT::Status-Fd=1", "/x/a b.deb"]
 ok("sudo " + " ".join(shlex.quote(x) for x in apt[1:] if x not in ("-o", "APT::Status-Fd=1")) == "sudo apt-get install -y --allow-downgrades '/x/a b.deb'",
    "для apt — без служебного вывода хода, путь в кавычках")

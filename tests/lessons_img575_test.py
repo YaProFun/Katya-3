@@ -5,9 +5,9 @@
 import http.server, os, socket, sys, tempfile, threading, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "state")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "state")
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(ROOT / "ui"))
 fails = []
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     pg.goto(base + "settings.html?port=1"); pg.wait_for_timeout(1200)       # как на Windows: студия — с http://127.0.0.1
     r = pg.evaluate("""([img, vid]) => { LSN.files = {};
         core.call = (c, a) => Promise.resolve(c === 'academy_file' ? (a.url.endsWith('.png') ? img : vid) : {});
-        return Promise.all([lsLocal('https://dewiar.pro/dwrapp/academy/05-clients.png'), lsLocal('https://dewiar.pro/dwrapp/academy/05-clients.mp4')]); }""",
+        return Promise.all([lsLocal('https://katya3.local/dwrapp/academy/05-clients.png'), lsLocal('https://katya3.local/dwrapp/academy/05-clients.mp4')]); }""",
         [img, vid])
     ok(r[0].startswith("data:image/png") and r[1] == base + "academy-cache/05-clients.mp4", f"студия с http: обложка data:, видео — с сервера окон: {[x[:50] for x in r]}")
     shown = pg.evaluate("""(u) => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(-1); i.src = u; })""", r[0])

@@ -1,10 +1,10 @@
-"""Лира и Эва говорят о себе в женском роде: правило в подсказке модели; быстрые ответы без модели («Выключил музыку.»,
+"""Катя и Эва говорят о себе в женском роде: правило в подсказке модели; быстрые ответы без модели («Выключил музыку.»,
 «Положил в сейф…», «Нажал «играть/пауза»») — в женском у героинь; третье лицо («станция не ответила») не трогаем.
 Телефон (app.js) переводит так же, как компьютер, — проверяем на одном списке фраз."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 from gender import feminine, prompt_rule  # noqa: E402
@@ -24,8 +24,8 @@ CASES = {
     "Запустил сценарий «Спокойной ночи».": "Запустила сценарий «Спокойной ночи».",
     "Записал: молоко, хлеб.": "Записала: молоко, хлеб.",
     "Остановился.": "Остановилась.",
-    "Лира на связи.\nСейчас свободен.": "Лира на связи.\nСейчас свободна.",
-    # Лира (отзыв 14.10): «Отлично, рад слышать.»
+    "Катя на связи.\nСейчас свободен.": "Катя на связи.\nСейчас свободна.",
+    # Катя (отзыв 14.10): «Отлично, рад слышать.»
     "Отлично, рад слышать.": "Отлично, рада слышать.",
     "Я очень рад за тебя!": "Я очень рада за тебя!",
     "Прекрасно, я готов. Конечно, понял.": "Прекрасно, я готова. Конечно, поняла.",
@@ -50,10 +50,10 @@ ok("женского рода" in prompt_rule("female") and "«я сделала
    "правило рода для модели")
 from personas import Personas  # noqa: E402
 ps = Personas()
-sp = {pid: ps.system_prompt(pid) for pid in ("lira", "eva", "patrik", "dewiar")}
-ok("женского рода" in sp["lira"] and "женского рода" in sp["eva"] and "женского" not in sp["patrik"] and "мужском роде" in sp["dewiar"],
-   "в подсказке Лиры и Эвы — женский род, у Патрика и Девиара — мужской")
-ok(sp["lira"].index("женского рода") < sp["lira"].index("Ты говоришь голосом"), "правило рода — сразу после характера, до правил речи")
+sp = {pid: ps.system_prompt(pid) for pid in ("katya", "eva", "katerina", "katya3")}
+ok("женского рода" in sp["katya"] and "женского рода" in sp["eva"] and "женского" not in sp["katerina"] and "мужском роде" in sp["katya3"],
+   "в подсказке Кати и Эвы — женский род, у Катерины и Девиара — мужской")
+ok(sp["katya"].index("женского рода") < sp["katya"].index("Ты говоришь голосом"), "правило рода — сразу после характера, до правил речи")
 
 # ядро: быстрые ответы через emit/_say_quick/announce — в роде персонажа
 import engine as E  # noqa: E402
@@ -61,14 +61,14 @@ sent = []
 e = E.Engine.__new__(E.Engine)
 e.bridge = SimpleNamespace(broadcast=lambda d: sent.append(d))
 e.personas = ps
-cur = {"persona": "lira"}
+cur = {"persona": "katya"}
 e.s = SimpleNamespace(get=lambda *k, default=None: cur.get(k[0], default) if len(k) == 1 else default)
 E.Engine.emit(e, "answer", text="Выключил музыку.", done=True)
 E.Engine.emit(e, "answer", text="Я включил свет.", done=True, model=True)          # ответ модели — не трогаем
-cur["persona"] = "patrik"
+cur["persona"] = "katerina"
 E.Engine.emit(e, "answer", text="Выключил музыку.", done=True)
 ok([d["text"] for d in sent] == ["Выключила музыку.", "Я включил свет.", "Выключил музыку."] and all("model" not in d for d in sent),
-   f"ядро: у Лиры быстрый ответ — «Выключила», ответ модели не трогаем, у Патрика — как было: {[d['text'] for d in sent]}")
+   f"ядро: у Кати быстрый ответ — «Выключила», ответ модели не трогаем, у Катерины — как было: {[d['text'] for d in sent]}")
 
 # телефон: те же правила
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -83,9 +83,9 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(700)
     js = pg.evaluate("(xs) => xs.map(feminine)", list(CASES))
-    S = pg.evaluate("""() => { const out = {}; for (const id of ["lira", "patrik"]) { S.persona = id; out[id] = systemPrompt(); } return out; }""")
+    S = pg.evaluate("""() => { const out = {}; for (const id of ["katya", "katerina"]) { S.persona = id; out[id] = systemPrompt(); } return out; }""")
     b.close()
 diff = {k: j for k, j in zip(CASES, js) if j != CASES[k]}
 ok(not diff, "телефон переводит так же, как компьютер" + (f": {diff}" if diff else ""))
-ok("женского рода" in S["lira"] and "женского" not in S["patrik"], "телефон: правило рода в подсказке модели")
+ok("женского рода" in S["katya"] and "женского" not in S["katerina"], "телефон: правило рода в подсказке модели")
 ok(not errs, "без ошибок JavaScript" + (f": {errs}" if errs else ""))

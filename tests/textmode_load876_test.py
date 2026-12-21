@@ -4,7 +4,7 @@
 И подсказка «Микрофон молчит» без настоящего микрофона сама предлагает «Текстовый режим»."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "tests"))
 fails = []
 
@@ -70,7 +70,7 @@ class Mic(EMIC.MicMixin):
 
 EB.list_devices = lambda: [{"kind": "source", "description": "Starship/Matisse HD Audio Controller Аналоговый стерео"}]
 _os = EMIC.os.name; EMIC.os.name = "posix"; _pl = EMIC.sys.platform; EMIC.sys.platform = "linux"
-m = Mic("dewiar_mic"); m._mic_silent(exact=True)
+m = Mic("katya3_mic"); m._mic_silent(exact=True)
 ok(m.notes and "Текстовый режим" in m.notes[-1], f"ровные нули, вход звуковой карты без микрофона — предлагает «Текстовый режим»: {m.notes[-1][:90] if m.notes else ''!r}")
 m = Mic(); m._mic_alive = True; m.s.get = lambda *k: 0 if k == ("audio", "mic_hint_at") else None
 m._mic_silent(exact=False)

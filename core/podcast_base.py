@@ -10,12 +10,12 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-log = logging.getLogger("dewiar.podcast")
+log = logging.getLogger("katya3.podcast")
 
 FOLDER = "Подкасты"
 LENGTHS = (5, 10, 20)                          # минуты
 STYLES = {"simple": "Простыми словами", "deep": "Глубоко", "debate": "Спор двух мнений"}
-CHARS_PER_MIN = 850                            # столько знаков ведущие произносят за минуту (голоса Dewiar ≈ 14 знаков/с)
+CHARS_PER_MIN = 850                            # столько знаков ведущие произносят за минуту (голоса YaPro Katya_3 Осмысление ≈ 14 знаков/с)
 SEGMENTS = {5: 1, 10: 2, 20: 4}                # сценарий длинного выпуска пишется частями — модели легче держать живость
 BLOCKS = {5: (3, 4), 10: (5, 6), 20: (7, 8)}
 # пределы (рецензия: «материал человека — с пределами против бомб»)
@@ -351,7 +351,7 @@ def _strip_stage(t):
 
 def parse_script(text, names):
     """Сценарий модели -> [{"who": "a"|"b", "text"}]. names — {"a": [имена ведущей], "b": [...]} (имя, «A», «Ведущий 1»…).
-    Понимает «Лира: …», «**Лира:** …», «— Лира: …», «[A] …», «A: …». Строка без имени — продолжение прошлой реплики
+    Понимает «Катя: …», «**Катя:** …», «— Катя: …», «[A] …», «A: …». Строка без имени — продолжение прошлой реплики
     (до первой реплики — заголовки, их пропускаем). Две реплики одного ведущего подряд — одна."""
     alts = {}
     for k, ns in names.items():
@@ -545,7 +545,7 @@ def encode(pcm, folder, stem, title="", ffmpeg=None):
         except Exception:  # noqa: BLE001
             ffmpeg = None
     kw = {"creationflags": 0x08000000} if os.name == "nt" else {}
-    meta = ["-metadata", f"title={title[:120]}", "-metadata", "artist=Dewiar", "-metadata", "genre=Podcast"]
+    meta = ["-metadata", f"title={title[:120]}", "-metadata", "artist=YaPro Katya_3 Осмысление", "-metadata", "genre=Podcast"]
     norm = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
     tries = [(".mp3", norm + ["-ar", "44100", "-c:a", "libmp3lame", "-b:a", "80k", "-id3v2_version", "3"] + meta),
              (".mp3", ["-ar", "44100", "-c:a", "libmp3lame", "-b:a", "80k"] + meta),

@@ -5,7 +5,7 @@
    константа — проверки функций, где она названа; код верхнего уровня или проверка без покрытия файла — по-старому."""
 import os, shutil, subprocess, sys, tempfile, textwrap
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 
 bad = 0
 def ok(c, m):
@@ -55,14 +55,14 @@ for t, fn in tests.items():
             pg.goto(Path({str(www / 'index.html')!r}).as_uri()); pg.wait_for_timeout(150)
             pg.evaluate("{fn}" + ({fn!r} == "notesRender" and "(['a'])" or {fn!r} == "greet" and "('Мир')" or "(1, 2)"))
     """)
-    env = dict(os.environ, DEWIAR_TRACE_FILE=str(tr / (t + ".txt")), DEWIAR_TRACE_ROOT=str(R),
+    env = dict(os.environ, KATYA3_TRACE_FILE=str(tr / (t + ".txt")), KATYA3_TRACE_ROOT=str(R),
                PYTHONPATH=str(R / "tests/trace"))           # своя запись — не та, что у прогона (если он с записью)
     env.pop("NODE_V8_COVERAGE", None)
     r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120)
     if r.returncode:
         print(r.stderr[-800:])
 # две копии записи в PYTHONPATH (проверка записи внутри прогона с записью) — не зовут друг друга без конца (прогон 1.0.50)
-env2 = dict(os.environ, DEWIAR_TRACE_FILE=str(tmp / "two.txt"), DEWIAR_TRACE_ROOT=str(R),
+env2 = dict(os.environ, KATYA3_TRACE_FILE=str(tmp / "two.txt"), KATYA3_TRACE_ROOT=str(R),
             PYTHONPATH=os.pathsep.join([str(R / "tests/trace"), str(ROOT / "tests/trace")]))
 try:
     r2 = subprocess.run([sys.executable, "-c", "print('ok')"], env=env2, capture_output=True, text=True, timeout=30)

@@ -2,21 +2,21 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS
 TITLE = "Урок 29 · Статьи для сайта"
-IDEA = ("Главная вещь урока — сайт сам приводит людей из поиска: одна кнопка «Вести статьи» — Лира составляет план тем, "
+IDEA = ("Главная вещь урока — сайт сам приводит людей из поиска: одна кнопка «Вести статьи» — Катя составляет план тем, "
         "пишет черновик по свежему из Радара вашей ниши (Радар включается сам), черновик приходит на телефон, «Поправить» "
         "и «Опубликовать» — статья на сайте, в меню «Статьи», Яндекс узнаёт о ней сразу.")
 H1 = "Статьи для сайта"
-TAG = "Лира пишет — вы говорите «Да», а люди находят вас в поиске"
+TAG = "Катя пишет — вы говорите «Да», а люди находят вас в поиске"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2.5"/><path d="M7.5 7.5h6M7.5 11h6M7.5 14.5h3.5"/>'
         '<path d="M14.5 19.5l5.6-5.6a1.5 1.5 0 0 0-2.1-2.1l-5.6 5.6-.6 2.7z"/></svg>')
 SCENES = ["title", "problem", "on", "radar", "phone", "live", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "phone": TWO}
 
-NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Лиры", 0),
+NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Кати", 0),
        ("g", "Для себя"), ("💬", "Чат", 0), ("📅", "Календарь", 0), ("📝", "Заметки", 0),
-       ("g", "Лира делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0),
+       ("g", "Катя делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0),
        ("g", "Работа"), ("🌐", "Сайты", 1), ("📡", "Радар", 0), ("🎧", "Суфлёр", 0), ("✈️", "Бот в Telegram", 0)]
 
 
@@ -124,27 +124,27 @@ PH_BODY = "Хороший кофе дома начинается с зёрен.<
 HTML = """
   <div class="layer" id="L-left">
     <div class="st" id="stu"><nav>""" + nav() + """</nav>
-      <div class="pg"><h3>Кофейня «Зерно»</h3><small>zerno.dewiar.pro · опубликован</small>
+      <div class="pg"><h3>Кофейня «Зерно»</h3><small>zerno.katya3.local · опубликован</small>
         <div class="tabs" id="tabs">""" + "".join(f'<i data-t="{i}">{t}</i>' for i, t in enumerate(TABS)) + """</div>
         <div class="pane" id="pZ"><div class="cd" id="zero"><h4>Статьи приводят клиентов из поиска</h4>
-            <p>Лира пишет полезные статьи на вопросы ваших клиентов — по свежим новостям вашей ниши из Радара и по тому, что есть на вашем сайте.</p>
-            <ul><li>Факты о вашем деле — только с сайта: Лира не придумает цен, скидок и обещаний.</li>
+            <p>Катя пишет полезные статьи на вопросы ваших клиентов — по свежим новостям вашей ниши из Радара и по тому, что есть на вашем сайте.</p>
+            <ul><li>Факты о вашем деле — только с сайта: Катя не придумает цен, скидок и обещаний.</li>
               <li>Радар включится сам и подберёт источники вашей ниши — настраивать ничего не нужно.</li>
               <li>Карта сайта, страница «Статьи» в меню и оповещение Яндекса — автоматически.</li></ul>
             <span class="btn pri" id="go">Вести статьи</span></div></div>
         <div class="pane" id="pB"><div class="sb">
             <div><div class="cd nx"><i>🗓</i><div><b>Следующий черновик — вторник, 17 ноября, 10:00</b><small>«""" + PLAN[0] + """»</small></div></div>
-              <div class="cd" style="margin-top:14px" id="cP"><h4>План тем<small>Лира подобрала сама</small></h4><div class="pl" id="pl">""" + "".join(
+              <div class="cd" style="margin-top:14px" id="cP"><h4>План тем<small>Катя подобрала сама</small></h4><div class="pl" id="pl">""" + "".join(
                   f'<div><i>{i + 1}</i>{t}</div>' for i, t in enumerate(PLAN)) + """</div></div>
               <div class="cd dr" style="margin-top:14px" id="cD"><span class="st2">Черновик</span><h5 id="dt"></h5><div class="ds" id="dd"></div>
-                <div class="tx" id="dx"></div><div class="qa" id="dq"><small>Лира спрашивает</small>""" + ASK + """</div></div></div>
+                <div class="tx" id="dx"></div><div class="qa" id="dq"><small>Катя спрашивает</small>""" + ASK + """</div></div></div>
             <div><div class="cd"><h4>Как вести</h4><div class="kv">Как часто<b>Раз в неделю</b></div><div class="kv">Публикация<b>После моего «Да»</b></div><div class="kv">Длина<b>Средние</b></div></div>
               <div class="cd rdr" id="cR"><h4>Материалы из Радара</h4><p id="rt">Радар подбирает источники вашей ниши…</p><div id="ml">""" + "".join(
                   f'<div class="mt"><em>{s}</em><div><b>{t}</b><small>{w}</small></div></div>' for s, t, w in MAT) + """</div></div></div></div></div>
       </div></div>
     <div class="toast" id="fact"><i>🛡</i><div><small>ФАКТЫ О ВАШЕМ ДЕЛЕ</small><b>Цены и скидки — только с вашего сайта</b></div></div>
-    <div class="toast" id="drt"><i>📝</i><div><small>DEWIAR · СТАТЬИ САЙТА</small><b>Черновик статьи для сайта: «""" + TTL + """»</b></div></div>
-    <div class="win" id="w3"><div class="bar"><i></i><i></i><i></i><span><b>zerno.dewiar.pro</b>/blog/kak-vybrat-kofe-dlya-doma</span></div>
+    <div class="toast" id="drt"><i>📝</i><div><small>KATYA3 · СТАТЬИ САЙТА</small><b>Черновик статьи для сайта: «""" + TTL + """»</b></div></div>
+    <div class="win" id="w3"><div class="bar"><i></i><i></i><i></i><span><b>zerno.katya3.local</b>/blog/kak-vybrat-kofe-dlya-doma</span></div>
       <div class="site"><div class="nv"><div class="lg"><i>☕</i>Зерно</div><span>Меню</span><span>О нас</span><span class="new" id="nnew">Статьи</span><span>Контакты</span><span class="bt">Заказать</span></div>
         <div class="art"><div class="cr">Главная › Статьи</div><h4>""" + TTL + """</h4><div class="me">12 ноября 2026 · 4 минуты</div>
           <p>Хороший кофе дома начинается с зёрен. В этом году урожай арабики в Бразилии ниже прогноза <span class="rf">1</span> — тем важнее понимать, за что вы платите.</p>
@@ -152,19 +152,19 @@ HTML = """
           <div class="rs"><b>Источники</b>1. Урожай арабики в Бразилии — ниже прогноза · 2. Светлая обжарка: почему её выбирают всё чаще</div></div></div></div>
     <div class="toast" id="idx"><i>🔎</i><div><small>ПОИСК УЗНАЛ СРАЗУ</small><b>Яндекс оповещён о новой статье</b></div></div>
     <div class="card" id="studio"><h3>Статьи для сайта</h3><small>Студия → «Сайты» → ваш сайт → «Статьи»</small>
-      <div class="row"><i>🗓</i>План тем и расписание<em>Лира составит сама</em></div>
+      <div class="row"><i>🗓</i>План тем и расписание<em>Катя составит сама</em></div>
       <div class="row"><i>📡</i>Свежее из Радара вашей ниши<em>включится сам</em></div>
       <div class="row"><i>📱</i>Черновик — на телефон<em class="warn">«Поправить» · «Опубликовать»</em></div>
       <div class="row"><i>💬</i>«Напиши статью для сайта»<em class="ok">голосом</em></div></div>
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr lock" id="lk">
     <div class="tm">10:00</div><div class="dd">вторник, 17 ноября</div>
-    <div class="pn" id="pn"><small><img src="../../../../data/avatars/lira.webp" alt="">DEWIAR · сейчас</small><b>Черновик статьи для сайта</b>
+    <div class="pn" id="pn"><small><img src="../../../../data/avatars/katya.webp" alt="">KATYA3 · сейчас</small><b>Черновик статьи для сайта</b>
       <span>«""" + TTL + """» — прочитайте и опубликуйте</span></div></div>
     <div class="scr ed" id="ed"><h5>Заголовок</h5><div class="f t" id="et">""" + TTL + """</div>
       <h5 style="margin-top:12px">Текст</h5><div class="f b">""" + PH_BODY + """<span id="eadd"></span></div>
-      <div class="qa"><small>Лира спрашивает</small>""" + ASK + """</div>
-      <div class="fx"><div class="f ph" id="efx">Попросить Лиру поправить</div><span class="btn" id="efb">Поправить</span></div>
+      <div class="qa"><small>Катя спрашивает</small>""" + ASK + """</div>
+      <div class="fx"><div class="f ph" id="efx">Попросить Катю поправить</div><span class="btn" id="efb">Поправить</span></div>
       <div class="ok2" id="eok"></div><span class="btn pri pub" id="epub">Опубликовать</span></div></div></div>
   """ + CURSOR + """
 """
@@ -184,7 +184,7 @@ JS = CURSOR_JS + """
   // Радар: источники ниши подобрались, материалы читаются — из них пишется черновик
   const r0 = s("radar").start, rd = LN.s4a.dur + LN.s4b.dur;
   const nm = Math.round(41 * clamp((T - r0 - 0.4) / 2.2));
-  $("#rt").innerHTML = T > r0 + 0.4 ? `Источников: <b>6</b> · материалов: <b>${nm}</b>. Из них Лира берёт свежие новости вашей ниши.` : "Радар подбирает источники вашей ниши…";
+  $("#rt").innerHTML = T > r0 + 0.4 ? `Источников: <b>6</b> · материалов: <b>${nm}</b>. Из них Катя берёт свежие новости вашей ниши.` : "Радар подбирает источники вашей ниши…";
   [...$("#ml").children].forEach((c, i) => vis(c, out((T - r0 - 0.8 - i * 0.4) / 0.4), 8));
   const radar = T > r0 - 0.2;
   vis($("#cP"), radar ? 1 - out((T - r0) / 0.35) : out((T - tGo - 0.6) / 0.4), 0); $("#cP").style.display = T > r0 + 0.35 ? "none" : "";
@@ -207,7 +207,7 @@ JS = CURSOR_JS + """
   const tEd = at("s5b") - 0.1; vis($("#ed"), out((T - tEd) / 0.4), 20); vis($("#lk"), 1 - out((T - tEd) / 0.4), 0);
   const fx0 = at("s5b") + 0.5, fx1 = fx0 + LN.s5b.dur * 0.35, tFx = fx1 + 0.3, tPub = at("s5b") + LN.s5b.dur * 0.88;
   const fx = type(\"""" + FIX + """\", (T - fx0) / (fx1 - fx0));
-  $("#efx").textContent = T > fx0 && T < tFx + 0.4 ? fx : "Попросить Лиру поправить"; $("#efx").classList.toggle("ph", !(T > fx0 && T < tFx + 0.4));
+  $("#efx").textContent = T > fx0 && T < tFx + 0.4 ? fx : "Попросить Катю поправить"; $("#efx").classList.toggle("ph", !(T > fx0 && T < tFx + 0.4));
   tap($("#efb"), tFx);
   $("#eok").textContent = T > tFx + 0.7 ? "Поправила — посмотрите и сохраните" : "";
   $("#eadd").innerHTML = T > tFx + 0.7 ? "<br>У нас чаще всего берут колумбийскую." : "";

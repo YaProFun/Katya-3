@@ -8,7 +8,7 @@ TAG = "Пароли и коды — под замком, не на бумажк�
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>'
 SCENES = ["title", "problem", "save", "show", "lock", "phone", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = KIT_CSS + """
 #saved { top: 340px; width: 680px; } #saved .big { font-size: 44px; letter-spacing: .08em; }
 #reveal { left: 620px; top: 330px; width: 620px; text-align: center; } #reveal .big { font-size: 58px; margin: 14px 0; letter-spacing: .06em; }

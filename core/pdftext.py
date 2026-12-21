@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 
-log = logging.getLogger("dewiar.pdftext")
+log = logging.getLogger("katya3.pdftext")
 WIN = os.name == "nt"
 MEM = 1 << 30                       # адресное пространство разбора — не больше 1 ГБ
 TIMEOUT = 25                        # секунд на один PDF

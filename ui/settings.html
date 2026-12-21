@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- Студия Dewiar (окно настроек): только разметка. Оформление — studio/studio.css, код — studio/*.js; скрипты
+<!-- Студия YaPro Katya_3 Осмысление (окно настроек): только разметка. Оформление — studio/studio.css, код — studio/*.js; скрипты
      подключаются внизу по порядку и делят одну глобальную область ($, core, toast… объявлены раньше, чем используются).
      Раздел — <section id="p-ИМЯ">, кнопка меню — data-p="ИМЯ" (studio/core.js), подсказка «?» — ключ ИМЯ в assets/help.js.
      Поле с data-k="раздел.ключ" само показывает и сохраняет настройку ядра (bindFields/refreshStatic в studio/brain.js).
      Код находит элементы по id: id должны быть уникальны на всей странице, переименовывая — ищите в studio/*.js.
-     Адрес открывает ui/app.py: ?token=…&port=… — для связи с ядром (assets/dewiar.js), &frame=1 — своя рамка окна
+     Адрес открывает ui/app.py: ?token=…&port=… — для связи с ядром (assets/katya3.js), &frame=1 — своя рамка окна
      на Linux (скрипт сразу за рамкой), #раздел — какой раздел открыть. -->
 <html lang="ru">
 <head>
 <base href="settings.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar — студия</title>
+<title>YaPro Katya_3 Осмысление — студия</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="studio/studio.css">
 <link rel="stylesheet" href="studio/sites.css">
@@ -26,14 +26,14 @@
 <body>
 <div id="upd"><div class="box">
   <div class="logo"><img src="assets/logo-white.png" alt=""><i></i></div>
-  <small id="upd-ver">Dewiar</small>
+  <small id="upd-ver">YaPro Katya_3 Осмысление</small>
   <h2 id="upd-t">Устанавливаю…</h2>
   <div id="upd-bar"><b></b></div>
   <p id="upd-line"></p>
   <ol><li>Пароль</li><li>Установка</li><li>Перезапуск</li></ol>
   <button class="btn" id="upd-x" style="display:none">Закрыть</button>
 </div></div>
-<div id="tbar"><img class="lg" src="assets/logo-white.png" alt=""><div class="tt"><b>Dewiar</b>студия</div>
+<div id="tbar"><img class="lg" src="assets/logo-white.png" alt=""><div class="tt"><b>YaPro Katya_3 Осмысление</b>студия</div>
   <div class="wb">
     <button id="wb-min" title="Свернуть"><svg viewBox="0 0 14 14"><path d="M2.5 7h9"/></svg></button>
     <button id="wb-max" title="Развернуть"><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" rx="1.5"/></svg></button>
@@ -63,11 +63,11 @@
 })();
 </script>
 <nav id="nav-main">
-  <div class="brand"><canvas id="brand"></canvas><div><b id="bname">Dewiar</b><span id="bsub">голосовой ассистент</span></div>
+  <div class="brand"><canvas id="brand"></canvas><div><b id="bname">YaPro Katya_3 Осмысление</b><span id="bsub">голосовой ассистент</span></div>
     <button class="nav-hide" id="nav-hide" type="button" title="Спрятать меню — раздел на всю ширину (Ctrl+B)" aria-label="Спрятать меню" data-i18n-title="nav.hide.tip" data-i18n-aria-label="nav.hide" aria-controls="nav-main" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M15.5 9.5 13 12l2.5 2.5"/></svg></button></div>
-  <button class="cchip" id="nav-cloud" style="display:none" title="ИИ-баланс: на сколько хватит моделей Dewiar. Нажмите — подробности и пополнение" data-i18n-title="nav.cloud.tip"><span data-i18n="nav.cloud">ИИ-баланс</span><em></em><i><b></b></i></button>
-  <button data-p="home" class="cur" title="Сегодня и все приложения Dewiar" data-i18n="nav.home" data-i18n-title="nav.home.tip">Главная</button>
-  <button data-p="node" class="nav-node" title="Нода Лиры: компьютер помогает Лире отвечать другим людям, пока он вам не нужен, — и зарабатывает талеры" data-i18n="nav.node" data-i18n-title="nav.node.tip">Нода Лиры<i class="ndot" id="node-dot"></i></button>
+  <button class="cchip" id="nav-cloud" style="display:none" title="ИИ-баланс: на сколько хватит моделей YaPro Katya_3 Осмысление. Нажмите — подробности и пополнение" data-i18n-title="nav.cloud.tip"><span data-i18n="nav.cloud">ИИ-баланс</span><em></em><i><b></b></i></button>
+  <button data-p="home" class="cur" title="Сегодня и все приложения YaPro Katya_3 Осмысление" data-i18n="nav.home" data-i18n-title="nav.home.tip">Главная</button>
+  <button data-p="node" class="nav-node" title="Нода Кати: компьютер помогает Кате отвечать другим людям, пока он вам не нужен, — и зарабатывает талеры" data-i18n="nav.node" data-i18n-title="nav.node.tip">Нода Кати<i class="ndot" id="node-dot"></i></button>
   <div class="ng" data-fold-k="Для себя" data-i18n="nav.g.self">Для себя</div>
   <button data-p="chat" title="Вся переписка с персонажами — голосом и текстом" data-i18n="nav.chat" data-i18n-title="nav.chat.tip">Чат</button>
   <button data-p="calendar" data-i18n="nav.calendar">Календарь</button>
@@ -76,39 +76,39 @@
   <button data-p="pay" title="Обязательные оплаты: счета, сроки, показания, итоги года" data-i18n="nav.pay" data-i18n-title="nav.pay.tip">Платежи<i class="ndot" id="pay-dot"></i></button>
   <button data-p="vault" title="Пароли, пин-коды, коды от домофона — найти и скопировать" data-i18n="nav.vault" data-i18n-title="nav.vault.tip">Сейф паролей</button>
   <button data-p="music" title="Своя папка с музыкой: подборки и ведущий между треками" data-i18n="nav.music" data-i18n-title="nav.music.tip">Музыка</button>
-  <button data-p="docs" title="Ваши файлы — Лира читает их и отвечает по ним" data-i18n="nav.docs" data-i18n-title="nav.docs.tip">Мои файлы</button>
-  <div class="ng" data-fold-k="Лира делает сама" data-i18n="nav.g.auto">Лира делает сама</div>
-  <button data-p="tasks" title="Большая работа, которую Лира делает сама: отчёт, сравнение, программа — пишет, когда готово" data-i18n="nav.tasks" data-i18n-title="nav.tasks.tip">Задачи</button>
-  <button data-p="watch" title="«Дозор»: Лира присмотрит за экраном, папкой или страницей и скажет, когда готово" data-i18n="nav.watch" data-i18n-title="nav.watch.tip">Дозор<i class="ndot" id="wt-dot"></i></button>
-  <button data-p="art" hidden title="Всё, что нарисовала Лира: «Фото» и «Художник»" data-i18n="nav.art" data-i18n-title="nav.art.tip">Рисунки</button>
+  <button data-p="docs" title="Ваши файлы — Катя читает их и отвечает по ним" data-i18n="nav.docs" data-i18n-title="nav.docs.tip">Мои файлы</button>
+  <div class="ng" data-fold-k="Катя делает сама" data-i18n="nav.g.auto">Катя делает сама</div>
+  <button data-p="tasks" title="Большая работа, которую Катя делает сама: отчёт, сравнение, программа — пишет, когда готово" data-i18n="nav.tasks" data-i18n-title="nav.tasks.tip">Задачи</button>
+  <button data-p="watch" title="«Дозор»: Катя присмотрит за экраном, папкой или страницей и скажет, когда готово" data-i18n="nav.watch" data-i18n-title="nav.watch.tip">Дозор<i class="ndot" id="wt-dot"></i></button>
+  <button data-p="art" hidden title="Всё, что нарисовала Катя: «Фото» и «Художник»" data-i18n="nav.art" data-i18n-title="nav.art.tip">Рисунки</button>
   <button data-p="council" title="«Совет ИИ»: персонажи на разных моделях вместе обсуждают ваш вопрос, спорят и подводят итог" data-i18n="nav.council" data-i18n-title="nav.council.tip">Совет ИИ</button>
-  <button data-p="podcast" title="«Подкасты»: дайте файл, ссылку или тему — Лира и Патрик обсудят её вслух, получится выпуск в MP3 с текстом" data-i18n="nav.podcast" data-i18n-title="nav.podcast.tip">Подкасты</button>
-  <button data-p="insight" title="Радар: Лира читает источники вашей ниши, видит тренды и важное" data-i18n="nav.insight" data-i18n-title="nav.insight.tip">Радар<i class="ndot" id="rd-ndot"></i></button>
+  <button data-p="podcast" title="«Подкасты»: дайте файл, ссылку или тему — Катя и Катерина обсудят её вслух, получится выпуск в MP3 с текстом" data-i18n="nav.podcast" data-i18n-title="nav.podcast.tip">Подкасты</button>
+  <button data-p="insight" title="Радар: Катя читает источники вашей ниши, видит тренды и важное" data-i18n="nav.insight" data-i18n-title="nav.insight.tip">Радар<i class="ndot" id="rd-ndot"></i></button>
   <div class="ng" data-fold-k="Семья и близкие" data-i18n="nav.g.family">Семья и близкие</div>
   <button data-p="close" title="Переписка с помощниками близких людей" data-i18n="nav.close" data-i18n-title="nav.close.tip">Близкие<i class="ndot" id="close-dot"></i></button>
   <div class="nav-groups" id="nav-groups" hidden></div>
   <button data-p="family" class="sub" title="Семейный бюджет: общие траты и платежи с близкими" data-i18n="nav.family" data-i18n-title="nav.family.tip">Семья<i class="ndot" id="fam-dot"></i></button>
   <button data-p="ref" class="sub" title="Приглашённые друзья: созвездие, ссылка, награды" data-i18n="nav.ref" data-i18n-title="nav.ref.tip">Рефералы</button>
-  <div class="ng" data-fold-k="Режимы Лиры" data-i18n="nav.g.modes">Режимы Лиры</div>
-  <button data-p="kids" class="nmode" title="Режим «Для ребёнка»: Лира на этом компьютере становится другом ребёнка — безопасные темы, время и отчёт вам" data-i18n="nav.kids" data-i18n-title="nav.kids.tip">Для ребёнка</button>
+  <div class="ng" data-fold-k="Режимы Кати" data-i18n="nav.g.modes">Режимы Кати</div>
+  <button data-p="kids" class="nmode" title="Режим «Для ребёнка»: Катя на этом компьютере становится другом ребёнка — безопасные темы, время и отчёт вам" data-i18n="nav.kids" data-i18n-title="nav.kids.tip">Для ребёнка</button>
   <button data-p="senior" class="nmode" title="Режим «Для старших»: крупно и просто, лекарства, «всё хорошо» близким, защита от мошенников" data-i18n="nav.senior" data-i18n-title="nav.senior.tip">Для старших</button>
   <div class="ng" data-fold-k="Работа" data-i18n="nav.g.work">Работа</div>
   <button data-p="team" title="Компания: сотрудники и поручения, клиенты, консультант по ссылке и бот, общий баланс" hidden data-i18n="nav.team" data-i18n-title="nav.team.tip">Компания<i class="ndot" id="team-dot"></i></button>
   <button data-p="clients" title="Клиенты: кто это, о чём договорились, следующий шаг" hidden data-i18n="nav.clients" data-i18n-title="nav.clients.tip">Клиенты<i class="ndot" id="cr-dot"></i></button>
   <button data-p="mailing" title="Рассылка: каждому своё письмо с вашей почты — клиентам, сотрудникам или по списку" hidden data-i18n="nav.mailing" data-i18n-title="nav.mailing.tip">Рассылка</button>
-  <button data-p="sites" title="Сайты: Лира делает и переделывает сайт одной фразой, публикация на имя.dewiar.pro, аналитика и заявки" data-i18n="nav.sites" data-i18n-title="nav.sites.tip">Сайты</button>
+  <button data-p="sites" title="Сайты: Катя делает и переделывает сайт одной фразой, публикация на имя.katya3.pro, аналитика и заявки" data-i18n="nav.sites" data-i18n-title="nav.sites.tip">Сайты</button>
   <button data-p="sitechat" title="Консультант по ссылке: ваш персонаж отвечает людям по ссылке, QR-коду и на сайте, заявки — вам" data-i18n="nav.sitechat" data-i18n-title="nav.sitechat.tip">Консультант по ссылке</button>
   <button data-p="prompter" title="Молчаливые подсказки на встречах и переговорах" data-i18n="nav.prompter" data-i18n-title="nav.prompter.tip">Суфлёр</button>
   <button data-p="pbot" title="«Бот персонажа»: персонаж отвечает людям в Telegram — лично и в группах — по своим знаниям" data-i18n="nav.pbot" data-i18n-title="nav.pbot.tip">Бот в Telegram</button>
   <!-- «Плагины» (03.11): пункт на каждый установленный плагин — его страница (studio/plugpage.js, раздел p-plg) -->
   <div class="ng" id="nav-plg-h" hidden data-fold-k="Плагины" data-i18n="nav.g.plugins">Плагины</div>
   <div class="nav-groups nav-plugins" id="nav-plugins" hidden></div>
-  <button class="nav-g nav-plg nav-plg-new" id="nav-plg-new" type="button" title="Опишите словами — Лира сделает плагин и встроит его сюда" data-i18n-title="nav.plgnew.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">✦</i><span data-i18n="nav.plgnew">Создать плагин</span></button>
-  <button class="nav-g nav-plg nav-plg-all" id="nav-plg-all" type="button" title="Готовые плагины Dewiar: Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — поставить одним нажатием" data-i18n-title="nav.plgall.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">🧩</i><span data-i18n="nav.plgall">Все плагины</span></button>
+  <button class="nav-g nav-plg nav-plg-new" id="nav-plg-new" type="button" title="Опишите словами — Катя сделает плагин и встроит его сюда" data-i18n-title="nav.plgnew.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">✦</i><span data-i18n="nav.plgnew">Создать плагин</span></button>
+  <button class="nav-g nav-plg nav-plg-all" id="nav-plg-all" type="button" title="Готовые плагины YaPro Katya_3 Осмысление: Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — поставить одним нажатием" data-i18n-title="nav.plgall.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">🧩</i><span data-i18n="nav.plgall">Все плагины</span></button>
   <button data-p="plg" class="sub" hidden data-i18n="nav.plg">Плагин</button>
   <button data-p="plgnew" class="sub" hidden data-i18n="nav.plgnew">Создать плагин</button>
   <div class="ng" data-fold-k="Знания" data-i18n="nav.g.knowledge">Знания</div>
-  <button data-p="memory" title="Что Лира помнит, дневник, душа, конституция и что она знает о вас" data-i18n="nav.memsoul" data-i18n-title="nav.memsoul.tip">Память и душа</button>
+  <button data-p="memory" title="Что Катя помнит, дневник, душа, конституция и что она знает о вас" data-i18n="nav.memsoul" data-i18n-title="nav.memsoul.tip">Память и душа</button>
   <button data-p="diary" class="sub">Дневник</button>
   <button data-p="soul" class="sub" data-i18n="nav.soul">Душа</button>
   <button data-p="const" class="sub" data-i18n="nav.const">Конституция</button>
@@ -125,17 +125,17 @@
   <button data-p="skills" class="sub" data-i18n="nav.skills">Плагины</button>
   <button data-p="features" title="Что показывать: игры, встречи, радар, суфлёр — включайте только нужное" data-i18n="nav.features" data-i18n-title="nav.features.tip">Возможности</button>
   <div class="ng" data-fold-k="Связи и данные" data-i18n="nav.g.links">Связи и данные</div>
-  <button data-p="devices" title="Все ваши компьютеры и телефоны — одна Лира: подключить, состояние, синхронизация" data-i18n="nav.devices" data-i18n-title="nav.devices.tip">Устройства</button>
-  <button data-p="dw" id="nav-dw" data-i18n="nav.dw">Dewiar.pro<i class="ndot" id="dw-dot"></i></button>
+  <button data-p="devices" title="Все ваши компьютеры и телефоны — одна Катя: подключить, состояние, синхронизация" data-i18n="nav.devices" data-i18n-title="nav.devices.tip">Устройства</button>
+  <button data-p="dw" id="nav-dw" data-i18n="nav.dw">YaPro Katya_3 Осмысление.pro<i class="ndot" id="dw-dot"></i></button>
   <button data-p="connect" data-i18n="nav.connect">Подключение</button>
   <button data-p="servers" data-i18n="nav.servers">Серверы</button>
   <button data-p="safety" data-i18n="nav.safety">Безопасность</button>
   <div class="grow"></div>
-  <button data-p="course" title="Неделя с Лирой, видеоуроки, вопросы и ответы, короткие фразы" data-i18n="nav.learn" data-i18n-title="nav.learn.tip">Обучение<i class="ndot" id="course-dot"></i></button>
+  <button data-p="course" title="Неделя с Катей, видеоуроки, вопросы и ответы, короткие фразы" data-i18n="nav.learn" data-i18n-title="nav.learn.tip">Обучение<i class="ndot" id="course-dot"></i></button>
   <button data-p="lessons" class="sub" data-i18n="nav.lessons">Видеоуроки</button>
   <button data-p="qa" class="sub" data-i18n="nav.qa">Вопрос — ответ</button>
   <button data-p="tricks" class="sub" data-i18n="nav.tricks">Что я умею</button>
-  <button data-p="ideas" title="Что сделать дальше — предложите идею и голосуйте за чужие" data-i18n="nav.ideas" data-i18n-title="nav.ideas.tip">Идеи Лиры<i class="ndot" id="id-dot"></i></button>
+  <button data-p="ideas" title="Что сделать дальше — предложите идею и голосуйте за чужие" data-i18n="nav.ideas" data-i18n-title="nav.ideas.tip">Идеи Кати<i class="ndot" id="id-dot"></i></button>
   <button data-p="about" data-i18n="nav.about">О программе</button>
   <button type="button" class="nav-bug" id="nav-bug" title="Что-то не так — снимок экрана и пара слов разработчику" data-i18n="nav.bug" data-i18n-title="nav.bug.tip">Сообщить о проблеме</button>
   <button class="chip" id="wlc-chip" title="Первые шаги" data-i18n="nav.welcome" data-i18n-title="nav.welcome.tip">✨ Первые шаги</button>
@@ -157,7 +157,7 @@
       <linearGradient id="hg9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe07a"/><stop offset="1" stop-color="#23a06e"/></linearGradient>
     </defs></svg>
     <div id="hm-body">
-      <div class="hm-hi"><div><h1 id="hm-greet">Здравствуйте</h1><p id="hm-date"></p><button class="hm-mode" type="button" id="hm-mode" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Лира — для меня</span></button><button class="hm-mode hm-brain" type="button" id="hm-brain" aria-haspopup="dialog" title="Кто чем думает: модель у каждого персонажа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2 3.2 3.2 0 0 0 2.5 5.3 3 3 0 0 0 3 1.5h.5V4.6a3 3 0 0 0-1 0zM14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2 3.2 3.2 0 0 1-2.5 5.3 3 3 0 0 1-3 1.5H13.5V4.6a3 3 0 0 1 1 0z"/></svg><span>Мозг</span></button></div>
+      <div class="hm-hi"><div><h1 id="hm-greet">Здравствуйте</h1><p id="hm-date"></p><button class="hm-mode" type="button" id="hm-mode" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Катя — для меня</span></button><button class="hm-mode hm-brain" type="button" id="hm-brain" aria-haspopup="dialog" title="Кто чем думает: модель у каждого персонажа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2 3.2 3.2 0 0 0 2.5 5.3 3 3 0 0 0 3 1.5h.5V4.6a3 3 0 0 0-1 0zM14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2 3.2 3.2 0 0 1-2.5 5.3 3 3 0 0 1-3 1.5H13.5V4.6a3 3 0 0 1 1 0z"/></svg><span>Мозг</span></button></div>
         <div class="hm-side"><div class="sn-wrap" id="sn"></div>
           <div class="fd" role="search"><label class="fd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
             <input type="search" id="fd-q" placeholder="Найти: почта, пароли, голос…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="fd-res" aria-autocomplete="list" aria-label="Найти раздел или настройку"><kbd aria-hidden="true">Ctrl K</kbd></label>
@@ -171,13 +171,13 @@
         <button class="ls-x hmm-x" type="button" id="br-x" aria-label="Закрыть" title="Закрыть (Esc)">×</button></div>
         <div class="hmm-body br-body" id="br-body"></div>
         <p class="hmm-st" id="br-st" role="status" aria-live="polite" hidden></p>
-        <div class="br-foot"><label class="br-fb"><input type="checkbox" id="br-fb"><span><b>Подстраховка</b> — если сервис по ключу не ответил (нет связи, кончились деньги), ответит Dewiar</span></label></div></dialog>
+        <div class="br-foot"><label class="br-fb"><input type="checkbox" id="br-fb"><span><b>Подстраховка</b> — если сервис по ключу не ответил (нет связи, кончились деньги), ответит YaPro Katya_3 Осмысление</span></label></div></dialog>
       <dialog class="hmm-dlg" id="hmm-dlg" aria-labelledby="hmm-dt"><div class="hmm-dh"><span><small id="hmm-dfrom"></small><b id="hmm-dt"></b></span>
         <button class="ls-x hmm-x" type="button" id="hmm-x" aria-label="Закрыть" title="Закрыть (Esc)">×</button></div>
         <!-- №562 (05.11): «как в письме» (безопасная рамка, studio/home.js hmmFrame) или «текстом»; картинки — по кнопке -->
         <div class="hmm-bar" id="hmm-bar" hidden><div class="hmm-seg" role="group" aria-label="Как показать письмо">
           <button type="button" data-v="html" aria-pressed="true">Как в письме</button><button type="button" data-v="text" aria-pressed="false">Текстом</button></div>
-          <button type="button" class="hmm-pics hmm-tr" id="hmm-tr" hidden title="Перевод делает Лира — тем же мозгом, что и разговор"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h9M8.5 4v1.5M6 5.5c.7 3.4 2.9 6 6 7.5M11 5.5c-.8 3.6-3.3 6.5-7 8"/><path d="m12.5 20 3.8-9 3.7 9M13.8 17h5"/></svg><span>Перевести на русский</span></button>
+          <button type="button" class="hmm-pics hmm-tr" id="hmm-tr" hidden title="Перевод делает Катя — тем же мозгом, что и разговор"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h9M8.5 4v1.5M6 5.5c.7 3.4 2.9 6 6 7.5M11 5.5c-.8 3.6-3.3 6.5-7 8"/><path d="m12.5 20 3.8-9 3.7 9M13.8 17h5"/></svg><span>Перевести на русский</span></button>
           <button type="button" class="hmm-pics" id="hmm-pics" hidden title="Картинки грузятся с сайта отправителя — он может узнать, что письмо открыли"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>Показать картинки</span></button></div>
         <div class="hmm-body" id="hmm-body"></div>
         <form class="hmm-fwd" id="hmm-fwd" hidden novalidate><b class="hmm-fh">Переслать письмо</b>
@@ -190,7 +190,7 @@
           <button class="btn hmm-ic danger" type="button" id="hmm-spam" title="Это спам — в папку «Спам» почты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5c0 4.4 3.1 8 7.5 9 4.4-1 7.5-4.6 7.5-9v-5z"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span>В спам</span></button>
           <span class="hmm-sp"></span>
           <button class="btn hmm-ic" type="button" id="hmm-fwdb" aria-expanded="false" aria-controls="hmm-fwd" title="Переслать письмо целиком"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5.5 20 11l-6 5.5M20 11H10a6 6 0 0 0-6 6v1.5"/></svg><span>Переслать</span></button>
-          <button class="btn primary" type="button" id="hmm-reply">Ответить с Лирой</button></div></dialog>
+          <button class="btn primary" type="button" id="hmm-reply">Ответить с Катей</button></div></dialog>
       <div class="hmc-wrap" id="hmc-wrap"><button class="hm-council" type="button" id="hm-council" data-go="council"><span class="hmc-faces" id="hmc-faces" aria-hidden="true"></span>
         <span class="hmc-t"><b>Совет ИИ</b><span>Задайте вопрос — персонажи на разных моделях обсудят его, поспорят и подведут итог</span></span>
         <span class="hmc-go">Собрать совет</span></button>
@@ -209,15 +209,15 @@
 
   <section id="p-personas" class="wide">
     <h1>Персонажи</h1>
-    <p class="lead">Команда помощников: у каждого своё дело, характер, голос и облик. Лира — главная и умеет всё, Патрик помогает обдумать решения, остальные из «Готовых» сильнее в своём. Позовите любого по имени («Лира, …», «Патрик, …») или нажмите на карточку.</p>
+    <p class="lead">Команда помощников: у каждого своё дело, характер, голос и облик. Катя — главная и умеет всё, Катерина помогает обдумать решения, остальные из «Готовых» сильнее в своём. Позовите любого по имени («Катя, …», «Катерина, …») или нажмите на карточку.</p>
     <div class="pr-acts"><button class="btn primary" id="pr-new">+ Создать своего персонажа</button><button class="btn" id="pr-gal">Готовые персонажи ↓</button></div>
     <div class="grid" id="pgrid"></div>
     <h2 style="margin-top:28px">Готовые персонажи</h2>
-    <p class="hint" style="margin-bottom:14px">В команде с самого начала двое — Лира и Патрик. Остальных добавьте, если нужны: каждый со своим характером, знаниями и голосом. Зовите по имени — или Лира передаст вопрос сама. Убрать — «Изменить» → «Удалить». Своего — «Создать».</p>
+    <p class="hint" style="margin-bottom:14px">В команде с самого начала двое — Катя и Катерина. Остальных добавьте, если нужны: каждый со своим характером, знаниями и голосом. Зовите по имени — или Катя передаст вопрос сама. Убрать — «Изменить» → «Удалить». Своего — «Создать».</p>
     <div class="grid" id="ggrid"></div>
     <h2 style="margin-top:28px">Как работают вместе</h2>
     <div class="team-sw">
-      <div class="switch"><div>Главный сам передаёт вопрос специалисту<span>Лира сама передаёт вопрос тому, кто в команде сильнее: обсудить идею или решение — Патрику; добавленным из «Готовых» — их темы (код — Кодеру, «включи/открой» — Джарвису, «объясни» — Эве, рецепт — Гастону). Специалист отвечает своим голосом.</span></div><label class="tg"><input type="checkbox" data-k="team.route"><i></i></label></div>
+      <div class="switch"><div>Главный сам передаёт вопрос специалисту<span>Катя сама передаёт вопрос тому, кто в команде сильнее: обсудить идею или решение — Катерине; добавленным из «Готовых» — их темы (код — Кодеру, «включи/открой» — Джарвису, «объясни» — Эве, рецепт — Гастону). Специалист отвечает своим голосом.</span></div><label class="tg"><input type="checkbox" data-k="team.route"><i></i></label></div>
       <div class="switch"><div>После ответа — снова главный<span>Выключено — разговор продолжает тот, кому передали.</span></div><label class="tg"><input type="checkbox" data-k="team.back"><i></i></label></div>
       <div class="switch"><div>Сам замечает, что вы вернулись<span>Отошли от компьютера на 20 минут и дольше — по возвращении коротко скажет главное: что готово, что ждёт ответа, что скоро. Утром — сводка дня. Сказать нечего — промолчит; ночью, на созвоне и когда виджет спрятан — тоже.</span></div><label class="tg"><input type="checkbox" data-k="welcome.on"><i></i></label></div>
     </div>
@@ -281,7 +281,7 @@
 
   <section id="p-notes" class="wide">
     <!-- 1.1.89 (владелец 15.12: «никогда в заметки не захожу… всё в кучу»): три зоны, как в Obsidian — разделы, короткий
-         список, лист заметки; «Разобрать» — что Лира записала, но не поняла; Ctrl+K — открыть любую заметку -->
+         список, лист заметки; «Разобрать» — что Катя записала, но не поняла; Ctrl+K — открыть любую заметку -->
     <div class="nt-bar"><h1>Заметки</h1><label class="nt-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       <input id="nt-q" type="search" placeholder="Найти в заметках" autocomplete="off"><kbd class="nt-kbd" title="Открыть любую заметку по паре букв">Ctrl K</kbd></label>
       <span class="nt-vw nt-sort" id="nt-sort" role="group" aria-label="Порядок"><button type="button" data-s="new" title="Сначала новые — по дням">Новые</button><button type="button" data-s="az" title="По названию, от А до Я">А–Я</button><button type="button" data-s="color" title="По цвету — заметки одного цвета вместе">По цвету</button></span>
@@ -386,11 +386,11 @@
           <h3>Подключить бота</h3>
           <ol class="bp-steps">
             <li>Откройте в Telegram <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> и отправьте <code>/newbot</code></li>
-            <li>Придумайте имя и адрес бота — например, <i>Lira_shop_bot</i></li>
+            <li>Придумайте имя и адрес бота — например, <i>Katya_shop_bot</i></li>
             <li>Скопируйте токен, который пришлёт BotFather, и вставьте сюда</li>
           </ol>
           <div class="bp-tok"><input type="password" id="bp-token" autocomplete="off" spellcheck="false" placeholder="123456789:AAH…" aria-label="Токен бота"><button class="btn primary" id="bp-connect">Подключить</button></div>
-          <p class="co-tip">Нужен отдельный бот — не тот, через который вы сами пишете Лире.</p>
+          <p class="co-tip">Нужен отдельный бот — не тот, через который вы сами пишете Кате.</p>
         </div>
         <div class="co-card bp-bot" id="bp-bot" hidden>
           <div class="bp-bh"><div><b id="bp-name">@bot</b><small id="bp-state"></small></div><label class="tg" title="Бот отвечает"><input type="checkbox" id="bp-on"><i></i></label></div>
@@ -406,9 +406,9 @@
           <h3>О чём бот</h3>
           <textarea id="bp-brief" rows="4" maxlength="1500" placeholder="Например: ты консультант магазина «Чайный двор»: помогаешь выбрать чай, рассказываешь о доставке и скидках. Цены — только из базы знаний."></textarea>
           <label class="bp-lb" for="bp-welcome">Приветствие на /start <small>необязательно</small></label>
-          <input type="text" id="bp-welcome" maxlength="500" placeholder="Здравствуйте! Я — Лира, помогу выбрать чай.">
+          <input type="text" id="bp-welcome" maxlength="500" placeholder="Здравствуйте! Я — Катя, помогу выбрать чай.">
           <label class="bp-row"><span>Отвечать в группах<small>когда упомянут, ответят на его сообщение или позовут по имени</small></span><span class="tg"><input type="checkbox" id="bp-groups"><i></i></span></label>
-          <label class="bp-row" id="bp-byname-row"><span>Отзываться на имя<small id="bp-byname-sub">«Лира, подскажи…» — без @</small></span><span class="tg"><input type="checkbox" id="bp-byname"><i></i></span></label>
+          <label class="bp-row" id="bp-byname-row"><span>Отзываться на имя<small id="bp-byname-sub">«Катя, подскажи…» — без @</small></span><span class="tg"><input type="checkbox" id="bp-byname"><i></i></span></label>
           <div class="bp-priv" id="bp-priv" hidden role="status" aria-live="polite"></div>
           <div class="bp-lims"><label>Одному человеку в день<input type="number" id="bp-pu" min="1" max="5000"></label><label>Всем в день<input type="number" id="bp-pd" min="1" max="5000"></label></div>
           <label class="bp-row"><span>Приветствовать новичков в группах<small>одно сообщение на всех, кто пришёл за несколько секунд</small></span><span class="tg"><input type="checkbox" id="pp-greet"><i></i></span></label>
@@ -446,7 +446,7 @@
 
   <section id="p-art" class="wide">
     <h1>Рисунки</h1>
-    <p class="lead">Всё, что нарисовала Лира: картинки и переделанные фото — «Фото», открытки и анимации — «Художник». Нажмите —
+    <p class="lead">Всё, что нарисовала Катя: картинки и переделанные фото — «Фото», открытки и анимации — «Художник». Нажмите —
       откроется. Новая работа — просто скажите: «Нарисуй рыжую лису в снежном лесу».</p>
     <div class="actions" style="margin:0 0 16px"><button class="btn" id="art-folder">Открыть папку «Рисунки»</button><button class="btn ghost" id="art-reload">Обновить</button></div>
     <div class="art-grid" id="art-grid"></div>
@@ -456,7 +456,7 @@
       <div class="wt-eye" aria-hidden="true"><svg viewBox="0 0 120 72"><path class="wt-lid" d="M6 36S28 6 60 6s54 30 54 30-22 30-54 30S6 36 6 36z"/><circle class="wt-iris" cx="60" cy="36" r="20"/><circle class="wt-pupil" cx="60" cy="36" r="8"/><circle class="wt-glint" cx="66" cy="29" r="3.2"/></svg></div>
       <div>
         <h1>Дозор</h1>
-        <p class="lead">Лира присмотрит и скажет, когда готово. Занимайтесь своими делами — она поглядывает на экран, в папку или на
+        <p class="lead">Катя присмотрит и скажет, когда готово. Занимайтесь своими делами — она поглядывает на экран, в папку или на
           страницу и зовёт, как только дождалась: голосом здесь, уведомлением на телефоне и в Telegram.</p>
         <div class="wt-try" id="wt-try">
           <button type="button" data-k="screen" data-w="Claude закончил и написал ответ">«Скажи, когда Claude ответит»</button>
@@ -483,7 +483,7 @@
           <label class="wt-f">Ждать<select id="wt-hours"><option value="1">до часа</option><option value="3" selected>до 3 часов</option><option value="8">до 8 часов</option><option value="24">до суток</option></select></label>
         </div>
         <div class="actions" style="margin:0"><button class="btn primary" type="button" id="wt-go">Начать дозор</button><span class="res" id="wt-res"></span></div>
-        <p class="wt-safe" id="wt-safe">Снимки экрана никуда не сохраняются. Сначала Лира сравнивает экран сама, на этом компьютере, — модель
+        <p class="wt-safe" id="wt-safe">Снимки экрана никуда не сохраняются. Сначала Катя сравнивает экран сама, на этом компьютере, — модель
           спрашивает, только если на экране что-то изменилось.</p>
       </div>
       <div class="wt-card">
@@ -497,7 +497,7 @@
   <section id="p-pay" class="wide">
     <div class="py-title"><div><h1>Платежи</h1>
       <p class="lead">Обязательные оплаты с реквизитами, показаниями и квитанциями — и траты месяца, всё на одной странице.
-        Голосом: «Лира, оплатил газ 47,84, показания 28135», «купил продукты за 25», «сколько я потратил за неделю?»</p></div>
+        Голосом: «Катя, оплатил газ 47,84, показания 28135», «купил продукты за 25», «сколько я потратил за неделю?»</p></div>
       <div class="py-act"><button class="btn" id="py-imp">Перенести из органайзера</button><button class="btn primary" id="py-add">Новый платёж</button></div></div>
     <div class="py-tabs" id="py-tabs" role="tablist"><button role="tab" data-t="spend" class="on">Траты</button><button role="tab" data-t="month">Обязательные</button><button role="tab" data-t="year">Год</button><button role="tab" data-t="stats">Аналитика</button></div>
     <div id="py-body"></div>
@@ -505,7 +505,7 @@
   </section>
   <section id="p-ref" class="wide">
     <h1>Рефералы</h1>
-    <p class="lead">Друзья, которых вы позвали в Dewiar. Каждый засчитанный — звезда в вашем созвездии и талеры на счёт.
+    <p class="lead">Друзья, которых вы позвали в YaPro Katya_3 Осмысление. Каждый засчитанный — звезда в вашем созвездии и талеры на счёт.
       С приглашёнными можно переписываться и созваниваться — позовите их в «Близкие».</p>
     <div class="rf-box">
       <div class="rf-sky" id="rf-net"><div class="rf-wait">Загружаю созвездие…</div></div>
@@ -531,11 +531,11 @@
         «Позвать в Близкие» — друг увидит приглашение и примет его или откажется.</p>
     </div>
   </section>
-  <!-- «Нода Лиры» (0.87): компьютер сам отвечает на часть общих вопросов Сети Лиры своей моделью — studio/node.js, node.css,
-       ядро core/liranode.py (команды lnode_*), сайт server/dwrapp/liranet.php (kind=app, /net/away, /net/leave) -->
+  <!-- «Нода Кати» (0.87): компьютер сам отвечает на часть общих вопросов Сети Кати своей моделью — studio/node.js, node.css,
+       ядро core/katyanode.py (команды lnode_*), сайт server/dwrapp/katyanet.php (kind=app, /net/away, /net/leave) -->
   <section id="p-node">
-    <h1>Нода Лиры</h1>
-    <p class="lead">Пока компьютер вам не нужен, он помогает Лире отвечать другим людям — вашей моделью (Ollama, LM Studio, llama.cpp).
+    <h1>Нода Кати</h1>
+    <p class="lead">Пока компьютер вам не нужен, он помогает Кате отвечать другим людям — вашей моделью (Ollama, LM Studio, llama.cpp).
       Ноде приходят только общие вопросы вроде «почему небо голубое» — без имён и личного. За каждый принятый ответ — талеры на ваш ИИ-баланс.</p>
     <div class="dwc nd-hero" id="nd-hero" data-st="none">
       <svg class="nd-orbit" viewBox="0 0 220 220" aria-hidden="true">
@@ -572,12 +572,12 @@
             <button data-v="low" role="radio">Немного</button><button data-v="half" role="radio">Побольше</button><button data-v="all" role="radio">Сколько попросят</button></div>
           <em id="nd-share-t"></em></div>
         <div class="nd-field" id="nd-model-f" hidden><span>Модель</span><select id="nd-model"></select></div>
-        <p class="hint" style="margin:6px 0 0">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, когда видеокарта горячая или занята и пока вы говорите с Лирой.</p>
+        <p class="hint" style="margin:6px 0 0">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, когда видеокарта горячая или занята и пока вы говорите с Катей.</p>
       </div>
     </div>
     <div class="nd-gives">
-      <div><b>Сети</b><p>Люди получают ответ быстро, даже когда серверы Dewiar заняты: каждая нода берёт часть вопросов на себя. Чем больше нод — тем устойчивее Лира.</p></div>
-      <div><b>Вам</b><p>Талеры за принятые ответы — на ИИ-баланс: ими платятся модели Dewiar, задачи в облаке, голоса. Начисляются раз в сутки; в деньги не выводятся.</p></div>
+      <div><b>Сети</b><p>Люди получают ответ быстро, даже когда серверы YaPro Katya_3 Осмысление заняты: каждая нода берёт часть вопросов на себя. Чем больше нод — тем устойчивее Катя.</p></div>
+      <div><b>Вам</b><p>Талеры за принятые ответы — на ИИ-баланс: ими платятся модели YaPro Katya_3 Осмысление, задачи в облаке, голоса. Начисляются раз в сутки; в деньги не выводятся.</p></div>
       <div><b>От компьютера</b><p>Видеокарта от 16 ГБ (или Mac на Apple M от 24 ГБ), своя модель от 14 млрд, например qwen3:14b, и ответ на обычный вопрос быстрее 6 секунд. На меньших картах модели не справляются — такую ноду сеть не примет.</p></div>
     </div>
     <div class="nd-grid" id="nd-joined" hidden>
@@ -595,14 +595,14 @@
     <div class="nd-more">
       <details><summary>Как это защищено</summary><ul id="nd-safe">
         <li>Ноде уходит только текст общего вопроса — без истории разговора, памяти, имени, ключа и адреса спрашивающего. Частые имена и телефоны заменяются метками.</li>
-        <li>Личное — память, заметки, письма, деньги, здоровье, адреса, картинки, детский режим и «Для старших» — в сеть не уходит вовсе: только серверам Dewiar.</li>
-        <li>Правила сети подписаны ключом Dewiar<span id="nd-fp"></span>; программа проверяет подпись сама и без неё не работает.</li>
-        <li>Ответы нод проверяются: ссылки, номера карт и телефонов, просьбы о деньгах и коды не пропускаются; контрольные вопросы и выборочная проверка главной моделью. Плохой ответ человек не увидит — ответит сервер Dewiar, а доверие ноды упадёт.</li>
+        <li>Личное — память, заметки, письма, деньги, здоровье, адреса, картинки, детский режим и «Для старших» — в сеть не уходит вовсе: только серверам YaPro Katya_3 Осмысление.</li>
+        <li>Правила сети подписаны ключом YaPro Katya_3 Осмысление<span id="nd-fp"></span>; программа проверяет подпись сама и без неё не работает.</li>
+        <li>Ответы нод проверяются: ссылки, номера карт и телефонов, просьбы о деньгах и коды не пропускаются; контрольные вопросы и выборочная проверка главной моделью. Плохой ответ человек не увидит — ответит сервер YaPro Katya_3 Осмысление, а доверие ноды упадёт.</li>
         <li>Свои вопросы на свою ноду не попадают, а ноде идёт только часть того, что заплатил спрашивающий, — спрашивать самого себя с другого аккаунта невыгодно. Ушли и подключились заново — доверие то же.</li>
-        <li>Ничего не начнётся без вашей кнопки; «Выключить» — сразу, вопросы тут же отвечает сервер Dewiar.</li></ul></details>
+        <li>Ничего не начнётся без вашей кнопки; «Выключить» — сразу, вопросы тут же отвечает сервер YaPro Katya_3 Осмысление.</li></ul></details>
       <details id="nd-pay"><summary>Правила начисления</summary><div id="nd-pay-body" class="hint">Появятся, когда программа получит подписанные правила сети.</div></details>
       <details id="nd-srv"><summary>Сервер на Ubuntu с видеокартами — тоже нода</summary>
-        <p class="hint">Отдельной «версии для сервера» нет и не нужно: Dewiar на сервер не ставится. Команда отсюда сама поставит
+        <p class="hint">Отдельной «версии для сервера» нет и не нужно: YaPro Katya_3 Осмысление на сервер не ставится. Команда отсюда сама поставит
           на сервер всё нужное — драйвер NVIDIA, модель и службу ноды. Несколько видеокарт — каждая работает своей копией модели.</p>
         <ol class="nd-steps">
           <li><b>Получите команду</b>Здесь, на этом компьютере. Команда действует 2 часа.
@@ -610,19 +610,19 @@
             <div class="dw-path" id="nd-inv-cmd" hidden style="margin-top:8px;user-select:all;word-break:break-all"></div></li>
           <li><b>Вставьте её в терминал сервера и нажмите Enter</b>За самим сервером или по SSH: <code>ssh имя@адрес-сервера</code>.
             Спросит пароль — это пароль от сервера. В первый раз скачается около 26 ГБ: от получаса до часа.</li>
-          <li><b>Дождитесь «готово — узел подключён»</b>Сервер появится здесь со словами «ждёт допуска»: владелец Dewiar
+          <li><b>Дождитесь «готово — узел подключён»</b>Сервер появится здесь со словами «ждёт допуска»: владелец YaPro Katya_3 Осмысление
             проверяет новые ноды, обычно в течение дня. Дальше сервер работает сам, пока включён, — и после перезагрузки тоже.</li>
         </ol>
         <ul class="nd-srvs" id="nd-srv-list" hidden aria-label="Мои серверы-ноды"></ul>
         <p class="hint">Нужно: Ubuntu 22.04 или 24.04, видеокарта NVIDIA от 16 ГБ памяти (лучше 24 ГБ), 32 ГБ оперативной памяти,
           60 ГБ на диске, интернет от 50 Мбит/с. Белый IP и открытые порты не нужны. Проверить сервер:
-          <code>sudo dewiar-worker status</code>.</p></details>
+          <code>sudo katya3-worker status</code>.</p></details>
       <div class="actions" id="nd-leave-row" hidden style="margin:14px 0 0"><button class="btn small danger" id="nd-leave">Перестать быть нодой</button><span class="hint">ключ ноды сотрётся; накопленные талеры останутся</span></div>
     </div>
   </section>
   <section id="p-lessons" class="wide">
     <h1>Видеоуроки</h1>
-    <p class="lead">ИИ Академия Лиры: мультфильмы по минуте — по одной возможности на урок. Посмотрите и попробуйте сразу.</p>
+    <p class="lead">ИИ Академия Кати: мультфильмы по минуте — по одной возможности на урок. Посмотрите и попробуйте сразу.</p>
     <div class="ls-grid" id="ls-grid" aria-live="polite"></div>
     <dialog class="ls-dlg" id="ls-dlg" aria-labelledby="ls-dt"><div class="ls-dh"><b id="ls-dt"></b><button class="ls-x" type="button" id="ls-x" aria-label="Закрыть" title="Закрыть (Esc)">×</button></div>
       <div class="ls-vw"><video id="ls-v" controls playsinline preload="auto"></video>
@@ -633,14 +633,14 @@
   </section>
 
   <section id="p-course" class="wide">
-    <div class="cs-top"><div><h1>Неделя с Лирой</h1>
-      <p class="lead">Короткие уроки по пять минут. Лира сама предложит урок дня — или откройте его здесь. Шаги засчитываются сами, когда вы их делаете.</p></div>
+    <div class="cs-top"><div><h1>Неделя с Катей</h1>
+      <p class="lead">Короткие уроки по пять минут. Катя сама предложит урок дня — или откройте его здесь. Шаги засчитываются сами, когда вы их делаете.</p></div>
       <div class="cs-prog"><span id="cs-pt"></span><i role="img" id="cs-bar"><u id="cs-fill"></u></i></div></div>
     <div class="cs-courses" id="cs-courses" role="tablist" aria-label="Курсы"></div>
     <ol class="cs-days" id="cs-days" aria-label="Уроки курса"></ol>
     <div class="cs-grid"><article class="cs-lesson" id="cs-lesson" aria-live="polite"></article>
       <aside class="cs-side">
-        <div class="cs-card"><h3>Как идёт курс</h3><p>Раз в день, когда вы впервые садитесь за компьютер, Лира говорит: «Есть урок на пять минут — начнём?». Не хочется — «не сегодня», и она не настаивает.</p>
+        <div class="cs-card"><h3>Как идёт курс</h3><p>Раз в день, когда вы впервые садитесь за компьютер, Катя говорит: «Есть урок на пять минут — начнём?». Не хочется — «не сегодня», и она не настаивает.</p>
           <div class="switch slim"><div>Предлагать урок дня</div><label class="tg"><input type="checkbox" id="cs-offer"><i></i></label></div></div>
         <div class="cs-card"><h3>Пройдено</h3><ul class="cs-done" id="cs-done"></ul></div>
         <div class="cs-card cs-next"><h3>Другие курсы</h3><div id="cs-after"></div></div>
@@ -648,11 +648,11 @@
   </section>
   <section id="p-qa" class="wide">
     <h1>Вопрос — ответ</h1>
-    <p class="lead">Всё, что умеет Лира, — по разделам. Спросите своими словами или откройте плитку.</p>
+    <p class="lead">Всё, что умеет Катя, — по разделам. Спросите своими словами или откройте плитку.</p>
     <div class="qa-find">
       <label class="qa-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" id="qa-q" placeholder="Например: как связать телефон и компьютер" aria-label="Поиск по ответам" autocomplete="off"></label>
-      <button class="btn primary" id="qa-ask">Спросить Лиру</button>
+      <button class="btn primary" id="qa-ask">Спросить Катю</button>
     </div>
     <div class="qa-grid"><div id="qa-left"></div><article class="qa-art" id="qa-art" aria-live="polite"></article></div>
   </section>
@@ -682,7 +682,7 @@
           <div class="ch-expm" role="menu"><button type="button" role="menuitem" data-fmt="md"><b>Markdown, .md</b><small>с заголовками и выделением — для заметок и Obsidian</small></button>
             <button type="button" role="menuitem" data-fmt="txt"><b>Простой текст, .txt</b><small>откроется где угодно, хоть в Блокноте</small></button></div></details>
         <button class="btn small" type="button" id="ch-new" title="Начать с чистого листа — эта беседа останется в списке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>Новая беседа</button></div>
-      <div class="cl-empty" id="ch-empty"><b>Здесь будет ваша переписка</b><span>Скажите «Лира, …» или напишите ниже — разговор появится в ленте.</span></div>
+      <div class="cl-empty" id="ch-empty"><b>Здесь будет ваша переписка</b><span>Скажите «Катя, …» или напишите ниже — разговор появится в ленте.</span></div>
       <div class="cl-msgs" id="ch-msgs"></div>
       <div class="ch-ask" id="ch-ask" hidden></div>
       <div class="ch-ask ch-tq" id="ch-tq" hidden></div>
@@ -693,8 +693,8 @@
   </section>
   <section id="p-close" class="wide">
     <h1>Близкие</h1>
-    <p class="lead">Переписка между помощниками. Скажите «Лира, напиши маме, что я задержусь» — у мамы её помощница покажет
-      сообщение и прочитает вслух. Сообщения и файлы шифруются на устройствах: сервер Dewiar их прочитать не может.</p>
+    <p class="lead">Переписка между помощниками. Скажите «Катя, напиши маме, что я задержусь» — у мамы её помощница покажет
+      сообщение и прочитает вслух. Сообщения и файлы шифруются на устройствах: сервер YaPro Katya_3 Осмысление их прочитать не может.</p>
     <div class="cl-tabs" id="cl-tabs" role="tablist"><button data-t="chat" class="on" role="tab" aria-selected="true">Переписка</button><button data-t="near" role="tab" aria-selected="false">Рядом</button><button data-t="meet" role="tab" aria-selected="false">Встречи</button></div>
     <div class="cl-near" id="cl-near" hidden></div>
     <div class="cl-meet" id="cl-meet" hidden></div>
@@ -724,7 +724,7 @@
             <label class="f"><span>Имя</span><input type="text" id="cl-myname" placeholder="как вас называть" maxlength="40"></label>
             <label class="f"><span>О себе <i id="cl-about-n">0 / 160</i></span><textarea id="cl-about" maxlength="160" rows="2" placeholder="пара слов: чем живёте, что любите"></textarea></label>
             <div class="switch slim"><div>Показывать фото во «Встречах»<span>Люди рядом увидят его на вашей карточке. Выключено — фото видят только близкие.</span></div><label class="tg"><input type="checkbox" id="cl-face-meet"><i></i></label></div>
-            <p class="hint" style="margin:0">Фото хранится на dewiar.pro, как аватар в мессенджере, — его видят только ваши близкие (и люди рядом во «Встречах», если включено). Переписка по-прежнему шифруется на устройствах.</p>
+            <p class="hint" style="margin:0">Фото хранится на katya3.pro, как аватар в мессенджере, — его видят только ваши близкие (и люди рядом во «Встречах», если включено). Переписка по-прежнему шифруется на устройствах.</p>
             <div class="actions" style="margin:0"><button class="btn primary" id="cl-card-save" type="button">Сохранить</button><button class="btn" id="cl-card-x" type="button">Закрыть</button><span class="res" id="cl-card-res"></span></div>
           </div>
         </div>
@@ -732,11 +732,11 @@
           <div class="cl-qr" id="cl-qr"></div>
           <div class="cl-inv-t">
             <h3>Пригласить в «Близкие»</h3>
-            <p class="hint">Пусть близкий наведёт камеру телефона на код или откроет ссылку — и нажмёт «Открыть приглашение в Dewiar».
+            <p class="hint">Пусть близкий наведёт камеру телефона на код или откроет ссылку — и нажмёт «Открыть приглашение в YaPro Katya_3 Осмысление».
               Ссылка действует 7 дней, по ней может прийти несколько человек.</p>
             <div class="dw-path" id="cl-inv-link"></div>
             <div class="actions" style="margin:6px 0 0"><button class="btn primary" id="cl-inv-copy">Скопировать ссылку</button><button class="btn" id="cl-inv-new">Новая ссылка</button><span style="flex:1"></span><button class="btn" id="cl-inv-x">Закрыть</button></div>
-            <p class="hint" style="margin:8px 0 0">Печать Dewiar читают сам Dewiar и Google Lens. Камера не узнаёт? <a href="#" id="cl-inv-qr">Показать обычный QR</a></p>
+            <p class="hint" style="margin:8px 0 0">Печать YaPro Katya_3 Осмысление читают сам YaPro Katya_3 Осмысление и Google Lens. Камера не узнаёт? <a href="#" id="cl-inv-qr">Показать обычный QR</a></p>
           </div>
         </div>
         <div class="cl-gp" id="cl-gp" hidden></div>
@@ -801,7 +801,7 @@
     <div class="jpre" id="j-pre"></div>
     <h2>Будильник</h2>
     <div class="row">
-      <label class="f">Звонок<span style="display:flex;gap:8px"><select data-k="reminders.sound" id="r-sound"><option value="signature">Пульс — фирменный Dewiar</option><option value="noon">Полдень</option><option value="night">Ночной город</option><option value="wave">Волна</option><option value="sparks">Искры</option></select><button class="btn" id="r-listen">Послушать</button></span></label>
+      <label class="f">Звонок<span style="display:flex;gap:8px"><select data-k="reminders.sound" id="r-sound"><option value="signature">Пульс — фирменный YaPro Katya_3 Осмысление</option><option value="noon">Полдень</option><option value="night">Ночной город</option><option value="wave">Волна</option><option value="sparks">Искры</option></select><button class="btn" id="r-listen">Послушать</button></span></label>
       <label class="f">Звенит, пока не ответите<select data-k="reminders.ring_minutes"><option value="1">1 минуту</option><option value="2">2 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select></label>
     </div>
     <div class="switch"><div>Окно по центру экрана<span>Большая карточка поверх всех окон с кнопками «Готово» и «Отложить». Выключено — только звонок, голос и уведомление.</span></div><label class="tg"><input type="checkbox" data-k="reminders.window"><i></i></label></div>
@@ -822,7 +822,7 @@
       <div class="pr-how"><p>Перед встречей положите в окно суфлёра прайс, договор или план и напишите цель — он заранее соберёт
         шпаргалку вероятных вопросов. После встречи — итог: о чём договорились и кто что делает, файлом в папку «Встречи».</p>
         <div class="actions" style="margin:12px 0 0"><button class="btn primary" id="pr-open">Открыть суфлёр</button></div>
-        <p class="hint" style="margin-top:10px">Ещё: «Лира, включи суфлёр». Во время созвона виджет предложит его сам.</p></div>
+        <p class="hint" style="margin-top:10px">Ещё: «Катя, включи суфлёр». Во время созвона виджет предложит его сам.</p></div>
     </div>
     <h3 style="font-size:15px;margin:20px 0 8px">Прошлые встречи</h3>
     <div id="pr-list" class="pr-list"></div>
@@ -1006,7 +1006,7 @@
       </div>
     </div>
   </section>
-  <!-- «Радар» (12.11): Лира-аналитик ниши — studio/insight.js, insight.css; ядро core/insight.py, engine_insight.py
+  <!-- «Радар» (12.11): Катя-аналитик ниши — studio/insight.js, insight.css; ядро core/insight.py, engine_insight.py
        (команды insight_*), docs/RADAR.md. Всё содержимое рисует код; здесь — каркас комнаты, вкладки и строка вопроса. -->
   <section id="p-insight" class="wide">
     <div class="rd-room" id="rd-room">
@@ -1108,11 +1108,11 @@
   <section id="p-sites" class="wide">
     <!-- «Сайты» (03.11): список и шаблоны, редактор с живым предпросмотром, аналитика, заявки, продвижение (studio/sites.js) -->
     <div class="st-view" id="st-list">
-      <div class="st-top"><div><h1>Сайты</h1><p class="lead">Лира делает сайт по вашему описанию и переделывает его одной фразой — от текста до дизайна.
-        Публикация — на ваше имя.dewiar.pro, заявки с сайта приходят в «Клиенты».</p></div></div>
+      <div class="st-top"><div><h1>Сайты</h1><p class="lead">Катя делает сайт по вашему описанию и переделывает его одной фразой — от текста до дизайна.
+        Публикация — на ваше имя.katya3.pro, заявки с сайта приходят в «Клиенты».</p></div></div>
       <div class="st-chat" id="st-chat" hidden></div>
       <form class="st-ask" id="st-ask" autocomplete="off">
-        <label for="st-desc">Расскажите о своём деле — Лира сделает сайт</label>
+        <label for="st-desc">Расскажите о своём деле — Катя сделает сайт</label>
         <div class="st-askrow"><textarea id="st-desc" rows="2" maxlength="3000" placeholder="Кофейня «Зерно» на Садовой, 5. Кофе, завтраки и своя выпечка, работаем с 8 до 22, капучино 250 ₽"></textarea>
           <button class="btn primary" type="submit" id="st-make">Сделать сайт</button></div>
         <div class="st-refrow"><label for="st-ref">Сайт-образец <small>необязательно — возьму разделы и стиль, тексты и бренды будут ваши</small></label>
@@ -1120,7 +1120,7 @@
         <div class="st-eg" id="st-eg"></div>
       </form>
       <div class="st-mine" id="st-mine"></div>
-      <div class="st-h2"><h2>Или начните с шаблона</h2><span id="st-tpln">Готовые сайты — у каждого свой характер. Тексты Лира заменит вашими.</span></div>
+      <div class="st-h2"><h2>Или начните с шаблона</h2><span id="st-tpln">Готовые сайты — у каждого свой характер. Тексты Катя заменит вашими.</span></div>
       <div class="st-tpls" id="st-tpls"></div>
     </div>
     <div class="st-view" id="st-ed" hidden>
@@ -1156,7 +1156,7 @@
               <select id="st-page" aria-label="Страница" hidden></select><span class="st-sp"></span><span class="st-hint" id="st-hint">Нажмите на раздел в предпросмотре — откроется его настройка</span><button type="button" class="st-chatc" id="st-chatc" hidden></button></div>
             <div class="st-frame" id="st-frame"><div class="st-fwrap" id="st-fwrap"><iframe id="st-if" title="Предпросмотр сайта" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
             <form class="st-say" id="st-say" autocomplete="off"><span class="st-sayic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c.9 5 4 8.1 9 9-5 .9-8.1 4-9 9-.9-5-4-8.1-9-9 5-.9 8.1-4 9-9z"/></svg></span>
-              <input id="st-sayt" maxlength="600" placeholder="Сказать Лире: «сделай шапку тёмной», «добавь цены: стрижка 1500», «другой дизайн целиком»" aria-label="Что поменять на сайте">
+              <input id="st-sayt" maxlength="600" placeholder="Сказать Кате: «сделай шапку тёмной», «добавь цены: стрижка 1500», «другой дизайн целиком»" aria-label="Что поменять на сайте">
               <button class="btn primary" type="submit" id="st-sayb">Изменить</button></form>
           </div>
         </div>
@@ -1174,7 +1174,7 @@
 
   <section id="p-sitechat" class="wide">
     <div class="sc-top"><div><h1>Консультант по ссылке</h1><p class="lead">Ваш персонаж отвечает людям по ссылке — в соцсетях, мессенджере, на визитке по QR-коду — и на вашем сайте.
-      Отвечает сервер Dewiar, даже когда компьютер выключен; расход — с вашего счёта. Оставили контакт — заявка придёт сюда.</p></div></div>
+      Отвечает сервер YaPro Katya_3 Осмысление, даже когда компьютер выключен; расход — с вашего счёта. Оставили контакт — заявка придёт сюда.</p></div></div>
     <div class="sc-sites" id="sc-sites" hidden><span class="sc-sites-l" data-i18n="sc.sites">Для сайта</span><div class="sc-chips" id="sc-chips" role="tablist" aria-label="Для какого сайта" data-i18n-aria-label="sc.sites.aria"></div><small id="sc-site-hint"></small></div>
     <div class="sc-main">
       <form class="sc-form" id="sc-form" autocomplete="off">
@@ -1195,8 +1195,8 @@
             <input type="text" id="sc-site-url" placeholder="ваш сайт, например elektro-plus.ru" autocomplete="off" spellcheck="false" aria-label="Адрес сайта компании">
             <button class="btn small" type="button" id="sc-site-go">Взять с сайта</button>
           </div>
-          <p class="sc-hint" id="sc-site-res">Лира прочитает главную и страницы с ценами, услугами и контактами и добавит текст в знания — проверьте и поправьте его.</p>
-          <label class="sc-tgl"><span><b>Добавить документы из папок персонажа</b><small id="sc-foldtip">текст файлов уйдёт на сервер Dewiar вместе со знаниями</small></span><span class="tg"><input type="checkbox" id="sc-fold"><i></i></span></label>
+          <p class="sc-hint" id="sc-site-res">Катя прочитает главную и страницы с ценами, услугами и контактами и добавит текст в знания — проверьте и поправьте его.</p>
+          <label class="sc-tgl"><span><b>Добавить документы из папок персонажа</b><small id="sc-foldtip">текст файлов уйдёт на сервер YaPro Katya_3 Осмысление вместе со знаниями</small></span><span class="tg"><input type="checkbox" id="sc-fold"><i></i></span></label>
           <p class="sc-fit" id="sc-foldfit" role="status" hidden></p>
           <div class="sc-lims"><label class="f">Одному посетителю в день<input type="number" id="sc-pi" min="1" max="500"></label><label class="f">Всем в день<input type="number" id="sc-pd" min="1" max="5000"></label></div>
         </div>
@@ -1257,11 +1257,11 @@
     <div id="tm-setup" class="tm-setup" hidden>
       <div class="tm-scard">
         <h2>Как сотрудники получат поручения</h2>
-        <p>В приложении Dewiar на своём телефоне — или от бота вашей компании в Telegram или MAX. Можно включить все способы: каждый сотрудник выберет свой.</p>
-        <div class="stabs tm-chs" id="tm-chs" role="tablist"><button data-ch="app" class="on" role="tab">Приложение Dewiar</button><button data-ch="tg" role="tab">Telegram</button><button data-ch="max" role="tab">MAX</button></div>
+        <p>В приложении YaPro Katya_3 Осмысление на своём телефоне — или от бота вашей компании в Telegram или MAX. Можно включить все способы: каждый сотрудник выберет свой.</p>
+        <div class="stabs tm-chs" id="tm-chs" role="tablist"><button data-ch="app" class="on" role="tab">Приложение YaPro Katya_3 Осмысление</button><button data-ch="tg" role="tab">Telegram</button><button data-ch="max" role="tab">MAX</button></div>
         <ol class="tm-steps" id="tm-steps-app">
-          <li><b>Включите способ</b> — бот не нужен, нужен только вход в Dewiar на этом компьютере.</li>
-          <li><b>Добавьте сотрудника</b> и покажите ему печать Dewiar: он наведёт камеру телефона — или откроет ссылку.</li>
+          <li><b>Включите способ</b> — бот не нужен, нужен только вход в YaPro Katya_3 Осмысление на этом компьютере.</li>
+          <li><b>Добавьте сотрудника</b> и покажите ему печать YaPro Katya_3 Осмысление: он наведёт камеру телефона — или откроет ссылку.</li>
           <li><b>Поручения придут в раздел «Работа»</b> — отдельно от его личного. Уйдёт с работы — уйдёт и всё рабочее, личное останется с ним.</li>
         </ol>
         <ol class="tm-steps" id="tm-steps-tg" hidden>
@@ -1276,8 +1276,8 @@
         </ol>
         <div class="tm-conn" id="tm-conn-app"><button class="btn primary" id="tm-app-on" type="button">Включить</button></div>
         <div class="tm-conn" id="tm-conn-bot" hidden><input type="password" id="tm-token" placeholder="Токен бота компании" aria-label="Токен бота компании" autocomplete="off"><button class="btn primary" id="tm-connect">Подключить</button></div>
-        <small class="tm-note" id="tm-note-app">Поручения, ответы и фото шифруются на устройствах — сайт Dewiar их не видит. Приходят, пока Dewiar запущен на этом компьютере; что отправлено без него, дождётся.</small>
-        <small class="tm-note" id="tm-note-bot" hidden>Нужен отдельный бот — не тот, через который вы сами пишете Лире. Можно подключить оба мессенджера: каждый сотрудник выберет свой. Поручения ходят, пока Dewiar запущен на этом компьютере; что пришло без него, мессенджер хранит сутки.</small>
+        <small class="tm-note" id="tm-note-app">Поручения, ответы и фото шифруются на устройствах — сайт YaPro Katya_3 Осмысление их не видит. Приходят, пока YaPro Katya_3 Осмысление запущен на этом компьютере; что отправлено без него, дождётся.</small>
+        <small class="tm-note" id="tm-note-bot" hidden>Нужен отдельный бот — не тот, через который вы сами пишете Кате. Можно подключить оба мессенджера: каждый сотрудник выберет свой. Поручения ходят, пока YaPro Katya_3 Осмысление запущен на этом компьютере; что пришло без него, мессенджер хранит сутки.</small>
       </div>
     </div>
     <div id="tm-boardwrap" hidden>
@@ -1303,7 +1303,7 @@
           <label>Чем занимается<input type="text" id="tm-prole" maxlength="60" placeholder="бухгалтерия"></label>
           <label>Почта — если будете писать рассылки<input type="email" id="tm-pmail" maxlength="120" placeholder="необязательно" autocomplete="off"></label>
           <button class="btn primary" type="submit" id="tm-padd">Добавить и получить ссылку</button>
-          <small class="tm-note">Ссылку отправьте сотруднику сами — в Telegram, почтой или в чате, или покажите печать Dewiar. Ссылка одноразовая, работает 14 дней.</small>
+          <small class="tm-note">Ссылку отправьте сотруднику сами — в Telegram, почтой или в чате, или покажите печать YaPro Katya_3 Осмысление. Ссылка одноразовая, работает 14 дней.</small>
         </form>
       </div>
     </div>
@@ -1312,15 +1312,15 @@
         <div class="tm-scard">
           <h3>Как это работает</h3>
           <ol class="tm-steps">
-            <li><b>Поручите</b> — голосом («Лира, поручи Анне обновить прайс до пятницы») или кнопкой «Поручить».</li>
+            <li><b>Поручите</b> — голосом («Катя, поручи Анне обновить прайс до пятницы») или кнопкой «Поручить».</li>
             <li><b>Сотрудник нажимает «Беру»</b> — поручение переходит «В работу».</li>
             <li><b>«Сделано»</b> — пара слов и фото, если нужно подтверждение. Вы услышите и увидите это здесь и в календаре.</li>
             <li><b>«Перенести…»</b> — новый срок и причина одной фразой: «на понедельник, клиент заболел».</li>
             <li><b>Вы принимаете</b> работу или возвращаете с замечанием.</li>
           </ol>
-          <p class="tm-note">В приложении Dewiar рабочее живёт отдельно: раздел «Работа» на телефоне сотрудника. Сменил телефон — «Новый код» на его карточке; уволился — «Убрать», и рабочее у него исчезнет.</p>
+          <p class="tm-note">В приложении YaPro Katya_3 Осмысление рабочее живёт отдельно: раздел «Работа» на телефоне сотрудника. Сменил телефон — «Новый код» на его карточке; уволился — «Убрать», и рабочее у него исчезнет.</p>
           <p class="tm-note">Повторяющееся — сроком словами: «каждый понедельник к 18», «по будням к 10». Поручение уйдёт само утром в день срока.</p>
-          <p class="tm-note">За час до срока Лира сама напомнит сотруднику. Спросите Лиру: «что с поручениями?» — она расскажет, кто что сделал.</p>
+          <p class="tm-note">За час до срока Катя сама напомнит сотруднику. Спросите Катю: «что с поручениями?» — она расскажет, кто что сделал.</p>
         </div>
         <div class="tm-scard">
           <h3>Настройки</h3>
@@ -1332,24 +1332,24 @@
         </div>
       </div>
     </div>
-    <dialog class="nwdlg tm-sealdlg" id="tm-sealdlg" aria-label="Печать Dewiar для сотрудника"><h3>Сотрудник</h3><div class="tm-sealbox"></div><p class="tm-sealnote"></p><div class="tm-sealacts"><button class="btn primary" type="button" data-copy>Скопировать ссылку</button><button class="btn" type="button" data-qr>Показать обычный QR</button><button class="btn" type="button" data-x>Готово</button></div></dialog>
+    <dialog class="nwdlg tm-sealdlg" id="tm-sealdlg" aria-label="Печать YaPro Katya_3 Осмысление для сотрудника"><h3>Сотрудник</h3><div class="tm-sealbox"></div><p class="tm-sealnote"></p><div class="tm-sealacts"><button class="btn primary" type="button" data-copy>Скопировать ссылку</button><button class="btn" type="button" data-qr>Показать обычный QR</button><button class="btn" type="button" data-x>Готово</button></div></dialog>
     <dialog class="nwdlg tm-photo" id="tm-photo"><img alt="Фото от сотрудника"><button class="btn" type="button" id="tm-photo-x">Закрыть</button></dialog>
   </section>
   <section id="p-senior" class="wide">
     <h1>Для старших</h1>
-    <p class="lead">Лира для мамы, папы, бабушки или дедушки: крупно и просто, всё голосом. Напомнит про лекарства и спросит
+    <p class="lead">Катя для мамы, папы, бабушки или дедушки: крупно и просто, всё голосом. Напомнит про лекарства и спросит
       «выпили?», позвонит близким одним словом, остановит мошенников — а вам вечером напишет, что всё хорошо.</p>
     <div class="sr-bar" id="sr-bar"></div>
     <div class="kd-grid sr-grid">
       <div class="kd-col">
-        <div class="kd-card"><h3>Кто будет говорить с Лирой</h3>
+        <div class="kd-card"><h3>Кто будет говорить с Катей</h3>
           <label class="sr-f">Как обращаться<input type="text" id="sr-name" maxlength="60" placeholder="Галина Петровна"></label>
           <div class="sr-seg" role="radiogroup" aria-label="Она или он"><button type="button" data-g="f" role="radio">Она</button><button type="button" data-g="m" role="radio">Он</button></div>
-          <small class="kd-note">Так Лира будет обращаться и так напишет вам: «Галина Петровна сегодня говорила со мной».</small></div>
+          <small class="kd-note">Так Катя будет обращаться и так напишет вам: «Галина Петровна сегодня говорила со мной».</small></div>
         <div class="kd-card"><h3>Что меняется</h3>
           <ul class="sr-yes">
             <li>Крупнее текст и кнопки, голос чуть медленнее</li>
-            <li>Лира говорит просто и терпеливо, переспрашивает перед делом</li>
+            <li>Катя говорит просто и терпеливо, переспрашивает перед делом</li>
             <li>На «Главной» — только нужное: близкие, дела, заметки, музыка</li>
             <li>Работа, клиенты и поручения убраны</li>
             <li>Вернуть, как было, — одной кнопкой</li>
@@ -1363,16 +1363,16 @@
             <label class="sr-f">Во сколько<input type="text" id="sr-mtimes" placeholder="09:00, 21:00"></label>
             <button class="btn primary" type="button" id="sr-madd">Добавить</button>
           </div>
-          <small class="kd-note">Каждый день в это время — звонок и вопрос «выпили?». Не ответили — Лира спросит ещё раз через
+          <small class="kd-note">Каждый день в это время — звонок и вопрос «выпили?». Не ответили — Катя спросит ещё раз через
             15 минут; снова тишина — напишет вам.</small></div>
         <div class="kd-card"><h3>Сегодня</h3><div class="sr-today" id="sr-today"></div></div>
       </div>
       <div class="kd-col">
         <div class="kd-card"><h3>Кто присматривает</h3>
           <div class="sr-who" id="sr-who"></div>
-          <div class="switch slim"><div>Вечером — «всё хорошо»<span>Как прошёл день: говорила ли с Лирой, что с лекарствами</span></div><input type="time" id="sr-eve"></div>
+          <div class="switch slim"><div>Вечером — «всё хорошо»<span>Как прошёл день: говорила ли с Катей, что с лекарствами</span></div><input type="time" id="sr-eve"></div>
           <div class="switch slim"><div>Днём — если ни слова<span>К полудню ни разговора, ни ответа про лекарства — «может, позвоните?»</span></div><label class="tg"><input type="checkbox" id="sr-noon"><i></i></label></div>
-          <div class="switch slim"><div>Защита от мошенников<span>«Звонили из банка, просят код» — Лира скажет «стоп» и сразу напишет вам</span></div><label class="tg"><input type="checkbox" id="sr-scam"><i></i></label></div>
+          <div class="switch slim"><div>Защита от мошенников<span>«Звонили из банка, просят код» — Катя скажет «стоп» и сразу напишет вам</span></div><label class="tg"><input type="checkbox" id="sr-scam"><i></i></label></div>
           <div class="actions" style="margin:0"><button class="btn" type="button" id="sr-test">Проверить — написать пробное</button><span class="res" id="sr-tres"></span></div></div>
       </div>
     </div>
@@ -1380,7 +1380,7 @@
 
   <section id="p-kids" class="wide">
     <h1>Для ребёнка</h1>
-    <p class="lead">Это режим Лиры на этом компьютере — для компьютера, за которым сидит ребёнок. Пока режим выключен, ничего не
+    <p class="lead">Это режим Кати на этом компьютере — для компьютера, за которым сидит ребёнок. Пока режим выключен, ничего не
       меняется, что бы вы здесь ни заполнили. Включили — с ребёнком говорит Совёнок Уго: только безопасные темы, время за день
       и короткий отчёт вам, а всё взрослое (дела, деньги, работа, компьютер) прячется. Выключить — только с вашим PIN.</p>
     <div class="kd-bar" id="kd-bar"></div>
@@ -1402,7 +1402,7 @@
           <small class="kd-note">Уроки — с подсказками, а не готовым ответом: «давай подумаем вместе».</small></div>
         <div class="kd-card"><h3>Что нельзя</h3>
           <ul class="kd-no">
-            <li>Управлять компьютером: файлы, программы, команды, выход из Dewiar</li>
+            <li>Управлять компьютером: файлы, программы, команды, выход из YaPro Katya_3 Осмысление</li>
             <li>Покупки, платежи, деньги и сейф паролей</li>
             <li>Звонки и сообщения — только «Близким» из вашего списка</li>
             <li>YouTube, сайты и поиск в интернете</li>
@@ -1495,14 +1495,14 @@
     <div class="row" style="margin-bottom:6px"><label class="f">Как вас зовут<input type="text" placeholder="необязательно" data-k="user_name"></label></div>
     <!-- следы экзамена способностей (core/examtrace.py): похожее на его проверочные фразы — человек отмечает и убирает сам -->
     <div id="me-exam" class="xtrace" hidden>
-      <b>Похоже, сюда попали записи экзамена Dewiar</b>
+      <b>Похоже, сюда попали записи экзамена YaPro Katya_3 Осмысление</b>
       <p>Это проверочные фразы экзамена способностей — писали их не вы. Отметьте, что убрать; остальное останется как есть.</p>
       <div id="me-exam-list"></div>
       <div class="actions" style="margin:12px 0 0"><button class="btn primary" id="me-exam-go">Убрать отмеченное</button><button class="btn" id="me-exam-keep">Оставить</button></div>
     </div>
     <div class="care-box" id="care-box">
-      <div class="care-h"><div><h2>Лира спросит потом</h2>
-        <p class="hint">Вы говорили о важном впереди — врач, экзамен, поездка, приезд близких. Когда это пройдёт, Лира один раз тепло
+      <div class="care-h"><div><h2>Катя спросит потом</h2>
+        <p class="hint">Вы говорили о важном впереди — врач, экзамен, поездка, приезд близких. Когда это пройдёт, Катя один раз тепло
           спросит, как всё прошло. Ничего не уходит в интернет; лишнее — уберите.</p></div>
         <label class="tg" title="Заботливая память"><input type="checkbox" id="care-on" aria-label="Заботливая память"><i></i></label></div>
       <ul class="care-list" id="care-list"></ul>
@@ -1522,23 +1522,23 @@
     </div>
 
     <h2>Мои документы</h2>
-    <p class="hint">Файлы и папки, по которым Лира ищет и отвечает, — в своём разделе: <button class="linkbtn" type="button" data-goto="docs">«Мои файлы»</button>.</p>
+    <p class="hint">Файлы и папки, по которым Катя ищет и отвечает, — в своём разделе: <button class="linkbtn" type="button" data-goto="docs">«Мои файлы»</button>.</p>
   </section>
 
   <section id="p-docs" class="wide">
     <div class="dc-hero">
       <div class="dc-say">
         <h1>Мои файлы</h1>
-        <p class="dc-big">Спросите свои файлы — Лира прочитает и ответит</p>
-        <p class="lead">Договоры, инструкции, конспекты, книги. Спросите голосом или текстом — Лира найдёт нужное место, ответит своими
+        <p class="dc-big">Спросите свои файлы — Катя прочитает и ответит</p>
+        <p class="lead">Договоры, инструкции, конспекты, книги. Спросите голосом или текстом — Катя найдёт нужное место, ответит своими
           словами и покажет, из какого файла это взято.</p>
         <div class="dc-acts">
           <label class="btn primary" tabindex="0">Добавить файлы…<input type="file" id="kn-file" multiple accept=".pdf,.docx,.doc,.odt,.xlsx,.xlsm,.ods,.pptx,.txt,.md,.html,.htm,.csv,.epub,.fb2,.rtf" hidden></label>
           <button class="btn" id="kn-fadd" type="button">Подключить папку…</button>
         </div>
         <p class="dc-stat" id="dc-stat"></p>
-        <p class="dc-safe"><b>«Добавить файлы»</b> — Лира берёт к себе копию только выбранных файлов: доступ к вашим папкам ей не нужен.
-          <b>«Подключить папку»</b> — Лира читает папку на месте и сама замечает новые файлы. Поиск идёт на этом компьютере, без
+        <p class="dc-safe"><b>«Добавить файлы»</b> — Катя берёт к себе копию только выбранных файлов: доступ к вашим папкам ей не нужен.
+          <b>«Подключить папку»</b> — Катя читает папку на месте и сама замечает новые файлы. Поиск идёт на этом компьютере, без
           интернета; для ответа модель получает только найденные отрывки.</p>
       </div>
       <figure class="dc-demo" aria-label="Пример: вопрос, ответ и файл, из которого он взят">
@@ -1549,12 +1549,12 @@
       </figure>
     </div>
 
-    <!-- «Облако Лиры» (1.0.23, владелец 17.11: «сетевая флешка… красиво, стильно, привлекательно»): ui/studio/drive.js -->
+    <!-- «Облако Кати» (1.0.23, владелец 17.11: «сетевая флешка… красиво, стильно, привлекательно»): ui/studio/drive.js -->
     <div class="ld" id="ld" role="region" aria-labelledby="ld-h">
       <div class="ld-top">
         <div class="ld-id">
           <span class="ld-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="ld-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset=".55" stop-color="#8b8cf7"/><stop offset="1" stop-color="#c58cf7"/></linearGradient></defs><path d="M14.5 37h20a8.5 8.5 0 0 0 1.3-16.9A11.5 11.5 0 0 0 13.6 18 9.5 9.5 0 0 0 14.5 37z" fill="url(#ld-g)"/><path d="M24 31v-9m-4 3.6 4-4 4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h2 id="ld-h">Облако Лиры</h2><p id="ld-sub">Ваши файлы — на всех ваших устройствах. Лира знает, что в них, и ответит.</p></div>
+          <div><h2 id="ld-h">Облако Кати</h2><p id="ld-sub">Ваши файлы — на всех ваших устройствах. Катя знает, что в них, и ответит.</p></div>
         </div>
         <div class="ld-meter" id="ld-meter" role="img" aria-label="Занято в облаке">
           <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ld-mt" cx="22" cy="22" r="18"/><circle class="ld-mf" id="ld-ring" cx="22" cy="22" r="18"/></svg>
@@ -1602,11 +1602,11 @@
       </figure>
       <ul class="wr-facts" id="wr-facts"></ul>
       <p class="wr-empty" id="wr-empty" hidden>Пишете книгу, диплом или статьи? Добавьте папку со своими текстами (.md, .txt, .docx, .odt) —
-        Лира будет считать, сколько вы написали за день, и подбодрит. Спросите: «Сколько я написал сегодня?»</p>
+        Катя будет считать, сколько вы написали за день, и подбодрит. Спросите: «Сколько я написал сегодня?»</p>
     </div>
 
     <details class="mf-check"><summary>Проверить поиск</summary>
-    <p class="hint" style="margin-bottom:10px">Покажет отрывки, которые Лира возьмёт к такому вопросу.</p>
+    <p class="hint" style="margin-bottom:10px">Покажет отрывки, которые Катя возьмёт к такому вопросу.</p>
     <div class="actions" style="margin:0">
       <input type="text" id="kn-q" placeholder="например, «отпуск»" style="flex:1;min-width:220px">
       <button class="btn" id="kn-go" type="button">Найти</button>
@@ -1617,8 +1617,8 @@
 
   <section id="p-devices" class="wide">
     <div class="dv-top">
-      <div><h1>Устройства</h1><p class="lead">Одна Лира на всех ваших компьютерах и телефонах: память, заметки, дела, напоминания, платежи и свои персонажи — общие.
-        Устройства связываются через dewiar.pro кодом на экране, без ключей и паролей. Дома телефон может обмениваться с компьютером ещё и напрямую по Wi-Fi — Лира та же, путь короче.</p></div>
+      <div><h1>Устройства</h1><p class="lead">Одна Катя на всех ваших компьютерах и телефонах: память, заметки, дела, напоминания, платежи и свои персонажи — общие.
+        Устройства связываются через katya3.pro кодом на экране, без ключей и паролей. Дома телефон может обмениваться с компьютером ещё и напрямую по Wi-Fi — Катя та же, путь короче.</p></div>
     </div>
     <div class="dv-near" id="dv-near" hidden></div>
     <div class="dv-hero">
@@ -1635,18 +1635,18 @@
     <div class="dv-ways" id="dv-ways">
       <div class="dv-ways-h"><h2>Как связать устройства</h2>
         <div class="dv-seg" role="tablist" aria-label="Способ синхронизации">
-          <button role="tab" type="button" data-way="cloud" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7.5 18.5z"/></svg><span><b>Через dewiar.pro</b><small>везде, где есть интернет</small></span></button>
+          <button role="tab" type="button" data-way="cloud" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7.5 18.5z"/></svg><span><b>Через katya3.pro</b><small>везде, где есть интернет</small></span></button>
           <button role="tab" type="button" data-way="home" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.6a4 4 0 0 1 5.6 0M10.8 16.6a1.6 1.6 0 0 1 2.4 0"/></svg><span><b>Дома по Wi-Fi</b><small>ещё и напрямую, без интернета</small></span></button>
         </div></div>
-      <p class="dv-way-note" data-for="cloud">Телефоны и компьютеры связываются через ваш вход в Dewiar — синхронизация идёт в дороге, на работе и дома.
+      <p class="dv-way-note" data-for="cloud">Телефоны и компьютеры связываются через ваш вход в YaPro Katya_3 Осмысление — синхронизация идёт в дороге, на работе и дома.
         Включите «Шифровать на устройстве» — и сайт видит только шифротекст.</p>
       <p class="dv-way-note" data-for="home" hidden>Телефон связывается прямо с этим компьютером, когда вы дома в одной сети. В интернет ничего не уходит,
-        обмен зашифрован ключом из кода. Если у компьютера есть и dewiar.pro — он передаст правки телефона остальным вашим устройствам.</p>
+        обмен зашифрован ключом из кода. Если у компьютера есть и katya3.pro — он передаст правки телефона остальным вашим устройствам.</p>
       <div class="dv-way" data-for="cloud">
         <div class="dv-pair">
       <div class="dv-card" id="dv-give">
         <h2>Подключить ещё устройство</h2>
-        <p class="hint" id="dv-give-hint">Покажите код другому компьютеру или телефону — он станет той же Лирой.</p>
+        <p class="hint" id="dv-give-hint">Покажите код другому компьютеру или телефону — он станет той же Катей.</p>
         <div class="dv-code" id="dv-code" hidden>
           <div class="dv-qr" id="dv-qr"></div>
           <div><b class="dv-digits" id="dv-digits">— — —</b><p class="hint" id="dv-left">Действует 10 минут.</p>
@@ -1657,7 +1657,7 @@
       </div>
       <div class="dv-card" id="dv-take">
         <h2>Ввести код</h2>
-        <p class="hint">Dewiar уже работает на другом устройстве? Там: «Устройства» → «Подключить ещё устройство», а сюда — 6 цифр.
+        <p class="hint">YaPro Katya_3 Осмысление уже работает на другом устройстве? Там: «Устройства» → «Подключить ещё устройство», а сюда — 6 цифр.
           Своя модель здесь останется главной.</p>
         <div class="dv-in"><input type="text" id="dv-codein" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456" aria-label="Код из 6 цифр"><button class="btn primary" id="dv-take-go" type="button">Подключить</button></div>
         <p class="res" id="dv-take-res"></p>
@@ -1676,12 +1676,12 @@
       <div class="dv-code" id="dv-home-code" hidden>
         <div class="dv-qr" id="dv-home-qr"></div>
         <div><b class="dv-home-t">Наведите на код камеру телефона</b>
-          <p class="hint">В приложении Dewiar: «Настройки» → «Устройства» → «Сканировать код компьютера». Телефон должен быть в том же Wi-Fi.</p>
+          <p class="hint">В приложении YaPro Katya_3 Осмысление: «Настройки» → «Устройства» → «Сканировать код компьютера». Телефон должен быть в том же Wi-Fi.</p>
           <p class="hint" id="dv-home-left"></p></div>
       </div>
       <div class="dv-acts"><button class="btn primary" id="dv-home-go" type="button">Показать код для телефона</button></div>
       <ul class="dv-hlist" id="dv-home-list" aria-label="Телефоны по Wi-Fi"></ul>
-      <div class="switch" id="dv-home-tasks-row" hidden><div>Принимать задания с телефона по Wi-Fi<span>«Лира, сделай на компьютере…» — возьмётся этот компьютер; задание другому вашему компьютеру он передаст через dewiar.pro.</span></div>
+      <div class="switch" id="dv-home-tasks-row" hidden><div>Принимать задания с телефона по Wi-Fi<span>«Катя, сделай на компьютере…» — возьмётся этот компьютер; задание другому вашему компьютеру он передаст через katya3.pro.</span></div>
         <label class="tg"><input type="checkbox" id="dv-home-tasks" aria-label="Принимать задания с телефона по Wi-Fi"><i></i></label></div>
       <p class="res" id="dv-home-res"></p>
     </div>
@@ -1702,17 +1702,17 @@
       расходы, память «Обо мне», душа и свои персонажи, дневник, задачи; между компьютерами — ещё «Платежи».</p>
   </section>
   <section id="p-dw" class="wide">
-    <h1>Dewiar.pro</h1>
-    <p class="lead">Подключите Dewiar.pro — модели, Знания и голоса включатся сами. Метка в углу карточки: зелёная — работает,
+    <h1>YaPro Katya_3 Осмысление.pro</h1>
+    <p class="lead">Подключите YaPro Katya_3 Осмысление.pro — модели, Знания и голоса включатся сами. Метка в углу карточки: зелёная — работает,
       жёлтая — стоит взглянуть, красная — не работает. «Проверить всё» — проверит каждую.</p>
     <div class="dw-weak" id="dw-weak" style="display:none"></div>
     <div class="dw-top"><button class="btn primary" id="dw-check">Проверить всё</button><span class="dw-sum" id="dw-sum"></span></div>
     <div class="dwc dw-me" id="dw-me" hidden>
       <div class="dh"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.4 3.4 0 0 1 6.4 0M14 10h4M14 13.5h3"/></svg><h3>Как к вам обращаться</h3></div>
-      <p class="hint">Бесплатный мозг Dewiar подключился сам, без анкеты. Оставьте имя и контакт — почту, Telegram или телефон, —
+      <p class="hint">Бесплатный мозг YaPro Katya_3 Осмысление подключился сам, без анкеты. Оставьте имя и контакт — почту, Telegram или телефон, —
         если что-то сломается, разработчик сможет вам ответить. По желанию; поменять можно в любой момент.
-        Контакт видит только команда Dewiar; удалить — «О программе» → «Сообщить о проблеме» со словами «Мои данные».
-        <a href="https://dewiar.pro/dwrapp/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+        Контакт видит только команда YaPro Katya_3 Осмысление; удалить — «О программе» → «Сообщить о проблеме» со словами «Мои данные».
+        <a href="https://katya3.pro/dwrapp/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
       <div class="actions" style="margin:0;flex-wrap:wrap">
         <input type="text" id="dw-me-name" maxlength="80" placeholder="Имя" style="flex:1;min-width:140px">
         <input type="text" id="dw-me-contact" maxlength="120" placeholder="Почта, Telegram или телефон" style="flex:2;min-width:200px">
@@ -1722,17 +1722,17 @@
     </div>
     <div class="dw-grid">
       <div class="dwc hero" id="dwc-acc">
-        <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><h3>Аккаунт dewiar.pro</h3><span class="dws" id="dws-acc">—</span></div>
+        <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><h3>Аккаунт katya3.pro</h3><span class="dws" id="dws-acc">—</span></div>
         <div id="dw-acc-out">
-          <p class="hint">Подключили — и всё настроится само: модели Dewiar с зарядом в талерах, Знания (ваши документы и публичная библиотека), распознавание речи на сервере для слабых компьютеров. Пароль не сохраняется.</p>
-          <ol class="dw-steps"><li>Аккаунта нет — он и не нужен: <a href="#" data-free>«Подключить мозг Dewiar»</a> — без регистрации, на счёте сразу подарок.</li><li>Логин и пароль — только если команда Dewiar сама создала вам аккаунт (например, для организации). Регистрации на сайте нет, и ничего на почту не приходит — если вы не получали логин от нас, вход не нужен.</li></ol>
+          <p class="hint">Подключили — и всё настроится само: модели YaPro Katya_3 Осмысление с зарядом в талерах, Знания (ваши документы и публичная библиотека), распознавание речи на сервере для слабых компьютеров. Пароль не сохраняется.</p>
+          <ol class="dw-steps"><li>Аккаунта нет — он и не нужен: <a href="#" data-free>«Подключить мозг YaPro Katya_3 Осмысление»</a> — без регистрации, на счёте сразу подарок.</li><li>Логин и пароль — только если команда YaPro Katya_3 Осмысление сама создала вам аккаунт (например, для организации). Регистрации на сайте нет, и ничего на почту не приходит — если вы не получали логин от нас, вход не нужен.</li></ol>
           <div class="actions" style="margin:0;flex-wrap:wrap">
             <input type="text" id="dw-login" placeholder="логин" autocomplete="username" style="flex:1;min-width:130px">
             <input type="password" id="dw-pass" placeholder="пароль" autocomplete="current-password" style="flex:1;min-width:130px">
             <button class="btn primary" id="dw-go">Войти</button>
           </div>
-          <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Свой сервер вместо dewiar.pro</summary>
-            <input type="url" id="dw-server" placeholder="https://dewiar.pro" spellcheck="false" style="width:100%;margin-top:8px"></details>
+          <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Свой сервер вместо katya3.pro</summary>
+            <input type="url" id="dw-server" placeholder="https://katya3.pro" spellcheck="false" style="width:100%;margin-top:8px"></details>
         </div>
         <div id="dw-acc-in" style="display:none">
           <div class="dw-kv"><span>Вы вошли</span><b id="dw-who"></b><span>Сайт</span><div id="dw-host"></div></div>
@@ -1741,43 +1741,43 @@
         <p class="res" id="dw-acc-res" style="margin-top:6px"></p>
       </div>
       <div class="dwc" id="dwc-cloud">
-        <div class="dh"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg><h3>Модели Dewiar</h3><span class="dws" id="dws-cloud">—</span></div>
+        <div class="dh"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg><h3>Модели YaPro Katya_3 Осмысление</h3><span class="dws" id="dws-cloud">—</span></div>
         <div id="dw-cloud-on" style="display:none">
           <div style="display:flex;align-items:baseline;gap:12px"><span class="dw-big" id="dw-pct">—</span><span class="hint" id="dw-turns" style="margin:0"></span></div>
           <div class="dw-bar"><i id="dw-fill" style="width:0"></i></div>
           <p class="hint" id="dw-cloud-who" style="margin:4px 0 10px"></p>
-          <div class="actions" style="margin:0"><button class="btn primary" id="dw-cloud-use" style="display:none">Отвечать моделями Dewiar</button><span style="flex:1"></span><button class="btn" id="dw-topup">Пополнить</button></div>
+          <div class="actions" style="margin:0"><button class="btn primary" id="dw-cloud-use" style="display:none">Отвечать моделями YaPro Katya_3 Осмысление</button><span style="flex:1"></span><button class="btn" id="dw-topup">Пополнить</button></div>
         </div>
-        <div id="dw-cloud-off"><p class="hint">Модели на сервере Dewiar: думать может слабый компьютер, заряд — в талерах. Подключатся сами после входа в аккаунт.</p>
-          <div class="actions" id="dw-cloud-acc" style="margin:0 0 8px;display:none"><button class="btn primary" id="dw-cloud-go">Подключить модели Dewiar</button></div>
+        <div id="dw-cloud-off"><p class="hint">Модели на сервере YaPro Katya_3 Осмысление: думать может слабый компьютер, заряд — в талерах. Подключатся сами после входа в аккаунт.</p>
+          <div class="actions" id="dw-cloud-acc" style="margin:0 0 8px;display:none"><button class="btn primary" id="dw-cloud-go">Подключить модели YaPro Katya_3 Осмысление</button></div>
           <details><summary class="hint" style="cursor:pointer">Есть код из 6 цифр с другого устройства или ключ dw-…</summary>
             <div class="actions" style="margin:8px 0 0"><input type="text" id="dw-key" placeholder="123 456 или dw-xxxxxx-xxxxxx-…" style="flex:1;min-width:220px"><button class="btn" id="dw-key-go">Подключить</button></div></details></div>
         <p class="res" id="dw-cloud-res" style="margin-top:6px"></p>
       </div>
       <div class="dwc" id="dwc-speech">
         <div class="dh"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>Слух и голос</h3><span class="dws" id="dws-speech">—</span></div>
-        <p class="hint">Распознавать речь и озвучивать ответы может сервер Dewiar — компьютеру почти ничего не нужно. Пропала связь — ассистент сам вернётся к своему.</p>
+        <p class="hint">Распознавать речь и озвучивать ответы может сервер YaPro Katya_3 Осмысление — компьютеру почти ничего не нужно. Пропала связь — ассистент сам вернётся к своему.</p>
         <div class="switch"><div>Распознавать речь на сервере<span id="dw-stt-why">Быстро и точно даже на слабом компьютере; немного расходует заряд.</span></div><label class="tg"><input type="checkbox" id="dw-stt"><i></i></label></div>
-        <div class="switch" id="dw-tts-row"><div>Голос Dewiar<span>Ассистент говорит живым голосом с сервера. Это тот же пункт «Голос Dewiar», что в разделе <a href="#" id="dw-tts-sec">«Голос»</a>, — включайте здесь или там.</span></div><label class="tg"><input type="checkbox" id="dw-tts"><i></i></label></div>
+        <div class="switch" id="dw-tts-row"><div>Голос YaPro Katya_3 Осмысление<span>Ассистент говорит живым голосом с сервера. Это тот же пункт «Голос YaPro Katya_3 Осмысление», что в разделе <a href="#" id="dw-tts-sec">«Голос»</a>, — включайте здесь или там.</span></div><label class="tg"><input type="checkbox" id="dw-tts"><i></i></label></div>
         <p class="res" id="dw-speech-res"></p>
       </div>
       <div class="dwc" id="dwc-sync">
         <div class="dh"><svg viewBox="0 0 24 24"><path d="M20 7h-9.5a5.5 5.5 0 0 0 0 11H14"/><path d="m17 4 3 3-3 3"/><path d="M4 17h9.5"/><path d="m7 20-3-3 3-3"/></svg><h3>Синхронизация</h3><span class="dws" id="dws-sync">—</span></div>
-        <p class="hint">Телефон и компьютеры — одно и то же: напоминания и будильники, заметки и списки, расходы, память «Обо мне»; между компьютерами — ещё и «Платежи» с платёжками. Через сервер Dewiar, по вашему аккаунту или ключу — на всех устройствах тот же вход. Сейф паролей — по желанию, под мастер-паролем: «Сейф паролей» → «Один сейф на всех устройствах».</p>
+        <p class="hint">Телефон и компьютеры — одно и то же: напоминания и будильники, заметки и списки, расходы, память «Обо мне»; между компьютерами — ещё и «Платежи» с платёжками. Через сервер YaPro Katya_3 Осмысление, по вашему аккаунту или ключу — на всех устройствах тот же вход. Сейф паролей — по желанию, под мастер-паролем: «Сейф паролей» → «Один сейф на всех устройствах».</p>
         <div class="switch"><div>Синхронизировать<span id="dw-sync-via">—</span></div><label class="tg"><input type="checkbox" id="dw-sync-on"><i></i></label></div>
-        <div class="switch"><div>Шифровать на устройстве<span id="dw-e2e-why">Заметки, дела, деньги и память уходят в облако уже зашифрованными — ключ знают только ваши устройства, сервер dewiar.pro их не прочитает. Включите на одном — остальные получат ключ сами.</span></div><label class="tg"><input type="checkbox" id="dw-e2e"><i></i></label></div>
+        <div class="switch"><div>Шифровать на устройстве<span id="dw-e2e-why">Заметки, дела, деньги и память уходят в облако уже зашифрованными — ключ знают только ваши устройства, сервер katya3.pro их не прочитает. Включите на одном — остальные получат ключ сами.</span></div><label class="tg"><input type="checkbox" id="dw-e2e"><i></i></label></div>
         <div class="actions" style="margin:0"><span class="hint" id="dw-sync-st" style="flex:1;margin:0"></span><button class="btn" id="dw-devs" type="button">Все устройства</button><button class="btn" id="dw-sync-now">Синхронизировать сейчас</button></div>
       </div>
       <div class="dwc" id="dwc-kb">
         <div class="dh"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><h3>Знания</h3><span class="dws" id="dws-kb">—</span></div>
-        <p class="hint" id="dw-kb-text">Ваши документы на dewiar.pro и публичная библиотека. Загружают их на сайте, ассистент ищет в них ответы.</p>
+        <p class="hint" id="dw-kb-text">Ваши документы на katya3.pro и публичная библиотека. Загружают их на сайте, ассистент ищет в них ответы.</p>
         <div class="actions" style="margin:0;flex-wrap:wrap"><input type="text" id="dw-q" placeholder="вопрос к Знаниям" style="flex:1;min-width:200px"><button class="btn" id="dw-ask">Спросить</button></div>
         <div class="hint" id="dw-ans" style="margin-top:10px;white-space:pre-wrap"></div>
         <div class="actions" style="margin:6px 0 0"><button class="btn" id="dw-kb-persona">Подключить персонажу…</button></div>
       </div>
       <div class="dwc" id="dwc-chat">
         <div class="dh"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><h3>Мессенджеры</h3><span class="dws" id="dws-chat">—</span></div>
-        <p class="hint">Пишите ассистенту из телефона: текстом, голосовыми, фото. Боты Dewiar — без своего бота и настроек.</p>
+        <p class="hint">Пишите ассистенту из телефона: текстом, голосовыми, фото. Боты YaPro Katya_3 Осмысление — без своего бота и настроек.</p>
         <div class="switch"><div>Telegram<span id="dw-tg">не подключён</span></div><button class="btn" id="dw-tg-go">Подключить</button></div>
         <div class="switch"><div>MAX<span id="dw-mx">не подключён</span></div><button class="btn" id="dw-mx-go">Подключить</button></div>
       </div>
@@ -1785,24 +1785,24 @@
         <div class="dh"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Телефон</h3><span class="dws run">Android</span></div>
         <div style="display:flex;gap:16px;align-items:center">
           <div class="dw-qr" id="dw-qr"></div>
-          <ol class="dw-steps" style="margin:0 0 0 18px"><li>Наведите камеру телефона на код — скачается Dewiar. Или найдите Dewiar в RuStore.</li><li>В приложении: Настройки → «Мозг» → «Аккаунт dewiar.pro» — тот же логин.</li><li>Всё: модели, Знания и заряд — общие.</li></ol>
+          <ol class="dw-steps" style="margin:0 0 0 18px"><li>Наведите камеру телефона на код — скачается YaPro Katya_3 Осмысление. Или найдите YaPro Katya_3 Осмысление в RuStore.</li><li>В приложении: Настройки → «Мозг» → «Аккаунт katya3.pro» — тот же логин.</li><li>Всё: модели, Знания и заряд — общие.</li></ol>
         </div>
       </div>
       <div class="dwc" id="dwc-ref">
         <div class="dh"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M18 8v6M15 11h6"/></svg><h3>Рефералы</h3><span class="dws" id="dws-ref">—</span></div>
-        <p class="hint" id="dw-ref-text">Поделитесь Dewiar — подарки талерами и вам, и другу.</p>
+        <p class="hint" id="dw-ref-text">Поделитесь YaPro Katya_3 Осмысление — подарки талерами и вам, и другу.</p>
         <div class="actions" style="margin:0"><button class="btn primary" id="dw-ref-open">Открыть «Рефералы»</button></div>
       </div>
       <div class="dwc" id="dwc-lnet">
-        <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17.5" r="2.2"/><circle cx="19" cy="17.5" r="2.2"/><path d="M10.9 6.9 6.1 15.6M13.1 6.9l4.8 8.7M7.3 17.5h9.4"/></svg><h3>Сеть Лиры</h3><span class="dws" id="dws-lnet">—</span></div>
-        <p class="hint">Люди отдают свои видеокарты — и на общие вопросы иногда отвечает компьютер другого человека, а он за это получает талеры. Правила, курс и допуск задаёт только владелец Dewiar; правила подписаны сайтом Dewiar, ключ — у владельца.</p>
-        <div class="switch"><div>Пускать мои общие вопросы в Сеть Лиры<span>Узлу уходит только текст самого вопроса вроде «почему небо голубое» — без истории разговора, памяти, вашего ключа и имени аккаунта. Вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), фото, детский режим и «Для старших» — только серверу Dewiar. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — личного в таких вопросах лучше не писать. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а по его ответу программа выполняет только безопасные действия (поиск, погода, время). Выключено — всё отвечает сервер Dewiar.</span></div><label class="tg"><input type="checkbox" id="dw-ln-share"><i></i></label></div>
+        <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17.5" r="2.2"/><circle cx="19" cy="17.5" r="2.2"/><path d="M10.9 6.9 6.1 15.6M13.1 6.9l4.8 8.7M7.3 17.5h9.4"/></svg><h3>Сеть Кати</h3><span class="dws" id="dws-lnet">—</span></div>
+        <p class="hint">Люди отдают свои видеокарты — и на общие вопросы иногда отвечает компьютер другого человека, а он за это получает талеры. Правила, курс и допуск задаёт только владелец YaPro Katya_3 Осмысление; правила подписаны сайтом YaPro Katya_3 Осмысление, ключ — у владельца.</p>
+        <div class="switch"><div>Пускать мои общие вопросы в Сеть Кати<span>Узлу уходит только текст самого вопроса вроде «почему небо голубое» — без истории разговора, памяти, вашего ключа и имени аккаунта. Вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), фото, детский режим и «Для старших» — только серверу YaPro Katya_3 Осмысление. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — личного в таких вопросах лучше не писать. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а по его ответу программа выполняет только безопасные действия (поиск, погода, время). Выключено — всё отвечает сервер YaPro Katya_3 Осмысление.</span></div><label class="tg"><input type="checkbox" id="dw-ln-share"><i></i></label></div>
         <p class="hint" id="dw-ln-rules" style="margin:8px 0 0"></p>
         <div id="dw-ln-mine" hidden>
           <div class="dw-kv" id="dw-ln-kv" style="margin-top:10px"></div>
           <div class="switch" style="border:0;padding:8px 0 0"><div>Не брать задания<span>Пауза для всех моих узлов — например, когда компьютер нужен для игр. Снимите — узел снова отвечает.</span></div><label class="tg"><input type="checkbox" id="dw-ln-pause"><i></i></label></div>
         </div>
-        <div class="actions" style="margin:10px 0 0"><button class="btn primary" id="dw-ln-node">Стать нодой — «Нода Лиры»</button><span style="flex:1"></span><button class="btn" id="dw-ln-trust" hidden>Доверять новому ключу</button></div>
+        <div class="actions" style="margin:10px 0 0"><button class="btn primary" id="dw-ln-node">Стать нодой — «Нода Кати»</button><span style="flex:1"></span><button class="btn" id="dw-ln-trust" hidden>Доверять новому ключу</button></div>
         <p class="res" id="dw-ln-res"></p>
       </div>
     </div>
@@ -1813,7 +1813,7 @@
         <div class="dwc" id="dwc-pc">
           <div class="dh"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Этот компьютер</h3><span class="dws" id="dws-pc">—</span></div>
           <div class="dw-kv" id="dw-pc-kv"></div>
-          <div class="switch"><div>Лёгкий режим<span>Для слабых компьютеров: распознавание — сервер Dewiar или лёгкая модель, голос — лёгкий Piper.</span></div><label class="tg"><input type="checkbox" id="dw-light"><i></i></label></div>
+          <div class="switch"><div>Лёгкий режим<span>Для слабых компьютеров: распознавание — сервер YaPro Katya_3 Осмысление или лёгкая модель, голос — лёгкий Piper.</span></div><label class="tg"><input type="checkbox" id="dw-light"><i></i></label></div>
           <div class="switch"><div>Предупреждать, когда не хватает памяти<span>Открыто много других программ и компьютер ушёл в подкачку — подскажу, кто занимает память и что закрыть.</span></div><label class="tg"><input type="checkbox" data-k="device.mem_warn"><i></i></label></div>
           <p class="hint" id="dw-pc-adv" style="margin-top:8px"></p>
         </div>
@@ -1827,20 +1827,20 @@
         </div>
         <div class="dwc" id="dwc-net">
           <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg><h3>Сеть</h3><span class="dws" id="dws-net">—</span></div>
-          <p class="hint">Провайдер блокирует dewiar.pro? Укажите прокси — через него пойдут только запросы к Dewiar (вход, модели, Знания, речь, обновления), остальное — напрямую. Прокси с логином и паролем: <kbd>http://логин:пароль@адрес:порт</kbd> — или как выдал продавец, <kbd>адрес:порт:логин:пароль</kbd>.</p>
+          <p class="hint">Провайдер блокирует katya3.pro? Укажите прокси — через него пойдут только запросы к YaPro Katya_3 Осмысление (вход, модели, Знания, речь, обновления), остальное — напрямую. Прокси с логином и паролем: <kbd>http://логин:пароль@адрес:порт</kbd> — или как выдал продавец, <kbd>адрес:порт:логин:пароль</kbd>.</p>
           <div class="actions" style="margin:0;flex-wrap:wrap"><input type="text" id="dw-px" placeholder="http://адрес:порт или socks5://адрес:порт" spellcheck="false" autocomplete="off" style="flex:1;min-width:200px"><button class="btn primary" id="dw-px-save" style="flex:none;white-space:nowrap">Сохранить</button></div>
-          <div class="switch" style="border:0;padding:10px 0 0"><div>Использовать прокси Dewiar<span>Свой прокси не нужен: его выдаёт dewiar.pro тем, кто вошёл аккаунтом или подключил ключ. Только для серверов Dewiar — Telegram и остальной интернет идут напрямую. Свой прокси, если указан, главнее.</span></div>
+          <div class="switch" style="border:0;padding:10px 0 0"><div>Использовать прокси YaPro Katya_3 Осмысление<span>Свой прокси не нужен: его выдаёт katya3.pro тем, кто вошёл аккаунтом или подключил ключ. Только для серверов YaPro Katya_3 Осмысление — Telegram и остальной интернет идут напрямую. Свой прокси, если указан, главнее.</span></div>
             <label class="tg"><input type="checkbox" id="dw-px-dw"><i></i></label></div>
-          <div class="switch" style="border:0;padding:10px 0 0"><div>Запасной путь, если dewiar.pro не открывается<span id="dw-rv-hint">Сначала — напрямую. Если провайдер или сеть не пускают к dewiar.pro, программа сама идёт через прокси Dewiar, полученный заранее, и скажет об этом. Ничего настраивать не нужно.</span></div>
+          <div class="switch" style="border:0;padding:10px 0 0"><div>Запасной путь, если katya3.pro не открывается<span id="dw-rv-hint">Сначала — напрямую. Если провайдер или сеть не пускают к katya3.pro, программа сама идёт через прокси YaPro Katya_3 Осмысление, полученный заранее, и скажет об этом. Ничего настраивать не нужно.</span></div>
             <label class="tg"><input type="checkbox" id="dw-rv"><i></i></label></div>
-          <div class="switch" style="border:0;padding:10px 0 0"><div>Поиск и страницы через сервер Dewiar<span>Если провайдер режет поисковик или сайт, ассистент ищет и читает через сервер Dewiar (нужен вход или ключ). Выключите — тогда только напрямую.</span></div>
+          <div class="switch" style="border:0;padding:10px 0 0"><div>Поиск и страницы через сервер YaPro Katya_3 Осмысление<span>Если провайдер режет поисковик или сайт, ассистент ищет и читает через сервер YaPro Katya_3 Осмысление (нужен вход или ключ). Выключите — тогда только напрямую.</span></div>
             <label class="tg"><input type="checkbox" id="dw-web"><i></i></label></div>
           <p class="res" id="dw-net-res"></p>
           <div class="ssh" id="dw-ssh" hidden>
-            <div class="switch" style="border:0;padding:12px 0 0"><div>Запасной вход через SSH<span>Для владельца сервера Dewiar. Домен dewiar.pro не отвечает — программа сама откроет туннель к серверу Лиры вашим SSH-ключом (как вы заходите из терминала), и Лира продолжит работать. Домен вернулся — туннель закроется. Пароль не нужен и не хранится.</span></div>
+            <div class="switch" style="border:0;padding:12px 0 0"><div>Запасной вход через SSH<span>Для владельца сервера YaPro Katya_3 Осмысление. Домен katya3.pro не отвечает — программа сама откроет туннель к серверу Кати вашим SSH-ключом (как вы заходите из терминала), и Катя продолжит работать. Домен вернулся — туннель закроется. Пароль не нужен и не хранится.</span></div>
               <label class="tg"><input type="checkbox" id="sl-on"><i></i></label></div>
             <div class="ssh-grid">
-              <label class="f"><span>Сервер Лиры</span><input type="text" id="sl-host" placeholder="адрес или имя, как в ssh" spellcheck="false" autocomplete="off"></label>
+              <label class="f"><span>Сервер Кати</span><input type="text" id="sl-host" placeholder="адрес или имя, как в ssh" spellcheck="false" autocomplete="off"></label>
               <label class="f"><span>Пользователь</span><input type="text" id="sl-user" placeholder="имя на сервере" spellcheck="false" autocomplete="off"></label>
               <label class="f"><span>Порт SSH</span><input type="text" id="sl-port" placeholder="22" inputmode="numeric" spellcheck="false"></label>
               <label class="f"><span>Сайт на сервере</span><input type="text" id="sl-target" placeholder="127.0.0.1:9099" spellcheck="false"></label>
@@ -1861,21 +1861,21 @@
   <section id="p-connect">
     <h1>Подключение</h1>
     <div class="prof on acc-go-dw" id="acc-goto" style="padding:14px 18px;margin-bottom:22px">
-      <p class="hint" style="margin:0;flex:1">Вход аккаунтом dewiar.pro, модели, Знания и синхронизация — в разделе «Dewiar.pro».</p>
-      <button class="btn" id="acc-goto-btn">Открыть «Dewiar.pro»</button>
+      <p class="hint" style="margin:0;flex:1">Вход аккаунтом katya3.pro, модели, Знания и синхронизация — в разделе «YaPro Katya_3 Осмысление.pro».</p>
+      <button class="btn" id="acc-goto-btn">Открыть «YaPro Katya_3 Осмысление.pro»</button>
     </div>
-    <!-- прежний вход аккаунтом: один вход — в «Dewiar.pro»; блок остаётся скрытым, links.js по-прежнему его заполняет -->
+    <!-- прежний вход аккаунтом: один вход — в «YaPro Katya_3 Осмысление.pro»; блок остаётся скрытым, links.js по-прежнему его заполняет -->
     <div class="prof on" id="acc-box" style="display:none">
-      <h3 style="font-size:15px;margin-bottom:6px">Аккаунт Dewiar</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">Аккаунт YaPro Katya_3 Осмысление</h3>
       <div id="acc-out">
-        <p class="hint" style="margin-bottom:12px">Войдите логином и паролем от dewiar.pro — и всё настроится само: ассистент ответит по вашим Знаниям (документы, папки, публичная библиотека), а если своей модели нет — подключит модели Dewiar с зарядом в талерах. Пароль не сохраняется.</p>
+        <p class="hint" style="margin-bottom:12px">Войдите логином и паролем от katya3.pro — и всё настроится само: ассистент ответит по вашим Знаниям (документы, папки, публичная библиотека), а если своей модели нет — подключит модели YaPro Katya_3 Осмысление с зарядом в талерах. Пароль не сохраняется.</p>
         <div class="actions" style="margin:0;flex-wrap:wrap">
           <input type="text" id="acc-login" placeholder="логин" autocomplete="username" style="flex:1;min-width:160px">
           <input type="password" id="acc-pass" placeholder="пароль" autocomplete="current-password" style="flex:1;min-width:160px">
           <button class="btn primary" id="acc-go">Войти</button>
         </div>
         <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Другой сервер</summary>
-          <input type="url" id="acc-server" placeholder="https://dewiar.pro" style="width:100%;margin-top:8px">
+          <input type="url" id="acc-server" placeholder="https://katya3.pro" style="width:100%;margin-top:8px">
         </details>
       </div>
       <div id="acc-in" style="display:none">
@@ -1904,7 +1904,7 @@
       </div>
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Серверы почты (подставляются сами)</summary>
         <div class="row" style="margin-top:10px">
-          <label class="f">Имя отправителя<input type="text" id="ml-name" placeholder="Dewiar"></label>
+          <label class="f">Имя отправителя<input type="text" id="ml-name" placeholder="YaPro Katya_3 Осмысление"></label>
           <label class="f">Логин (если не совпадает с адресом)<input type="text" id="ml-login"></label>
           <label class="f">SMTP — отправка<input type="text" id="ml-smtp" placeholder="smtp.yandex.ru"></label>
           <label class="f">Порт и защита<span style="display:flex;gap:6px"><input type="number" id="ml-sport" style="width:90px"><select id="ml-sec"><option value="ssl">SSL</option><option value="starttls">STARTTLS</option><option value="none">без шифрования</option></select></span></label>
@@ -1920,16 +1920,16 @@
     </div>
     <div class="prof on" id="tg-box" style="padding:16px 18px;margin-bottom:22px">
       <h3 style="font-size:15px;margin-bottom:6px">Telegram — ассистент в телефоне</h3>
-      <p class="hint" style="margin-bottom:12px">Пишите ассистенту из Telegram — текстом, голосовыми, фото и документами, — он ответит как дома и помнит весь разговор. Туда же придут итоги задач, напоминания и вопросы «выполнить?» с кнопками. Аккаунт и настройки не нужны: одна кнопка — и бот Dewiar ваш.</p>
+      <p class="hint" style="margin-bottom:12px">Пишите ассистенту из Telegram — текстом, голосовыми, фото и документами, — он ответит как дома и помнит весь разговор. Туда же придут итоги задач, напоминания и вопросы «выполнить?» с кнопками. Аккаунт и настройки не нужны: одна кнопка — и бот YaPro Katya_3 Осмысление ваш.</p>
       <div id="tg-setup">
         <div id="tg-shared" class="tg-shared" style="display:none">
-          <div><b>Бот Dewiar</b><span>Нажмите «Подключить Telegram», затем «Открыть Telegram» и в нём «Запустить» — всё, бот ваш.</span></div>
+          <div><b>Бот YaPro Katya_3 Осмысление</b><span>Нажмите «Подключить Telegram», затем «Открыть Telegram» и в нём «Запустить» — всё, бот ваш.</span></div>
           <button class="btn primary" id="tg-shared-go">Подключить Telegram</button>
         </div>
-        <div id="tg-shared-info" class="tg-shared" style="display:none"><div><b>Бот Dewiar</b><span id="tg-shared-why"></span></div></div>
+        <div id="tg-shared-info" class="tg-shared" style="display:none"><div><b>Бот YaPro Katya_3 Осмысление</b><span id="tg-shared-why"></span></div></div>
         <details id="tg-own"><summary class="hint" style="cursor:pointer;margin-bottom:10px" id="tg-own-sum">Свой бот (создаётся у @BotFather)</summary>
         <ol class="tg-steps">
-          <li>Откройте <a href="https://t.me/BotFather" target="_blank">@BotFather</a> в Telegram, отправьте <kbd>/newbot</kbd> и придумайте боту имя (например, «Мой Dewiar»).</li>
+          <li>Откройте <a href="https://t.me/BotFather" target="_blank">@BotFather</a> в Telegram, отправьте <kbd>/newbot</kbd> и придумайте боту имя (например, «Мой YaPro Katya_3 Осмысление»).</li>
           <li>BotFather пришлёт токен вида <kbd>123456789:AAH…</kbd> — скопируйте и вставьте сюда.</li>
         </ol>
         <div class="actions" style="margin:0;flex-wrap:wrap">
@@ -1957,10 +1957,10 @@
       </div>
       <div id="tg-on" style="display:none">
         <div class="actions" style="margin:0 0 10px"><span class="res ok" id="tg-state"></span></div>
-        <p class="hint" id="tg-who" style="display:none;margin:-4px 0 10px" title="Бот один на все ваши устройства в аккаунте: отвечает компьютер, за которым вы сидели последним; выключен — следующий, потом телефон, потом сервер Dewiar"></p>
+        <p class="hint" id="tg-who" style="display:none;margin:-4px 0 10px" title="Бот один на все ваши устройства в аккаунте: отвечает компьютер, за которым вы сидели последним; выключен — следующий, потом телефон, потом сервер YaPro Katya_3 Осмысление"></p>
         <div class="switch"><div>Присылать в Telegram важное<span>Итоги задач (с файлом отчёта), напоминания, вопросы задач и уведомления.</span></div><label class="tg"><input type="checkbox" id="tg-notify"><i></i></label></div>
         <div class="switch"><div>На голосовые — отвечать и голосом<span>Ответ придёт текстом и голосовым сообщением, голосом текущего персонажа.</span></div><label class="tg"><input type="checkbox" id="tg-vreply"><i></i></label></div>
-        <div class="switch" id="tg-off-row"><div>Отвечать, когда компьютер выключен<span id="tg-off-why">Бот Dewiar сам отвечает с сервера: вопросы, заметки, список покупок, напоминания. Включится компьютер — всё окажется и на нём.</span></div><label class="tg"><input type="checkbox" id="tg-offline"><i></i></label></div>
+        <div class="switch" id="tg-off-row"><div>Отвечать, когда компьютер выключен<span id="tg-off-why">Бот YaPro Katya_3 Осмысление сам отвечает с сервера: вопросы, заметки, список покупок, напоминания. Включится компьютер — всё окажется и на нём.</span></div><label class="tg"><input type="checkbox" id="tg-offline"><i></i></label></div>
         <div class="switch"><div>Озвучивать дома ответы на сообщения из Telegram<span>Выключено — дома тихо, ответ приходит только в Telegram.</span></div><label class="tg"><input type="checkbox" id="tg-voice"><i></i></label></div>
         <div class="actions" style="margin:10px 0 0">
           <span style="flex:1"></span>
@@ -1969,7 +1969,7 @@
       </div>
       <p class="res" id="tg-res" style="margin-top:6px"></p>
       <details id="tg-px-box" style="margin-top:10px"><summary class="hint" style="cursor:pointer">Telegram заблокирован? Прокси <span id="tg-px-on" style="color:rgba(255,255,255,.75)"></span></summary>
-        <p class="hint" style="margin:8px 0 10px">Бот Dewiar работает через сайт dewiar.pro — обычно прокси ему не нужен. Свой бот ходит в Telegram напрямую: если Telegram у провайдера закрыт, укажите SOCKS5- или HTTP-прокси
+        <p class="hint" style="margin:8px 0 10px">Бот YaPro Katya_3 Осмысление работает через сайт katya3.pro — обычно прокси ему не нужен. Свой бот ходит в Telegram напрямую: если Telegram у провайдера закрыт, укажите SOCKS5- или HTTP-прокси
           (<kbd>socks5://логин:пароль@адрес:1080</kbd>, ссылка <kbd>t.me/socks?…</kbd> тоже подойдёт). MTProto-прокси (с secret) работают только в самом приложении Telegram — ассистенту нужен SOCKS5/HTTP или VPN. Пусто — без прокси.</p>
         <div class="actions" style="margin:0;flex-wrap:wrap">
           <input type="text" id="tg-proxy" placeholder="socks5://адрес:порт" autocomplete="off" style="flex:1;min-width:240px">
@@ -1982,7 +1982,7 @@
       <p class="hint" style="margin-bottom:12px">То же, что Telegram, но в MAX: пишите текстом и голосовыми, присылайте фото и документы, получайте итоги задач, напоминания и вопросы «выполнить?» с кнопками. Работает и там, где Telegram закрыт.</p>
       <div id="mx-setup">
         <div class="tg-shared">
-          <div><b>Бот Dewiar в MAX</b><span>Нажмите «Подключить MAX», затем «Открыть MAX» и в нём «Начать» — бот ваш. Свой бот не нужен.</span></div>
+          <div><b>Бот YaPro Katya_3 Осмысление в MAX</b><span>Нажмите «Подключить MAX», затем «Открыть MAX» и в нём «Начать» — бот ваш. Свой бот не нужен.</span></div>
           <button class="btn primary" id="mx-shared-go">Подключить MAX</button>
         </div>
         <details><summary class="hint" style="cursor:pointer;margin-bottom:10px">Дополнительно: свой бот организации</summary>
@@ -2016,19 +2016,19 @@
       <p class="res" id="mx-res" style="margin-top:6px"></p>
     </div>
     <div class="prof on" id="ph-box" style="padding:16px 18px;margin-bottom:22px">
-      <h3 style="font-size:15px;margin-bottom:6px">Dewiar на телефоне (Android)</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">YaPro Katya_3 Осмысление на телефоне (Android)</h3>
       <p class="hint" style="margin-bottom:12px">Тот же ассистент в кармане: разговор голосом, напоминания и будильники, звонки, умный дом.
-        Наведите камеру телефона на первый код — скачается приложение (или найдите Dewiar в RuStore). Потом на второй — оно
+        Наведите камеру телефона на первый код — скачается приложение (или найдите YaPro Katya_3 Осмысление в RuStore). Потом на второй — оно
         возьмёт настройки этого компьютера.</p>
       <div class="ph-qrs">
-        <div class="ph-q"><div id="ph-qr1" class="qr"></div><b>1. Установить</b><span>скачать Dewiar.apk</span></div>
+        <div class="ph-q"><div id="ph-qr1" class="qr"></div><b>1. Установить</b><span>скачать YaPro Katya_3 Осмысление.apk</span></div>
         <div class="ph-q"><div id="ph-qr2" class="qr ph-hide"><button class="btn" id="ph-show">Показать код</button></div><b>2. Перенести настройки</b><span>мозг, слух, голос, умный дом</span></div>
       </div>
       <p class="hint" id="ph-note" style="margin-top:10px"></p>
     </div>
     <div class="prof on" id="ob-box" style="padding:16px 18px;margin-bottom:22px">
       <h3 style="font-size:15px;margin-bottom:6px">Obsidian — ваши заметки и знания</h3>
-      <p class="hint" style="margin-bottom:12px">Ассистент кладёт свои заметки, списки, дневник и «Обо мне» в папку <b>Dewiar</b> вашего хранилища —
+      <p class="hint" style="margin-bottom:12px">Ассистент кладёт свои заметки, списки, дневник и «Обо мне» в папку <b>YaPro Katya_3 Осмысление</b> вашего хранилища —
         правьте их в Obsidian, он увидит сразу. И ищет ответы во всех ваших заметках: «что у меня записано про отпуск?». Ваши заметки он не меняет.</p>
       <div id="ob-setup">
         <div class="actions" style="margin:0;flex-wrap:wrap">
@@ -2039,8 +2039,8 @@
       </div>
       <div id="ob-on" style="display:none">
         <div class="actions" style="margin:0 0 10px"><span class="res ok" id="ob-state"></span></div>
-        <div class="switch"><div>Искать ответы во всём хранилище<span id="ob-search-st">Выключено — ассистент видит только свою папку Dewiar.</span></div><label class="tg"><input type="checkbox" id="ob-search"><i></i></label></div>
-        <div class="switch"><div>Всё хранилище — одинаковое на всех компьютерах<span>Работа и дом: заметки Obsidian (тексты .md) синхронизируются через облако Dewiar — где правили позже, та версия и остаётся; правили в двух местах сразу — рядом сохранится копия «(конфликт…)», удалённое уходит в корзину Obsidian. Включите на каждом компьютере (нужен тот же вход или ключ Dewiar). Картинки и вложения пока не переносятся. Папка DEWIAR синхронизируется всегда.</span></div><label class="tg"><input type="checkbox" id="ob-all"><i></i></label></div>
+        <div class="switch"><div>Искать ответы во всём хранилище<span id="ob-search-st">Выключено — ассистент видит только свою папку YaPro Katya_3 Осмысление.</span></div><label class="tg"><input type="checkbox" id="ob-search"><i></i></label></div>
+        <div class="switch"><div>Всё хранилище — одинаковое на всех компьютерах<span>Работа и дом: заметки Obsidian (тексты .md) синхронизируются через облако YaPro Katya_3 Осмысление — где правили позже, та версия и остаётся; правили в двух местах сразу — рядом сохранится копия «(конфликт…)», удалённое уходит в корзину Obsidian. Включите на каждом компьютере (нужен тот же вход или ключ YaPro Katya_3 Осмысление). Картинки и вложения пока не переносятся. Папка KATYA3 синхронизируется всегда.</span></div><label class="tg"><input type="checkbox" id="ob-all"><i></i></label></div>
         <div class="actions" style="margin:10px 0 0">
           <span style="flex:1"></span>
           <button class="btn" id="ob-open">Открыть в Obsidian</button><button class="btn" id="ob-sync">Синхронизировать</button><button class="btn" id="ob-off">Отключить</button>
@@ -2054,7 +2054,7 @@
         «включи свет в спальне», «весь свет на 30 процентов», «сделай свет теплее», «кондиционер на 22», «запусти сценарий Спокойной ночи».</p>
       <div id="sh-setup">
         <ol class="shsteps">
-          <li><div><b>Разрешите Dewiar ваш умный дом</b><span>Яндекс попросит войти — тем же аккаунтом, что в «Доме с Алисой», — и нажать «Разрешить».</span></div>
+          <li><div><b>Разрешите YaPro Katya_3 Осмысление ваш умный дом</b><span>Яндекс попросит войти — тем же аккаунтом, что в «Доме с Алисой», — и нажать «Разрешить».</span></div>
             <a class="btn primary" id="sh-auth" target="_blank" style="text-decoration:none">Получить ключ</a></li>
           <li><div><b>Вставьте ключ, который покажет Яндекс</b><span>Длинная строка, начинается с <code>y0_</code>. Скопируйте её целиком.</span></div></li>
         </ol>
@@ -2063,10 +2063,10 @@
           <button class="btn primary" id="sh-go">Подключить</button>
         </div>
         <details id="sh-own" style="margin-top:10px"><summary class="hint" style="cursor:pointer">Своё приложение Яндекса — необязательно</summary>
-          <p class="hint" style="margin:8px 0 4px">Нужно, только если кнопка «Получить ключ» не открывается или хочется своё приложение вместо общего Dewiar:</p>
+          <p class="hint" style="margin:8px 0 4px">Нужно, только если кнопка «Получить ключ» не открывается или хочется своё приложение вместо общего YaPro Katya_3 Осмысление:</p>
           <ol class="steps" style="margin-top:4px">
             <li>Откройте <a href="https://oauth.yandex.ru/client/new/" target="_blank">oauth.yandex.ru/client/new</a> → «Для доступа к API или отладки».</li>
-            <li>Название — «Dewiar»; доступы: «Умный дом» — <b>просмотр (iot:view)</b> и <b>управление (iot:control)</b>.</li>
+            <li>Название — «YaPro Katya_3 Осмысление»; доступы: «Умный дом» — <b>просмотр (iot:view)</b> и <b>управление (iot:control)</b>.</li>
             <li>Redirect URI — <code>https://oauth.yandex.ru/verification_code</code>. Создайте, скопируйте <b>ClientID</b> (32 знака) сюда — и снова «Получить ключ».</li>
           </ol>
           <div class="actions" style="margin:4px 0 0"><input type="text" id="sh-cid" placeholder="ClientID приложения (необязательно)" style="flex:1;min-width:220px" spellcheck="false"></div>
@@ -2077,9 +2077,9 @@
         <div class="actions" style="margin:0"><span class="res ok" id="sh-state" style="flex:1"></span>
           <button class="btn" id="sh-refresh">Обновить</button><button class="btn" id="sh-phone">На телефон</button><button class="btn" id="sh-off">Отключить</button></div>
         <p class="hint" style="margin:8px 0 0">На ваших связанных устройствах (тот же аккаунт или «Добавить устройство») умный дом подключится сам — ключ уходит
-          зашифрованным, сервер Dewiar его не видит. «На телефон» — для телефона, который с этим компьютером не связан.</p>
+          зашифрованным, сервер YaPro Katya_3 Осмысление его не видит. «На телефон» — для телефона, который с этим компьютером не связан.</p>
         <div id="sh-qrbox" style="display:none;margin-top:12px"><div class="actions" style="align-items:center;gap:16px;flex-wrap:wrap"><div class="cl-qr" id="sh-qr"></div>
-          <p class="hint" style="flex:1;min-width:220px;margin:0">Откройте Dewiar на телефоне и скажите «отсканируй код» (или «Близкие» → «Сканировать») — телефон спросит
+          <p class="hint" style="flex:1;min-width:220px;margin:0">Откройте YaPro Katya_3 Осмысление на телефоне и скажите «отсканируй код» (или «Близкие» → «Сканировать») — телефон спросит
           и подключит этот же умный дом. Мозг и голос телефона не меняются. В коде — ключ от вашего дома: не показывайте его чужим.</p></div></div>
       </div>
       <p class="res" id="sh-res" style="margin-top:6px"></p>
@@ -2094,7 +2094,7 @@
           <li><div><b>Адрес Home Assistant</b><span>Тот, что открываете в браузере: <code>http://homeassistant.local:8123</code> или по IP,
             например <code>http://192.168.1.20:8123</code>. IP есть в HA: «Настройки» → «Система» → «Сеть».</span></div></li>
           <li><div><b>Долгосрочный токен</b><span>В Home Assistant: профиль (кружок с вашим именем внизу слева) → вкладка «Безопасность» →
-            «Долгосрочные токены доступа» → «Создать токен», имя — «Dewiar». HA покажет токен один раз — скопируйте его целиком.</span></div></li>
+            «Долгосрочные токены доступа» → «Создать токен», имя — «YaPro Katya_3 Осмысление». HA покажет токен один раз — скопируйте его целиком.</span></div></li>
         </ol>
         <div class="actions" style="margin:0;flex-wrap:wrap">
           <input type="text" id="ha-url" placeholder="http://homeassistant.local:8123" style="flex:1;min-width:220px" autocomplete="off" spellcheck="false">
@@ -2107,7 +2107,7 @@
         <div class="actions" style="margin:0"><span class="res ok" id="ha-state" style="flex:1"></span>
           <button class="btn" id="ha-refresh">Обновить</button><button class="btn" id="ha-off">Отключить</button></div>
         <p class="hint" style="margin:8px 0 0">Токен хранится только на этом компьютере (и на ваших связанных компьютерах — передаётся зашифрованным,
-          сервер Dewiar его не видит). Запросы к адресу в домашней сети идут напрямую, мимо прокси.</p>
+          сервер YaPro Katya_3 Осмысление его не видит). Запросы к адресу в домашней сети идут напрямую, мимо прокси.</p>
       </div>
       <p class="res" id="ha-res" style="margin-top:6px"></p>
     </div>
@@ -2132,9 +2132,9 @@
         <input type="number" min="0" max="120" data-k="calendars.remind_minutes" style="width:80px;text-align:center"><span class="hint">мин (0 — не напоминать)</span></div>
       <p class="res" id="cs-res" style="margin-top:6px"></p>
     </div>
-    <p class="lead">Самый быстрый способ настроить всё сразу: введите адрес сервера Dewiar — модель, распознавание речи, голос и навыки подключатся сами. Перед применением вы увидите, что изменится.</p>
+    <p class="lead">Самый быстрый способ настроить всё сразу: введите адрес сервера YaPro Katya_3 Осмысление — модель, распознавание речи, голос и навыки подключатся сами. Перед применением вы увидите, что изменится.</p>
     <div class="actions" style="margin:0">
-      <input type="text" id="c-addr" placeholder="например: dewiar.ru или 192.168.1.10:8090" style="flex:1;min-width:260px">
+      <input type="text" id="c-addr" placeholder="например: katya3.ru или 192.168.1.10:8090" style="flex:1;min-width:260px">
       <button class="btn primary" id="c-go">Подключить</button>
     </div>
     <p class="res" id="c-res" style="margin-top:8px"></p>
@@ -2147,9 +2147,9 @@
     </div>
     <p class="hint" id="c-current" style="margin-top:14px"></p>
     <h2>Файл настроек</h2>
-    <p class="hint" style="margin-bottom:12px">Перенести настройки на другой компьютер или раздать готовые пользователям. Файлы .dewiar открываются двойным щелчком.</p>
+    <p class="hint" style="margin-bottom:12px">Перенести настройки на другой компьютер или раздать готовые пользователям. Файлы .katya3 открываются двойным щелчком.</p>
     <div class="actions" style="margin-top:0">
-      <label class="btn">Импортировать файл…<input type="file" id="c-file" accept=".dewiar,.json,application/json" hidden></label>
+      <label class="btn">Импортировать файл…<input type="file" id="c-file" accept=".katya3,.json,application/json" hidden></label>
       <button class="btn" id="c-export">Экспортировать…</button>
       <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="c-secrets"> включить ключи доступа</label>
     </div>
@@ -2167,17 +2167,17 @@
       <div class="bn-warn" id="bn-warn" hidden><span id="bn-warn-t"></span><button class="btn small primary" id="bn-fix" type="button"></button><button class="btn small" id="bn-keep" type="button" hidden>Оставить ключ</button></div>
     </div>
     <div class="cloudc" id="cloud-card" style="display:none">
-      <div class="cc-h"><div><b>ИИ-баланс · модели Dewiar</b><span id="cc-sub"></span></div><div class="cc-pct" id="cc-pct"></div></div>
+      <div class="cc-h"><div><b>ИИ-баланс · модели YaPro Katya_3 Осмысление</b><span id="cc-sub"></span></div><div class="cc-pct" id="cc-pct"></div></div>
       <div class="cc-bar"><i id="cc-fill"></i></div>
       <div class="cc-f"><span id="cc-turns"></span><span class="cc-act"><button class="btn small primary" id="cc-top">Пополнить</button>
-        <button class="btn small" id="cc-use">Отвечать моделями Dewiar</button><button class="btn small" id="cc-ref">Обновить</button><button class="btn small" id="cc-pair" title="Код из 6 цифр и QR — в «Устройствах»">Подключить ещё устройство</button><button class="btn small danger" id="cc-off">Убрать ключ</button></span></div>
+        <button class="btn small" id="cc-use">Отвечать моделями YaPro Katya_3 Осмысление</button><button class="btn small" id="cc-ref">Обновить</button><button class="btn small" id="cc-pair" title="Код из 6 цифр и QR — в «Устройствах»">Подключить ещё устройство</button><button class="btn small danger" id="cc-off">Убрать ключ</button></span></div>
       <p class="hint cc-per" id="cc-per" style="margin:6px 0 0"></p>
       <div class="cc-prev" id="cc-prev" hidden><p id="cc-prev-t"></p><button class="btn small primary" id="cc-prev-go">Перенести прежний заряд</button></div>
       <!-- «Компания» (пилот 18.11, ui/studio/company.js): за ИИ платит компания; войти по коду руководителя -->
       <div class="cc-co" id="cc-co" hidden><span id="cc-co-t"></span><button class="btn small" id="cc-co-go" type="button"></button></div>
       <details class="cc-join" id="cc-join" hidden><summary>Компания: код от руководителя или своя</summary>
         <div class="cc-join-f"><input type="text" id="cc-join-code" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" spellcheck="false" aria-label="Код компании"><button class="btn small primary" id="cc-join-go" type="button">Войти в компанию</button></div>
-        <p class="hint">Код даёт руководитель: «Компания» → «Пригласить сотрудника». Ответы Лиры будет оплачивать компания, ваш баланс сохранится.</p><p class="res" id="cc-join-res"></p>
+        <p class="hint">Код даёт руководитель: «Компания» → «Пригласить сотрудника». Ответы Кати будет оплачивать компания, ваш баланс сохранится.</p><p class="res" id="cc-join-res"></p>
         <div class="cc-new">  <!-- 30.11: компанию руководитель создаёт в разделе «Компания» (company.js coLaunch), не здесь -->
           <b>Вы руководитель?</b>
           <p class="hint">Компания создаётся в разделе «Компания»: там же сотрудники, поручения, клиенты и общий баланс.</p>
@@ -2234,7 +2234,7 @@
             <label class="f">Пополнять на, тал.<input type="text" id="cc-auto-amt" inputmode="decimal"></label>
             <label class="f">Не больше в месяц, тал.<input type="text" id="cc-auto-cap" inputmode="decimal"></label></div>
           <p class="hint" id="cc-auto-st" style="margin:0"></p><div><button class="btn small" id="cc-auto-forget" hidden>Забыть карту</button></div></div>
-        <div class="switch" id="cc-stt-w" style="display:none;border:0;padding:4px 0 0"><div>Распознавать речь в облаке<span>Для слабого компьютера: голос в текст превращает сервер Dewiar (немного расходует заряд).</span></div>
+        <div class="switch" id="cc-stt-w" style="display:none;border:0;padding:4px 0 0"><div>Распознавать речь в облаке<span>Для слабого компьютера: голос в текст превращает сервер YaPro Katya_3 Осмысление (немного расходует заряд).</span></div>
           <label class="tg"><input type="checkbox" id="cc-stt"><i></i></label></div>
       </div>
       </details>
@@ -2242,15 +2242,15 @@
     <div class="br-change" id="br-change">
     <h2 class="bc-h">Где будет думать ассистент</h2>
     <div class="wz" id="wz">
-      <button class="wtile easy" data-w="dwkey"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Подключить мозг Dewiar</b><span>Проще всего: модели Dewiar без регистрации, на старте подарок — или аккаунт dewiar.pro, ключ, код с телефона</span></button>
+      <button class="wtile easy" data-w="dwkey"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Подключить мозг YaPro Katya_3 Осмысление</b><span>Проще всего: модели YaPro Katya_3 Осмысление без регистрации, на старте подарок — или аккаунт katya3.pro, ключ, код с телефона</span></button>
       <button class="wtile" data-w="local"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><b>На этом компьютере</b><span>Ollama или LM Studio — бесплатно и без интернета</span></button>
       <button class="wtile" data-w="server"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><b>Сервер компании или дома</b><span>vLLM, Ollama, llama.cpp на другом компьютере — нужен только адрес</span></button>
       <button class="wtile" data-w="cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg><b>Ключ любимого сервиса</b><span>OpenAI, Claude, OpenRouter, DeepSeek или любой сервис по адресу — своим ключом</span></button>
     </div>
 
     <div class="wpanel" id="w-dwkey">
-      <h3>Модели Dewiar</h3>
-      <div class="dk-have" id="dk-have"><b>Dewiar уже есть на телефоне или другом компьютере?</b>
+      <h3>Модели YaPro Katya_3 Осмысление</h3>
+      <div class="dk-have" id="dk-have"><b>YaPro Katya_3 Осмысление уже есть на телефоне или другом компьютере?</b>
         <span>Не отправляйте новую заявку — введите код с того устройства: тогда память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</span>
         <button class="btn small" id="dk-have-go">Ввести код</button></div>
       <div class="dk-join" id="dk-join" style="margin-bottom:14px">
@@ -2270,17 +2270,17 @@
         <label class="f" style="flex:1;min-width:260px">Ключ dw-… или код с другого устройства<input type="text" id="dk-key" placeholder="dw-xxxxxx-xxxxxx-xxxxxx-xxxxxx или 6 цифр" autocomplete="off" spellcheck="false"></label>
         <button class="btn primary" id="dk-go">Подключить</button>
       </div>
-      <p class="hint" style="margin-top:8px">Подойдёт и слабому компьютеру: думает сервер Dewiar, а здесь — только голос и руки.
+      <p class="hint" style="margin-top:8px">Подойдёт и слабому компьютеру: думает сервер YaPro Katya_3 Осмысление, а здесь — только голос и руки.
         Сколько осталось заряда, видно здесь и внизу меню слева.</p>
       <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Другой адрес облака</summary>
-        <label class="f" style="margin-top:8px;max-width:520px">Адрес<input type="url" id="dk-url" placeholder="https://dewiar.pro/dwrapp/cloud.php"></label></details>
+        <label class="f" style="margin-top:8px;max-width:520px">Адрес<input type="url" id="dk-url" placeholder="https://katya3.pro/dwrapp/cloud.php"></label></details>
       <p class="res" id="dk-res" style="margin-top:6px"></p>
     </div>
 
     <div class="wpanel" id="w-server">
       <h3>Адрес сервера</h3>
       <div class="actions" style="margin:0;align-items:flex-end">
-        <label class="f" style="flex:2;min-width:200px">Адрес<input type="text" id="sv-host" placeholder="192.168.1.10 или dewiar.pro"></label>
+        <label class="f" style="flex:2;min-width:200px">Адрес<input type="text" id="sv-host" placeholder="192.168.1.10 или katya3.pro"></label>
         <label class="f" style="width:120px">Порт<input type="text" id="sv-port" inputmode="numeric" placeholder="любой"></label>
         <button class="btn primary" id="sv-go">Найти</button>
       </div>
@@ -2325,13 +2325,13 @@
     </div>
 
     <div class="wdone" id="w-done" style="display:none"></div>
-    <p class="hint wadmin">Администратор прислал файл <b>.dewiar</b>? Это готовые настройки — откройте его двойным щелчком или в разделе
+    <p class="hint wadmin">Администратор прислал файл <b>.katya3</b>? Это готовые настройки — откройте его двойным щелчком или в разделе
       <a href="#" id="w-toconnect">«Подключение»</a>, и всё настроится само.</p>
     </div>
 
     <!-- своя модель — главная: подстраховка на виду, не в свёртке (у остальных её нет) -->
-    <div class="switch" id="own-fb-w" style="display:none"><div>Если своя модель не отвечает — отвечать через Dewiar<span>LM Studio или Ollama выключены —
-      ответит мозг Dewiar, а не тишина. В такие минуты вопрос уходит на сервер Dewiar; своя модель остаётся главной.</span>
+    <div class="switch" id="own-fb-w" style="display:none"><div>Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление<span>LM Studio или Ollama выключены —
+      ответит мозг YaPro Katya_3 Осмысление, а не тишина. В такие минуты вопрос уходит на сервер YaPro Katya_3 Осмысление; своя модель остаётся главной.</span>
       <span class="res" id="own-fb-res"></span></div>
       <label class="tg"><input type="checkbox" id="own-fb"><i></i></label></div>
     <details class="br-fold" id="br-models"><summary>Подключённые модели <em id="br-models-n"></em></summary>
@@ -2355,7 +2355,7 @@
     <h1>Слух</h1>
     <p class="lead">Как ассистент узнаёт своё имя и превращает вашу речь в текст.</p>
     <div class="prof on" id="srv-stt" style="padding:16px 18px;margin-bottom:22px;display:none">
-      <h3 style="font-size:15px;margin-bottom:6px">Распознавание на сервере Dewiar</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">Распознавание на сервере YaPro Katya_3 Осмысление</h3>
       <p class="hint" style="margin-bottom:12px">GigaAM на видеокарте сервера: фраза превращается в текст за доли секунды, даже на слабом компьютере. Нет связи с сервером — распознаёт этот компьютер, как обычно.</p>
       <div class="actions" style="margin:0"><button class="btn primary" id="srv-stt-go">Включить</button><span class="res" id="srv-stt-res"></span></div>
     </div>
@@ -2386,13 +2386,13 @@
         <span class="hint">После ответа и после имени можно говорить без имени. Пока вы говорите — слушаю, сколько бы ни длилась речь; короткие паузы между предложениями фразу не обрывают.</span></label>
     </div>
     <h2>Распознавание фраз</h2>
-    <label class="opt" data-eng="dewiar" id="srv-stt-opt" style="display:none"><input type="radio" name="stt"><div><b>Сервер Dewiar</b><span>Быстро и точно даже на слабом компьютере, немного расходует заряд. Настраивать ничего не нужно — работает по вашему аккаунту dewiar.pro или ключу Dewiar. Пропала связь — ассистент сам перейдёт на распознавание этого компьютера.</span></div></label>
+    <label class="opt" data-eng="katya3" id="srv-stt-opt" style="display:none"><input type="radio" name="stt"><div><b>Сервер YaPro Katya_3 Осмысление</b><span>Быстро и точно даже на слабом компьютере, немного расходует заряд. Настраивать ничего не нужно — работает по вашему аккаунту katya3.pro или ключу YaPro Katya_3 Осмысление. Пропала связь — ассистент сам перейдёт на распознавание этого компьютера.</span></div></label>
     <label class="opt" data-eng="gigaam"><input type="radio" name="stt"><div><b>GigaAM v3 на этом компьютере</b><span>Лучшее качество для русского, работает на процессоре, без интернета. Скачивается один раз, около 250 МБ.</span></div></label>
     <div class="sub" data-for="gigaam"><label class="f">Вариант модели<select data-k="stt.gigaam_model">
       <option value="gigaam-v3-e2e-rnnt">v3 e2e RNNT — с пунктуацией, точнее</option>
       <option value="gigaam-v3-e2e-ctc">v3 e2e CTC — с пунктуацией, быстрее</option>
       <option value="gigaam-v3-rnnt">v3 RNNT — без пунктуации</option></select></label></div>
-    <label class="opt" data-eng="remote"><input type="radio" name="stt"><div><b>Свой сервер распознавания</b><span>Для тех, у кого свой сервер: любой OpenAI-совместимый <kbd>/v1/audio/transcriptions</kbd> — например, GigaAM из комплекта Dewiar Server. Адрес и ключ вписываете сами.</span></div></label>
+    <label class="opt" data-eng="remote"><input type="radio" name="stt"><div><b>Свой сервер распознавания</b><span>Для тех, у кого свой сервер: любой OpenAI-совместимый <kbd>/v1/audio/transcriptions</kbd> — например, GigaAM из комплекта YaPro Katya_3 Осмысление Server. Адрес и ключ вписываете сами.</span></div></label>
     <div class="sub row" data-for="remote">
       <label class="f">Адрес<input type="url" placeholder="http://server:8090/v1" data-k="stt.remote.base_url"></label>
       <label class="f">Ключ, если нужен<input type="password" data-k="stt.remote.api_key"></label>
@@ -2401,11 +2401,11 @@
     </div>
     <label class="opt" data-eng="vosk"><input type="radio" name="stt"><div><b>Vosk</b><span>Маленькая модель из комплекта. Работает сразу, но ошибается заметно чаще.</span></div></label>
     <p class="hint" id="sttstat"></p>
-    <h2>Язык Лиры</h2>
+    <h2>Язык Кати</h2>
     <label class="f" id="stt-en">Язык разговора<select id="lang-sel">
       <option value="ru">Русский</option>
       <option value="ru_en">Русский и английский — отвечать на языке вопроса</option></select></label>
-    <p class="hint" id="lang-hint" style="margin-top:6px">Скажите по-английски — Лира поймёт и ответит по-английски английским голосом; по-русски — как обычно. Для этого один раз скачивается маленькая модель английской речи (около 40 МБ). Немецкие фразы в ответах читает немецкий голос.</p>
+    <p class="hint" id="lang-hint" style="margin-top:6px">Скажите по-английски — Катя поймёт и ответит по-английски английским голосом; по-русски — как обычно. Для этого один раз скачивается маленькая модель английской речи (около 40 МБ). Немецкие фразы в ответах читает немецкий голос.</p>
     <h2>Скачано на этом компьютере</h2>
     <p class="hint" style="margin-bottom:8px">Модели слуха: что уже есть и сколько занимает. «Скачать» — заранее, ничего не переключая.</p>
     <div class="mdl" id="mdl-ears"><p class="hint">Смотрю…</p></div>
@@ -2414,13 +2414,13 @@
   <section id="p-voice">
     <h1>Голос</h1>
     <p class="lead">Чем ассистент говорит. Голос у каждого персонажа свой — выбирается в карточке персонажа.</p>
-    <label class="opt" data-tts="dewiar" id="srv-tts" style="display:none"><input type="radio" name="tts"><div><b>Голос Dewiar — живые голоса с сервера</b><span>Тот же голос, что на телефоне: у каждого персонажа свой, Лира звучит одинаково везде. Компьютер не нагружается. Нет связи с сервером — ассистент сам перейдёт на свой голос.</span><span class="res" id="srv-tts-res"></span></div></label>
+    <label class="opt" data-tts="katya3" id="srv-tts" style="display:none"><input type="radio" name="tts"><div><b>Голос YaPro Katya_3 Осмысление — живые голоса с сервера</b><span>Тот же голос, что на телефоне: у каждого персонажа свой, Катя звучит одинаково везде. Компьютер не нагружается. Нет связи с сервером — ассистент сам перейдёт на свой голос.</span><span class="res" id="srv-tts-res"></span></div></label>
     <label class="opt" data-tts="vosk"><input type="radio" name="tts"><div><b>Vosk TTS — русские голоса (рекомендуем)</b><span>Нейросетевой синтез от создателей Vosk: чистое русское произношение и ударения, несколько мужских и женских голосов, без интернета. Скачивается один раз; пока скачивается — говорит Piper.</span></div></label>
     <div class="sub" data-for="vosk">
       <div id="vk-list" class="hint">Загружаю голоса…</div>
     </div>
     <label class="opt" data-tts="piper"><input type="radio" name="tts"><div><b>Piper на этом компьютере</b><span>Быстрый нейросетевой синтез без интернета. Четыре русских голоса, каждый скачивается при первом использовании (~60 МБ).</span></div></label>
-    <label class="opt" data-tts="remote"><input type="radio" name="tts"><div><b>Свой сервер синтеза</b><span>Для тех, у кого свой сервер голоса с адресом <kbd>/v1/audio/speech</kbd> (как у OpenAI). Голос Dewiar выбирать не здесь — он первым в списке. Если сервер недоступен — ассистент сам перейдёт на Piper.</span></div></label>
+    <label class="opt" data-tts="remote"><input type="radio" name="tts"><div><b>Свой сервер синтеза</b><span>Для тех, у кого свой сервер голоса с адресом <kbd>/v1/audio/speech</kbd> (как у OpenAI). Голос YaPro Katya_3 Осмысление выбирать не здесь — он первым в списке. Если сервер недоступен — ассистент сам перейдёт на Piper.</span></div></label>
     <div class="sub" data-for="remote">
       <div class="row">
         <label class="f">Адрес<input type="url" placeholder="http://server:8091/v1" data-k="tts.remote.base_url"></label>
@@ -2470,8 +2470,8 @@
     <h2 style="margin-top:6px">Музыка</h2>
     <label class="f" style="max-width:520px">Где включать музыку, когда просят жанр или настроение
       <select data-k="music.service">
-        <option value="auto">Сам выберу: недавно открыта Яндекс Музыка — в ней, иначе радио Dewiar</option>
-        <option value="radio">Радио Dewiar — играет сразу, внутри ассистента</option>
+        <option value="auto">Сам выберу: недавно открыта Яндекс Музыка — в ней, иначе радио YaPro Katya_3 Осмысление</option>
+        <option value="radio">Радио YaPro Katya_3 Осмысление — играет сразу, внутри ассистента</option>
         <option value="yandex">Яндекс Музыка — приложение или сайт</option>
         <option value="youtube">YouTube Music — в браузере</option>
       </select>
@@ -2517,7 +2517,7 @@
     <p class="res" id="sk-res"></p>
     <h2>Каталог навыков</h2>
     <div class="actions" style="margin-top:0">
-      <input type="url" id="cat-url" placeholder="адрес каталога, например https://dewiar.ru/skills/catalog.json" style="flex:1;min-width:260px">
+      <input type="url" id="cat-url" placeholder="адрес каталога, например https://katya3.ru/skills/catalog.json" style="flex:1;min-width:260px">
       <button class="btn" id="cat-go">Открыть каталог</button>
     </div>
     <div id="catlist" style="margin-top:8px"></div>
@@ -2542,7 +2542,7 @@
   <section id="p-look">
     <h1>Оформление</h1>
     <p class="lead">Что показывать, размер, фон виджета и то, как голос отзывается вокруг портрета, — выбираются отдельно, любые сочетания. Меняется сразу: держите виджет рядом и смотрите.</p>
-    <div class="ft lang-row" id="lang-row"><div class="ft-t"><b data-i18n="look.lang">Язык программы</b><span data-i18n="look.lang.tip">Язык студии, виджета и ответов Лиры. «Как в системе» — русский, если система на русском, иначе английский.</span></div>
+    <div class="ft lang-row" id="lang-row"><div class="ft-t"><b data-i18n="look.lang">Язык программы</b><span data-i18n="look.lang.tip">Язык студии, виджета и ответов Кати. «Как в системе» — русский, если система на русском, иначе английский.</span></div>
       <div class="ft-r"><div class="ft-seg" id="lang-seg" role="radiogroup" data-i18n-aria-label="look.lang" aria-label="Язык программы"><button type="button" role="radio" data-v="auto" aria-checked="true" data-i18n="lang.auto">Как в системе</button></div></div></div>
     <h2 id="sh-h">Что показывать</h2>
     <div class="sh" id="show-box">
@@ -2551,8 +2551,8 @@
       <p class="sh-now" id="sh-now" aria-live="polite"></p>
       <div class="sh-gs" id="sh-groups"></div>
     </div>
-    <div class="switch"><div>Пульт Лиры в блокноте<span>Первая вкладка блокнота и значок у виджета: что Лира вспоминает к вашему вопросу, что делает по шагам, что в дневнике и Радаре. Что именно показывать — шестерёнка на самом пульте. Выключите — вкладки и значка не будет.</span></div><label class="tg"><input type="checkbox" data-k="ui.pult_on"><i></i></label></div>
-    <div class="switch"><div>Образы из частиц<span>Когда Лира объясняет или рассказывает сказку, портрет раскрывается в окно с тем, о чём речь: Сатурн, кит, лиса в лесу, облака и дождь к погоде. К делам и командам — не показывает. На слабом компьютере и без видеокарты — тоже.</span></div><label class="tg"><input type="checkbox" data-k="ui.holo"><i></i></label></div>
+    <div class="switch"><div>Пульт Кати в блокноте<span>Первая вкладка блокнота и значок у виджета: что Катя вспоминает к вашему вопросу, что делает по шагам, что в дневнике и Радаре. Что именно показывать — шестерёнка на самом пульте. Выключите — вкладки и значка не будет.</span></div><label class="tg"><input type="checkbox" data-k="ui.pult_on"><i></i></label></div>
+    <div class="switch"><div>Образы из частиц<span>Когда Катя объясняет или рассказывает сказку, портрет раскрывается в окно с тем, о чём речь: Сатурн, кит, лиса в лесу, облака и дождь к погоде. К делам и командам — не показывает. На слабом компьютере и без видеокарты — тоже.</span></div><label class="tg"><input type="checkbox" data-k="ui.holo"><i></i></label></div>
     <h2>Скорость</h2>
     <div class="ft lite-row" id="lite-row"><div class="ft-t"><b>Облегчённый вид</b><span>Для слабого компьютера: без размытия и стекла, с мягкими тенями и без бесконечной анимации; облики персонажей двигаются реже. Выглядит почти так же, а студия отзывается быстрее.</span></div>
       <div class="ft-r"><div class="ft-seg" id="lite-seg" role="radiogroup" aria-label="Облегчённый вид"><button type="button" role="radio" data-v="auto" aria-checked="true">Сам</button><button type="button" role="radio" data-v="on" aria-checked="false">Включён</button><button type="button" role="radio" data-v="off" aria-checked="false">Выключен</button></div>
@@ -2575,15 +2575,15 @@
     <h2>Когда помощница говорит</h2>
     <div class="lk-grid" id="lk-fx"></div>
     <div class="switch"><div>Портрет смотрит на курсор<span>Курсор над виджетом — персонаж переводит на него взгляд, лицо чуть смещается. По умолчанию выключено. На телефоне — по наклону, там свой переключатель.</span></div><label class="tg"><input type="checkbox" data-k="ui.cursor_look"><i></i></label></div>
-    <div class="switch"><div>Виджет поверх всех окон<span>Окно Лиры всегда видно над другими программами. Выключите — и оно будет обычным окном: его можно перекрыть, а вызвать — по имени или из значка в трее.</span></div><label class="tg"><input type="checkbox" data-k="ui.on_top"><i></i></label></div>
-    <div class="switch" id="lk-smooth"><div>Прозрачное окно виджета<span>Гладкие скруглённые края виджета (Linux с композитором). Если виджет мигает, а его фон и кнопки пропадают, — выключите и перезапустите Dewiar. С видеокартой NVIDIA окно и так сплошное: там прозрачное мигало.</span></div><label class="tg"><input type="checkbox" data-k="ui.hud_smooth"><i></i></label></div>
-    <div class="switch" id="lk-sharp"><div>Чёткий текст на Wayland<span>Если экран с масштабом 125–200 % и текст Dewiar размыт (Ubuntu, GNOME), — включите и перезапустите Dewiar: окна будут рисоваться прямо в масштабе экрана. Взамен система не даст виджету держаться поверх всех окон и запоминать своё место; перетаскивать его можно, как обычно.</span></div><label class="tg"><input type="checkbox" data-k="ui.wayland_sharp"><i></i></label></div>
+    <div class="switch"><div>Виджет поверх всех окон<span>Окно Кати всегда видно над другими программами. Выключите — и оно будет обычным окном: его можно перекрыть, а вызвать — по имени или из значка в трее.</span></div><label class="tg"><input type="checkbox" data-k="ui.on_top"><i></i></label></div>
+    <div class="switch" id="lk-smooth"><div>Прозрачное окно виджета<span>Гладкие скруглённые края виджета (Linux с композитором). Если виджет мигает, а его фон и кнопки пропадают, — выключите и перезапустите YaPro Katya_3 Осмысление. С видеокартой NVIDIA окно и так сплошное: там прозрачное мигало.</span></div><label class="tg"><input type="checkbox" data-k="ui.hud_smooth"><i></i></label></div>
+    <div class="switch" id="lk-sharp"><div>Чёткий текст на Wayland<span>Если экран с масштабом 125–200 % и текст YaPro Katya_3 Осмысление размыт (Ubuntu, GNOME), — включите и перезапустите YaPro Katya_3 Осмысление: окна будут рисоваться прямо в масштабе экрана. Взамен система не даст виджету держаться поверх всех окон и запоминать своё место; перетаскивать его можно, как обычно.</span></div><label class="tg"><input type="checkbox" data-k="ui.wayland_sharp"><i></i></label></div>
     <p class="hint">На телефоне тема и анимация выбираются отдельно: «Настройки» → «Ещё» → «Оформление».</p>
   </section>
 
   <section id="p-features">
     <h1>Возможности</h1>
-    <p class="lead">Что Dewiar делает для вас и что у вас на виду — в одном месте. «Выключено» — не работает и нигде не показывается;
+    <p class="lead">Что YaPro Katya_3 Осмысление делает для вас и что у вас на виду — в одном месте. «Выключено» — не работает и нигде не показывается;
       «Без значка» — работает, но не мелькает на главной и в меню; «На главной» — работает и под рукой. Выключенное ничего не
       теряет: включите — и всё на месте. Разговор, заметки, напоминания и блокнот есть всегда.</p>
     <div class="ft-list" id="ft-list"></div>
@@ -2594,7 +2594,7 @@
     <h1>Звук и поведение</h1>
     <p class="lead">Микрофон, эхоподавление и то, как ассистент ведёт разговор.</p>
     <div class="prof on" id="wf-box" style="display:none;padding:14px 16px;margin-bottom:16px">
-      <b>Окно виджета выключено</b><p class="hint" style="margin:4px 0 10px">Оно дважды не загрузилось на этом компьютере, поэтому Dewiar работает без него: слушает голос, студия открывается из значка в трее. Чаще всего не хватает компонента «Microsoft Edge WebView2 Runtime» — это не браузер Edge, а отдельный компонент Windows: <a href="https://go.microsoft.com/fwlink/p/?LinkId=2124703" target="_blank" rel="noopener">скачать у Microsoft</a>, установить и включить окно снова.</p>
+      <b>Окно виджета выключено</b><p class="hint" style="margin:4px 0 10px">Оно дважды не загрузилось на этом компьютере, поэтому YaPro Katya_3 Осмысление работает без него: слушает голос, студия открывается из значка в трее. Чаще всего не хватает компонента «Microsoft Edge WebView2 Runtime» — это не браузер Edge, а отдельный компонент Windows: <a href="https://go.microsoft.com/fwlink/p/?LinkId=2124703" target="_blank" rel="noopener">скачать у Microsoft</a>, установить и включить окно снова.</p>
       <button class="btn small" id="wf-on">Включить окно виджета снова</button>
     </div>
     <div class="row">
@@ -2603,7 +2603,7 @@
     </div>
     <div class="switch"><div>Эхоподавление<span id="aecst">Ассистент не слышит сам себя, и его можно перебить голосом.</span></div><label class="tg"><input type="checkbox" data-k="audio.echo_cancel"><i></i></label></div>
     <div class="switch"><div>Я в наушниках<span>Эха нет — ассистент слушает и во время ответа, его можно перебить голосом, даже если эхоподавления нет (например, в Windows).</span></div><label class="tg"><input type="checkbox" data-k="audio.headphones"><i></i></label></div>
-    <div class="switch"><div>Отзываться на имя любого персонажа<span>Обычно ассистент слушает только имя активного персонажа — так меньше ложных срабатываний, а другого можно позвать через него: «Лира, позови Патрика». Включите, чтобы звать каждого по имени.</span></div><label class="tg"><input type="checkbox" data-k="all_names"><i></i></label></div>
+    <div class="switch"><div>Отзываться на имя любого персонажа<span>Обычно ассистент слушает только имя активного персонажа — так меньше ложных срабатываний, а другого можно позвать через него: «Катя, позови Катерины». Включите, чтобы звать каждого по имени.</span></div><label class="tg"><input type="checkbox" data-k="all_names"><i></i></label></div>
     <div class="switch"><div>Узнавать любые имена<span>Короткие фразы проверяет точная модель, поэтому работают имена, которых нет в словаре, — например, «Нова» или «Девиар». Немного нагружает процессор, только когда кто-то говорит.</span></div><label class="tg"><input type="checkbox" data-k="audio.asr_wake"><i></i></label></div>
     <div class="switch"><div>Звуковые сигналы<span>Короткий сигнал «слушаю» и «больше не слушаю».</span></div><label class="tg"><input type="checkbox" data-k="audio.sounds"><i></i></label></div>
     <div class="switch"><div>Сигнал «ваша очередь»<span>Тихий звук, когда ответ закончен и можно сразу говорить, без имени.</span></div><label class="tg"><input type="checkbox" data-k="audio.turn_tone"><i></i></label></div>
@@ -2618,9 +2618,9 @@
       <p class="hint" id="cap-st"></p>
       <p class="hint" id="cap-cmdh" hidden>Команда для своего сочетания: <code id="cap-cmd"></code></p>
     </div>
-    <h2>Позвать Лиру одной клавишей</h2>
+    <h2>Позвать Катю одной клавишей</h2>
     <div class="capbox" id="mic-box">
-      <div class="switch slim"><div>Сочетание клавиш в любой программе<span>Нажали — Лира слушает, как после нажатия на лицо в виджете; нажали ещё раз — перестала. Можно сделать его кнопкой микрофона: вкл и выкл.</span></div><label class="tg"><input type="checkbox" id="mic-on"><i></i></label></div>
+      <div class="switch slim"><div>Сочетание клавиш в любой программе<span>Нажали — Катя слушает, как после нажатия на лицо в виджете; нажали ещё раз — перестала. Можно сделать его кнопкой микрофона: вкл и выкл.</span></div><label class="tg"><input type="checkbox" id="mic-on"><i></i></label></div>
       <div class="row capkey">
         <label class="f">Сочетание<input type="text" id="mic-key" placeholder="Ctrl+Alt+Space" autocomplete="off" spellcheck="false" title="Нажмите нужное сочетание прямо в этом поле"></label>
         <label class="f mic-act">Что делает<select id="mic-act"><option value="call">Позвать: слушает, ещё раз — стоп</option><option value="mute">Микрофон: включить или выключить</option></select></label>
@@ -2659,24 +2659,24 @@
     <div class="prof on" style="padding:16px 18px">
       <div class="row">
         <label class="f">Как называть<input type="text" id="sv-name" placeholder="сайт"></label>
-        <label class="f">Адрес<input type="text" id="ssh-host" placeholder="dewiar.pro или 203.0.113.10"></label>
+        <label class="f">Адрес<input type="text" id="ssh-host" placeholder="katya3.pro или 203.0.113.10"></label>
       </div>
       <div class="row" style="margin-top:10px">
         <label class="f">Пользователь<input type="text" id="sv-user" placeholder="root или admin" autocomplete="off"></label>
         <label class="f">Порт SSH<input type="number" id="ssh-port" value="22" min="1" max="65535"></label>
       </div>
-      <label class="f" style="margin-top:10px">Пароль — один раз, чтобы поставить ключ Dewiar (нигде не сохраняется)<input type="password" id="sv-pass" autocomplete="new-password" placeholder="пусто — если ключ уже стоит на сервере"></label>
+      <label class="f" style="margin-top:10px">Пароль — один раз, чтобы поставить ключ YaPro Katya_3 Осмысление (нигде не сохраняется)<input type="password" id="sv-pass" autocomplete="new-password" placeholder="пусто — если ключ уже стоит на сервере"></label>
       <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Дополнительно: другие названия, свой ключ</summary>
         <div class="row" style="margin-top:10px">
           <label class="f">Ещё называть (через запятую)<input type="text" id="sv-alias" placeholder="сервер сайта, прод, vps"></label>
-          <label class="f">Свой файл ключа (вместо ключа Dewiar)<input type="text" id="sv-keyfile" placeholder="~/.ssh/id_ed25519"></label>
+          <label class="f">Свой файл ключа (вместо ключа YaPro Katya_3 Осмысление)<input type="text" id="sv-keyfile" placeholder="~/.ssh/id_ed25519"></label>
         </div>
       </details>
       <div class="actions"><button class="btn primary" id="sv-add">Добавить и проверить</button></div>
       <p class="res" id="ssh-res"></p>
     </div>
-    <h2>Ключ Dewiar</h2>
-    <p class="hint" style="margin:-4px 0 10px">Dewiar входит на серверы по своему ключу (создаётся на этом компьютере, в копию без пароля не попадает). Вход по паролю на сервере выключен? Допишите строку ниже в <kbd>~/.ssh/authorized_keys</kbd> на сервере — или выполните команду в терминале этого компьютера (пароль спросит сам терминал), затем «Добавить» с пустым паролем.</p>
+    <h2>Ключ YaPro Katya_3 Осмысление</h2>
+    <p class="hint" style="margin:-4px 0 10px">YaPro Katya_3 Осмысление входит на серверы по своему ключу (создаётся на этом компьютере, в копию без пароля не попадает). Вход по паролю на сервере выключен? Допишите строку ниже в <kbd>~/.ssh/authorized_keys</kbd> на сервере — или выполните команду в терминале этого компьютера (пароль спросит сам терминал), затем «Добавить» с пустым паролем.</p>
     <div class="sv-key" id="sv-key">ключ появится после первого сервера</div>
     <div class="actions" style="flex-wrap:wrap"><button class="btn" id="sv-key-copy">Скопировать ключ</button><button class="btn" id="sv-cmd-copy">Скопировать команду для терминала</button><button class="btn" id="sv-key-make">Создать ключ</button></div>
   </section>
@@ -2684,7 +2684,7 @@
   <section id="p-vault">
     <h1>Сейф паролей</h1>
     <p class="lead">Пароли, пин-коды, коды от домофона — и целые страницы секретов. Всё зашифровано, в заметки, Obsidian и языковую
-      модель не попадает; Лира вслух не читает никогда — только показывает на экране. По желанию — один сейф на всех ваших устройствах.</p>
+      модель не попадает; Катя вслух не читает никогда — только показывает на экране. По желанию — один сейф на всех ваших устройствах.</p>
     <div class="vl-bar">
       <label class="vl-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
         <input type="search" id="vl-q" placeholder="Найти: почта, банк, вайфай…" autocomplete="off" spellcheck="false" aria-label="Поиск в сейфе"></label>
@@ -2763,7 +2763,7 @@
       <h3 style="font-size:15px;margin-bottom:6px">Резервная копия</h3>
       <p class="hint" style="margin-bottom:8px">Быстрее — на «Главной», кнопка «Слепок знаний»: закрытый или открытый слепок одним нажатием и бережное восстановление «Добавить недостающее».</p>
       <p class="hint" style="margin-bottom:12px">Одним файлом всё, что ассистент знает и умеет: персонажи, заметки, дневник, деньги, календарь, напоминания, навыки,
-        настройки. Модели и голоса не входят — скачаются заново. Перенести на другой компьютер: сделайте копию, поставьте там Dewiar и нажмите «Восстановить».</p>
+        настройки. Модели и голоса не входят — скачаются заново. Перенести на другой компьютер: сделайте копию, поставьте там YaPro Katya_3 Осмысление и нажмите «Восстановить».</p>
       <div class="actions" style="margin:0;flex-wrap:wrap">
         <input type="password" id="bk-pass" placeholder="пароль копии — необязательно" style="flex:1;min-width:220px" autocomplete="new-password">
         <button class="btn primary" id="bk-make">Сделать копию</button>
@@ -2814,19 +2814,19 @@
   <dialog class="nwdlg" id="news-dlg" aria-labelledby="nw-title">
     <button class="nw-x" id="nw-x" type="button" title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
     <h2 id="nw-title" tabindex="-1" autofocus>Что нового</h2><p class="nwsub" id="nw-sub"></p><div id="nw-list"></div>
-    <div class="nw-ideas" id="nw-ideas"><span aria-hidden="true">💡</span><p>Что Лире уметь дальше? Поддержите голосом нужное или предложите своё.</p><button class="btn" id="nw-ideas-go" type="button">Идеи Лиры</button></div>
+    <div class="nw-ideas" id="nw-ideas"><span aria-hidden="true">💡</span><p>Что Кате уметь дальше? Поддержите голосом нужное или предложите своё.</p><button class="btn" id="nw-ideas-go" type="button">Идеи Кати</button></div>
     <div class="actions nw-foot"><button class="btn primary" id="nw-ok">Понятно</button></div>
   </dialog>
   <section id="p-ideas" class="wide">
     <div class="id-hero">
       <div class="id-bulb" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><radialGradient id="idglow" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffc35c"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs><circle cx="24" cy="20" r="19" fill="url(#idglow)" opacity=".55"/><path d="M24 7.5a11 11 0 0 0-6.6 19.8c1.3 1 2.1 2.4 2.1 4V33h9v-1.7c0-1.6.8-3 2.1-4A11 11 0 0 0 24 7.5z" fill="#fff6dc" stroke="#e8a13a" stroke-width="1.6"/><path d="M19.5 37h9M20.5 40.5h7" stroke="#b9852e" stroke-width="2" stroke-linecap="round"/><path d="M21 22.5l3 3 3-3M24 25.5V32" stroke="#e8a13a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><h1>Идеи Лиры</h1>
-        <p class="lead">Что Лире уметь дальше — решаем вместе. Поддержите голосом то, что нужно вам: чем больше голосов, тем раньше
+      <div><h1>Идеи Кати</h1>
+        <p class="lead">Что Кате уметь дальше — решаем вместе. Поддержите голосом то, что нужно вам: чем больше голосов, тем раньше
           возьмёмся. Нет вашей идеи — предложите, её увидит разработчик.</p></div>
     </div>
     <div class="id-compose">
       <label class="id-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
-        <input id="id-q" maxlength="120" placeholder="Ваша идея в двух словах: что Лире уметь?" aria-label="Ваша идея"></label>
+        <input id="id-q" maxlength="120" placeholder="Ваша идея в двух словах: что Кате уметь?" aria-label="Ваша идея"></label>
       <div class="id-sim" id="id-sim" hidden></div>
       <div class="id-new" id="id-new">
         <textarea id="id-body" rows="2" maxlength="2000" placeholder="Подробнее — зачем и как бы вы пользовались (необязательно)"></textarea>
@@ -2846,7 +2846,7 @@
     <div class="id-pager" id="id-pager" role="navigation" aria-label="Страницы"></div>
   </section>
   <section id="p-about">
-    <h1 id="ab-title">Dewiar</h1>
+    <h1 id="ab-title">YaPro Katya_3 Осмысление</h1>
     <p class="lead">Ядро работает в фоне, виджет и эта студия подключаются к нему.</p>
     <div class="prof on" style="padding:16px 18px;margin-bottom:18px">
       <h3 style="font-size:15px;margin-bottom:6px">Проверка</h3>
@@ -2864,12 +2864,12 @@
         <button class="btn" id="up-check">Проверить сейчас</button>
       </div>
       <div class="switch" style="margin-top:12px"><div data-i18n="st.upd.auto">Ставить обновления самой<span data-i18n="st.upd.auto.tip">Windows: скачанное обновление ставится, когда вы минут десять не трогаете мышь и клавиатуру, — без вопросов, за минуту, всё ваше сохраняется. На Linux система спрашивает пароль — там только по кнопке «Обновить».</span></div><label class="tg"><input type="checkbox" data-k="updates.auto_install"><i></i></label></div>
-      <label class="f" style="margin-top:12px">Адрес обновлений<input type="url" placeholder="https://dewiar.pro/dwrapp/latest.json" data-k="updates.url"></label>
+      <label class="f" style="margin-top:12px">Адрес обновлений<input type="url" placeholder="https://katya3.pro/dwrapp/latest.json" data-k="updates.url"></label>
     </div>
     <div class="prof on bug" id="bug" style="padding:16px 18px;margin-bottom:18px">
       <h3 style="font-size:15px;margin-bottom:6px">Сообщить о проблеме</h3>
       <p class="hint" style="margin-bottom:12px">Что-то не так — напишите пару слов. Разработчик увидит ваши слова, снимок экрана и журнал работы
-        (без ключей и паролей), ответит прямо сюда, а когда исправит — Dewiar скажет вам. Ещё быстрее — кнопка с жучком в виджете
+        (без ключей и паролей), ответит прямо сюда, а когда исправит — YaPro Katya_3 Осмысление скажет вам. Ещё быстрее — кнопка с жучком в виджете
         (снимет экран в момент проблемы) или голосом: «сообщи об ошибке: …».</p>
       <div class="repoffer" id="rep-offer" hidden><b>Был сбой.</b> <span id="rep-offer-t"></span> Отправлять разработчику отчёт о таких сбоях самому?
         <span class="row"><button class="btn small primary" id="rep-yes">Да, отправлять</button><button class="btn small" id="rep-no">Не надо</button></span></div>
@@ -2897,7 +2897,7 @@
       <div class="switch"><div>Анонимный пульс для разработчика<span>Раз в несколько часов: версия, система, за сколько секунд запустился, сколько было сбоев и их текст. Без разговоров, файлов, ключей и имени компьютера — так разработчик видит, что у людей ломается чаще всего.</span></div><label class="tg"><input type="checkbox" data-k="report.pulse"><i></i></label></div>
     </div>
     <details class="prof on ctxv" id="ctxv" style="padding:14px 18px;margin-top:18px">
-      <summary><b>Для отладки: что Лира сейчас учитывает</b> <span class="hint">— из чего складывается каждый её ответ</span></summary>
+      <summary><b>Для отладки: что Катя сейчас учитывает</b> <span class="hint">— из чего складывается каждый её ответ</span></summary>
       <p class="hint" style="margin:10px 0">Это читает модель перед каждым ответом. Если ответы «плывут» — посмотрите, нет ли тут
         лишнего или неверного, и поправьте там, куда ведёт ссылка.</p>
       <div id="ctxv-list"></div>
@@ -2910,13 +2910,13 @@
 
 <div id="wlc"><div class="box">
   <canvas id="wlc-ent"></canvas>
-  <h2>Привет! Я — <span class="wn">Лира</span></h2>
-  <p class="sub" id="wlc-sub">Спросите о чём-нибудь — нажмите или скажите вслух: «<span class="wn">Лира</span>, …»</p>
+  <h2>Привет! Я — <span class="wn">Катя</span></h2>
+  <p class="sub" id="wlc-sub">Спросите о чём-нибудь — нажмите или скажите вслух: «<span class="wn">Катя</span>, …»</p>
   <div class="wq" id="wlc-qs" role="group" aria-label="Первый вопрос"></div>
-  <div class="wbrain" id="wlc-brain" hidden><div><b>Сначала — мозг: кто будет думать</b><span id="wlc-brain-t">Бесплатно: облако Dewiar по входу или своя модель на компьютере (Ollama, LM Studio).</span></div><button class="btn primary" data-go="brain">Подключить</button></div>
+  <div class="wbrain" id="wlc-brain" hidden><div><b>Сначала — мозг: кто будет думать</b><span id="wlc-brain-t">Бесплатно: облако YaPro Katya_3 Осмысление по входу или своя модель на компьютере (Ollama, LM Studio).</span></div><button class="btn primary" data-go="brain">Подключить</button></div>
   <div class="wans" id="wlc-ans" hidden aria-live="polite"><i class="wans-ava" aria-hidden="true"></i><p></p></div>
   <div class="actions"><button class="btn link" id="wlc-intro" title="Персонаж сам расскажет о себе голосом и проверит микрофон">👋 Познакомиться голосом</button><span class="grow"></span><button class="btn" id="wlc-later">Позже</button><button class="btn primary" id="wlc-done" hidden>Готово</button></div>
-  <p class="wlegal" id="wlc-legal">Пользуясь Dewiar, вы принимаете <a href="https://dewiar.pro/dwrapp/terms" target="_blank" rel="noopener">Условия использования</a> и <a href="https://dewiar.pro/dwrapp/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>. Анонимный пульс выключается в «О программе».</p>
+  <p class="wlegal" id="wlc-legal">Пользуясь YaPro Katya_3 Осмысление, вы принимаете <a href="https://katya3.pro/dwrapp/terms" target="_blank" rel="noopener">Условия использования</a> и <a href="https://katya3.pro/dwrapp/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>. Анонимный пульс выключается в «О программе».</p>
 </div></div>
 <div class="drawer" id="help"><button class="btn icon hx" id="help-x" title="Закрыть">✕</button><div id="help-body"></div></div>
 <div class="drawer" id="drawer">
@@ -2933,10 +2933,10 @@
     <label class="f">Характер<textarea id="e-char" placeholder="Кто это, как говорит, на «ты» или на «вы»…"></textarea></label>
   </div>
   <h2>Знания</h2>
-  <p class="hint" style="margin:-4px 0 10px">По чему персонаж отвечает: папки на этом компьютере (без интернета и входа — PDF, Word, текст, Markdown) и базы с сайта Dewiar — ваши папки и разделы публичной библиотеки. Перед каждым ответом он ищет в них нужное и опирается на найденное.</p>
+  <p class="hint" style="margin:-4px 0 10px">По чему персонаж отвечает: папки на этом компьютере (без интернета и входа — PDF, Word, текст, Markdown) и базы с сайта YaPro Katya_3 Осмысление — ваши папки и разделы публичной библиотеки. Перед каждым ответом он ищет в них нужное и опирается на найденное.</p>
   <div id="e-kb"></div>
   <h2>Мозг</h2>
-  <p class="hint" style="margin:-4px 0 10px">Кем думает этот персонаж. «Как у всех» — общий мозг из раздела «Мозг». Можно дать каждому свою модель: Лире — модели Dewiar, Кодеру — модель для кода, Патрику — Claude или GPT по вашему ключу. Переключать вручную больше не нужно.</p>
+  <p class="hint" style="margin:-4px 0 10px">Кем думает этот персонаж. «Как у всех» — общий мозг из раздела «Мозг». Можно дать каждому свою модель: Кате — модели YaPro Katya_3 Осмысление, Кодеру — модель для кода, Катерине — Claude или GPT по вашему ключу. Переключать вручную больше не нужно.</p>
   <div class="brainpick" id="e-brain" role="radiogroup" aria-label="Мозг персонажа"></div>
   <h2>Память</h2>
   <p class="hint" style="margin:-4px 0 10px">Что этот персонаж помнит о вас. «Общая» — одна память на всех персонажей. «Своя» — он помнит только то, что рассказали ему, а другие этого не знают.</p>
@@ -3008,7 +3008,7 @@
 <script src="assets/vendor/zxing.min.js"></script>
 <script src="assets/codes.js"></script>
 <script src="assets/refnet.js"></script>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script src="assets/dialog.js"></script>
 <script src="assets/ctxmenu.js"></script>
 <script src="assets/qrcode.js"></script>
@@ -3037,7 +3037,7 @@
 <script src="studio/connect.js"></script>
 <script src="studio/plugins.js"></script>
 <script src="studio/sshlink.js"></script>
-<script src="studio/dewiar.js"></script>
+<script src="studio/katya3.js"></script>
 <script src="studio/look.js"></script>
 <script src="studio/home.js"></script>
 <script src="studio/show.js"></script>

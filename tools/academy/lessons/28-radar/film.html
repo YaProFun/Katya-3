@@ -2,9 +2,9 @@
 <html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../../../ui/assets/fonts.css">
 <style>
-/* Урок 28 · Радар. Светлый неоморфизм серии. Главная вещь урока — двадцать вкладок новостей заменяет один экран: ссылки вставили разом — Лира читает сама, ставит каждому материалу сигнал (луч радара проходит по полю — точки загораются), утром — бриф дня, срочное — сразу на телефон, а на вопрос «почему все пишут про ИИ-агентов?» отвечает по прочитанному со ссылками. */
+/* Урок 28 · Радар. Светлый неоморфизм серии. Главная вещь урока — двадцать вкладок новостей заменяет один экран: ссылки вставили разом — Катя читает сама, ставит каждому материалу сигнал (луч радара проходит по полю — точки загораются), утром — бриф дня, срочное — сразу на телефон, а на вопрос «почему все пишут про ИИ-агентов?» отвечает по прочитанному со ссылками. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -142,12 +142,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 28 · Радар</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 28 · Радар</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="12.5" r="4.2"/><path d="M12 12.5l6.2-5.8"/><circle cx="15.6" cy="9.4" r="1"/><path d="M19.5 2.8v2.8M18.1 4.2h2.8"/></svg></div>
-    <div id="t-title"><h1>Радар</h1><p>Лира читает вашу тему за вас — и говорит главное первым</p></div></div>
+    <div id="t-title"><h1>Радар</h1><p>Катя читает вашу тему за вас — и говорит главное первым</p></div></div>
 
   <div class="layer" id="L-left">
-    <div class="st" id="stu"><nav><div class="g">Главное</div><span><i>🏠</i>Главная</span><span><i>✳️</i>Нода Лиры</span><div class="g">Для себя</div><span><i>💬</i>Чат</span><span><i>📅</i>Календарь</span><span><i>📝</i>Заметки</span><div class="g">Лира делает сама</div><span><i>🧩</i>Задачи</span><span><i>👁</i>Дозор</span><span><i>🎙</i>Подкасты</span><div class="g">Работа</div><span><i>🌐</i>Сайты</span><span class=on><i>📡</i>Радар</span><span><i>🎧</i>Суфлёр</span><span><i>✈️</i>Бот в Telegram</span></nav>
+    <div class="st" id="stu"><nav><div class="g">Главное</div><span><i>🏠</i>Главная</span><span><i>✳️</i>Нода Кати</span><div class="g">Для себя</div><span><i>💬</i>Чат</span><span><i>📅</i>Календарь</span><span><i>📝</i>Заметки</span><div class="g">Катя делает сама</div><span><i>🧩</i>Задачи</span><span><i>👁</i>Дозор</span><span><i>🎙</i>Подкасты</span><div class="g">Работа</div><span><i>🌐</i>Сайты</span><span class=on><i>📡</i>Радар</span><span><i>🎧</i>Суфлёр</span><span><i>✈️</i>Бот в Telegram</span></nav>
       <div class="pg"><h3>Радар</h3><small>Главное в вашей нише за сутки: сигналы, тренды и выводы</small>
         <div class="chs"><span><b id="c-src">0</b> источников</span><span><b id="c-day">0</b> разобрано за сутки</span><span>сегодня <b id="c-lim">0</b> из 60 разборов</span></div>
         <div class="tabs" id="tabs"><i data-t="0">Пульс</i><i data-t="1">Лента</i><i data-t="2">Тренды</i><i data-t="3">Источники</i><i data-t="4">Разум</i><i data-t="5">Галактика</i></div>
@@ -163,10 +163,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
         <div class="pane" id="pA"><div class="two" style="margin-top:0;grid-template-columns:1fr 1.25fr">
             <div class="cd"><div class="bm">Бриф собран в 7:00 · по 47 материалам</div><div class="bh">Неделя уязвимостей: PHP и curl, а ИИ-агенты дешевеют</div>
               <ul class="bp"><li>Утечка исходников PHP: в сеть попали ключи сборки — проверьте зависимости.</li><li>В curl — переполнение при разборе заголовков прокси.</li><li>Gemini 4 Carbon: агентная модель в 2–6 раз дешевле.</li></ul></div>
-            <div class="cd"><h4>Спросите Лиру о теме</h4><div class="bm">Ответ — по прочитанному Радаром, со ссылками на материалы.</div>
+            <div class="cd"><h4>Спросите Катю о теме</h4><div class="bm">Ответ — по прочитанному Радаром, со ссылками на материалы.</div>
               <div class="aq"><div class="in ph" id="aq">Например: что важного за неделю?</div><div class="go" id="ago">→</div></div>
               <div class="sg"><span>Что главное за неделю?</span><span>Почему растёт «ии-агенты»?</span><span>Что сделать первым?</span></div>
-              <div class="an" id="an"><b id="anq">Почему все вдруг пишут про ИИ-агентов?</b><div class="dots" id="adots"><i></i><i></i><i></i>Лира читает материалы…</div>
+              <div class="an" id="an"><b id="anq">Почему все вдруг пишут про ИИ-агентов?</b><div class="dots" id="adots"><i></i><i></i><i></i>Катя читает материалы…</div>
                 <p id="ant"></p><ol id="anr"><li>Google выпустила Gemini 4 Carbon — @ai_newz</li><li>Биржа автоматизировала диагностику с LLM — habr.com</li></ol></div></div></div></div>
       </div></div>
     <div class="toast" id="hot"><i>⚡</i><div><small>РАДАР · СРОЧНО · СИГНАЛ 9,4</small><b>Утечка исходников PHP: в сеть попали ключи сборки</b></div></div>
@@ -178,14 +178,14 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr lock">
     <div class="tm">7:42</div><div class="dd">четверг, 12 ноября</div>
-    <div class="pn" id="pn"><small><img src="../../../../data/avatars/lira.webp" alt="">DEWIAR · РАДАР · сейчас</small><b>⚡ Срочно: утечка исходников PHP</b>
+    <div class="pn" id="pn"><small><img src="../../../../data/avatars/katya.webp" alt="">KATYA3 · РАДАР · сейчас</small><b>⚡ Срочно: утечка исходников PHP</b>
       <span>В сеть попали ключи сборки. Проверьте зависимости и обновите PHP сегодня.</span></div></div></div></div>
   <svg id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#24324a" stroke-width="1.6" stroke-linejoin="round"/></svg>
 
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -201,14 +201,14 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  add: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  pulse: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  urgent: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  ask: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  how: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end: { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  add: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  pulse: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  urgent: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  ask: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  how: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end: { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -217,8 +217,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -244,7 +244,7 @@ window.render = function (T, f) {
   const tap = (el, t0) => { const k = (T - t0) / 0.6; const on = k > 0 && k < 1;
     el.style.setProperty("--ta", on ? (1 - k).toFixed(3) : 0); el.style.setProperty("--ts", on ? (1 + k * 0.2).toFixed(3) : 1);
     el.style.transform = k > 0 && k < 0.22 ? "scale(.95)" : ""; };
-  // студия: «Источники» → «Пульс»; срочное — на телефоне; потом «Спросите Лиру о теме»
+  // студия: «Источники» → «Пульс»; срочное — на телефоне; потом «Спросите Катю о теме»
   const a0 = at("s3a"), ad = LN.s3a.dur, tType = a0 + 0.4, tTyped = a0 + ad * 0.62, tAdd = a0 + ad * 0.78;
   const stuOn = Math.min(out((T - at("s2b") - 0.4) / 0.5), 1 - out((T - s("urgent").start + 0.4) / 0.4)) + (T > s("ask").start ? out((T - s("ask").start - 0.2) / 0.5) * (1 - out((T - s("how").start + 0.4) / 0.4)) : 0);
   vis($("#stu"), clamp(stuOn), 24, .97);
@@ -294,7 +294,7 @@ window.render = function (T, f) {
   [...$("#studio").querySelectorAll(".row")].forEach((c, i) => vis(c, out((T - s("how").start - 0.6 - i * 0.3) / 0.4), 12));
 
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -306,7 +306,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

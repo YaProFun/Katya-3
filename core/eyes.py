@@ -20,7 +20,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-log = logging.getLogger("dewiar.eyes")
+log = logging.getLogger("katya3.eyes")
 MAX_SIDE = 1600
 
 
@@ -32,7 +32,7 @@ _FF = {}                 # проверенный ffmpeg: {"path"} и слома
 
 
 def _bundled_ffmpeg():
-    """ffmpeg из пакета imageio-ffmpeg (едет с Dewiar) или None."""
+    """ffmpeg из пакета imageio-ffmpeg (едет с YaPro Katya_3 Осмысление) или None."""
     try:
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
@@ -123,7 +123,7 @@ def _portal_screenshot(env, timeout=30):
         bus = (Gio.DBusConnection.new_for_address_sync(addr, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
                                                        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
                if addr else Gio.bus_get_sync(Gio.BusType.SESSION, None))
-        token = "dewiar" + uuid.uuid4().hex[:8]
+        token = "katya3" + uuid.uuid4().hex[:8]
         sender = bus.get_unique_name()[1:].replace(".", "_")
         req_path = f"/org/freedesktop/portal/desktop/request/{sender}/{token}"
         box = {}
@@ -172,10 +172,10 @@ def _win_screen():
 
 def capture_screen(env):
     """Снимок всего экрана -> байты PNG; EyesError со списком неудавшихся способов. env — окружение графического
-    сеанса пользователя (DISPLAY, WAYLAND_DISPLAY, DBUS_SESSION_BUS_ADDRESS); DEWIAR_NO_PORTAL — без портала;
-    DEWIAR_FAKE_SCREEN — файл-картинка вместо экрана (проверки без графического сеанса)."""
-    if os.environ.get("DEWIAR_FAKE_SCREEN"):
-        return Path(os.environ["DEWIAR_FAKE_SCREEN"]).read_bytes()
+    сеанса пользователя (DISPLAY, WAYLAND_DISPLAY, DBUS_SESSION_BUS_ADDRESS); KATYA3_NO_PORTAL — без портала;
+    KATYA3_FAKE_SCREEN — файл-картинка вместо экрана (проверки без графического сеанса)."""
+    if os.environ.get("KATYA3_FAKE_SCREEN"):
+        return Path(os.environ["KATYA3_FAKE_SCREEN"]).read_bytes()
     if WIN:
         try:
             return _win_screen()
@@ -192,7 +192,7 @@ def capture_screen(env):
     wayland = bool(env.get("WAYLAND_DISPLAY")) or env.get("XDG_SESSION_TYPE") == "wayland"
     errors = []
     attempts = []
-    if not os.environ.get("DEWIAR_NO_PORTAL"):
+    if not os.environ.get("KATYA3_NO_PORTAL"):
         attempts.append(("портал", lambda: _portal_screenshot(env)))
     for name, cmd in (("gnome-screenshot", ["gnome-screenshot", "-f", str(tmp)]),
                       ("spectacle", ["spectacle", "-b", "-n", "-f", "-o", str(tmp)]),
@@ -220,8 +220,8 @@ def capture_screen(env):
 
 def capture_camera(device="/dev/video0", timeout=20):
     """Один кадр с камеры -> байты JPEG. На Windows device — имя устройства DirectShow (путь /dev/… — значит первая
-    камера). DEWIAR_FAKE_CAMERA — тестовая картинка ffmpeg вместо камеры (для проверок)."""
-    if os.environ.get("DEWIAR_FAKE_CAMERA"):
+    камера). KATYA3_FAKE_CAMERA — тестовая картинка ffmpeg вместо камеры (для проверок)."""
+    if os.environ.get("KATYA3_FAKE_CAMERA"):
         src = ["-f", "lavfi", "-i", "testsrc=size=1280x720:rate=10"]
     elif WIN:
         name = device if device and not device.startswith("/dev/") else (list_cameras() or [""])[0]
@@ -236,7 +236,7 @@ def capture_camera(device="/dev/video0", timeout=20):
         src = ["-f", "v4l2", "-i", device]
     ff = ffmpeg_path()
     if not ff:
-        raise EyesError("для камеры нужен ffmpeg — переустановите Dewiar или поставьте: sudo apt install ffmpeg")
+        raise EyesError("для камеры нужен ffmpeg — переустановите YaPro Katya_3 Осмысление или поставьте: sudo apt install ffmpeg")
     # идея №165 (08.11): ffmpeg, убитый по тайм-ауту посреди съёмки, не закрывал камеру — у камеры с микрофоном на одном
     # USB «зависал» общий драйвер. Не успел — сперва просим закончить по-хорошему («q»), и только потом — убить
     p = subprocess.Popen([ff, "-loglevel", "error"] + src + ["-vf", "select=gte(n\\,8)", "-frames:v", "1",

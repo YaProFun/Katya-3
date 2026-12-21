@@ -1,5 +1,5 @@
 #!/bin/bash
-# Поднять рабочую среду Dewiar с нуля (30.10: среда перезапустилась — пропали библиотеки, сборка Android и ключ).
+# Поднять рабочую среду YaPro Katya_3 Осмысление с нуля (30.10: среда перезапустилась — пропали библиотеки, сборка Android и ключ).
 # Запуск из корня исходников:  bash tools/setup_env.sh
 # Ставит: инструменты сборки Android, PHP, ffmpeg, Python-библиотеки программы и проверок. Ключ подписи сам не появится —
 # его даёт владелец (см. docs/RESTART.md → «Если пропала рабочая среда»).
@@ -23,12 +23,12 @@ pip install -q --break-system-packages playwright >/dev/null 2>&1 || true
 python3 -c "import playwright" 2>/dev/null && { python3 -m playwright install chromium >/dev/null 2>&1 || echo "Chromium для проверок — поставьте: python3 -m playwright install chromium"; }
 
 say "Ключ подписи Android"
-K=/home/claude/dewiar-keys/dewiar-release.jks
+K=/home/claude/katya3-keys/katya3-release.jks
 if [ -f "$K" ] && [ -f "$K.pass" ]; then
   chmod 600 "$K" "$K.pass"
   keytool -list -keystore "$K" -storepass:file "$K.pass" >/dev/null 2>&1 && echo "ключ на месте, пароль подходит" || echo "ключ есть, но пароль не подходит"
 else
-  echo "ключа нет: положите dewiar-release.jks и файл с паролем dewiar-release.jks.pass в /home/claude/dewiar-keys/ (права 600)"
+  echo "ключа нет: положите katya3-release.jks и файл с паролем katya3-release.jks.pass в /home/claude/katya3-keys/ (права 600)"
 fi
 
 say "Проверка"

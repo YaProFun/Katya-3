@@ -8,10 +8,10 @@
 import json, os, re, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS")
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_HOME=str(tmp / "home"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_HOME=str(tmp / "home"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

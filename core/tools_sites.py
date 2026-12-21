@@ -56,7 +56,7 @@ def t_site_create(a, ctx):
             f"редактор — студия → «Сайты». {('Заметка: ' + note + '. ') if note else ''}"
             "Скажи одной-двумя фразами, что получилось, и предложи: поменять что угодно одной фразой (цвета, шрифт, разделы, "
             "«другой дизайн»), прислать фото и цены" + (f", назвать {', '.join(miss)}" if miss else "") + ", а когда понравится — опубликовать на "
-            "dewiar.pro под своим именем. Отзывы и людей не выдумывай." + _eyes(ctx, page, describe or s.get("name") or ""))
+            "katya3.local под своим именем. Отзывы и людей не выдумывай." + _eyes(ctx, page, describe or s.get("name") or ""))
 
 
 def t_site_edit(a, ctx):
@@ -92,13 +92,13 @@ def t_site_show(a, ctx):
     s = S.get(sid)
     if a.get("zip"):                                  # 15.11: сайт на свой хостинг и домен — тот же архив, что в студии
         out = S.export_zip(sid)
-        if not os.environ.get("DEWIAR_DRY_TOOLS"):
+        if not os.environ.get("KATYA3_DRY_TOOLS"):
             import export as X
             X.reveal(out)
         return (f"Архив сайта «{s['name']}» — {out.name} в «Загрузках» (открыла папку). Скажи коротко: файлы архива положить в корень "
                 "сайта на хостинге (public_html), домен направить на хостинг у регистратора; внутри — «КАК-ПОСТАВИТЬ.txt». "
-                + ("Заявки с формы придут в «Клиенты», пока сайт опубликован в Dewiar." if (s.get("published") or {}).get("url")
-                   else "Форма заявки заработает, если сайт опубликовать в Dewiar и скачать архив снова."))
+                + ("Заявки с формы придут в «Клиенты», пока сайт опубликован в YaPro Katya_3 Осмысление." if (s.get("published") or {}).get("url")
+                   else "Форма заявки заработает, если сайт опубликовать в YaPro Katya_3 Осмысление и скачать архив снова."))
     others = [x["name"] for x in items if x["id"] != sid]
     pub = (s.get("published") or {})
     return (f"Открыла сайт «{s['name']}» в браузере" + (f" (в интернете: {pub.get('url')}" + (", ЗАБЛОКИРОВАН администратором: " + pub.get("reason", "") if pub.get("status") == "blocked" else "") + ")" if pub.get("url") else ", он ещё не опубликован")
@@ -116,7 +116,7 @@ def t_site_publish(a, ctx):
             raise ToolError(f"Имя «{n}» не подходит: {p}. Предложи человеку 2–3 имени латиницей и спроси, какое взять.")
         chk = S.check_name(n, sid)
         if not chk.get("free"):
-            raise ToolError(f"Адрес {n}.dewiar.pro уже занят. Предложи другие имена латиницей (с городом, с дефисом) и спроси.")
+            raise ToolError(f"Адрес {n}.katya3.local уже занят. Предложи другие имена латиницей (с городом, с дефисом) и спроси.")
         s = S.publish(sid, n)
     except SiteError as e:
         raise ToolError(str(e)) from e
@@ -214,7 +214,7 @@ def t_site_review(a, ctx):
 
 def t_plugin_enable(a, ctx):
     """«Нарисуй открытку», а «Художник» выключен (04.11: «я не умею рисовать») — включить готовый плагин из каталога после
-    «Выполнить?». Только готовые плагины Dewiar (не свои и не пришедшие с других компьютеров) и только выключенные."""
+    «Выполнить?». Только готовые плагины YaPro Katya_3 Осмысление (не свои и не пришедшие с других компьютеров) и только выключенные."""
     eng = (ctx or {}).get("engine")
     P = getattr(eng, "plugins", None)
     if P is None:
@@ -248,7 +248,7 @@ def _maker(ctx):
 
 
 def _maker_by(M, a):
-    """«Пусть Патрик сделает» — by: имя персонажа -> его id (модель персонажа); пусто — тот, кто отвечает."""
+    """«Пусть Катерина сделает» — by: имя персонажа -> его id (модель персонажа); пусто — тот, кто отвечает."""
     name = str((a or {}).get("by") or "").strip()
     if not name:
         return None
@@ -272,7 +272,7 @@ def _plugin_done(ctx, r, open_=True):
 
 
 def t_plugin_create(a, ctx):
-    """«Сделай плагин, который показывает статистику наших разговоров» — Лира пишет страницу и встраивает её в студию."""
+    """«Сделай плагин, который показывает статистику наших разговоров» — Катя пишет страницу и встраивает её в студию."""
     from plugin_maker import MakerError
     M = _maker(ctx)
     describe = " ".join(str(a.get("describe") or "").split())
@@ -295,7 +295,7 @@ def t_plugin_create(a, ctx):
 
 
 def t_plugin_change(a, ctx):
-    """«Сделай крупнее», «добавь график», «верни как было» — новая версия плагина, сделанного Лирой."""
+    """«Сделай крупнее», «добавь график», «верни как было» — новая версия плагина, сделанного Катей."""
     from plugin_maker import MakerError
     M = _maker(ctx)
     req = " ".join(str(a.get("request") or "").split())

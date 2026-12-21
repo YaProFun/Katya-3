@@ -1,10 +1,10 @@
-"""№431 (31.10, Windows, тема «Графит», свой размер карточки 280×360): «у окна Лиры видны острые углы — не скрыты».
+"""№431 (31.10, Windows, тема «Графит», свой размер карточки 280×360): «у окна Кати видны острые углы — не скрыты».
 Форма окна (SetWindowRgn) осталась от прежнего, большего размера: её скруглённые углы — за краями окна, а сторож
 формы проверял только «форма есть». Теперь сторож сверяет рамку формы с окном (winshell.shape_fits → fits_box) и
 ставит форму заново, если размер не тот."""
 import ast, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

@@ -2,13 +2,13 @@
 виджета» — на месте «Вижн» (тот же id: кто его выбрал, получит новую) «Полночь»: глубокий сине-чёрный, как блокнот;
 тем в списке не прибавилось. 2) Значок открытого блокнота в виджете — синим акцентом («цвет ссылок, приелся», на
 «Вижн» сливался) — теперь цветом значков нижней панели и спокойной подложкой. Студия «Полночь» — все 56 разделов читаются
-(tests/contrast1018_test.py с DEWIAR_VIVID="vision")."""
+(tests/contrast1018_test.py с KATYA3_VIVID="vision")."""
 import os
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

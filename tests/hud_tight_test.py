@@ -9,7 +9,7 @@
 — готовая задача с кнопками и вопрос «Да/Нет» не уезжают на панель кнопок."""
 import os, shutil, sys, tempfile
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,7 +22,7 @@ def ok(c, m):
 from playwright.sync_api import sync_playwright  # noqa: E402
 tmp = Path(tempfile.mkdtemp()) / "ui"
 shutil.copytree(SRC / "ui", tmp)
-(tmp / "assets/dewiar.js").write_text("""
+(tmp / "assets/katya3.js").write_text("""
 window.api = () => null;
 window.core = { _on: {}, on(k, f) { (this._on[k] = this._on[k] || []).push(f); return this; }, async call() { return {}; } };
 """, encoding="utf-8")
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         g = pg.evaluate("() => ({ task_b: document.querySelector('#task').getBoundingClientRect().bottom, bar_t: document.querySelector('#bar').getBoundingClientRect().top, btns: document.querySelectorAll('#task .tbtn button').length })")
         ok(g["btns"] == 3 and g["task_b"] <= g["bar_t"] + 1, f"{h}: готовая задача с кнопками — над панелью, не на ней: {g}")
         pg.evaluate("""() => { tasks.y.status = 'running'; tasks.y.progress = [1, 7]; tasks.y.activity = 'run_command'; renderTask();
-            tlReset('Лира, а теперь на основании расшифровки сделай презентацию'); showCap('Лира, а теперь на основании расшифровки сделай презентацию', '');
+            tlReset('Катя, а теперь на основании расшифровки сделай презентацию'); showCap('Катя, а теперь на основании расшифровки сделай презентацию', '');
             TL.steps = [{}, {}]; moreBtn(); for (const f of core._on.confirm || []) f({ text: 'Выполнить команду? Подробности — на экране.' }); }""")
         pg.wait_for_timeout(400)
         g = pg.evaluate(GEOM.replace("bar_t: r('#bar').top", "bar_t: r('#bar').top, yn_t: r('#yn').top, yn_b: r('#yn').bottom"))

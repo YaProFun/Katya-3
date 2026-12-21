@@ -1,4 +1,4 @@
-"""Команды окон (студия, виджет, телефон): Telegram, карта памяти, экзамен, память персонажей, «Мои файлы» (mm_), аккаунт dewiar.pro.
+"""Команды окон (студия, виджет, телефон): Telegram, карта памяти, экзамен, память персонажей, «Мои файлы» (mm_), аккаунт katya3.local.
 Часть разбора CommandsMixin.command (core/engine_commands.py; чистое ядро, 1.0.9 — docs/CORE_PLAN.md): ветки
 проверяются по порядку, как раньше в одном методе; команда не своя — NotImplemented, и разбор идёт дальше."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
@@ -12,9 +12,9 @@ class AccountCommands:
             try:
                 if cmd == "tg_connect":
                     r = tg.connect(a.get("token", ""), a.get("api", ""))
-                elif cmd == "tg_connect_shared":            # общий бот Dewiar — через аккаунт сайта
+                elif cmd == "tg_connect_shared":            # общий бот YaPro Katya_3 Осмысление — через аккаунт сайта
                     # без аккаунта — по ключу этого компьютера; адреса пробуем по очереди: из настроек, с сайта
-                    # аккаунта, общий dewiar.pro
+                    # аккаунта, общий katya3.local
                     # Вошли в аккаунт — бот аккаунта (один на все компьютеры и телефон; уже привязан — подхватывается без
                     # кода); сайт аккаунт не принял — по ключу этого компьютера, как раньше
                     from telegram import SHARED_URL, TelegramAuthError
@@ -84,9 +84,9 @@ class AccountCommands:
             n = examtrace.remove(self.workspace, self.money, self.done, list(a.get("items") or []))
             log.info("🧹 записи экзамена убраны: %s", n)     # удаление уйдёт ближайшей синхронизацией — и с телефона тоже
             return {"removed": n}
-        if cmd == "exam_history" and os.environ.get("DEWIAR_EXAM_LAUNCH"):
+        if cmd == "exam_history" and os.environ.get("KATYA3_EXAM_LAUNCH"):
             # экзамен (№625–628): разговор до сценария — как его оставило прошлое (например, перебитый вопрос «Выполнить?»).
-            # Только в ядре экзамена (DEWIAR_EXAM_LAUNCH ставит exam.py); строки — {role: user|assistant, content}
+            # Только в ядре экзамена (KATYA3_EXAM_LAUNCH ставит exam.py); строки — {role: user|assistant, content}
             items = [{"role": m["role"], "content": str(m["content"])[:2000], "who": self.s.get("persona")}
                      for m in (a.get("items") or [])[:12] if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
             self.history += items
@@ -147,7 +147,7 @@ class AccountCommands:
                         self.telegram.leave()
                         self.emit("telegram", **self.telegram.public())
                     r = self.account.logout()
-                elif cmd == "account_stt":                # «Распознавание на сервере Dewiar» — вкл/выкл
+                elif cmd == "account_stt":                # «Распознавание на сервере YaPro Katya_3 Осмысление» — вкл/выкл
                     self.s.update({"stt": {"auto_from": ""}})   # №513: выбрали сами — это уже не временная замена
                     if a.get("on"):
                         url = self.account.service_url("stt")
@@ -161,7 +161,7 @@ class AccountCommands:
                     self.apply_engines()
                     self.emit("settings", settings=self.s.snapshot())
                     r = self.account.status()
-                elif cmd == "account_tts":                # «Голос с сервера Dewiar» — вкл/выкл
+                elif cmd == "account_tts":                # «Голос с сервера YaPro Katya_3 Осмысление» — вкл/выкл
                     if a.get("on"):
                         url = self.account.service_url("tts")
                         if not url:

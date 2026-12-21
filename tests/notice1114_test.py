@@ -1,4 +1,4 @@
-"""«Лира заметила» (0.97, владелец 14.11: «если бы Лира сама иногда делала что-то полезное — напоминала бы о себе и
+"""«Катя заметила» (0.97, владелец 14.11: «если бы Катя сама иногда делала что-то полезное — напоминала бы о себе и
 показывала пользу без отторжения… предупредила о дожде… а не так, что каждое утро будет злить»). Телефон удерживает хуже
 всего: через 7 дней возвращаются 19 % новых против 36 % у компьютера (аналитика 14.11).
 
@@ -9,7 +9,7 @@
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -19,14 +19,14 @@ def ok(c, m):
         fails.append(m)
 
 
-java = (ROOT / "android/src/pro/dewiar/app/Notice.java").read_text(encoding="utf-8")
+java = (ROOT / "android/src/pro/katya3/app/Notice.java").read_text(encoding="utf-8")
 ok("setPeriodic(3 * 60 * 60 * 1000L)" in java, "фоновая проверка — раз в ~3 часа")
 ok("h < 8 || h >= 21" in java and 'today.equals(sp.getString("notice_day"' in java, "тихие часы и не чаще раза в день")
 ok("if (why.isEmpty()) return \"\";" in java, "нет повода — тишина")
 ok(all(k in java for k in ("prob >= 60", "code >= 95", "tmax >= 30", "tmin <= -15", "gust >= 15")), "поводы погоды: осадки от 60 %, гроза, жара, мороз, ветер")
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
 ok('android:name=".Notice"' in man and "BIND_JOB_SERVICE" in man, "служба объявлена")
-ok("public void notice(String json)" in (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8"), "мост: Bridge.notice")
+ok("public void notice(String json)" in (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8"), "мост: Bridge.notice")
 
 www = Path(tempfile.mkdtemp()) / "www"
 subprocess.run(["bash", str(ROOT / "android/tools/www_assemble.sh"), str(www)], check=True, capture_output=True)

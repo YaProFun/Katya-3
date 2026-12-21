@@ -4,7 +4,7 @@
 android/assets/www/app.js (bareCalls) — разбирают его одинаково; ext — в ходе уже читали внешнее."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

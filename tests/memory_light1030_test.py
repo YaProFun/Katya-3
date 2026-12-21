@@ -5,7 +5,7 @@
 import json, os, random, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -28,7 +28,7 @@ for i in range(12):
 for i in range(14):
     nodes.append({"id": f"s{i}", "kind": "skill", "label": f"skill-{i}", "degree": 1})
 for i in range(6):
-    nodes.append({"id": f"e{i}", "kind": "entity", "label": ["Минск", "Аргон", "Лира", "Андрей", "Офис", "Дача"][i], "degree": 3})
+    nodes.append({"id": f"e{i}", "kind": "entity", "label": ["Минск", "Аргон", "Катя", "Андрей", "Офис", "Дача"][i], "degree": 3})
 edges = [{"from": n["id"], "to": "h-" + n["kind"], "kind": "hub", "w": 0.5} for n in nodes if n["kind"] in ("note", "diary", "skill")]
 edges += [{"from": f"n{rnd.randrange(18)}", "to": f"e{rnd.randrange(6)}", "kind": "mention", "w": 0.6} for _ in range(20)]
 edges += [{"from": f"d{i}", "to": f"d{i + 1}", "kind": "time", "w": 0.5} for i in range(11)] + [{"from": "me", "to": f"e{i}", "kind": "mention", "w": 0.7} for i in range(6)]
@@ -43,7 +43,7 @@ def run(skin):
     core = """(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
       core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
       core.call = async (c, a) => { if (c === "memory_graph") return GRAPH; if (c === "ws_tree") return []; return null; };
-      setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "lira", presets: {}, piper_voices: [] }), 200); };
+      setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "katya", presets: {}, piper_voices: [] }), 200); };
       ready(); })();""".replace("GRAPH", json.dumps(GRAPH, ensure_ascii=False)).replace("ST", json.dumps(ST, ensure_ascii=False))
     pg = b.new_page(viewport={"width": 1500, "height": 950}); pg.on("pageerror", lambda e: errs.append(str(e) + " " + (e.stack or "")[:160]))
     pg.route(re.compile(r"^https?://"), lambda r: r.abort())
@@ -54,7 +54,7 @@ def run(skin):
     return pg
 
 
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()

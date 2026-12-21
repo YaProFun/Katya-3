@@ -1,11 +1,11 @@
 """№1388, итог четырёх кругов проверки 1.1.55: «молчать, если нового нет» — свойство дела по расписанию (only_new), его ставят
 при заведении (schedule_job) или меняют потом (change_reminder, dela move) — модель по словам человека; голосом при заведении
-— узкое ONLY_NEW_RX, и Лира говорит «если нового нет — промолчу». Программа держится за свойство, а не угадывает по тексту."""
+— узкое ONLY_NEW_RX, и Катя говорит «если нового нет — промолчу». Программа держится за свойство, а не угадывает по тексту."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -68,7 +68,7 @@ def eng(rs):
 
 
 YES = ["Не говори ничего, если новых писем нет.", "не говори мне, если нет новых писем", "Молчи, если новых писем нет",
-       "Если новых писем нет — молчи.", "Лира, сообщай только о новых письмах", "говори только если пришло новое письмо",
+       "Если новых писем нет — молчи.", "Катя, сообщай только о новых письмах", "говори только если пришло новое письмо",
        "Не беспокой, если в почте ничего нового нет"]
 NO = ["не молчи, если писем нет", "скажи, есть ли новые письма", "напомни мне, когда приду домой", "прочитай новые письма"]
 for ph in YES:
@@ -79,7 +79,7 @@ for ph in YES:
     hit = e.run(ph)
     jb = [x for x in R2.items if x.get("kind") == "job"]
     ok(hit and jb[0].get("only_new") is True and not jb[1].get("only_new") and said and "промолчу" in said[-1],
-       f"«{ph}» — дело проверки почты молчит без нового, курс доллара — как был; Лира: {said[-1] if said else '—'}")
+       f"«{ph}» — дело проверки почты молчит без нового, курс доллара — как был; Катя: {said[-1] if said else '—'}")
 for ph in NO:
     R2 = fresh()
     T.t_schedule_job({"task": "Проверять почту", "when": "каждый час"}, {"reminders": R2})
@@ -87,10 +87,10 @@ for ph in NO:
     ok(not e.run(ph) and not R2.items[0].get("only_new"), f"«{ph}» — не про тишину дела: модели, дело не меняется")
 R2 = fresh()
 T.t_schedule_job({"task": "Присылать курс доллара", "when": "каждый день в 9"}, {"reminders": R2})
-T.t_schedule_job({"task": "Искать новости о Dewiar", "when": "каждый день в 10"}, {"reminders": R2})
+T.t_schedule_job({"task": "Искать новости о YaPro Katya_3 Осмысление", "when": "каждый день в 10"}, {"reminders": R2})
 ok(not eng(R2).run("Не говори ничего, если ничего нового нет"), "два дела не про почту, не сказано какое — решает модель (спросит)")
 R2 = fresh()
-T.t_schedule_job({"task": "Искать новости о Dewiar", "when": "каждый день в 10"}, {"reminders": R2})
+T.t_schedule_job({"task": "Искать новости о YaPro Katya_3 Осмысление", "when": "каждый день в 10"}, {"reminders": R2})
 ok(not eng(R2).run("Не говори ничего, если ничего нового нет") and not R2.items[0].get("only_new"),
    "одно дело не про почту — модели: тишину без нового программа держит только у проверки почты, «промолчу» не обещаем")
 R2 = fresh()

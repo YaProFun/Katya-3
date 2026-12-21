@@ -1,4 +1,4 @@
-"""№557 (ПК 0.84.0, 05.11): на «Главной» в «Утре с Лирой» и в «Дальше сегодня» вместо имени дела плагина «Дача и огород»
+"""№557 (ПК 0.84.0, 05.11): на «Главной» в «Утре с Катей» и в «Дальше сегодня» вместо имени дела плагина «Дача и огород»
 шло поручение модели целиком — «19:00 — Посмотри прогноз погоды (weather) для города «Балашов» на 2 дня. Если ночью до 0°…».
 Теперь у дела по расписанию есть имя для людей: у плагина — short из plugin.json («Дача: заморозки и полив»; у уже
 заведённых — по settings.plugins.on), у своего — первая фраза поручения без «(weather)»; его видят календарь, «Утро»,
@@ -11,9 +11,9 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import json, os, re, sys, tempfile, time
 from pathlib import Path
 from unittest import mock
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -154,7 +154,7 @@ ok('P.job_text(pid, jid, fallback={"city": home_city(self)[0]})' in ec and '"tit
    "дело «Дачи» заводится с городом из «Утра»/памяти и с именем для людей")
 
 # ---------- №559: снимок для жалобы — без виджета ----------
-os.environ.setdefault("DEWIAR_NO_GTK", "1")
+os.environ.setdefault("KATYA3_NO_GTK", "1")
 sys.path.insert(0, str(ROOT / "ui"))
 try:
     import app as UI  # noqa: E402
@@ -185,7 +185,7 @@ if imported:
     a.in_tray, a._shot_hid = False, False
     a._hide_now = boom
     ok(a.shot_hide(True) is False and not a._shot_hid, "окно не спряталось — снимаем как есть, без ошибки")
-js = (ROOT / "ui/assets/dewiar.js").read_text(encoding="utf-8")
+js = (ROOT / "ui/assets/katya3.js").read_text(encoding="utf-8")
 ok("async shot(args = {})" in js and "finally { if (hid)" in js, "core.shot: вернуть виджет — в finally (и при ошибке снимка)")
 # владелец 01.12: жучок самого виджета снимает экран вместе с виджетом и блокнотом («ошибка чаще всего в самом виджете,
 # а он исчезает») — без виджета снимают только жучки разделов студии

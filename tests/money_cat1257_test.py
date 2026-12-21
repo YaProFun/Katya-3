@@ -1,10 +1,10 @@
-"""№1257 (02.12): «Добавил запись о расходе: купил трубочку с кремом» — Лира записала в категорию «Красота».
+"""№1257 (02.12): «Добавил запись о расходе: купил трубочку с кремом» — Катя записала в категорию «Красота».
 Теперь категорию по словам человека ставит программа (core/money.py и телефон 12-tools.js), если названная моделью
 словами человека не подтверждается; своя категория человека («Хобби») и подтверждённая («шоколад в подарок» — «Подарки»)
 остаются."""
 import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import tools_money as T  # noqa: E402
 from money import Money  # noqa: E402

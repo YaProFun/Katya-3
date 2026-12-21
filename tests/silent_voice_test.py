@@ -1,13 +1,13 @@
 """Звук выключен — голос не синтезируем (идея 15.10: «если звук на телефоне или компе выключен, сервер синтеза всё равно
 работает — сэкономить»): кнопка «без голоса» так и работала; теперь и звук на нуле.
-— телефон: громкость музыки 0 — ответ только на экране, синтез (и «Голос Dewiar») не вызывается, подсказка один раз;
+— телефон: громкость музыки 0 — ответ только на экране, синтез (и «Голос YaPro Katya_3 Осмысление») не вызывается, подсказка один раз;
   прибавили — снова голос;
 — компьютер: звук выключен или на нуле — фразы не синтезируются (Linux — pactl раз в 5 с; Windows — Core Audio в
   отдельном процессе раз в 15 с, в фоне)."""
 import os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -30,7 +30,7 @@ def fake_run(cmd, **k):
 
 orig_run, orig_which = subprocess.run, shutil.which
 subprocess.run, shutil.which = fake_run, (lambda n: "/usr/bin/pactl" if n == "pactl" else orig_which(n))
-os.environ.pop("DEWIAR_FAKE_OUTPUT_MUTED", None)
+os.environ.pop("KATYA3_FAKE_OUTPUT_MUTED", None)
 try:
     f = types.SimpleNamespace(server=False)
     m1 = ER.RemoteMixin._output_muted(f)

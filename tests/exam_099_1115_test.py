@@ -16,7 +16,7 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import json, os, re, sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -45,7 +45,7 @@ class Eng(engine_tools.ToolsMixin):
 
 # 1. сводка и итог дня
 cal = {today.isoformat(): [{"type": "reminder", "time": "23:58", "title": "Позвонить маме", "id": "r1"}]}
-brief = ("Сегодня …\nДела и напоминания на сегодня: 23:58 Позвонить маме.\n\n[Утро с Лирой] Составь по этим данным короткую "
+brief = ("Сегодня …\nДела и напоминания на сегодня: 23:58 Позвонить маме.\n\n[Утро с Катей] Составь по этим данным короткую "
          "утреннюю сводку" + EM.MusicMixin._routine_note(type("X", (), {"_habits": lambda self, weekly=False: (set(), set())})(), silent=False))
 ok("завтра" in brief and Eng(cal).agenda_context(brief) == "", "утренняя сводка — без справки о планах (своё «Утро»), хоть в пояснениях и «завтра»")
 job = ("[Дело по расписанию] Поручение пользователя: «Итог дня: что сделано и что осталось». Выполни его сам прямо сейчас."

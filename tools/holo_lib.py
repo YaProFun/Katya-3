@@ -1,7 +1,7 @@
-"""«Лира показывает» (1.0.95): библиотека образов из частиц -> ui/assets/holo/lib.js (window.HOLO_LIB).
-Источник — data/holo/library.json (коллекция Morph, dewiar.pro/morph: 465 готовых образов — животные, космос, наука,
+"""«Катя показывает» (1.0.95): библиотека образов из частиц -> ui/assets/holo/lib.js (window.HOLO_LIB).
+Источник — data/holo/library.json (коллекция Morph, katya3.local/morph: 465 готовых образов — животные, космос, наука,
 погода…) и data/holo/more.json (свои: тело, техника, планеты — tools/holo/more.py). JS, а не JSON: виджет и телефон открывают страницы как file://, где fetch локального файла не работает,
-а <script> — работает. Грузится только когда Лире есть что показать (ui/assets/holo.js ensure()).
+а <script> — работает. Грузится только когда Кате есть что показать (ui/assets/holo.js ensure()).
     python3 tools/holo_lib.py"""
 import json
 from pathlib import Path
@@ -26,7 +26,7 @@ def arcs_up(a):
 def main():
     items = json.loads((ROOT / "data/holo/library.json").read_text(encoding="utf-8"))
     items = [arcs_up(a) for a in items]
-    more = ROOT / "data/holo/more.json"                     # свои образы Лиры (tools/holo/more.py): чего не было в коллекции
+    more = ROOT / "data/holo/more.json"                     # свои образы Кати (tools/holo/more.py): чего не было в коллекции
     if more.exists():
         have = {a.get("id") for a in items}
         items += [a for a in json.loads(more.read_text(encoding="utf-8")) if a.get("id") not in have]

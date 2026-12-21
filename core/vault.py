@@ -323,7 +323,7 @@ def item_clean(x):
 # ---------- ключ сейфа из мастер-пароля (см. шапку) ----------
 
 SAFE_IT = 600_000                   # повторов PBKDF2-HMAC-SHA256 (OWASP 2023); число — в «safe:key», менять можно для новых
-SAFE_CHECK = b"dewiar-safe-v1"
+SAFE_CHECK = b"katya3-safe-v1"
 SAFE_MIN = 8                        # мастер-пароль — не короче
 
 

@@ -4,7 +4,7 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -21,7 +21,7 @@ def fake(items):
     setTimeout(() => core.emit("hello", {}), 200); }; ready(); })();""" % json.dumps(items, ensure_ascii=False)
 
 
-items = [{"id": f"m{i}", "ts": 1793300000 + i, "role": "user" if i % 2 == 0 else "assistant", "who": "lira", "text": f"Сообщение {i}"} for i in range(12)]
+items = [{"id": f"m{i}", "ts": 1793300000 + i, "role": "user" if i % 2 == 0 else "assistant", "who": "katya", "text": f"Сообщение {i}"} for i in range(12)]
 shots = Path(os.environ.get("TMPDIR", "/tmp"))
 with sync_playwright() as p:
     b = p.chromium.launch(); errors = []

@@ -21,7 +21,7 @@ class SyncCommands:
             import httpx
             tok, link, url = self.credentials()
             if not tok:
-                raise ValueError("здесь нет входа в Dewiar")
+                raise ValueError("здесь нет входа в YaPro Katya_3 Осмысление")
             h = {"Authorization": "Bearer " + tok}
             if link and link != tok:
                 h["X-Sync-Link"] = link
@@ -29,9 +29,9 @@ class SyncCommands:
             if r.status_code != 200:
                 raise ValueError(((r.json() if r.headers.get("content-type", "").startswith("application/json") else {}).get("error") or {}).get("message") or f"сайт ответил {r.status_code}")
             return self.devices_public(fresh=True)
-        if cmd == "near_ask":                     # «Рядом — ещё одна Лира» → «Сделать одной Лирой» (1.0.36)
+        if cmd == "near_ask":                     # «Рядом — ещё одна Катя» → «Сделать одной Катей» (1.0.36)
             return self.near_ask(str(a.get("to") or ""))
-        if cmd == "near_answer":                  # то устройство предложило — «Да, одна Лира» / «Нет»
+        if cmd == "near_answer":                  # то устройство предложило — «Да, одна Катя» / «Нет»
             return self.near_answer(str(a.get("id") or ""), bool(a.get("yes")))
         if cmd == "near_hide":                    # «Это не моё» — это устройство здесь больше не предлагать
             hid = dict(self.s.get("sync", "near_hide") or {})
@@ -42,7 +42,7 @@ class SyncCommands:
             return self.brains_pull()
         if cmd == "brains_status":
             return self.brains_status()
-        if cmd == "pair_claim":                   # «Ввести код»: это устройство — та же Лира
+        if cmd == "pair_claim":                   # «Ввести код»: это устройство — та же Катя
             from cloud import CloudError
             try:
                 return self.pair_claim(str(a.get("code") or ""), a.get("url", ""))
@@ -69,9 +69,9 @@ class SyncCommands:
             return self.models_get(str(a.get("key") or ""))
         if cmd == "sync_e2e":                     # шифрование синхронизации на устройстве (core/synckey.py)
             self.sync.e2e_enable(bool(a.get("on")))
-            self.drive.kick.set()                 # «Облако Лиры» работает только шифром — включили: сразу обмен
+            self.drive.kick.set()                 # «Облако Кати» работает только шифром — включили: сразу обмен
             return self.sync_public()
-        if cmd.startswith("drive_"):              # «Облако Лиры» (core/drive.py)
+        if cmd.startswith("drive_"):              # «Облако Кати» (core/drive.py)
             dv = self.drive
             if cmd == "drive_status":
                 if a.get("fresh") or time.time() - (dv.last.get("at") or 0) > 60:
@@ -112,12 +112,12 @@ class SyncCommands:
                 raw = a.get("b64", "")
                 raw = raw.split(",", 1)[1] if raw.startswith("data:") else raw
                 rel = kn.add(a.get("name", ""), base64.b64decode(raw))
-                self.drive.kick.set()                  # «Облако Лиры»: новый файл — сразу на другие устройства
+                self.drive.kick.set()                  # «Облако Кати»: новый файл — сразу на другие устройства
                 self.emit("tools", tools=self.toolbox.catalog())
                 return {"added": rel, "files": kn.list()}
             if cmd == "knowledge_remove":
                 rel = str(a.get("path", ""))
-                if "/" not in rel and "\\" not in rel:      # файл «Моих файлов» верхнего уровня — он и в «Облаке Лиры»: убрать везде
+                if "/" not in rel and "\\" not in rel:      # файл «Моих файлов» верхнего уровня — он и в «Облаке Кати»: убрать везде
                     self.drive.remove(rel)
                     kn.refresh()
                 else:

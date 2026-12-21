@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 input, select, textarea { font: inherit; color: var(--ink); -webkit-user-select: text; user-select: text; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* фон — фирменный, как на сайте Dewiar и в облаке; поверх — лёгкое свечение цвета персонажа вокруг облика (--pcg) */
+/* фон — фирменный, как на сайте YaPro Katya_3 Осмысление и в облаке; поверх — лёгкое свечение цвета персонажа вокруг облика (--pcg) */
 #scene { position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(70% 40% at 50% 28%, var(--pcg, rgba(193,235,255,.08)), transparent 70%),
               radial-gradient(130% 90% at 15% 95%, rgba(120,119,198,.26) 0%, transparent 60%),
@@ -109,14 +109,14 @@ body.radio-on #state.idle { display: none; }      /* в покое вместо 
 #orbwrap { width: min(calc(70vw / var(--vzt)), calc(42vh / var(--vzt)), 330px); aspect-ratio: 1; margin-top: 2vh; flex: none; position: relative; }
 #orb { width: 100%; height: 100%; display: block; transform-origin: 50% 50%; }
 #orbwrap.tap { transform: scale(.97); transition: transform .15s; }
-#orbwrap { transition: opacity .35s ease; } body.holo-on #orbwrap { opacity: 0; }   /* «Лира показывает» (holo.js): портрет стал экраном с образом */
+#orbwrap { transition: opacity .35s ease; } body.holo-on #orbwrap { opacity: 0; }   /* «Катя показывает» (holo.js): портрет стал экраном с образом */
 /* орбита идущей задачи в кружке (25-taskorb.js; рисует и оформляет ui/assets/taskorb.js — общий с виджетом): лицо уходит */
 #orbwrap #orb { transition: opacity .35s ease; } #orbwrap.tasking #orb { opacity: 0; }
 body.holo-on #top .ib svg { stroke: #fff; } body.holo-on #top .ib { color: #fff; }       /* значки сверху — светлые на экране */
-/* «Говорю · Стоп» на крае экрана — капсулой, как «Лира · Стоп» в виджете (владелец 29.11: третий «плоховато») */
+/* «Говорю · Стоп» на крае экрана — капсулой, как «Катя · Стоп» в виджете (владелец 29.11: третий «плоховато») */
 body.holo-pill #statebar { background: rgb(255 255 255 / 7%) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 10px 26px -12px rgba(6,8,28,.6), 0 2px 6px -2px rgba(6,8,28,.35), inset 0 1px 0 rgba(255,255,255,.55) !important; transition: background .3s, box-shadow .3s; }
-/* «Лира» сверху — то же стекло; она целиком на экране — имя белое */
+/* «Катя» сверху — то же стекло; она целиком на экране — имя белое */
 body.holo-on #who { background: rgb(255 255 255 / 10%) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 8px 20px -10px rgba(6,8,28,.5), inset 0 1px 0 rgba(255,255,255,.55) !important; }
 body.holo-pill #statebar { width: fit-content; margin-inline: auto; align-items: center; gap: 10px; padding: 5px 6px 5px 16px; border-radius: 999px; }
@@ -271,7 +271,7 @@ body.lite-ui .sheet { backdrop-filter: none; -webkit-backdrop-filter: none; back
 .btn.p { background: var(--brand); color: #fff; box-shadow: 0 8px 22px -12px rgba(118,75,162,.9); }
 .btn.w { width: 100%; white-space: normal; line-height: 1.3; }   /* длинная надпись — в две строки, а не за край кнопки */
 .btn.ghost { background: none; box-shadow: inset 0 0 0 1px var(--frost-hi); color: var(--muted); }
-/* «Dewiar уже есть на компьютере?» над заявкой (№216): тот же ключ кодом, а не второй */
+/* «YaPro Katya_3 Осмысление уже есть на компьютере?» над заявкой (№216): тот же ключ кодом, а не второй */
 .card.have { background: linear-gradient(var(--frost), var(--frost)), var(--frost); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .row2 .btn { min-width: 0; white-space: normal; line-height: 1.25; }
 .btn:disabled { opacity: .5; }
@@ -331,7 +331,7 @@ body.light .it.pay.overdue small { color: #b4234a; } body.light .it.pay.soon sma
 #cl-top { -webkit-user-select: text; user-select: text; } #cl-top a { color: var(--accent, #A5B4FC); overflow-wrap: anywhere; }   /* как пополнить — копируют реквизиты */
 .crash { white-space: pre-wrap; font: 11px/1.4 monospace; max-height: 30vh; overflow: auto; background: var(--field); padding: 10px; border-radius: 12px; -webkit-user-select: text; user-select: text; }
 
-/* Dewiar Облако: полоса заряда */
+/* YaPro Katya_3 Осмысление Облако: полоса заряда */
 .cloudc .cl-pct { font: 600 24px/1 "Unbounded", sans-serif; }
 .cl-bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,.08); overflow: hidden; margin: 12px 0 8px; }
 .cl-bar i { display: block; height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, #667eea, #a78bfa 55%, #4BE3A1);
@@ -351,7 +351,7 @@ body.light .it.pay.overdue small { color: #b4234a; } body.light .it.pay.soon sma
 #cl-reqs .rqi.gift b { color: var(--good); } #cl-reqs .rqi.burn b, #cl-reqs .rqi.minus b { color: var(--muted); font-weight: 500; }
 .cl-lim summary { font-size: 13.5px; font-weight: 600; cursor: pointer; }
 /* 0.82.1 (владелец 04.11: «много новых людей, а донатов нет — чтобы было понятно и просто»): «Пополнить» — три шага;
-   «Забыть ключ» — ссылкой внизу; карточка «Пополнить» под фразой Лиры; значок баланса у имени персонажа */
+   «Забыть ключ» — ссылкой внизу; карточка «Пополнить» под фразой Кати; значок баланса у имени персонажа */
 .pay-steps { list-style: none; margin: 2px 0 0; padding: 0; }
 .pay-steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; position: relative; padding-bottom: 18px; }
 .pay-steps > li:last-child { padding-bottom: 2px; }
@@ -418,7 +418,7 @@ body.light .paycard.empty .pc-ic { color: #b4234a; background: rgba(220,60,90,.1
 .cx-warn { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 14px; background: rgba(255,170,60,.14); border: 1px solid rgba(240,150,40,.55); border-left-width: 4px; color: var(--ink); }
 .cx-warn b { font-size: 15px; line-height: 1.35; } .cx-warn span { font-size: 13px; }
 .cx-rate { margin: 8px 0; font-size: 13px; color: var(--muted); }
-/* аккаунт dewiar.pro и Знания персонажа */
+/* аккаунт katya3.local и Знания персонажа */
 .tile.hero { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(102,126,234,.32), rgba(118,75,162,.32)); }
 .tile.hero.on { background: linear-gradient(135deg, rgba(102,126,234,.46), rgba(118,75,162,.46)); }
 .acc { background: linear-gradient(135deg, rgba(102,126,234,.18), rgba(118,75,162,.18)); }
@@ -513,7 +513,7 @@ details.brainalt[open] > summary { margin-bottom: 10px; } details.brainalt[open]
   #mic { width: 64px; height: 64px; } #mic svg { width: 26px; height: 26px; }
   #stage { bottom: calc(96px + var(--safe-b)); top: 56px; }
 }
-/* Отзыв под видео 02.12 (Galaxy Fold 6: «как читать, что пишет Лира, и отвечать текстом? крупные элементы съедают место»):
+/* Отзыв под видео 02.12 (Galaxy Fold 6: «как читать, что пишет Катя, и отвечать текстом? крупные элементы съедают место»):
    стоя с клавиатурой облик занимал полэкрана, а ответ уходил под поле. Пока пишем — облик маленький, место — ответу */
 @media (orientation: portrait) and (max-height: 760px) {
   body.typing #orbwrap { width: min(15vh, 104px); margin-top: 0; }
@@ -1623,7 +1623,7 @@ body.kids #b-close, body.kids #b-soul, body.kids #b-work { display: none !import
 .dvr .lnk { color: var(--muted); font-size: 13px; padding: 6px 4px; }
 .dvin { background: var(--field); border: 0; border-radius: 14px; padding: 10px 12px; color: var(--ink); font: inherit; outline: none; box-shadow: inset 0 0 0 1px var(--frost-hi); }
 .dvin:focus { box-shadow: inset 0 0 0 2px var(--accent); }
-/* «Идеи Лиры» (ideas.js, 0.59): тёплая лампочка; голос — янтарная плашка слева */
+/* «Идеи Кати» (ideas.js, 0.59): тёплая лампочка; голос — янтарная плашка слева */
 .idcard .row2 { align-items: center; gap: 12px; }
 .idbulb { width: 40px; height: 40px; flex: none; border-radius: 14px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(255,207,110,.32), rgba(255,207,110,.06)); }
 .idbulb svg, .idq svg { width: 22px; height: 22px; fill: none; stroke: #f2a93b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -2218,7 +2218,7 @@ body.tab .cli-board { display: grid; grid-template-columns: repeat(auto-fill, mi
 body.neu .cli-li, body.neu .cli-sum > div, body.neu .cli-dc { background: var(--glass); box-shadow: var(--raise-s); }
 body.neu .cli-dc.late { box-shadow: var(--raise-s), inset 3px 0 0 var(--bad); }
 
-/* «Dewiar на компьютере» (tablet.js openPcInfo) */
+/* «YaPro Katya_3 Осмысление на компьютере» (tablet.js openPcInfo) */
 .pci-st { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .pci-st.ok b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--good); vertical-align: 1px; }
 .pci-st small { line-height: 1.5; }
@@ -2227,7 +2227,7 @@ body.neu .cli-dc.late { box-shadow: var(--raise-s), inset 3px 0 0 var(--bad); }
 .pci-l li { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 16px; background: var(--frost); }
 .pci-l b { font-size: 14.5px; font-weight: 600; } .pci-l small { font-size: 12.5px; color: var(--muted); }
 body.neu .pci-l li { background: var(--glass); box-shadow: var(--raise-s); }
-/* «Статьи сайта» (0.93, blog.js): черновики и опубликованные; черновик — заголовок, описание, текст, вопрос Лиры, «Поправить» */
+/* «Статьи сайта» (0.93, blog.js): черновики и опубликованные; черновик — заголовок, описание, текст, вопрос Кати, «Поправить» */
 #sh-blog input, #sh-blog textarea { width: 100%; box-sizing: border-box; min-width: 0; padding: 11px 13px; border-radius: 13px; border: 0; background: var(--field); outline: none; }
 body.neu #sh-blog input, body.neu #sh-blog textarea { box-shadow: var(--press); }
 body.light:not(.neu) #sh-blog input, body.light:not(.neu) #sh-blog textarea { background: rgba(20,30,60,.06); }
@@ -2253,7 +2253,7 @@ body.light .blg-st.draft { color: #9a5b00; } body.light .blg-st.live { color: #1
 .blg-del { color: #FF8FA8; align-self: center; margin-top: 6px; }
 body.light .blg-del { color: #c23a5a; }
 
-/* «Лира заметила» (0.97): предложение один раз — под ответом, тихой карточкой */
+/* «Катя заметила» (0.97): предложение один раз — под ответом, тихой карточкой */
 .nt-offer { margin: 14px auto 0; max-width: 520px; padding: 14px 16px; border-radius: 22px; background: var(--glass, rgba(255,255,255,.6));
   box-shadow: inset 0 0 0 1px var(--frost-hi, rgba(255,255,255,.5)); display: flex; flex-direction: column; gap: 12px; animation: ntIn .35s ease-out; }
 .nt-offer p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -2276,7 +2276,7 @@ body.light .blg-del { color: #c23a5a; }
 .wn-topics button.on { background: var(--accent, #5b7cfa); border-color: transparent; color: #fff; }
 .wn-topics button.off { opacity: .45; text-decoration: line-through; }
 
-/* «Облако Лиры» на телефоне (1.0.23 · 0.9.53, 12-sheets.js drvHtml) */
+/* «Облако Кати» на телефоне (1.0.23 · 0.9.53, 12-sheets.js drvHtml) */
 .drv { margin: 10px 0 12px; padding: 14px; border-radius: 18px; background: var(--frost); }
 .drv.off b { display: block; margin-bottom: 4px; } .drv.off .btn { margin-top: 8px; }
 .drv-top { display: flex; align-items: center; gap: 12px; }

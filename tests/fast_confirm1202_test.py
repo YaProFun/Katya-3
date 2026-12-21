@@ -1,4 +1,4 @@
-"""Скорость (владелец 02.12: «Лира тормознутая» — пакет: ответ с действием 15,3 с против 5,6 с без него). Простое
+"""Скорость (владелец 02.12: «Катя тормознутая» — пакет: ответ с действием 15,3 с против 5,6 с без него). Простое
 действие подтверждает программа по НАСТОЯЩЕМУ результату — без второго круга модели (core/fast_confirm.py,
 переключатель llm.fast_confirm). Проверяем: настоящие результаты инструментов (напоминание, отмена, трата) дают
 короткую фразу; оговорки («время прошло — на завтра»), длинные и составные просьбы, незнакомые инструменты — ""
@@ -6,7 +6,7 @@
 import os, re, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import fast_confirm as F  # noqa: E402
 import tools_remind as TR  # noqa: E402

@@ -7,7 +7,7 @@
 строка; вход прошёл — шаги свёрнуты в «Как получить пароль приложения»; «вход не прошёл» — красным, не «Подключена»."""
 import os, re, smtplib, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -95,7 +95,7 @@ CORE = r"""
     setTimeout(() => mlFill(pub()), 300); };
   ready(); })();
 """
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     br = p.chromium.launch(); errs = []
     pg = br.new_page(viewport={"width": 1280, "height": 1000}); pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ok("Впишите адрес почты" in pg.inner_text("#ml-guide") and pg.inner_text("#mail-box .ml-f span").startswith("Адрес почты"), "пусто — «впишите адрес», поля подписаны")
     pg.fill("#ml-addr", "ivan@gmail.com"); pg.dispatch_event("#ml-addr", "change"); pg.wait_for_timeout(300)
     g = pg.inner_text("#ml-guide")
-    ok(pg.locator("#ml-guide .ml-steps li").count() == 4 and "Dewiar" in g and "16 букв" in g and "Безопасность" in g and pg.inner_text("#ml-pass-l") == "Пароль приложения — 16 букв от Google",
+    ok(pg.locator("#ml-guide .ml-steps li").count() == 4 and "YaPro Katya_3 Осмысление" in g and "16 букв" in g and "Безопасность" in g and pg.inner_text("#ml-pass-l") == "Пароль приложения — 16 букв от Google",
        "Gmail — четыре шага: где страница, что вписать, что скопировать, куда вставить")
     pg.click("#ml-guide .ml-go"); pg.wait_for_timeout(150)
     ok(pg.evaluate("window.opened") == ["https://myaccount.google.com/apppasswords"], "кнопка открывает «Пароли приложений» Google в браузере")

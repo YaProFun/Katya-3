@@ -3,7 +3,7 @@
 XWayland с альфа-каналом смешивает сам композитор — виджет прозрачный, углы гладкие."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 bad = 0
 def ok(c, m):
     global bad
@@ -25,7 +25,7 @@ def run(composited, rgba, wayland, nvidia=False, solid=False):
     sys.modules["gi"], sys.modules["gi.repository"] = gi, rep
     env = {"WAYLAND_DISPLAY": "wayland-0"} if wayland else {}
     if solid:
-        env["DEWIAR_HUD_SOLID"] = "1"
+        env["KATYA3_HUD_SOLID"] = "1"
     said = []
     g = {"os": types.SimpleNamespace(environ=env), "ui_settings": lambda: {}, "nvidia_driver": lambda: nvidia,
          "_ui_log": said.append}
@@ -38,6 +38,6 @@ ok(run(composited=True, rgba=True, wayland=True)[0] is True, "GNOME на Wayland
 ok(run(composited=False, rgba=True, wayland=False)[0] is False, "X11 без композитора — как было (форма X Shape)")
 ok(run(composited=False, rgba=False, wayland=True)[0] is False, "нет альфа-канала — как было")
 ok(run(composited=False, rgba=True, wayland=True, nvidia=True)[0] is False, "драйвер NVIDIA — сплошное окно, как было (№234)")
-ok(run(composited=True, rgba=True, wayland=True, solid=True)[0] is False, "DEWIAR_HUD_SOLID=1 — сплошное, как было")
+ok(run(composited=True, rgba=True, wayland=True, solid=True)[0] is False, "KATYA3_HUD_SOLID=1 — сплошное, как было")
 print("ALL OK" if not bad else f"FAILED {bad}")
 sys.exit(1 if bad else 0)

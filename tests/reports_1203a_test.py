@@ -5,8 +5,8 @@
 теперь целые дословные повторы не звучат и дальше. Проверка — на настоящем ядре с поддельной моделью."""
 import asyncio, http.server, json, os, socket, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -21,7 +21,7 @@ def ok(c, m):
 from answer_rules import think_ask  # noqa: E402
 from quality import url_unread  # noqa: E402
 BRIEF = ("Сегодня 03.12.2026, четверг. Дела и напоминания на сегодня: 22:00 включить подсчет для домена dvr.com.\n\n"
-         "[Утро с Лирой] Составь по этим данным сводку и расскажи коротко.")
+         "[Утро с Катей] Составь по этим данным сводку и расскажи коротко.")
 ok(url_unread(BRIEF, "Доброе утро! Сегодня в 22:00 — подсчёт для dvr.com.") != "",
    "по всему тексту сводки проверка срабатывала (так было)")
 ok(url_unread(think_ask(BRIEF, True), "Доброе утро! Сегодня в 22:00 — подсчёт для dvr.com.") == "",
@@ -81,11 +81,11 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT = port()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"welcome": "done"}, "welcome": {"on": False},
+    "persona": "katya", "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"welcome": "done"}, "welcome": {"on": False},
     "llm": {"active": "m", "ledger": False, "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_address[1]}/v1",
                                                                 "model": "chat", "tools_mode": "native"}}}}, ensure_ascii=False))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_VOSK_OFF="1", DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"), DEWIAR_NO_CHAN="1",
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_VOSK_OFF="1", KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"), KATYA3_NO_CHAN="1",
            NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--null-audio"], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 import websockets  # noqa: E402

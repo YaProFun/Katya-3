@@ -4,7 +4,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -24,7 +24,7 @@ ok(ids and all(f".skin-{i} " in css or f".skin-{i}," in css for i in ids) and al
    f"у каждого фона из skins.js есть стиль, текстуры на месте: {ids}")
 bs = (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8")
 ok("skins.css" in bs and "ui/assets/skins\"" in bs, "сборка телефона берёт те же темы")
-IMG = (ROOT / "data/avatars/lira.webp").as_uri()
+IMG = (ROOT / "data/avatars/katya.webp").as_uri()
 FAKE = "window.pywebview = { api: new Proxy({}, { get: () => () => Promise.resolve(true) }) };"
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
@@ -35,7 +35,7 @@ with sync_playwright() as p:
 window.E = {{}}; window.cnt = {{}};
 for (const fx of ["bars", "pulse", "wave"]) for (const tone of ["mono", "color"]) {{
   const c = document.createElement("canvas"); c.style.cssText = "width:160px;height:160px"; document.body.appendChild(c);
-  const id = fx + "-" + tone, e = new DewiarEntity(c, {{ style: "photo", color: "#B78CFF", image: null, plate: false, tone, fx }});   // без фото: холст не «заражён» file://
+  const id = fx + "-" + tone, e = new Katya3Entity(c, {{ style: "photo", color: "#B78CFF", image: null, plate: false, tone, fx }});   // без фото: холст не «заражён» file://
   const ctx = c.getContext("2d"), st = ctx.stroke.bind(ctx); cnt[id] = 0; ctx.stroke = (...a) => {{ cnt[id]++; return st(...a); }};
   e.set({{ state: "speaking", level: .6 }}); E[id] = e;
 }}
@@ -83,13 +83,13 @@ for (const fx of ["bars", "pulse", "wave"]) for (const tone of ["mono", "color"]
     pg = b.new_page(viewport={"width": 1100, "height": 760}); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.add_init_script(FAKE)
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1000)
-    pg.evaluate("""(img) => { S = { ui: { skin: 'calm', voice_fx: 'bars' } }; personas = [{ id: 'lira', name: 'Лира', color: '#B78CFF', style: 'strings', avatar_url: img, live: 'lira' }];
+    pg.evaluate("""(img) => { S = { ui: { skin: 'calm', voice_fx: 'bars' } }; personas = [{ id: 'katya', name: 'Катя', color: '#B78CFF', style: 'strings', avatar_url: img, live: 'katya' }];
       window.saved = []; window.save = (patch) => { saved.push(patch); Object.assign(S.ui, patch.ui || {}); return Promise.resolve(); };
       $('nav button[data-p="look"]').click(); }""", IMG)
     pg.wait_for_timeout(600)
     cards = pg.evaluate("() => [$$('#lk-skins .lk').length, $$('#lk-fx .lk canvas').length, $('#lk-skins .lk.on').dataset.skin, $('#lk-fx .lk.on').dataset.fx, $$('#lk-skins .lk-group').length]")
     ok(cards[0] >= 10 and cards[1:] == [3, "calm", "bars", 7], f"фоны по группам (с 30.11 первая — «Главные»), три живых образца анимации, выбранное отмечено: {cards}")
-    # 07.12 (владелец: «кружок с Лирой вытянут»): холст образца — без чужих полей и фона (класс .pc строк проверки давал
+    # 07.12 (владелец: «кружок с Катей вытянут»): холст образца — без чужих полей и фона (класс .pc строк проверки давал
     # поля 6×10 px — портрет рисовался в рамку 80×88, круг становился овалом)
     pad = pg.evaluate("() => { const c = $('#lk-skins .lk-prev canvas'); const s = getComputedStyle(c); return [s.paddingTop, s.paddingLeft, s.backgroundColor, c.className]; }")
     ok(pad[:2] == ["0px", "0px"] and pad[2] in ("rgba(0, 0, 0, 0)", "transparent") and pad[3] != "pc", f"портрет в образце — ровный круг (у холста нет полей и фона): {pad}")
@@ -139,8 +139,8 @@ for (const fx of ["bars", "pulse", "wave"]) for (const tone of ["mono", "color"]
     # 30.10 (отзыв «не видно всё сразу»): «Сейчас — …» сверху, сетка — прежняя
     ok(pg.locator(".skins").count() == 1, "телефон: темы — одной ровной сеткой (группы с подписями владельцу показались неаккуратными)")
     ok("Сейчас — Небесный" in pg.inner_text("#sk-now"), f"сверху — какая тема сейчас: {pg.inner_text('#sk-now')!r}")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/phone-skins.png", full_page=True)
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/phone-skins.png", full_page=True)
     pg.click('.skm[data-skin="neon"]'); pg.select_option("#ap-fx", "pulse"); pg.wait_for_timeout(300)
     ok("Сейчас — Неон" in pg.inner_text("#sk-now"), "выбрали — строка сверху обновилась")
     ph1 = pg.evaluate("() => [document.body.className, orb.tone, orb.fx, S.skin, S.voice_fx]")

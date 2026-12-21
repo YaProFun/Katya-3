@@ -10,16 +10,16 @@ import os
 import re
 import time
 
-log = logging.getLogger("dewiar.meeting")
+log = logging.getLogger("katya3.meeting")
 WIN = os.name == "nt"
 
 # Записывают звук, но это не созвон: регуляторы громкости, индикаторы уровня, эхоподавление, сами звуковые службы,
-# а также сам Dewiar и любые программы на Python (его вспомогательные процессы)
+# а также сам YaPro Katya_3 Осмысление и любые программы на Python (его вспомогательные процессы)
 IGNORE = re.compile(r"pavucontrol|volume control|gnome-shell|gnome-control-center|settings|cinnamon|plasma|kmix|"
-                    r"pipewire|wireplumber|pulseaudio|easyeffects|pulseeffects|speech-dispatcher|dewiar|python|"
+                    r"pipewire|wireplumber|pulseaudio|easyeffects|pulseeffects|speech-dispatcher|katya3|python|"
                     r"echo-cancel|loopback|xdg-desktop-portal|peak|parec|pacat|arecord", re.I)
-# Запись видео и звука — тоже не созвон (отзыв 17.10: «включил OBS для записи видео, и Лира стала глухой и беззвучной» —
-# OBS пишет с микрофона, Dewiar решал «созвон» и слушал только по кнопке). Программы записи экрана и звука.
+# Запись видео и звука — тоже не созвон (отзыв 17.10: «включил OBS для записи видео, и Катя стала глухой и беззвучной» —
+# OBS пишет с микрофона, YaPro Katya_3 Осмысление решал «созвон» и слушал только по кнопке). Программы записи экрана и звука.
 RECORDERS = re.compile(r"^obs(?:64|32)?(?:\.exe)?$|obs-studio|obsproject|simplescreenrecorder|kazam|vokoscreen|kooha|"
                        r"gpu-screen-recorder|screen ?recorder|screencast|audacity|bandicam|camtasia|sharex|"
                        r"nvidia share|nvcontainer|xbox ?game ?bar|gamebar", re.I)
@@ -42,7 +42,7 @@ VOICE_TOOLS = re.compile(r"voiceattack|^handy(?:\.exe)?$|voicemeeter|nvidia ?bro
 
 def _running(exe):
     """Запущена ли сейчас программа exe (Windows). Реестр «кто держит микрофон» иногда не сбрасывается после
-    падения программы — тогда она «держит» его вечно (№261: VoiceAttack не запущен, а Dewiar видел созвон).
+    падения программы — тогда она «держит» его вечно (№261: VoiceAttack не запущен, а YaPro Katya_3 Осмысление видел созвон).
     Не узнали (нет psutil) — считаем, что запущена."""
     try:
         import psutil
@@ -67,12 +67,12 @@ def _nice(name):
 
 def _linux():
     """Программы с активными потоками записи. Не считаем: свой процесс, запись с мониторов (это звук динамиков)
-    и с наших источников dewiar_*, индикаторы уровня, IGNORE и потоки на паузе."""
+    и с наших источников katya3_*, индикаторы уровня, IGNORE и потоки на паузе."""
     import pulsectl
     out = []
     me = os.getpid()
-    with pulsectl.Pulse("dewiar-meeting") as p:
-        monitors = {s.index for s in p.source_list() if s.name.endswith(".monitor") or s.name.startswith("dewiar_")}
+    with pulsectl.Pulse("katya3-meeting") as p:
+        monitors = {s.index for s in p.source_list() if s.name.endswith(".monitor") or s.name.startswith("katya3_")}
         for so in p.source_output_list():
             pl = so.proplist or {}
             try:
@@ -136,7 +136,7 @@ def _windows():
                 if WIN_IGNORE.search(app):
                     continue
                 # Яндекс Браузер с «Слушай, Алиса» держит микрофон всё время — это не созвон (пакет 22.10, №170: «в трее
-                # не слышит меня»: Dewiar считал это созвоном часами). Держит дольше LONG_HOLD — фон, а не звонок
+                # не слышит меня»: YaPro Katya_3 Осмысление считал это созвоном часами). Держит дольше LONG_HOLD — фон, а не звонок
                 age = time.time() - (start / 1e7 - 11644473600)              # FILETIME → секунды Unix
                 if BACKGROUND_MIC.search(app) and age > LONG_HOLD:
                     if app not in _told:

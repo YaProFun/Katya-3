@@ -23,7 +23,7 @@ import numpy as np
 
 from settings import VOICES_DIR
 
-log = logging.getLogger("dewiar.tts")
+log = logging.getLogger("katya3.tts")
 
 PIPER_URL = ("https://huggingface.co/rhasspy/piper-voices/resolve/main/{lang}/{loc}/{name}/{quality}/"
              "{loc}-{name}-{quality}{ext}?download=true")
@@ -48,7 +48,7 @@ def _real_english(run, known):
     """Оборот латиницей — настоящий английский, а не названия подряд? Не считаем аббревиатуры (PDF, DOCX), известные
     программы (Telegram) и форматы; из остального нужно два слова и хотя бы одно строчное или «I» (I live, Drag and
     drop). «Telegram Desktop», «Google Chrome», «PDF, DOCX» — названия: их читает голос персонажа (№213, 23.10: «когда
-    Лира говорит, слышен какой-то ещё голос на английском»)."""
+    Катя говорит, слышен какой-то ещё голос на английском»)."""
     words = [w for w in _EN_TOKEN.findall(run) if not (w.isupper() and len(w) > 1) and w.lower() not in known
              and w.lower() not in _EN_TECH]
     return len(words) >= 2 and any(w[0].islower() or w == "I" for w in words)
@@ -168,10 +168,10 @@ def espeak_dir():
     имя пользователя кириллицей — eSpeak не находит словари в C:\\Users\\Екатерина\\…, а при неудачном запуске сам
     завершает весь процесс (exit(1) в espeak_Initialize) — ядро падало на каждом ответе голосом, без строчки в журнале.
     Путь не ASCII — короткое имя 8.3 или копия в ASCII-папку (как модели Vosk, listen.kaldi_path); не вышло — PiperError:
-    лучше другой голос, чем падение. DEWIAR_KALDI_NT=1 — проверка «как в Windows»."""
+    лучше другой голос, чем падение. KATYA3_KALDI_NT=1 — проверка «как в Windows»."""
     from piper.phonemize_espeak import ESPEAK_DATA_DIR
     d = Path(ESPEAK_DATA_DIR)
-    if (os.name != "nt" and os.environ.get("DEWIAR_KALDI_NT") != "1") or str(d).isascii():
+    if (os.name != "nt" and os.environ.get("KATYA3_KALDI_NT") != "1") or str(d).isascii():
         return d
     from listen import kaldi_path
     try:
@@ -395,7 +395,7 @@ class VoskTTS:
         self.error = None
         self._lock = threading.Lock()
         self.path = None
-        self.mirror = ""                    # свой адрес архива модели (например, на dewiar.pro) — пробуем первым
+        self.mirror = ""                    # свой адрес архива модели (например, на katya3.local) — пробуем первым
         self.mirror_sha = ""                # sha256 архива на своём сайте (из latest.json)
 
     @property
@@ -477,9 +477,9 @@ class VoskTTS:
 
     def _load(self, path, synth=None):
         """Загрузить модель; synth — готовая заглушка (тесты). Пол дикторов определяется один раз и хранится
-        в dewiar-speakers.json рядом с моделью: прослушивание всех дикторов занимает секунды."""
+        в katya3-speakers.json рядом с моделью: прослушивание всех дикторов занимает секунды."""
         if synth is None:
-            if os.environ.get("DEWIAR_TTS_INPROC"):                       # по-старому, в процессе ядра (отладка)
+            if os.environ.get("KATYA3_TTS_INPROC"):                       # по-старому, в процессе ядра (отладка)
                 from vosk_tts import Model, Synth
                 synth = Synth(Model(model_path=str(path)))
             else:
@@ -489,7 +489,7 @@ class VoskTTS:
                 self.load_s = _t.monotonic() - t0          # движок решает: не слишком ли тяжёл голос для этого компьютера
                 log.info("Vosk TTS загружен в отдельном процессе за %.1f с", self.load_s)
         self.synth_, self.path = synth, path
-        cache = path / "dewiar-speakers.json" if path else None
+        cache = path / "katya3-speakers.json" if path else None
         if cache and cache.exists():
             try:
                 self.speakers = json.loads(cache.read_text())
@@ -525,7 +525,7 @@ class VoskTTS:
             return sid
         g = "male" if voice_cfg.get("_gender") == "male" else "female"
         sp = [s for s in self.speakers if s["gender"] == g]
-        if g == "female":                               # героиням — по высоте голоса: первой (Лире) самый звонкий и молодой
+        if g == "female":                               # героиням — по высоте голоса: первой (Кате) самый звонкий и молодой
             sp = sorted(sp, key=lambda s: -float(s.get("f0") or 0))
         same = [s["id"] for s in sp] or ids or [0]
         n = voice_cfg.get("_slot")
@@ -809,9 +809,9 @@ class RemoteTTS:
         self.name = f"Удалённый ({cfg.get('base_url', '')})"
 
     def _own_server(self):
-        """Свой сервер человека (не служба голосов Dewiar) и частота в настройке не менялась — её стоит проверить."""
+        """Свой сервер человека (не служба голосов YaPro Katya_3 Осмысление) и частота в настройке не менялась — её стоит проверить."""
         c = self.cfg
-        if c.get("cloud") or c.get("from_account") or "dewiar.pro" in str(c.get("base_url") or ""):
+        if c.get("cloud") or c.get("from_account") or "katya3.local" in str(c.get("base_url") or ""):
             return False
         return int(c.get("sample_rate") or 24000) == 24000 and "response_format" not in (c.get("extra") or {})
 
@@ -864,11 +864,11 @@ class RemoteTTS:
                 "response_format": "pcm", "stream": True, "speed": speed}
         if g in ("male", "female"):
             body["gender"] = g
-        if voice_cfg.get("_pid"):                         # служба голосов Dewiar даёт персонажу его собственный голос
+        if voice_cfg.get("_pid"):                         # служба голосов YaPro Katya_3 Осмысление даёт персонажу его собственный голос
             body["persona"] = voice_cfg["_pid"]
         tn = voice_cfg.get("_tone")
-        if tn and (c.get("cloud") or c.get("from_account") or "dewiar.pro" in str(c.get("base_url") or "")):
-            from tone import INSTRUCT                     # эмоции (19.11): манера на эту фразу — только службе голосов Dewiar
+        if tn and (c.get("cloud") or c.get("from_account") or "katya3.local" in str(c.get("base_url") or "")):
+            from tone import INSTRUCT                     # эмоции (19.11): манера на эту фразу — только службе голосов YaPro Katya_3 Осмысление
             if tn in INSTRUCT:
                 body["instruct"] = INSTRUCT[tn]
         extra = dict(c.get("extra") or {})

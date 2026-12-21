@@ -1,11 +1,11 @@
 """24.10, владелец (телефон): «Позвони на обычный мобильный телефон Исаевой Людмиле» — звонок ушёл контакту «Телефон
 На Громова 46»: в поиск контакта уходила вся фраза, и «телефон», «на» совпали точно. Теперь «на обычный / мобильный /
-сотовый телефон», «по номеру», «не через Dewiar» — это просьба позвонить обычным звонком (не через «Близких») и не часть
+сотовый телефон», «по номеру», «не через YaPro Katya_3 Осмысление» — это просьба позвонить обычным звонком (не через «Близких») и не часть
 имени; в контакты уходит только имя."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -30,7 +30,7 @@ try:
                               ("исаевой людмиле на мобильный", "исаевой людмиле", True),
                               ("Людмиле по сотовому", "Людмиле", True),
                               ("маме на номер", "маме", True),
-                              ("Людмиле не через Dewiar", "Людмиле", True),
+                              ("Людмиле не через YaPro Katya_3 Осмысление", "Людмиле", True),
                               ("Людмиле Исаевой", "Людмиле Исаевой", False),
                               ("Наташе МТС", "Наташе МТС", False)):
             r = pg.evaluate("q => callTarget(q)", q)
@@ -40,13 +40,13 @@ try:
             D.has = () => true; D.contact = (q) => { window._q.push(q); return JSON.stringify({ name: 'Исаева Людмила', number: '+375290000001' }); };
             D.call = (n) => { window._dial.push(n); return true; };
             clCall = async (pid, v) => { window._close.push(pid); };
-            clLoad = () => ({ people: [{ pid: 'p1', name: 'Людмила Исаева', devs: ['d'] }] }); window.DewiarCall = window.DewiarCall || {};
+            clLoad = () => ({ people: [{ pid: 'p1', name: 'Людмила Исаева', devs: ['d'] }] }); window.Katya3Call = window.Katya3Call || {};
             const r1 = await doCall('на обычный мобильный телефон исаевой людмиле');
             const r2 = await doCall('Людмиле Исаевой');
             return { r1: r1.text, r2: r2.text, q: window._q, dial: window._dial, close: window._close }; }""")
         ok(res["q"] == ["исаевой людмиле"] and res["dial"] == ["+375290000001"] and "Исаева Людмила" in res["r1"],
            f"«на обычный мобильный телефон» — обычный звонок, в контакты только имя: {res}")
-        ok(res["close"] == ["p1"] and "через Dewiar" in res["r2"], f"без «на телефон» — как раньше, близкому через Dewiar: {res['r2']}")
+        ok(res["close"] == ["p1"] and "через YaPro Katya_3 Осмысление" in res["r2"], f"без «на телефон» — как раньше, близкому через YaPro Katya_3 Осмысление: {res['r2']}")
         ok(not errs, f"без ошибок: {errs[:2]}")
         b.close()
 finally:

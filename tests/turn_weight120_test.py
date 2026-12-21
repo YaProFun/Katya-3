@@ -5,7 +5,7 @@
 максимум не больше 20, токенов описаний в среднем не больше 1800; без него — как было (переключатель ничего не ломает)."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -18,8 +18,8 @@ def ok(c, m):
 def run(*extra):
     out = Path(tempfile.mkdtemp()) / "w.json"
     r = subprocess.run([sys.executable, str(ROOT / "tools/turn_weight.py"), "--session", "--json", str(out), *extra],
-                       capture_output=True, text=True, timeout=600, env=dict(os.environ, DEWIAR_CONFIG_DIR=tempfile.mkdtemp(),
-                                                                         DEWIAR_STATE_DIR=tempfile.mkdtemp()))
+                       capture_output=True, text=True, timeout=600, env=dict(os.environ, KATYA3_CONFIG_DIR=tempfile.mkdtemp(),
+                                                                         KATYA3_STATE_DIR=tempfile.mkdtemp()))
     print(r.stdout[-900:])
     return json.loads(out.read_text()) if out.exists() else {}
 
@@ -40,7 +40,7 @@ d = tempfile.mkdtemp()
 (Path(d) / "settings.json").write_text(json.dumps({"llm": {"general_slim": False}}), encoding="utf-8")
 r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import settings; s = settings.Settings(); "
                     "print(s.get('llm', 'general_slim'), s.get('llm', 'gs_v'))", str(ROOT / "core")],
-                   capture_output=True, text=True, env=dict(os.environ, DEWIAR_CONFIG_DIR=d))
+                   capture_output=True, text=True, env=dict(os.environ, KATYA3_CONFIG_DIR=d))
 ok(r.stdout.strip() == "True 1", f"обновившиеся с 1.1.99 («false» из умолчаний) — лёгкий набор включён один раз: {r.stdout.strip()!r} {r.stderr[-200:]}")
 print("—" * 40)
 print("Провалов:", len(fails))

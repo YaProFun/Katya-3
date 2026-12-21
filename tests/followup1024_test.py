@@ -1,4 +1,4 @@
-"""Лира держит разговор (24.10, владелец: «попросил обновиться — проверила, обновлений нет; спросил „а теперь“ — ответила
+"""Катя держит разговор (24.10, владелец: «попросил обновиться — проверила, обновлений нет; спросил „а теперь“ — ответила
 что-то несвязанное. Точно учитывает контекст?»). Проверка на живом ядре: (1) быстрые ответы без модели («Обновись») лежат
 в истории, и модель видит их перед следующим вопросом; (2) «а теперь?» / «ещё раз» сразу после быстрой команды — та же
 команда ещё раз, а не догадка модели."""
@@ -17,11 +17,11 @@ def free():
 tmp = Path(tempfile.mkdtemp()); LLM, PORT = free(), free(); LOG = tmp / "full.jsonl"
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], env=dict(os.environ, MOCK_LOG_FULL=str(LOG)))
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_UPDATE_URL="http://127.0.0.1:9/none.json")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_UPDATE_URL="http://127.0.0.1:9/none.json")
 core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
     time.sleep(0.2)
@@ -76,6 +76,6 @@ src = (ROOT / "ui/studio/soul.js").read_text(encoding="utf-8")
 ok("diary_insight_drop" in src and "dins-x" in src, "в «Дневнике» у каждого вывода — «×»")
 keys = [x.get("key") for x in CTX.get("parts") or []]
 ok(keys[:2] == ["persona", "memory"] and "insights" in keys and "summary" in keys and CTX.get("full_chars", 0) > 1000,
-   f"«Для отладки: что Лира учитывает» — части подсказки и подсказка целиком: {keys}, {CTX.get('full_chars')}")
+   f"«Для отладки: что Катя учитывает» — части подсказки и подсказка целиком: {keys}, {CTX.get('full_chars')}")
 print("\nИТОГ:", "все проверки прошли" if not FAILS else f"не прошло {len(FAILS)}")
 sys.exit(1 if FAILS else 0)

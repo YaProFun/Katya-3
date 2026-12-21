@@ -5,7 +5,7 @@ answer, итог — done), после ответа — «Готово». Моз
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,12 +29,12 @@ with sync_playwright() as p:
     pg.route(re.compile(r"^https?://"), lambda r: r.abort())
     pg.add_init_script(FAKE)
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1000)
-    pg.evaluate("""() => { S = Object.assign(S || {}, { persona: 'lira', llm: { profiles: { a: { name: 'Облако', model: 'm' } }, active: 'a' }, ui: {} }); wlcBoot({}); }""")
+    pg.evaluate("""() => { S = Object.assign(S || {}, { persona: 'katya', llm: { profiles: { a: { name: 'Облако', model: 'm' } }, active: 'a' }, ui: {} }); wlcBoot({}); }""")
     pg.wait_for_timeout(400)
     vis = lambda sel: pg.evaluate("(s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden'; }", sel)
-    ok(vis("#wlc .box") and "Лира" in pg.inner_text("#wlc h2"), "первый запуск — окно с приветствием персонажа по имени")
+    ok(vis("#wlc .box") and "Катя" in pg.inner_text("#wlc h2"), "первый запуск — окно с приветствием персонажа по имени")
     qs = pg.evaluate("() => [...document.querySelectorAll('#wlc-qs .tq')].map(b => b.textContent)")
-    ok(len(qs) == 3 and any(q.startswith("Лира, ") for q in qs), f"три вопроса (те же, что в виджете), один — с именем: {qs}")
+    ok(len(qs) == 3 and any(q.startswith("Катя, ") for q in qs), f"три вопроса (те же, что в виджете), один — с именем: {qs}")
     ok(not pg.query_selector("#wlc .wst") and not pg.query_selector("#wlc-free") and not pg.query_selector("#wlc-tlist"),
        "нет шагов 1-2-3, «Telegram», списка фраз и «Что бесплатно» — одно действие")
     ok(not vis("#wlc-brain") and not vis("#wlc-done") and vis("#wlc-later"), "мозг отвечает — карточки «Подключить» нет; пока не спросил — «Позже»")
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { window._llm = { ok: false, error: 'нет связи' }; S.ui = {}; wlcOpen(); }"); pg.wait_for_timeout(300)
     ok(vis("#wlc-brain") and not vis("#wlc-qs") and not vis("#wlc-sub") and not vis("#wlc-done") and "не отвечает" in pg.inner_text("#wlc-brain"), "мозг не отвечает — вместо вопросов одна карточка «Подключить»")
     pg.evaluate("() => { S.llm = { profiles: {}, active: '' }; wlcOpen(); }"); pg.wait_for_timeout(200)
-    ok(vis("#wlc-brain") and "Ollama" in pg.inner_text("#wlc-brain") and "облако Dewiar" in pg.inner_text("#wlc-brain"),
+    ok(vis("#wlc-brain") and "Ollama" in pg.inner_text("#wlc-brain") and "облако YaPro Katya_3 Осмысление" in pg.inner_text("#wlc-brain"),
        "мозг не выбран — коротко, что есть бесплатно")
     if OUT.name:
         pg.screenshot(path=str(OUT / "wlc-3.png"))
@@ -67,8 +67,8 @@ with sync_playwright() as p:
        "«Подключить» — раздел «Мозг»")
     # имя вслух
     pg.evaluate("() => { window._llm = { ok: true }; S.llm = { profiles: { a: { name: 'x' } }, active: 'a' }; wlcOpen(); }"); pg.wait_for_timeout(200)
-    pg.evaluate("() => { _ev('wake', { word: 'лира' }); _ev('answer', { text: 'Привет! Я здесь.', done: true }); }"); pg.wait_for_timeout(100)
-    ok("Привет" in pg.inner_text("#wlc-ans p"), "сказали «Лира, …» вслух — ответ тоже в окне")
+    pg.evaluate("() => { _ev('wake', { word: 'катя' }); _ev('answer', { text: 'Привет! Я здесь.', done: true }); }"); pg.wait_for_timeout(100)
+    ok("Привет" in pg.inner_text("#wlc-ans p"), "сказали «Катя, …» вслух — ответ тоже в окне")
     pg.set_viewport_size({"width": 420, "height": 760}); pg.wait_for_timeout(150)
     w = pg.evaluate("() => [document.querySelector('#wlc .box').getBoundingClientRect().right, innerWidth, document.documentElement.scrollWidth]")
     ok(w[0] <= w[1] and w[2] <= w[1], f"узкое окно — без горизонтальной прокрутки: {w}")

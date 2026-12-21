@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 import insight as I
 
-log = logging.getLogger("dewiar.engine")
+log = logging.getLogger("katya3.engine")
 
 DEFAULTS = {"on": True, "mission": "", "daily_max": I.DAILY_MAX, "urgent_min": I.URGENT_MIN, "mode": "always",
             "night": [1, 7], "tick_day": 20, "tick_night": 5, "per_tick_day": 5, "per_tick_night": 25, "day_long": False,
@@ -99,11 +99,11 @@ class Radar:
                 r.raise_for_status()
                 return r.text[:3_000_000]
         except (httpx.TimeoutException, httpx.ConnectError) as e:
-            # №690: у провайдера не открывается t.me (timed out) — та же страница через сервер Dewiar, если есть вход
-            html = self._via_dewiar(url)
+            # №690: у провайдера не открывается t.me (timed out) — та же страница через сервер YaPro Katya_3 Осмысление, если есть вход
+            html = self._via_katya3(url)
             if html is None:
                 raise
-            log.info("📡 Радар: %s — напрямую не открылся (%s), прочитан через сервер Dewiar", url, type(e).__name__)
+            log.info("📡 Радар: %s — напрямую не открылся (%s), прочитан через сервер YaPro Katya_3 Осмысление", url, type(e).__name__)
             return html
 
     def _cloud(self, params):
@@ -124,13 +124,13 @@ class Radar:
             return None
         return d if r.status_code == 200 else {"_err": (d.get("error") or {}).get("code") or str(r.status_code)}
 
-    def _via_dewiar(self, url):
+    def _via_katya3(self, url):
         d = self._cloud({"p": "/fetch", "url": url, "raw": "1"})
         return d.get("html") if d and d.get("html") else None
 
     def read_vk(self, src):
         """Сообщество VK: читаем только открытую мобильную страницу (m.vk.com — посты в самой разметке). Ключей VK и
-        запросов к VK через сервер Dewiar нет (владелец 13.11: «держаться от этого сервиса подальше»). Пусто — VK прячет
+        запросов к VK через сервер YaPro Katya_3 Осмысление нет (владелец 13.11: «держаться от этого сервиса подальше»). Пусто — VK прячет
         записи от тех, кто не вошёл: понятное объяснение. -> материалы или ValueError("@vk_…")."""
         name = I.vk_name(src.get("url") or "")
         if not name:
@@ -216,15 +216,15 @@ class Radar:
         except LLMError as e:
             # №1245 (01.12): «в очереди висит несколько часов под сотню материалов, на трёх компьютерах» — их мозг (GigaChat)
             # на разбор по теме «СВО, контрразведка» отвечал пустотой (фильтр поставщика). Пустой ответ — пробуем облако
-            # Dewiar, если оно подключено вторым мозгом; нет — ошибка как была (материал отметится, очередь пойдёт дальше)
+            # YaPro Katya_3 Осмысление, если оно подключено вторым мозгом; нет — ошибка как была (материал отметится, очередь пойдёт дальше)
             alt = self._alt_profile(prof) if "без текста" in str(e) or "content_filter" in str(e) else None
             if not alt:
                 raise
-            log.info("📡 Радар: «%s» ответил пустотой — разбираю облаком Dewiar", prof.get("name") or prof.get("model"))
+            log.info("📡 Радар: «%s» ответил пустотой — разбираю облаком YaPro Katya_3 Осмысление", prof.get("name") or prof.get("model"))
             return "".join(stream_chat(dict(alt, max_tokens=max_tokens, disable_thinking=True), system, [{"role": "user", "content": user}]))
 
     def _alt_profile(self, prof):
-        """Облако Dewiar среди подключённых мозгов (не тот, что ответил пустотой) -> профиль или None."""
+        """Legasy Brain 🧠 среди подключённых мозгов (не тот, что ответил пустотой) -> профиль или None."""
         try:
             profs = (self.e.s.get("llm", "profiles") or {})
         except Exception:  # noqa: BLE001
@@ -347,7 +347,7 @@ class Radar:
         return mind
 
     def highlights(self, n=2):
-        """Владелец 14.11: «если Радар настроен — чтобы Лира иногда туда смотрела… вместо того, чтобы постоянно пересказывать
+        """Владелец 14.11: «если Радар настроен — чтобы Катя иногда туда смотрела… вместо того, чтобы постоянно пересказывать
         напоминания и заметки»; и на телефоне — «кратко услышать с возможностью перейти». Самое сильное за сутки (главное
         брифа — первым), без «👎 Не то». -> {headline, items:[{title, why, url, signal}]} или None, если Радар не настроен
         или читать нечего."""
@@ -383,7 +383,7 @@ class Radar:
         return {"name": t["name"], "day": t["day"], "status": t["status"]} if t else None
 
     def prompt_line(self):
-        """Кусок системной подсказки: что сегодня в Радаре — чтобы Лира могла сама рассказать одно интересное к месту."""
+        """Кусок системной подсказки: что сегодня в Радаре — чтобы Катя могла сама рассказать одно интересное к месту."""
         try:
             h = self.highlights()
         except Exception:  # noqa: BLE001
@@ -699,7 +699,7 @@ def command(eng, cmd, a):
 
 
 def question(eng, q):
-    """«Спросите Лиру о теме» в самом «Радаре»: ответ по разобранному (по словам вопроса, иначе — самое сильное) со ссылками."""
+    """«Спросите Катю о теме» в самом «Радаре»: ответ по разобранному (по словам вопроса, иначе — самое сильное) со ссылками."""
     r = radar(eng)
     q = str(q or "").strip()[:500]
     if not q:

@@ -3,7 +3,7 @@
 Теперь — есть, и поиск руководства телефона (app_help) находит его по словам человека."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -14,7 +14,7 @@ def ok(c, m):
 
 src = (ROOT / "android/www-src/app/19-close.js").read_text(encoding="utf-8")
 i = src.index("const G_STOP"); j = src.index("\n}\n", src.index("function guideFind(")) + 3   # 1.1.94: общие основы — над guideFind
-js = "const window = { DEWIAR_GUIDE: " + (ROOT / "data/guide.json").read_text(encoding="utf-8") + " };\n" + src[i:j] + \
+js = "const window = { KATYA3_GUIDE: " + (ROOT / "data/guide.json").read_text(encoding="utf-8") + " };\n" + src[i:j] + \
      "\nconsole.log(JSON.stringify(guideFind('Где утренний обзор новостей, я его отключил').map(s => s.id)));"
 import tempfile
 jf = Path(tempfile.mkdtemp()) / "g.js"; jf.write_text(js, encoding="utf-8")

@@ -4,7 +4,7 @@
 Предложение («если хотите — открою», «могу открыть») — не обещание. Телефон — то же (CLAIMS в app.js). Экзамен: open_site."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -19,7 +19,7 @@ from quality import action_claim  # noqa: E402
 for ask, ans, want in (("открой сайт ютуб", "Сейчас открою.", True), ("открой, пожалуйста, википедию", "Хорошо, сейчас открою Википедию.", True),
                        ("запусти блокнот", "Запущу через секунду.", True), ("открой сайт", "Открыла YouTube.", True),
                        ("расскажи про погоду", "Если хотите, открою прогноз.", False), ("открой сайт", "Могу открыть, скажите адрес.", False),
-                       ("что такое лира", "Лира — созвездие. Открою секрет: оно маленькое.", False), ("открой сайт", "Какой сайт открыть?", False)):
+                       ("что такое катя", "Катя — созвездие. Открою секрет: оно маленькое.", False), ("открой сайт", "Какой сайт открыть?", False)):
     ok(bool(action_claim(ask, ans)) == want, f"«{ask}» → «{ans}»: {'обещание' if want else 'не обещание'}")
 ok(not action_claim("открой сайт ютуб", "Сейчас открою.", called={"open_url"}), "открыл по-настоящему — не придираемся")
 

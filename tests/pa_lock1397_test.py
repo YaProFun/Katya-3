@@ -11,10 +11,10 @@ import threading
 import time
 import types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_FAKE_DEFMIC"] = "2|Microphone (Q9-1)"
-os.environ["DEWIAR_AUDIO_BACKEND"] = "sounddevice"
+os.environ["KATYA3_FAKE_DEFMIC"] = "2|Microphone (Q9-1)"
+os.environ["KATYA3_AUDIO_BACKEND"] = "sounddevice"
 fails = []
 
 

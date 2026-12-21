@@ -1,14 +1,14 @@
 """№866 (18.11, Merzava: Ollama на сервере в сети с несколькими моделями — «Подходит ли мой компьютер: Скорость — модель
 не ответила: timed out», хотя в чате та же Ollama отвечает). Первый вопрос замера ждал, пока Ollama выгрузит одну модель
 и загрузит другую (27B — дольше 30 с). Теперь:
-— замер берёт модель, которой Лира уже думает (она в памяти), если она на этом сервере;
+— замер берёт модель, которой Катя уже думает (она в памяти), если она на этом сервере;
 — первый вопрос ждёт загрузку (LOAD_WAIT), а долгий первый ответ перемеряется вторым вопросом — скорость уже загруженной;
 — таймаут объясняется словами, а не «timed out»."""
 import json, os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -19,7 +19,7 @@ def ok(c, m):
         fails.append(m)
 
 
-import liranode as N  # noqa: E402
+import katyanode as N  # noqa: E402
 import llm  # noqa: E402
 
 ANS = json.dumps({"choices": [{"message": {"content": "Небо голубое из-за рассеяния света."}}], "usage": {"completion_tokens": 12}})
@@ -48,7 +48,7 @@ N.ask_model = lambda *a, **k: (0, "своя модель не ответила: 
 r = N.speed_test("http://192.168.2.44:11434/v1", "qwen3.8:27b")
 ok(not r["ok"] and "timed out" not in r["error"] and "не ответила за" in r["error"], f"таймаут — словами: {r['error']}")
 
-# «Подходит ли мой компьютер»: модель — та, которой Лира уже думает, а не первая в списке сервера
+# «Подходит ли мой компьютер»: модель — та, которой Катя уже думает, а не первая в списке сервера
 llm.discover_local = lambda start=False: []
 llm._models_at = lambda b, t=1.5, key="", known="": ["gemma4:26b", "qwen3.8:27b", "qwen3.5:9b"] if "192.168.2.44" in b else None
 prof = {"p1": {"name": "Сервер — qwen3.5:9b", "kind": "openai", "base_url": "http://192.168.2.44:11434/v1", "model": "qwen3.5:9b"}}

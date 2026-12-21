@@ -1,17 +1,17 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS, mess, MESS_JS, qr
-TITLE = "Урок 31 · Лира в ресторане"
-IDEA = ("Первый набор для бизнеса (владелец 30.11: «видео — урок Лиры: Лира в ресторане»; «просто и понятно»): QR на столе — "
-        "меню на телефоне гостя, заказ, «Позвать официанта», «Счёт», совет Лиры только по меню; официант — в Telegram с «Беру», "
+TITLE = "Урок 31 · Катя в ресторане"
+IDEA = ("Первый набор для бизнеса (владелец 30.11: «видео — урок Кати: Катя в ресторане»; «просто и понятно»): QR на столе — "
+        "меню на телефоне гостя, заказ, «Позвать официанта», «Счёт», совет Кати только по меню; официант — в Telegram с «Беру», "
         "гость видит «Анна идёт к вам»; стоп-лист голосом; оценка — плохая сразу владельцу; «Сегодня» — зал по столам; "
         "английское меню одной кнопкой. Настройка — пять шагов в «Компании» → «Наборы для бизнеса».")
-H1 = "Лира в ресторане"
-TAG = "QR на столе: меню, заказ, официант и счёт — и Лира у каждого гостя"
+H1 = "Катя в ресторане"
+TAG = "QR на столе: меню, заказ, официант и счёт — и Катя у каждого гостя"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/></svg>')
 SCENES = ["title", "problem", "setup", "qr", "guest", "waiter", "stop", "rate", "today", "foreign", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "guest": TWO, "stop": TWO, "today": TWO}
 
 V = "Сад"
@@ -182,12 +182,12 @@ HTML = PROBLEM + """
     <div class="toast" id="qn"><i>🖨</i><div><small>12 СТОЛОВ · A4</small><b>Лист QR готов к печати</b></div></div>
     <div class="toast" id="so"><i>🚫</i><div><small>СТОП-ЛИСТ</small><b>Борщ — «Сегодня нет»</b></div></div>
     <div class="toast" id="fx"><i>⚠️</i><div><small>СТОЛ 5 · ★★★☆☆ · ВАМ И ОФИЦИАНТАМ</small><b>«Долго несли горячее»</b></div></div>
-    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Лира в ресторане</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Кафе и ресторан»</small></div>
+    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Катя в ресторане</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Кафе и ресторан»</small></div>
       <div class="ring lg" id="hR"><b id="hN">0<small>из 5</small></b></div></div>
       <div class="chk" id="chk">""" + "".join(f'<span><i>✓</i>{t}</span>' for t in STEPS) + """</div>
-      <div class="row"><i>📱</i>Гость: меню, заказ, официант, счёт, Лира<em>по QR, без приложения</em></div>
+      <div class="row"><i>📱</i>Гость: меню, заказ, официант, счёт, Катя<em>по QR, без приложения</em></div>
       <div class="row"><i>✋</i>Официант: вызов в Telegram, «Беру»<em>гость видит, кто идёт</em></div>
-      <div class="row"><i>☁️</i>Работает на сервере Dewiar<em class="ok">компьютер можно выключить</em></div></div>
+      <div class="row"><i>☁️</i>Работает на сервере YaPro Katya_3 Осмысление<em class="ok">компьютер можно выключить</em></div></div>
   </div>
   <div class="layer" id="Gp"><div class="phone gp"><div class="scr" id="gs">
     <div class="gh"><span class="tb">Стол 5</span><span class="ln2" id="lng">RU · EN</span></div>
@@ -195,10 +195,10 @@ HTML = PROBLEM + """
     <div id="gmw"><div id="gm">""" + guest_menu() + """</div></div>
     <div class="dock2"><div class="stt" id="gst"><i></i><span id="gstT">Заказ у официанта — он подтвердит</span></div>
       <div class="cbar" id="cb"><span id="cbN">Заказ · 3 позиции</span><i>≈ 1 230 ₽</i></div>
-      <div class="acts"><span><i>🛎</i><em data-en="Waiter" style="font-style:normal">Официант</em></span><span><i>🧾</i><em data-en="Bill" style="font-style:normal">Счёт</em></span><span class="lr"><i>✦</i>Лира</span><span><i>☆</i><em data-en="Rate" style="font-style:normal">Оценить</em></span></div></div>
+      <div class="acts"><span><i>🛎</i><em data-en="Waiter" style="font-style:normal">Официант</em></span><span><i>🧾</i><em data-en="Bill" style="font-style:normal">Счёт</em></span><span class="lr"><i>✦</i>Катя</span><span><i>☆</i><em data-en="Rate" style="font-style:normal">Оценить</em></span></div></div>
     <div class="sheet2" id="shO"><h5>Ваш заказ</h5><div class="dsh" style="padding:6px 2px"><span>Борщ с говядиной ×2</span><em></em><b>840 ₽</b><span></span></div>
       <div class="dsh" style="padding:6px 2px"><span>Медовик</span><em></em><b>310 ₽</b><span></span></div><div class="note">без лука, пожалуйста</div><span class="ok2" id="oGo">Отправить официанту</span></div>
-    <div class="sheet2" id="shL"><h5>Спросить Лиру</h5><div class="bb me" id="lq">Что взять к вину? Только не острое</div>
+    <div class="sheet2" id="shL"><h5>Спросить Катю</h5><div class="bb me" id="lq">Что взять к вину? Только не острое</div>
       <div class="bb" id="la">Стейк из лосося — 890 ₽, с пюре из цветной капусты. К белому вину — то, что нужно.</div></div>
     <div class="sheet2" id="shR"><h5>Как всё прошло?</h5><div class="stars" id="rS">★★★☆☆</div><div class="note">Долго несли горячее</div><span class="ok2">Отправить</span></div>
   </div></div></div>
@@ -247,7 +247,7 @@ JS = CURSOR_JS + MESS_JS + """
   scene($("#sheet"), T, S("qr") + 0.2, E("qr"), 24);
   [...$("#sheet").children].forEach((c, i) => vis(c, out((T - S("qr") - 0.8 - i * 0.22) / 0.4), 10));
   scene($("#qn"), T, S("qr") + LN.s4a.dur * 0.5, E("qr"), 20);
-  // телефон гостя: меню → корзина → заказ → Лира → статус → стоп-лист → оценка → английский
+  // телефон гостя: меню → корзина → заказ → Катя → статус → стоп-лист → оценка → английский
   const gpA = T < S("today") ? [S("guest") + 0.2, S("today")] : [S("foreign") + 0.1, E("foreign")];   // в «Сегодня» — студия без телефона
   layer("Gp", T, gpA[0], gpA[1]);
   const g0 = S("guest"), gd = LN.s5a.dur, tAdd = g0 + gd * 0.3, tCart = g0 + gd * 0.6, tSend = g0 + gd * 0.86;

@@ -4,9 +4,9 @@
 Ошибка Windows «os error 112» (диск полон) тоже узнаётся. Настоящий core/bridge.py (_reply) и engine_base."""
 import asyncio, json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

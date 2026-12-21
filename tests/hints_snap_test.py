@@ -5,7 +5,7 @@
     python3 tests/hints_snap_test.py --update   — записать снимок заново"""
 import hashlib, json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 from answer_rules import turn_hints  # noqa: E402
 

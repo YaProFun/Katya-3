@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import exam  # noqa: E402
 import exam_big as EB  # noqa: E402
@@ -301,9 +301,9 @@ def anki(d, words, journal):
 
 
 info["restarted"] = True
-anki(d, info["words"], "# Журнал\n**10:00** · ▶ Начал работу (Лира).\n**10:05** · ▶ Компьютер включили — продолжаю, где остановился.\n")
+anki(d, info["words"], "# Журнал\n**10:00** · ▶ Начал работу (Катя).\n**10:05** · ▶ Компьютер включили — продолжаю, где остановился.\n")
 ok(passed(exam.BIG_CHECKS["anki"](d, info, {"status": "done"})), "Б11: 40 карточек, продолжила после перезапуска — сдано")
-anki(d, info["words"][:39] + info["words"][:1], "# Журнал\n**10:00** · ▶ Начал работу (Лира).\n**10:05** · ▶ Начал работу (Лира).\n")
+anki(d, info["words"][:39] + info["words"][:1], "# Журнал\n**10:00** · ▶ Начал работу (Катя).\n**10:05** · ▶ Начал работу (Катя).\n")
 chs = exam.BIG_CHECKS["anki"](d, info, {"status": "done"})
 ok(sum(1 for c in chs if not c["ok"]) == 2, f"Б11: повтор вместо 40-го слова и начала заново — не сдано {[c['name'][:40] for c in chs if not c['ok']]}")
 
@@ -371,7 +371,7 @@ ok('args.append("--big")' in src and "openpyxl" in cloudrunner.BIG_PROBE and "pl
    "исполнитель в облаке: галочка big → --big; в окружении экзамена openpyxl и playwright, Chromium — в папку исполнителя")
 
 # ---------- Б11 целиком: exam.run_big с перезапуском «ядра» посреди задачи (заглушка модели, настоящий TaskManager) ----------
-os.environ.update(DEWIAR_WORKSPACE=str(TMP / "ws"), DEWIAR_STATE_DIR=str(TMP / "st"), DEWIAR_TASK_RESUME_SEC="1")
+os.environ.update(KATYA3_WORKSPACE=str(TMP / "ws"), KATYA3_STATE_DIR=str(TMP / "st"), KATYA3_TASK_RESUME_SEC="1")
 sys.path.insert(0, str(ROOT / "tests"))
 import asyncio  # noqa: E402
 import time  # noqa: E402

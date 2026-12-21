@@ -15,10 +15,10 @@ import time
 import zlib
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TMP = Path(tempfile.mkdtemp(prefix="dw-r4-"))
-os.environ.update(DEWIAR_WORKSPACE=str(TMP / "ws"), DEWIAR_STATE_DIR=str(TMP / "st"), DEWIAR_CONFIG_DIR=str(TMP / "cfg"),
-                  DEWIAR_DOWNLOADS=str(TMP / "Загрузки"))
+os.environ.update(KATYA3_WORKSPACE=str(TMP / "ws"), KATYA3_STATE_DIR=str(TMP / "st"), KATYA3_CONFIG_DIR=str(TMP / "cfg"),
+                  KATYA3_DOWNLOADS=str(TMP / "Загрузки"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -74,9 +74,9 @@ br = next(iter(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/chrome-head
 if not br or not shutil.which("pdftotext"):
     print("⚠ браузера или pdftotext нет — печать не проверена")
 else:
-    os.environ["DEWIAR_PDF_BROWSER"] = br
+    os.environ["KATYA3_PDF_BROWSER"] = br
     for jail in ("1", "0"):
-        os.environ["DEWIAR_PDF_JAIL"] = jail
+        os.environ["KATYA3_PDF_JAIL"] = jail
         for n, h in pages.items():
             (task / n).write_text(h, encoding="utf-8")
             try:
@@ -86,8 +86,8 @@ else:
                 txt = f"ERR {e}"
             ok("KEYMATERIAL" not in txt and "Отчёт" in txt,
                f"PDF без Playwright ({'в bwrap' if jail == '1' else 'без bwrap'}), {n}: чужой файл не напечатан, отчёт — на месте ({txt.strip()[:40]!r})")
-    os.environ.pop("DEWIAR_PDF_JAIL", None)
-    os.environ.pop("DEWIAR_PDF_BROWSER", None)
+    os.environ.pop("KATYA3_PDF_JAIL", None)
+    os.environ.pop("KATYA3_PDF_BROWSER", None)
     pc = X.print_html("<script>x()</script>Отчёт", scripts=False)
     ok("script-src 'none'" in pc and "script-src 'unsafe-inline'" not in pc, "печатная копия для браузера компьютера — скрипты выключены CSP")
     try:
@@ -138,10 +138,10 @@ grow = (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - rss0) // 1024
 ok(grow < 100, f"PDF-бомба: память ядра не растёт ({grow} МБ сверх прежнего пика)")
 pdftext.TIMEOUT = 25
 if br:
-    os.environ["DEWIAR_PDF_BROWSER"] = br
+    os.environ["KATYA3_PDF_BROWSER"] = br
     (task / "ok.html").write_text("<html><body><h1>Обычный отчёт</h1><p>Строка два</p></body></html>", encoding="utf-8")
     good = X.export(task / "ok.html", "Обычный", "pdf", root=task.parent)
-    os.environ.pop("DEWIAR_PDF_BROWSER", None)
+    os.environ.pop("KATYA3_PDF_BROWSER", None)
     txt = K.extract(Path(good))
     ok("Обычный отчёт" in txt and "Строка два" in txt, f"обычный PDF — текст как раньше ({txt.strip()[:40]!r})")
     ok(Q.count_of(good, "pages") == 1 and "Обычный отчёт" in Q.file_text(good), "обычный PDF — страницы и текст для проверки итога")

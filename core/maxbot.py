@@ -1,7 +1,7 @@
 """MAX: писать ассистенту из мессенджера MAX и получать от него итоги, напоминания и вопросы — как в Telegram.
 
 Два способа, как и у Telegram:
-  • бот Dewiar (общий) — через сайт: dewiar.pro/dwrapp/max.php раскладывает сообщения по компьютерам (ключ dev:…),
+  • бот YaPro Katya_3 Осмысление (общий) — через сайт: katya3.local/dwrapp/max.php раскладывает сообщения по компьютерам (ключ dev:…),
     человек нажимает ссылку max.ru/<бот>?start=<код> — и бот его. Создавать своего бота не нужно (в MAX ботов
     могут создавать только ИП и организации);
   • свой бот — токен из кабинета MAX для партнёров (business.max.ru → Чат-боты → Интеграция → токен).
@@ -21,12 +21,12 @@ import httpx
 from settings import CONFIG_DIR
 from telegram import Telegram, TelegramError
 
-log = logging.getLogger("dewiar.max")
+log = logging.getLogger("katya3.max")
 PATH = CONFIG_DIR / "max.json"
 DEFAULT_API = "https://platform-api2.max.ru"
-SHARED_URL = "https://dewiar.pro/dwrapp/max.php"
+SHARED_URL = "https://katya3.local/dwrapp/max.php"
 LIMIT = 4000
-HELP = ("Я — ваш ассистент Dewiar. Пишите или присылайте голосовые — отвечу как дома. Можно прислать фото или документ "
+HELP = ("Я — ваш ассистент YaPro Katya_3 Осмысление. Пишите или присылайте голосовые — отвечу как дома. Можно прислать фото или документ "
         "с вопросом.\n\n/stop — остановить ответ\n/status — что я сейчас делаю\n/help — эта подсказка")
 UPLOAD_KIND = {"sendPhoto": ("image", "photo"), "sendDocument": ("file", "document"), "sendVoice": ("audio", "voice"),
                "sendAudio": ("audio", "audio")}
@@ -93,10 +93,10 @@ class Max(Telegram):
     def _api(self):
         if self.shared():
             return self.data.get("api", "").rstrip("/")
-        return (os.environ.get("DEWIAR_MAX_API") or self.data.get("api") or DEFAULT_API).rstrip("/")
+        return (os.environ.get("KATYA3_MAX_API") or self.data.get("api") or DEFAULT_API).rstrip("/")
 
     def _php(self):
-        """Бот Dewiar в MAX — только dwrapp/max.php: метод в ?m=, без долгого ожидания."""
+        """Бот YaPro Katya_3 Осмысление в MAX — только dwrapp/max.php: метод в ?m=, без долгого ожидания."""
         return self.shared()
 
     def _hdr(self):
@@ -114,7 +114,7 @@ class Max(Telegram):
     # ---------- запросы ----------
 
     def _max(self, method, path, params=None, body=None, files=None, timeout=20):
-        """Запрос к MAX (свой бот: path — путь API) или к сайту (бот Dewiar: path — метод в ?m=…) -> ответ.
+        """Запрос к MAX (свой бот: path — путь API) или к сайту (бот YaPro Katya_3 Осмысление: path — метод в ?m=…) -> ответ.
         Сайт оборачивает ответ в {ok, result} — отдаём result; у MAX ответ без обёртки."""
         if self.shared():
             url, params = self._api(), dict(params or {}, m=path)
@@ -139,12 +139,12 @@ class Max(Telegram):
 
     def _e401(self):
         if self.shared():
-            return "бот Dewiar в MAX на сайте не принял ключ — обновите dwrapp/max.php на сайте"
+            return "бот YaPro Katya_3 Осмысление в MAX на сайте не принял ключ — обновите dwrapp/max.php на сайте"
         return "токен бота MAX не подходит (его перевыпустили в кабинете MAX?)"
 
     def _call(self, method, timeout=20, files=None, **params):
         """Метод Bot API Telegram, который зовёт общий код, -> запрос MAX с ответом в виде Telegram.
-        setLinkCode/dewiarUnlink/dewiarStatus есть только у сайта — для своего бота ничего не делают.
+        setLinkCode/katya3Unlink/katya3Status есть только у сайта — для своего бота ничего не делают.
         Фото или голосовое, которое MAX не принял как картинку/аудио, отправляем ещё раз обычным файлом.
         getFile ничего не запрашивает: file_id у MAX — уже ссылка на файл (см. to_tg)."""
         if not self.data.get("token"):
@@ -154,7 +154,7 @@ class Max(Telegram):
                 return self._max("POST", "getMe", timeout=timeout)
             me = self._max("GET", "/me", timeout=timeout)
             return {"id": me.get("user_id"), "username": me.get("username") or "", "first_name": me.get("first_name") or me.get("name") or "MAX"}
-        if method in ("setLinkCode", "dewiarUnlink", "dewiarStatus"):
+        if method in ("setLinkCode", "katya3Unlink", "katya3Status"):
             if not self.shared():
                 return True
             return self._max("POST", method, body=params, timeout=timeout)
@@ -167,7 +167,7 @@ class Max(Telegram):
             return dict(r, message_id=mid) if isinstance(r, dict) and mid else r     # как у Telegram: номер сообщения
         if method == "editMessageReplyMarkup":
             # кнопки под сообщением (поручения, 28.10): у своего бота — PUT /messages с новым набором вложений;
-            # у бота Dewiar на сайте такого метода нет — общий код это переживает (кнопки останутся прежними)
+            # у бота YaPro Katya_3 Осмысление на сайте такого метода нет — общий код это переживает (кнопки останутся прежними)
             if self.shared():
                 raise TelegramError("MAX: правка кнопок через сайт не поддерживается")
             rm = params.get("reply_markup") or {}

@@ -5,10 +5,10 @@
 import json, os, re, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_REFLECT_EVERY="0")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_REFLECT_EVERY="0")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -93,7 +93,7 @@ class Host:
     def __init__(self):
         self.workspace = Workspace(None); self.toolbox = T.Toolbox(FakeS(), None); self.toolbox.hooks["workspace"] = self.workspace
         self.said, self.pushes = [], []
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 30

@@ -5,7 +5,7 @@ Windows окно ведёт программа — туда, где курсор
 import os, shutil, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,7 +17,7 @@ def ok(c, m):
 
 tmp = Path(tempfile.mkdtemp()) / "ui"
 shutil.copytree(ROOT / "ui", tmp)
-(tmp / "assets/dewiar.js").write_text("""
+(tmp / "assets/katya3.js").write_text("""
 window.CALLS = [];
 window.pywebview = { api: { close_prompter() {}, open_settings() {},
   async drag_begin(m) { CALLS.push(['drag_begin', m]); return true; }, async drag_step(m) { CALLS.push(['drag_step', m]); return true; } } };

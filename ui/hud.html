@@ -3,13 +3,13 @@
 <head>
 <base href="hud.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar</title>
+<title>YaPro Katya_3 Осмысление</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/skins.css">
 <style>
   /* Виджет — матово-чёрная карточка; в ней живёт персонаж. Окно непрозрачное, скругление даёт форма окна,
      тень рисует система. Режим «значок» — отдельное круглое окно с той же страницей (?mode=mini).
-     С ядром страница говорит сама (core из assets/dewiar.js), окнами управляет ui/app.py (api() — класс Api:
+     С ядром страница говорит сама (core из assets/katya3.js), окнами управляет ui/app.py (api() — класс Api:
      положение, режим, трей, студия, окно напоминания). Сторож загрузки в app.py (page_guard) ищет #card, #orb
      и window.core — без них виджет сочтут незагрузившимся и спрячут. */
   :root { --persona: #8A9BFF; --ink: #F4F4F6; --muted: rgba(255,255,255,.62);
@@ -117,7 +117,7 @@
   #card.holo-on #orb::before { opacity: 0; }
   #orb.tasking canvas { opacity: 0; }   /* орбита идущей задачи вместо лица (ui/assets/taskorb.js), пока Пульт скрыт */
   #card.tko-run #task:not(.done) { display: none; }   /* та же задача — уже в кружке; вопрос задачи (ждёт ответа) — остаётся строкой */
-  /* строка «Лира · Стоп» на время показа съезжает к ответу — над ней открывается экран образа */
+  /* строка «Катя · Стоп» на время показа съезжает к ответу — над ней открывается экран образа */
   #card.holo-on #bubble { z-index: 4; transform: translateY(var(--holo-dy, 0px)); }
   /* на тёмном экране светлая «неоморфная» тень строки — белым ореолом (владелец 29.11): пока показ — мягкая тёмная тень
      снизу и тонкий блик сверху, строка лежит на крае экрана, а не светится */
@@ -140,7 +140,7 @@
   #card.holo-on.holo-banner #corner, #card.holo-on.holo-banner #corner-l { color: #fff; z-index: 6; }   /* значки сверху — светлые на экране */
   #card.holo-on.holo-banner #corner svg, #card.holo-on.holo-banner #corner-l svg { stroke: #fff; }
   #card #bubble.holo-mv { transition: transform .7s cubic-bezier(.3,.7,.2,1), background .3s, box-shadow .3s; }
-  .holo-host.on { transition: opacity .55s ease, transform .95s cubic-bezier(.18,.86,.2,1), left .4s ease, top .4s ease, width .4s ease, height .4s ease; }   /* «Лира показывает»: портрет стал образом из частиц (holo.js) */
+  .holo-host.on { transition: opacity .55s ease, transform .95s cubic-bezier(.18,.86,.2,1), left .4s ease, top .4s ease, width .4s ease, height .4s ease; }   /* «Катя показывает»: портрет стал образом из частиц (holo.js) */
 
   /* Строка состояния под портретом — не кнопка: стекло, слева точка. Слушает, думает, говорит — точка светится и
      дышит. «Ваша очередь» (ответ закончен, можно говорить без имени) — под надписью тонкая светлая черта тает к центру:
@@ -250,7 +250,7 @@
   #yn button { flex: 1; padding: 7px 0; border-radius: 12px; border: 0; background: rgba(255,255,255,.1); color: var(--ink); font: inherit; cursor: pointer; }
   #yn button.yes { background: var(--brand); color: #fff; font-weight: 600; }
   #note { text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted); padding: 0 6px; cursor: default; }
-  #note.keep { cursor: pointer; } #note.keep:hover { color: var(--ink, #fff); }   /* «Сообщения Лиры»: строка есть и в «Чате» */
+  #note.keep { cursor: pointer; } #note.keep:hover { color: var(--ink, #fff); }   /* «Сообщения Кати»: строка есть и в «Чате» */
   #note:empty, #cap.show ~ #note { display: none; }
   #note { white-space: pre-line; }
   /* первая загрузка: что готовится (status.loading) — полоска под строкой; доля неизвестна — бегущий отрезок */
@@ -315,14 +315,14 @@
                 display: grid; place-items: center; }
   #tmr button:hover { background: rgba(255,255,255,.18); }
   #tmr button svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; fill: none; }
-  /* Дуга таймера вокруг облика (27.10, «кружок вокруг Лиры смотрится не очень»): тонкое кольцо-дорожка по всему кругу,
+  /* Дуга таймера вокруг облика (27.10, «кружок вокруг Кати смотрится не очень»): тонкое кольцо-дорожка по всему кругу,
      по нему — остаток времени градиентом (бирюзовый → сиреневый, последние 10 с — янтарный → коралловый) с мягким
      свечением и светлой бусиной на кончике; та же палитра, что у кружка в строке таймера. */
   /* Детский режим (kids.py): над кнопками — сколько осталось сегодня, три большие кнопки — сказка, загадка, «почему?» */
   /* 0.66 (владелец 28.10: «Совёнок Уго нравится — может, чуть красивее детскую страничку; и нужно ли там переключение на
-     Лиру?»): плитки — мягкие градиенты с объёмными картинками (Fluent, те же, что смайлы), «осталось» — спокойной
+     Катю?»): плитки — мягкие градиенты с объёмными картинками (Fluent, те же, что смайлы), «осталось» — спокойной
      плашкой, а «на сегодня всё» — сиреневой «до завтра», не красной. Взрослые кнопки (персонажи, календарь, заметки,
-     переписка, студия, жалоба, идеи, блокнот) в детском режиме спрятаны: переключать на Лиру ребёнку не нужно — ядро
+     переписка, студия, жалоба, идеи, блокнот) в детском режиме спрятаны: переключать на Катю ребёнку не нужно — ядро
      и так не даст (switch_persona), выход — в студии по PIN. */
   /* первый вопрос (0.74): тихие строки-кнопки под портретом, пока новичок ничего не спросил */
   #fq { display: none; flex-direction: column; gap: 7px; }
@@ -485,10 +485,10 @@
   body.light #att-menu button:hover, body.light #att-menu button:focus-visible { background: rgba(20,32,60,.07); }
   #att-menu svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
   #a-rec svg { color: #ff5a6e; opacity: 1; }
-  /* диктофон (1.1.93, ui/assets/recui.js): пока пишет — только Лира с кольцом волны и плашка записи */
+  /* диктофон (1.1.93, ui/assets/recui.js): пока пишет — только Катя с кольцом волны и плашка записи */
   #card.rec #cap, #card.rec #ask, #card.rec #bubble, #card.rec #note, #card.rec #yn, #card.rec #fq, #card.rec #kids, #card.rec #tmr { display: none !important; }
   #recp { width: 100%; }
-  #card.rec #orb { width: calc(200px * var(--ok, 1)); height: calc(200px * var(--ok, 1)); margin-top: 18px; }   /* запись — Лира крупно, кольцо вокруг */
+  #card.rec #orb { width: calc(200px * var(--ok, 1)); height: calc(200px * var(--ok, 1)); margin-top: 18px; }   /* запись — Катя крупно, кольцо вокруг */
   #card.rec #mid { justify-content: center; padding-bottom: 40px; }
   #recb { display: none; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.35; padding: 7px 8px 7px 11px; border-radius: 12px; cursor: pointer;
     background: var(--glass); box-shadow: var(--glass-shadow); }
@@ -606,7 +606,7 @@
   #card:hover #corner.pinned .btn, #corner.pinned:focus-within .btn { opacity: 1; }
   #corner-l.lo { opacity: 1; }
   #b-lo[hidden], #b-watch[hidden], #b-tm[hidden] { display: none; }
-  /* «Текстовый режим» (30.10, владелец: «Лира перестала говорить» — режим включился незаметно): метка видна всегда */
+  /* «Текстовый режим» (30.10, владелец: «Катя перестала говорить» — режим включился незаметно): метка видна всегда */
   #corner-l.tm { opacity: 1; }
   #corner-l #b-tm { width: auto; padding: 0 8px 0 6px; gap: 5px; display: inline-flex; align-items: center; border-radius: 99px; color: #ffcf7a;
     background: rgba(255,190,90,.14); font: 600 11px Manrope, sans-serif; }
@@ -614,7 +614,7 @@
   /* 30.10, владелец: «в 0.72 плашка „голос выключен“ висит, даже когда голос включён» — правило выше (два id) сильнее
      [hidden] из общей строки, и метка не пряталась. Скрытая — скрыта, при любой теме. */
   #corner-l #b-tm[hidden], body.light #corner-l #b-tm[hidden] { display: none; }
-  /* «Отдых» (№540, 04.11: «поработать без неё»): пока Лира отдыхает — метка «отдыхаю до 15:40» видна всегда, нажатие — вернуть */
+  /* «Отдых» (№540, 04.11: «поработать без неё»): пока Катя отдыхает — метка «отдыхаю до 15:40» видна всегда, нажатие — вернуть */
   #corner-l.rst { opacity: 1; }
   #corner-l #b-rst { width: auto; padding: 0 8px 0 6px; gap: 5px; display: inline-flex; align-items: center; border-radius: 99px; color: #a9d8ff;
     background: rgba(110,180,255,.16); font: 600 11px Manrope, sans-serif; }
@@ -623,13 +623,13 @@
   body.light #corner-l #b-rst { color: #0d4f8b; background: rgba(226,240,255,.95); box-shadow: 0 1px 4px rgba(20,70,130,.18); }
   body.rest #b-rest { color: #a9d8ff; }
   /* владелец 16.11 (снимок): «нажимаю „отдыхать“ — всё выглядит очень плохо» — метка наезжала на жука, обновление и лампочку.
-     Пока Лира отдыхает, в левом углу — только метка (жалоба и идея — после возвращения) */
+     Пока Катя отдыхает, в левом углу — только метка (жалоба и идея — после возвращения) */
   body.rest #corner-l :is(#b-bug, #b-idea, #b-upd:not(.has)) { display: none !important; }
   body.light #corner-l #b-tm { color: #7f4a00; background: rgba(255,243,222,.94); box-shadow: 0 1px 4px rgba(120,70,0,.18); }   /* сплошная подложка: метка читается и на ярком портрете (contrast1018) */
   /* щит, дозор, стоп-кран, обновление — видны всегда; остальное в углу (жук, лампочка и «обновления», когда нового нет) —
      только под курсором (30.10, владелец: «жук и лампочка пропадают, а обновление остаётся») */
   #card:not(:hover) #corner-l:is(.tm, .lo, .watch, .upd):not(:focus-within) :is(#b-bug, #b-idea, #b-upd:not(.has):not(.busy)) { opacity: 0; pointer-events: none; }
-  /* «Дозор» (0.58): пока Лира присматривает — глаз виден всегда, с числом дозоров и тихим «дыханием» */
+  /* «Дозор» (0.58): пока Катя присматривает — глаз виден всегда, с числом дозоров и тихим «дыханием» */
   #corner-l.watch { opacity: 1; }
   #corner-l #b-watch { position: relative; color: #8fb4ff; animation: wt-breath 3.2s ease-in-out infinite; }
   #corner-l #b-watch i { position: absolute; top: -2px; right: -3px; min-width: 13px; height: 13px; border-radius: 99px; font: 700 9px/13px Manrope, sans-serif;
@@ -749,7 +749,7 @@
   <div id="orb" title="Нажмите — говорить. Удерживайте (или пробел) — диктовка любой длины, отпустите — отправлю"><canvas id="cv"></canvas>
     <svg id="tarc" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tarcg" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="90" y2="100"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient></defs><circle class="tk" cx="50" cy="50" r="48.5"/><circle class="fg" cx="50" cy="50" r="48.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" stroke="url(#tarcg)" transform="rotate(-90 50 50)"/><circle class="bead" cx="50" cy="1.5" r="1.45"/></svg><span id="tmini"></span></div>
   <div id="bubble"><span id="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="say">Подключаюсь…</span><button id="stopb" type="button" aria-label="Остановить ответ" title="Остановить: замолчать и не отвечать дальше (Esc)"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2.2"/></svg>Стоп</button></div>
-  <div id="looks" hidden role="dialog" aria-label="Образ"><div class="lg" id="looks-g"></div><label class="la"><span>Сама — по времени дня</span><input type="checkbox" id="looks-auto"></label><label class="la" title="Днём — любая тема, вечером — тёмная; выбрать одну — в студии, «Оформление»"><span>Тема — каждый день новая</span><input type="checkbox" id="skin-auto"></label></div>
+  <div id="looks" hidden role="dialog" aria-label="Образ"><div class="lg" id="looks-g"></div><div class="la" style="gap:8px"><span>Катина косметичка</span><button id="looks-rand" type="button" style="margin-left:auto;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:11px;color:var(--ink);background:rgba(127,127,127,.14);cursor:pointer">Случайно</button><button id="looks-reset" type="button" style="border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:11px;color:var(--muted);background:transparent;cursor:pointer">Сброс</button></div><label class="la"><span>Сама — по времени дня</span><input type="checkbox" id="looks-auto"></label><label class="la" title="Днём — любая тема, вечером — тёмная; выбрать одну — в студии, «Оформление»"><span>Тема — каждый день новая</span><input type="checkbox" id="skin-auto"></label></div>
   <div id="mid">
     <div id="cap"><div class="you" id="you" translate="no"></div><div id="act" title="Ход работы"></div><div class="bot" id="bot" translate="no"></div><div id="media"></div><button id="more">Открыть целиком</button></div>
     <div id="yn"><button class="yes" id="y">Да</button><button id="ya" hidden title="Команды, которые только смотрят, на этом сервере — дальше без вопроса">Всегда</button><button id="n">Нет</button></div>
@@ -798,23 +798,23 @@
        панели отдано заметкам (отзыв 11.10) -->
   <div id="corner-l">
     <!-- стоп-кран «Ничего не уходит в интернет» включён (студия → «Безопасность», 0.38.98): значок виден всегда -->
-    <button class="btn" id="b-watch" hidden title="Лира в дозоре"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><i></i></button>
-    <button class="btn" id="b-rst" hidden title="Лира отдыхает: не слушает и не говорит, напоминания ждут. Нажмите — вернуть сейчас"><svg viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.6M8 3.5c-.6.9.6 1.6 0 2.5M11.5 3.5c-.6.9.6 1.6 0 2.5"/></svg><span id="b-rst-t">отдыхаю</span></button>
+    <button class="btn" id="b-watch" hidden title="Катя в дозоре"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><i></i></button>
+    <button class="btn" id="b-rst" hidden title="Катя отдыхает: не слушает и не говорит, напоминания ждут. Нажмите — вернуть сейчас"><svg viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.6M8 3.5c-.6.9.6 1.6 0 2.5M11.5 3.5c-.6.9.6 1.6 0 2.5"/></svg><span id="b-rst-t">отдыхаю</span></button>
     <button class="btn" id="b-tm" hidden title="Текстовый режим: голос и микрофон выключены. Нажмите — включить голос"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5h1M10.5 10.5h1M14 10.5h1M17 10.5h0M7.5 14h9"/></svg><span>голос выключен</span></button>
     <button class="btn" id="b-lo" hidden title="Ничего не уходит в интернет: стоп-кран включён. Выключить — студия → «Безопасность»"><svg viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.6c0 4.2 2.9 7.7 7 9.2 4.1-1.5 7-5 7-9.2V6z"/><path d="m9 12 2.2 2.2L15.3 10"/></svg></button>
     <button class="btn" id="b-bug" title="Сообщить о проблеме — сниму экран и открою форму жалобы"><svg viewBox="0 0 24 24"><rect x="6.5" y="7" width="11" height="14.5" rx="5.5"/><path d="M8.8 7.6a3.2 3.2 0 0 1 6.4 0M12 11.5v10M6.5 12.5H2.5M21.5 12.5h-4M6.8 17.5 3 19.8M17.2 17.5l3.8 2.3M7.5 9.2 4 6.5M16.5 9.2 20 6.5"/></svg></button>
     <!-- обновление одним нажатием (24.10, владелец: «возле жучка не хватает значка обновления») -->
     <button class="btn" id="b-upd" title="Обновления — проверить и обновить одним нажатием" aria-label="Обновления"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-    <!-- «Идеи Лиры» (0.59, владелец 28.10: «возле жучка — прислать идею и проголосовать») -->
-    <button class="btn" id="b-idea" title="Идеи Лиры — предложить свою и поддержать чужие"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+    <!-- «Идеи Кати» (0.59, владелец 28.10: «возле жучка — прислать идею и проголосовать») -->
+    <button class="btn" id="b-idea" title="Идеи Кати — предложить свою и поддержать чужие"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
   </div>
   <div id="corner">
     <!-- блокнот у виджета (20.10): вкладки, ссылки, картинки, таблицы, задачи — выезжает рядом, синхронизируется (ui/pad.html) -->
     <!-- «Досуг» (24.10): милые игры в том же листе, что блокнот (ui/pad.html, assets/arcade); выключается в «Возможностях» -->
-    <button class="btn" id="b-play" hidden title="Досуг — милые игры на пару минут. Или скажите: «Лира, давай поиграем»"><svg viewBox="0 0 24 24"><path d="M7.5 7.5h9a4.5 4.5 0 0 1 4.3 5.8l-1.1 3.7a2.3 2.3 0 0 1-3.9.9L14 15.5h-4l-1.8 2.4a2.3 2.3 0 0 1-3.9-.9l-1.1-3.7a4.5 4.5 0 0 1 4.3-5.8z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></button>
+    <button class="btn" id="b-play" hidden title="Досуг — милые игры на пару минут. Или скажите: «Катя, давай поиграем»"><svg viewBox="0 0 24 24"><path d="M7.5 7.5h9a4.5 4.5 0 0 1 4.3 5.8l-1.1 3.7a2.3 2.3 0 0 1-3.9.9L14 15.5h-4l-1.8 2.4a2.3 2.3 0 0 1-3.9-.9l-1.1-3.7a4.5 4.5 0 0 1 4.3-5.8z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></button>
     <button class="btn" id="b-pad" title="Блокнот — вкладки под рукой: ссылки, задачи, таблицы, картинки. Синхронизируется между устройствами"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M8.5 3v4M12 3v4M15.5 3v4"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></button>
-    <!-- «Отдых» (№540): час без Лиры одним нажатием — не слушает и не говорит, напоминания подождут -->
-    <button class="btn" id="b-rest" title="Отдых на час: не слушаю и не говорю, напоминания подождут. Или скажите: «Лира, отдохни час»" aria-label="Отдых на час"><svg viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.6M8 3.5c-.6.9.6 1.6 0 2.5M11.5 3.5c-.6.9.6 1.6 0 2.5"/></svg></button>
+    <!-- «Отдых» (№540): час без Кати одним нажатием — не слушает и не говорит, напоминания подождут -->
+    <button class="btn" id="b-rest" title="Отдых на час: не слушаю и не говорю, напоминания подождут. Или скажите: «Катя, отдохни час»" aria-label="Отдых на час"><svg viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.6M8 3.5c-.6.9.6 1.6 0 2.5M11.5 3.5c-.6.9.6 1.6 0 2.5"/></svg></button>
     <button class="btn" id="b-tray" title="Спрятать — появлюсь сам, когда позовёте по имени или придёт напоминание"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
   </div>
   <div id="bar">
@@ -837,7 +837,7 @@
 <script src="assets/taskorb.js"></script>
 <script src="assets/ansmap.js"></script>
 <script src="assets/skins.js"></script>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script src="assets/rich.js"></script>
 <script src="assets/recui.js"></script>
 <script src="assets/recbrief.js"></script>
@@ -848,19 +848,19 @@ const $ = (id) => document.getElementById(id);
 // карточка сама непрозрачная — диск-подложка не нужен; портрет сдержанный (белый край), голос — лучами (ui.voice_fx)
 // voiceLevels: ядро шлёт уровень своего голоса, пока звук играет, — рот и лучи «говорят» только под звук, а не всё время
 // «speaking» (голос с сервера приходит через несколько секунд после начала ответа)
-const entity = new DewiarEntity($("cv"), { style: "nexus", color: "#8A9BFF", plate: false, tone: "mono", fx: "bars", voiceLevels: true, lookGain: 0.5 });
+const entity = new Katya3Entity($("cv"), { style: "nexus", color: "#8A9BFF", plate: false, tone: "mono", fx: "bars", voiceLevels: true, lookGain: 0.5 });
 const VOICE_FX = ["bars", "pulse", "wave"];
-let lookUi = {}, skinAuto = false;           // «Тема — каждый день новая» (ui.skin_auto, assets/skins.js dewiarSkinAuto)
-setInterval(() => { if (skinAuto && !document.body.classList.contains("skin-" + dewiarSkinAuto())) applyLook(lookUi); }, 60000);   // утро и вечер — новая тема без перезапуска
+let lookUi = {}, skinAuto = false;           // «Тема — каждый день новая» (ui.skin_auto, assets/skins.js katya3SkinAuto)
+setInterval(() => { if (skinAuto && !document.body.classList.contains("skin-" + katya3SkinAuto())) applyLook(lookUi); }, 60000);   // утро и вечер — новая тема без перезапуска
 function applyLook(ui) {                      // тема карточки и облика (assets/skins.*) + чем голос отзывается вокруг портрета
   ui = ui || {};
-  const top = ui.on_top === true;              // идея №48: «окошко Лиры поверх всех окон» — выключатель в «Оформлении» (с 1.0.71 выкл.)
+  const top = ui.on_top === true;              // идея №48: «окошко Кати поверх всех окон» — выключатель в «Оформлении» (с 1.0.71 выкл.)
   // №438: при загрузке окно уже создано как выбрано — зовём только при смене (вызов сразу после старта вешал окно)
   if (window.__onTop !== top) { const first = window.__onTop === undefined; window.__onTop = top;
     if (!first) try { const a = api(); if (a && a.set_on_top) a.set_on_top(top); } catch (e) { } }
   lookUi = ui; skinAuto = ui.skin_auto === true;
-  const sk = window.dewiarSkinPick ? dewiarSkinPick(ui.skin, skinAuto) : { id: "brand" };
-  (window.DEWIAR_SKIN_IDS || ["brand"]).forEach(k => document.body.classList.toggle("skin-" + k, k === sk.id));
+  const sk = window.katya3SkinPick ? katya3SkinPick(ui.skin, skinAuto) : { id: "brand" };
+  (window.KATYA3_SKIN_IDS || ["brand"]).forEach(k => document.body.classList.toggle("skin-" + k, k === sk.id));
   document.body.classList.toggle("light", !!sk.light);
   document.body.classList.toggle("neu", !!sk.neu);
   document.body.classList.toggle("vivid", !!sk.vivid);
@@ -873,7 +873,7 @@ function applyLook(ui) {                      // тема карточки и о
   lookOn = ui.cursor_look === true;
   if (!lookOn) { clearTimeout(lookT); entity.look(null); }   // выключено — сразу прямо
 }
-/* Курсор над виджетом — персонаж смотрит на него: взгляд и лёгкий сдвиг лица (DewiarEntity.look, вдвое слабее, чем на
+/* Курсор над виджетом — персонаж смотрит на него: взгляд и лёгкий сдвиг лица (Katya3Entity.look, вдвое слабее, чем на
    телефоне). Только если включено в студии: «Оформление» → «Портрет смотрит на курсор» (ui.cursor_look; прежний ui.tilt был включён по умолчанию — не используем); по умолчанию — нет
    (отзыв 14.10: «на компьютере не нравится — оставить под флагом, по умолчанию выключено»). Круг не поворачивается. */
 let lookOn = false, lookT = 0;
@@ -896,16 +896,16 @@ window.addEventListener("blur", lookAway);
    правый нижний угол на месте, новое положение — в настройки). Ctrl + / Ctrl − / Ctrl 0 и Ctrl + колесо — прямо в виджете. */
 let zoomNow = null, zoomSaveT = 0;
 function applyZoom(ui) {
-  if (!window.DewiarZoom) return;
-  const z = DewiarZoom.apply(ui).zoom;
+  if (!window.Katya3Zoom) return;
+  const z = Katya3Zoom.apply(ui).zoom;
   if (zoomNow === null) { zoomNow = z; return; }          // первый раз — окно уже создано под этот масштаб
   if (z === zoomNow) return;
   zoomNow = z;
   const a = api(); if (a && a.set_zoom) a.set_zoom(z).then(p => { if (p) core.call("settings_save", { patch: { ui: { hud_x: p[0], hud_y: p[1] } } }).catch(() => {}); }).catch(() => {});
 }
-if (window.DewiarZoom) DewiarZoom.keys(() => zoomNow || 1, z => {
-  applyZoom({ zoom: z, text: DewiarZoom.get().text });
-  showCap("", "Масштаб " + DewiarZoom.pct(z) + " · Ctrl 0 — как было"); hideCapLater(1800);
+if (window.Katya3Zoom) Katya3Zoom.keys(() => zoomNow || 1, z => {
+  applyZoom({ zoom: z, text: Katya3Zoom.get().text });
+  showCap("", "Масштаб " + Katya3Zoom.pct(z) + " · Ctrl 0 — как было"); hideCapLater(1800);
   clearTimeout(zoomSaveT); zoomSaveT = setTimeout(() => core.call("settings_save", { patch: { ui: { zoom: z } } }).catch(() => {}), 500);
 });
 applyLook({});
@@ -1009,7 +1009,7 @@ function setState(s) {
   else if (LABEL[s]) { say.textContent = LABEL[s]; say.title = ""; }
   else if (radioNow && (s === "idle" || s === "muted")) { say.innerHTML = ""; const b = document.createElement("b"); b.textContent = "♪ " + radioNow; say.appendChild(b); say.title = "Играет радио. «Пауза», «дальше», «выключи музыку»"; }
   else {
-    say.innerHTML = ""; say.title = ""; const b = document.createElement("b"); b.textContent = current ? current.name : "Dewiar"; say.appendChild(b);
+    say.innerHTML = ""; say.title = ""; const b = document.createElement("b"); b.textContent = current ? current.name : "YaPro Katya_3 Осмысление"; say.appendChild(b);
     // имя образа у имени не пишем (владелец 21.11: «надпись не нужна… дизайн становится сложным и грязным»); образ виден
     // по лицу, а название — в кружках выбора (стрелка у имени)
     if (hasLooks()) { say.insertAdjacentHTML("beforeend", '<svg class="lkc" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>'); say.title = "Образ — нажмите, чтобы выбрать"; }
@@ -1042,6 +1042,9 @@ function looksOpen(on) {
 }
 $("bubble").addEventListener("click", e => { if (e.target.closest("#stopb") || !$("bubble").classList.contains("looks")) return; e.stopPropagation(); looksOpen(); });
 $("looks-auto").addEventListener("change", e => core.call("persona_look", { id: current.id, auto: e.target.checked }).catch(showErr));
+const looksRand = $("looks-rand"), looksReset = $("looks-reset");
+if (looksRand) looksRand.onclick = (e) => { e.preventDefault(); e.stopPropagation(); core.call("persona_look", { id: current.id, look: "random" }).catch(showErr); };
+if (looksReset) looksReset.onclick = (e) => { e.preventDefault(); e.stopPropagation(); core.call("persona_look", { id: current.id, look: "" }).catch(showErr); };
 $("skin-auto").addEventListener("change", e => core.call("settings_save", { patch: { ui: { skin_auto: e.target.checked } } }).catch(showErr));
 document.addEventListener("click", e => { if (!$("looks").hidden && !e.target.closest("#looks, #bubble")) looksOpen(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("looks").hidden) looksOpen(false); });
@@ -1052,7 +1055,7 @@ function setRadio(r) {
   setState(state);
 }
 core.on("radio", setRadio);
-/* Эквалайзер под пластинкой (29.11): пока играет радио или своя музыка, виджет виден и нет показа «Лира показывает» —
+/* Эквалайзер под пластинкой (29.11): пока играет радио или своя музыка, виджет виден и нет показа «Катя показывает» —
    спектр из ядра (mm_vis, ~7 раз в секунду) и столбики светящихся точек от низа пластинки до середины капсулы с именем */
 const RQ = { bands: new Array(8).fill(0), sm: new Array(8).fill(0), pk: [], raf: 0, poll: 0, t0: performance.now() };
 const rqOn = () => !!radioNow && !document.hidden && !document.body.classList.contains("mini") && !$("card").classList.contains("holo-on");
@@ -1129,12 +1132,12 @@ function fqDraw() {
 core.on("hello", d => { firstAsk = d.settings && d.settings.ui ? d.settings.ui.first_ask : null; fqDraw(); fqSync(); });
 core.on("first_ask", e => { if (e.phrases && e.phrases.length) { fqList = e.phrases; fqDraw(); } firstAsk = e.on ? false : true; fqSync(); });
 core.on("state", e => fqSync(e && e.state));
-core.on("tone", e => { window.DEWIAR_TONE = { tone: e && e.tone, at: Date.now() }; });   // эмоции (19.11): лицо — по тону ответа          // этот обработчик — раньше того, что меняет state
+core.on("tone", e => { window.KATYA3_TONE = { tone: e && e.tone, at: Date.now() }; });   // эмоции (19.11): лицо — по тону ответа          // этот обработчик — раньше того, что меняет state
 core.on("kids", setKids);
 core.on("council", e => { if (e && e.open) { const a = api(); if (a && a.open_settings) a.open_settings("council"); } });
 core.on("wxcity", () => { const a = api(); if (a && a.open_settings) a.open_settings("wxcity"); });   // «смени город для погоды» — поиск города в «Утре» (15.12)
 core.on("podcast", e => { if (e && e.open) { const a = api(); if (a && a.open_settings) a.open_settings("podcast"); } });   // «сделай подкаст» голосом — ход в студии   // «собери совет» голосом — обсуждение в студии
-core.on("plugin_made", e => { if (e && e.open && /^[\w-]+$/.test(e.id || "")) { const a = api(); if (a && a.open_settings) a.open_settings("plg:" + e.id); } });   // Лира сделала плагин голосом — его страница в студии
+core.on("plugin_made", e => { if (e && e.open && /^[\w-]+$/.test(e.id || "")) { const a = api(); if (a && a.open_settings) a.open_settings("plg:" + e.id); } });   // Катя сделала плагин голосом — его страница в студии
 document.querySelectorAll("#kids [data-say]").forEach(b => b.onclick = (ev) => { ev.stopPropagation(); core.call("say", { text: b.dataset.say }).catch(showErr); });
 const WAIT = {};   // метка для showCap: ответ готовится — вместо текста мигающие точки
 document.getElementById("rem-undo").onclick = async () => {
@@ -1154,7 +1157,7 @@ document.getElementById("rem-undo").onclick = async () => {
 };
 /* в подписи — без разметки: код коротко «⟨код⟩» (целиком — «Открыть целиком») */
 function capText(t) {
-  return String(t || "").replace(/```\s*mermaid[\s\S]*?(```|$)/g, " ⟨схема — «Открыть целиком»⟩ ").replace(/```[\s\S]*?(```|$)/g, (m) => window.DewiarRich && DewiarRich.isDiagram(m.replace(/^```\w*\n?/, "")) ? " ⟨схема — «Открыть целиком»⟩ " : " ⟨код⟩ ").replace(/`([^`\n]+)`/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1")
+  return String(t || "").replace(/```\s*mermaid[\s\S]*?(```|$)/g, " ⟨схема — «Открыть целиком»⟩ ").replace(/```[\s\S]*?(```|$)/g, (m) => window.Katya3Rich && Katya3Rich.isDiagram(m.replace(/^```\w*\n?/, "")) ? " ⟨схема — «Открыть целиком»⟩ " : " ⟨код⟩ ").replace(/`([^`\n]+)`/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/^\s*#{1,6}\s+/gm, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 /* Длинный ответ — абзацами (владелец 19.11 про утреннюю сводку: «текста много, плотный, одной кашей»): пустые строки —
@@ -1232,7 +1235,7 @@ let capAt = 0, capArmed = false;     // когда карточку показа
 function hideCapLater(ms) {
   clearTimeout(capTimer); capHideMs = ms; capArmed = true;
   capTimer = setTimeout(() => {
-    // №756 (15.11): «ответ прячется, пока я его читаю» — пока Лира ещё договаривает его вслух, не прячем: время на чтение
+    // №756 (15.11): «ответ прячется, пока я его читаю» — пока Катя ещё договаривает его вслух, не прячем: время на чтение
     // считается от конца речи
     if (ms > 1000 && state === "speaking") { hideCapLater(Math.min(ms, 8000)); return; }
     capArmed = false; if (capHover && ms > 1000) return; $("cap").classList.remove("show"); capScrolled = false; requestAnimationFrame(fitCap); }, ms);
@@ -1352,7 +1355,7 @@ function topupBtn() {
 // автоподключение (0.69): после нескольких разговоров — один раз попросить контакт, по желанию (core _contact_maybe)
 function contactAsk() {
   if (mode !== "card" || state !== "idle" && state !== "listening") return;
-  showCap(null, "Мы подключили вас к мозгу Dewiar без анкеты. Оставите контакт? Если что-то сломается — разработчик сможет вам ответить. Это по желанию.", false);
+  showCap(null, "Мы подключили вас к мозгу YaPro Katya_3 Осмысление без анкеты. Оставите контакт? Если что-то сломается — разработчик сможет вам ответить. Это по желанию.", false);
   const row = document.createElement("div"); row.className = "repask";
   const yes = document.createElement("button"); yes.className = "rep"; yes.textContent = "Оставить контакт";
   const no = document.createElement("button"); no.className = "rep"; no.textContent = window.t("hud.not_now");
@@ -1398,13 +1401,13 @@ let textOnly = false;
 function setTextOnly(on) { textOnly = !!on; $("b-voice").classList.toggle("on", textOnly); $("b-voice").title = textOnly ? window.t("hud.voice_on") : window.t("hud.voice_off"); }
 $("b-voice").onclick = guard($("b-voice"), () => core.call("settings_save", { patch: { tts: { text_only: !textOnly } } })
   .then(s => { setTextOnly(s.tts.text_only); showCap("", textOnly ? window.t("hud.voice_off_t") : window.t("hud.voice_on_t")); hideCapLater(2500); }).catch(showErr));
-/* ---------- «Лира показывает» (1.0.95, ui/assets/holo.js): пока рассказывает — лицо становится образом из частиц ----------
+/* ---------- «Катя показывает» (1.0.95, ui/assets/holo.js): пока рассказывает — лицо становится образом из частиц ----------
    Сатурн к «почему у Сатурна кольца», облако и дождь к погоде, лиса в лесу к сказке; к делам и болтовне — ничего.
    Область показа — от верха карточки до ответа; портрет прячется и «перетекает» в образ, потом обратно.
    Выключить — студия → «Оформление» → «Образы из частиц». Вид: свечение на тёмной теме, чернила на светлой. */
 let holoOn = true, holoLook = "auto", holoQ = "", holoP = null, holoHost = null;
-/* Где окно: от верхних значков до строки «Лира · Стоп», которая встаёт ровно над ответом (владелец 29.11: «накладки там,
-   где Лира, Стоп и рассказ»). Считается от того, где ответ на самом деле, и пересчитывается, когда карточка ответа растёт. */
+/* Где окно: от верхних значков до строки «Катя · Стоп», которая встаёт ровно над ответом (владелец 29.11: «накладки там,
+   где Катя, Стоп и рассказ»). Считается от того, где ответ на самом деле, и пересчитывается, когда карточка ответа растёт. */
 function holoLayout(look) {
   const card = $("card"), cap = $("cap"), orb = $("orb"), bubble = $("bubble");
   /* размеры на экране (getBoundingClientRect) — в пикселях после масштаба интерфейса (CSS zoom, Ctrl −), а left/width
@@ -1418,7 +1421,7 @@ function holoLayout(look) {
   const ox = orR.left + orR.width / 2 - cr.left, oy = orR.top + orR.height / 2 - cr.top;
   const pillTop = capTop - 6 - bub.height, top = 30, bottom = pillTop - 6;
   let box;
-  if (look === "banner") {                            // экран во всю ширину; «Лира · Стоп» — посередине на его нижнем крае
+  if (look === "banner") {                            // экран во всю ширину; «Катя · Стоп» — посередине на его нижнем крае
     box = { l: -1, t: -1, w: cr.width + 2, h: Math.max(150, pillTop + bub.height / 2) + 1 };   // на пиксель за край: без светлой кромки на изгибе
     return { box, banner: true, dy: Math.round(Math.max(-60, Math.min(260, pillTop - natTop))), from: { x: 0, y: -10, s: 0.985 } };
   }
@@ -1557,8 +1560,8 @@ core.on("hello", d => {
   step(() => setLocal(d.settings.privacy && d.settings.privacy.local_only));
   step(() => { micBtn(muted); setTextOnly(d.settings.tts && d.settings.tts.text_only); });
   step(() => { setRadio(d.radio); setState(d.state); note(d.status); });
-  if (!d.settings.llm.active && (d.settings.ui || {}).intro !== "") { showCap("", d.settings.llm.trial === false ? "Чтобы я могла отвечать, меня нужно один раз подключить — без регистрации, на старте подарок: студия → «Мозг» → «Подключить мозг Dewiar»."
-    : "Спросите меня что-нибудь — отвечу и без настройки, пока коротко. Напоминания, поиск и дела — после подключения мозга (на старте подарок): студия → «Мозг» → «Подключить мозг Dewiar».", true); }
+  if (!d.settings.llm.active && (d.settings.ui || {}).intro !== "") { showCap("", d.settings.llm.trial === false ? "Чтобы я могла отвечать, меня нужно один раз подключить — без регистрации, на старте подарок: студия → «Мозг» → «Подключить мозг YaPro Katya_3 Осмысление»."
+    : "Спросите меня что-нибудь — отвечу и без настройки, пока коротко. Напоминания, поиск и дела — после подключения мозга (на старте подарок): студия → «Мозг» → «Подключить мозг YaPro Katya_3 Осмысление».", true); }
 })
 .on("offline", () => { setState("offline"); })
 .on("reminders", e => tmrSet(e.items))
@@ -1717,7 +1720,7 @@ setInterval(() => {
     const starting = Date.now() - pageAt < 150000 || Date.now() - restarting < 120000;
     if (sec <= 6) return health("");
     if (starting || sec < 90) return health(window.t("hud.st.starting"), false, false, true);
-    return health("Dewiar долго не запускается. Можно перезапустить — настройки и разговор сохранятся.", false, true);
+    return health("YaPro Katya_3 Осмысление долго не запускается. Можно перезапустить — настройки и разговор сохранятся.", false, true);
   }
   offlineSince = 0;
   const now = Date.now();
@@ -1735,7 +1738,7 @@ setInterval(() => {
   core.call("ping").then(r => {
     pingAt = 0;
     const think = (state === "thinking") ? Math.round((Date.now() - stateSince) / 1000) : 0;
-    // 30.11 (владелец: знакомый с Ollama видел только «Модель отвечает долго — 90 с» и решил, что Лира сырая): строка ядра
+    // 30.11 (владелец: знакомый с Ollama видел только «Модель отвечает долго — 90 с» и решил, что Катя сырая): строка ядра
     // «чего ждём и что сделать» (wait_hint, с причиной от Ollama) пряталась под карточкой вопроса (#cap.show ~ #note) —
     // её и показываем здесь, «Стоп» — кнопкой рядом
     if (think > 40) { health(waitNote || `Модель отвечает долго — ${think} с.`, false, false, false, true); if (ownSlow) cloudBtn(); }
@@ -1748,11 +1751,11 @@ let cmpUntil = 0, cmpText = "";                          // «облако от�
 core.on("cloud_cmp", e => { cmpText = (e && e.text) || ""; cmpUntil = cmpText ? Date.now() + 40000 : 0; if (cmpText) health(cmpText); });
 let ownSlow = false;                                     // своя модель молчит дольше 40 с (ядро: own_slow)
 core.on("own_slow", e => { ownSlow = !!(e && e.on); });
-/* 30.11: «Ответить через Dewiar» — тот же вопрос один раз облаку; после ответа ядро скажет, кто был медленным */
+/* 30.11: «Ответить через YaPro Katya_3 Осмысление» — тот же вопрос один раз облаку; после ответа ядро скажет, кто был медленным */
 function cloudBtn() {
   const el = $("health"); if (el.querySelector("button.cloud")) return;
-  const b = document.createElement("button"); b.className = "stop cloud"; b.type = "button"; b.textContent = "Ответить через Dewiar";
-  b.title = "Этот вопрос — облаку Dewiar, один раз. Своя модель останется выбранной";
+  const b = document.createElement("button"); b.className = "stop cloud"; b.type = "button"; b.textContent = "Ответить через YaPro Katya_3 Осмысление";
+  b.title = "Этот вопрос — облаку YaPro Katya_3 Осмысление, один раз. Своя модель останется выбранной";
   b.onclick = (ev) => { ev.stopPropagation(); ownSlow = false; core.call("ask_cloud").catch(() => {}); health(""); };
   el.appendChild(b);
 }
@@ -1770,7 +1773,7 @@ function note(st) {
   const base = st.note ? st.note + (dl !== undefined && !ld ? ` ${Math.round(dl * 100)}%` : "") :
     st.meeting ? `🎧 Созвон${(st.meeting.apps || []).length ? " (" + st.meeting.apps.join(", ") + ")" : ""} — ` + (st.meeting.mode === "pause" ? "слушаю только по кнопке" : "откликаюсь только на главное имя") : "";   // какая программа — видно сразу (отзыв 17.10, OBS)
   $("note").textContent = [ld && st.note && /^(Загружаю|Скачиваю)/.test(st.note) ? "" : base, ldText].filter(Boolean).join("\n");
-  // строка Лиры сохраняется в «Чате» студии (core/notices.py) — нажать, чтобы открыть; подсказка — где искать потом
+  // строка Кати сохраняется в «Чате» студии (core/notices.py) — нажать, чтобы открыть; подсказка — где искать потом
   const kept = !!st.note && !ld && !waitNote && st.note.length >= 12 && !/…\s*$|\d+\s*%\s*$/.test(st.note);
   $("note").classList.toggle("keep", kept);
   if (kept && $("ask").style.display !== "block") $("note").title = "Это сообщение останется в «Чате» студии — нажмите, чтобы открыть";
@@ -1915,11 +1918,11 @@ $("b-mic").onclick = guard($("b-mic"), () => core.call("mute", { on: !muted }).t
 /* Кнопки разделов (30.10, пользователь): первое нажатие — студия на разделе, второе подряд — студия сворачивается */
 const studioToggle = (page) => { const a = api(); if (!a) return; if (a.toggle_settings) a.toggle_settings(page); else a.open_settings(page); };
 $("b-set").onclick = () => { const a = api(); if (a) a.open_settings(); };
-/* Dewiar Облако: заряд на исходе — мягкая строка в виджете (нажать — студия, «Мозг») */
+/* YaPro Katya_3 Осмысление Облако: заряд на исходе — мягкая строка в виджете (нажать — студия, «Мозг») */
 core.on("cloud", c => {
   const el = $("cloudlow"), show = c && c.connected && c.active && (c.low || c.empty || c.frozen);
   el.className = show ? "on" + (c.empty || c.frozen ? " empty" : "") : "";
-  el.textContent = !show ? "" : c.frozen ? (c.site ? "Доступ к ИИ на сайте приостановлен" : "Ключ Dewiar приостановлен")
+  el.textContent = !show ? "" : c.frozen ? (c.site ? "Доступ к ИИ на сайте приостановлен" : "Ключ YaPro Katya_3 Осмысление приостановлен")
     : c.empty ? (c.site ? window.t("hud.bal.empty_site") : window.t("hud.bal.empty"))
     : `ИИ-баланс: ${c.site ? (c.balance_text || c.balance + " тал.") : c.percent + "%"} — скоро пополнить`;
 });
@@ -1929,13 +1932,13 @@ let annHidden = 0;
 function annSet(it) {
   const el = $("annb"); if (!it || it.id <= annHidden) { el.className = ""; return; }
   el.dataset.id = it.id; el.dataset.upd = annUpd(it) ? "1" : ""; el.className = "on" + (it.level === "warn" ? " warn" : "");
-  $("annb-t").textContent = (it.level === "warn" ? "⚠️ " : "📣 ") + (it.title || it.text || "Новость Dewiar");
+  $("annb-t").textContent = (it.level === "warn" ? "⚠️ " : "📣 ") + (it.title || it.text || "Новость YaPro Katya_3 Осмысление");
 }
 core.on("ann", e => annSet(e.item));
 core.on("hello", () => setTimeout(() => core.call("ann").then(r => annSet((r.items || []).find(i => i.id > (r.seen || 0)))).catch(() => {}), 1500));
 /* владелец 04.12: «нажал на „Вышла новая версия“ — оказался в студии, там ещё раз „Обновить“, а значок у жучка ставит
    сразу». Объявление об обновлении — то же, что значок: ставит новую версию здесь же (Linux спросит пароль, как и у значка) */
-const annUpd = it => it && (it.kind === "update" || /^Вышла новая версия Dewiar/.test(it.title || ""));
+const annUpd = it => it && (it.kind === "update" || /^Вышла новая версия YaPro Katya_3 Осмысление/.test(it.title || ""));
 $("annb").onclick = () => {
   const el = $("annb"), id = +(el.dataset.id || 0);
   if (el.dataset.upd === "1") {
@@ -1977,23 +1980,23 @@ $("clb-x").onclick = (e) => { e.stopPropagation(); CLB.hid = +($("clb-n").textCo
 $("b-cal").onclick = () => studioToggle("calendar");
 function setTextMode(on) { const b = $("b-tm"); if (!b) return; b.hidden = !on; $("corner-l").classList.toggle("tm", !!on); }
 function setLocal(on) { $("b-lo").hidden = !on; $("corner-l").classList.toggle("lo", !!on); }
-/* «Дозор»: глаз у виджета, пока Лира присматривает (core/engine_watch.py — событие «watch», в hello — watch) */
+/* «Дозор»: глаз у виджета, пока Катя присматривает (core/engine_watch.py — событие «watch», в hello — watch) */
 function setWatch(w) {
   const act = ((w && w.items) || []).filter(x => x.status === "active"), b = $("b-watch");
   b.hidden = !act.length; $("corner-l").classList.toggle("watch", act.length > 0);
   b.querySelector("i").textContent = act.length > 1 ? String(act.length) : "";
-  b.title = act.length ? "Лира в дозоре: " + act.map(x => x.title).join("; ") + ". Нажмите — открыть «Дозор»" : "";
+  b.title = act.length ? "Катя в дозоре: " + act.map(x => x.title).join("; ") + ". Нажмите — открыть «Дозор»" : "";
 }
 core.on("watch", setWatch);
 core.on("hello", d => setWatch(d.watch));
 $("b-watch").onclick = () => studioToggle("watch");
 $("b-tm").onclick = () => core.call("text_mode", { on: false }).then(() => setTextMode(false)).catch(() => {});
-/* «Отдых» (№540): кнопка в углу — час без Лиры; метка слева «отдыхаю до 15:40» — вернуть; трей зовёт restToggle() */
+/* «Отдых» (№540): кнопка в углу — час без Кати; метка слева «отдыхаю до 15:40» — вернуть; трей зовёт restToggle() */
 function setRest(r) {
   REST = Object.assign({ on: false }, r || {});
   const b = $("b-rst"); b.hidden = !REST.on; $("corner-l").classList.toggle("rst", !!REST.on); document.body.classList.toggle("rest", !!REST.on);
   $("b-rst-t").textContent = REST.on ? "отдыхаю до " + REST.until_text + (REST.held ? ` · ждут: ${REST.held}` : "") : "";
-  $("b-rest").title = REST.on ? "Вернуть Лиру сейчас" : "Отдых на час: не слушаю и не говорю, напоминания подождут. Или скажите: «Лира, отдохни час»";
+  $("b-rest").title = REST.on ? "Вернуть Катю сейчас" : "Отдых на час: не слушаю и не говорю, напоминания подождут. Или скажите: «Катя, отдохни час»";
   const a = api(); if (a && a.rest_note) a.rest_note(!!REST.on, REST.until_text || "").catch?.(() => {});
   setState(state);
 }
@@ -2146,7 +2149,7 @@ function updTitle() {
   const a = UPD.avail, cur = CUR_VER ? `Сейчас версия ${CUR_VER}` : "";
   $("b-upd").title = a ? `${cur ? cur + " · " : ""}доступна ${a.version} — нажмите, чтобы обновить` : `${cur ? cur + ". " : ""}Обновления — проверить и обновить одним нажатием`;
 }
-/* «Скачиваю 0.82.2 — 45 % (с dewiar.pro)» — честная подпись вместо «Проверяю обновления…» на минуты */
+/* «Скачиваю 0.82.2 — 45 % (с katya3.pro)» — честная подпись вместо «Проверяю обновления…» на минуты */
 function updDl(d) {
   const u = $("upd"); u.classList.add("on"); u.onclick = null; clearTimeout(window._updMsgT);
   u.textContent = `Скачиваю ${d.version} — ${Math.max(0, Math.min(100, d.pct | 0))} %` + (d.from ? ` (с ${d.from})` : "");
@@ -2164,9 +2167,9 @@ function showUpd(u) {
     $("upd").textContent = `Обновление до ${f.version} не установилось — нажмите, чтобы открыть установщик`;
     $("upd").onclick = async () => {
       const x = api(); if (!x) return;
-      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте Dewiar ${f.version} с dewiar.pro и запустите установщик`; return; }
+      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте YaPro Katya_3 Осмысление ${f.version} с katya3.pro и запустите установщик`; return; }
       const r = await x.run_installer(f.path).catch(e => ({ ok: false, error: e.message }));
-      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте Dewiar ${f.version} с dewiar.pro`;
+      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте YaPro Katya_3 Осмысление ${f.version} с katya3.pro`;
     };
     return;
   }
@@ -2180,8 +2183,8 @@ function showUpd(u) {
   $("upd").onclick = async () => {
     const x = api(); if (!x || !a) return;
     // страница новее запущенной программы (обновились, а интерфейс не перезапускали) — кнопки установки в ней нет
-    if (typeof x.install_update !== "function") { $("upd").textContent = "Закройте Dewiar и откройте снова — затем обновите"; return; }
-    $("upd").textContent = navigator.platform.startsWith("Win") ? "Устанавливаю… Dewiar перезапустится сам" : "Устанавливаю… система спросит пароль";
+    if (typeof x.install_update !== "function") { $("upd").textContent = "Закройте YaPro Katya_3 Осмысление и откройте снова — затем обновите"; return; }
+    $("upd").textContent = navigator.platform.startsWith("Win") ? "Устанавливаю… YaPro Katya_3 Осмысление перезапустится сам" : "Устанавливаю… система спросит пароль";
     updating = Date.now();
     const r = await x.install_update(a.path).catch(e => ({ ok: false, error: e.message }));
     if (!r.ok) { $("upd").textContent = `Не получилось: ${r.error} — нажмите, чтобы попробовать снова`; updating = 0; return; }
@@ -2209,7 +2212,7 @@ const mode = dwQuery().get("mode") === "mini" ? "mini" : "card";
 if (dwQuery().get("tw") === "1") document.documentElement.classList.add("tw");
 // растянутая карточка — и портрет крупнее (--ok: во сколько раз карточка больше обычной 300×420, 1…1,6)
 function orbScale() {
-  const z = (window.DewiarZoom && DewiarZoom.get().zoom) || 1;
+  const z = (window.Katya3Zoom && Katya3Zoom.get().zoom) || 1;
   const k = Math.max(1, Math.min(1.6, Math.min(innerWidth / z / 300, innerHeight / z / 420)));
   document.documentElement.style.setProperty("--ok", k.toFixed(3));
   // идея №155 («морды сделать резиновыми»): крупнее карточка — крупнее и текст ответа, строка состояния и поле (до 1,3 раза)
@@ -2250,9 +2253,9 @@ document.body.classList.toggle("mini", mode === "mini");
 let hudVis = true;
 window.hudActive = (on) => { hudVis = !!on; entity.paused = !on || hkoOn; if (on && !hkoOn && entity._wake) entity._wake(); };     // зовёт app.py (_activate): спрятанное окно не анимирует облик
 /* Орбита задачи вместо лица (владелец 06.12: «если Пульт скрыт, а используется виджет… показывать вместо аватарки, как на
-   телефоне»). Идёт большая задача, Лира молчит, в карточке нет ответа, Пульт не на виду — в кружке схема задачи (тот же
+   телефоне»). Идёт большая задача, Катя молчит, в карточке нет ответа, Пульт не на виду — в кружке схема задачи (тот же
    ui/assets/taskorb.js, что на телефоне); строка задачи под обликом прячется, вопрос задачи («ждёт ответа») — остаётся.
-   Заговорили, ответ, «Лира показывает», открыли Пульт — сразу лицо. Нажатие на кружок — как всегда, говорить. */
+   Заговорили, ответ, «Катя показывает», открыли Пульт — сразу лицо. Нажатие на кружок — как всегда, говорить. */
 let hkoOn = false, padMode = "";
 function hkoTick() {
   if (!window.TaskOrb) return;
@@ -2277,16 +2280,16 @@ setInterval(hkoTick, 1000);
 core.on("saying", e => { const ol = document.querySelector("#bot .am-steps"); if (!ol || !window.AnsMap) return;
   const i = AnsMap.follow(ol, (e && e.text) || ""); if (i >= 0) $("bot").dataset.amCur = i; });
 core.on("state", e => { if (e && e.state !== "speaking") { const ol = document.querySelector("#bot .am-steps"); if (ol && window.AnsMap) AnsMap.mark(ol, -1); delete $("bot").dataset.amCur; } });
-/* Схема ответа в карточке (владелец 06.12: «когда Пульт закрыт — на самой Лире… не обязательно вписывать в круг, можно
+/* Схема ответа в карточке (владелец 06.12: «когда Пульт закрыт — на самой Кате… не обязательно вписывать в круг, можно
    более наглядно»): шаги «1. 2. 3.» и пункты «Термин — пояснение» в ответе — узлами с линией (ui/assets/ansmap.js), лицо
    при этом говорит как обычно; схема модели (```mermaid) — картинкой под ответом. Пульт на виду — схема ещё и на его сцене. */
 core.on("answer", e => {
-  if (!e || !e.done || !e.text || !/```\s*mermaid/i.test(e.text) || !window.DewiarRich) return;
+  if (!e || !e.done || !e.text || !/```\s*mermaid/i.test(e.text) || !window.Katya3Rich) return;
   const m = e.text.match(/```\s*mermaid\s*\n([\s\S]*?)```/i); if (!m) return;
   const box = $("media"), fig = document.createElement("div");
   fig.className = "ans-fig"; fig.innerHTML = "<pre><code class=\"language-mermaid\"></code></pre>"; fig.querySelector("code").textContent = m[1].trim();
   box.querySelectorAll(".ans-fig").forEach(x => x.remove()); box.appendChild(fig);
-  DewiarRich.diagrams(fig).then(() => requestAnimationFrame(fitCap)).catch(() => {});
+  Katya3Rich.diagrams(fig).then(() => requestAnimationFrame(fitCap)).catch(() => {});
 });
 function setMode(m, auto = false) {
   const a = api(); if (!a || m === mode) return;
@@ -2312,7 +2315,7 @@ core.on("confirm", () => { if (askInChat()) return; const a = api(); if (mode ==
 /* трей: виджет спрятан, ассистент слушает. Появляется сам — на имя, «слушаю», напоминание, уведомление, вопрос «Да/Нет»;
    поговорили и стало тихо — прячется обратно. Слушает только окно карточки, чтобы не звать дважды. */
 let backT = null;
-/* №645 (10.11: «выскакивает на экран без вызова»): быстрый слух ловит «имя» в музыке и видео («Имя „патрик“ услышано» →
+/* №645 (10.11: «выскакивает на экран без вызова»): быстрый слух ловит «имя» в музыке и видео («Имя „катерина“ услышано» →
    «Ложное срабатывание: имени во фразе нет»), а виджет поднимался из трея на само имя. Теперь на имя ждём, пока точное
    распознавание его подтвердит: «heard» (вопрос или «Слушаю…»), думает или говорит; ложное — виджет остаётся в трее.
    «Слушаю» без имени (горячая клавиша, «продолжение разговора») — как раньше, сразу */
@@ -2327,7 +2330,7 @@ core.on("hello", d => { const ui = (d.settings && d.settings.ui) || {};
   if (padRestored || !ui.pad_open || ui.hud_tray) return; padRestored = true;
   setTimeout(() => { const a = api(); if (!padOn && mode === "card" && a && a.pad_toggle) a.pad_toggle("notes"); }, 1500); });
 $("b-play").onclick = () => { const a = api(); if (a && a.pad_toggle) a.pad_toggle("play"); };
-let pultOn = true;                                         // «Оформление» → «Пульт Лиры» (ui.pult_on); нет ключа — включён
+let pultOn = true;                                         // «Оформление» → «Пульт Кати» (ui.pult_on); нет ключа — включён
 let gamesFeature = true;                                  // «Возможности» → «Досуг» (features.games); нет ключа — включено
 const padCheck = () => { const a = api(); $("b-pad").hidden = !(a && a.pad_toggle); $("b-play").hidden = !(a && a.play_open) || !gamesFeature; };   // окно без блокнота (старая оболочка) — кнопки нет
 window.addEventListener("pywebviewready", padCheck); setTimeout(padCheck, 1500);
@@ -2345,7 +2348,7 @@ core.on("window", e => { const a = api(); if (!a || mode !== "card") return;
   if (e.do === "tray" && a.to_tray) { a.to_tray(); core.call("settings_save", { patch: { ui: { hud_tray: true } } }).catch(() => {}); }
   else if (e.do === "show" && a.from_tray) a.from_tray();
   else if (e.do === "quit" && a.quit_all) a.quit_all();
-  else if (e.do === "play" && a.play_open) a.play_open(e.game || "");                    // «Лира, давай поиграем» — «Досуг» в листе у виджета
+  else if (e.do === "play" && a.play_open) a.play_open(e.game || "");                    // «Катя, давай поиграем» — «Досуг» в листе у виджета
   else if (e.do === "snip" && a.snip_open) a.snip_open("voice"); });                     // «вырежи кусок экрана» — окно выделения (ui/snip.html)
 /* текст, распознанный с вырезанного куска экрана, — в буфер обмена и тогда, когда блокнот не открыт (pad.js копирует сам) */
 core.on("snip", e => { const a = api(); if (mode === "card" && e.state === "text" && e.text && a && a.clip_text) a.clip_text(String(e.text)); });
@@ -2409,13 +2412,13 @@ async function addFiles(list) {
   for (const f of list) {
     try {
       if (IMG.test(f.type)) atts.push({ kind: "image", name: f.name || "картинка.png", url: await shrink(f) });
-      // 1.1.93: аудио — не во вложения разговора, а в «Облако Лиры» и сразу «Расшифровать и сделать выжимку»
+      // 1.1.93: аудио — не во вложения разговора, а в «Облако Кати» и сразу «Расшифровать и сделать выжимку»
       else if (AUDIO_RX.test(f.name) || /^audio\//.test(f.type)) { await audioFile(f); continue; }
-      // №888 (19.11): «положите в папку ассистента» — непонятно, в какую и зачем; видео Лира пока не смотрит (№248)
+      // №888 (19.11): «положите в папку ассистента» — непонятно, в какую и зачем; видео Катя пока не смотрит (№248)
       // №1310 (04.12): «транскрибировать видео» — а виджет отвечал «смотреть видео не умеет» ошибкой с кнопкой отчёта.
-      // Речь из видео Лира расшифровывает (навык media-transcribe, задача с папкой) — подсказка, как попросить, без «ошибки»
-      else if (/^video\//.test(f.type) || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name)) { showCap(null, `«${f.name}» — видео. Расшифровать из него речь Лира может: скажите, в какой папке он лежит, например «расшифруй видео из Загрузок», — она запустит задачу, а текст появится в «Задачах».`); hideCapLater(15000); }
-      else if (f.size > MAXF) showErr(`«${f.name}» — ${(f.size / 1048576).toFixed(0)} МБ, а в разговор берём до 11 МБ. Перетащите его в «Облако Лиры» (до 25 МБ) или положите в папку: студия → «Мои файлы» → «Открыть папку» — Лира прочитает его оттуда`);
+      // Речь из видео Катя расшифровывает (навык media-transcribe, задача с папкой) — подсказка, как попросить, без «ошибки»
+      else if (/^video\//.test(f.type) || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name)) { showCap(null, `«${f.name}» — видео. Расшифровать из него речь Катя может: скажите, в какой папке он лежит, например «расшифруй видео из Загрузок», — она запустит задачу, а текст появится в «Задачах».`); hideCapLater(15000); }
+      else if (f.size > MAXF) showErr(`«${f.name}» — ${(f.size / 1048576).toFixed(0)} МБ, а в разговор берём до 11 МБ. Перетащите его в «Облако Кати» (до 25 МБ) или положите в папку: студия → «Мои файлы» → «Открыть папку» — Катя прочитает его оттуда`);
       else atts.push({ kind: "file", name: f.name, b64: await b64of(f), size: f.size });
     } catch (err) { showErr(err); }
   }
@@ -2450,13 +2453,13 @@ document.addEventListener("drop", (e) => { e.preventDefault(); document.body.cla
 const AUDIO_RX = /\.(mp3|m4a|ogg|oga|opus|aac|amr|wav|flac|wma|webm)$/i;
 const REC = { ui: null, saved: null, tid: "", item: null, msg: "", open: false };
 function recUi() {
-  if (REC.ui || !window.DewiarRec) return REC.ui;
-  REC.ui = DewiarRec.mount({ ring: $("orb"), panel: $("recp"),
+  if (REC.ui || !window.Katya3Rec) return REC.ui;
+  REC.ui = Katya3Rec.mount({ ring: $("orb"), panel: $("recp"),
     onPause: (on) => core.call("rec_pause", { on }).catch(showErr),
     onStop: () => recStop(),
     onCancel: () => core.call("rec_cancel").then(() => { recEnd(); showCap(null, "Запись удалена."); }).catch(showErr),
     onBrief: () => { const r = REC.saved; recEnd(); if (r) briefStart({ path: r.path, name: r.name }); },
-    onClose: () => { const r = REC.saved; recEnd(); if (r) showCap(null, `«${r.name}» — в «Облаке Лиры». Расшифровать можно там же или скажите: «расшифруй последнюю запись».`); } });
+    onClose: () => { const r = REC.saved; recEnd(); if (r) showCap(null, `«${r.name}» — в «Облаке Кати». Расшифровать можно там же или скажите: «расшифруй последнюю запись».`); } });
   return REC.ui;
 }
 async function recStart() {
@@ -2496,7 +2499,7 @@ async function audioFile(f) {
       return briefStart({ path: p, name: f.name });
     } catch (e) { showErr(e); return; }
   }
-  showCap(null, `Кладу «${f.name}» в «Облако Лиры»…`);
+  showCap(null, `Кладу «${f.name}» в «Облако Кати»…`);
   let r = null;
   if (f.size <= 11e6) r = await core.call("knowledge_add", { name: f.name, b64: await b64of(f) });
   else {
@@ -2531,7 +2534,7 @@ core.on("transcribe", e => {
     showCap(null, `Выжимка «${(e.item.brief && e.item.brief.title) || e.item.name}» готова.`);
 });
 const briefAct = (cmd, then) => core.call(cmd, { id: REC.tid }).then(r => { then && then(r); renderReader(); }).catch(er => { REC.msg = er.message || String(er); renderReader(); });
-if (window.DewiarBrief) DewiarBrief.bind($("rd-body"), {
+if (window.Katya3Brief) Katya3Brief.bind($("rd-body"), {
   note: () => briefAct("transcribe_note", r => { REC.item.note = r.note; REC.msg = `Заметка «${r.title}» — в «Заметках», папка «Записи».`; }),
   open_note: () => { const a = api(); if (a && a.open_note && REC.item && REC.item.note) a.open_note(REC.item.note); },
   remind: () => briefAct("transcribe_remind", r => { const n = (r.set || []).length;
@@ -2638,8 +2641,8 @@ function moreBtn() {
 }
 function renderReader() {
   const box = $("rd-body"), atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
-  if (REC.open && REC.item && window.DewiarBrief) {            // 1.1.93: выжимка записи — карточкой
-    const top = box.scrollTop; box.innerHTML = DewiarBrief.html(REC.item, REC.msg); box.scrollTop = top;
+  if (REC.open && REC.item && window.Katya3Brief) {            // 1.1.93: выжимка записи — карточкой
+    const top = box.scrollTop; box.innerHTML = Katya3Brief.html(REC.item, REC.msg); box.scrollTop = top;
     $("rd-title").textContent = "Запись"; return;
   }
   const st = TL.steps.map(x => `<li class="${x.status}"><div class="st">${escR(x.title)}${x.status === "run" ? "…" : x.status === "declined" ? " — отменено" : ""}</div>`
@@ -2647,9 +2650,9 @@ function renderReader() {
     + (x.result ? `<details><summary>что получил</summary><pre><button class="cp">Копировать</button><code>${escR(x.result)}</code></pre></details>` : "") + `</li>`).join("");
   box.innerHTML = (TL.you ? `<div class="q">${escR(TL.you)}</div>` : "") + (st ? `<h4>Ход работы</h4><ul class="steps">${st}</ul>` : "")
     + (TL.answer ? `${st ? "<h4>Ответ</h4>" : ""}<div class="md">${mdLite(TL.answer)}</div>` : "")
-    + (TL.media && window.DewiarRich ? DewiarRich.gallery(TL.media) : "");
+    + (TL.media && window.Katya3Rich ? Katya3Rich.gallery(TL.media) : "");
   $("rd-title").textContent = TL.steps.length && !TL.answer ? "Ход работы" : "Ответ целиком";
-  if (window.DewiarRich) DewiarRich.diagrams(box).then(n => { if (n && atEnd) box.scrollTop = box.scrollHeight; });   // ```mermaid — схемой
+  if (window.Katya3Rich) Katya3Rich.diagrams(box).then(n => { if (n && atEnd) box.scrollTop = box.scrollHeight; });   // ```mermaid — схемой
   if (atEnd) box.scrollTop = box.scrollHeight;
 }
 function copyText(t, btn) {

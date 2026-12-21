@@ -3,7 +3,7 @@
 прежние имена engine_audio.X на месте. Подменять в проверках — здесь (ears_base.list_devices): части читают через основу."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
 
-VOSK_RETRY_MIN = float(os.environ.get("DEWIAR_VOSK_RETRY_MIN") or 30)   # голоса Vosk не скачались — повтор через столько минут
+VOSK_RETRY_MIN = float(os.environ.get("KATYA3_VOSK_RETRY_MIN") or 30)   # голоса Vosk не скачались — повтор через столько минут
 
 
 # сбои открытия микрофона, которые значат «его нет или он отключён» (а не поломку): ждём и переподключаемся без отчёта

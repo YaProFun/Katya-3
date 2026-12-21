@@ -1,4 +1,4 @@
-"""№446 (ПК 0.76.0, 31.10): «Неимоверно долго отвечает, устал ждать, непонятно, что не так». Лира вернувшемуся человеку
+"""№446 (ПК 0.76.0, 31.10): «Неимоверно долго отвечает, устал ждать, непонятно, что не так». Катя вернувшемуся человеку
 готовила приветствие в одну фразу — и пять минут «думала»: служебное поручение длинное, и его считали «сложной
 просьбой» (размышления включались сами), а виджет говорил только «Модель отвечает долго — 307 с». Проверяем:
 — служебные поручения (приветствие, утренняя сводка) — без размышлений; дело по расписанию — по самому делу;
@@ -9,9 +9,9 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import json, os, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 import llm  # noqa: E402
 import presence  # noqa: E402
@@ -118,7 +118,7 @@ class Eng(EA.AnswerMixin, ER.RemoteMixin):
 
 
 e = Eng(); t = Turn(); e.turn = t
-st = llm._wait_track(t.cancel, "https://dewiar.pro/dwrapp/cloud.php?p=", {"model": "chat"}, True)
+st = llm._wait_track(t.cancel, "https://katya3.local/dwrapp/cloud.php?p=", {"model": "chat"}, True)
 w = threading.Thread(target=e._wait_watch, args=(t,)); w.start()
 ok(wait_for(lambda: e.status["note"].startswith("Сервер модели ещё не ответил"), 5), f"через WAIT_NOTE_SEC — строка, чего ждём: {e.status['note']!r}")
 t.full = "Привет!"

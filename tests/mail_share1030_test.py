@@ -4,7 +4,7 @@
 отключили); почта, настроенная здесь до 0.73, не теряется — пришедшие ящики добавляются к ней."""
 import json, os, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import mail as ML  # noqa: E402
 from engine_tools import ToolsMixin  # noqa: E402

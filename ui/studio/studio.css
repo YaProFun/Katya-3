@@ -1,5 +1,5 @@
 /* Оформление студии (окна настроек): разметка — ui/settings.html, код — ui/studio/*.js.
-   Порядок: переменные и фон-сцена, меню слева, разделы (Dewiar.pro, файлы, дневник, задачи, память, персонажи),
+   Порядок: переменные и фон-сцена, меню слева, разделы (Katya3.pro, файлы, дневник, задачи, память, персонажи),
    поля и кнопки, напоминания, подключения, подсказки «?» (тексты — ui/assets/help.js), календарь и деньги,
    окна обновления и приветствия, своя рамка окна на Linux.
    Многие классы ставит код студии (cur, on, open, done…) — прежде чем переименовать, ищите их в ui/studio/*.js.
@@ -15,7 +15,7 @@
   --frost-on: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)), var(--scene); --panel: rgba(255,255,255,.06); --panel2: rgba(255,255,255,.1); --ink: #F4F4F6; --muted: rgba(255,255,255,.64); --dim: rgba(255,255,255,.44); --line: rgba(255,255,255,.06); --field: rgba(0,0,0,.26); --bad: #FF6B8A; --good: #4BE3A1; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-/* фирменный фон Dewiar (--scene): три цветных сияния на глубоком сине-фиолетовом */
+/* фирменный фон YaPro Katya_3 Осмысление (--scene): три цветных сияния на глубоком сине-фиолетовом */
 body { font: 14.5px/1.55 "Manrope", "Ubuntu", "Noto Sans", sans-serif; color: var(--ink); display: grid; grid-template-columns: 240px 1fr; overflow: hidden;
   background-color: #0a0a0f;
   background: var(--scene); }
@@ -108,7 +108,7 @@ section.wide { max-width: none; }                 /* календарь, зад�
 /* №1219: на широком окне (QHD, 4K, UltraWide) страница не жмётся влево с пустой половиной справа — встаёт посередине;
    «Главная» — шире (больше значков в ряд). Мельче или крупнее всё — «Оформление» → «Масштаб интерфейса» (Ctrl + / Ctrl −). */
 @media (min-width: 1500px) { main > section:not(.wide), #hm-body { margin-inline: auto; } }
-/* Dewiar.pro: всё о сервисе на одной странице */
+/* YaPro Katya_3 Осмысление.pro: всё о сервисе на одной странице */
 nav .ndot { display: none; width: 7px; height: 7px; border-radius: 50%; background: #FFB86B; margin-left: auto; box-shadow: 0 0 10px #FFB86B; }
 nav .ndot.on { display: inline-block; }
 .dw-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 18px; }
@@ -521,7 +521,7 @@ html.st-light .br-fold > summary:hover, html.st-light .cc-more > summary:hover {
 .steps { margin: 10px 0 8px 20px; color: var(--ink); font-size: 13.5px; line-height: 1.7; } .steps code, .wpanel code { background: var(--field); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; user-select: all; }
 .wdone { background: rgba(75,227,161,.12); border: 0; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; line-height: 1.55; }
 .wdone.bad { background: rgba(255,107,138,.12); } .wdone .warn { color: var(--warn, #c98a1a); font-weight: 600; }
-/* «Модели Dewiar»: вход аккаунтом — главный путь, ключ dw- — запасной */
+/* «Модели YaPro Katya_3 Осмысление»: вход аккаунтом — главный путь, ключ dw- — запасной */
 .dk-acc { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
 .dk-acc > div { flex: 1; min-width: 220px; } .dk-acc b { color: var(--ink); } .dk-acc .res { display: block; margin-top: 4px; }
 .dk-acc.ok { background: rgba(75,227,161,.10); }
@@ -1196,7 +1196,7 @@ html.framed:not(.max) #fedge { display: block; position: fixed; inset: 0; border
 .lk-prev .pl::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #fff; margin-right: 7px; vertical-align: 2px; box-shadow: 0 0 8px rgba(255,255,255,.8); }
 .lk-prev { background: var(--skin-bg, #111); }                 /* фон образца — та же тема, что в виджете (assets/skins.css) */
 .lk-prev canvas.lk-face { width: 100px; height: 100px; margin-bottom: -10px; }
-/* 07.12 (владелец: «кружок с Лирой вытянут»): раньше класс был .pc — он же у строк проверки (поля 6×10 px и фон), и портрет
+/* 07.12 (владелец: «кружок с Катей вытянут»): раньше класс был .pc — он же у строк проверки (поля 6×10 px и фон), и портрет
    рисовался в рамку 80×88 вместо 100×100 — круг становился овалом, а за ним проступал тёмный прямоугольник */
 /* холст образца не сжимается раскладкой карточки (flex) — всегда квадрат, иначе кружок портрета вытягивается (07.12) */
 .lk-prev canvas { flex: none; aspect-ratio: 1 / 1; }
@@ -1512,7 +1512,7 @@ html.st-light .ch-tm i::after { box-shadow: 0 1px 3px rgba(20,30,60,.35); }
 .ch-chat .cl-empty b { font-size: 16px; } .ch-chat .cl-empty span { color: var(--muted); font-size: 13.5px; max-width: 380px; }
 .ch-day { align-self: center; margin: 10px 0 4px; font-size: 12px; color: var(--muted); }
 .ch-day span { padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.06); }
-/* «Сообщения Лиры» — строки под обликом в ленте: тихо, по центру, без пузыря (владелец 01.12) */
+/* «Сообщения Кати» — строки под обликом в ленте: тихо, по центру, без пузыря (владелец 01.12) */
 .ch-sys { align-self: center; display: flex; align-items: flex-start; gap: 8px; max-width: min(620px, 92%); margin: 6px 0; padding: 7px 12px 7px 10px;
   border-radius: 14px; background: rgba(255,255,255,.045); color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .ch-sys i { flex: none; display: grid; margin-top: 1px; } .ch-sys i svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
@@ -1873,7 +1873,7 @@ html.st-light .sfchip { background: var(--soft2); }
 @media (max-width: 720px) { .mt-form { grid-template-columns: 1fr; } .mt-here { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .mt-pin, .mt-tag.in header { animation: none; } .mt-tag, .mt-tag:hover { transition: none; } }
 .mt-tag button:focus-visible, .mt-here button:focus-visible, .mt-hours button:focus-visible { outline: 2px solid var(--c, var(--accent)); outline-offset: 2px; }
-/* «Dewiar уже есть на другом устройстве?» над заявкой «Подключить бесплатно» (№216) */
+/* «YaPro Katya_3 Осмысление уже есть на другом устройстве?» над заявкой «Подключить бесплатно» (№216) */
 .dk-have { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 14px; margin: 0 0 14px; border-radius: 14px; background: var(--panel); }
 .dk-have b { flex: 1 1 100%; font-size: 14px; } .dk-have span { flex: 1 1 320px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 html.st-light .dk-have { background: var(--soft2); }
@@ -1955,7 +1955,7 @@ nav button.folded { display: none !important; }
 .dins-x { border: 0; background: none; color: var(--dim); font-size: 15px; line-height: 1; padding: 0 4px; cursor: pointer; border-radius: 6px; vertical-align: 1px; }
 .dins-x:hover { color: #e5677d; background: rgba(229,103,125,.1); }
 
-/* «Для отладки: что Лира сейчас учитывает» (links.js ctxvLoad) */
+/* «Для отладки: что Катя сейчас учитывает» (links.js ctxvLoad) */
 .ctxv > summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .ctxv > summary::-webkit-details-marker { display: none; }
 .ctxp { border-top: 1px solid rgba(127,127,127,.15); padding: 6px 0; }
@@ -2893,7 +2893,7 @@ html .qa-art.nt-body[data-cs="theme"] { --mk: var(--accent); }   /* точки �
 .qa-acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .qa-site { font-size: 13px; margin-left: auto; }
 
-/* ---------- «Неделя с Лирой» (27.10): курс из семи уроков ---------- */
+/* ---------- «Неделя с Катей» (27.10): курс из семи уроков ---------- */
 .cs-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .cs-prog { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; margin-bottom: 18px; }
 .cs-prog b { color: var(--ink); }
@@ -3078,7 +3078,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .tm-chs { margin: 4px 0 2px; align-self: flex-start; }
 .tm-link em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); align-self: center; min-width: 64px; }
 .tm-photo { padding: 14px; max-width: min(92vw, 900px); }
-/* приложение Dewiar (0.55): печать сотруднику — маленькая в карточке, крупная в окне, чтобы навести камеру с телефона */
+/* приложение YaPro Katya_3 Осмысление (0.55): печать сотруднику — маленькая в карточке, крупная в окне, чтобы навести камеру с телефона */
 .tm-applink { align-items: center; }
 .tm-seal { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9px; background: #fff; cursor: zoom-in; overflow: hidden; box-shadow: 0 4px 12px -6px rgba(0,0,0,.45); }
 .tm-seal svg { width: 100%; height: 100%; display: block; }
@@ -3206,7 +3206,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .tm-rep button { border: 0; background: none; color: var(--muted); font-size: 17px; line-height: 1; padding: 2px 6px; border-radius: 8px; cursor: pointer; }
 .tm-rep button:hover { background: rgba(127,127,140,.14); color: var(--ink); }
 
-/* «Устройства» (0.56): карта — Лира в середине и все ваши устройства вокруг; это устройство; код и QR; список с состоянием */
+/* «Устройства» (0.56): карта — Катя в середине и все ваши устройства вокруг; это устройство; код и QR; список с состоянием */
 #p-devices [hidden] { display: none !important; }
 .dv-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: stretch; margin-bottom: 18px; }
 .dv-map, .dv-me, .dv-card { border-radius: 24px; background: var(--glass); box-shadow: var(--raise-s, none); min-width: 0; }
@@ -3250,7 +3250,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .dv-in { display: flex; gap: 8px; }
 .dv-in input { flex: 1; min-width: 0; font-size: 22px; letter-spacing: .12em; font-variant-numeric: tabular-nums; text-align: center; padding: 10px 12px; }
 .dv-brains { margin-bottom: 26px; flex-direction: row; align-items: center; gap: 20px; flex-wrap: wrap; } .dv-brains > div:first-child { flex: 1 1 360px; } .dv-brains .res { flex-basis: 100%; margin: 0; }
-/* «Рядом — ещё одна Лира» (1.0.36): над картой, пока есть что предложить */
+/* «Рядом — ещё одна Катя» (1.0.36): над картой, пока есть что предложить */
 .dv-near { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .dv-nr { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 22px; background: var(--glass); box-shadow: var(--raise-s, none); }
 .dv-nr.ask { background: linear-gradient(135deg, rgba(139,124,255,.16), rgba(95,220,182,.12)), var(--glass); }
@@ -3262,7 +3262,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .dv-nb { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
 .dv-nw { font-size: 12.5px; color: var(--muted); }
 @media (max-width: 760px) { .dv-nr { flex-wrap: wrap; } .dv-nb { width: 100%; } }
-/* «Как связать устройства» (0.59): два способа — через dewiar.pro или дома по Wi-Fi; выбор — крупные вкладки */
+/* «Как связать устройства» (0.59): два способа — через katya3.pro или дома по Wi-Fi; выбор — крупные вкладки */
 .dv-ways { margin-bottom: 26px; display: flex; flex-direction: column; gap: 12px; }
 .dv-ways-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 4px; }
 .dv-ways-h h2 { font-size: 17px; margin: 0; }
@@ -3309,7 +3309,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .dv-foot { margin-top: 16px; max-width: 80ch; }
 @media (max-width: 1040px) { .dv-hero, .dv-pair { grid-template-columns: 1fr; } }
 
-/* «Утро с Лирой» на главной (studio/morning.js): погода крупно слева — небо задаёт цвет панели; справа — что ждёт */
+/* «Утро с Катей» на главной (studio/morning.js): погода крупно слева — небо задаёт цвет панели; справа — что ждёт */
 .hm-morning { margin: 0;   /* отступы задаёт #hm-body (gap 24) — свои 22 сверху давали дыру под приветствием */
   padding: 18px 20px 16px; border-radius: 26px; background: var(--glass); box-shadow: var(--raise-s, 0 10px 30px -18px rgba(0,0,0,.5)); }
 .hm-morning[hidden] { display: none; }
@@ -3371,7 +3371,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .mn-foot .mn-mail { margin-left: auto; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
 @media (max-width: 760px) { .mn-grid { grid-template-columns: minmax(0, 1fr); } .mn-w { min-height: 130px; } }
 
-/* «Мой месяц с Лирой» (studio/month.js): числа крупно в ряд; ниже — календарь месяца (чем больше дел, тем гуще день)
+/* «Мой месяц с Катей» (studio/month.js): числа крупно в ряд; ниже — календарь месяца (чем больше дел, тем гуще день)
    и рядом — чем гордиться и куда ушли деньги (одна полоса) */
 .hm-month { --mo-c: var(--accent); }
 .mo-head { display: flex; align-items: flex-start; justify-content: space-between; margin: 0 2px 16px; }
@@ -3443,7 +3443,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .cr-dform { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; gap: 8px; }
 @media (max-width: 1100px) { .dl-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dl-add { grid-template-columns: 1fr 1fr; } .dl-sum { grid-template-columns: 1fr; } }
 
-/* «Документы» (28.10): Лира читает ваши папки — слева зачем и кнопки, справа пример ответа с файлом-источником */
+/* «Документы» (28.10): Катя читает ваши папки — слева зачем и кнопки, справа пример ответа с файлом-источником */
 .dc-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 26px; }
 .dc-say h1 { margin-bottom: 4px; }
 .dc-big { font: 700 26px/1.25 "Unbounded", "Manrope", sans-serif; letter-spacing: -.01em; margin: 6px 0 12px; max-width: 22ch; text-wrap: balance; }
@@ -3463,7 +3463,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .dc-src span { display: flex; flex-direction: column; } .dc-src b { font-size: 13px; } .dc-src small { font-size: 11.5px; color: var(--dim); }
 #p-docs h2 { margin-top: 26px; }
 /* «Мои файлы» (0.97, владелец 13–14.11: «Документы» и «Знания» — в одно место на виду; кто боится открывать папки —
-   «Добавить файлы»: Лира берёт копию только выбранного). Один список: файлы у Лиры, папки компьютера, «Знания» сайта */
+   «Добавить файлы»: Катя берёт копию только выбранного). Один список: файлы у Кати, папки компьютера, «Знания» сайта */
 .dc-safe b { color: var(--ink); font-weight: 600; }
 .mf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .mf-head h2 { margin: 0; }
@@ -3479,7 +3479,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .mf-txt small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mf-txt small.bad { color: var(--bad); white-space: normal; }
 .mf-where { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; background: var(--soft); color: var(--dim); }
-.mf-where.lira { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
+.mf-where.katya { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
 .mf-where.site { background: color-mix(in srgb, #23a06e 14%, transparent); color: var(--ink); }
 .mf-box .kn-row[hidden] { display: none; }
 .mf-phone { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 2px 0; color: var(--dim); font-size: 13.5px; line-height: 1.5; }
@@ -3497,7 +3497,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .linkbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) { .dc-hero { grid-template-columns: 1fr; } .dc-big { font-size: 22px; } }
 
-/* Режимы Лиры (0.58): «Лира — для меня ▾» на «Главной» и выбор из трёх карточек */
+/* Режимы Кати (0.58): «Катя — для меня ▾» на «Главной» и выбор из трёх карточек */
 .hm-mode { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
   color: var(--ink); padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--soft); }
 .hm-mode:hover { background: var(--soft2); } .hm-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3696,7 +3696,7 @@ dialog.md-dlg[open] { animation: md-in .32s cubic-bezier(.2,.8,.2,1); }
 @media (max-width: 700px) { .wt-hero { grid-template-columns: 1fr; } .wt-eye { width: 140px; height: 96px; } }
 @media (prefers-reduced-motion: reduce) { .wt-eye svg, .wt-pulse { animation: none; } }
 
-/* «Идеи Лиры» (0.59, studio/ideas.js): тёплая лампочка — единственный яркий акцент; голос — янтарная плашка слева у идеи */
+/* «Идеи Кати» (0.59, studio/ideas.js): тёплая лампочка — единственный яркий акцент; голос — янтарная плашка слева у идеи */
 #p-ideas { --idA: #f2a93b; --idA2: #ffcf6e; }
 #p-ideas [hidden] { display: none !important; }
 .id-hero { display: flex; gap: 22px; align-items: center; max-width: 960px; margin-bottom: 18px; }
@@ -3755,12 +3755,12 @@ dialog.md-dlg[open] { animation: md-in .32s cubic-bezier(.2,.8,.2,1); }
 @media (max-width: 720px) { .id-hero { flex-direction: column; align-items: flex-start; } .id-find { min-width: 0; flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .id-vote { transition: none; } .id-it.pop .id-vote { transform: none; } }
 
-/* «Что нового» → «Идеи Лиры» (0.61): строка внизу окна — что дальше решаем вместе */
+/* «Что нового» → «Идеи Кати» (0.61): строка внизу окна — что дальше решаем вместе */
 .nw-ideas { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: rgba(242,169,59,.12); }
 .nw-ideas > span { font-size: 20px; flex: none; } .nw-ideas p { margin: 0; flex: 1; font-size: 13.5px; line-height: 1.45; }
 .nw-ideas .btn { flex: none; }
 
-/* «Лира спросит потом» (0.61, «Обо мне») — тёплая карточка заботливой памяти */
+/* «Катя спросит потом» (0.61, «Обо мне») — тёплая карточка заботливой памяти */
 .care-box { margin: 6px 0 22px; padding: 18px 20px; border-radius: 22px; background: linear-gradient(135deg, rgba(255,184,107,.14), rgba(233,138,184,.10)); box-shadow: var(--raise-s, none); max-width: 960px; }
 .care-h { display: flex; gap: 16px; align-items: flex-start; } .care-h > div { flex: 1; min-width: 0; } .care-h h2 { margin: 0 0 4px; } .care-h .hint { margin: 0; max-width: 72ch; }
 .care-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -4138,7 +4138,7 @@ html.st-light .co-stop { background: color-mix(in srgb, var(--ink) 8%, transpare
 .gr-ic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gr-ic0 { font: 600 13px/1 Manrope, sans-serif; color: var(--muted); }
 html.st-neu .gr-ic { background: var(--sk-glass); box-shadow: var(--raise-s); } html.st-neu .gr-ic.on { box-shadow: var(--press); background: var(--sk-glass); color: var(--accent); }
-/* «Как к вам обращаться» (0.69, studio/dewiar.js): автоподключение без анкеты — имя и контакт по желанию */
+/* «Как к вам обращаться» (0.69, studio/katya3.js): автоподключение без анкеты — имя и контакт по желанию */
 .dw-me { margin: 0 0 16px; } .dw-me[hidden] { display: none; }
 /* «Совет ИИ»: что нашлось в «Документах» и у кого свои знания (29.10) — тихой строкой в ленте, без рамок */
 .co-docs { margin: 4px 0 10px; padding: 10px 14px; border-radius: 14px; font-size: 13px; color: var(--muted);
@@ -4600,7 +4600,7 @@ html.st-light .hmm-dlg { background: #f6f8fc; box-shadow: 0 30px 80px -20px rgba
 .hmm-x { color: var(--ink); background: rgba(127,127,140,.13); }
 .hmm-dlg { position: fixed; inset: 0; margin: auto; height: fit-content; }
 /* №562 (05.11): письмо «как в письме» — белый лист в рамке (как у почтовых программ, и в тёмной теме), над ним выбор
-   вида и «Показать картинки»; под ним — ссылки списком; внизу — «Удалить», «В спам», «Переслать», «Ответить с Лирой» */
+   вида и «Показать картинки»; под ним — ссылки списком; внизу — «Удалить», «В спам», «Переслать», «Ответить с Катей» */
 .hmm-dlg { width: min(820px, calc(100vw - 32px)); max-height: min(88vh, 900px); }
 .hmm-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 20px 12px; }
 .hmm-bar[hidden], .hmm-fwd[hidden], .hmm-st[hidden], .hmm-pics[hidden] { display: none; }
@@ -4757,7 +4757,7 @@ nav .nh { display: none !important; }
 @media (max-width: 760px) { .ft { grid-template-columns: 1fr; } .ft-r { align-items: flex-start; } }
 .switch[hidden] { display: none; }
 /* ---------- «Попробуйте плагин» на «Главной» (31.10, studio/home.js hmTry): один плагин, его цвет — мягким светом слева,
-   фраза — «репликой», без рамок. Включили — та же карточка зовёт спросить Лиру. ---------- */
+   фраза — «репликой», без рамок. Включили — та же карточка зовёт спросить Катю. ---------- */
 /* 04.11 (владелец: «всё гармонично, кроме „Дайджеста“ — размер и как будто другой дизайн»): ширина — как у «Совета ИИ» и
    остальных блоков, тот же материал и тот же мягкий отсвет слева, заголовок — шрифтом соседних карточек */
 .hm-try { --pc: #7c8cff; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: start;
@@ -4794,7 +4794,7 @@ nav .nh { display: none !important; }
 .art-w b { font-size: 14.5px; margin-top: 7px; } .art-w small { font-size: 12.5px; color: var(--muted); }
 
 /* Страница плагина (03.11, studio/plugpage.js): пункт меню в группе «Плагины», шапка в цвете плагина (--pc), вкладки,
-   карточки действий «Сделать сейчас» (форма из inputSchema, ответ под ней на всю ширину), «Попросить Лиру»,
+   карточки действий «Сделать сейчас» (форма из inputSchema, ответ под ней на всю ширину), «Попросить Катю»,
    файлы плагина, своя страница плагина во фрейме-песочнице */
 nav .nav-plg .nav-pi { background: color-mix(in srgb, var(--pc) 26%, transparent); }
 .plp { max-width: 1180px; }
@@ -4826,7 +4826,7 @@ html.st-light .plp-st { background: rgba(255,255,255,.55); }
 .plp-ct { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .plp-ct b { font-size: 15.5px; font-weight: 700; }
 .plp-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.07); }
-.plp-tag.lira { color: color-mix(in srgb, var(--pc) 75%, var(--ink)); background: color-mix(in srgb, var(--pc) 16%, transparent); }
+.plp-tag.katya { color: color-mix(in srgb, var(--pc) 75%, var(--ink)); background: color-mix(in srgb, var(--pc) 16%, transparent); }
 .plp-cd { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; max-width: 72ch; }
 .plp-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 14px; margin: 0 0 12px; }
 .plp-form .plp-wide, .plp-form .plp-sw { grid-column: 1 / -1; }
@@ -5175,9 +5175,9 @@ html.st-light .ch-chip, html.st-light .ch-chip i { background: color-mix(in srgb
 .hm-card .hm-sgo { cursor: pointer; border-radius: 6px; }
 .hm-card .hm-sgo:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-/* «Кто чем думает» (15.11, studio/brain.js): кнопка рядом с «Лира — для меня» и окно — та же основа, что у письма */
+/* «Кто чем думает» (15.11, studio/brain.js): кнопка рядом с «Катя — для меня» и окно — та же основа, что у письма */
 .hm-brain { margin-left: 8px; }
-/* 18.11 (владелец: «список моделей чуть выше „Лира — для меня“»): у «Мозга» подпись с overflow:hidden — по базовой линии
+/* 18.11 (владелец: «список моделей чуть выше „Катя — для меня“»): у «Мозга» подпись с overflow:hidden — по базовой линии
    inline-flex такая кнопка садится иначе; обе кнопки — по верху строки */
 .hm-mode { vertical-align: top; }
 .hm-brain svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; opacity: .75; }
@@ -5220,7 +5220,7 @@ html.st-light .ch-chip, html.st-light .ch-chip i { background: color-mix(in srgb
 .br-fb input { margin-top: 2px; accent-color: var(--accent); }
 #br-st { margin: 0 20px 8px; }
 
-/* ---------- «Облако Лиры» в «Моих файлах» (1.0.23, studio/drive.js) ---------- */
+/* ---------- «Облако Кати» в «Моих файлах» (1.0.23, studio/drive.js) ---------- */
 #kn-list { display: none; }                                   /* файлы — плитками в облаке */
 .ld { position: relative; margin-top: 26px; padding: 22px 22px 16px; border-radius: 24px; overflow: hidden; isolation: isolate;
   background: var(--glass); box-shadow: var(--raise-s, none); }
@@ -5824,7 +5824,7 @@ html.st-neu #p-notes .nt-view { box-shadow: var(--raise); }
 #p-notes .nt-top small, #p-notes .nt-meta { font-size: var(--nt-t3); }
 #p-notes .nt-body { font-size: var(--nt-t2); line-height: 1.75; max-width: 72ch; }
 #p-notes .nt-body h1 { font-size: 20px; } #p-notes .nt-body h2 { font-size: 17px; } #p-notes .nt-body h3 { font-size: var(--nt-t2); }
-/* «Разобрать» — карточка на запись: что Лира узнала и одно нажатие */
+/* «Разобрать» — карточка на запись: что Катя узнала и одно нажатие */
 .nt-cols.inbox > .nt-list { background: none; box-shadow: none; padding: 0; max-height: none; position: static; }
 html.st-neu #p-notes .nt-cols.inbox > .nt-list { background: none; box-shadow: none; }
 .nt-iblead { margin: 2px 4px 16px; max-width: 64ch; font-size: var(--nt-t2); color: var(--muted); }

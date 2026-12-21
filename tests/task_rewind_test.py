@@ -126,7 +126,7 @@ SN.SNAP_MAX, SN.OBJ_MAX = 40, 256 << 20
 ok("_snap" in TK.Q.SERVICE and "_snap" not in tm._tool(t2, "file_glob", {"pattern": "**/*"}) and "_snap" not in tm._tool(t2, "list_files", {}),
    "снимки — служебное: не в списках файлов и не «продвижение»")
 r = tm._tool(t2, "write_file", {"path": "_snap/1.json", "content": "{}"})
-ok(r.startswith("Ошибка") and "служебный" in r, "write_file в _snap/ — отказ (снимки ведёт Dewiar)")
+ok(r.startswith("Ошибка") and "служебный" in r, "write_file в _snap/ — отказ (снимки ведёт YaPro Katya_3 Осмысление)")
 
 # целиком: модель портит файл и сама откатывает; человек откатывает — задача узнаёт на следующем шаге
 A = "Порча и откат"
@@ -153,7 +153,7 @@ msg = tm.rewind(tb.id, step=2)
 ok((tb.dir / "outputs/a.md").read_text(encoding="utf-8") == "раз", f"студия откатила спящую задачу к шагу 2: {msg}")
 tm.start(tb.id)
 ok(wait_for(lambda: tb.status in ("done", "failed"), 60), "задача продолжила и закончила")
-ok(any("Сообщение Dewiar" in json.dumps(r_["messages"], ensure_ascii=False) and "Человек откатил" in json.dumps(r_["messages"], ensure_ascii=False)
+ok(any("Сообщение YaPro Katya_3 Осмысление" in json.dumps(r_["messages"], ensure_ascii=False) and "Человек откатил" in json.dumps(r_["messages"], ensure_ascii=False)
        for r_ in mock.of(B)), "об откате человеком задача узнала следующим шагом")
 
 # студия: вкладка «Снимки» — кнопка «Откатить к шагу N» зовёт task_rewind, у работающей — выключена
@@ -203,8 +203,8 @@ if sync_playwright:
         pg.click('#t-view #t-net')
         pg.wait_for_timeout(300)
         ok(pg.evaluate("window.CALLS.some(c => c[0] === 'task_net' && c[1].on === true)"), "переключатель «Интернет для кода задачи» → task_net")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.locator("#t-view").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/task-snaps.png")
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.locator("#t-view").screenshot(path=os.environ["KATYA3_SHOTS"] + "/task-snaps.png")
         pg.evaluate("window.TASK.status = 'running'; openTask('%s')" % t.id)
         pg.wait_for_timeout(400)
         ok(pg.locator('#t-view [data-snap][disabled]').count() == len(d["snaps"]), "у работающей задачи кнопки отката выключены")

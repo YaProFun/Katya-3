@@ -3,14 +3,14 @@
    прочитать QR»… «Синхронизировать сейчас»… визуальное состояние подключённых юнитов»). Вкладка «Устройства» в
    настройках: это устройство (имя, синхронизация, «Синхронизировать сейчас», шифрование), «Подключить ещё устройство» —
    6 цифр и QR на 10 минут (подключилось — видно сразу), «Ввести код» и «Сканировать код», список всех устройств — вид,
-   версия, «на связи сейчас / был … назад». Код не отнимает свой мозг: своя модель остаётся главной, ключ Dewiar — для
+   версия, «на связи сейчас / был … назад». Код не отнимает свой мозг: своя модель остаётся главной, ключ YaPro Katya_3 Осмысление — для
    синхронизации (S.sync.key) и запасом. Код от входа аккаунтом — вход тем же аккаунтом без пароля.
    Сайт: ?p=/pair/new, /pair/claim, /sync/devices, /sync/forget (cloud.php). Ядро app.js зовёт: devHtml, devBind, devMyName,
-   devClaimFlow (сканер и ссылка dewiar://pair). */
+   devClaimFlow (сканер и ссылка katya3://pair). */
 "use strict";
 let DEVS = null, devCode = null, devTick = 0, devPoll = 0;
 const DEV_ONLINE = 180;
-const DEV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако Dewiar" };
+const DEV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако YaPro Katya_3 Осмысление" };
 const DEV_IC = {
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.6a4 4 0 0 1 5.6 0M10.8 16.6a1.6 1.6 0 0 1 2.4 0"/>',
   pc: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
@@ -42,24 +42,24 @@ const devOwnBrain = () => !!S.llm.base_url && !S.llm.trial && !S.llm.cloud;
 function devSyncHuman(msg) {
   const m = String(msg || "");
   if (/fetch|network|timeout|timed out|сеть|сети|ssl|abort|соедин|unreachable|failed to connect/i.test(m))
-    return "Нет связи с dewiar.pro — проверьте интернет на телефоне. Ничего не потеряется: правки уйдут сами, как только связь появится.";
-  if (/\b40[13]\b|ключ dewiar|вход|token|авториз|не найден/i.test(m))
-    return "Вход в Dewiar на этом телефоне устарел — войдите снова: Настройки → Мозг → «Войти». Всё, что здесь, сохранится.";
-  if (/\b5\d\d\b|занят|busy|перегруж/i.test(m)) return "dewiar.pro сейчас занят — повторю сама через минуту.";
+    return "Нет связи с katya3.local — проверьте интернет на телефоне. Ничего не потеряется: правки уйдут сами, как только связь появится.";
+  if (/\b40[13]\b|ключ katya3|вход|token|авториз|не найден/i.test(m))
+    return "Вход в YaPro Katya_3 Осмысление на этом телефоне устарел — войдите снова: Настройки → Мозг → «Войти». Всё, что здесь, сохранится.";
+  if (/\b5\d\d\b|занят|busy|перегруж/i.test(m)) return "katya3.local сейчас занят — повторю сама через минуту.";
   if (/шифр|decrypt|расшифр/i.test(m))
     return "Ключ шифрования здесь не совпадает с другими устройствами. На компьютере: «Устройства» → «Подключить ещё устройство», здесь — «Ввести код».";
   return "Не синхронизировалось: " + m;
 }
 function devPcLine(list) {
   const pcs = (list || []).filter(d => d.app === "pc" && !d.me).sort((a, b) => (b.seen || 0) - (a.seen || 0));
-  if (!pcs.length) return "Компьютера с Dewiar здесь пока нет. Поставьте Dewiar на компьютер и подключите его: «Подключить ещё устройство».";
+  if (!pcs.length) return "Компьютера с YaPro Katya_3 Осмысление здесь пока нет. Поставьте YaPro Katya_3 Осмысление на компьютер и подключите его: «Подключить ещё устройство».";
   const pc = pcs[0], nm = pc.name || "Компьютер";
   if (devOn(pc)) return `Компьютер «${nm}» на связи: напоминания, заметки и поручения доходят сразу.`;
   return `Компьютер «${nm}» сейчас не на связи (${devAgo(pc.seen)}): выключен, спит или без интернета. Когда включится — сам получит всё, что вы здесь сделали.`;
 }
 function devHdr(c) { const h = { Authorization: "Bearer " + c.token, "Content-Type": "application/json" }; if (c.link && c.link !== c.token) h["X-Sync-Link"] = c.link; return h; }
 async function devCall(method, path, body) {
-  const c = syncCred(); if (!c) throw new Error("здесь ещё нет входа в Dewiar");
+  const c = syncCred(); if (!c) throw new Error("здесь ещё нет входа в YaPro Katya_3 Осмысление");
   const st = syncSt() || {}, r = await http(method, c.base + "?p=" + path + "&device=" + encodeURIComponent(st.device || ""), { headers: devHdr(c), body: body == null ? null : body, timeout: 20000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status >= 400) throw new Error((d.error && d.error.message) || ("облако ответило " + r.status));
@@ -75,13 +75,13 @@ function devHtml() {
   const c = syncChan(), s = syncStatus, t = s.at ? new Date(s.at) : null, list = DEVS || syncStatus.all || [];
   const me = { name: devMyName(), app: D.web ? "web" : "phone" };
   const others = list.filter(d => !d.me), on = others.filter(devOn).length;
-  const stTxt = !c ? "Синхронизации нет: здесь ещё нет входа в Dewiar — введите код с другого устройства."
+  const stTxt = !c ? "Синхронизации нет: здесь ещё нет входа в YaPro Katya_3 Осмысление — введите код с другого устройства."
     : !S.sync.on ? "Синхронизация выключена." : s.ok === false ? devSyncHuman(s.error) : t ? `Синхронизировано в ${pad(t.getHours())}:${pad(t.getMinutes())}` : "Первая синхронизация — в течение минуты.";
   const pcTxt = c && S.sync.on && list.length ? devPcLine(list) : "";
   const rows = (list.length ? list : [Object.assign({ me: true, seen: 0, ver: "" }, me)]).map(d => {
     const app = d.app || "phone", live = devOn(d);
     return `<div class="dvr${live ? " on" : ""}"><span class="dvi"><svg viewBox="0 0 24 24">${DEV_IC[app] || DEV_IC.phone}</svg></span><div class="dvt"><b>${esc(d.me ? me.name : (d.name || DEV_APP[app]))}${d.me ? '<em>это устройство</em>' : ""}</b>`
-      + `<small>${DEV_APP[app] || "Устройство"}${d.ver ? " · Dewiar " + esc(d.ver) : ""} · <i></i>${esc(devState(d))}</small></div>`
+      + `<small>${DEV_APP[app] || "Устройство"}${d.ver ? " · YaPro Katya_3 Осмысление " + esc(d.ver) : ""} · <i></i>${esc(devState(d))}</small></div>`
       + (d.me || app === "cloud" || (c && c.home) ? "" : `<button class="lnk" data-dforget="${esc(d.id)}">Убрать</button>`) + `</div>`;
   }).join("");
   return `<div class="card dvme"><small class="hint" style="margin:0">Это устройство</small>
@@ -97,9 +97,9 @@ function devHtml() {
     <p class="hint">Синхронизация идёт сама — раз в минуту и сразу после правок: напоминания, заметки и блокнот, расходы, память «Обо мне», душа, свои персонажи, дневник и задачи.</p>`;
 }
 
-/* «Рядом — ещё одна Лира» (1.0.36; письмо 18.11: «у меня 4 Лиры… частично синхронизированы… не вижу, кто с кем контачит»):
-   сервер видит устройства из этой же сети, чьи данные пока отдельно (near.php). Здесь — «Сделать одной Лирой» (на том
-   устройстве появится вопрос) или «Это не моё» (больше не показывать); пришло предложение — «Да, одна Лира» / «Нет».
+/* «Рядом — ещё одна Катя» (1.0.36; письмо 18.11: «у меня 4 Кати… частично синхронизированы… не вижу, кто с кем контачит»):
+   сервер видит устройства из этой же сети, чьи данные пока отдельно (near.php). Здесь — «Сделать одной Катей» (на том
+   устройстве появится вопрос) или «Это не моё» (больше не показывать); пришло предложение — «Да, одна Катя» / «Нет».
    Слияние — на сервере: ключи и балансы у каждого свои, общими становятся память, заметки, дела и напоминания. */
 const devNearHid = () => { try { return JSON.parse(prefGet("near_hide") || "{}") || {}; } catch (e) { return {}; } };
 const devAppWord = (a) => ({ pc: "компьютер", phone: "телефон", web: "браузер" })[a] || "устройство";
@@ -108,13 +108,13 @@ function devNearHtml(c) {
   const hid = devNearHid();
   const asks = NEAR.asks || [], near = (NEAR.near || []).filter(x => !hid[x.id]);
   if (!asks.length && !near.length) return "";
-  return `<div class="card dvnear">` + asks.map(a => `<p style="margin:0 0 8px"><b>«${esc(a.from || "Устройство")}»</b> в этой же сети предлагает стать одной Лирой.
+  return `<div class="card dvnear">` + asks.map(a => `<p style="margin:0 0 8px"><b>«${esc(a.from || "Устройство")}»</b> в этой же сети предлагает стать одной Катей.
       Соглашайтесь, только если это ваше устройство: память, заметки, дневник, дела и напоминания станут общими. Баланс у каждого останется свой.</p>
-      <div class="row2"><button class="btn p" data-nyes="${esc(a.id)}">Да, одна Лира</button><button class="btn" data-nno="${esc(a.id)}">Нет</button></div>`).join("")
-    + near.map(x => `<p style="margin:${asks.length ? "12px" : "0"} 0 8px">Рядом — ещё одна Лира, пока отдельная от этой: <b>«${esc(x.name || DEV_APP[x.app] || "Устройство")}»</b>
-      (${devAppWord(x.app)}, ${esc(devAgo(x.seen))}). Если это тоже ваше — сделайте их одной Лирой. Если это устройство кого-то из семьи — «Это не моё»: Лира у каждого своя.</p>
+      <div class="row2"><button class="btn p" data-nyes="${esc(a.id)}">Да, одна Катя</button><button class="btn" data-nno="${esc(a.id)}">Нет</button></div>`).join("")
+    + near.map(x => `<p style="margin:${asks.length ? "12px" : "0"} 0 8px">Рядом — ещё одна Катя, пока отдельная от этой: <b>«${esc(x.name || DEV_APP[x.app] || "Устройство")}»</b>
+      (${devAppWord(x.app)}, ${esc(devAgo(x.seen))}). Если это тоже ваше — сделайте их одной Катей. Если это устройство кого-то из семьи — «Это не моё»: Катя у каждого своя.</p>
       ${x.asked ? `<p class="hint" style="margin:0">Предложение отправлено — ответьте «Да» на «${esc(x.name || "том устройстве")}»: там появится вопрос.</p>`
-        : `<div class="row2"><button class="btn p" data-nask="${esc(x.id)}">Сделать одной Лирой</button><button class="btn" data-nhide="${esc(x.id)}">Это не моё</button></div>`}`).join("")
+        : `<div class="row2"><button class="btn p" data-nask="${esc(x.id)}">Сделать одной Катей</button><button class="btn" data-nhide="${esc(x.id)}">Это не моё</button></div>`}`).join("")
     + `<div class="res" id="dv-near-res"></div></div>`;
 }
 function devNearBind() {
@@ -134,7 +134,7 @@ function devNearBind() {
       NEAR.asks = (NEAR.asks || []).filter(x => x.id !== id);
       if (d.linked) { const c = syncChans().find(x => !x.home), st = c && syncStFor(c);
         if (st) { st.rev = 0; if (d.sid) st.sid = d.sid; prefSet(c.key, JSON.stringify(st)); }
-        toast(`Теперь это одна Лира с «${a.from || "тем устройством"}» — забираю общее`, 4000); syncSoon(); }
+        toast(`Теперь это одна Катя с «${a.from || "тем устройством"}» — забираю общее`, 4000); syncSoon(); }
       renderSettings();
     } catch (e) { $$("[data-nyes],[data-nno]").forEach(x => { x.disabled = false; }); if (res()) { res().className = "res bad"; res().textContent = netErr(e.message || e); } }
   });
@@ -144,39 +144,39 @@ function devNearFresh() {
   let told = []; try { told = JSON.parse(prefGet("near_told") || "[]"); } catch (e) { told = []; }
   const fresh = (NEAR.asks || []).filter(a => !told.includes(a.id));
   if (fresh.length) { prefSet("near_told", JSON.stringify(told.concat(fresh.map(a => a.id)).slice(-20)));
-    toast(`«${fresh[0].from || "Другое устройство"}» предлагает стать одной Лирой — ответьте в «Настройки» → «Устройства»`, 6000); }
+    toast(`«${fresh[0].from || "Другое устройство"}» предлагает стать одной Катей — ответьте в «Настройки» → «Устройства»`, 6000); }
   if (setTab === "devices" && $("#sh-set") && $("#sh-set").classList.contains("on") && !document.activeElement.matches("input")) renderSettings();
 }
 
 /* «Как связать устройства» (0.59, владелец 28.10: «всё в одном месте… чётко, просто и понятно»): два способа —
-   через dewiar.pro (везде) или дома по Wi-Fi (без интернета). Вкладка по умолчанию — «Дома по Wi-Fi», если
-   телефон уже так связан, иначе dewiar.pro. Браузер (https) к компьютеру по http не ходит — там только dewiar.pro. */
+   через katya3.local (везде) или дома по Wi-Fi (без интернета). Вкладка по умолчанию — «Дома по Wi-Fi», если
+   телефон уже так связан, иначе katya3.local. Браузер (https) к компьютеру по http не ходит — там только katya3.local. */
 let devWay = "";
 function devGiveHtml(c) {
   return `<h3>Подключить ещё устройство</h3><div class="card" id="dv-give">
       ${c && c.home ? `<p class="hint" style="margin:0">Ещё один телефон — отсканируйте им код с компьютера: «Устройства» → «Дома по Wi-Fi».</p>`
-      : c ? `<p class="hint" style="margin:0 0 10px">Компьютер или другой телефон станет той же Лирой: общая память, заметки, дела.</p>
+      : c ? `<p class="hint" style="margin:0 0 10px">Компьютер или другой телефон станет той же Катей: общая память, заметки, дела.</p>
         <div class="dvcode" id="dv-code" hidden><div class="dvqr" id="dv-qr"></div><b class="dvdig" id="dv-dig"></b><p class="hint" id="dv-left" style="margin:4px 0 0"></p>
         <p class="hint" style="margin:6px 0 0">На том устройстве: «Устройства» → «Ввести код». Телефон может навести сканер на квадрат.</p></div>
         <button class="btn p w" id="dv-give-go">Показать код</button><div class="res" id="dv-give-res"></div>`
-      : `<p class="hint" style="margin:0">Здесь ещё нет входа в Dewiar. Если Dewiar уже работает на компьютере или другом телефоне — введите его код ниже. Если это первое устройство — подключите мозг во вкладке «Мозг».</p>`}</div>`;
+      : `<p class="hint" style="margin:0">Здесь ещё нет входа в YaPro Katya_3 Осмысление. Если YaPro Katya_3 Осмысление уже работает на компьютере или другом телефоне — введите его код ниже. Если это первое устройство — подключите мозг во вкладке «Мозг».</p>`}</div>`;
 }
 function devWays(c) {
   if (D.web) return devGiveHtml(c) + devCloudMore(c);
-  // №853 (18.11): телефон связан и через dewiar.pro, и дома по Wi-Fi — открывалась вкладка Wi-Fi, а «Подключить ещё
-  // устройство» и «Ввести код» живут во вкладке dewiar.pro: человек их не находил. Есть вход в Dewiar — сначала она.
+  // №853 (18.11): телефон связан и через katya3.local, и дома по Wi-Fi — открывалась вкладка Wi-Fi, а «Подключить ещё
+  // устройство» и «Ввести код» живут во вкладке katya3.local: человек их не находил. Есть вход в YaPro Katya_3 Осмысление — сначала она.
   const way = devWay || (homeOn() && !syncCred() ? "home" : "cloud");
   const tab = (id, ic, t, sub) => `<button role="tab" data-way="${id}" class="${way === id ? "on" : ""}" aria-selected="${way === id}"><svg viewBox="0 0 24 24">${ic}</svg><span><b>${t}</b><small>${sub}</small></span></button>`;
   return `<h3>Как связать устройства</h3><div class="dvways" role="tablist" aria-label="Способ синхронизации">
-      ${tab("cloud", DEV_IC.cloud, "Через dewiar.pro", "везде, где есть интернет")}${tab("home", DEV_IC.home, "Дома по Wi-Fi", "ещё и напрямую, без интернета")}</div>
+      ${tab("cloud", DEV_IC.cloud, "Через katya3.local", "везде, где есть интернет")}${tab("home", DEV_IC.home, "Дома по Wi-Fi", "ещё и напрямую, без интернета")}</div>
     <p class="hint dvwnote">${way === "home" ? "Телефон связывается прямо с компьютером, когда вы дома в одной сети. В интернет ничего не уходит, обмен зашифрован ключом из кода. Вне дома правки копятся здесь и уходят, когда вернётесь."
-      : "Телефоны и компьютеры связываются через ваш вход в Dewiar — синхронизация идёт в дороге, на работе и дома."}</p>`
-    + (way === "home" ? devHomeHtml(c) : devGiveHtml(c) + devCloudMore(c));   // 04.11: вход в Dewiar и Wi-Fi — вместе (облако главное, Wi-Fi запасной)
+      : "Телефоны и компьютеры связываются через ваш вход в YaPro Katya_3 Осмысление — синхронизация идёт в дороге, на работе и дома."}</p>`
+    + (way === "home" ? devHomeHtml(c) : devGiveHtml(c) + devCloudMore(c));   // 04.11: вход в YaPro Katya_3 Осмысление и Wi-Fi — вместе (облако главное, Wi-Fi запасной)
 }
 function devCloudMore(c) {                          // «Ввести код» и «Мозги» — облачное; по Wi-Fi не нужны
-  return `<h3>Ввести код</h3><div class="card" id="dv-take"><p class="hint" style="margin:0 0 10px">Dewiar уже есть на другом устройстве? Там: «Устройства» → «Подключить ещё устройство». ${devOwnBrain() ? "Ваша модель здесь останется главной." : ""}</p>
+  return `<h3>Ввести код</h3><div class="card" id="dv-take"><p class="hint" style="margin:0 0 10px">YaPro Katya_3 Осмысление уже есть на другом устройстве? Там: «Устройства» → «Подключить ещё устройство». ${devOwnBrain() ? "Ваша модель здесь останется главной." : ""}</p>
       <div class="row2"><input id="dv-in" class="dvin" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456" aria-label="Код из 6 цифр" style="flex:1;min-width:0;font-size:20px;letter-spacing:.12em;text-align:center"><button class="btn p" id="dv-take-go">Подключить</button></div>
-      ${window.DewiarCodes && window.ZXing ? `<button class="btn w" id="dv-scan" style="margin-top:8px">Сканировать код с экрана</button>` : ""}<div class="res" id="dv-take-res"></div></div>
+      ${window.Katya3Codes && window.ZXing ? `<button class="btn w" id="dv-scan" style="margin-top:8px">Сканировать код с экрана</button>` : ""}<div class="res" id="dv-take-res"></div></div>
     <h3>Мозги с другого устройства</h3><div class="card"><p class="hint" style="margin:0 0 10px">Настроили модель на компьютере — возьмите её сюда: адрес, модель и ключ придут зашифрованными, только вашим устройствам. Своя модель останется; новые — в «Мозг» → «Прежние мозги». Модели с ключом работают отовсюду, своя модель компьютера (Ollama, LM Studio) — только в одном с ним Wi-Fi.</p>
       <button class="btn w" id="dv-brains" ${c && !c.home ? "" : "disabled"}>Взять мозги</button><div class="res ${devBrainsGot.length ? "ok" : devBrainsMissed.length ? "bad" : ""}" id="dv-brains-res">${esc(devBrainsGot.map(g => `С «${g.from}»: ${g.names.join(", ")}`).join(" · ") + (devBrainsMissed.length ? (devBrainsGot.length ? " · " : "") + devBrainsMissed.join(". ") : ""))}</div></div>`;
 }
@@ -186,14 +186,14 @@ function devHomeHtml(c) {
   if (D.web) return "";                                   // браузер (https) не может ходить на компьютер по http — только приложение
   const cl = !!syncCred(), hs = (syncStatus.chans || []).find(x => x.home);
   if (homeOn()) return `<div class="card dvhome on"><small class="hint" style="margin:0">Компьютер дома</small><div class="row2"><div><b>${esc(h.n || "Компьютер")}</b>
-      <small class="hint" style="display:block;margin:2px 0 0">${cl ? "дома — ещё и напрямую по Wi-Fi; главное — через dewiar.pro" : "напрямую по Wi-Fi, без dewiar.pro"}</small></div>
+      <small class="hint" style="display:block;margin:2px 0 0">${cl ? "дома — ещё и напрямую по Wi-Fi; главное — через katya3.local" : "напрямую по Wi-Fi, без katya3.local"}</small></div>
       <button class="btn" id="dv-home-off">Отключить</button></div>
-      ${cl ? `<p class="hint" style="margin:8px 0 0">Подключить ещё устройство или ввести код — во вкладке «Через dewiar.pro».</p>` : ""}
-      ${cl && hs && hs.ok === false ? `<p class="hint" style="margin:8px 0 0">Сейчас телефон не в одной сети с «${esc(h.n || "компьютером")}» — всё идёт через dewiar.pro.</p>` : ""}
-      ${!cl && hs && hs.ok === false ? `<p class="hint dvaway" style="margin:8px 0 0">Сейчас телефон не в одной сети Wi-Fi с «${esc(h.n || "компьютером")}» (в гостях, на работе, на мобильном интернете). Так и задумано: напрямую телефон видит компьютер только в одной с ним сети — чужой Wi-Fi его не покажет. Правки копятся здесь и уйдут, когда вернётесь домой. Чтобы связь была везде — вкладка «Через dewiar.pro».</p>` : ""}</div>`;   /* №607 */
+      ${cl ? `<p class="hint" style="margin:8px 0 0">Подключить ещё устройство или ввести код — во вкладке «Через katya3.local».</p>` : ""}
+      ${cl && hs && hs.ok === false ? `<p class="hint" style="margin:8px 0 0">Сейчас телефон не в одной сети с «${esc(h.n || "компьютером")}» — всё идёт через katya3.local.</p>` : ""}
+      ${!cl && hs && hs.ok === false ? `<p class="hint dvaway" style="margin:8px 0 0">Сейчас телефон не в одной сети Wi-Fi с «${esc(h.n || "компьютером")}» (в гостях, на работе, на мобильном интернете). Так и задумано: напрямую телефон видит компьютер только в одной с ним сети — чужой Wi-Fi его не покажет. Правки копятся здесь и уйдут, когда вернётесь домой. Чтобы связь была везде — вкладка «Через katya3.local».</p>` : ""}</div>`;   /* №607 */
   return `<div class="card dvhome"><p class="hint" style="margin:0 0 10px">На компьютере: студия → «Устройства» → «Дома по Wi-Fi» → «Показать код для телефона».
       Телефон и компьютер — в одном Wi-Fi.</p>
-      ${window.DewiarCodes && window.ZXing ? `<button class="btn w" id="dv-home-scan">Сканировать код компьютера</button>` : ""}</div>`;
+      ${window.Katya3Codes && window.ZXing ? `<button class="btn w" id="dv-home-scan">Сканировать код компьютера</button>` : ""}</div>`;
 }
 
 function devBind() {
@@ -240,7 +240,7 @@ function devBind() {
   };
   $$("#dv-list [data-dforget]").forEach(b => b.onclick = async () => {
     const d = (DEVS || []).find(x => x.id === b.dataset.dforget);
-    if (!confirm(`Убрать «${d ? d.name : "устройство"}» из списка? Если оно снова выйдет на связь — появится снова. Чтобы отключить насовсем, выйдите из Dewiar на нём.`)) return;
+    if (!confirm(`Убрать «${d ? d.name : "устройство"}» из списка? Если оно снова выйдет на связь — появится снова. Чтобы отключить насовсем, выйдите из YaPro Katya_3 Осмысление на нём.`)) return;
     try { DEVS = (await devCall("POST", "/sync/forget", { id: b.dataset.dforget })).devices || []; renderSettings(); toast("Убрано из списка"); } catch (e) { toast(e.message, 3500); }
   });
   clearInterval(devPoll);                                  // пока вкладка открыта — свежий список (с кодом — каждые 5 с: видно, что подключилось)
@@ -259,7 +259,7 @@ function devFresh() {
   const was = new Set(devCode.known), fresh = (DEVS || []).filter(d => !was.has(d.id) && !d.me);
   if (!fresh.length) return false;
   devCode = null; clearInterval(devTick);
-  toast(`Подключилось: ${fresh.map(d => d.name || DEV_APP[d.app]).join(", ")} — теперь это одна Лира`, 4000); say("Готово, подключилось!");
+  toast(`Подключилось: ${fresh.map(d => d.name || DEV_APP[d.app]).join(", ")} — теперь это одна Катя`, 4000); say("Готово, подключилось!");
   if (setTab === "devices" && $("#sh-set").classList.contains("on")) renderSettings();
   return true;
 }
@@ -271,14 +271,14 @@ async function devGive() {
     let d = {}; try { d = JSON.parse(x.body || "{}"); } catch (e) { }
     if (x.status >= 400) throw new Error((d.error && d.error.message) || ("облако ответило " + x.status));
     if (!d.code) { r.textContent = d.text || "Код не выдан."; return; }
-    devCode = { code: d.code, link: d.link || "dewiar://pair?c=" + d.code, account: !!d.account, until: Date.now() + (d.expires || 600) * 1000,
+    devCode = { code: d.code, link: d.link || "katya3://pair?c=" + d.code, account: !!d.account, until: Date.now() + (d.expires || 600) * 1000,
       known: (DEVS || []).map(x => x.id) };              // кто был до кода: новое — то, чего тут нет (список обновляет и синхронизация)
     r.textContent = ""; devShowCode(); devBind();
   } catch (e) { r.className = "res bad"; r.textContent = netErr(e.message || e); }
 }
 function devShowCode() {
   const box = $("#dv-code"); if (!box || !devCode) return;
-  const seal = window.DewiarCodes ? DewiarCodes.seal(devCode.link) : "";
+  const seal = window.Katya3Codes ? Katya3Codes.seal(devCode.link) : "";
   $("#dv-qr").innerHTML = seal || (typeof qrcode === "function" ? clQr(devCode.link) : ""); $("#dv-qr").classList.toggle("seal", !!seal);
   $("#dv-dig").textContent = devCode.code.slice(0, 3) + " " + devCode.code.slice(3);
   box.hidden = false; $("#dv-give-go").textContent = "Новый код";
@@ -288,7 +288,7 @@ function devShowCode() {
   clearInterval(devTick); devTick = setInterval(tick, 1000); tick();
 }
 
-/* код с другого устройства -> это устройство — та же Лира. Своя модель — главной; ключ — для синхронизации и запасом. */
+/* код с другого устройства -> это устройство — та же Катя. Своя модель — главной; ключ — для синхронизации и запасом. */
 async function devClaim(code) {
   const r = await http("POST", CLOUD_URL.split("?")[0] + "?p=/pair/claim", { headers: { "Content-Type": "application/json" }, body: { code: String(code).replace(/\D/g, "") }, timeout: 15000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
@@ -307,20 +307,20 @@ async function devClaim(code) {
   saveS(); applyPersona();
   const st = syncSt(); if (st) { st.rev = 0; prefSet("sync", JSON.stringify(st)); }   // всё с начала: память, заметки, дела — сюда
   DEVS = null; setTimeout(() => syncRun(true).catch(() => { }), 300);
-  plog("info", "🔗 подключено к своему Dewiar кодом с другого устройства" + (d.account ? " (аккаунт)" : ""));
+  plog("info", "🔗 подключено к своему YaPro Katya_3 Осмысление кодом с другого устройства" + (d.account ? " (аккаунт)" : ""));
   return { account: !!d.account, brain_kept: own };
 }
-const devClaimText = (d) => (d.account ? "Готово — вход тем же аккаунтом. " : "Готово. ") + "Это устройство — та же Лира: память, заметки и дела придут в течение минуты." + (d.brain_kept ? " Ваша модель осталась главной." : "");
-/* сканер (печать или QR со ссылкой …?pair=) и ссылка dewiar://pair?c= */
+const devClaimText = (d) => (d.account ? "Готово — вход тем же аккаунтом. " : "Готово. ") + "Это устройство — та же Катя: память, заметки и дела придут в течение минуты." + (d.brain_kept ? " Ваша модель осталась главной." : "");
+/* сканер (печать или QR со ссылкой …?pair=) и ссылка katya3://pair?c= */
 async function devClaimFlow(link) {
   const m = /[?&](?:pair|c)=(\d{6})/.exec(String(link || "")); if (!m) { showBot("Это не код подключения устройства.", "err"); return; }
   if (kidsOn()) { showBot("В детском режиме устройства подключает взрослый.", "err"); return; }
-  if (!confirm("Подключить этот телефон к вашему Dewiar с другого устройства? Память, заметки и дела станут общими." + (devOwnBrain() ? " Ваша модель останется главной." : ""))) return;
+  if (!confirm("Подключить этот телефон к вашему YaPro Katya_3 Осмысление с другого устройства? Память, заметки и дела станут общими." + (devOwnBrain() ? " Ваша модель останется главной." : ""))) return;
   try { const d = await devClaim(m[1]); showBot(devClaimText(d)); say("Готово!"); }
   catch (e) { showBot("Не подключилось: " + netErr(e.message || e), "err"); }
 }
 
-/* задача названному компьютеру («Лира, на рабочем компьютере подготовь презентацию», письмо 28.10): свои компьютеры —
+/* задача названному компьютеру («Катя, на рабочем компьютере подготовь презентацию», письмо 28.10): свои компьютеры —
    из последнего обмена (на связи — синхронизировался за 3 минуты); не на связи — спросить: подождать или в облаке */
 function devComputers() {
   return (DEVS || syncStatus.all || []).filter(d => d.app === "pc").map(d => ({ id: d.id, name: d.name || "Компьютер", on: Date.now() / 1000 - (d.seen || 0) < DEV_ONLINE, seen: d.seen || 0, cloud: !!d.cloud }));
@@ -343,9 +343,9 @@ function devTaskOn(a) {
   const title = a.title || String(a.goal || "").slice(0, 60), goal = a.goal || a.title || "";
   if (!c.on && a.if_off !== "wait" && a.if_off !== "cloud") {
     const h = c.seen ? Math.round((Date.now() / 1000 - c.seen) / 3600) : 0;
-    return `Компьютер «${c.name}» сейчас не на связи${h ? ` (был ${h} ч назад)` : ""}. Спроси коротко: сделать, когда он включится, или сейчас в облаке Dewiar? Потом снова start_task с тем же on и if_off: wait или cloud.`;
+    return `Компьютер «${c.name}» сейчас не на связи${h ? ` (был ${h} ч назад)` : ""}. Спроси коротко: сделать, когда он включится, или сейчас в облаке YaPro Katya_3 Осмысление? Потом снова start_task с тем же on и if_off: wait или cloud.`;
   }
-  if (!c.on && a.if_off === "cloud") { taskToPc(title, goal); return `Задача «${title}» ушла в облако Dewiar — «${c.name}» не на связи. Ход и итог — в «Мой день» → «Сделанное». Скажи коротко, что взялась.`; }
+  if (!c.on && a.if_off === "cloud") { taskToPc(title, goal); return `Задача «${title}» ушла в облако YaPro Katya_3 Осмысление — «${c.name}» не на связи. Ход и итог — в «Мой день» → «Сделанное». Скажи коротко, что взялась.`; }
   taskToPc(title, goal, c.id);
   const ch = syncChan();
   if (ch && ch.home && c.cloud)       // телефон только по Wi-Fi, а «Рабочий» — за облаком: задание передаст компьютер дома, итог сюда не вернётся
@@ -372,13 +372,13 @@ async function devOwnSend(body) {
 }
 /* «Взять мозги» не нашло, у кого спросить (№843, 17.11: «пишет, что других устройств нет, хотя компьютер подключён»).
    Синхронизация и передача мозгов — разные каналы: второй открывается, когда то устройство само представится серверу
-   (Dewiar на нём запущен; раз в час и при запуске). Видно его в «Все устройства» — так и сказать, по имени. */
+   (YaPro Katya_3 Осмысление на нём запущен; раз в час и при запуске). Видно его в «Все устройства» — так и сказать, по имени. */
 function devBrainsMiss(pcHint) {
   const others = (DEVS || syncStatus.all || []).filter(d => !d.me && d.app !== "cloud");
   if (!others.length) return pcHint ? "Других ваших устройств пока не видно — на компьютере: студия → «Устройства» → «Подключить ещё устройство», здесь — «Устройства» → «Ввести код»."
     : "Других ваших устройств пока не видно — подключите их кодом выше.";
   const d = others[0], name = d.name || DEV_APP[d.app] || "компьютер";
-  return `«${name}» связан с этим телефоном, но ещё не открыл канал для передачи мозгов. Запустите на нём Dewiar` +
+  return `«${name}» связан с этим телефоном, но ещё не открыл канал для передачи мозгов. Запустите на нём YaPro Katya_3 Осмысление` +
     (d.ver ? ` (у него ${d.ver} — лучше обновить)` : "") + " и через минуту нажмите «Взять мозги» снова.";
 }
 function devBrainsShare() {

@@ -3,8 +3,8 @@ import asyncio, base64, io, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
 from PIL import Image
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "core"))
 from llm import tool_turn_messages
@@ -13,8 +13,8 @@ tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({"stt": {"engine": "vosk"}, "tts": {"engine": "espeak"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1"}}}}))
 xv = subprocess.Popen(["Xvfb", ":83", "-screen", "0", "1920x1080x24"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DISPLAY=":83", DEWIAR_NO_PORTAL="1", DEWIAR_FAKE_CAMERA="1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           DISPLAY=":83", KATYA3_NO_PORTAL="1", KATYA3_FAKE_CAMERA="1")
 env.pop("WAYLAND_DISPLAY", None)
 sil = tmp / "s.wav"; subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "60", "-sample_fmt", "s16", str(sil)])
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])

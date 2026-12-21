@@ -19,84 +19,84 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson six — “Mailing”.",
    "tts": "Hi! This is AI Academy, lesson six — Mailing."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "A hundred clients — a hundred emails by hand? Or one for everyone — and everyone sees the others' addresses.",
    "tts": "A hundred clients — a hundred emails by hand? Or one for everyone — and everyone sees the others' addresses."
   },
   {
    "id": "s3a",
    "scene": "split",
-   "who": "lira",
+   "who": "katya",
    "sub": "Say: “Send to all clients: from Monday we're open until eight.”",
    "tts": "Say: Send to all clients: from Monday we're open until eight."
   },
   {
    "id": "s3b",
    "scene": "split",
-   "who": "lira",
+   "who": "katya",
    "sub": "Everyone gets their own email — with their own name. Nobody sees anyone else's address.",
    "tts": "Everyone gets their own email — with their own name. Nobody sees anyone else's address."
   },
   {
    "id": "s4a",
    "scene": "who",
-   "who": "lira",
+   "who": "katya",
    "sub": "To whom — clients, only those with a tag, employees or your own list.",
    "tts": "To whom — clients, only those with a tag, employees or your own list."
   },
   {
    "id": "s5a",
    "scene": "send",
-   "who": "lira",
+   "who": "katya",
    "sub": "Emails go out one by one. Mail services allow about three hundred a day — the rest go out tomorrow on their own.",
    "tts": "Emails go out one by one. Mail services allow about three hundred a day — the rest go out tomorrow on their own."
   },
   {
    "id": "s6a",
    "scene": "ads",
-   "who": "lira",
+   "who": "katya",
    "sub": "Ads — only to those who agreed. Replied “Unsubscribe” — I don't write again.",
    "tts": "Ads — only to those who agreed. Replied Unsubscribe — I don't write again."
   },
   {
    "id": "s7a",
    "scene": "done",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "How many went out?",
    "tts": "How many went out?"
   },
   {
    "id": "s7b",
    "scene": "done",
-   "who": "lira",
+   "who": "katya",
    "sub": "A hundred out of a hundred. I'll send the summary myself.",
    "tts": "A hundred out of a hundred. I'll send the summary myself."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All of this is in the studio: “Work” → “Mailing”.",
    "tts": "All of this is in the studio: Work, Mailing."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

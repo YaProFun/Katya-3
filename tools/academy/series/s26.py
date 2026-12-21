@@ -1,17 +1,17 @@
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS
-TITLE = "Урок 26 · Нода Лиры"
-IDEA = "Главная вещь урока — свой компьютер становится частью Лиры одной кнопкой: проверка, «Стать нодой» — и он отвечает людям, пока простаивает, а за принятые ответы приходят талеры; личное не уходит, выключить — сразу."
-H1 = "Нода Лиры"
-TAG = "Ваш компьютер помогает Лире — и зарабатывает талеры"
+TITLE = "Урок 26 · Нода Кати"
+IDEA = "Главная вещь урока — свой компьютер становится частью Кати одной кнопкой: проверка, «Стать нодой» — и он отвечает людям, пока простаивает, а за принятые ответы приходят талеры; личное не уходит, выключить — сразу."
+H1 = "Нода Кати"
+TAG = "Ваш компьютер помогает Кате — и зарабатывает талеры"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="3.6" r="1.4"/><circle cx="19.6" cy="16.4" r="1.4"/>'
         '<circle cx="4.4" cy="16.4" r="1.4"/><path d="M12 8.8V5M14.8 13.6l3.6 2.1M9.2 13.6l-3.6 2.1"/></svg>')
 SCENES = ["title", "problem", "check", "when", "earn", "safe", "net", "how", "end"]
-# живая сцена и итог — Патрик и Лира на виду
-POS = {"problem": "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }",
-       "net": "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"}
+# живая сцена и итог — Катерина и Катя на виду
+POS = {"problem": "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }",
+       "net": "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"}
 CSS = KIT_CSS + KIT2_CSS + """
 #film { --lamp: #E39B1B; --lamp-hi: #F6C564; --lamp-ink: #A86400; --line: rgba(36,50,74,.2); }
 #plane svg { stroke: var(--lamp); }
@@ -96,9 +96,9 @@ ORBIT = """<svg class="orbit" viewBox="0 0 220 220">
   <circle class="core" cx="110" cy="110" r="18"/>
 </svg>"""
 
-NAV = [("g", "Главное"), ("🏠", "Главная", ""), ("✳️", "Нода Лиры", "node"),
+NAV = [("g", "Главное"), ("🏠", "Главная", ""), ("✳️", "Нода Кати", "node"),
        ("g", "Для себя"), ("💬", "Чат", ""), ("📅", "Календарь", ""), ("⏰", "Дела и напоминания", ""), ("📝", "Заметки", ""), ("💸", "Платежи", ""),
-       ("g", "Лира делает сама"), ("🧩", "Задачи", ""), ("👁", "Дозор", ""), ("🎙", "Подкасты", ""),
+       ("g", "Катя делает сама"), ("🧩", "Задачи", ""), ("👁", "Дозор", ""), ("🎙", "Подкасты", ""),
        ("g", "Семья и близкие"), ("❤️", "Близкие", ""), ("👪", "Семья", "")]
 
 
@@ -107,7 +107,7 @@ def nav():
                    f'<span{" class=on" if x[2] else ""}><i>{x[0]}</i>{x[1]}{"<u id=ndot></u>" if x[2] else ""}</span>' for x in NAV)
 
 
-CHECK = [("Аккаунт dewiar.pro", "вход выполнен"), ("Правила сети", "подписаны ключом Dewiar"),
+CHECK = [("Аккаунт katya3.local", "вход выполнен"), ("Правила сети", "подписаны ключом YaPro Katya_3 Осмысление"),
          ("Своя модель", "Ollama: qwen3:8b"), ("Видеокарта", "RTX 4060, 8 ГБ"), ("Питание", "от сети"),
          ("Скорость", "ответ за 2,4 с — быстро")]
 
@@ -136,8 +136,8 @@ def network(seed=26):
     svg += [f'<circle class="me" id="me" cx="{pts[me][0]:.0f}" cy="{pts[me][1]:.0f}" r="18"/>',
             f'<circle class="cg" id="cg" cx="{cx}" cy="{cy}" r="80"/><circle id="cc" cx="{cx}" cy="{cy}" r="38" fill="url(#lampg)"/>',
             '<defs><radialGradient id="lampg"><stop offset="0" stop-color="#FFE3A6"/><stop offset="1" stop-color="#E39B1B"/></radialGradient></defs></svg>']
-    lab = (f'<img class="av" src="../../../../data/avatars/lira.webp" alt="" style="left:{cx - 44}px;top:{cy - 44}px">'
-           f'<div class="lb c" style="left:{cx - 62}px;top:{cy + 70}px">Лира</div>'
+    lab = (f'<img class="av" src="../../../../data/avatars/katya.webp" alt="" style="left:{cx - 44}px;top:{cy - 44}px">'
+           f'<div class="lb c" style="left:{cx - 62}px;top:{cy + 70}px">Катя</div>'
            f'<div class="lb" id="mel" style="left:{pts[me][0] + 30:.0f}px;top:{pts[me][1] - 22:.0f}px">💻 Ваш компьютер</div>')
     return "".join(svg) + lab
 
@@ -145,7 +145,7 @@ def network(seed=26):
 HTML = """
   <div class="layer" id="L-left">
     <div class="st" id="stu"><nav>""" + nav() + """</nav>
-      <div class="pg"><h3>Нода Лиры</h3><small>Пока компьютер вам не нужен, он помогает Лире отвечать другим людям</small>
+      <div class="pg"><h3>Нода Кати</h3><small>Пока компьютер вам не нужен, он помогает Кате отвечать другим людям</small>
         <div class="hero blk" id="hero">""" + ORBIT + """
           <div><b class="state" id="nst">Пока не нода</b><p class="why" id="nwhy">Проверьте компьютер — и одной кнопкой станьте нодой.</p>
             <div class="earn" id="earn"><b id="tal">0</b><span id="tall">талеров сегодня</span><em id="cnt"></em></div>
@@ -159,10 +159,10 @@ HTML = """
           <div class="pc blk" id="how"><div class="dh"><b>Как работать</b></div>
             <div class="fld"><span>Когда</span><div class="sg" id="when"><i data-v="idle">Когда простаивает</i><i data-v="night">Ночью</i><i data-v="always">Всегда</i></div><em id="whent"></em></div>
             <div class="fld"><span>Сколько отдавать</span><div class="sg" id="share"><i data-v="low">Немного</i><i data-v="half">Побольше</i><i data-v="all">Сколько попросят</i></div><em id="sharet"></em></div>
-            <p class="ph">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, пока вы говорите с Лирой.</p></div>
+            <p class="ph">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, пока вы говорите с Катей.</p></div>
         </div>
       </div></div>
-    <div class="toast" id="bal"><i>🪙</i><div><small>ИИ-БАЛАНС · <b>РАЗ В СУТКИ</b></small><b>Модели Dewiar, голоса, задачи в облаке</b><small>тратятся внутри Dewiar, в деньги не выводятся</small></div></div>
+    <div class="toast" id="bal"><i>🪙</i><div><small>ИИ-БАЛАНС · <b>РАЗ В СУТКИ</b></small><b>Модели YaPro Katya_3 Осмысление, голоса, задачи в облаке</b><small>тратятся внутри YaPro Katya_3 Осмысление, в деньги не выводятся</small></div></div>
     <div class="card" id="gone"><small>НОДЕ УХОДИТ — ТОЛЬКО ОБЩИЙ ВОПРОС</small>
       <div class="q">💬 «Почему небо голубое?»<br><em>без имени, истории и адреса</em></div>
       <div class="wall"><small>НЕ УХОДИТ НИКОГДА</small><div class="chips"><span>🔒 Память</span><span>🔒 Заметки</span><span>🔒 Письма</span><span>🔒 Деньги</span><span>🔒 Здоровье</span><span>🔒 Детский режим</span><span>🔒 Имя и адрес</span></div></div></div>
@@ -172,7 +172,7 @@ HTML = """
       <div class="row" id="p1"><i>🎮</i>Игра на весь экран<em class="warn">пауза</em></div>
       <div class="row" id="p2"><i>🔋</i>От батареи<em class="warn">пауза</em></div></div>
     <div id="net">""" + network() + """</div>
-    <div class="card" id="studio"><h3>Нода Лиры</h3><small>Студия → «Нода Лиры» — сразу под «Главной»</small>
+    <div class="card" id="studio"><h3>Нода Кати</h3><small>Студия → «Нода Кати» — сразу под «Главной»</small>
       <div class="row"><i>🔍</i>Проверить компьютер<em>видеокарта от 8 ГБ, своя модель</em></div>
       <div class="row"><i>✳️</i>Стать нодой<em>одна кнопка</em></div>
       <div class="row"><i>🌙</i>Как работать<em>простаивает или ночью</em></div>
@@ -213,7 +213,7 @@ JS = CURSOR_JS + """
   const go = $("#go"); tap(go, tJoin);
   go.textContent = joined ? "Выключить" : "Стать нодой";
   go.className = "btn " + (joined ? "" : checked ? "pri" : "off");
-  $("#goh").textContent = joined ? "сразу — вопросы ответят серверы Dewiar" : checked ? "ничего не начнётся без этой кнопки" : "сначала — «Проверить компьютер»";
+  $("#goh").textContent = joined ? "сразу — вопросы ответят серверы YaPro Katya_3 Осмысление" : checked ? "ничего не начнётся без этой кнопки" : "сначала — «Проверить компьютер»";
   $("#hero").classList.toggle("work", work);
   $("#nst").textContent = joined ? "Работает" : "Пока не нода";
   $("#nwhy").textContent = joined ? "На связи — ваша модель отвечает на общие вопросы людей." : checked ? "Компьютер подходит — выберите, когда работать, и нажмите «Стать нодой»." : "Проверьте компьютер — и одной кнопкой станьте нодой.";
@@ -252,10 +252,10 @@ JS = CURSOR_JS + """
   const on2 = T < tOff; tap($("#off"), tOff);
   $("#mini").classList.toggle("work", on2); $("#mst").textContent = on2 ? "Работает" : "Выключена";
   $("#off").textContent = on2 ? "Выключить" : "Включить"; $("#off").className = "btn" + (on2 ? "" : " pri");
-  $("#offc").textContent = on2 ? "" : "сразу — вопросы ответят серверы Dewiar";
+  $("#offc").textContent = on2 ? "" : "сразу — вопросы ответят серверы YaPro Katya_3 Осмысление";
   orbit($("#morb"), on2 ? 1 : clamp(1 - (T - tOff) / 0.4));
   vis($("#p1"), out((T - at("s6a") - LN.s6a.dur * 0.62) / 0.4), 12); vis($("#p2"), out((T - at("s6a") - LN.s6a.dur * 0.76) / 0.4), 12);
-  // одна Лира: сеть загорается от центра волной
+  // одна Катя: сеть загорается от центра волной
   const n0 = s("net").start; scene($("#net"), T, n0 + 0.2, s("how").start, 0);
   const wave = (T - n0 - 0.8) / 3.2;
   $("#net").querySelectorAll(".nd").forEach(c => { const k = clamp((wave - +c.dataset.d) / 0.15);

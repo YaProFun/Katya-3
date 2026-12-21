@@ -18,70 +18,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson twenty-two — “Plugin page”.",
-   "tts": "This is Lira's Academy, lesson twenty-two — Plugin page."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson twenty-two — “Plugin page”.",
+   "tts": "This is Katya's Academy, lesson twenty-two — Plugin page."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Forty résumés for an accountant job. When am I supposed to read them all?",
    "tts": "Forty résumés for an accountant job. When am I supposed to read them all?"
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Drop them on the “Recruiter” page. I've sorted and compared them: Irina Kovaleva fits best.",
    "tts": "Drop them on the Recruiter page. I've sorted and compared them: Irina Kovaleva fits best."
   },
   {
    "id": "s3a",
    "scene": "open",
-   "who": "lira",
+   "who": "katya",
    "sub": "Install a plugin — and its page appears in the menu on the left, in the “Plugins” group.",
    "tts": "Install a plugin — and its page appears in the menu on the left, in the Plugins group."
   },
   {
    "id": "s4a",
    "scene": "act",
-   "who": "lira",
+   "who": "katya",
    "sub": "Every action is a button: fill in a field, tap — and the result comes as a table, no chatting needed.",
    "tts": "Every action is a button: fill in a field, tap — and the result comes as a table, no chatting needed."
   },
   {
    "id": "s5a",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "Or in words: “Compare Kovaleva and Petrov” — I'll answer point by point.",
    "tts": "Or in words: Compare Kovaleva and Petrov — I'll answer point by point."
   },
   {
    "id": "s6a",
    "scene": "settings",
-   "who": "lira",
+   "who": "katya",
    "sub": "In “Settings” — the résumé folder. On weekdays at ten I'll sort the new ones myself.",
    "tts": "In Settings — the résumé folder. On weekdays at ten I'll sort the new ones myself."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "Every plugin has its own page: “Tenders” has a feed, “Artist” has drawings.",
    "tts": "Every plugin has its own page: Tenders has a feed, Artist has drawings."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

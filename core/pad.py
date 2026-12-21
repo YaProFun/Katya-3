@@ -18,7 +18,7 @@ import re
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.pad")
+log = logging.getLogger("katya3.pad")
 FOLDER = "Заметки/Блокнот"
 ATT = "Вложения"
 PAD_MAX = 300_000                      # как заметка в синхронизации (sync.NOTE_MAX)
@@ -208,7 +208,7 @@ class Pad:
         return self.tabs()
 
     def delete(self, name):
-        """В корзину (как всё удаление в Dewiar); последняя вкладка не удаляется — очищается."""
+        """В корзину (как всё удаление в YaPro Katya_3 Осмысление); последняя вкладка не удаляется — очищается."""
         p = self._path(name)
         if not p.is_file():
             return self.tabs()
@@ -258,20 +258,20 @@ class Pad:
         return {"line": f"![{out.stem}]({link})" if img else f"📎 [{out.name}]({link})", "path": rel, "image": img, "size": len(data)}
 
     def attach_cloud(self, name, file):
-        """«Из «Облака Лиры»» (1.1.93, владелец 16.12: «вставить не только с компьютера, но и из уже загруженного в Облако»):
+        """«Из «Облака Кати»» (1.1.93, владелец 16.12: «вставить не только с компьютера, но и из уже загруженного в Облако»):
         файл верхнего уровня «Моих файлов» — копией во «Вложения» вкладки (едет с заметкой на телефон), как attach."""
         import base64
         kn = getattr(self, "knowledge", None)
         if kn is None:
-            raise PadError("«Облако Лиры» недоступно")
+            raise PadError("«Облако Кати» недоступно")
         n = Path(str(file or "")).name
         p = Path(kn.root) / n
         if not n or n != str(file or "") or not p.is_file() or p.is_symlink():
-            raise PadError("такого файла в «Облаке Лиры» здесь нет — он ещё едет с другого устройства")
+            raise PadError("такого файла в «Облаке Кати» здесь нет — он ещё едет с другого устройства")
         size = p.stat().st_size
         img = p.suffix.lower() in IMG_EXT
         if size > (IMG_MAX if img else FILE_MAX):
-            raise PadError(f"«{n}» больше {(IMG_MAX if img else FILE_MAX) // 1048576} МБ — во вкладку такой не положить, он и так в «Облаке Лиры»")
+            raise PadError(f"«{n}» больше {(IMG_MAX if img else FILE_MAX) // 1048576} МБ — во вкладку такой не положить, он и так в «Облаке Кати»")
         return self.attach(name, n, base64.b64encode(p.read_bytes()).decode())
 
     def attach_path(self, name, path):
@@ -288,7 +288,7 @@ class Pad:
         return self.attach(name, p.name, base64.b64encode(p.read_bytes()).decode())
 
     def cloud_list(self):
-        """Файлы «Облака Лиры», что уже здесь (верхний уровень «Моих файлов»): [{name, size, kind}] — новые сверху."""
+        """Файлы «Облака Кати», что уже здесь (верхний уровень «Моих файлов»): [{name, size, kind}] — новые сверху."""
         import drive as DV
         kn = getattr(self, "knowledge", None)
         if kn is None:

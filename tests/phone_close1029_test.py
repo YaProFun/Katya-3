@@ -6,8 +6,8 @@
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 
@@ -19,7 +19,7 @@ def ok(c, m):
 
 w = Path(tempfile.mkdtemp()) / "www"
 subprocess.run(["bash", str(ROOT / "android/tools/www_assemble.sh"), str(w)], check=True, capture_output=True)
-D = {"code": "K7QX2M", "link": "https://dewiar.pro/r/K7QX2M", "bonus": 3, "bonus_new": 1, "days": 3, "earned": 6, "opened": 5, "can_use": True,
+D = {"code": "K7QX2M", "link": "https://katya3.local/r/K7QX2M", "bonus": 3, "bonus_new": 1, "days": 3, "earned": 6, "opened": 5, "can_use": True,
      "by": {"rid": "r0", "name": "Сергей", "paid": 1},
      "invited": [{"rid": "r1", "name": "Анна", "paid": 1, "days": 3, "need": 3}, {"rid": "r2", "name": "Олег", "why": "topup"}]}
 PEOPLE = [{"pid": "pA", "name": "Анна", "devs": ["d1"], "face": 2}, {"pid": "pL", "name": "Людмила Исаева", "devs": [], "face": 1}, {"pid": "pK", "name": "Костя", "devs": []}]

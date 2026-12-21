@@ -5,7 +5,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -18,7 +18,7 @@ def ok(c, m):
 
 import engine_answer as EA  # noqa: E402
 notes = []
-S = types.SimpleNamespace(get=lambda *k: "lira")
+S = types.SimpleNamespace(get=lambda *k: "katya")
 e = types.SimpleNamespace(note=lambda t: notes.append(t), CODER_RX=EA.AnswerMixin.CODER_RX, s=S)
 f = lambda prof: EA.AnswerMixin._coder_brain(e, prof)
 ok(f({"model": "qwen2.5-coder:7b"}) and "для программирования" in notes[-1] and "qwen2.5:7b" in notes[-1], f"qwen2.5-coder — подсказка: {notes[-1][:90] if notes else ''}")

@@ -8,7 +8,7 @@
 экран — на мониторе блокнота, «Дальше» спрятана."""
 import json, os, re, subprocess, sys, urllib.parse as up
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -68,7 +68,7 @@ ok(SM.fine(np.zeros(10, dtype=np.float32), np)[0] == [0.0] * 40, "мало зв�
 src = (ROOT / "core/sysmusic.py").read_text(encoding="utf-8")
 ok('"fine": list(self.fine)' in src and "n < 800" in src, "звук компьютера: 40 полос, 20 раз в секунду")
 rs = (ROOT / "core/radio.py").read_text(encoding="utf-8")
-ok('"fine": list(self.fine)' in rs and "_fine(chunk, np, self._fref)" in rs, "свой плеер Лиры — тоже 40 полос")
+ok('"fine": list(self.fine)' in rs and "_fine(chunk, np, self._fref)" in rs, "свой плеер Кати — тоже 40 полос")
 
 # ---------- сцена: набор образов, «Сама», погода ----------
 sj = (ROOT / "ui/assets/scene.js").read_text(encoding="utf-8")

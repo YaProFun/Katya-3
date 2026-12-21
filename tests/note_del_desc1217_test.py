@@ -6,7 +6,7 @@
 «удали все заметки», «последнюю», «удали из списка покупок…», «запиши в заметку: удалить…»."""
 import json, os, shutil, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import acts_quick  # noqa: E402
 import capture  # noqa: E402
@@ -24,7 +24,7 @@ TITLES = ["Поездка в Гродно, двадцатого января, г
           "Рецепт борща", "Список покупок", "Идеи для подарка маме", "Купить молоко и хлеб"]
 CASES = [("У меня там где-то была поездка в Гродно или про Гродно что-то, заметка. Удали её.", 0),
          ("удали заметку про Гродно", 0), ("Где-то была заметка про Гродно, удали её", 0), ("Заметку про сериалы удали", 1),
-         ("сотри заметку о поездке в Гродно", 0), ("Лира, удали, пожалуйста, заметку с кодом домофона", 2),
+         ("сотри заметку о поездке в Гродно", 0), ("Катя, удали, пожалуйста, заметку с кодом домофона", 2),
          ("слушай, а убери заметку с рецептом борща", 3), ("Удалите заметку «Сериалы на зиму»", 1),
          ("там была заметка, что-то про домофон, удали её", 2), ("удали заметку про Минск", None),
          # ревью 1.1.98: по половине слов удалялась чужая — теперь нужны все названные слова
@@ -87,7 +87,7 @@ ok(e._note_del_cmd(CASES[0][0]) and e.workspace.gone == [f"Заметки/{TITLE
 e = E()
 ok(not e._note_del_cmd("удали заметку про Минск") and not e.workspace.gone, "нет такой — решает модель, ничего не тронуто")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("window.DewiarNotes.parseDel(t)" in app and "noteDelete(n.id, false, true)" in app and "if (ask || undo) undoBar(" in app,
+ok("window.Katya3Notes.parseDel(t)" in app and "noteDelete(n.id, false, true)" in app and "if (ask || undo) undoBar(" in app,
    "телефон: тот же слой, удаление с «Вернуть»")
 print("—" * 40)
 print("Провалов:", len(fails))

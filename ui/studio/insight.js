@@ -1,4 +1,4 @@
-/* Студия → «Работа» → «Радар» (docs/RADAR.md): Лира-аналитик ниши. Разметка — settings.html #p-insight, вид — insight.css,
+/* Студия → «Работа» → «Радар» (docs/RADAR.md): Катя-аналитик ниши. Разметка — settings.html #p-insight, вид — insight.css,
    ядро — core/insight.py и engine_insight.py (команды insight_*). Все строки — словари (insight.*), русский и английский.
    Вкладки: «Пульс» (поле сигналов, бриф дня, тренды), «Лента», «Тренды», «Источники», «Разум», «Галактика», «Управление». */
 (function () {
@@ -106,7 +106,7 @@
     drawField(d.field || []);
   }
 
-  /* «Спросите Лиру о теме» — прямо в «Пульсе» (владелец 12.11: строка «Спросите аналитика…» внизу была непонятной и
+  /* «Спросите Катю о теме» — прямо в «Пульсе» (владелец 12.11: строка «Спросите аналитика…» внизу была непонятной и
      неудобной): поле с кнопкой, три готовых вопроса из данных, ответ здесь же — по разобранному, со ссылками [n]. */
   const IC_SEND = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   function askCard(tr) {
@@ -530,9 +530,9 @@
   }
 
   /* ---------- «читалка» материала (владелец 12.11: «статья интересная, а не сразу удаётся её найти — сразу бы прочитать»)
-     Боковая панель: источник и время, сигнал, суть от Лиры и почему важно, текст статьи целиком (ядро читает страницу
-     сейчас: insight_read), «Открыть оригинал», «Спросить Лиру», ☆. Открывается с материала в «Ленте», «Пульсе», точки
-     поля сигналов, ссылки в ответе Лиры, карточки «Главной» и весточки виджета (studioGo("insight:<id>")). */
+     Боковая панель: источник и время, сигнал, суть от Кати и почему важно, текст статьи целиком (ядро читает страницу
+     сейчас: insight_read), «Открыть оригинал», «Спросить Катю», ☆. Открывается с материала в «Ленте», «Пульсе», точки
+     поля сигналов, ссылки в ответе Кати, карточки «Главной» и весточки виджета (studioGo("insight:<id>")). */
   let RR = null;
   function rrBox() {
     let d = q("#rd-reader");
@@ -556,7 +556,7 @@
       : `<p class="rr-part">${esc(T("read.notext"))}</p>`;
     return `<button class="btn icon hx" id="rr-x" title="${esc(T("read.close"))}" aria-label="${esc(T("read.close"))}">✕</button>
       <div class="rr-meta">${meta}${sig}</div><h2 id="rr-h">${esc(x.title)}</h2>
-      ${x.summary ? `<div class="rr-lira"><h4>${esc(T("read.lira"))}</h4><p>${esc(x.summary)}</p>${x.why ? `<h4>${esc(T("read.why"))}</h4><p>${esc(x.why)}</p>` : ""}
+      ${x.summary ? `<div class="rr-katya"><h4>${esc(T("read.katya"))}</h4><p>${esc(x.summary)}</p>${x.why ? `<h4>${esc(T("read.why"))}</h4><p>${esc(x.why)}</p>` : ""}
         ${(x.tags || []).length ? `<div class="rr-tags">${x.tags.map(t => `<span class="rd-tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}</div>` : ""}
       <div class="rr-acts">${x.url ? `<button class="btn primary rd-btn" id="rr-open">${esc(T("read.open"))}</button>` : ""}
         <button class="btn rd-btn" id="rr-ask">${esc(T("read.ask"))}</button>

@@ -1,4 +1,4 @@
-"""Детский режим (27.10, решение владельца по макету «Dewiar — новые режимы»): профиль ребёнка на этом компьютере.
+"""Детский режим (27.10, решение владельца по макету «YaPro Katya_3 Осмысление — новые режимы»): профиль ребёнка на этом компьютере.
 
   • Свой персонаж-друг (по умолчанию — Совёнок Уго из галереи, personas.GALLERY["ugo"]), говорит проще и теплее.
   • Только безопасное: модель получает короткий список умений (KIDS_TOOLS) и правила для разговора с ребёнком
@@ -24,7 +24,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-log = logging.getLogger("dewiar.kids")
+log = logging.getLogger("katya3.kids")
 
 # что можно (студия — чипсы), ключ → название; от этого зависит, что модель предлагает сама
 ALLOW = {"tales": "Сказки и истории", "games": "Загадки и игры", "homework": "Помощь с уроками",
@@ -130,7 +130,7 @@ class Kids:
             if not self.has_pin():
                 raise ValueError("сначала задайте PIN родителя")
             if not self.on():
-                self.s.update({"kids": {"on": True, "prev_persona": self.s.get("persona") or "lira"}})
+                self.s.update({"kids": {"on": True, "prev_persona": self.s.get("persona") or "katya"}})
             self.lock()
         else:
             if self.on() and not (self.unlocked() or self.check_pin(pin)):

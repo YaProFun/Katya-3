@@ -68,23 +68,23 @@
    "why": "чтение своего файла по записи"
   },
   {
-   "say": "[Вызов инструмента: search_documents, query=LIRA_02_OPERATING_SYSTEM]",
+   "say": "[Вызов инструмента: search_documents, query=KATYA_02_OPERATING_SYSTEM]",
    "ext": false,
    "want": {
     "name": "search_documents",
     "args": {
-     "query": "LIRA_02_OPERATING_SYSTEM"
+     "query": "KATYA_02_OPERATING_SYSTEM"
     }
    },
    "why": "№603: метка с двоеточием"
   },
   {
-   "say": "[Вызов инструмента: search_documents, query=LIRA_02_OPERATING_SYSTEM]",
+   "say": "[Вызов инструмента: search_documents, query=KATYA_02_OPERATING_SYSTEM]",
    "ext": true,
    "want": {
     "name": "search_documents",
     "args": {
-     "query": "LIRA_02_OPERATING_SYSTEM"
+     "query": "KATYA_02_OPERATING_SYSTEM"
     }
    },
    "why": "поиск по своим документам — и после письма"

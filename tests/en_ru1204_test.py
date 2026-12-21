@@ -5,7 +5,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,7 +26,7 @@ import speechnorm as S  # noqa: E402
 S.CMUDICT, S._CMU = str(cmu), None
 
 cases = {"meeting": "м+итинг", "deadline": "д+эдлайн", "feedback": "ф+идбэк", "computer": "кэмпь+ютэр", "button": "б+атн",
-         "top": "топ", "team": "т+им", "know": "н+оу", "Google": "гугл", "YouTube": "ютуб", "API": "эй-пи-ай", "Dewiar": "Дэви+ар"}
+         "top": "топ", "team": "т+им", "know": "н+оу", "Google": "гугл", "YouTube": "ютуб", "API": "эй-пи-ай", "YaPro Katya_3 Осмысление": "Дэви+ар"}
 for w, want in cases.items():
     got = S.en_ru(w)
     ok(got == want, f"{w} → {got} (ждали {want})")

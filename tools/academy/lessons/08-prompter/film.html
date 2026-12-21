@@ -4,7 +4,7 @@
 <style>
 /* Урок 8 · Суфлёр на переговорах. Светлый неоморфизм серии. Главная вещь урока — окно созвона и узкая панель суфлёра справа: клиент спрашивает — подсказка пишется потоком, янтарная полоса растёт. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +32,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 #plane svg { stroke: #e0a020; }
 #mess { position: absolute; left: 620px; top: 260px; width: 700px; padding: 34px 40px; border-radius: 34px; background: var(--bg); box-shadow: var(--raise); }
 #mess small { font-size: 20px; color: var(--mut); font-weight: 800; } #mess b { display: block; font: 600 44px/1.3 Unbounded, sans-serif; margin-top: 12px; }
-#mess .dots { display: flex; gap: 10px; margin-top: 22px; } #mess .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--patrik); }
+#mess .dots { display: flex; gap: 10px; margin-top: 22px; } #mess .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--katerina); }
 #prep { position: absolute; left: 620px; top: 190px; width: 720px; padding: 30px 34px; border-radius: 32px; background: var(--bg); box-shadow: var(--raise); }
 #prep small { font-size: 18px; color: var(--mut); font-weight: 800; } #prep p { font-size: 28px; font-weight: 700; margin: 8px 0 20px; }
 #prep .chips { display: flex; gap: 12px; } #prep .chips span { padding: 14px 20px; border-radius: 18px; box-shadow: var(--raise-s); font-size: 21px; font-weight: 800; }
@@ -82,7 +82,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 8 · Суфлёр на переговорах</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 8 · Суфлёр на переговорах</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
     <div id="t-title"><h1>Суфлёр</h1><p>Подсказки на переговорах — видите только вы</p></div></div>
 
@@ -90,7 +90,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
     <div id="mess"><small>СОЗВОН С КЛИЕНТОМ · 14:00</small><b>«А скидку дадите?»</b><div class="dots"><i></i><i></i><i></i></div></div>
     <div id="prep"><small>ЦЕЛЬ ВСТРЕЧИ</small><p>Подписать договор на год</p><div class="chips"><span>📄 Прайс.pdf</span><span>📝 Договор.docx</span><span>📊 План.odt</span></div></div>
     <div id="cheat"><div><em>«Скидка?»</em>5% при оплате за год</div><div><em>«Сроки поставки?»</em>10 рабочих дней</div><div><em>«Гарантия?»</em>24 месяца, замена за 3 дня</div></div>
-    <div id="sum"><h4>Итог встречи</h4><div><em>Договорились</em>договор на год, скидка 5%</div><div><em>Патрик</em>счёт до пятницы</div><div><em>Клиент</em>подпись до 15-го</div></div>
+    <div id="sum"><h4>Итог встречи</h4><div><em>Договорились</em>договор на год, скидка 5%</div><div><em>Катерина</em>счёт до пятницы</div><div><em>Клиент</em>подпись до 15-го</div></div>
     <div id="studio"><h3>Суфлёр</h3><label>Цель</label><div class="box">Подписать договор на год</div><label>Материалы</label><div class="row"><span>Прайс.pdf</span><span>Договор.docx</span><span>+ Файл</span></div><span class="go">Начать встречу</span></div>
     <div id="say">или голосом: «Включи суфлёр»</div>
   </div>
@@ -103,10 +103,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
       <div class="hid" id="phid">👁 Собеседник это окно не видит</div></div>
   </div>
 
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Ваши документы»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Ваши документы»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -122,15 +122,15 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 470, 280, 0], patrik: [330, 470, 300, 1] },
-  before: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  listen: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  hint: { lira: [300, 330, 220, 1], patrik: [300, 730, 200, 1] },
-  hidden: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  after: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  how: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end: { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 470, 280, 0], katerina: [330, 470, 300, 1] },
+  before: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  listen: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  hint: { katya: [300, 330, 220, 1], katerina: [300, 730, 200, 1] },
+  hidden: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  after: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  how: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end: { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -139,8 +139,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -184,7 +184,7 @@ window.render = function (T, f) {
   scene($("#say"), T, at("s8a") + 2.2, s("end").start, 16);
 
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -196,7 +196,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

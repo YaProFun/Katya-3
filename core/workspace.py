@@ -1,4 +1,4 @@
-"""Рабочая папка ассистента (~/Dewiar, в Windows — «Документы\\Dewiar»): всё, что он делает, лежит обычными файлами.
+"""Рабочая папка ассистента (~/YaPro Katya_3 Осмысление, в Windows — «Документы\\YaPro Katya_3 Осмысление»): всё, что он делает, лежит обычными файлами.
 
     Заметки/        — заметки и списки в Markdown (синхронизируются с телефоном — sync.py, и с Obsidian — obsidian.py)
     Знания/, Навыки/ — документы для поиска (knowledge.py) и навыки; Задачи/ — папки задач (tasks.py)
@@ -17,22 +17,22 @@ import subprocess
 import sys
 from pathlib import Path
 
-log = logging.getLogger("dewiar.workspace")
+log = logging.getLogger("katya3.workspace")
 
-if os.name == "nt":          # Windows: «Документы\Dewiar» (с учётом переноса «Документов» в OneDrive)
+if os.name == "nt":          # Windows: «Документы\YaPro Katya_3 Осмысление» (с учётом переноса «Документов» в OneDrive)
     try:
         import winsys
-        DEFAULT_DIR = winsys.known_folder("Documents") / "Dewiar"
+        DEFAULT_DIR = winsys.known_folder("Documents") / "YaPro Katya_3 Осмысление"
     except Exception:  # noqa: BLE001
-        DEFAULT_DIR = Path.home() / "Documents" / "Dewiar"
+        DEFAULT_DIR = Path.home() / "Documents" / "YaPro Katya_3 Осмысление"
 else:
-    DEFAULT_DIR = Path.home() / "Dewiar"
-if os.environ.get("DEWIAR_WORKSPACE_DIR"):     # проверки и переносные установки — своя папка по умолчанию
-    DEFAULT_DIR = Path(os.environ["DEWIAR_WORKSPACE_DIR"])
-FALLBACK_DIR = Path(os.environ.get("DEWIAR_WORKSPACE_FALLBACK") or (Path.home() / "Dewiar"))
+    DEFAULT_DIR = Path.home() / "YaPro Katya_3 Осмысление"
+if os.environ.get("KATYA3_WORKSPACE_DIR"):     # проверки и переносные установки — своя папка по умолчанию
+    DEFAULT_DIR = Path(os.environ["KATYA3_WORKSPACE_DIR"])
+FALLBACK_DIR = Path(os.environ.get("KATYA3_WORKSPACE_FALLBACK") or (Path.home() / "YaPro Katya_3 Осмысление"))
 FOLDERS = ("Заметки", "Знания", "Навыки", "Лаборатория", "Дневник", "Память")
 MEMORY = Path("Память") / "Обо мне.md"
-PERSONA_MEM = Path("Память") / "Персонажи"   # своя память персонажа (0.56, по желанию): «Память/Персонажи/Патрик.md»
+PERSONA_MEM = Path("Память") / "Персонажи"   # своя память персонажа (0.56, по желанию): «Память/Персонажи/Катерина.md»
 
 
 def persona_mem_rel(who):
@@ -51,7 +51,7 @@ TEXT_EXT = {".md", ".txt", ".py", ".sh", ".log", ".json", ".csv", ".yaml", ".yml
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября",
           "декабря"]
 
-README = """# Папка Dewiar
+README = """# Папка YaPro Katya_3 Осмысление
 
 Здесь ассистент хранит то, что делает для вас. Это обычные файлы — открывайте, правьте, удаляйте.
 
@@ -134,7 +134,7 @@ def user_dir(raw):
 def default_dir():
     """Папка по умолчанию, в которую правда можно писать. «Документы» бывают сломаны: перенесены на отключённый диск,
     удалены чистильщиком, ссылка в никуда — тогда FileNotFoundError на каждом шаге (19.10: 342 сбоя синхронизации
-    за сутки у одного человека, дневник не пишется). Тогда — ~/Dewiar; один раз сказать в журнале."""
+    за сутки у одного человека, дневник не пишется). Тогда — ~/YaPro Katya_3 Осмысление; один раз сказать в журнале."""
     if _DEFAULT_OK:
         return _DEFAULT_OK[0]
     for i, cand in enumerate((DEFAULT_DIR, FALLBACK_DIR)):
@@ -142,7 +142,7 @@ def default_dir():
             cand.mkdir(parents=True, exist_ok=True)
             if cand.is_dir():
                 if i:
-                    log.warning("Папка «%s» недоступна — рабочая папка Dewiar: %s (сменить — студия → «Папка»)", DEFAULT_DIR, cand)
+                    log.warning("Папка «%s» недоступна — рабочая папка YaPro Katya_3 Осмысление: %s (сменить — студия → «Папка»)", DEFAULT_DIR, cand)
                 _DEFAULT_OK.append(cand)
                 return cand
         except OSError as e:
@@ -237,7 +237,7 @@ def note_front(text):
 
 # Владелец, 05.11: «в заметках и блокноте иногда информация настолько важная, что переживаю — не сотру ли случайно».
 # Замок (locked: true в шапке заметки — поле, которое уходит синхронизацией вместе с текстом): запертую заметку и вкладку
-# блокнота нельзя ни изменить, ни удалить — ни руками, ни Лирой (save_note, update_note, списки, удаление, папкой целиком,
+# блокнота нельзя ни изменить, ни удалить — ни руками, ни Катей (save_note, update_note, списки, удаление, папкой целиком,
 # правка с другого устройства). Снять замок — только руками: значок 🔒 в студии, блокноте или на телефоне.
 LOCKED_MSG = "заметка заперта — сначала откройте замок"
 
@@ -341,8 +341,8 @@ class Workspace:
 
     @property
     def root(self) -> Path:
-        # DEWIAR_WORKSPACE важнее настройки: так проверки не трогают настоящую папку
-        p = os.environ.get("DEWIAR_WORKSPACE") or ((self.s.get("workspace", "path") or "").strip() if self.s else "")
+        # KATYA3_WORKSPACE важнее настройки: так проверки не трогают настоящую папку
+        p = os.environ.get("KATYA3_WORKSPACE") or ((self.s.get("workspace", "path") or "").strip() if self.s else "")
         r = Path(os.path.expanduser(p)) if p else default_dir()
         # №309 (пакет 27.10): папка на сетевом диске Z: — safe() отдаёт путь после resolve() (\\сервер\…), а relative_to
         # сравнивал его с «Z:\» — «is not in the subpath», дневник и заметки падали часами. Корень — тоже раскрытый
@@ -356,7 +356,7 @@ class Workspace:
         r = self.root
         for f in FOLDERS:
             (r / f).mkdir(parents=True, exist_ok=True)
-        # пакет 02.12 («Синхронизация — PermissionError: … Documents\\Dewiar\\README.md»): «Контролируемый доступ к
+        # пакет 02.12 («Синхронизация — PermissionError: … Documents\\YaPro Katya_3 Осмысление\\README.md»): «КонтроКатюемый доступ к
         # папкам» Защитника не даёт писать в «Документы» — синхронизация падала целиком из-за подсказки README. Подсказка
         # не обязательна: не записалась — работаем дальше (сами заметки и память при этом сообщат об ошибке как раньше)
         for name, text in (("README.md", README), (MEMORY, MEMORY_HEAD)):
@@ -366,17 +366,17 @@ class Workspace:
                 except OSError as e:
                     if not getattr(self, "_ensure_warned", False):
                         self._ensure_warned = True
-                        log.warning("Папка ассистента: не записать %s (%s) — проверьте «Контролируемый доступ к папкам» "
+                        log.warning("Папка ассистента: не записать %s (%s) — проверьте «КонтроКатюемый доступ к папкам» "
                                     "в Защитнике Windows или выберите другую папку в студии", name, e)
         return r
 
     @staticmethod
-    def _is_dewiar(p: Path) -> bool:
+    def _is_katya3(p: Path) -> bool:
         return (p / "Заметки").is_dir() and (p / "Память").is_dir()
 
     def move_to(self, target, on_progress=None):
         """Перенести папку ассистента в target с копированием (№538, 04.11: «поставил на диск F, а база — в „Документах“
-        на диске C»). Выбрали непустую чужую папку (например, корень диска F) — внутри неё «Dewiar». Там уже папка Dewiar — просто
+        на диске C»). Выбрали непустую чужую папку (например, корень диска F) — внутри неё «YaPro Katya_3 Осмысление». Там уже папка YaPro Katya_3 Осмысление — просто
         переключаемся на неё. Копия — во временную папку рядом, сверка числа файлов и размеров, затем переименование;
         места не хватает или копия не сошлась — ничего не меняется. Старая папка остаётся: удалить её — решает человек.
         -> {"path", "old", "files", "bytes", "switched"} (переключить настройку — дело вызывающего: ws_set_path)."""
@@ -390,13 +390,13 @@ class Workspace:
             dst = dst.resolve()
         except OSError:
             pass
-        if dst.exists() and any(dst.iterdir()) and not self._is_dewiar(dst):
-            dst = dst / "Dewiar"                        # корень диска или «Мои документы» — внутри неё своя папка
+        if dst.exists() and any(dst.iterdir()) and not self._is_katya3(dst):
+            dst = dst / "YaPro Katya_3 Осмысление"                        # корень диска или «Мои документы» — внутри неё своя папка
         if dst == src:
             raise WorkspaceError("папка ассистента уже здесь")
         if src in dst.parents or dst in src.parents:
             raise WorkspaceError("новая папка не может быть внутри старой (и наоборот)")
-        if dst.exists() and self._is_dewiar(dst):
+        if dst.exists() and self._is_katya3(dst):
             return {"path": str(dst), "old": str(src), "files": 0, "bytes": 0, "switched": True}
         if dst.exists() and any(dst.iterdir()):
             raise WorkspaceError(f"в «{dst}» уже что-то есть — выберите пустую папку")
@@ -444,11 +444,11 @@ class Workspace:
         поэтому выйти наружу не помогает и символическая ссылка внутри папки."""
         root = self.ensure().resolve()
         raw = str(rel or "").strip()
-        if raw.startswith("file://"):                    # модель отдала адрес файла: file:///home/…/Dewiar/Память/…
+        if raw.startswith("file://"):                    # модель отдала адрес файла: file:///home/…/YaPro Katya_3 Осмысление/Память/…
             from urllib.parse import unquote, urlparse
             raw = unquote(urlparse(raw).path)
-        # владелец 01.12: модель прочла заметку по полному пути (/home/…/Dewiar/Память/Разговоры/…md) — путь шёл
-        # «внутрь» папки ассистента ещё раз (root/home/…/Dewiar/…) и «файла нет». Полный путь внутри папки — как есть;
+        # владелец 01.12: модель прочла заметку по полному пути (/home/…/YaPro Katya_3 Осмысление/Память/Разговоры/…md) — путь шёл
+        # «внутрь» папки ассистента ещё раз (root/home/…/YaPro Katya_3 Осмысление/…) и «файла нет». Полный путь внутри папки — как есть;
         # полный путь, где встречается имя папки ассистента (другой компьютер, другой дом) — его хвост внутри нашей
         if raw.startswith("/") or re.match(r"^[A-Za-z]:[\\/]", raw):
             try:
@@ -593,7 +593,7 @@ class Workspace:
         out = []
         import notekind
         # rich — для списка студии: вид и «Разобрать» (разбор трат и дат — не на каждый ответ модели); only — одна заметка
-        lira = self.lira_notes() if rich else set()
+        katya = self.katya_notes() if rich else set()
         files = [self.safe(only)] if only else base.rglob("*.md")
         for f in files:
             if not f.is_file():
@@ -633,9 +633,9 @@ class Workspace:
                         "tags": note_tags(meta, body), "color": meta.get("color", ""), "source": meta.get("source", ""),
                         "pinned": bool(meta.get("pinned")), "archived": bool(meta.get("archived")),
                         "locked": bool(meta.get("locked")),
-                        # 1.1.89: вид — значок в списке; «Разобрать» — что Лира записала, но не поняла (core/notekind.py)
+                        # 1.1.89: вид — значок в списке; «Разобрать» — что Катя записала, но не поняла (core/notekind.py)
                         **({"kind": notekind.kind_of(body, img), "inbox": notekind.inbox_of(f.stem, body, meta, folder, currency, st.st_mtime),
-                            "lira": f.relative_to(self.root).as_posix() in lira} if rich else {})})
+                            "katya": f.relative_to(self.root).as_posix() in katya} if rich else {})})
         out.sort(key=lambda x: (not x["pinned"], -x["mtime"]))          # закреплённые — сверху
         return out[:limit]
 
@@ -763,7 +763,7 @@ class Workspace:
         return q.relative_to(self.ensure()).as_posix()
 
     def remove(self, rel):
-        """Заметку — в корзину (как всё удаление в Dewiar). «Обо мне» и README не удаляются: без них ломается память."""
+        """Заметку — в корзину (как всё удаление в YaPro Katya_3 Осмысление). «Обо мне» и README не удаляются: без них ломается память."""
         p = self.safe(rel)
         if not p.is_file():
             raise WorkspaceError("файла нет")
@@ -782,24 +782,24 @@ class Workspace:
 
     # ---------- для ассистента ----------
 
-    # Ревью 1.1.89: «Разобрать» прячет из общего списка только то, что записала Лира (save_note), — свои заметки человека
+    # Ревью 1.1.89: «Разобрать» прячет из общего списка только то, что записала Катя (save_note), — свои заметки человека
     # (студия, Obsidian, телефон руками) остаются на месте. Шапку в файл не пишем (Obsidian, синхронизация, старые проверки):
     # список путей — в состоянии программы, последние 1000; переименовали — уже своя
-    def _lira_file(self):
+    def _katya_file(self):
         from settings import STATE_DIR
-        return Path(STATE_DIR) / "lira_notes.json"
+        return Path(STATE_DIR) / "katya_notes.json"
 
-    def lira_notes(self):
+    def katya_notes(self):
         try:
             import json
-            return set(json.loads(self._lira_file().read_text(encoding="utf-8")))
+            return set(json.loads(self._katya_file().read_text(encoding="utf-8")))
         except Exception:  # noqa: BLE001 — нет файла или испорчен: никого не прячем
             return set()
 
-    def _lira_mark(self, rel):
+    def _katya_mark(self, rel):
         try:
             import json
-            f = self._lira_file()
+            f = self._katya_file()
             old = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else []
             new = [x for x in old if x != rel][-999:] + [rel]
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -807,7 +807,7 @@ class Workspace:
             tmp.write_text(json.dumps(new, ensure_ascii=False), encoding="utf-8")
             os.replace(tmp, f)
         except Exception:  # noqa: BLE001 — отметка не должна мешать записи заметки
-            log.debug("lira_notes: не записал", exc_info=True)
+            log.debug("katya_notes: не записал", exc_info=True)
 
     def save_note(self, title, text, folder="", append=False, same_ok=True):
         """Заметка от ассистента — всегда в «Заметках» (подпапка — по последней части folder). Существующую
@@ -842,7 +842,7 @@ class Workspace:
                     n += 1
                 p = base / f"{title} ({n}).md"
             p.write_text(f"# {title}\n\n*{_human_date()}*\n\n{text}\n", encoding="utf-8")
-            self._lira_mark(p.relative_to(self.root).as_posix())
+            self._katya_mark(p.relative_to(self.root).as_posix())
         return p.relative_to(self.root).as_posix()
 
     # №516/№517 (пакет 04.11): «сделай краткое описание статьи из заметки и сохрани в мою же заметку» — save_note с
@@ -866,7 +866,7 @@ class Workspace:
         if not raw:
             raise WorkspaceError("не сказано, в какую заметку")
         if raw.startswith("obsidian:"):
-            raise WorkspaceError("заметки Obsidian Dewiar только читает — сохранить можно в новую заметку (save_note)")
+            raise WorkspaceError("заметки Obsidian YaPro Katya_3 Осмысление только читает — сохранить можно в новую заметку (save_note)")
         root = self.ensure().resolve()
         if "/" in raw or "\\" in raw or raw.lower().endswith(".md"):
             for rel in (raw, "Заметки/" + raw.lstrip("/\\")):
@@ -936,7 +936,7 @@ class Workspace:
 
     def list_add(self, name, items):
         """«Добавь молоко в список покупок» — пункт «- молоко» в заметку-список (создаётся, если нет).
-        Уже имеющиеся пункты (без учёта регистра) не дублируются. -> (путь, добавленные пункты)."""
+        Уже имеющиеся пункты (без учёта регистра) не дубКатюются. -> (путь, добавленные пункты)."""
         base = self.safe("Заметки")
         base.mkdir(parents=True, exist_ok=True)
         title = _clean_name(name, "Список")
@@ -1147,7 +1147,7 @@ class Workspace:
         return dst.relative_to(self.root).as_posix()
 
     PAST = Path("Память") / "Было.md"
-    PAST_HEAD = ("# Было\n\nПрошедшие события из «Обо мне»: ночная уборка переносит их сюда, когда день прошёл. Лира находит их "
+    PAST_HEAD = ("# Было\n\nПрошедшие события из «Обо мне»: ночная уборка переносит их сюда, когда день прошёл. Катя находит их "
                  "поиском по памяти («когда у мамы была операция?»), но в каждый разговор они больше не идут.\n\n")
 
     def memory_tidy(self, today=None):
@@ -1269,7 +1269,7 @@ class Workspace:
 
     def _lab_env(self, lab):
         """Окружение скриптов лаборатории: guard подкладывает sitecustomize через PYTHONPATH, и Python-скрипт может
-        удалять файлы только в лаборатории и во временной папке (DEWIAR_ALLOW_DEL). Вывод — в UTF-8."""
+        удалять файлы только в лаборатории и во временной папке (KATYA3_ALLOW_DEL). Вывод — в UTF-8."""
         import tempfile
         import guard
         lab_root = self.root / "Лаборатория"
@@ -1277,10 +1277,10 @@ class Workspace:
             from settings import STATE_DIR
             pp = guard.site_dir(STATE_DIR)
         except Exception:  # noqa: BLE001
-            pp = guard.site_dir(Path(tempfile.gettempdir()) / "dewiar-guard")
+            pp = guard.site_dir(Path(tempfile.gettempdir()) / "katya3-guard")
         old = os.environ.get("PYTHONPATH", "")
         return dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", PYTHONPATH=pp + (os.pathsep + old if old else ""),
-                    DEWIAR_ALLOW_DEL=os.pathsep.join([str(lab_root.resolve()), os.path.realpath(tempfile.gettempdir())]))
+                    KATYA3_ALLOW_DEL=os.pathsep.join([str(lab_root.resolve()), os.path.realpath(tempfile.gettempdir())]))
 
     def lab_run(self, name, args="", timeout=120):
         """Запускает скрипт лаборатории (папка скрипта — рабочая), вывод пишет рядом в «имя.log».

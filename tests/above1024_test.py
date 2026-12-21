@@ -1,9 +1,9 @@
-"""24.10, владелец (Ubuntu): «Лира исчезла, а блокнот остался… открыл папку — она перекрыла виджет, но не блокнот; они
+"""24.10, владелец (Ubuntu): «Катя исчезла, а блокнот остался… открыл папку — она перекрыла виджет, но не блокнот; они
 должны быть на одном уровне». Сторож keep_above_guard (раз в 3 с, X11): у видимого виджета, значка или блокнота
 оконный менеджер снял «поверх» — ставим обратно (снять и поставить: иначе GTK думает, что флаг и так стоит)."""
 import ast, os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,13 +32,13 @@ class Win:
     def set_keep_above(self, v): self.calls.append(v); self.gdw.above = v
 
 
-wins = [Win("Dewiar", False), Win("Dewiar — блокнот", True), Win("Dewiar — значок", False, visible=False), Win("Nautilus", False)]
+wins = [Win("YaPro Katya_3 Осмысление", False), Win("YaPro Katya_3 Осмысление — блокнот", True), Win("YaPro Katya_3 Осмысление — значок", False, visible=False), Win("Nautilus", False)]
 gi = types.ModuleType("gi"); rep = types.ModuleType("gi.repository")
 rep.Gdk = types.SimpleNamespace(WindowState=types.SimpleNamespace(ABOVE=4))
 rep.Gtk = types.SimpleNamespace(Window=types.SimpleNamespace(list_toplevels=lambda: wins))
 rep.GdkX11 = types.SimpleNamespace(X11Window=X11Window)
 gi.repository = rep; sys.modules["gi"] = gi; sys.modules["gi.repository"] = rep
-ns = {"TITLES": {"card": "Dewiar", "mini": "Dewiar — значок"}, "PAD_TITLE": "Dewiar — блокнот", "ABOVE_TITLES": None, "sys": sys,
+ns = {"TITLES": {"card": "YaPro Katya_3 Осмысление", "mini": "YaPro Katya_3 Осмысление — значок"}, "PAD_TITLE": "YaPro Katya_3 Осмысление — блокнот", "ABOVE_TITLES": None, "sys": sys,
       "ON_TOP": [True], "STUDIO_FRONT": [False]}                  # 0.68: «Виджет поверх всех окон» можно выключить (№48)
 exec(ast.get_source_segment(src, fn), ns)
 r = ns["keep_above_guard"]()

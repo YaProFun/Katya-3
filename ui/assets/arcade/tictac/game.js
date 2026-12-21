@@ -1,6 +1,6 @@
 /* Крестики-нолики на тетрадном листе (24.10, владелец: «где рисуешь крестик или нолик пальцами»).
    Нарисуйте в клетке крестик или нолик — пальцем или мышью; ваш рисунок и остаётся на листе. Первый знак раунда
-   решает, кем вы играете (замкнутая петля — нолик, иначе крестик), Лира отвечает другим знаком — карандашом.
+   решает, кем вы играете (замкнутая петля — нолик, иначе крестик), Катя отвечает другим знаком — карандашом.
    Можно и просто коснуться клетки (знак нарисуется сам) или ходить стрелками и Enter. */
 (() => {
 'use strict';
@@ -16,7 +16,7 @@ const BX = LAND ? 110 : 90, BY = LAND ? 60 : 360, CELL = LAND ? 200 : 180;
 const COL = 770, COL_W = 420;                 // правая колонка широкой раскладки (до красной черты полей)
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const rnd = (a, b) => a + Math.random() * (b - a);
-let S = null, T = { you: 0, lira: 0, draw: 0, streak: 0, sym: '', round: 0 };
+let S = null, T = { you: 0, katya: 0, draw: 0, streak: 0, sym: '', round: 0 };
 let MINI = null;                              // наброски для памятки (только широкая раскладка — не трогаем случайность книжной)
 
 /* ---------------- рисованные штрихи ---------------- */
@@ -82,13 +82,13 @@ function fresh(mode) {
     grid.push(wobble(BX + i * CELL + rnd(-4, 4), BY - 14, BX + i * CELL + rnd(-4, 4), BY + 3 * CELL + 10, 9, 4));
     grid.push(wobble(BX - 14, BY + i * CELL + rnd(-4, 4), BX + 3 * CELL + 12, BY + i * CELL + rnd(-4, 4), 9, 4));
   }
-  const liraFirst = mode === 'play' && T.round % 2 === 0;
-  S = { mode, cells: Array(9).fill(null), grid, gridT: mode === 'title' ? 1 : 0, turn: liraFirst ? 'l' : 'p', think: liraFirst ? .9 : 0, cur: 4, keyed: false,
-    stroke: null, pend: null, pendT: 0, over: null, overT: 0, line: null, msg: liraFirst ? 'Лира начинает' : (T.sym ? 'Ваш ход' : 'Нарисуйте крестик или нолик'), demo: 0 };
-  if (liraFirst && !T.sym) T.sym = 'o';
+  const katyaFirst = mode === 'play' && T.round % 2 === 0;
+  S = { mode, cells: Array(9).fill(null), grid, gridT: mode === 'title' ? 1 : 0, turn: katyaFirst ? 'l' : 'p', think: katyaFirst ? .9 : 0, cur: 4, keyed: false,
+    stroke: null, pend: null, pendT: 0, over: null, overT: 0, line: null, msg: katyaFirst ? 'Катя начинает' : (T.sym ? 'Ваш ход' : 'Нарисуйте крестик или нолик'), demo: 0 };
+  if (katyaFirst && !T.sym) T.sym = 'o';
   return S;
 }
-const liraSym = () => (T.sym === 'o' ? 'x' : 'o');
+const katyaSym = () => (T.sym === 'o' ? 'x' : 'o');
 function cellAt(x, y) {
   const cx = Math.floor((x - BX) / CELL), cy = Math.floor((y - BY) / CELL);
   return cx >= 0 && cy >= 0 && cx < 3 && cy < 3 ? cy * 3 + cx : -1;
@@ -99,7 +99,7 @@ function winner(c) {
 }
 function put(g, i, who, strokes, sym) {
   S.cells[i] = { who, sym, strokes, prog: who === 'p' && strokes.drawn ? 1 : 0 };
-  if (who === 'p') { g.sfx('click', { vol: .35, pitch: .8 }); S.turn = 'l'; S.think = rnd(.55, .9); S.msg = 'Лира думает…'; }
+  if (who === 'p') { g.sfx('click', { vol: .35, pitch: .8 }); S.turn = 'l'; S.think = rnd(.55, .9); S.msg = 'Катя думает…'; }
   else { S.turn = 'p'; S.msg = 'Ваш ход'; }
   const w = winner(S.cells);
   if (w) { S.over = w; S.overT = 0; S.turn = ''; if (w.line) S.line = { a: w.line[0], b: w.line[2], pts: null, prog: 0 }; result(g, w); }
@@ -107,7 +107,7 @@ function put(g, i, who, strokes, sym) {
 function result(g, w) {
   if (S.mode !== 'play') return;
   if (w.who === 'p') { T.you++; T.streak++; g.submit(T.streak); S.msg = T.streak > 1 ? 'Вы выиграли! Подряд: ' + T.streak : 'Вы выиграли!'; g.sfx('win'); }
-  else if (w.who === 'l') { T.lira++; T.streak = 0; S.msg = 'Лира выиграла'; g.sfx('hurt', { vol: .35, pitch: .8 }); }
+  else if (w.who === 'l') { T.katya++; T.streak = 0; S.msg = 'Катя выиграла'; g.sfx('hurt', { vol: .35, pitch: .8 }); }
   else { T.draw++; S.msg = 'Ничья — как и положено мастерам'; g.sfx('pling'); }
 }
 function commitPlayer(g) {
@@ -124,7 +124,7 @@ function commitPlayer(g) {
   else { st = st.map((s) => s.map(([x, y]) => [(x - BX - (p.i % 3) * CELL) / CELL, (y - BY - Math.floor(p.i / 3) * CELL) / CELL])); st.drawn = true; }
   put(g, p.i, 'p', st, sym);
 }
-function liraMove() {
+function katyaMove() {
   const c = S.cells, free = c.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
   const wins = (who) => free.find((i) => LINES.some((l) => l.includes(i) && l.filter((k) => k !== i).every((k) => c[k] && c[k].who === who)));
   let m = wins('l');
@@ -140,8 +140,8 @@ function titleScreen(g) {
   T.round = 0; fresh('title'); g.setPlaying(false);
   g.screen({
     kicker: A.framed ? 'Досуг' : 'Аркада', title: 'Крестики-нолики',
-    html: '<p>Рисуйте крестики или нолики прямо пальцем или мышью — Лира отвечает карандашом. Первый знак решает, кем вы играете. Можно и просто коснуться клетки.</p>' + (g.best ? '<p class="record">Побед подряд: ' + g.best + '</p>' : ''),
-    button: 'Играть', onGo: () => { T = { you: 0, lira: 0, draw: 0, streak: 0, sym: '', round: 0 }; fresh('play'); g.setPlaying(true); g.playMusic(); }
+    html: '<p>Рисуйте крестики или нолики прямо пальцем или мышью — Катя отвечает карандашом. Первый знак решает, кем вы играете. Можно и просто коснуться клетки.</p>' + (g.best ? '<p class="record">Побед подряд: ' + g.best + '</p>' : ''),
+    button: 'Играть', onGo: () => { T = { you: 0, katya: 0, draw: 0, streak: 0, sym: '', round: 0 }; fresh('play'); g.setPlaying(true); g.playMusic(); }
   });
 }
 
@@ -186,7 +186,7 @@ function update(g, dt) {
     if ((inp.pressed('action') || inp.pressed('start')) && !S.cells[S.cur] && !S.pend) { S.keyed = true; S.pend = { i: S.cur, strokes: [] }; commitPlayer(g); }
   } else if (S.turn === 'l') {
     S.think -= dt;
-    if (S.think <= 0) { const sym = liraSym(); put(g, liraMove(), 'l', sym === 'x' ? handX() : handO(), sym); g.sfx('click', { vol: .25, pitch: 1.4 }); }
+    if (S.think <= 0) { const sym = katyaSym(); put(g, katyaMove(), 'l', sym === 'x' ? handX() : handO(), sym); g.sfx('click', { vol: .25, pitch: 1.4 }); }
   }
 }
 
@@ -204,8 +204,8 @@ function drawSide(ctx) {
   A.text(ctx, 'Крестики-нолики', x0, 98, { align: 'left', size: 44, weight: 900, color: INK });
   if (S.mode === 'play') {
     A.text(ctx, 'Вы', x0 + 2, 178, { align: 'left', size: 30, weight: 700, color: PEN });
-    A.text(ctx, T.you + ' : ' + T.lira, x0 + 100, 178, { size: 40, weight: 900, color: INK });
-    A.text(ctx, 'Лира', x0 + 156, 178, { align: 'left', size: 30, weight: 700, color: PENCIL });
+    A.text(ctx, T.you + ' : ' + T.katya, x0 + 100, 178, { size: 40, weight: 900, color: INK });
+    A.text(ctx, 'Катя', x0 + 156, 178, { align: 'left', size: 30, weight: 700, color: PENCIL });
     if (T.draw) A.text(ctx, 'ничьих ' + T.draw, x0 + COL_W, 178, { align: 'right', size: 22, weight: 600, color: 'rgba(40,48,85,.45)' });
     const col = S.warn > 0 ? '#c2410c' : S.over ? (S.over.who === 'p' ? PEN : S.over.who === 'l' ? PENCIL : INK) : INK;
     const y1 = wrapText(ctx, S.msg, x0, 280, COL_W, 44, { align: 'left', size: 34, weight: 800, color: col });
@@ -219,7 +219,7 @@ function drawSide(ctx) {
     const bx = x0 + k * 214, by = 556, mine = pick && T.sym === sym;
     inkStrokes(ctx, MINI[sym], pick ? (mine ? PEN : PENCIL) : INK, 6, 1, bx, by, 84);
     A.text(ctx, name, bx + 96, by + 30, { align: 'left', size: 26, weight: 800, color: pick ? (mine ? PEN : PENCIL) : INK });
-    A.text(ctx, pick ? (mine ? 'это вы' : 'это Лира') : how, bx + 96, by + 62, { align: 'left', size: 21, weight: 600, color: soft });
+    A.text(ctx, pick ? (mine ? 'это вы' : 'это Катя') : how, bx + 96, by + 62, { align: 'left', size: 21, weight: 600, color: soft });
   });
 }
 function draw(ctx, g) {
@@ -232,8 +232,8 @@ function draw(ctx, g) {
   if (LAND) drawSide(ctx); else A.text(ctx, 'Крестики-нолики', 50, 112, { align: 'left', size: 50, weight: 900, color: INK });
   if (S.mode === 'play' && !LAND) {
     A.text(ctx, 'Вы', 52, 196, { align: 'left', size: 30, weight: 700, color: PEN });
-    A.text(ctx, T.you + ' : ' + T.lira, 150, 196, { size: 40, weight: 900, color: INK });
-    A.text(ctx, 'Лира', 206, 196, { align: 'left', size: 30, weight: 700, color: PENCIL });
+    A.text(ctx, T.you + ' : ' + T.katya, 150, 196, { size: 40, weight: 900, color: INK });
+    A.text(ctx, 'Катя', 206, 196, { align: 'left', size: 30, weight: 700, color: PENCIL });
     if (T.draw) A.text(ctx, 'ничьих ' + T.draw, 640, 196, { align: 'right', size: 24, weight: 600, color: 'rgba(40,48,85,.45)' });
   }
   // сетка — проводится рукой при каждом раунде

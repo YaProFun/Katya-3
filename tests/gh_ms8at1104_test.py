@@ -11,9 +11,9 @@
 import json, os, socket, subprocess, sys, tempfile, time, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails, errs = [], []
 
 
@@ -74,20 +74,20 @@ LLM, LLM2, PORT = free(), free(), free()
 mocks = [subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(x)], env=dict(os.environ, MOCK_LOG=str(tmp / f"{x}.log"))) for x in (LLM, LLM2)]
 cfg = tmp / "cfg"; cfg.mkdir()
 (cfg / "settings.json").write_text(json.dumps({
-    "persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
+    "persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "memory_motion": "off"},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"},
                                         "c": {"name": "Claude", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM2}/v1", "model": "mock"}}}}))
 st = tmp / "st"; st.mkdir()
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 
 
 def disk_persona():
     try:
-        return json.loads((cfg / "settings.json").read_text())["llm"].get("persona", {}).get("patrik")
+        return json.loads((cfg / "settings.json").read_text())["llm"].get("persona", {}).get("katerina")
     except Exception:  # noqa: BLE001
         return "?"
 
@@ -109,31 +109,31 @@ try:
 
         def on():
             return pg.evaluate("(document.querySelector('#e-brain .bp.on') || {}).dataset?.b ?? null")
-        edit("Патрик")
-        ok(on() == "", "Патрик: по умолчанию «Как у всех»")
+        edit("Катерина")
+        ok(on() == "", "Катерина: по умолчанию «Как у всех»")
         # отказ
         pg.evaluate("MODE.settings_save = 'fail'")
         pg.click("#e-brain [data-b='c']"); time.sleep(0.5)
         toast = pg.evaluate("document.querySelector('#toast').textContent")
-        ok(on() == "" and pg.evaluate("((S.llm || {}).persona || {}).patrik || ''") == "" and "Не сохранилось" in toast and "думает моделью" not in toast,
+        ok(on() == "" and pg.evaluate("((S.llm || {}).persona || {}).katerina || ''") == "" and "Не сохранилось" in toast and "думает моделью" not in toast,
            f"№30: отказ — выбор прежний, ошибка словами, «думает моделью» не говорим ({toast!r})")
         # поздний ответ после закрытия редактора и открытия другого персонажа
         pg.evaluate("MODE.settings_save = 'hold'")
         pg.click("#e-brain [data-b='c']"); time.sleep(0.2)
         ok(held(pg, "settings_save") == 1 and on() == "" and pg.evaluate("document.querySelector(\"#e-brain [data-b='c']\").classList.contains('wait')"),
            "№30: пока ядро не ответило — выбор «сохраняется», а не «выбран»")
-        pg.click("#e-x"); time.sleep(0.4); edit("Лира")
+        pg.click("#e-x"); time.sleep(0.4); edit("Катя")
         release(pg, "settings_save"); time.sleep(0.8)
-        ok(pg.evaluate("ed && ed.id") == "lira" and on() == "" and disk_persona() == "c",
-           f"№30: поздний ответ — Патрику; у открытой Лиры всё как было ({pg.evaluate('ed && ed.id')}, {on()!r}, {disk_persona()!r})")
+        ok(pg.evaluate("ed && ed.id") == "katya" and on() == "" and disk_persona() == "c",
+           f"№30: поздний ответ — Катерине; у открытой Кати всё как было ({pg.evaluate('ed && ed.id')}, {on()!r}, {disk_persona()!r})")
         pg.click("#e-x"); time.sleep(0.3)
-        pg.evaluate("MODE.settings_save = 'hold'"); edit("Патрик")
+        pg.evaluate("MODE.settings_save = 'hold'"); edit("Катерина")
         pg.click("#e-brain [data-b='c']"); time.sleep(0.1)
         pg.click("#e-x"); time.sleep(0.2)
         release(pg, "settings_save"); time.sleep(0.6)
         ok(not [e for e in errs if "settings" in e], f"№30: ответ после закрытия редактора — без ошибок страницы {errs[:1]}")
         # два быстрых выбора: «Как у всех», затем «Мок» — остаётся последний, что бы ни ответили раньше
-        edit("Патрик")
+        edit("Катерина")
         pg.click("#e-brain [data-b='']"); time.sleep(0.05); pg.click("#e-brain [data-b='m']"); time.sleep(0.2)
         n1 = held(pg, "settings_save")
         release(pg, "settings_save"); time.sleep(0.4)
@@ -141,9 +141,9 @@ try:
         if n2:
             release(pg, "settings_save")
         time.sleep(0.8)
-        sent = [c["patch"]["llm"]["persona"]["patrik"] for c in calls(pg, "settings_save")[-2:]]
+        sent = [c["patch"]["llm"]["persona"]["katerina"] for c in calls(pg, "settings_save")[-2:]]
         ok(n1 == 1 and n2 == 1 and sent == ["", "m"], f"№30: сохранения по очереди, второе — после ответа на первое ({n1}, {n2}, {sent})")
-        ok(on() == "m" and pg.evaluate("S.llm.persona.patrik") == "m" and disk_persona() == "m",
+        ok(on() == "m" and pg.evaluate("S.llm.persona.katerina") == "m" and disk_persona() == "m",
            f"№30: два быстрых выбора — остаётся последний и в студии, и в ядре ({on()!r}, {disk_persona()!r})")
         pg.evaluate("MODE.settings_save = ''")
         # №31: «Прослушать» — несохранённый голос сервера
@@ -187,7 +187,7 @@ with sync_playwright() as p:
        f"№32: отказ «Отложить» — не «Напомню…», ошибка видна ({sub!r}, {hint!r})")
     pg2.evaluate("MODE.alarm_snooze = ''"); pg2.click("#snooze button[data-m='10']"); pg2.wait_for_timeout(300)
     ok("Напомню в 12:40" in pg2.evaluate("document.querySelector('#sub').textContent"), "№32: повтор — «Напомню в 12:40»")
-    # dewiar.js: связь оборвалась, ответ на отправленный запрос потерян — ошибка с пометкой lost
+    # katya3.js: связь оборвалась, ответ на отправленный запрос потерян — ошибка с пометкой lost
     pg3 = b.new_page()
     pg3.add_init_script("window.WebSocket = class { constructor() { window.WS = this; } send() {} close() {} };")
     pg3.goto(AURL); pg3.wait_for_timeout(200)

@@ -2,11 +2,11 @@
 1.1.62). Было: телефон узнавал «дальше», «пауза», «продолжи», «выключи радио» своими выражениями — одна фраза на
 компьютере и телефоне значила разное («пропусти трек», «другое радио поставь» понимал только телефон; «следующая
 композиция», «верни прошлую станцию» — только компьютер; «пауза» кнопкой плеера не понимал ни тот, ни другой). Теперь разбор
-один: core/music.py parse()/control() и android/assets/www/musicparse.js (DewiarMusic); общий набор — data/music_phrases.json
+один: core/music.py parse()/control() и android/assets/www/musicparse.js (Katya3Music); общий набор — data/music_phrases.json
 в четырёх положениях (без музыки, музыка играет, только что спросили «какую?», кнопки плеера)."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import music as M  # noqa: E402
 fails = []
@@ -50,10 +50,10 @@ ok(M.parse("пропусти трек", active=True) == {"op": "next"} and M.par
 idx = (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")
 ok('<script src="musicparse.js"></script>' in idx and idx.index("musicparse.js") < idx.index('<script src="app.js">'), "телефон подключает общий разбор до app.js")
 src = (ROOT / "android/www-src/app/11-commands.js").read_text(encoding="utf-8")
-ok("DewiarMusic.parse(" in src and "DewiarMusic.control(" in src and "MEDIA_NEXT_RX" not in src and "R_VERBS" not in src,
+ok("Katya3Music.parse(" in src and "Katya3Music.control(" in src and "MEDIA_NEXT_RX" not in src and "R_VERBS" not in src,
    "радио и кнопки чужого плеера на телефоне — через общий разбор (своих выражений нет)")
-ok("if (/радио|станци|волн/.test(t)) return null;" in src and "DewiarMusic.parse(t, true)" not in src,
+ok("if (/радио|станци|волн/.test(t)) return null;" in src and "Katya3Music.parse(t, true)" not in src,
    "чужому плееру — только кнопки и «выключи музыку»: «не то», «другое», «обратно» — слова разговора (ревью 1.1.63)")
-ok(src.index("DewiarMusic.resume(t)") < src.index('p.op === "prev") return said(await radio.prev())'), "на паузе сначала «продолжить», потом «назад» (как компьютер)")
+ok(src.index("Katya3Music.resume(t)") < src.index('p.op === "prev") return said(await radio.prev())'), "на паузе сначала «продолжить», потом «назад» (как компьютер)")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))
 sys.exit(1 if fails else 0)

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Интерфейс Dewiar: плавающий виджет (hud.html), студия (settings.html), окно напоминания (alarm.html), трей.
+"""Интерфейс YaPro Katya_3 Осмысление: плавающий виджет (hud.html), студия (settings.html), окно напоминания (alarm.html), трей.
 
     python3 ui/app.py              # виджет
     python3 ui/app.py --settings   # сразу открыть студию
-    python3 ui/app.py ФАЙЛ.dewiar | dewiar://connect?…   # студия с импортом настроек / подключением
+    python3 ui/app.py ФАЙЛ.katya3 | katya3://connect?…   # студия с импортом настроек / подключением
 
 Отдельный процесс от ядра: если окно на каком-то рабочем столе поведёт себя странно, слушать и отвечать
 ассистент всё равно продолжит. Страницы говорят с ядром сами (WebSocket, токен и порт — в адресе страницы,
-см. assets/dewiar.js), а с окнами — через класс Api (window.pywebview.api). Окна — pywebview: на Linux GTK +
+см. assets/katya3.js), а с окнами — через класс Api (window.pywebview.api). Окна — pywebview: на Linux GTK +
 WebKitGTK (форма окна — X Shape, см. shape_window), на Windows WebView2 (Win32 — в winshell.py), на Mac — Cocoa
 (WKWebView; свои методы окон, значок в строке меню, ядро и обновление — в macui.py).
 Здесь же сторожа: версия на диске, главный цикл окон (Linux), запуск ядра и загрузка виджета (Windows).
@@ -33,12 +33,12 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "core"))
 WIN = os.name == "nt"
 MAC = sys.platform == "darwin"
-CRASH_NAME = "dewiar-ui-crash.txt"     # %TEMP%: сбой интерфейса до журнала — его подбирает диагностика (doctor.py)
+CRASH_NAME = "katya3-ui-crash.txt"     # %TEMP%: сбой интерфейса до журнала — его подбирает диагностика (doctor.py)
 
 
 def fatal_box(e, where="запуск"):
-    """№471, №472 (02.11, Windows 10, «Dewiar не запускается», журналов нет вовсе): интерфейс — pythonw без консоли;
-    упади он до своего журнала — человек не видит ничего. Теперь: текст ошибки — в %TEMP%\\dewiar-ui-crash.txt (его
+    """№471, №472 (02.11, Windows 10, «YaPro Katya_3 Осмысление не запускается», журналов нет вовсе): интерфейс — pythonw без консоли;
+    упади он до своего журнала — человек не видит ничего. Теперь: текст ошибки — в %TEMP%\\katya3-ui-crash.txt (его
     кладёт в отчёт диагностика) и окно Windows с подсказкой, что делать. Не Windows — только печать в stderr."""
     import traceback
     txt = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {where}: {e}\n" + "".join(traceback.format_exception(e))
@@ -54,9 +54,9 @@ def fatal_box(e, where="запуск"):
     try:
         import ctypes
         ctypes.WinDLL("user32").MessageBoxW(
-            None, f"Dewiar не запустился: {e}\n\nЧто делать: меню «Пуск» → «Dewiar — инструменты» → «Диагностика — если Dewiar "
-                  "не запускается» — она соберёт отчёт для разработчика. Часто помогает переустановка Dewiar; если стоит "
-                  "антивирус — добавьте папку Dewiar в его исключения.", "Dewiar", 0x10 | 0x40000 | 0x10000)
+            None, f"YaPro Katya_3 Осмысление не запустился: {e}\n\nЧто делать: меню «Пуск» → «YaPro Katya_3 Осмысление — инструменты» → «Диагностика — если приложение "
+                  "не запускается» — она соберёт отчёт для разработчика. Часто помогает переустановка; если стоит "
+                  "антивирус — добавьте папку приложения в его исключения.", "YaPro Katya_3 Осмысление", 0x10 | 0x40000 | 0x10000)
     except Exception:  # noqa: BLE001
         pass
     return txt
@@ -82,7 +82,7 @@ except Exception as _e:  # noqa: BLE001
 # безвредными, но окно значка не создаётся (минус один WebKit — быстрее запуск и меньше памяти).
 BASE_SIZES = {"card": (300, 420)}
 SIZES = dict(BASE_SIZES)                # под масштаб интерфейса (ui.zoom) — set_zoom_sizes; меняется на месте
-TITLES = {"card": "Dewiar", "mini": "Dewiar — значок"}
+TITLES = {"card": "YaPro Katya_3 Осмысление", "mini": "YaPro Katya_3 Осмысление — значок"}
 CARD_RADIUS = 28
 ZOOM = [1.0]                            # масштаб интерфейса: студия «Оформление» → «Масштаб», Ctrl + / Ctrl −
 CARD_DEFAULT = (300, 420)               # карточка виджета по умолчанию (логические px при масштабе 100 %)
@@ -92,12 +92,12 @@ TRANSPARENT = [False]                   # Linux с композитором: о�
 
 ABOVE_TITLES = None          # заголовки окон, которые должны быть «поверх всех» (виджет, значок, блокнот) — см. keep_above_guard
 ON_TOP = [False]             # виджет поверх всех окон (ui.on_top; идея №48 — «Оформление»; с 1.0.71 по умолчанию выключено)
-STUDIO_FRONT = [False]       # студия в фокусе и сама «поверх» (_studio_focus_hook) — сторож окна Лиры не переподнимает
+STUDIO_FRONT = [False]       # студия в фокусе и сама «поверх» (_studio_focus_hook) — сторож окна Кати не переподнимает
 
 
 def keep_above_guard():
     """Linux, раз в 3 с (GLib): виджет и блокнот — оба «поверх окон». Владелец 24.10: «открыл папку — она перекрыла
-    Лиру, но не блокнот; они должны быть на одном уровне». Окно, у которого оконный менеджер снял «поверх» (бывает после
+    Катю, но не блокнот; они должны быть на одном уровне». Окно, у которого оконный менеджер снял «поверх» (бывает после
     скрытия в трей и показа, смены вида), поднимаем обратно: снять и снова поставить keep_above — GTK иначе считает,
     что флаг и так стоит, и ничего не шлёт. Фокус не трогаем. -> True (GLib повторит)."""
     global ABOVE_TITLES
@@ -139,14 +139,14 @@ def file_type(kind):
 
 
 def relaunch_script(installer_pid, wait_s=10):
-    """Сторож обновления (cmd): дождаться конца установщика, подождать wait_s и, если Dewiar так и не запущен заново
+    """Сторож обновления (cmd): дождаться конца установщика, подождать wait_s и, если YaPro Katya_3 Осмысление так и не запущен заново
     (номер в ui.pid не сменился), запустить его. Установщик сам запускает новую версию (NSIS LaunchApp), но у тестировщика
     14.10 после «Обновить» программа не открылась — сторож страхует. Раньше это был скрытый PowerShell с
-    -EncodedCommand — антивирусы (Kaspersky, PDM:Trojan.Win32.Generic) видели в нём вирус и убирали Dewiar (20.10).
+    -EncodedCommand — антивирусы (Kaspersky, PDM:Trojan.Win32.Generic) видели в нём вирус и убирали YaPro Katya_3 Осмысление (20.10).
     №225 (24.10): и tasklist.exe Kaspersky останавливал вопросом «пытается прочитать защищённый файл»; откажи человек —
     сторож считал установщик законченным и запускал старую версию посреди установки. Теперь без списка процессов:
     перед установщиком программа кладёт метку DW_FLAG (update.run рядом с ui.pid), установщик убирает её в конце
-    (dewiar.nsi, «-Завершение» и .onInstFailed). Ждём, пока метка есть, но не дольше ~10 минут.
+    (katya3.nsi, «-Завершение» и .onInstFailed). Ждём, пока метка есть, но не дольше ~10 минут.
     Пути — в переменных окружения DW_EXE, DW_APP, DW_PID, DW_FLAG (кириллица и пробелы в имени пользователя не мешают,
     сам сценарий — только латиница). installer_pid — только для имени файла. -> текст сценария."""
     w = int(wait_s) + 1
@@ -171,7 +171,7 @@ def relaunch_script(installer_pid, wait_s=10):
 
 def _update_cmd(p, here=None):
     r"""Командная строка тихого обновления Windows. №226 (24.10): «Обновить» ставил новую версию в
-    %LOCALAPPDATA%\Programs\Dewiar, даже если Dewiar стоит в другой папке, — передаём установщику ту папку, где
+    %LOCALAPPDATA%\Programs\YaPro Katya_3 Осмысление, даже если YaPro Katya_3 Осмысление стоит в другой папке, — передаём установщику ту папку, где
     работаем сейчас (/D=…: у NSIS это последний ключ и без кавычек, даже с пробелами; поэтому строка, а не список)."""
     try:
         here = Path(here) if here else Path(winshell.pythonw()).resolve().parent.parent
@@ -186,7 +186,7 @@ def relaunch_after(installer_pid, inst_dir, exe, app):
     """Запустить сторожа отдельным процессом cmd без окна; сценарий — во временной папке, удаляет себя сам."""
     import tempfile
     from settings import STATE_DIR
-    f = Path(tempfile.gettempdir()) / f"dewiar-relaunch-{int(installer_pid)}.cmd"
+    f = Path(tempfile.gettempdir()) / f"katya3-relaunch-{int(installer_pid)}.cmd"
     f.write_text(relaunch_script(installer_pid), encoding="ascii")
     env = dict(os.environ, DW_EXE=str(exe), DW_APP=str(app), DW_PID=str(STATE_DIR / "ui.pid"), DW_FLAG=str(STATE_DIR / "update.run"))
     subprocess.Popen(["cmd.exe", "/d", "/c", str(f)], env=env, close_fds=True,
@@ -252,11 +252,11 @@ def nvidia_driver():
 def composited_x11():
     """Можно ли сделать виджет прозрачным окном (гладкие скругления вместо ступенек формы X Shape): X11 с
     композитором (GNOME, KDE, Xfce с compositing). Выключить — ui.hud_smooth: false (студия → «Оформление») или
-    DEWIAR_HUD_SOLID=1. №234 (24.10, Альт 11.2, гибридная графика NVIDIA): «GUI вокруг аватара проявляется на долю
+    KATYA3_HUD_SOLID=1. №234 (24.10, Альт 11.2, гибридная графика NVIDIA): «GUI вокруг аватара проявляется на долю
     секунды раз в 20–30 секунд… при наведении элементы вспыхивают на один кадр и пропадают» — прозрачное окно на
     драйвере NVIDIA показывало только что перерисованное (портрет), фон и кнопки — лишь при полной перерисовке.
     С драйвером NVIDIA — сплошное окно с формой X Shape, как до прозрачности (углы чуть ступенькой, зато всё видно)."""
-    if os.environ.get("DEWIAR_HUD_SOLID") == "1" or ui_settings().get("hud_smooth") is False or nvidia_driver():
+    if os.environ.get("KATYA3_HUD_SOLID") == "1" or ui_settings().get("hud_smooth") is False or nvidia_driver():
         return False
     try:
         import gi
@@ -343,8 +343,8 @@ def wayland_blur_hint(scale):
             return False
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(str(scale))
-        subprocess.Popen(["notify-send", "-a", "Dewiar", "Dewiar: текст может быть размытым",
-                          f"У экрана масштаб {round(scale * 100)} %, и GNOME растягивает окно Dewiar. Чёткий текст: студия → "
+        subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление: текст может быть размытым",
+                          f"У экрана масштаб {round(scale * 100)} %, и GNOME растягивает окно. Чёткий текст: студия → "
                           "«Оформление» → «Чёткий текст на Wayland»."], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
     except Exception:  # noqa: BLE001
@@ -354,7 +354,7 @@ def wayland_blur_hint(scale):
 # №576 (Omarchy, Hyprland): плиточный менеджер окон растянул виджет в «плитку» — тёмная рамка на весь экран, а сам виджет
 # маленьким квадратом посередине. Свои окна-карточки просим держать плавающими, без рамки и тени (правила живут до выхода
 # из сеанса; синтаксис у Hyprland менялся — пробуем по очереди, что приняли — в ui.log)
-HYPR_FLOAT = r"^(Dewiar|Dewiar — значок|Dewiar — напоминание|Dewiar — закинуть идею|Dewiar — вырезать с экрана|Dewiar — суфлёр)$"
+HYPR_FLOAT = r"^(YaPro Katya_3 Осмысление|YaPro Katya_3 Осмысление — значок|YaPro Katya_3 Осмысление — напоминание|YaPro Katya_3 Осмысление — закинуть идею|YaPro Katya_3 Осмысление — вырезать с экрана|YaPro Katya_3 Осмысление — суфлёр)$"
 
 
 def webkit_version():
@@ -391,16 +391,16 @@ def webkit_env(ver, gpu=False, legacy=None, wayland=False, nvidia=False):
 
 
 def hypr_rules(run=None):
-    """Hyprland: окна-карточки Dewiar — плавающие, без рамки и тени, виджет — на всех рабочих столах. -> принятый вариант или ""."""
+    """Hyprland: окна-карточки YaPro Katya_3 Осмысление — плавающие, без рамки и тени, виджет — на всех рабочих столах. -> принятый вариант или ""."""
     if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") or not (run or shutil.which("hyprctl")):
         return ""
     run = run or (lambda args: subprocess.run(["hyprctl", *args], capture_output=True, text=True, timeout=5).stdout)
     t = HYPR_FLOAT
     tries = {
-        "windowrulev2": [f"{r}, class:^(Dewiar)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(Dewiar)$, title:^(Dewiar)$"],
-        "windowrule": [f"{r}, class:^(Dewiar)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(Dewiar)$, title:^(Dewiar)$"],
-        "windowrule ": [f"match:class ^(Dewiar)$, match:title {t}, float on, border_size 0, no_shadow on",
-                        "match:class ^(Dewiar)$, match:title ^(Dewiar)$, pin on"],
+        "windowrulev2": [f"{r}, class:^(YaPro Katya_3 Осмысление)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(YaPro Katya_3 Осмысление)$, title:^(YaPro Katya_3 Осмысление)$"],
+        "windowrule": [f"{r}, class:^(YaPro Katya_3 Осмысление)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(YaPro Katya_3 Осмысление)$, title:^(YaPro Katya_3 Осмысление)$"],
+        "windowrule ": [f"match:class ^(YaPro Katya_3 Осмысление)$, match:title {t}, float on, border_size 0, no_shadow on",
+                        "match:class ^(YaPro Katya_3 Осмысление)$, match:title ^(YaPro Katya_3 Осмысление)$, pin on"],
     }
     for kw, rules in tries.items():
         try:
@@ -408,9 +408,9 @@ def hypr_rules(run=None):
         except Exception:  # noqa: BLE001
             return ""
         if out and all(x.strip() == "ok" for x in str(out).split("\n\n") if x.strip()) and "ok" in str(out):
-            _ui_log(f"окна: Hyprland — карточки Dewiar плавающие ({kw.strip()}, №576)")
+            _ui_log(f"окна: Hyprland — карточки приложения плавающие ({kw.strip()}, №576)")
             return kw.strip() + ("" if kw == kw.strip() else " (новый)")
-    _ui_log("окна: Hyprland не принял правила для окон Dewiar — сделайте их плавающими сами (windowrule float, class Dewiar)")
+    _ui_log("окна: Hyprland не принял правила для окон приложения — сделайте их плавающими сами")
     return ""
 
 
@@ -434,14 +434,14 @@ def gtk_missing():
 
 
 def gtk_tip():
-    """Как поставить GTK/WebKit — командой своего дистрибутива; потом пересобрать окружение Dewiar."""
+    """Как поставить GTK/WebKit — командой своего дистрибутива; потом пересобрать окружение YaPro Katya_3 Осмысление."""
     cmd = next((c for exe, c in (("pacman", "sudo pacman -S --needed python-gobject gtk3 webkit2gtk-4.1"),
                                   ("apt-get", "sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1"),
                                   ("dnf", "sudo dnf install python3-gobject gtk3 webkit2gtk4.1"),
                                   ("zypper", "sudo zypper install python3-gobject typelib-1_0-WebKit2-4_1"))
                 if shutil.which(exe)), "поставьте PyGObject, GTK 3 и WebKit2GTK 4.1")
-    env = "/opt/dewiar/dewiar-env"
-    return cmd + (f", затем sudo {env} (пересоберёт окружение Dewiar) и перезапустите Dewiar" if os.path.exists(env) else "")
+    env = "/opt/katya3/katya3-env"
+    return cmd + (f", затем sudo {env} (пересоберёт окружение приложения) и перезапустите YaPro Katya_3 Осмысление" if os.path.exists(env) else "")
 
 
 def set_zoom_sizes(z):
@@ -456,14 +456,14 @@ def set_zoom_sizes(z):
 def card_r():
     """Скругление карточки под масштаб — как в странице (border-radius × zoom)."""
     return int(round(CARD_RADIUS * ZOOM[0]))
-ALARM_TITLE = "Dewiar — напоминание"
-CAPTURE_TITLE = "Dewiar — закинуть идею"
+ALARM_TITLE = "YaPro Katya_3 Осмысление — напоминание"
+CAPTURE_TITLE = "YaPro Katya_3 Осмысление — закинуть идею"
 CAPTURE_RADIUS = 24
 CAPTURE_BAR, CAPTURE_BTNS = 58, 60       # заголовок окна идеи (capture.html, header): высота и место под крестик справа
 ALARM_RADIUS = 26
-SNIP_TITLE = "Dewiar — вырезать с экрана"
-SCENE_TITLE = "Dewiar — образы"
-PAD_TITLE = "Dewiar — блокнот"
+SNIP_TITLE = "YaPro Katya_3 Осмысление — вырезать с экрана"
+SCENE_TITLE = "YaPro Katya_3 Осмысление — образы"
+PAD_TITLE = "YaPro Katya_3 Осмысление — блокнот"
 PAD_W, PAD_MIN_H, PAD_GAP, PAD_RADIUS = 440, 520, 14, 22   # блокнот у виджета (pad.html): ширина, высота не меньше, зазор
 PAD_W_MIN, PAD_W_MAX, PAD_H_MIN = 320, 1100, 300   # пределы своего размера листа (растягивают за нижний уголок), px при 100 %
 PAD_CLIP = 16                           # «крепления» блокнота к виджету (просьба 20.10: «соединить условными крепежами»): высота
@@ -477,11 +477,11 @@ def pad_rects(side, w, h, gap, clips, radius):
     out = [(x + x0, y, ww, hh) for x, y, ww, hh in _shape_rects("pad", w, h, radius, exact=True)]
     cx = w if side == "left" else 0
     return out + [(cx, int(y), gap, int(ch)) for y, ch in clips]
-PROMPTER_TITLE = "Dewiar — суфлёр"
+PROMPTER_TITLE = "YaPro Katya_3 Осмысление — суфлёр"
 PROMPTER_RADIUS = 24
 PROMPTER_WH, PROMPTER_MIN = (440, 680), (360, 420)   # №364: размер по умолчанию и наименьший (уголок внизу справа)
 PROMPTER_BAR, PROMPTER_BTNS = 56, 180   # заголовок суфлёра (prompter.html, header): высота и место под кнопки справа
-STUDIO_TITLE = "Dewiar — студия"
+STUDIO_TITLE = "YaPro Katya_3 Осмысление — студия"
 STUDIO_RADIUS = 12              # скругление углов студии (своя рамка в Linux)
 STUDIO_BAR = 38                 # высота своей полосы заголовка, px — как в settings.html
 STUDIO_BTNS = 132               # ширина кнопок «свернуть/развернуть/закрыть» справа на полосе
@@ -517,7 +517,7 @@ def ui_settings():
 
 
 def ui_zoom_q():
-    """Масштаб и текст студии — сразу в адресе (№834, 17.11: «открываешь — шрифт крупный, свернёшь Лиру — уменьшается,
+    """Масштаб и текст студии — сразу в адресе (№834, 17.11: «открываешь — шрифт крупный, свернёшь Катю — уменьшается,
     что-то исчезает из меню»: масштаб из настроек ставился только после связи с ядром). -> «&zoom=…&text=…» или ""."""
     ui = ui_settings()
     out = ""
@@ -533,7 +533,7 @@ def ui_zoom_q():
 
 def studio_go_js(page):
     """JS для открытой студии: перейти в раздел page. «topup» (0.82.1) — «Мозг» с раскрытой панелью оплаты (studioGo в
-    ui/studio/dewiar.js); студия старее — просто кнопка раздела."""
+    ui/studio/katya3.js); студия старее — просто кнопка раздела."""
     p = json.dumps(str(page))
     return (f"(window.studioGo || (p => (document.querySelector('nav button[data-p=\"' + p + '\"]') || {{click(){{}}}}).click()))"
             f"({p} === 'topup' && !window.studioGo ? 'brain' : {p})")
@@ -562,8 +562,8 @@ def core_alive():
 
 
 def ensure_core():
-    """Поднять ядро, если оно не отвечает на своём порту. Linux: служба systemd dewiar-core; её нет (запуск из
-    исходников) — свой процесс с журналом в $XDG_RUNTIME_DIR/dewiar-core.log. Windows: служб нет — отдельный
+    """Поднять ядро, если оно не отвечает на своём порту. Linux: служба systemd katya3-core; её нет (запуск из
+    исходников) — свой процесс с журналом в $XDG_RUNTIME_DIR/katya3-core.log. Windows: служб нет — отдельный
     процесс без окна (запомнен в CORE_PROC). Ждёт ядро несколько секунд, но не дольше."""
     if core_alive():
         return
@@ -574,18 +574,18 @@ def ensure_core():
                 return
             time.sleep(0.25)
         return
-    subprocess.run(["systemctl", "--user", "start", "dewiar-core.service"], capture_output=True)
+    subprocess.run(["systemctl", "--user", "start", "katya3-core.service"], capture_output=True)
     for _ in range(10):
         if core_alive():
             return
         time.sleep(0.3)
-    if subprocess.run(["systemctl", "--user", "cat", "dewiar-core.service"], capture_output=True).returncode != 0:
+    if subprocess.run(["systemctl", "--user", "cat", "katya3-core.service"], capture_output=True).returncode != 0:
         # без службы — те же предосторожности, что у службы: потолок памяти (memcap) и уступчивость (nice 5)
         import memcap
-        log = open(Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "dewiar-core.log", "a")
-        subprocess.Popen(memcap.scope_cmd([sys.executable, str(ROOT / "core/main.py")], "core", "Dewiar — ядро"),
+        log = open(Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "katya3-core.log", "a")
+        subprocess.Popen(memcap.scope_cmd([sys.executable, str(ROOT / "core/main.py")], "core", "YaPro Katya_3 Осмысление — ядро"),
                          stdout=log, stderr=log, start_new_session=True, preexec_fn=lambda: os.nice(5),
-                         env={k: v for k, v in os.environ.items() if k != "DEWIAR_BOX"})
+                         env={k: v for k, v in os.environ.items() if k != "KATYA3_BOX"})
 
 
 def _core_call(token, cmd, timeout=4):
@@ -600,7 +600,7 @@ def _core_call(token, cmd, timeout=4):
 
 def core_version(token, timeout=3):
     """Версия ядра, которое сейчас отвечает на порту ("" — не узнали). Нужна, чтобы новые окна не прицепились к ядру
-    прежней версии: на Mac ядро живёт в своей сессии и переживает закрытие окон и замену Dewiar.app (№889, 19.11:
+    прежней версии: на Mac ядро живёт в своей сессии и переживает закрытие окон и замену YaPro Katya_3 Осмысление.app (№889, 19.11:
     «в „Программах“ 1.0.34, а запускается 1.0.32»)."""
     try:
         from wslocal import connect   # №1477: без системного прокси
@@ -705,21 +705,21 @@ def core_watch(api=None, limit=240, tries=2):
         st = {}
     if st and winav.looks_blocked(error, st.get("missing")):
         winav.copy_text(st["paths"][0])
-        text = "Dewiar не смог запуститься.\n\n" + winav.message(st, error)
+        text = "YaPro Katya_3 Осмысление не смог запуститься.\n\n" + winav.message(st, error)
         if (st.get("main") or {}).get("kind") == "defender":
-            if winshell.ask_yes_no(text + "\n\nДобавить Dewiar в исключения Защитника Windows сейчас?"):
+            if winshell.ask_yes_no(text + "\n\nДобавить YaPro Katya_3 Осмысление в исключения Защитника Windows сейчас?"):
                 winav.defender_exclude(st["paths"])
                 time.sleep(8)
                 if st.get("missing"):
-                    winshell.message_box("Готово. Теперь запустите установщик Dewiar ещё раз — он вернёт убранные файлы.")
+                    winshell.message_box("Готово. Теперь запустите установщик YaPro Katya_3 Осмысление ещё раз — он вернёт убранные файлы.")
                 else:
                     start_core_win()
                     return core_watch(api, 120, 0) if limit > 120 else False
         else:
-            winshell.message_box(text + "\n\nПотом запустите Dewiar снова.", wait=True)
+            winshell.message_box(text + "\n\nПотом запустите YaPro Katya_3 Осмысление снова.", wait=True)
         return False
-    winshell.message_box("Ядро Dewiar не запустилось" + (f": {error[:300]}" if error else "") + ".\n\nСделайте, пожалуйста: "
-                         "меню «Пуск» → «Dewiar — диагностика» — на рабочем столе появится файл отчёта, пришлите его разработчику.")
+    winshell.message_box("Ядро YaPro Katya_3 Осмысление не запустилось" + (f": {error[:300]}" if error else "") + ".\n\nСделайте, пожалуйста: "
+                         "меню «Пуск» → «YaPro Katya_3 Осмысление — диагностика» — на рабочем столе появится файл отчёта, пришлите его разработчику.")
     return False
 
 
@@ -768,7 +768,7 @@ def lock(name):
     Windows — именованный мьютекс в winshell), или None, если экземпляр уже запущен."""
     if WIN:
         return True if winshell.single_instance(name) else None
-    path = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"dewiar-{name}-{os.getuid()}.lock"
+    path = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"katya3-{name}-{os.getuid()}.lock"
     fh = open(path, "w")
     try:
         fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -1108,7 +1108,7 @@ class Api:
     def _url(self, page, extra=""):
         # Windows: окно (WebView2 через .NET Uri) и браузер через «открыть файл» теряют «?token=…» у адресов file://
         # и показывают «Файл не найден» — поэтому там страницы отдаёт маленький локальный веб-сервер (только папка ui).
-        base = ui_http_base() if WIN or os.environ.get("DEWIAR_UI_HTTP") else None
+        base = ui_http_base() if WIN or os.environ.get("KATYA3_UI_HTTP") else None
         try:                                           # язык окна (0.88) — с первой отрисовки, без вспышки русского
             import i18n
             lang = i18n.resolve(ui_settings().get("lang"))
@@ -1211,7 +1211,7 @@ class Api:
                 from gi.repository import Gdk, Gtk
                 cb = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
                 cb.set_text(text, -1)
-                cb.store()                                   # текст остаётся в буфере и после закрытия Dewiar
+                cb.store()                                   # текст остаётся в буфере и после закрытия YaPro Katya_3 Осмысление
                 return True
             return bool(self._gtk(put, timeout=3))
         except Exception as e:  # noqa: BLE001
@@ -1485,7 +1485,7 @@ class Api:
                 if h:
                     try:
                         winshell.tool_window(h)
-                        winshell.set_icon(h, ROOT / "icons" / "dewiar.ico")      # №260: и в Alt+Tab, если покажется
+                        winshell.set_icon(h, ROOT / "icons" / "katya3.ico")      # №260: и в Alt+Tab, если покажется
                         winshell.shape(h, m, card_r())
                     except Exception as e:  # noqa: BLE001
                         print(f"Форма окна не задана: {e}", file=sys.stderr)
@@ -1862,9 +1862,9 @@ class Api:
         self.in_tray, self.popped = True, False
         self._hide_now()
         if first and not quiet:
-            where = "значок Dewiar возле часов" if WIN or self._tray else "«Dewiar» в меню приложений"
-            _notify(f"Dewiar в трее и слушает. Появится сам, когда позовёте по имени или придёт напоминание. "
-                    f"Вернуть — {where} или скажите «покажись»; выключить совсем — «Выйти из Dewiar» там же.")
+            where = "значок YaPro Katya_3 Осмысление возле часов" if WIN or self._tray else "«YaPro Katya_3 Осмысление» в меню приложений"
+            _notify(f"YaPro Katya_3 Осмысление в трее и слушает. Появится сам, когда позовёте по имени или придёт напоминание. "
+                    f"Вернуть — {where} или скажите «покажись»; выключить совсем — «Выйти из YaPro Katya_3 Осмысление» там же.")
         return True
 
     def tray_back(self):
@@ -1902,10 +1902,10 @@ class Api:
         return True
 
     def bring_back(self):
-        """Linux: Dewiar запустили ещё раз (меню приложений, `dewiar`) — виджет поверх и целиком на экране этого
+        """Linux: YaPro Katya_3 Осмысление запустили ещё раз (меню приложений, `katya3`) — виджет поверх и целиком на экране этого
         монитора. GitHub #7 (Kubuntu, KDE): «после того как закрыл окно, больше никакими способами не появилось» —
         повторный запуск только «будил» уже запущенный интерфейс, а виджет мог остаться за краем экрана.
-        Windows (№512, 03.11): «Dewiar не запускается» — виджет работал, но его не было видно, а повторный запуск ярлыка
+        Windows (№512, 03.11): «YaPro Katya_3 Осмысление не запускается» — виджет работал, но его не было видно, а повторный запуск ярлыка
         только открывал студию. Теперь и там: виджет — целиком на видимом месте рабочей области и поверх окон."""
         if WIN:
             h = self._hwnd(self.mode)
@@ -1961,10 +1961,10 @@ class Api:
         """Видеокодек для уроков в окне программы (30.10, владелец, Ubuntu 0.70: «на убунте не открывается видео, только
         в браузере»): WebKitGTK играет MP4 (H.264) только с gstreamer1.0-libav — в Recommends пакета он есть, но при
         обновлении поверх старой версии или dpkg -i его не ставят. Одна кнопка: pkexec apt-get (система спросит пароль).
-        Новый кодек окно увидит после перезапуска Dewiar. DEWIAR_CODEC_CMD — команда вместо pkexec apt-get, для проверок."""
+        Новый кодек окно увидит после перезапуска YaPro Katya_3 Осмысление. KATYA3_CODEC_CMD — команда вместо pkexec apt-get, для проверок."""
         if WIN:
             return {"ok": False, "error": "на Windows кодек уже есть"}
-        cmd = os.environ.get("DEWIAR_CODEC_CMD")
+        cmd = os.environ.get("KATYA3_CODEC_CMD")
         if cmd:
             cmd = cmd.split()
         elif shutil.which("apt-get") and shutil.which("pkexec"):
@@ -1975,7 +1975,7 @@ class Api:
             r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=900)
         except (OSError, subprocess.TimeoutExpired) as e:
             return {"ok": False, "error": f"не получилось: {e}"}
-        if r.returncode in (126, 127) and not os.environ.get("DEWIAR_CODEC_CMD"):
+        if r.returncode in (126, 127) and not os.environ.get("KATYA3_CODEC_CMD"):
             return {"ok": False, "error": "окно пароля закрыли — нажмите ещё раз и введите пароль от компьютера"}
         if r.returncode:
             tail = ((r.stdout or "").strip().splitlines()[-1:] or [""])[0][:200]
@@ -1996,7 +1996,7 @@ class Api:
         return True
 
     def set_on_top(self, on):
-        """Идея №48: окно Лиры поверх всех окон — или как обычное окно (студия → «Оформление»; виджет зовёт при смене).
+        """Идея №48: окно Кати поверх всех окон — или как обычное окно (студия → «Оформление»; виджет зовёт при смене).
         №438 (31.10, Windows 11: «зависает сразу после запуска, окошко не передвинешь, после перезагрузки окна не видно;
         0.67 — последняя рабочая»): pywebview ставит Form.TopMost прямо из потока вызова из страницы, а не из потока
         окна — у кого «поверх» выключено, виджет при каждой загрузке звал это и окно повисало. Теперь: то же значение —
@@ -2072,21 +2072,21 @@ class Api:
         """Поставить обновление, которое ядро скачало и проверило. Путь приходит со страницы, поэтому принимаем
         только файл из STATE_DIR/updates. Linux: pkexec apt-get (GNOME спросит пароль) в фоне — ход в
         update_progress(); после установки интерфейс перезапускается сам, ядро перезапускает установщик пакета.
-        DEWIAR_UPDATE_CMD — команда вместо pkexec apt-get, для проверок без root."""
+        KATYA3_UPDATE_CMD — команда вместо pkexec apt-get, для проверок без root."""
         p = Path(path or "").resolve()
         from settings import STATE_DIR
         allowed = STATE_DIR.resolve() / "updates"
         if WIN:
             return self._install_update_win(p, allowed)
         if allowed not in p.parents or p.suffix != ".deb" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление Dewiar"}
-        cmd = os.environ.get("DEWIAR_UPDATE_CMD")
+            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
+        cmd = os.environ.get("KATYA3_UPDATE_CMD")
         # APT::Status-Fd=1 — apt пишет в вывод строки «pmstatus:…:процент:…», по ним _run_update считает ход
         if cmd:
             cmd = cmd.split() + [str(p)]
-        elif not shutil.which("dpkg") and Path("/opt/dewiar/install.sh").is_file():
+        elif not shutil.which("dpkg") and Path("/opt/katya3/install.sh").is_file():
             # не Debian/Ubuntu (Arch, Fedora, openSUSE…): поставили install.sh — им же и обновляемся (файлы пакета без dpkg)
-            cmd = ["pkexec", "bash", "/opt/dewiar/install.sh", "--yes", "--no-deps", "--deb", str(p)]
+            cmd = ["pkexec", "bash", "/opt/katya3/install.sh", "--yes", "--no-deps", "--deb", str(p)]
         else:
             cmd = ["pkexec", "apt-get", "install", "-y", "--allow-downgrades", "-o", "APT::Status-Fd=1", str(p)]
         if getattr(self, "_upd", {}).get("stage") in ("auth", "install"):
@@ -2101,7 +2101,7 @@ class Api:
     def _run_update(self, cmd):
         """Ставим пакет (поток update) и рассказываем студии, что происходит (update_progress):
         auth (ждём пароль) → install → restart или error. Проценты грубые: dpkg — до 60 %, шаги установщика
-        пакета (строки «Dewiar: …») — 62 и 85 %."""
+        пакета (строки «YaPro Katya_3 Осмысление: …») — 62 и 85 %."""
         u = self._upd
         try:
             proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
@@ -2122,7 +2122,7 @@ class Api:
             if m:                                            # прогресс dpkg: распаковка → настройка
                 u["pct"] = max(u["pct"], min(95, int(float(m.group(1)) * 0.6)))
                 continue
-            if ln.startswith("Dewiar:"):                     # шаги нашего установщика (библиотеки, модель)
+            if ln.startswith("YaPro Katya_3 Осмысление:"):                     # шаги нашего установщика (библиотеки, модель)
                 u["line"] = ln[7:].strip()
                 u["pct"] = max(u["pct"], 62 if "готовлю" in ln else 85 if "установлены" in ln or "модель" in ln else u["pct"])
             elif ln.startswith(("Unpacking", "Распаковывается", "Preparing", "Подготовка")):
@@ -2131,18 +2131,18 @@ class Api:
                 u["line"], u["pct"] = "настраиваю…", max(u["pct"], 55)
         rc = proc.wait()
         if rc and not WIN:
-            # apt мог «упасть» из-за чужого сломанного пакета (например, драйвер NVIDIA под новое ядро), а Dewiar
+            # apt мог «упасть» из-за чужого сломанного пакета (например, драйвер NVIDIA под новое ядро), а YaPro Katya_3 Осмысление
             # при этом поставился. Проверяем сам пакет: стоит нужная версия — значит, обновление удалось.
             m = re.search(r"_(\d+(?:\.\d+)+)_all\.deb$", cmd[-1])
             try:
-                q = subprocess.run(["dpkg-query", "-W", "-f=${Status}|${Version}", "dewiar-assistant"],
+                q = subprocess.run(["dpkg-query", "-W", "-f=${Status}|${Version}", "katya3-assistant"],
                                    capture_output=True, text=True, timeout=10).stdout
             except (OSError, subprocess.SubprocessError):
                 q = ""
             if m and q.startswith("install ok installed|") and q.split("|", 1)[1].strip() == m.group(1):
-                others = sorted({mm.group(1) for x in tail for mm in [re.search(r"dpkg: (?:ошибка при обработке пакета|error processing package) (\S+)", x)] if mm} - {"dewiar-assistant"})
-                u["note"] = ("Dewiar обновлён. В системе есть другие недонастроенные пакеты"
-                             + (f" ({', '.join(others[:3])})" if others else "") + " — это не мешает Dewiar.")
+                others = sorted({mm.group(1) for x in tail for mm in [re.search(r"dpkg: (?:ошибка при обработке пакета|error processing package) (\S+)", x)] if mm} - {"katya3-assistant"})
+                u["note"] = ("YaPro Katya_3 Осмысление обновлён. В системе есть другие недонастроенные пакеты"
+                             + (f" ({', '.join(others[:3])})" if others else "") + " — это не мешает YaPro Katya_3 Осмысление.")
                 rc = 0
         if rc:
             # настоящая причина — строки dpkg/E:, а не предупреждение dpkg-preconfigure про stdin
@@ -2155,7 +2155,7 @@ class Api:
                 import shlex
                 err += ". Можно поставить и в терминале: sudo " + " ".join(shlex.quote(x) for x in cmd[1:] if x not in ("-o", "APT::Status-Fd=1"))
             try:
-                (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "dewiar-update.log").write_text("\n".join(tail), encoding="utf-8")
+                (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "katya3-update.log").write_text("\n".join(tail), encoding="utf-8")
             except OSError:
                 pass
             u.update(stage="error", error=err)
@@ -2173,8 +2173,8 @@ class Api:
         """№1342 (06.12, «второй раз за сутки уведомление о новой версии вылетает именно во время запущенной игры»):
         True — игра, фильм или презентация на весь экран; виджет тогда не предлагает обновиться, а ждёт."""
         try:
-            import liranode
-            return bool(liranode.SYS.fullscreen())
+            import katyanode
+            return bool(katyanode.SYS.fullscreen())
         except Exception:  # noqa: BLE001
             return False
 
@@ -2189,8 +2189,8 @@ class Api:
         """Windows: остановить ядро (иначе его файлы заняты), запустить установщик тихо (/S /UPDATE) и выйти —
         установщик заменит файлы и сам запустит новую версию. Права администратора не нужны (установка в профиль)."""
         if allowed not in p.parents or p.suffix.lower() != ".exe" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление Dewiar"}
-        # №1196 (30.11): Dewiar поставили в «D:\Program Files\Dewiar» (первый раз — с правами администратора), а тихое
+            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
+        # №1196 (30.11): YaPro Katya_3 Осмысление поставили в «D:\Program Files\YaPro Katya_3 Осмысление» (первый раз — с правами администратора), а тихое
         # обновление идёт без них — «Невозможно открыть файл для записи … LICENSE.txt», и так при каждом обновлении.
         # Папка закрыта для записи — тот же установщик с правами администратора (Windows спросит один раз за обновление);
         # новую версию запускает сторож (без этих прав), а не установщик (/NOLAUNCH)
@@ -2199,7 +2199,7 @@ class Api:
         except Exception:  # noqa: BLE001
             here = None
         admin = bool(here and (here / "app" / "ui" / "app.py").is_file() and not winshell.can_write(here))
-        self._remember_pos("перед обновлением")   # №1270: «положение Лиры не сохранила» — установщик гасит окна без «Выхода»
+        self._remember_pos("перед обновлением")   # №1270: «положение Кати не сохранила» — установщик гасит окна без «Выхода»
         CORE_EXPECTED[0] = time.time() + 600                 # ядро останавливает обновление — сторож не поднимает
         if admin:
             from settings import STATE_DIR
@@ -2213,14 +2213,14 @@ class Api:
                 except OSError:
                     pass
                 CORE_EXPECTED[0] = 0
-                return {"ok": False, "error": f"Dewiar стоит в папке {here}, куда без прав администратора не записать, а Windows их "
-                        "не дала. Нажмите «Обновить» ещё раз и ответьте «Да» — или переустановите Dewiar в папку по умолчанию"}
+                return {"ok": False, "error": f"YaPro Katya_3 Осмысление стоит в папке {here}, куда без прав администратора не записать, а Windows их "
+                        "не дала. Нажмите «Обновить» ещё раз и ответьте «Да» — или переустановите YaPro Katya_3 Осмысление в папку по умолчанию"}
             _ui_log(f"обновление — с правами администратора: папка {here} закрыта для записи")
         try:
             winshell.core_call(WS_PORT, self.token, "quit")
         except Exception:  # noqa: BLE001
             pass
-        _notify("Dewiar обновляется — через минуту-две откроется сам.")
+        _notify("YaPro Katya_3 Осмысление обновляется — через минуту-две откроется сам.")
         try:                                     # метка: после перезапуска ядро сверит версию (updater._check_pending)
             (allowed / "pending.json").write_text(json.dumps({"file": p.name, "ts": time.time()}), encoding="utf-8")
         except OSError:
@@ -2246,13 +2246,13 @@ class Api:
         return {"ok": True}
 
     def run_installer(self, path):
-        """Тихое обновление не встало — открыть скачанный установщик обычным окном (Windows): он сам остановит Dewiar,
+        """Тихое обновление не встало — открыть скачанный установщик обычным окном (Windows): он сам остановит YaPro Katya_3 Осмысление,
         покажет ход и ошибку, если что-то мешает, и запустит новую версию. Только файл из STATE_DIR/updates."""
         p = Path(path or "").resolve()
         from settings import STATE_DIR
         allowed = STATE_DIR.resolve() / "updates"
         if not WIN or allowed not in p.parents or p.suffix.lower() != ".exe" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление Dewiar"}
+            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
         self._remember_pos("перед установщиком")             # №1270: установщик закроет окна — место виджета сохраним сейчас
         CORE_EXPECTED[0] = time.time() + 600                 # установщик остановит ядро — сторож не поднимает
         try:
@@ -2291,8 +2291,8 @@ class Api:
                             pass
                     time.sleep(1.5)
                     start_core_win()
-                elif subprocess.run(["systemctl", "--user", "cat", "dewiar-core.service"], capture_output=True).returncode == 0:
-                    subprocess.run(["systemctl", "--user", "restart", "dewiar-core.service"], capture_output=True, timeout=30)
+                elif subprocess.run(["systemctl", "--user", "cat", "katya3-core.service"], capture_output=True).returncode == 0:
+                    subprocess.run(["systemctl", "--user", "restart", "katya3-core.service"], capture_output=True, timeout=30)
                 else:                                      # из исходников: ядро — просто процесс на нашем порту
                     subprocess.run(["pkill", "-f", "core/main.py"], capture_output=True)
                     time.sleep(1.5)
@@ -2306,7 +2306,7 @@ class Api:
     def quit_all(self):
         """«Выход» из трея, голосом («отключись») или конец главного цикла окон (Windows) — завершить ядро и
         интерфейс. Linux: ядро — служба systemd --user; stop не отключает её автозапуск, так что при следующем
-        входе в систему или запуске Dewiar из меню всё снова работает. Без службы (из исходников) — команда quit."""
+        входе в систему или запуске YaPro Katya_3 Осмысление из меню всё снова работает. Без службы (из исходников) — команда quit."""
         _ui_log("выход: ядро и интерфейс завершаются")
         self._remember_pos()                          # идея №155: следующий запуск — на том же месте
         CORE_EXPECTED[0] = time.time()
@@ -2315,8 +2315,8 @@ class Api:
                 winshell.core_call(WS_PORT, self.token, "quit")
             except Exception:  # noqa: BLE001
                 pass
-        elif subprocess.run(["systemctl", "--user", "cat", "dewiar-core.service"], capture_output=True).returncode == 0:
-            subprocess.run(["systemctl", "--user", "stop", "--no-block", "dewiar-core.service"], capture_output=True, timeout=10)
+        elif subprocess.run(["systemctl", "--user", "cat", "katya3-core.service"], capture_output=True).returncode == 0:
+            subprocess.run(["systemctl", "--user", "stop", "--no-block", "katya3-core.service"], capture_output=True, timeout=10)
         else:
             try:
                 _core_call(self.token, "quit")
@@ -2326,16 +2326,16 @@ class Api:
             self._tray.stop()
         os._exit(0)
 
-    def restart(self, note="Dewiar обновлён."):
+    def restart(self, note="YaPro Katya_3 Осмысление обновлён."):
         """Перезапустить интерфейс новой версией (после обновления) или с другой отрисовкой окон (note — что сказать)."""
         _notify(note)
         if WIN:
             subprocess.Popen([winshell.pythonw(), "-X", "utf8", str(Path(__file__).resolve()), "--autostart"],   # убранный в трей — остаётся в трее
                              creationflags=winshell.DETACHED, close_fds=True)
             os._exit(0)
-        launcher = ROOT / "dewiar"               # /opt/dewiar/dewiar: донастроит службу ядра и откроет виджет
-        try:                                     # DEWIAR_UPDATE_CMD — проверка: перезапускаем этот же файл, без пускача
-            if launcher.is_file() and not os.environ.get("DEWIAR_UPDATE_CMD"):
+        launcher = ROOT / "katya3"               # /opt/katya3/katya3: донастроит службу ядра и откроет виджет
+        try:                                     # KATYA3_UPDATE_CMD — проверка: перезапускаем этот же файл, без пускача
+            if launcher.is_file() and not os.environ.get("KATYA3_UPDATE_CMD"):
                 os.execv("/bin/sh", ["/bin/sh", str(launcher), "--autostart"])
             os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), "--autostart"])
         except OSError as e:
@@ -2344,10 +2344,10 @@ class Api:
     def hide(self):
         if WIN:
             self.wins[self.mode].hide()
-            _notify("Dewiar продолжает слушать. Вернуть виджет — значок Dewiar возле часов.")
+            _notify("YaPro Katya_3 Осмысление продолжает слушать. Вернуть виджет — значок YaPro Katya_3 Осмысление возле часов.")
             return
         self._gtk(lambda: self._gw(self.mode).hide())
-        _notify("Dewiar продолжает слушать. Вернуть виджет — «Dewiar» в меню приложений.")
+        _notify("YaPro Katya_3 Осмысление продолжает слушать. Вернуть виджет — «YaPro Katya_3 Осмысление» в меню приложений.")
 
     SHOT_WAIT = 0.35        # окну — погаснуть до снимка: у GNOME и Windows окно гаснет плавно, ~0,2 с
     SHOT_BACK = 15.0        # страница так и не вернула виджет (упала, закрыли) — вернём сами
@@ -2355,7 +2355,7 @@ class Api:
     def shot_hide(self, on=True):
         """№559 (05.11): «чтобы скриншот делался без окна персонажа». Перед снимком экрана для жалобы («Снять экран» в
         «Сообщить о проблеме», «жучок» у разделов и в виджете) виджет прячется, после — сразу возвращается на место
-        (страница зовёт shot_hide(False) в finally; core.shot в assets/dewiar.js). Студию не трогаем — её и снимают.
+        (страница зовёт shot_hide(False) в finally; core.shot в assets/katya3.js). Студию не трогаем — её и снимают.
         Виджет в трее или уже спрятан для снимка — ничего не делаем. -> спрятали ли (True — потом вернуть)."""
         import threading
         if on:
@@ -2388,7 +2388,7 @@ class Api:
         import webview
         kind = getattr(getattr(webview, "FileDialog", None), "SAVE", None) or webview.SAVE_DIALOG
         res = self._file_dialog(kind, directory=str(Path.home()), save_filename=filename,
-                                                            file_types=("Настройки Dewiar (*.dewiar)", "Все файлы (*.*)"))
+                                                            file_types=("Настройки YaPro Katya_3 Осмысление (*.katya3)", "Все файлы (*.*)"))
         if not res:
             return ""
         path = res if isinstance(res, str) else res[0]
@@ -2409,8 +2409,8 @@ class Api:
         return path
 
     def save_copy(self, src, filename):
-        """«Скачать» файл из «Облака Лиры»: окно «Сохранить как…» и копия файла с диска (без пересылки через страницу).
-        -> путь или "". Копируем только файлы из облака Лиры (их путь дало ядро)."""
+        """«Скачать» файл из «Облака Кати»: окно «Сохранить как…» и копия файла с диска (без пересылки через страницу).
+        -> путь или "". Копируем только файлы из облака Кати (их путь дало ядро)."""
         import shutil
         import webview
         from drive import EXTS, max_for
@@ -2418,7 +2418,7 @@ class Api:
         if not p.is_file():
             raise ValueError("файла нет на этом компьютере")
         if p.suffix.lower() not in EXTS or p.name.startswith(".") or p.stat().st_size > max_for(p.name):
-            raise ValueError("скачать можно только файл из облака Лиры")      # мост окна — не копировщик любых файлов
+            raise ValueError("скачать можно только файл из облака Кати")      # мост окна — не копировщик любых файлов
         kind = getattr(getattr(webview, "FileDialog", None), "SAVE", None) or webview.SAVE_DIALOG
         start = Path.home() / "Downloads" if (Path.home() / "Downloads").is_dir() else Path.home()
         res = self._file_dialog(kind, directory=str(start), save_filename=filename or p.name)
@@ -2557,9 +2557,9 @@ class Api:
                 if hasattr(win.events, ev):
                     getattr(win.events, ev).__iadd__(lambda *a, m=m: __import__("threading").Thread(target=remember, args=(m,), daemon=True).start())
 
-            def icon():                                 # №260: на панели задач — знак Dewiar, а не значок Python
+            def icon():                                 # №260: на панели задач — знак YaPro Katya_3 Осмысление, а не значок Python
                 try:
-                    winshell.set_icon(int(win.native.Handle.ToInt64()), ROOT / "icons" / "dewiar.ico")
+                    winshell.set_icon(int(win.native.Handle.ToInt64()), ROOT / "icons" / "katya3.ico")
                 except Exception as e:  # noqa: BLE001
                     print(f"Значок окна: {e}", file=sys.stderr)
             win.events.shown += lambda *a: __import__("threading").Thread(target=icon, daemon=True).start()
@@ -2811,9 +2811,9 @@ class Api:
     def _studio_focus_hook(self):
         """Владелец 24.11 (Ubuntu): «виджет всегда выше всех — открываю студию, она под виджетом… на чём фокус, то и
         выше». 1.0.67 (владелец 16:49: «стало только хуже» — студия выходит и тут же прячется, виджет мигает, блокнот
-        остаётся сверху): окна Лиры больше не опускаем. Пока студия активна, она сама «поверх всех» — среди окон этого
-        слоя впереди та, с которой работают, и она перекрывает и виджет, и блокнот; ушли из неё — обычное окно, Лира снова
-        над ней. Как у плавающих палитр и мини-плееров. «Поверх всех» у Лиры выключено — студия как обычное окно.
+        остаётся сверху): окна Кати больше не опускаем. Пока студия активна, она сама «поверх всех» — среди окон этого
+        слоя впереди та, с которой работают, и она перекрывает и виджет, и блокнот; ушли из неё — обычное окно, Катя снова
+        над ней. Как у плавающих палитр и мини-плееров. «Поверх всех» у Кати выключено — студия как обычное окно.
         Главный поток GTK; подключается к окну студии один раз."""
         gw = self._studio_gw()
         if gw is None or getattr(gw, "_dw_focus", False):
@@ -2821,7 +2821,7 @@ class Api:
         gw._dw_focus = True
 
         def on_active(g, _p=None):
-            if not ON_TOP[0]:                              # Лира не «поверх всех» — студии слой не нужен
+            if not ON_TOP[0]:                              # Катя не «поверх всех» — студии слой не нужен
                 STUDIO_FRONT[0] = False
                 return
             front = g.is_active()
@@ -2839,7 +2839,7 @@ class Api:
                 _ui_log(f"студия впереди: {e}")
         gw.connect("notify::is-active", on_active)
         gw.connect("destroy", lambda *_: STUDIO_FRONT.__setitem__(0, False))
-        _ui_log(f"студия: слежу за фокусом (Лира поверх всех: {bool(ON_TOP[0])})")
+        _ui_log(f"студия: слежу за фокусом (Катя поверх всех: {bool(ON_TOP[0])})")
         on_active(gw)
 
     def _studio_gw(self):
@@ -2887,7 +2887,7 @@ class Api:
             except Exception:  # noqa: BLE001 — не X11 (Wayland без XWayland)
                 pass
             gw.present_with_time(ts)
-            # «на миг» — только чтобы GNOME пустил вперёд; студия уже активна и Лира «поверх всех» — слой держит
+            # «на миг» — только чтобы GNOME пустил вперёд; студия уже активна и Катя «поверх всех» — слой держит
             # _studio_focus_hook (владелец 24.11, 1.0.67: флажок снимался и под работой — студия пряталась под виджет)
             GLib.timeout_add(700, lambda: (None if (ON_TOP[0] and gw.is_active()) else gw.set_keep_above(False), False)[1])
             return True
@@ -3518,10 +3518,10 @@ class Api:
         err = capture_apply(self, bool(on), key)
         return dict(self.capture_status(), **({"error": err} if err else {}))
 
-    # ---------- «Позвать Лиру» одной клавишей (идея №154, 0.86; ui/hotkey.py kind="mic") ----------
+    # ---------- «Позвать Катю» одной клавишей (идея №154, 0.86; ui/hotkey.py kind="mic") ----------
 
     def mic_hotkey(self):
-        """Нажали сочетание «Позвать Лиру»: ui.mic_key_action "call" (по умолчанию) — как нажатие на лицо: слушает, нажали ещё
+        """Нажали сочетание «Позвать Катю»: ui.mic_key_action "call" (по умолчанию) — как нажатие на лицо: слушает, нажали ещё
         раз — перестала (команда ptt); "mute" — включить/выключить микрофон (mute_toggle)."""
         cmd = "mute_toggle" if ui_settings().get("mic_key_action") == "mute" else "ptt"
         try:
@@ -3530,11 +3530,11 @@ class Api:
             else:
                 _core_call(self.token, cmd)
         except Exception as e:  # noqa: BLE001
-            print(f"«Позвать Лиру»: ядро не ответило ({e})", file=sys.stderr)
+            print(f"«Позвать Катю»: ядро не ответило ({e})", file=sys.stderr)
         return True
 
     def mic_status(self):
-        """Студия: {on, key, action, works, how, command} — как capture_status, для сочетания «Позвать Лиру»."""
+        """Студия: {on, key, action, works, how, command} — как capture_status, для сочетания «Позвать Катю»."""
         import hotkey
         uis = ui_settings()
         key = uis.get("mic_key") or hotkey.DEFAULT_MIC
@@ -3559,7 +3559,7 @@ class Api:
         return out
 
     def mic_set(self, on=True, key="", action=""):
-        """Студия: включить/выключить «Позвать Лиру» одной клавишей, сменить сочетание и что оно делает. -> mic_status()."""
+        """Студия: включить/выключить «Позвать Катю» одной клавишей, сменить сочетание и что оно делает. -> mic_status()."""
         import hotkey
         key = (key or ui_settings().get("mic_key") or hotkey.DEFAULT_MIC).strip()
         if not hotkey.parse(key):
@@ -3573,7 +3573,7 @@ class Api:
             else:
                 _core_save_ui(self.token, patch)
         except Exception as e:  # noqa: BLE001
-            print(f"Настройка «Позвать Лиру» не сохранилась: {e}", file=sys.stderr)
+            print(f"Настройка «Позвать Катю» не сохранилась: {e}", file=sys.stderr)
         err = mic_apply(self, bool(on), key)
         return dict(self.mic_status(), **({"error": err} if err else {}))
 
@@ -3722,7 +3722,7 @@ class Api:
 
     def _pad_pref_side(self):
         """Сторона блокнота, выбранная кнопкой ⇄ на его панели (ui.pad_side: "left" | "right"), или "auto" — к середине
-        экрана. Владелец 24.10: «редактор стал справа от Лиры, раньше был слева — можно переключать?» Не помещается
+        экрана. Владелец 24.10: «редактор стал справа от Кати, раньше был слева — можно переключать?» Не помещается
         с выбранной стороны — встаёт с другой (_pad_geom)."""
         s = getattr(self, "_pad_side_pref", None)
         if s is None:
@@ -3847,7 +3847,7 @@ class Api:
         return self.pad_open(mode)
 
     def play_open(self, game=""):
-        """«Досуг»: «Лира, давай поиграем» (ядро — событие window: play) — лист у виджета с полкой игр;
+        """«Досуг»: «Катя, давай поиграем» (ядро — событие window: play) — лист у виджета с полкой игр;
         game — сразу эта игра («поиграем в змейку» -> "snake")."""
         game = game if re.fullmatch(r"[a-z]{2,12}", str(game or "")) else ""
         if getattr(self, "_pad_on", False):
@@ -3899,7 +3899,7 @@ class Api:
         else:
             self._pad_tries = 0
             self._js("window.padFail && padFail('Блокнот не открылся: окно Windows не создало страницу. Нажмите ещё раз; "
-                     "не поможет — перезапустите Dewiar из трея')")
+                     "не поможет — перезапустите YaPro Katya_3 Осмысление из трея')")
 
     def pad_mode_mark(self, mode):
         """Страница блокнота сама сменила режим (кнопки 🎮 и «к блокноту» на листе) — отметить у виджета."""
@@ -3934,7 +3934,7 @@ class Api:
 
     def pad_open(self, mode="notes"):
         """Окно блокнота (pad.html): одно на всё время; открыть — поставить у карточки и показать.
-        mode="play" — сразу «Досуг» (полка игр в том же листе), mode="pult" — сразу «Пульт Лиры» (ui/padpult.js)."""
+        mode="play" — сразу «Досуг» (полка игр в том же листе), mode="pult" — сразу «Пульт Кати» (ui/padpult.js)."""
         mode = mode if mode in ("play", "pult") else "notes"
         self._pad_mode = mode
         import threading
@@ -4239,7 +4239,7 @@ def no_file_xhr():
 # без запрета «_»): страница звала _studio.evaluate_js(…) — и брала ключ студии, или open_url, quit_all, clip_*.
 # Теперь у каждого окна вместо Api — фасад: только методы из JS_API (без полей и вложенных объектов), и каждый вызов
 # несёт ключ окна (bn= в адресе страницы; его знает только сама страница — фреймы-песочницы адреса не видят).
-# assets/dewiar.js подставляет ключ первым параметром, Python сверяет его (hmac.compare_digest) и в охране
+# assets/katya3.js подставляет ключ первым параметром, Python сверяет его (hmac.compare_digest) и в охране
 # js_bridge_call, и в самом фасаде. Чужой вызов молча отбрасывается: ответа фрейм не получит.
 JS_API = (
     "auto_back", "cancel_back", "capture_set", "capture_status", "mic_set", "mic_status", "card_size", "clip_read", "clip_secret", "clip_text", "clipboard_image", "screen_png",
@@ -4328,11 +4328,11 @@ def _bridge_guard(orig):
             _BRIDGE_SAID.add(name)
             print(f"Мост окна: отклонён вызов «{name}» (не из списка или без ключа окна — фрейм страницы?)", file=sys.stderr)
         return None
-    js_bridge_call._dewiar = True
+    js_bridge_call._katya3 = True
     return js_bridge_call
 
 
-UI_NAV_OK = []                # ещё адреса страниц программы: локальный веб-сервер папки ui (DEWIAR_UI_HTTP), проверки
+UI_NAV_OK = []                # ещё адреса страниц программы: локальный веб-сервер папки ui (KATYA3_UI_HTTP), проверки
 
 
 def ui_path_ok(uri):
@@ -4351,7 +4351,7 @@ def ui_path_ok(uri):
 
 def nav_verdict(uri, gesture):
     """Переход окна или фрейма (GTK): "ok" — пустить, "block" — не пускать, "outside" — открыть системным браузером.
-    13.11 (владелец, Ubuntu): ссылка в блокноте виджета открылась прямо в окне Лиры — как браузер, без «назад». Сайт по
+    13.11 (владелец, Ubuntu): ссылка в блокноте виджета открылась прямо в окне Кати — как браузер, без «назад». Сайт по
     нажатию человека — в его браузер, а не внутрь окна; сам по себе (без нажатия) — никуда, как и было."""
     if ui_path_ok(uri):
         return "ok"
@@ -4371,11 +4371,11 @@ def guard_bridge(gui=""):
         print(f"Мост окна: охрана не поставлена ({e})", file=sys.stderr)
         return False
     cur = U.js_bridge_call
-    g = cur if getattr(cur, "_dewiar", False) else _bridge_guard(cur)
+    g = cur if getattr(cur, "_katya3", False) else _bridge_guard(cur)
     U.js_bridge_call = g
     for name, mod in list(sys.modules.items()):
         if name.startswith("webview.platforms.") and getattr(mod, "js_bridge_call", None) is not None \
-                and not getattr(mod.js_bridge_call, "_dewiar", False):
+                and not getattr(mod.js_bridge_call, "_katya3", False):
             mod.js_bridge_call = g
     if gui == "gtk":
         try:
@@ -4383,7 +4383,7 @@ def guard_bridge(gui=""):
             if getattr(G, "js_bridge_call", g) is not g:
                 G.js_bridge_call = g
             BV = G.BrowserView
-            if not getattr(BV.on_js_bridge_call, "_dewiar", False):
+            if not getattr(BV.on_js_bridge_call, "_katya3", False):
                 orig_call = BV.on_js_bridge_call
 
                 def on_js_bridge_call(self, manager, message):
@@ -4394,9 +4394,9 @@ def guard_bridge(gui=""):
                     except Exception:  # noqa: BLE001
                         return None
                     return orig_call(self, manager, message)
-                on_js_bridge_call._dewiar = True
+                on_js_bridge_call._katya3 = True
                 BV.on_js_bridge_call = on_js_bridge_call
-            if not getattr(BV.on_navigation, "_dewiar", False):
+            if not getattr(BV.on_navigation, "_katya3", False):
                 orig_nav = BV.on_navigation
 
                 def on_navigation(self, webview, decision, decision_type):
@@ -4414,17 +4414,17 @@ def guard_bridge(gui=""):
                     except Exception:  # noqa: BLE001
                         pass
                     return orig_nav(self, webview, decision, decision_type)
-                on_navigation._dewiar = True
+                on_navigation._katya3 = True
                 BV.on_navigation = on_navigation
         except Exception as e:  # noqa: BLE001
             print(f"Мост окна: охрана GTK не полная ({e})", file=sys.stderr)
-    return getattr(U.js_bridge_call, "_dewiar", False)
+    return getattr(U.js_bridge_call, "_katya3", False)
 
 
 def harden_webview(gui=""):
     """Всё, что окна pywebview должны получить до webview.start: без XHR к file:// и мост только своей странице."""
     no_file_xhr()
-    if os.environ.get("DEWIAR_UI_HTTP") and not WIN:
+    if os.environ.get("KATYA3_UI_HTTP") and not WIN:
         try:
             UI_NAV_OK.append(ui_http_base())
         except Exception:  # noqa: BLE001
@@ -4472,7 +4472,7 @@ def nowin_mark(on):
 
 
 def nowin_updates(api, every=3.0):
-    """№1349 (06.12, Windows без окон — виджет дважды не загрузился, студия в браузере): Dewiar 1.1.9 неделю не мог
+    """№1349 (06.12, Windows без окон — виджет дважды не загрузился, студия в браузере): YaPro Katya_3 Осмысление 1.1.9 неделю не мог
     обновиться — «Доступна версия… — нажмите» показывает только виджет, а его нет. Теперь интерфейс без окон сам ставит
     скачанное, когда ядро попросит (updates/install.want: «обнови» голосом или в чате, «Обновить» в студии, или вас 10 минут
     нет — как update_auto у виджета). Просьба свежая (15 мин) и файл на месте — тот же install_update, что у кнопки."""
@@ -4503,7 +4503,7 @@ def nowin_updates(api, every=3.0):
                 r = {"ok": False, "error": str(e)}
             if not (r or {}).get("ok"):
                 _ui_log(f"обновление без окон не встало: {(r or {}).get('error')}")
-                _notify(f"Dewiar: обновление не встало — {(r or {}).get('error') or 'ошибка'}")
+                _notify(f"YaPro Katya_3 Осмысление: обновление не встало — {(r or {}).get('error') or 'ошибка'}")
     threading.Thread(target=loop, name="nowin-update", daemon=True).start()
 
 
@@ -4525,7 +4525,7 @@ def _loop_watchdog(api):
     приоритета и самого низкого. Обычная не выполнилась 40 с — виджет «замёрз» (кнопки и трей не работают):
     пишем в ui.log, где застряли потоки, и перезапускаем интерфейс (ядро и разговор не прерываются; код выхода 3).
     Низкая не выполняется 60 с — цикл занят перерисовкой: только запись в журнал.
-    DEWIAR_UI_NO_RESTART — только журнал, без перезапуска."""
+    KATYA3_UI_NO_RESTART — только журнал, без перезапуска."""
     import faulthandler
     from gi.repository import GLib
     beat = {"t": time.monotonic(), "idle": time.monotonic()}
@@ -4556,7 +4556,7 @@ def _loop_watchdog(api):
                         faulthandler.dump_traceback(file=fh, all_threads=True)
             except (OSError, ValueError):
                 pass
-            if os.environ.get("DEWIAR_UI_NO_RESTART"):
+            if os.environ.get("KATYA3_UI_NO_RESTART"):
                 beat["t"] = time.monotonic()
                 continue
             _respawn()
@@ -4566,7 +4566,7 @@ def _loop_watchdog(api):
 
 
 def _ui_too_big(api, big):
-    """Окна Dewiar (этот процесс и его WebKit) заняли больше мягкого потолка (memcap.caps("ui")) две минуты подряд —
+    """Окна YaPro Katya_3 Осмысление (этот процесс и его WebKit) заняли больше мягкого потолка (memcap.caps("ui")) две минуты подряд —
     значит, память утекает: перезапустить окна (ядро и разговор не прерываются), пока не замедлился весь компьютер.
     Студия открыта — не трогаем (там может быть несохранённое), только запись в журнал."""
     try:
@@ -4578,7 +4578,7 @@ def _ui_too_big(api, big):
     big[0] = big[0] + 1 if gb > soft else 0
     if big[0] < 2:
         return False
-    if api._studio is not None or os.environ.get("DEWIAR_UI_NO_RESTART"):
+    if api._studio is not None or os.environ.get("KATYA3_UI_NO_RESTART"):
         if big[0] == 2:
             _ui_log(f"окна занимают {gb:.1f} ГБ (больше {soft:.1f}) — открыта студия, перезапуск окон отложен")
         return False
@@ -4588,11 +4588,11 @@ def _ui_too_big(api, big):
 
 def _respawn():
     """Перезапуск интерфейса: новый процесс — через 2 с, когда этот уже отпустит замок экземпляра; код выхода 3."""
-    launcher = ROOT / "dewiar"
+    launcher = ROOT / "katya3"
     cmd = ["/bin/sh", str(launcher)] if launcher.is_file() else [sys.executable, str(Path(__file__).resolve())]
-    env = {k: v for k, v in os.environ.items() if k != "DEWIAR_BOX"}     # новые окна — в новую коробку (_own_box)
+    env = {k: v for k, v in os.environ.items() if k != "KATYA3_BOX"}     # новые окна — в новую коробку (_own_box)
     try:
-        subprocess.Popen(["/bin/sh", "-c", 'sleep 2; exec "$@"', "dewiar-ui"] + cmd, start_new_session=True, env=env,
+        subprocess.Popen(["/bin/sh", "-c", 'sleep 2; exec "$@"', "katya3-ui"] + cmd, start_new_session=True, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     finally:
         os._exit(3)
@@ -4601,7 +4601,7 @@ def _respawn():
 class LinuxTray:
     """Значок в области уведомлений Ubuntu (AppIndicator; Ayatana или старый). Нет библиотеки — значка нет, всё
     остальное работает. Создавать в главном потоке GTK; пункты меню выполняются в отдельных потоках.
-    «Убрать в трей» — виджет спрятан, ассистент слушает; «Выйти из Dewiar» — завершает и ядро (Api.quit_all),
+    «Убрать в трей» — виджет спрятан, ассистент слушает; «Выйти из YaPro Katya_3 Осмысление» — завершает и ядро (Api.quit_all),
     иначе служба ядра продолжала бы слушать и отвечать без окна."""
 
     def __init__(self, api):
@@ -4613,16 +4613,16 @@ class LinuxTray:
             gi.require_version("AppIndicator3", "0.1")
             from gi.repository import AppIndicator3 as AI
         from gi.repository import Gtk
-        icon = ROOT / "icons" / "dewiar-tray.png"           # белый знак — панель Ubuntu тёмная
+        icon = ROOT / "icons" / "katya3-tray.png"           # белый знак — панель Ubuntu тёмная
         if not icon.exists():
-            icon = ROOT / "icons" / "dewiar-64.png"
-        self.ind = AI.Indicator.new("dewiar", str(icon), AI.IndicatorCategory.APPLICATION_STATUS)
-        self.ind.set_title("Dewiar")
+            icon = ROOT / "icons" / "katya3-64.png"
+        self.ind = AI.Indicator.new("katya3", str(icon), AI.IndicatorCategory.APPLICATION_STATUS)
+        self.ind.set_title("YaPro Katya_3 Осмысление")
         menu = Gtk.Menu()
         self._rest_it = None
-        for title, fn in (("Показать Dewiar", api.from_tray), ("Закинуть идею", api.show_capture), ("Убрать в трей", api.to_tray),
+        for title, fn in (("Показать YaPro Katya_3 Осмысление", api.from_tray), ("Закинуть идею", api.show_capture), ("Убрать в трей", api.to_tray),
                           (api.rest_label(), api.rest_toggle), ("Студия", lambda: api.open_settings()), (None, None),
-                          ("Выйти из Dewiar", api.quit_all)):
+                          ("Выйти из YaPro Katya_3 Осмысление", api.quit_all)):
             if title is None:
                 menu.append(Gtk.SeparatorMenuItem())
                 continue
@@ -4631,7 +4631,7 @@ class LinuxTray:
                 self._rest_it = it                                  # «Отдых» (№540): подпись меняется — rest_label
             it.connect("activate", lambda _w, f=fn: __import__("threading").Thread(target=f, daemon=True).start())
             menu.append(it)
-            if title == "Показать Dewiar":
+            if title == "Показать YaPro Katya_3 Осмысление":
                 self.ind.set_secondary_activate_target(it)        # щелчок колёсиком/средней — сразу показать
         menu.show_all()
         self.ind.set_menu(menu)
@@ -4715,7 +4715,7 @@ def _fullscreen_like(gw, title):
 
 def _present(gw):
     """Окно — вперёд и в фокус. Сочетание клавиш нажато в чужой программе — GNOME не даёт фокус «просто так»: время
-    события берём у X-сервера (present_with_time), иначе окно лишь мигнёт «Dewiar готов»."""
+    события берём у X-сервера (present_with_time), иначе окно лишь мигнёт «YaPro Katya_3 Осмысление готов»."""
     try:
         import gi
         gi.require_version("GdkX11", "3.0")
@@ -4741,7 +4741,7 @@ def _core_save_ui(token, patch):
 
 
 def mic_boot(api, uis):
-    """При запуске: сочетание «Позвать Лиру» включено — назначить (как capture_boot)."""
+    """При запуске: сочетание «Позвать Катю» включено — назначить (как capture_boot)."""
     import hotkey
     key = uis.get("mic_key") or hotkey.DEFAULT_MIC
     try:
@@ -4751,13 +4751,13 @@ def mic_boot(api, uis):
                 return
         err = mic_apply(api, True, key)
         if err:
-            print(f"«Позвать Лиру»: {err}", file=sys.stderr)
+            print(f"«Позвать Катю»: {err}", file=sys.stderr)
     except Exception as e:  # noqa: BLE001
-        print(f"«Позвать Лиру»: {e}", file=sys.stderr)
+        print(f"«Позвать Катю»: {e}", file=sys.stderr)
 
 
 def mic_apply(api, on, key):
-    """Назначить (или снять) сочетание «Позвать Лиру»: Windows — второй RegisterHotKey значка в трее, GNOME — своё
+    """Назначить (или снять) сочетание «Позвать Катю»: Windows — второй RegisterHotKey значка в трее, GNOME — своё
     сочетание с командой «… --mic». -> текст ошибки или ""."""
     import hotkey
     try:
@@ -4774,7 +4774,7 @@ def mic_apply(api, on, key):
         ok, msg = hotkey.gnome_set(on, key, hotkey.command(ROOT, "mic"), "mic")
         return "" if ok else msg
     except Exception as e:  # noqa: BLE001 — сочетание не главное
-        print(f"Сочетание «Позвать Лиру»: {e}", file=sys.stderr)
+        print(f"Сочетание «Позвать Катю»: {e}", file=sys.stderr)
         return str(e)
 
 
@@ -4797,7 +4797,7 @@ def capture_boot(api, uis):
 
 def capture_apply(api, on, key):
     """Назначить (или снять) сочетание «Закинуть идею»: Windows — RegisterHotKey значка в трее, Linux/GNOME — своё
-    сочетание GNOME с командой «dewiar --capture». -> текст ошибки или ""."""
+    сочетание GNOME с командой «katya3 --capture». -> текст ошибки или ""."""
     import hotkey
     try:
         if WIN:
@@ -4836,11 +4836,11 @@ def _notify(text):
         return
     try:
         if shutil.which("notify-send"):
-            subprocess.Popen(["notify-send", "-a", "Dewiar", "Dewiar", text], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление", text], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         elif shutil.which("gdbus"):
             subprocess.Popen(["gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications", "--object-path",
                               "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
-                              "Dewiar", "0", "dewiar-assistant", "Dewiar", text, "[]", "{}", "-1"],
+                              "YaPro Katya_3 Осмысление", "0", "katya3-assistant", "YaPro Katya_3 Осмысление", text, "[]", "{}", "-1"],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         pass
@@ -4879,21 +4879,21 @@ def watch_version(api):
             except OSError:
                 pass
             time.sleep(5)                       # установщик мог ещё не дописать файлы
-            print(f"Dewiar обновлён до {v} — перезапускаю интерфейс", file=sys.stderr)
+            print(f"YaPro Katya_3 Осмысление обновлён до {v} — перезапускаю интерфейс", file=sys.stderr)
             api.restart()
             return
 
 
 def _own_box():
     """Linux: окна — в свою коробку systemd с потолком памяти (memcap): если WebKit начнёт разрастаться, замедлятся
-    или перезапустятся только окна Dewiar, а не весь рабочий стол. Запуск из меню, из ядра или после обновления —
-    один раз перезапускаем себя через systemd-run (метка DEWIAR_BOX); нельзя — работаем как раньше."""
-    if os.environ.get("DEWIAR_BOX"):
+    или перезапустятся только окна YaPro Katya_3 Осмысление, а не весь рабочий стол. Запуск из меню, из ядра или после обновления —
+    один раз перезапускаем себя через systemd-run (метка KATYA3_BOX); нельзя — работаем как раньше."""
+    if os.environ.get("KATYA3_BOX"):
         return
-    os.environ["DEWIAR_BOX"] = "ui"
+    os.environ["KATYA3_BOX"] = "ui"
     try:
         import memcap
-        cmd = memcap.scope_cmd([sys.executable, str(Path(__file__).resolve())] + sys.argv[1:], "ui", "Dewiar — окна")
+        cmd = memcap.scope_cmd([sys.executable, str(Path(__file__).resolve())] + sys.argv[1:], "ui", "YaPro Katya_3 Осмысление — окна")
         if cmd[0] == "systemd-run":
             sys.stdout.flush()
             sys.stderr.flush()
@@ -4907,11 +4907,11 @@ def main():
     ap.add_argument("--settings", action="store_true")
     ap.add_argument("--autostart", action="store_true", help="запуск вместе с системой: убранный в трей виджет остаётся в трее")
     ap.add_argument("--capture", action="store_true", help="окно «Закинуть идею» (сочетание клавиш, ui/hotkey.py)")
-    ap.add_argument("--mic", action="store_true", help="«Позвать Лиру» (сочетание клавиш, ui/hotkey.py, идея №154)")
-    ap.add_argument("target", nargs="?", help="файл .dewiar или ссылка dewiar://connect?server=…")
+    ap.add_argument("--mic", action="store_true", help="«Позвать Катю» (сочетание клавиш, ui/hotkey.py, идея №154)")
+    ap.add_argument("target", nargs="?", help="файл .katya3 или ссылка katya3://connect?server=…")
     args = ap.parse_args()
     if args.autostart:
-        os.environ["DEWIAR_AUTOSTART"] = "1"      # ядро, запущенное отсюда, знает: запуск вместе с системой (пульс, 20.11)
+        os.environ["KATYA3_AUTOSTART"] = "1"      # ядро, запущенное отсюда, знает: запуск вместе с системой (пульс, 20.11)
     from urllib.parse import quote
     extra = ""
     if args.target:
@@ -4919,7 +4919,7 @@ def main():
         if t.startswith("file://"):
             from urllib.parse import unquote, urlparse
             t = unquote(urlparse(t).path)
-        extra = ("&address=" + quote(t, safe="")) if t.startswith("dewiar:") else ("&import=" + quote(str(Path(t).resolve()), safe=""))
+        extra = ("&address=" + quote(t, safe="")) if t.startswith("katya3:") else ("&import=" + quote(str(Path(t).resolve()), safe=""))
         args.settings = True
 
     ON_TOP[0] = ui_settings().get("on_top", False) is True        # 1.0.71: нет в настройках (новая установка) — не поверх
@@ -4932,7 +4932,7 @@ def main():
     if args.capture or args.mic:               # сочетание клавиш: программа работает — сразу сигнал, без коробки systemd
         fh = lock("ui")
         if fh is None:
-            (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"dewiar-show-{os.getuid()}").write_text("mic" if args.mic else "capture")
+            (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"katya3-show-{os.getuid()}").write_text("mic" if args.mic else "capture")
             return
         fh.close()                             # не запущена — запускаемся как обычно, окно идеи откроется после старта
     _own_box()
@@ -4965,21 +4965,21 @@ def main():
     if held is None:
         # Интерфейс уже запущен — просим его показаться и выходим. Сигнал-файл: «hud» или «settings» + параметры
         # студии (&import=…, &address=…); его ждёт watch() в on_start, на Windows — то же в main_win.
-        (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"dewiar-show-{os.getuid()}").write_text(
+        (Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"katya3-show-{os.getuid()}").write_text(
             "capture" if args.capture else "mic" if args.mic else ("settings" + extra) if args.settings else "hud")
         return
 
     ensure_core()
-    try:                                       # окна — «Dewiar» с нашим значком (а не «app.py» с шестерёнкой в доке)
+    try:                                       # окна — «YaPro Katya_3 Осмысление» с нашим значком (а не «app.py» с шестерёнкой в доке)
         import gi
         from gi.repository import GLib                 # имя программы — до запуска GTK (иначе окно-лидер «app.py»)
-        GLib.set_prgname("dewiar")
-        GLib.set_application_name("Dewiar")
+        GLib.set_prgname("katya3")
+        GLib.set_application_name("YaPro Katya_3 Осмысление")
         gi.require_version("Gtk", "3.0")
         gi.require_version("Gdk", "3.0")
         from gi.repository import Gdk, Gtk
-        Gdk.set_program_class("Dewiar")
-        Gtk.Window.set_default_icon_from_file(str(ROOT / "icons" / "dewiar-256.png"))
+        Gdk.set_program_class("YaPro Katya_3 Осмысление")
+        Gtk.Window.set_default_icon_from_file(str(ROOT / "icons" / "katya3-256.png"))
     except Exception as e:  # noqa: BLE001
         print(f"Значок окна не задан: {e}", file=sys.stderr)
     import webview
@@ -5028,10 +5028,10 @@ def main():
         elif args.capture:
             api.show_capture()
         import threading
-        sig = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"dewiar-show-{os.getuid()}"
+        sig = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / f"katya3-show-{os.getuid()}"
         if uis.get("capture", True) is not False:          # «Закинуть идею» одной клавишей — назначить (GNOME), если ещё нет
             threading.Thread(target=capture_boot, args=(api, uis), daemon=True).start()
-        if uis.get("mic_hotkey", True) is not False:       # «Позвать Лиру» одной клавишей (идея №154)
+        if uis.get("mic_hotkey", True) is not False:       # «Позвать Катю» одной клавишей (идея №154)
             threading.Thread(target=mic_boot, args=(api, uis), daemon=True).start()
 
         def watch():
@@ -5043,7 +5043,7 @@ def main():
                     if what == "capture":                  # сочетание клавиш: только окно идеи, виджет не трогаем
                         api.show_capture()
                         continue
-                    if what == "mic":                      # «Позвать Лиру»: слушать / перестать — без окон
+                    if what == "mic":                      # «Позвать Катю»: слушать / перестать — без окон
                         threading.Thread(target=api.mic_hotkey, daemon=True).start()
                         continue
                     api.from_tray()
@@ -5068,12 +5068,12 @@ def main():
         tip = gtk_tip()
         _ui_log(f"виджет: нет окна GTK для Python ({why}) — {tip}")
         try:
-            subprocess.Popen(["notify-send", "-a", "Dewiar", "Dewiar: виджет не открылся",
+            subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление: виджет не открылся",
                               f"Нет GTK/WebKit для Python ({why}). {tip}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError:
             pass
     harden_webview("gtk")
-    webview.start(on_start, gui="gtk", debug=bool(os.environ.get("DEWIAR_UI_DEBUG")))
+    webview.start(on_start, gui="gtk", debug=bool(os.environ.get("KATYA3_UI_DEBUG")))
     del held
 
 
@@ -5115,7 +5115,7 @@ def main_win(args, extra):
             sig.write_text("capture" if args.capture else "mic" if args.mic else ("settings" + extra) if args.settings else "hud", encoding="utf-8")
             if not hung_instance(sig, STATE_DIR):
                 return
-            # №555 (05.11): «Dewiar не запускается» — мьютекс держал осиротевший процесс прошлого запуска (с 04.11), а
+            # №555 (05.11): «YaPro Katya_3 Осмысление не запускается» — мьютекс держал осиротевший процесс прошлого запуска (с 04.11), а
             # номера из ui.pid уже нет в живых; сигнал «покажись» никто не брал, и каждый запуск молча выходил
             hung = True
             print("Прежний запуск не отвечает (сигнал не взят, его номера нет в живых) — завершаю его процессы", file=sys.stderr)
@@ -5159,7 +5159,7 @@ def main_win(args, extra):
     api = Api(token)
     fresh = not SETTINGS_PATH.exists() or ui_settings().get("welcome") == ""   # первый запуск — откроем «Первые шаги»
     uis = ui_settings()
-    icon = ROOT / "icons" / "dewiar.ico"
+    icon = ROOT / "icons" / "katya3.ico"
     import threading as _th2
     _th2.Thread(target=winshell.links_app_id, name="lnk-appid", daemon=True).start()   # №453: ярлыкам «Пуска» — тот же ID
 
@@ -5183,23 +5183,23 @@ def main_win(args, extra):
             except (OSError, ValueError) as e:
                 print(f"Не сохранил отрисовку окон: {e}", file=sys.stderr)
         api.restart(note)
-    fix = ("Вернуть обычную отрисовку окон", lambda: soft_switch(False, "Dewiar: обычная отрисовка окон.")) if soft else \
-        ("Окна чёрные? Перерисовать проще", lambda: soft_switch(True, "Dewiar: окна перерисовываются попроще — через секунду."))
+    fix = ("Вернуть обычную отрисовку окон", lambda: soft_switch(False, "YaPro Katya_3 Осмысление: обычная отрисовка окон.")) if soft else \
+        ("Окна чёрные? Перерисовать проще", lambda: soft_switch(True, "YaPro Katya_3 Осмысление: окна перерисовываются попроще — через секунду."))
     api._tray = winshell.Tray(icon, on_show=lambda: api.from_tray() if started.is_set() else studio_in_browser(),
                              on_studio=lambda: api.open_settings() if started.is_set() else studio_in_browser(),
                              on_quit=api.quit_all, on_capture=lambda: api.show_capture() if started.is_set() else None, fix=fix,
                              rest=(api.rest_label, lambda: api.rest_toggle() if started.is_set() else None))
     _TRAY.append(api._tray)
     try:
-        if os.environ.get("DEWIAR_NO_WEBVIEW"):        # проверка запасного пути (как без WebView2)
-            raise ImportError("DEWIAR_NO_WEBVIEW")
+        if os.environ.get("KATYA3_NO_WEBVIEW"):        # проверка запасного пути (как без WebView2)
+            raise ImportError("KATYA3_NO_WEBVIEW")
         if int(uis.get("widget_fail2") or 0) >= 2:      # виджет дважды не загрузился — работаем без окна
             raise ImportError("виджет дважды не загрузился — включить снова: студия → «Звук и поведение»")
         import webview
     except Exception as e:  # noqa: BLE001
         print(f"Окна недоступны ({e}) — студия откроется в браузере", file=sys.stderr)
         if "дважды" in str(e):
-            _notify("Dewiar работает без окна виджета (оно не загружалось). Ассистент слушает; студия — значок в трее.")
+            _notify("YaPro Katya_3 Осмысление работает без окна виджета (оно не загружалось). Ассистент слушает; студия — значок в трее.")
             if fresh or args.settings:
                 studio_in_browser()
         else:
@@ -5256,7 +5256,7 @@ def main_win(args, extra):
             api.show_capture()
         if uis.get("capture", True) is not False:
             threading.Thread(target=capture_boot, args=(api, uis), daemon=True).start()
-        if uis.get("mic_hotkey", True) is not False:       # «Позвать Лиру» одной клавишей (идея №154)
+        if uis.get("mic_hotkey", True) is not False:       # «Позвать Катю» одной клавишей (идея №154)
             threading.Thread(target=mic_boot, args=(api, uis), daemon=True).start()
 
         def watch():
@@ -5269,7 +5269,7 @@ def main_win(args, extra):
                     sig.unlink()
                 except OSError as e:
                     # №457 (журнал): временная папка на RAM-диске пропала — «WinError 1005», и сторож умирал: повторный
-                    # запуск Dewiar больше не показывал виджет («не запускается»). Ошибку пишем раз и ждём дальше.
+                    # запуск YaPro Katya_3 Осмысление больше не показывал виджет («не запускается»). Ошибку пишем раз и ждём дальше.
                     if not getattr(watch, "said", False):
                         watch.said = True
                         print(f"Сигнал «покажись»: {e}", file=sys.stderr)
@@ -5279,7 +5279,7 @@ def main_win(args, extra):
                     if what == "capture":
                         api.show_capture()
                         continue
-                    if what == "mic":                      # «Позвать Лиру»: слушать / перестать — без окон
+                    if what == "mic":                      # «Позвать Катю»: слушать / перестать — без окон
                         api.mic_hotkey()
                         continue
                     _ui_log(f"повторный запуск: показать виджет{' и студию' if what.startswith('settings') else ''}")
@@ -5334,7 +5334,7 @@ def main_win(args, extra):
                         blank = False
                     if blank:
                         print("Виджет загружен, но окно пустое (чёрное) — включаю простую отрисовку", file=sys.stderr)
-                        soft_switch(True, "Окна Dewiar не отрисовались — перезапускаю их попроще. Ассистент слушает.")
+                        soft_switch(True, "Окна YaPro Katya_3 Осмысление не отрисовались — перезапускаю их попроще. Ассистент слушает.")
                 return
             print(f"Проверка виджета: {res[:200]}", file=sys.stderr)
         if not res.startswith("bad "):
@@ -5349,9 +5349,9 @@ def main_win(args, extra):
                 w.hide()
             except Exception:  # noqa: BLE001
                 pass
-        winshell.message_box("Окно виджета Dewiar не загрузилось, поэтому оно скрыто. Ассистент работает и слушает; "
-                             "настройки открываются в браузере.\n\nЕсли так повторяется — меню «Пуск» → «Dewiar — диагностика» "
-                             "и пришлите снимок отчёта. Выйти из Dewiar — значок в трее (возле часов) → «Выход».")
+        winshell.message_box("Окно виджета YaPro Katya_3 Осмысление не загрузилось, поэтому оно скрыто. Ассистент работает и слушает; "
+                             "настройки открываются в браузере.\n\nЕсли так повторяется — меню «Пуск» → «YaPro Katya_3 Осмысление — диагностика» "
+                             "и пришлите снимок отчёта. Выйти из YaPro Katya_3 Осмысление — значок в трее (возле часов) → «Выход».")
         nowin_updates(api)                             # №1349: окон нет — обновления ставит интерфейс сам
         studio_in_browser()
 
@@ -5359,7 +5359,7 @@ def main_win(args, extra):
         """№469 (02.11, Windows 10): WebView2 записан в реестре (150.0…), а запустить его нельзя — «Couldn't find a
         compatible Webview2 Runtime installation… FileNotFoundException» (файлы среды удалены, например программой
         «удаления Edge»). pywebview только пишет это в журнал: окна оставались пустыми, закрыть их было нечем, и через
-        минуту человек выходил — «Dewiar не запускается». Теперь окна убираем, говорим прямо, что сломано и как починить,
+        минуту человек выходил — «YaPro Katya_3 Осмысление не запускается». Теперь окна убираем, говорим прямо, что сломано и как починить,
         студия — в браузере, ассистент слушает."""
         print("WebView2 не запустился (среда повреждена или удалена) — окна скрыты, студия в браузере", file=sys.stderr)
         remember_fail(int(uis.get("widget_fail2") or 0) + 1)    # дважды — дальше без окна и без вопроса; в студии — почему
@@ -5369,7 +5369,7 @@ def main_win(args, extra):
                 w.hide()
             except Exception:  # noqa: BLE001
                 pass
-        if winshell.ask_yes_no(WV2_BROKEN_TEXT, "Dewiar — окно не открылось"):
+        if winshell.ask_yes_no(WV2_BROKEN_TEXT, "YaPro Katya_3 Осмысление — окно не открылось"):
             try:
                 os.startfile(WV2_URL)  # noqa: S606 — страница загрузки WebView2 у Microsoft
             except OSError:
@@ -5381,7 +5381,7 @@ def main_win(args, extra):
     wv2_registry_fix()
     try:
         harden_webview("edgechromium")
-        webview.start(on_start, gui="edgechromium", debug=bool(os.environ.get("DEWIAR_UI_DEBUG")))
+        webview.start(on_start, gui="edgechromium", debug=bool(os.environ.get("KATYA3_UI_DEBUG")))
     except Exception as e:  # noqa: BLE001 — нет WebView2: ассистент работает, студия — в браузере
         print(f"WebView2 недоступен ({e}) — студия откроется в браузере", file=sys.stderr)
         _notify("Окно виджета не открылось (нет Microsoft Edge WebView2). Ассистент слушает, студия — в браузере.")
@@ -5391,12 +5391,12 @@ def main_win(args, extra):
 
 
 WV2_URL = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"      # установщик среды WebView2 (Evergreen) у Microsoft
-WV2_BROKEN_TEXT = ("Окно Dewiar не открылось: компонента Windows «Microsoft Edge WebView2 Runtime», в котором рисуются окна, на "
+WV2_BROKEN_TEXT = ("Окно YaPro Katya_3 Осмысление не открылось: компонента Windows «Microsoft Edge WebView2 Runtime», в котором рисуются окна, на "
                    "этом компьютере нет или он повреждён. Это не сам браузер Edge — отдельный компонент, его ставят с сайта "
                    "Microsoft.\n\n"
                    "Ассистент работает и слушает, настройки откроются в браузере.\n\n"
                    "Установить WebView2 заново? Откроется страница Microsoft: скачайте установщик, запустите его, "
-                   "затем перезапустите Dewiar.")
+                   "затем перезапустите YaPro Katya_3 Осмысление.")
 WV2_FAIL = threading.Event()          # «WebView2 не запустился»: pywebview ошибку не поднимает, только пишет в журнал
 
 
@@ -5412,9 +5412,9 @@ def wv2_fail_watch():
             except Exception:  # noqa: BLE001
                 pass
     lg = logging.getLogger("pywebview")
-    if not any(type(h).__name__ == "H" and getattr(h, "_dewiar", False) for h in lg.handlers):
+    if not any(type(h).__name__ == "H" and getattr(h, "_katya3", False) for h in lg.handlers):
         h = H()
-        h._dewiar = True
+        h._katya3 = True
         lg.addHandler(h)
 
 
@@ -5422,13 +5422,13 @@ def wv2_registry_fix():
     """№419 (30.10, Windows 11 сборки 28000, WebView2 156): pywebview ищет WebView2 в реестре только в ключе пользователя и
     в 32-битной части машины (WOW6432Node), а на новых сборках Windows среда бывает записана только в 64-битной части
     (SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{…}) — pywebview решал «WebView2 нет», открывал окна старым MSHTML (Internet
-    Explorer), страница виджета в нём не работает — окна прятались, «Dewiar не запускается». Наша диагностика (doctor.py)
+    Explorer), страница виджета в нём не работает — окна прятались, «YaPro Katya_3 Осмысление не запускается». Наша диагностика (doctor.py)
     смотрит все три места; здесь даём их и pywebview: не нашлось в WOW6432Node — ищем тот же ключ без него."""
     try:
         import winreg
     except ImportError:
         return
-    if getattr(winreg, "_dewiar_wv2", False):
+    if getattr(winreg, "_katya3_wv2", False):
         return
     orig = winreg.OpenKey
 
@@ -5442,7 +5442,7 @@ def wv2_registry_fix():
             raise
     try:
         winreg.OpenKey = open_key
-        winreg._dewiar_wv2 = True
+        winreg._katya3_wv2 = True
     except (AttributeError, TypeError):
         pass
 
@@ -5461,7 +5461,7 @@ if __name__ == "__main__":
         except Exception:  # noqa: BLE001 — папки журнала нет (права, диск): журнал — во временной папке
             try:
                 import tempfile
-                sys.stderr = sys.stdout = open(Path(tempfile.gettempdir()) / "dewiar-ui.log", "a", encoding="utf-8", buffering=1)
+                sys.stderr = sys.stdout = open(Path(tempfile.gettempdir()) / "katya3-ui.log", "a", encoding="utf-8", buffering=1)
             except OSError:
                 pass
     try:

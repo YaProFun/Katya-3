@@ -7,7 +7,7 @@
 - образы из частиц (Holo) не запускаются на программном WebGL (llvmpipe, SwiftShader…) — ни в студии, ни в виджете."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,7 +32,7 @@ CORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(re
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
   core.call = async (c) => c === "mm_vis" ? { playing: true, bands: [.9, .8, .7, .6, .5, .4, .3, .2] } : ({});
   setTimeout(() => { core.emit("hello", { settings: { ui: { welcome: "done", news_seen: "99.0.0" }, llm: { active: "m" }, features: {}, tts: { text_only: true } },
-    status: {}, persona: "lira", personas: [{ id: "lira", name: "Лира", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
+    status: {}, persona: "katya", personas: [{ id: "katya", name: "Катя", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()

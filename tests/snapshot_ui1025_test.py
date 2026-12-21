@@ -6,7 +6,7 @@ import json, os, re, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,18 +17,18 @@ def ok(c, m):
 
 
 now = datetime.now().replace(microsecond=0)
-ITEMS = [{"path": "/x/a.dwr", "name": "Dewiar — слепок a.dwr", "time": (now - timedelta(minutes=5)).isoformat(), "size_text": "48,0 МБ", "format": "dwr",
+ITEMS = [{"path": "/x/a.dwr", "name": "YaPro Katya_3 Осмысление — слепок a.dwr", "time": (now - timedelta(minutes=5)).isoformat(), "size_text": "48,0 МБ", "format": "dwr",
           "encrypted": True, "label": "", "auto": False, "host": "alpha", "version": "0.45.2", "vault": 18,
           "stats": {"notes": 132, "bills": 14, "pays": 96, "reminders": 46, "personas": 3}},
-         {"path": "/x/b.zip", "name": "Dewiar — слепок b (открытый).zip", "time": (now - timedelta(days=2)).isoformat(), "size_text": "40,1 МБ", "format": "zip",
+         {"path": "/x/b.zip", "name": "YaPro Katya_3 Осмысление — слепок b (открытый).zip", "time": (now - timedelta(days=2)).isoformat(), "size_text": "40,1 МБ", "format": "zip",
           "encrypted": False, "label": "", "auto": False, "host": "alpha", "version": "0.45.2", "vault": 0, "stats": {"notes": 130}}]
 FAKE = "window.pywebview = { api: new Proxy({}, { get: () => () => Promise.resolve(true) }) };"
-CORE = r"""(() => { window.calls = []; window.INFO = { dir: '/home/m/Документы/Dewiar — копии', auto: true, pw: false, host: 'alpha', items: ITEMS };
+CORE = r"""(() => { window.calls = []; window.INFO = { dir: '/home/m/Документы/YaPro Katya_3 Осмысление — копии', auto: true, pw: false, host: 'alpha', items: ITEMS };
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} }
   core.call = async (c, a) => { calls.push([c, a]);
     if (c === 'backup_info') return JSON.parse(JSON.stringify(INFO));
-    if (c === 'backup_make') { if (a.remember) INFO.pw = true; return { name: 'Dewiar — слепок новый.' + (a.fmt === 'zip' ? 'zip' : 'dwr'), size_text: '48,2 МБ', encrypted: a.fmt !== 'zip' }; }
+    if (c === 'backup_make') { if (a.remember) INFO.pw = true; return { name: 'YaPro Katya_3 Осмысление — слепок новый.' + (a.fmt === 'zip' ? 'zip' : 'dwr'), size_text: '48,2 МБ', encrypted: a.fmt !== 'zip' }; }
     if (c === 'backup_forget_pw') { INFO.pw = false; return { pw: false }; }
     if (c === 'backup_restore') return a.mode === 'merge' ? { mode: 'merge', files: 3, merged: 2, beside: 1, vault: 0 } : { mode: 'replace', files: 120, vault: 18 };
     if (c === 'pay_overview') return { bills: [] };
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     for skin in ("neusky", "brand"):
         pg = b.new_page(viewport={"width": 1280, "height": 860}); pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route(re.compile(r"^https?://"), lambda r: r.abort())
-        pg.add_init_script("window.DEWIAR_AUTO_ASK = true;"); pg.add_init_script(FAKE)
+        pg.add_init_script("window.KATYA3_AUTO_ASK = true;"); pg.add_init_script(FAKE)
         pg.add_init_script(CORE.replace("SETTINGS", json.dumps({"ui": {"skin": skin}, "backup": {}})))
         pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1200)
         pg.evaluate("loadHome()"); pg.wait_for_timeout(500)

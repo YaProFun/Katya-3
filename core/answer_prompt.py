@@ -108,13 +108,13 @@ TOOL_RULES = (
 
 
 class PromptMixin:
-    # стенд владельца 08.12 (×5, облако Dewiar, судья Gemini): все четыре вместе — Честность 50 → 52 из 55, Напоминания 58 → 60
+    # стенд владельца 08.12 (×5, Legasy Brain 🧠, судья Gemini): все четыре вместе — Честность 50 → 52 из 55, Напоминания 58 → 60
     # из 60, Действия 30 → 30 из 35, «Из отчётов» 49 → 51 из 60 (210 прогонов: 187 → 193), дольше 30 с в «Напоминаниях» —
-    # ни разу (было до 118 с). Включены там, где измерены: "auto" — у облака Dewiar; True/False — всегда/никогда
+    # ни разу (было до 118 с). Включены там, где измерены: "auto" — у облака YaPro Katya_3 Осмысление; True/False — всегда/никогда
     QUALITY_SWITCHES = ("turnlog", "history_native", "force_call", "rules_with_tools")
 
     def _llm_switch(self, key, prof=None):
-        """Переключатель llm.<key> для этого хода: True/False — как задан; "auto" — у облака Dewiar (как «Каркас хода»).
+        """Переключатель llm.<key> для этого хода: True/False — как задан; "auto" — у облака YaPro Katya_3 Осмысление (как «Каркас хода»).
         Мозг — переданный, иначе мозг текущего хода (_turn_prof: запасной, пробный), иначе персонажа."""
         import ledger
         value = self.s.get("llm", key)
@@ -140,7 +140,7 @@ class PromptMixin:
         me = self.s.get("persona")
         out = []
         # своё окно у каждого персонажа: сначала его разговор из общей истории, потом окно (раньше окно резалось по общей
-        # истории, и после долгого разговора с Патриком Лира не помнила свой)
+        # истории, и после долгого разговора с Катериной Катя не помнила свой)
         # Опыт 1 (llm.history_native): у Claude действия в истории без описаний действий в запросе — ошибка; ему — пометкой
         # PromptMixin._llm_switch — и у подставных движков проверок (у них нет метода)
         native = PromptMixin._llm_switch(self, "history_native", prof) and (prof or {}).get("kind") != "anthropic"
@@ -180,7 +180,7 @@ class PromptMixin:
             turns = int(self.s.get("llm", "history_turns") or 0)
             if turns > 0 and self.conv.needs_fold(self.history, turns):
                 threading.Thread(target=self._conv_fold, args=(turns,), name="conv-fold", daemon=True).start()
-            if self._scene_on() and self.conv.scene_due(self.history):   # «Ум Лиры», шаг 1 — за переключателем
+            if self._scene_on() and self.conv.scene_due(self.history):   # «Ум Кати», шаг 1 — за переключателем
                 threading.Thread(target=self._conv_scene, name="conv-scene", daemon=True).start()
         except Exception:  # noqa: BLE001
             log.exception("разговор: запомнить")
@@ -199,8 +199,8 @@ class PromptMixin:
 
     def _scene_on(self):
         """Сцена разговора включена? llm.scene True (экзамен --scene, проба) — да; llm.scene_on True / False — как сказано;
-        None (по умолчанию с 1.0.54) — у облака Dewiar да: замер владельца 20.11 — судья 10 против 8,6, по смыслу 8 из 8 против
-        7 из 8, ничего не просело; пишет её лёгкий мозг облака (X-Dewiar-Bg), главный не нагружается. Своя модель и ключ
+        None (по умолчанию с 1.0.54) — у облака YaPro Katya_3 Осмысление да: замер владельца 20.11 — судья 10 против 8,6, по смыслу 8 из 8 против
+        7 из 8, ничего не просело; пишет её лёгкий мозг облака (X-YaPro Katya_3 Осмысление-Bg), главный не нагружается. Своя модель и ключ
         сервиса — второй запрос за их счёт: только по выбору. (llm.scene=False сохранён у всех прежним умолчанием — не выбор.)"""
         if self.s.get("llm", "scene") is True:
             return True
@@ -220,7 +220,7 @@ class PromptMixin:
 
         def ask(system, messages):
             from llm import stream_chat
-            # облако Dewiar: сцену пишет лёгкий мозг (X-Dewiar-Bg), главный занят разговорами — сцена не стоит в их очереди
+            # Legasy Brain 🧠: сцену пишет лёгкий мозг (X-YaPro Katya_3 Осмысление-Bg), главный занят разговорами — сцена не стоит в их очереди
             return "".join(stream_chat(dict(prof, max_tokens=500, _bg=True), system, messages))
         self.conv.scene_update(list(self.history), ask)
 
@@ -292,7 +292,7 @@ class PromptMixin:
         L = c.get("lesson")
         if not L:
             more = [x["title"] for x in c["courses"] if x["done"] < x["total"]]
-            msg = (f"Курс «{c['title']}» пройден. " + (f"Дальше можно «{more[0]}» — выберите в студии: «Неделя с Лирой»." if more
+            msg = (f"Курс «{c['title']}» пройден. " + (f"Дальше можно «{more[0]}» — выберите в студии: «Неделя с Катей»." if more
                                                          else "Все курсы пройдены — повторить любой урок можно в студии."))
         elif not L["open"]:
             msg = f"Сегодняшний урок пройден. Завтра — «{L['title']}». Не терпится — в студии кнопка «Следующий урок сейчас»."
@@ -390,8 +390,8 @@ class PromptMixin:
         # «Чистый разговор» (talk, 21.11): в беседе — без устройства, «материала пользователя», «данных» и «как спрятать»:
         # к разговору они не относятся; понадобится дело — следующий шаг идёт с полной подсказкой
         if not talk:
-            base += (f"\n\nТы работаешь на компьютере пользователя ({device_os()}) — в программе Dewiar для компьютера: команды, файлы "
-                     "и приложения — этого компьютера. Телефон — отдельное приложение Dewiar; про него не говори «открыла на телефоне», "
+            base += (f"\n\nТы работаешь на компьютере пользователя ({device_os()}) — в программе YaPro Katya_3 Осмысление для компьютера: команды, файлы "
+                     "и приложения — этого компьютера. Телефон — отдельное приложение YaPro Katya_3 Осмысление; про него не говори «открыла на телефоне», "
                      "если не передавала туда задание.")
         from boundaries import RULE, OWN_MATERIAL
         base += "\n\n" + RULE + ("" if talk else "\n\n" + OWN_MATERIAL)
@@ -408,11 +408,11 @@ class PromptMixin:
             base += self._privacy_rule()
         # сами фразы ловит _window_cmd без модели; это — чтобы ассистент мог подсказать их, если спросят
         base += "" if talk else ("\n\nЕсли спросят, как тебя спрятать или выключить: «спрячься» — виджет уходит в трей, а ты слушаешь и "
-                 "появляешься на имя; «покажись» — вернуть виджет; «отключись» — выйти из Dewiar совсем (включить снова — "
-                 "Dewiar в меню приложений).")
+                 "появляешься на имя; «покажись» — вернуть виджет; «отключись» — выйти из YaPro Katya_3 Осмысление совсем (включить снова — "
+                 "YaPro Katya_3 Осмысление в меню приложений).")
         if with_tools:
             lean = self.s.get("llm", "lean_prompt") if lean is None else lean
-            base += IDEA_RULE                          # «Идеи Лиры» (0.61): чего не умеешь — предложить разработчику
+            base += IDEA_RULE                          # «Идеи Кати» (0.61): чего не умеешь — предложить разработчику
             base += self._tool_rules()             # «Дела» — в начале правил действий (_tool_rules)
             base += self.skills.prompt_lean() if (lean or self._slim_prompt(with_tools)) else self.skills.prompt()
         return base
@@ -464,7 +464,7 @@ class PromptMixin:
                  "командами, которые ничего не меняют (run_command), объясни, что нашёл, и предложи исправление; "
                  "каждую команду пользователь подтверждает."
                  # OS_NAME на Windows — «Windows 10»/«Windows 11», поэтому систему узнаём по os.name, не по строке
-                 + (" Нужны права администратора — пиши sudo как обычно: Dewiar сам покажет окно для пароля. Никогда "
+                 + (" Нужны права администратора — пиши sudo как обычно: YaPro Katya_3 Осмысление сам покажет окно для пароля. Никогда "
                     "не проси пароль в разговоре и не вставляй его в команды (echo … | sudo -S)." if os.name != "nt" else ""))
         # шаг 4 плана: в ходе крупные «Дела», «Музыка»… — в правилах их имена, а не узких, которых у модели нет
         if self.s.get("llm", "big_all") is not True:
@@ -498,7 +498,7 @@ class PromptMixin:
         if name:
             base += f"\n\nСобеседника зовут {name}."
         else:
-            # №1406 (10.12): имя не задано — Лира звала человека «Тифан» по логину Windows из путей «C:\Users\tifan\…».
+            # №1406 (10.12): имя не задано — Катя звала человека «Тифан» по логину Windows из путей «C:\Users\tifan\…».
             # Факт из настроек, а не догадка модели: имени нет, логин и папки — не имя
             # (логин в подсказку не кладём: само слово подталкивает слабую модель; назвался в разговоре — имя в памяти ниже)
             base += ("\n\nИмя собеседника в настройках не задано: если он назвался — оно в памяти ниже, иначе обращайся без "
@@ -591,7 +591,7 @@ class PromptMixin:
         rev = getattr(getattr(self, "workspace", None), "mem_rev", 0)
         if snaps is None or getattr(self, "_prof_rev", 0) != rev:
             # «Обо мне» переписали (забыть факт, правка в студии, удаление с телефона) — все снимки прочь (рецензия 0.87)
-            snaps = self._prof_snaps = {}              # по снимку на разговор персонажа: Лира ↔ Патрик не сбивают друг другу
+            snaps = self._prof_snaps = {}              # по снимку на разговор персонажа: Катя ↔ Катерина не сбивают друг другу
             self._prof_rev = rev
         old = snaps.get(key)
         if old is not None and len(msgs or []) > 1:
@@ -626,7 +626,7 @@ class PromptMixin:
                 out += " " + my
         try:
             note = self.conv.turn_note()
-            if self._scene_on():                                 # «Ум Лиры», шаг 1: сцена — в справку, не в системную подсказку
+            if self._scene_on():                                 # «Ум Кати», шаг 1: сцена — в справку, не в системную подсказку
                 self.conv.scene_wait(float(self.s.get("llm", "scene_wait") or 0))
                 note = (note + " " + self.conv.scene_note()).strip()
         except Exception:  # noqa: BLE001
@@ -651,7 +651,7 @@ class PromptMixin:
             out += (" Это большая работа на много шагов (осмотреть диски и папки, предложить структуру): сразу запусти "
                     "фоновую задачу start_task с этой целью и коротко скажи, что взялась; по одной команде в разговоре не делай.")
         try:
-            mine = self.mine_now_line(text)                # идея №169: «что это играет?», «удали эту песню» — Лира знает, что играет
+            mine = self.mine_now_line(text)                # идея №169: «что это играет?», «удали эту песню» — Катя знает, что играет
         except Exception:  # noqa: BLE001
             mine = ""
         if mine:
@@ -687,7 +687,7 @@ class PromptMixin:
         return out + (" " + note if note else "")
 
     def media_now_line(self):
-        """Владелец 21.11, 21:34: радио включал днём и давно выключил, а Лира — «музыка всё ещё играет на фоне». Модель
+        """Владелец 21.11, 21:34: радио включал днём и давно выключил, а Катя — «музыка всё ещё играет на фоне». Модель
         судит по разговору («Включила радио…»), а не по тому, что есть. Если в разговоре была музыка — справка к вопросу
         говорит, что на самом деле сейчас: играет такое-то или не играет. Состояние — из программы, не из памяти модели."""
         hist = getattr(self, "history", None) or []
@@ -698,10 +698,10 @@ class PromptMixin:
         st = (radio.status() if radio is not None and hasattr(radio, "status") else {}) or {}
         if st.get("playing"):
             name = re.sub(r"[\x00-\x1f«»\"`<>\[\]{}]+", " ", str(st.get("station") or "")).strip()[:80]
-            return f"Сейчас в Dewiar играет{' «' + name + '»' if name else ' музыка'}."
+            return f"Сейчас в YaPro Katya_3 Осмысление играет{' «' + name + '»' if name else ' музыка'}."
         if st.get("paused"):
-            return "Сейчас музыка в Dewiar на паузе."
-        return ("Сейчас в Dewiar музыка не играет — если раньше в разговоре она играла, её уже выключили; "
+            return "Сейчас музыка в YaPro Katya_3 Осмысление на паузе."
+        return ("Сейчас в YaPro Katya_3 Осмысление музыка не играет — если раньше в разговоре она играла, её уже выключили; "
                 "не говори, что она звучит.")
 
     def _plugin_hint(self, text):
@@ -795,20 +795,20 @@ class PromptMixin:
             return set()
 
     def _taler_now(self):
-        """Счёт облака Dewiar для ответа о талерах: сколько ответов в одном талере и сколько осталось."""
+        """Счёт облака YaPro Katya_3 Осмысление для ответа о талерах: сколько ответов в одном талере и сколько осталось."""
         try:
             c = self.cloud.status() if getattr(self, "cloud", None) is not None else {}
         except Exception:  # noqa: BLE001
             c = {}
         if not c.get("connected"):
-            return ("Талеры — счёт моделей Dewiar; сейчас они не подключены, ответы идут своей моделью — талеры не тратятся. "
-                    "Подключить — «Мозг» → «Подключить мозг Dewiar».")
+            return ("Талеры — счёт моделей YaPro Katya_3 Осмысление; сейчас они не подключены, ответы идут своей моделью — талеры не тратятся. "
+                    "Подключить — «Мозг» → «Подключить мозг YaPro Katya_3 Осмысление».")
         try:
             per = int(c.get("per_taler") or 0) or (round(float(c.get("turns") or 0) / float(c.get("balance"))) if float(c.get("balance") or 0) > 0 else 0)
         except (TypeError, ValueError, ZeroDivisionError):
             per = 0
         bal = c.get("balance_text") or (f"{c.get('balance')} тал." if c.get("balance") is not None else "")
-        return ("Счёт Dewiar (проверено сейчас, говори по этим числам): "
+        return ("Счёт YaPro Katya_3 Осмысление (проверено сейчас, говори по этим числам): "
                 + (f"1 талер ≈ {per} обычных ответов; " if per else "")
                 + (f"на счёте {bal} — примерно на {c.get('turns')} ответов. " if bal else "")
                 + "Длинные ответы, размышления, картинки и большие задачи дороже. Где видно: «Мозг» → «ИИ-баланс» "
@@ -821,7 +821,7 @@ class PromptMixin:
             return False
 
     def _tasks_now(self):
-        """№390 (28.10, Витаха): задача «застряла» через 2 минуты, а Лира на «проверь» отвечала «задача работает» — по
+        """№390 (28.10, Витаха): задача «застряла» через 2 минуты, а Катя на «проверь» отвечала «задача работает» — по
         памяти разговора. К вопросу про задачи — их настоящее состояние: что идёт, что остановилось и почему."""
         try:
             items = self.tasks.list()[:4]

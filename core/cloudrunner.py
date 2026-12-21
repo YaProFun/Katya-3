@@ -1,4 +1,4 @@
-"""Исполнитель задач в облаке Dewiar: служба на сервере сайта, которая делает задачи с телефона, когда компьютера нет.
+"""Исполнитель задач в облаке YaPro Katya_3 Осмысление: служба на сервере сайта, которая делает задачи с телефона, когда компьютера нет.
 
 Поток работы:
 1. Телефон кладёт задачу (taskreq с cloud=true) в синхронизацию; облако (cloud.php) запоминает доверенность — удостоверение
@@ -15,9 +15,9 @@
 своё окружение в RUNNER_DIR/_exam (ставится один раз: httpx, websockets, numpy, Pillow — служба не меняет /opt), запуск
 core/exam.py с моделью облака по доверенности служебного ключа, ход и итог — в ?p=/runner/exam (там же «остановить»).
 
-Запуск: python3 core/cloudrunner.py (служба dewiar-runner, см. server/runner/install-runner.sh). Настройки — переменные:
-DEWIAR_CLOUD_URL (https://dewiar.pro/dwrapp/cloud.php), DEWIAR_RUNNER_KEY (php cloud.php runner-key),
-DEWIAR_RUNNER_DIR (папки пространств), DEWIAR_RUNNER_MODEL (chat), DEWIAR_RUNNER_PARALLEL (3)."""
+Запуск: python3 core/cloudrunner.py (служба katya3-runner, см. server/runner/install-runner.sh). Настройки — переменные:
+KATYA3_CLOUD_URL (https://katya3.local/dwrapp/cloud.php), KATYA3_RUNNER_KEY (php cloud.php runner-key),
+KATYA3_RUNNER_DIR (папки пространств), KATYA3_RUNNER_MODEL (chat), KATYA3_RUNNER_PARALLEL (3)."""
 import json
 import logging
 import os
@@ -33,19 +33,19 @@ import httpx  # noqa: E402
 import tasks as TK  # noqa: E402
 from workspace import Workspace  # noqa: E402
 
-log = logging.getLogger("dewiar.runner")
-URL = (os.environ.get("DEWIAR_CLOUD_URL") or "https://dewiar.pro/dwrapp/cloud.php").rstrip("/")
-KEY = os.environ.get("DEWIAR_RUNNER_KEY") or ""
-DIR = Path(os.environ.get("DEWIAR_RUNNER_DIR") or Path.home() / ".local/share/dewiar-runner")
-MODEL = os.environ.get("DEWIAR_RUNNER_MODEL") or "chat"
-PARALLEL = int(os.environ.get("DEWIAR_RUNNER_PARALLEL") or 3)
-POLL = float(os.environ.get("DEWIAR_RUNNER_POLL") or 10)
+log = logging.getLogger("katya3.runner")
+URL = (os.environ.get("KATYA3_CLOUD_URL") or "https://katya3.local/dwrapp/cloud.php").rstrip("/")
+KEY = os.environ.get("KATYA3_RUNNER_KEY") or ""
+DIR = Path(os.environ.get("KATYA3_RUNNER_DIR") or Path.home() / ".local/share/katya3-runner")
+MODEL = os.environ.get("KATYA3_RUNNER_MODEL") or "chat"
+PARALLEL = int(os.environ.get("KATYA3_RUNNER_PARALLEL") or 3)
+POLL = float(os.environ.get("KATYA3_RUNNER_POLL") or 10)
 DEVICE = "pc-cloud"
 HOST = __import__("socket").gethostname()[:60]
 
 
 def lan_url(url=None):
-    """Сайт на этой же машине (DEWIAR_CLOUD_URL = http://127.0.0.1:9099/dwrapp/cloud.php) -> тот же адрес с адресом этой
+    """Сайт на этой же машине (KATYA3_CLOUD_URL = http://127.0.0.1:9099/dwrapp/cloud.php) -> тот же адрес с адресом этой
     машины в домашней сети (http://192.168.1.46:9099/dwrapp/cloud.php) или "". Его сайт раздаёт программам со входом:
     дома они ходят к сайту напрямую, а не через прокси или VPN (cloud.php: lan_info)."""
     import ipaddress
@@ -73,17 +73,17 @@ try:
     from version import VERSION
 except ImportError:
     VERSION = ""
-NAME = "Облако Dewiar"
+NAME = "Legasy Brain 🧠"
 FILE_MAX = 10 * 1024 * 1024
 FINAL = ("done", "failed", "stopped")
 # в облаке нельзя: скачивание на сервере сайта, расшифровка (нет моделей слуха), вопросы к человеку; код (run_python,
 # run_shell) — только в песочнице bubblewrap со строгим корнем (sandbox.py, strict): нет bwrap — нет и кода
 CLOUD_SKIP = {"run_python", "run_shell", "download", "transcribe", "ask_user"}
 CODE_TOOLS_SBX = {"run_python", "run_shell"}
-CLOUD_NOTE = ("\n\nТЫ РАБОТАЕШЬ В ОБЛАКЕ DEWIAR (компьютер человека выключен): запускать программы и скачивать файлы "
+CLOUD_NOTE = ("\n\nТЫ РАБОТАЕШЬ В ОБЛАКЕ KATYA3 (компьютер человека выключен): запускать программы и скачивать файлы "
               "нельзя — делай файлы сам (write_file), сведения ищи web_search и read_webpage. Спросить человека сейчас нельзя: "
               "решай сам разумно и напиши в итоге, что выбрал. Итог и файлы из outputs/ человек получит на телефон.")
-CLOUD_NOTE_SBX = ("\n\nТЫ РАБОТАЕШЬ В ОБЛАКЕ DEWIAR (компьютер человека выключен): скачивать файлы нельзя, сведения ищи "
+CLOUD_NOTE_SBX = ("\n\nТЫ РАБОТАЕШЬ В ОБЛАКЕ KATYA3 (компьютер человека выключен): скачивать файлы нельзя, сведения ищи "
                   "web_search и read_webpage. Считать и собирать файлы можно: run_python и run_shell работают в песочнице — "
                   "только папка задачи, без интернета. Спросить человека сейчас нельзя: решай сам разумно и напиши в итоге, "
                   "что выбрал. Итог и файлы из outputs/ человек получит на телефон.")
@@ -99,7 +99,7 @@ _skills = []
 
 
 def skills():
-    """Встроенные навыки Dewiar (data/skills) — одни на всех людей."""
+    """Встроенные навыки YaPro Katya_3 Осмысление (data/skills) — одни на всех людей."""
     if not _skills:
         from skills import Skills
         _skills.append(Skills(_NoSettings()))
@@ -121,19 +121,19 @@ BIG_PROBE = "import openpyxl, playwright"
 BROWSER_RETRY_S = 7 * 86400                         # Chromium не скачался — пробуем снова не раньше чем через неделю
 # весточка «жив» раз в EXAM_BEAT с: в ответ кабинет говорит «остановить» — так отмена доходит за ~10 с, даже когда сценарий
 # ждёт модель или судью минутами (04.11: «Остановить» висело, пока сценарий не кончится)
-EXAM_BEAT = float(os.environ.get("DEWIAR_EXAM_BEAT") or 10)
+EXAM_BEAT = float(os.environ.get("KATYA3_EXAM_BEAT") or 10)
 EXAM_CANCELLED = 3                                   # exam.py вышел сам: доступ к модели отозван (экзамен остановлен)
 
 
 def external_judge():
-    """Запасной путь для внешнего судьи — из окружения исполнителя (DEWIAR_JUDGE_URL/KEY/MODEL/PROXY), если задание его не
+    """Запасной путь для внешнего судьи — из окружения исполнителя (KATYA3_JUDGE_URL/KEY/MODEL/PROXY), если задание его не
     принесло. Обычно судью настраивают в кабинете («Экзамен» → «Внешний судья»)."""
-    url, key, model = (os.environ.get(k, "").strip() for k in ("DEWIAR_JUDGE_URL", "DEWIAR_JUDGE_KEY", "DEWIAR_JUDGE_MODEL"))
+    url, key, model = (os.environ.get(k, "").strip() for k in ("KATYA3_JUDGE_URL", "KATYA3_JUDGE_KEY", "KATYA3_JUDGE_MODEL"))
     if not (url and key and model):
         return None
     p = {"name": "Судья", "kind": "openai", "base_url": url, "api_key": key, "model": model, "title": model}
-    if os.environ.get("DEWIAR_JUDGE_PROXY", "").strip():
-        p["proxy"] = os.environ["DEWIAR_JUDGE_PROXY"].strip()
+    if os.environ.get("KATYA3_JUDGE_PROXY", "").strip():
+        p["proxy"] = os.environ["KATYA3_JUDGE_PROXY"].strip()
     return p
 
 
@@ -210,8 +210,8 @@ class ExamJob(threading.Thread):
     def python(self):
         """Окружение экзамена — своё, в папке исполнителя (служба не может менять /opt); ставится один раз."""
         import subprocess
-        if os.environ.get("DEWIAR_EXAM_PYTHON"):              # проверки: готовый Python со всем нужным
-            return Path(os.environ["DEWIAR_EXAM_PYTHON"])
+        if os.environ.get("KATYA3_EXAM_PYTHON"):              # проверки: готовый Python со всем нужным
+            return Path(os.environ["KATYA3_EXAM_PYTHON"])
         venv = self.home / "venv"
         py = venv / "bin/python3"
         if py.exists() and subprocess.run([str(py), "-c", EXAM_PROBE], capture_output=True).returncode == 0:
@@ -321,7 +321,7 @@ class ExamJob(threading.Thread):
         out.mkdir(parents=True, exist_ok=True)
         rep_f = out / "report.json"
         rep_f.unlink(missing_ok=True)
-        prof = {"name": "Dewiar Облако", "kind": "openai", "base_url": f"{URL}?p=", "api_key": _cred(j["grant"]),
+        prof = {"name": "Legasy Brain 🧠", "kind": "openai", "base_url": f"{URL}?p=", "api_key": _cred(j["grant"]),
                 "model": j.get("model") or MODEL, "cloud": True, "title": j.get("title") or j.get("model") or MODEL}
         if j.get("model") == "ext":             # владелец 27.11: «наша модель против сильной» — внешняя (ключ и прокси судьи)
             mx = j.get("model_ext") if isinstance(j.get("model_ext"), dict) else external_judge()
@@ -329,18 +329,18 @@ class ExamJob(threading.Thread):
                 self.post("failed", note="Внешняя модель не настроена: кабинет → «Экзамен» → «Внешний судья».")
                 return
             prof = dict(mx, name="Внешняя модель")
-        env = {k: v for k, v in os.environ.items() if k not in ("DEWIAR_RUNNER_KEY",)}
-        env.update(DEWIAR_EXAM_LLM=json.dumps(prof, ensure_ascii=False), PYTHONUNBUFFERED="1", HOME=str(self.home))
+        env = {k: v for k, v in os.environ.items() if k not in ("KATYA3_RUNNER_KEY",)}
+        env.update(KATYA3_EXAM_LLM=json.dumps(prof, ensure_ascii=False), PYTHONUNBUFFERED="1", HOME=str(self.home))
         if j.get("judge") == "ext":             # внешний судья (владелец 25.11) — из задания (кабинет → «Внешний судья»)
             jx = j.get("judge_ext") if isinstance(j.get("judge_ext"), dict) else external_judge()
             if not jx:
                 self.post("failed", note="Внешний судья не настроен: кабинет → «Экзамен» → «Внешний судья».")
                 return
-            env["DEWIAR_EXAM_JUDGE"] = json.dumps(jx, ensure_ascii=False)
+            env["KATYA3_EXAM_JUDGE"] = json.dumps(jx, ensure_ascii=False)
         elif j.get("judge"):                    # Опыт 0 (аудит 25.11): судья — другая модель облака (кабинет → «Судья»)
-            env["DEWIAR_EXAM_JUDGE"] = json.dumps(dict(prof, model=str(j["judge"]), title=str(j.get("judge_title") or j["judge"])),
+            env["KATYA3_EXAM_JUDGE"] = json.dumps(dict(prof, model=str(j["judge"]), title=str(j.get("judge_title") or j["judge"])),
                                                   ensure_ascii=False)
-        if j.get("big") and not os.environ.get("DEWIAR_EXAM_PYTHON") and self.big_pkgs(py) and not self.cancel:
+        if j.get("big") and not os.environ.get("KATYA3_EXAM_PYTHON") and self.big_pkgs(py) and not self.cancel:
             env["PLAYWRIGHT_BROWSERS_PATH"] = str(self.browser(py))   # большие задачи: Б5 — в браузере
         args = [str(py), str(Path(__file__).resolve().parent / "exam.py"), "--out", str(out), "--json-out", str(rep_f)]
         if j.get("long"):
@@ -349,7 +349,7 @@ class ExamJob(threading.Thread):
             args.append("--big")
         if j.get("lean"):                       # проба короткой инструкции (кабинет → «Экзамен» → галочка)
             args.append("--lean")
-        if j.get("scene"):                      # «Ум Лиры», шаг 1: сцена разговора (кабинет → «Экзамен» → галочка)
+        if j.get("scene"):                      # «Ум Кати», шаг 1: сцена разговора (кабинет → «Экзамен» → галочка)
             args.append("--scene")
         if j.get("only"):
             args += ["--only", ",".join(j["only"])]
@@ -445,7 +445,7 @@ class CloudToolbox:
 
 
 class SpaceWorkspace(Workspace):
-    """Папка ассистента одного человека на сервере: RUNNER_DIR/<пространство>/Dewiar."""
+    """Папка ассистента одного человека на сервере: RUNNER_DIR/<пространство>/YaPro Katya_3 Осмысление."""
 
     def __init__(self, path):
         super().__init__(None)
@@ -466,7 +466,7 @@ class CloudTasks(TK.TaskManager):
     find_tool, ни вызовом по имени (рецензия 0.83: find_tool подключал download — запрос на 127.0.0.1 с сервера сайта —
     и ask_user, который ждал ответа вечно)."""
 
-    MAX_BYTES = int(os.environ.get("DEWIAR_RUNNER_TASK_MB") or 2048) << 20     # папка задачи на сервере — не больше
+    MAX_BYTES = int(os.environ.get("KATYA3_RUNNER_TASK_MB") or 2048) << 20     # папка задачи на сервере — не больше
 
     def _catalog(self, t):
         skip = cloud_skip()
@@ -482,7 +482,7 @@ class CloudTasks(TK.TaskManager):
         return sandbox.mode(strict=True)
 
     def _sbx_kw(self, t):
-        """Строгий корень (ни сайта, ни .env, ни /etc/dewiar-runner.env), папки всех людей закрыты, сети у кода нет."""
+        """Строгий корень (ни сайта, ни .env, ни /etc/katya3-runner.env), папки всех людей закрыты, сети у кода нет."""
         return dict(grants=[], net=False, hide=[str(DIR)], protect=self.PROTECT, strict=True, max_bytes=self.MAX_BYTES)
 
     def _task_python(self):
@@ -492,7 +492,7 @@ class CloudTasks(TK.TaskManager):
 
     def _tool_raw(self, t, name, args):
         if name in cloud_skip():
-            return (f"Ошибка: {name} в облаке недоступен — задача идёт на сервере Dewiar, компьютер человека выключен. "
+            return (f"Ошибка: {name} в облаке недоступен — задача идёт на сервере YaPro Katya_3 Осмысление, компьютер человека выключен. "
                     "Как исправить: обойдись без него (файлы — write_file, сведения — web_search и read_webpage) и напиши в "
                     "итоге, что сделать не удалось.")
         return super()._tool_raw(t, name, args)
@@ -520,7 +520,7 @@ class Space:
         self.dir.mkdir(parents=True, exist_ok=True)
         (self.dir / "grant").write_text(grant, encoding="utf-8")
         os.chmod(self.dir / "grant", 0o600)
-        self.workspace = SpaceWorkspace(self.dir / "Dewiar")
+        self.workspace = SpaceWorkspace(self.dir / "YaPro Katya_3 Осмысление")
         self.toolbox = CloudToolbox(_cred(grant))
         self.s = _NoSettings()
         self.stopping = runner.stopping
@@ -673,7 +673,7 @@ class WorldJob(threading.Thread):
         self.job = job
 
     def fetch(self, url):
-        r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (Dewiar world digest)"})
+        r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление world digest)"})
         r.raise_for_status()
         return r.text
 
@@ -766,7 +766,7 @@ class Runner:
             sp.flush()
 
     def run(self):
-        log.info("Исполнитель задач Dewiar: %s, папки %s, одновременно %d", URL, DIR, PARALLEL)
+        log.info("Исполнитель задач YaPro Katya_3 Осмысление: %s, папки %s, одновременно %d", URL, DIR, PARALLEL)
         while not self.stopping.is_set():
             try:
                 self.once()
@@ -780,7 +780,7 @@ def main():
     for noisy in ("httpx", "httpcore"):          # опрос очереди каждые несколько секунд — не засоряем журнал службы
         logging.getLogger(noisy).setLevel(logging.WARNING)
     if len(KEY) < 24:
-        sys.exit("Нет ключа исполнителя: DEWIAR_RUNNER_KEY (на сервере сайта: php cloud.php runner-key)")
+        sys.exit("Нет ключа исполнителя: KATYA3_RUNNER_KEY (на сервере сайта: php cloud.php runner-key)")
     Runner().run()
 
 

@@ -1,4 +1,4 @@
-"""Маршрут на карте (отзыв 13.10: «Лира берёт геоточку, открывает карту и предлагает короткий пешеходный маршрут дворами»).
+"""Маршрут на карте (отзыв 13.10: «Катя берёт геоточку, открывает карту и предлагает короткий пешеходный маршрут дворами»).
 — координаты из текста и ссылок: «55.75, 37.61», geo:, Google (@, q=), Яндекс (ll и pt — долгота первой; точка «что здесь»
   важнее центра карты; rtext — широта первой); «ул. Ленина 5» — не координаты;
 — адрес → координаты (Nominatim; здесь — заглушка), не нашёлся — Яндекс ищет место сам, Google — по тексту;
@@ -9,7 +9,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

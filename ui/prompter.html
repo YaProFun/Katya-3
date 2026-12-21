@@ -3,14 +3,14 @@
 <head>
 <base href="prompter.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar — суфлёр</title>
+<title>YaPro Katya_3 Осмысление — суфлёр</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/skins.css">
 <style>
   /* Суфлёр: окно-карточка поверх всех окон (ui/app.py → open_prompter; скругление 24px совпадает с PROMPTER_RADIUS).
      Ядро — core/prompter.py, событие «prompter» {kind: state|line|hint|sheet|summary|voice}. Виды: подготовка, встреча
      (подсказка крупно, под ней — бегущая расшифровка), итог; поверх — шпаргалка и запись голоса.
-     Фирменный стиль Dewiar, как в студии (ui/studio/studio.css): фон-сцена с тремя сияниями, блоки — светлое стекло
+     Фирменный стиль YaPro Katya_3 Осмысление, как в студии (ui/studio/studio.css): фон-сцена с тремя сияниями, блоки — светлое стекло
      без обводок (rgba 255 .05, размытие 10px, тень). Наведение и выбор — светлее стекло, тень, цвет; обводок нет нигде,
      и у фокуса с клавиатуры тоже (ярче фон). Сигнальный цвет подсказки — фирменный розовый (метка слева, «Начните так»),
      спокойный — фирменный голубой (пауза, «≈», «из шпаргалки»). Кнопки действия — фирменный градиент.
@@ -376,7 +376,7 @@
       <div class="row"><button class="ghost blk" id="endask-no">Продолжить</button><button class="go" id="endask-yes">Закончить</button></div></div>
   </div>
 </div>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script src="assets/skins.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -711,9 +711,9 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------- события ядра ---------- */
 function applyTheme(ui) {                       // тема виджета и студии (ui.skin) — и у суфлёра
-  if (!window.dewiarSkin) return;
-  const sk = window.dewiarSkinPick ? dewiarSkinPick((ui || {}).skin, (ui || {}).skin_auto === true) : dewiarSkin((ui || {}).skin);   // тема дня — как у виджета
-  (window.DEWIAR_SKIN_IDS || []).forEach(k => document.body.classList.toggle("skin-" + k, k === sk.id));
+  if (!window.katya3Skin) return;
+  const sk = window.katya3SkinPick ? katya3SkinPick((ui || {}).skin, (ui || {}).skin_auto === true) : katya3Skin((ui || {}).skin);   // тема дня — как у виджета
+  (window.KATYA3_SKIN_IDS || []).forEach(k => document.body.classList.toggle("skin-" + k, k === sk.id));
   document.body.classList.toggle("skinned", true);
   document.body.classList.toggle("light", !!sk.light); document.body.classList.toggle("neu", !!sk.neu);
   const bg = getComputedStyle(document.body).getPropertyValue("--skin-bg").trim();

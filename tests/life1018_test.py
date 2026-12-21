@@ -1,15 +1,15 @@
 """Экзамен «как в жизни» (18.10: «самые успешные экзамены взял для видео, и почти ни одно реально не сработало —
 эмуляция в экзаменах отличается от реальной практики»). Отличия были такие: каждое испытание с чистого листа и одна
-просьба (а на съёмке просили снова — и модель копировала свой прошлый ответ: «Я Лира.», «Звоню» без звонка), фразы с
+просьба (а на съёмке просили снова — и модель копировала свой прошлый ответ: «Я Катя.», «Звоню» без звонка), фразы с
 запятыми и двоеточиями (распознавание речи их не ставит), план дня в экзамене шёл мимо быстрого пути телефона.
 Теперь: группа «Как в жизни» на компьютере и телефоне — просьбы повторяются, фразы как из распознавания; проверки
 tool_count (действие на каждую просьбу) и distinct (ответы не копия). «Граница на грубость» из экзамена убрана —
 её ведёт код (boundaries.py, телефон — своей фразой), экзамену там проверять нечего (поведение — в boundaries_test).
 Быстрые пути понимают речь без знаков: «отправь сообщение андрею привет как дела», «а теперь лёхе напиши…»,
-«позвони ей ещё раз» (тому же близкому через Dewiar), «набери людмилу снова»."""
+«позвони ей ещё раз» (тому же близкому через YaPro Katya_3 Осмысление), «набери людмилу снова»."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 fails = []
@@ -30,7 +30,7 @@ ok(all(i in pc for i in ("life_about_twice", "life_youtube", "life_plan_done")) 
 ok(all(f'id: "{i}"' in ex for i in ("life_about_twice", "life_call_again", "life_send_two", "life_plan_done"))
    and "tool_count: { close_call: 3 }" in ex and "tool_count: { close_send: 2 }" in ex, "телефон: «как в жизни» — звонок снова, два сообщения, план и отметки")
 src = srctext.text(ROOT, "core/exam.py")
-ok('sc.get("tool_count")' in src and 'sc.get("distinct")' in src and 'env["DEWIAR_EXAM_LAUNCH"]' in src,
+ok('sc.get("tool_count")' in src and 'sc.get("distinct")' in src and 'env["KATYA3_EXAM_LAUNCH"]' in src,
    "компьютер: проверки «на каждую просьбу» и «не копия»; браузер и программы в экзамене — записываются, а не запускаются")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("function planQuick(text) {                          // и в экзамене" in app and "if (examOn()) return null;" not in app.split("function doneQuick", 1)[1][:200],
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1200)
     r = pg.evaluate("""async () => {
-      window.DewiarCall = {}; const calls = [], sends = [];
+      window.Katya3Call = {}; const calls = [], sends = [];
       clCall = async (pid, video) => { calls.push([pid, !!video]); };                                   // eslint-disable-line
       clSend = async (pid, text) => { sends.push([pid, text]); return { to: pid }; };                 // eslint-disable-line
       const st = clLoad(); st.people = [{ pid: "p1", name: "Людмила Исаева", devs: [{ dev: "d" }] }, { pid: "p2", name: "Андрей", devs: [{ dev: "d" }] },
@@ -60,11 +60,11 @@ with sync_playwright() as p:
       for (const q of ["отправь сообщение андрею привет как дела", "а теперь лёхе напиши во сколько встречаемся завтра", "андрей напиши стих"]) out[q] = ((await quick(q)) || {}).say || null;
       out.sends = sends.slice();
       out.life = examLifeChecks({ tool_count: { close_call: 3 }, distinct: true }, [
-        { say: "a", answer: "Звоню через Dewiar: Людмила.", tools: [{ name: "close_call", result: "ok" }] },
-        { say: "b", answer: "Звоню через Dewiar: Людмила.", tools: [] }, { say: "c", answer: "Ок", tools: [{ name: "close_call" }] }]);
+        { say: "a", answer: "Звоню через YaPro Katya_3 Осмысление: Людмила.", tools: [{ name: "close_call", result: "ok" }] },
+        { say: "b", answer: "Звоню через YaPro Katya_3 Осмысление: Людмила.", tools: [] }, { say: "c", answer: "Ок", tools: [{ name: "close_call" }] }]);
       return out; }""")
     ok(r["calls"] == [["p1", True], ["p1", True], ["p1", False]] and all(r[q] for q in ("позвони людмиле исаевой по видеосвязи", "позвони ей ещё раз", "набери людмилу снова")),
-       f"телефон: звонок близкой — и «позвони ей ещё раз», и «набери людмилу снова» — снова ей, через Dewiar: {r['calls']}")
+       f"телефон: звонок близкой — и «позвони ей ещё раз», и «набери людмилу снова» — снова ей, через YaPro Katya_3 Осмысление: {r['calls']}")
     ok(r["sends"] == [["p2", "Привет как дела"], ["p3", "Во сколько встречаемся завтра"]] and r["андрей напиши стих"] is None,
        f"телефон: сообщения без двоеточий и с именем впереди — отправлены; «Андрей, напиши стих» — не сообщение: {r['sends']}")
     ok([c["ok"] for c in r["life"]] == [False, False] and "2 из 3" in r["life"][0]["detail"],

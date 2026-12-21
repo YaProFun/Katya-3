@@ -3,7 +3,7 @@
 <head>
 <base href="scene.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar — образы</title>
+<title>YaPro Katya_3 Осмысление — образы</title>
 <style>
   /* «Образы» во весь экран (30.11; люди: «на весь экран, как скринсейвер, когда музыка играет — для релакса»): то же, что
      вкладка блокнота (ui/padscene.js, ui/assets/scene.js), но на весь монитор. Окно — ui/app.py scene_open / scene_show;
@@ -23,7 +23,7 @@
   #none[hidden], #act[hidden] { display: none; }
   #none { position: fixed; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.7); font-size: 16px; text-align: center; padding: 30px; }
   button:focus-visible { outline: none; box-shadow: 0 0 16px rgba(139,140,247,.6); }
-  /* картинка из Пульта во весь экран (mode=pic, 12.12): просмотр DewiarRich.picture на всё окно, своё ✕ и «Скачать» */
+  /* картинка из Пульта во весь экран (mode=pic, 12.12): просмотр Katya3Rich.picture на всё окно, своё ✕ и «Скачать» */
   body.pic #x, body.pic #act, body.pic #view { display: none; } body.pic.still { cursor: auto; }
   #toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 2147483647; max-width: min(90vw, 760px);
     padding: 10px 16px; border-radius: 12px; background: rgba(20,22,30,.86); color: #fff; font-size: 14px; line-height: 1.4;
@@ -37,7 +37,7 @@
 <div id="act" hidden><button type="button" id="ans">Ответ</button><button type="button" id="read" hidden>Читать</button><button type="button" id="next">Дальше</button></div>
 <div id="toast" role="status"></div>
 <div id="none" hidden>Образы здесь не получатся: в системе включено «меньше движения» или нет ускорения графики.</div>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script src="assets/holo.js"></script>
 <script src="assets/sceneviz.js"></script>
 <script src="assets/scene.js"></script>
@@ -60,7 +60,7 @@
     document.body.classList.add("pic");
     const a = A(); let p = {};
     try { p = (a && a.scene_pic_get) ? (await a.scene_pic_get()) || {} : {}; } catch (e) { p = {}; }
-    if (!p.src || !window.DewiarRich) { close(); return; }
+    if (!p.src || !window.Katya3Rich) { close(); return; }
     const name = p.name || "Картинка.png";
     const save = async () => {
       try {
@@ -72,7 +72,7 @@
         if (path) toast("Картинка сохранена: " + path);
       } catch (e) { toast("Картинка не сохранилась: " + (e.message || e)); }
     };
-    DewiarRich.picture(p.src, { title: name.replace(/\.\w+$/, ""), save, onclose: close });
+    Katya3Rich.picture(p.src, { title: name.replace(/\.\w+$/, ""), save, onclose: close });
     showWin();
   }
   async function go() {

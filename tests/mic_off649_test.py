@@ -1,14 +1,14 @@
 """№649 (ПК 0.84.2, 11.11, Windows 10): «забывает, что микрофон выключен, при перезагрузке компьютера». Выключенный
-кнопкой микрофон (или сочетанием «Позвать Лиру» в режиме вкл/выкл) не запоминался — после перезапуска Dewiar снова
+кнопкой микрофон (или сочетанием «Позвать Катю» в режиме вкл/выкл) не запоминался — после перезапуска YaPro Katya_3 Осмысление снова
 слушал. Теперь выбор кнопки хранится в настройках (ui.mic_off), ядро поднимается с ним; включили кнопкой или вышли из
 текстового режима — снова слушает и после перезапуска. Отдых и замок «Только кнопка» — своими путями, их не трогаем."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
 os.environ["HOME"] = str(tmp)
-os.environ.setdefault("DEWIAR_HOME", str(tmp / "dw"))
+os.environ.setdefault("KATYA3_HOME", str(tmp / "dw"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

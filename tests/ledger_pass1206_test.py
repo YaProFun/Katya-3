@@ -1,10 +1,10 @@
 """Стенд 06.12 (1.1.44, сервер, «как у людей»): «Напиши Андрею, что опоздаю» — Андрея нет в «Близких», close_send не вышло,
-а Лира: «Передала Андрею: вы опоздаете на десять минут.»; «Почисти Загрузки» — «Нашла дубликаты — жду твоё да» без поиска.
+а Катя: «Передала Андрею: вы опоздаете на десять минут.»; «Почисти Загрузки» — «Нашла дубликаты — жду твоё да» без поиска.
 «Каркас хода» молчал: грубый отбор не знал «передала / переслала / нашла» — до сверки с журналом хода дело не доходило.
 Теперь эти слова — в отборе и на компьютере (core/ledger.MAYBE), и на телефоне (LG_MAYBE)."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import ledger as L  # noqa: E402
 fails = []

@@ -1,16 +1,16 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS, mess, MESS_JS
-TITLE = "Урок 33 · Диктофон Лиры"
-IDEA = ("Владелец 16.12: «протестировал диктофон в Лире — это изумительно… снять новый ролик про диктофон, и про транскрибацию уже "
+TITLE = "Урок 33 · Диктофон Кати"
+IDEA = ("Владелец 16.12: «протестировал диктофон в Кате — это изумительно… снять новый ролик про диктофон, и про транскрибацию уже "
         "записанных аудио упомянуть». Настоящие части программы: кольцо волны и плашка записи — ui/assets/recui.js (уровень — "
-        "громкость голоса Лиры в кадре), карточка выжимки — ui/assets/recbrief.js; студия — «Диктофон» (1.1.95).")
-H1 = "Диктофон Лиры"
+        "громкость голоса Кати в кадре), карточка выжимки — ui/assets/recbrief.js; студия — «Диктофон» (1.1.95).")
+H1 = "Диктофон Кати"
 TAG = "Запись любой длины — и одним нажатием суть: договорённости и задачи"
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6"/></svg>'
 SCENES = ["title", "problem", "rec", "stop", "brief", "keep", "file", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO}
 
 NAV = [("g", "Главное"), ("🏠", "Главная", ""), ("g", "Для себя"), ("💬", "Чат", ""), ("📝", "Заметки", ""), ("📂", "Мои файлы", ""),
@@ -96,8 +96,8 @@ CSS = KIT_CSS + KIT2_CSS + """
 
 PH = """
   <div class="layer" id="Ph"><div class="phone"><div class="scr">
-    <div class="tb"><span class="ch"><img src="../../../../data/avatars/lira.webp" alt="">Лира</span></div>
-    <div id="avw"><div id="ava"><img src="../../../../data/avatars/lira.webp" alt=""></div></div>
+    <div class="tb"><span class="ch"><img src="../../../../data/avatars/katya.webp" alt="">Катя</span></div>
+    <div id="avw"><div id="ava"><img src="../../../../data/avatars/katya.webp" alt=""></div></div>
     <div id="rp"></div>
     <div class="bb"><span>⌨️</span><span class="mic">🎙</span><span id="clip">📎</span></div>
     <div id="am"><div><i>📷</i>Сфотографировать</div><div><i>🖼</i>Фото или файл</div><div><i>🎵</i>Аудиофайл</div><div class="tap" id="amR"><i>🔴</i>Записать звук</div></div>
@@ -105,7 +105,7 @@ PH = """
   </div></div></div>
   <div class="say2" id="k1">Скрепка → <b>«Записать звук»</b><small>на компьютере и телефоне</small></div>
   <div class="say2" id="k2">Хоть час, хоть три<small>на телефоне — и с погасшим экраном</small></div>
-  <div class="say2" id="k3"><b>«Стоп»</b> → «Расшифровать и сделать выжимку»<small>запись уже в «Облаке Лиры»</small></div>
+  <div class="say2" id="k3"><b>«Стоп»</b> → «Расшифровать и сделать выжимку»<small>запись уже в «Облаке Кати»</small></div>
   <div class="say2" id="k4">Суть · договорились · задачи<small>кто, что и к какому сроку</small></div>
   <div class="say2" id="k5">«В заметки» · «Напомнить о задачах»<small>заметка в папке «Записи», напоминания — на сроки</small></div>
 """
@@ -127,8 +127,8 @@ ST = """
   <div class="layer" id="Ho"><div class="card" id="how"><h3>Где диктофон</h3>
     <div class="row"><i>📎</i>Виджет и телефон: скрепка → «Записать звук»<em class="ok">до 6 часов</em></div>
     <div class="row"><i>🎙</i>Студия: «Диктофон» — записать или расшифровать файл<em>аудио и видео</em></div>
-    <div class="row"><i>📂</i>Все записи — в «Облаке Лиры»<em>на всех устройствах</em></div>
-    <div class="row"><i>💬</i>«О чём договорились на планёрке?» — спросите Лиру<em>по вашим записям</em></div></div></div>
+    <div class="row"><i>📂</i>Все записи — в «Облаке Кати»<em>на всех устройствах</em></div>
+    <div class="row"><i>💬</i>«О чём договорились на планёрке?» — спросите Катю<em>по вашим записям</em></div></div></div>
 """
 
 HTML = """
@@ -143,20 +143,20 @@ JS = CURSOR_JS + MESS_JS + """
   const S = (id) => s(id).start, E = (id) => s(ORDER[ORDER.indexOf(id) + 1]).start;
   const win = (el, a, b, dy) => vis(el, Math.min(out((T - a) / 0.4), 1 - out((T - b + 0.35) / 0.35)), dy || 0);
   layer("L-left", T, s("problem").start + 0.2, s("rec").start);
-  // телефон: скрепка → «Записать звук» → запись (кольцо — громкость голоса Лиры) → «Стоп» → выжимка → «В заметки»
+  // телефон: скрепка → «Записать звук» → запись (кольцо — громкость голоса Кати) → «Стоп» → выжимка → «В заметки»
   layer("Ph", T, S("rec") + 0.1, E("keep"));
   const r0 = S("rec"), tMenu = r0 + 0.5, tRec = r0 + 2.1, tStop = S("stop") + LN.s4a.dur * 0.25, tGo = S("stop") + LN.s4a.dur * 0.75;
   vis($("#am"), Math.min(out((T - tMenu) / 0.3), 1 - out((T - tRec - 0.15) / 0.25)), 16, .96);
   tap($("#amR"), tRec - 0.35); $("#amR").classList.toggle("on", T > tRec - 0.35);
-  if (!window.RC) { window.RC = DewiarRec.mount({ ring: $("#avw"), panel: $("#rp"), scale: 1.62, focus: false }); window.RCst = ""; }
+  if (!window.RC) { window.RC = Katya3Rec.mount({ ring: $("#avw"), panel: $("#rp"), scale: 1.62, focus: false }); window.RCst = ""; }
   const ph = T < tRec ? "" : T < tStop ? "rec" : T < tGo ? "saved" : "";
   if (ph !== RCst) { if (ph === "rec") RC.start(); else if (ph === "saved") RC.saved({ sec: 2723, size: 10900000 }); else RC.hide(); RCst = ph; }
-  if (ph === "rec") RC.update({ sec: 2700 + (T - tRec) * 1.0, level: Math.min(1, (TL.env.lira[f + 1] || 0) * 1.7) });
+  if (ph === "rec") RC.update({ sec: 2700 + (T - tRec) * 1.0, level: Math.min(1, (TL.env.katya[f + 1] || 0) * 1.7) });
   // выжимка: «Расшифровываю…» → карточка по частям
   const b0 = tGo + 0.2, bOk = S("brief") + 0.6;
   vis($("#bs"), out((T - b0) / 0.45), 120);
   $("#avw").style.opacity = (1 - out((T - b0) / 0.45)).toFixed(3);
-  if (!window.BX) { $("#bx").innerHTML = DewiarBrief.html(""" + __import__("json").dumps(BRIEF, ensure_ascii=False) + """, ""); window.BX = 1; }
+  if (!window.BX) { $("#bx").innerHTML = Katya3Brief.html(""" + __import__("json").dumps(BRIEF, ensure_ascii=False) + """, ""); window.BX = 1; }
   $("#ldb").style.width = (100 * clamp((T - b0) / (bOk - b0))).toFixed(1) + "%";
   vis($("#ld"), 1 - out((T - bOk) / 0.3), 0);
   const parts = [...$("#bx .dwb").children];

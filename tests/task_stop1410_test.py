@@ -5,7 +5,7 @@
 хватит» — не сюда (музыка и речь); задач нет или их несколько — решает модель."""
 import os, sys, threading, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -47,7 +47,7 @@ def run(phrase, *ts):
     return Q._task_stop_cmd(q, phrase, None), q.tasks.stopped, said
 
 
-for ph in ("завершим", "Завершим.", "давай завершим", "ну всё, заканчивай", "закончим на этом", "заверши задачу", "Лира, заверши задачу",
+for ph in ("завершим", "Завершим.", "давай завершим", "ну всё, заканчивай", "закончим на этом", "заверши задачу", "Катя, заверши задачу",
            "останови задачу", "прекрати работу, пожалуйста", "хватит работать", "отмени задачу", "завершай, спасибо", "заканчиваем"):
     done, st, said = run(ph, T("a", "running"))
     ok(done and st == ["a"] and said and "Остановила задачу «Исправить РСВ»" in said[0], f"«{ph}» при идущей задаче — остановлена")

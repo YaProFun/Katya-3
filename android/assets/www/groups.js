@@ -28,7 +28,7 @@ function grPubOf(gid, peer, dev) {
 async function grSend(gid, text, files, extra) {
   clLoad(); if (!CLS.me.pid || Date.now() - (CLS.hello || 0) > 600000) await clHello();
   const g = grOf(gid); if (!g) throw new Error("Такой группы больше нет.");
-  if (!(g.members || []).some(m => (m.devs || []).length)) throw new Error(`В «${g.name}» ещё никто не открывал Dewiar — сообщение не дойдёт.`);
+  if (!(g.members || []).some(m => (m.devs || []).length)) throw new Error(`В «${g.name}» ещё никто не открывал YaPro Katya_3 Осмысление — сообщение не дойдёт.`);
   const k = clKeys(), fl = [];
   for (const f of files || []) {
     if (f.bytes.length > 10 * 1024 * 1024) throw new Error(`«${f.name}» больше 10 МБ — такие пока не отправить.`);
@@ -93,7 +93,7 @@ function grReBind(g, h) {
     el.addEventListener("contextmenu", (e) => { e.preventDefault(); open(el); });
   });
 }
-/* «Лира в группе»: напоминание у каждого участника. -> id будильника или "" */
+/* «Катя в группе»: напоминание у каждого участника. -> id будильника или "" */
 function grRemind(g, rem, who) {
   const at = +(rem || {}).at;
   if (!at || at < Date.now() - 60000 || at > Date.now() + 366 * 864e5) return "";
@@ -162,7 +162,7 @@ function grNewHtml(st) {
     <button class="btn p w" id="gr-make" ${sel.size && (grNew.name || "").trim() ? "" : "disabled"}>Создать группу</button>
     <p class="hint" style="margin:10px 4px 0">Участники увидят друг друга — имя и фото — и смогут писать всем, даже если не знакомы между собой. Сообщения шифруются на устройствах.</p>`;
 }
-/* Версия Dewiar у участника (30.10, как в студии groups.js grVer): группы видят компьютер 0.61+ и телефон 0.9.5+ */
+/* Версия YaPro Katya_3 Осмысление у участника (30.10, как в студии groups.js grVer): группы видят компьютер 0.61+ и телефон 0.9.5+ */
 const GR_MINV = { pc: [0, 61], phone: [0, 9, 5], web: [0, 9, 5] };
 function grVer(m) {
   const fresh = ((m && m.devs) || []).filter(d => !d.seen || Date.now() / 1000 - d.seen < 30 * 86400);
@@ -172,7 +172,7 @@ function grVer(m) {
   return { old, txt: known.map(k => ({ pc: "компьютер", phone: "телефон", web: "браузер" })[k[1]] + " " + k[2]).join(", ") };
 }
 function grOldNote(g, ms) {                         // старой программе — личное письмо: группу она не покажет, а его — покажет
-  ms.filter(m => grVer(m).old).forEach(m => { try { clSend(m.pid, `Зову вас в группу «${g.name}» в «Близких». Ваша версия Dewiar групп ещё не знает — обновите Dewiar, и группа появится: https://dewiar.pro/dwrapp/download`).catch(() => { }); } catch (e) { } });
+  ms.filter(m => grVer(m).old).forEach(m => { try { clSend(m.pid, `Зову вас в группу «${g.name}» в «Близких». Ваша версия YaPro Katya_3 Осмысление групп ещё не знает — обновите YaPro Katya_3 Осмысление, и группа появится: https://katya3.local/dwrapp/download`).catch(() => { }); } catch (e) { } });
 }
 function grInfoHtml(st, g) {
   const add = g.mine ? st.people.filter(p => !(g.members || []).some(m => m.pid === p.pid)) : [];
@@ -182,7 +182,7 @@ function grInfoHtml(st, g) {
       <p class="hint" style="margin:12px 4px 8px">Значок — увидят все в группе</p>${grIconPick(g.icon || "")}` : ""}
     <h3>Участники</h3>
     <div class="clp me">${clAvaH(st.me.pid || "me", st.me.name || "Я", st.me.face)}<span><b>Вы</b><small>${g.mine ? "создали группу" : "участник"}</small></span></div>
-    ${(g.members || []).map(m => `<div class="clp">${clAvaH(m.pid, m.name, m.face)}<span><b>${esc(m.name)}</b><small>${m.pid === g.owner ? "создал(а) группу" : st.people.some(p => p.pid === m.pid) ? "ваш близкий" : "не в ваших близких — только в группе"}${grVer(m).old ? ` · <em class="grold">старая версия Dewiar — группу не видит, пусть обновится</em>` : grVer(m).txt ? " · " + esc(grVer(m).txt) : ""}</small></span>${g.mine ? `<button class="btn sm ghost" data-drop="${esc(m.pid)}">Убрать</button>` : ""}</div>`).join("")}
+    ${(g.members || []).map(m => `<div class="clp">${clAvaH(m.pid, m.name, m.face)}<span><b>${esc(m.name)}</b><small>${m.pid === g.owner ? "создал(а) группу" : st.people.some(p => p.pid === m.pid) ? "ваш близкий" : "не в ваших близких — только в группе"}${grVer(m).old ? ` · <em class="grold">старая версия YaPro Katya_3 Осмысление — группу не видит, пусть обновится</em>` : grVer(m).txt ? " · " + esc(grVer(m).txt) : ""}</small></span>${g.mine ? `<button class="btn sm ghost" data-drop="${esc(m.pid)}">Убрать</button>` : ""}</div>`).join("")}
     ${add.length && (g.members || []).length + 1 < GR_MAX ? `<h3>Позвать ещё</h3><div class="grpick">${add.map(p => `<label class="grpk"><input type="checkbox" data-add="${esc(p.pid)}">${clAvaH(p.pid, p.name, p.face)}<span>${esc(p.name)}</span><i class="grck"></i></label>`).join("")}</div><button class="btn w" id="gr-add" disabled>Позвать в группу</button>` : ""}
     <button class="btn w bad" id="gr-leave" style="margin-top:18px">${g.mine ? "Удалить группу" : "Выйти из группы"}</button>`;
 }
@@ -213,7 +213,7 @@ function grRender(box) {
     $("#gr-make").onclick = async () => { $("#gr-make").disabled = true;
       try { const d = await grOp({ op: "create", name: grNew.name.trim(), pids: [...grNew.pids], icon: grNew.icon || "" }, `Группа «${grNew.name.trim()}» создана`); grNew = null; clCur = d.gid; clRender();
         const g2 = grOf(d.gid); if (g2) { const olds = (g2.members || []).filter(m => grVer(m).old); grOldNote(g2, olds);
-          if (olds.length) toast(`У ${olds.map(m => String(m.name || "").split(/\s+/)[0]).join(", ")} старая версия Dewiar — им ушло личное письмо: пусть обновятся`, 6000); } }
+          if (olds.length) toast(`У ${olds.map(m => String(m.name || "").split(/\s+/)[0]).join(", ")} старая версия YaPro Katya_3 Осмысление — им ушло личное письмо: пусть обновятся`, 6000); } }
       catch (e) { toast(e.message, 4000); $("#gr-make").disabled = false; } };
     clFacesFill(box); return true;
   }

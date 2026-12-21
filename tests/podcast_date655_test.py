@@ -3,7 +3,7 @@
 created и done_at становились 0 (1970 год). Теперь время — своим пределом."""
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import podcast as P  # noqa: E402
 fails = []

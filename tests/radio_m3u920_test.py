@@ -1,9 +1,9 @@
 """№920 (ПК 1.0.48): «Раздел „Музыка“: не воспроизводит поток https://sovietwave.su/sovietwave.m3u — в VLC играет».
-ffmpeg не открывает список воспроизведения («Invalid data found»): ссылку на .m3u/.pls/.asx Лира раскрывает сама и
+ffmpeg не открывает список воспроизведения («Invalid data found»): ссылку на .m3u/.pls/.asx Катя раскрывает сама и
 играет первый поток из списка; .m3u8 (HLS) и обычные потоки — как раньше."""
 import http.server, os, socketserver, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import radio as R  # noqa: E402
 

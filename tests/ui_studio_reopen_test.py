@@ -1,10 +1,10 @@
 """Ubuntu: студию можно открыть, закрыть и открыть снова — кнопками виджета (настройки, календарь, память), сколько угодно
-раз. Было: после первого закрытия кнопки виджета больше ничего не открывали — помогал только перезапуск Dewiar.
-Настоящие окна pywebview + GTK на виртуальном экране Xvfb, без ядра. Нужен python3 с gi и webview (DEWIAR_UI_PY)."""
+раз. Было: после первого закрытия кнопки виджета больше ничего не открывали — помогал только перезапуск YaPro Katya_3 Осмысление.
+Настоящие окна pywebview + GTK на виртуальном экране Xvfb, без ядра. Нужен python3 с gi и webview (KATYA3_UI_PY)."""
 import os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_UI_PY") or shutil.which("python3.12") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_UI_PY") or shutil.which("python3.12") or sys.executable
 if os.environ.get("_STUDIO_CHILD") != "1":
     r = subprocess.run([PY, "-c", "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk; import webview"],
                        capture_output=True)
@@ -17,8 +17,8 @@ if os.environ.get("_STUDIO_CHILD") != "1":
     os.close(wfd)
     disp = ":" + os.read(rfd, 16).decode().strip()
     os.close(rfd)
-    env = dict(os.environ, DISPLAY=disp, HOME=str(tmp), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"),
-               DEWIAR_NO_CORE="1", PYTHONUNBUFFERED="1", _STUDIO_CHILD="1")
+    env = dict(os.environ, DISPLAY=disp, HOME=str(tmp), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"),
+               KATYA3_NO_CORE="1", PYTHONUNBUFFERED="1", _STUDIO_CHILD="1")
     try:
         r = subprocess.run([PY, __file__], env=env, capture_output=True, text=True, timeout=120)
         out = r.stdout

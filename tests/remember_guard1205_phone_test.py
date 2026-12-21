@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
 fails = []
 
@@ -60,7 +60,7 @@ try:
         ok("Притыцкого, 10" in f and "Победителей, 9" in f and "Запомни" not in f and f.startswith("Со слов пользователя:"), f"факт целиком: {f!r}")
         ok(pg.evaluate("(t) => rememberAsked(t, new Set(['remember']))", TRIP) == "", "модель сама записала — гарантия не нужна")
         for no in ("Ты запомнила мой адрес?", "не запоминай это, просто к слову: живу на Притыцкого", "Запомни: напомни завтра купить хлеб",
-                   "Лира, ты запомнишь, где я живу", "Запомни для разговора: мою собаку зовут Бублик"):
+                   "Катя, ты запомнишь, где я живу", "Запомни для разговора: мою собаку зовут Бублик"):
             ok(pg.evaluate("(t) => rememberAsked(t, new Set())", no) == "", f"не просьба запомнить факт — {no!r}")
         ok(pg.evaluate("(t) => rememberAsked(t, new Set())", "Мой адрес Притыцкого 10. Запомни его.") == "Со слов пользователя: Мой адрес Притыцкого 10.",
            "«запомни его» — без «его»")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Картинки для README и выпусков: docs/img/banner.webp (обложка), team.webp (Лира, Патрик и «Готовые персонажи»),
-how.webp (как устроено) и phone-lira.webp (телефон с Лирой). Рисуются из HTML в Chromium (Playwright), поэтому
+"""Картинки для README и выпусков: docs/img/banner.webp (обложка), team.webp (Катя, Катерина и «Готовые персонажи»),
+how.webp (как устроено) и phone-katya.webp (телефон с Катей). Рисуются из HTML в Chromium (Playwright), поэтому
 обновить их после смены персонажей или облика — одна команда:
 
     python3 tools/readme_images.py [папка, по умолчанию docs/img]
@@ -23,16 +23,16 @@ import personas as P  # noqa: E402
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/img"
 SITE = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "server/dwrapp"   # лица и обложка для страницы «Скачать»
-COLLECTION = ["dewiar", "agent", "jarvis", "eva", "professor", "femida", "doctor", "iris", "oskar", "gaston", "nika"]
+COLLECTION = ["katya3", "agent", "jarvis", "eva", "professor", "femida", "doctor", "iris", "oskar", "gaston", "nika"]
 
 
 def people():
     allp = {**P.BUILTIN, **P.TEMPLATES, **P.GALLERY}
     out = {}
-    for k in ["lira", "patrik"] + COLLECTION:
+    for k in ["katya", "katerina"] + COLLECTION:
         v = allp[k]
         photo = ROOT / "data/avatars" / f"{k}.webp"
-        role = {"dewiar": "Деловой помощник"}.get(k, v.get("role", ""))   # в коллекции «главный» звучит странно
+        role = {"katya3": "Деловой помощник"}.get(k, v.get("role", ""))   # в коллекции «главный» звучит странно
         out[k] = {"name": v["name"], "role": role, "tagline": v.get("tagline", ""), "style": v.get("style", "nexus"),
                   "color": v.get("color", "#8B8CF7"), "photo": f"av/{k}.webp" if photo.exists() else ""}
     return out
@@ -65,7 +65,7 @@ h1, h2, h3, .uf { font-family: Unbounded, Manrope, sans-serif; font-weight: 600;
   background: radial-gradient(circle, transparent 55%, color-mix(in srgb, var(--c) 34%, transparent) 62%, transparent 72%); }
 .halo .face { box-shadow: 0 0 0 calc(var(--s) * .035) color-mix(in srgb, var(--c) 30%, transparent), 0 0 calc(var(--s) * .35) color-mix(in srgb, var(--c) 45%, transparent); }
 
-/* обложка: слева — имя, строка и разговор; справа — Лира в кольце эквалайзера из частиц («Образы» → «Музыка»);
+/* обложка: слева — имя, строка и разговор; справа — Катя в кольце эквалайзера из частиц («Образы» → «Музыка»);
    внизу — где работает. Частицы — настоящий движок (ui/assets/holo/morph-core.js), не картинка. */
 #banner { height: 400px; padding: 46px 52px; }
 #banner .left { width: 430px; position: relative; z-index: 2; }
@@ -158,31 +158,31 @@ def face(k, p, size_cls=""):
 
 
 def page(ps):
-    lira, pat = ps["lira"], ps["patrik"]
-    lira_img, pat_img = "av/lira.webp", "av/patrik.webp"      # с глазами (живой облик рисует их поверх)
+    katya, pat = ps["katya"], ps["katerina"]
+    katya_img, pat_img = "av/katya.webp", "av/katerina.webp"      # с глазами (живой облик рисует их поверх)
     pc = '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>'
     ph = '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'
     web = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg>'
     banner = f"""<div class="scene" id="banner">
   <div class="left">
-    <h1>Dewiar</h1>
+    <h1>YaPro Katya_3 Осмысление</h1>
     <div class="sub">Голосовая помощница, с которой просто разговаривают</div>
-    <div class="talk"><span class="b you">Лира, что у меня в среду?</span><span class="b her">В 15:00 — встреча с подрядчиком. Напомнить за час?</span></div>
+    <div class="talk"><span class="b you">Катя, что у меня в среду?</span><span class="b her">В 15:00 — встреча с подрядчиком. Напомнить за час?</span></div>
   </div>
   <div class="plat"><span>{pc}Windows</span><span>{pc}Ubuntu</span><span>{pc}macOS</span><span>{ph}Android</span><span>{web}Браузер</span></div>
-  <div class="orb"><canvas id="bn-holo"></canvas><div class="face"><img src="{lira_img}" alt=""></div>
-    <span class="tag">Лира<small>главная помощница</small></span></div>
+  <div class="orb"><canvas id="bn-holo"></canvas><div class="face"><img src="{katya_img}" alt=""></div>
+    <span class="tag">Катя<small>главная помощница</small></span></div>
 </div>"""
     main = ""
-    for k, call in (("lira", "«Лира, напомни через два часа…»"), ("patrik", "«Патрик, стоит ли менять работу?»")):
+    for k, call in (("katya", "«Катя, напомни через два часа…»"), ("katerina", "«Катерина, стоит ли менять работу?»")):
         p = ps[k]
-        img = {"lira": lira_img, "patrik": pat_img}[k]
+        img = {"katya": katya_img, "katerina": pat_img}[k]
         main += f"""<div class="glass card" style="--c:{p['color']}"><div class="halo"><div class="face"><img src="{img}" alt=""></div></div>
   <div><h3>{p['name']}</h3><div class="role">{p['role']}</div><div class="tl">{p['tagline']}</div><div class="call">{call}</div></div></div>"""
     grid = "".join(f'<div class="glass p">{face(k, ps[k])}<b>{ps[k]["name"]}</b><span>{ps[k]["role"]}</span></div>' for k in COLLECTION)
     team = f"""<div class="scene" id="team">
   <h2>Команда</h2>
-  <div class="lead">С самого начала — Лира и Патрик: у каждого свой голос, характер и живое лицо.</div>
+  <div class="lead">С самого начала — Катя и Катерина: у каждого свой голос, характер и живое лицо.</div>
   <div class="main">{main}</div>
   <h4>Готовые персонажи<span>добавляются одной кнопкой — главная сама передаёт им вопрос по их части</span></h4>
   <div class="grid">{grid}</div>
@@ -206,8 +206,8 @@ def page(ps):
   {node(40, 122, "#78DBFF", "pc", "Компьютер", "Виджет и студия: слух, голос, руки, большие задачи и код.")}
   {node(40, 264, "#B78CFF", "phone", "Телефон", "Android: голос, напоминания, деньги, радио, руки в приложениях.")}
   {node(40, 406, "#4BE3A1", "server", "Свой сервер", "Тот же пакет — помощник на связи круглосуточно.")}
-  <div class="glass n hub" style="left:326px; top:252px; --c:#FF7AC6"><div class="t"><i>{ICON['cloud']}</i>dewiar.pro</div><p>Аккаунт и синхронизация. Модели Dewiar, если своей нет. Задачи с телефона, когда компьютер выключен.</p></div>
-  {node(612, 152, "#FFB547", "brain", "Любая модель", "Своя: vLLM, Ollama, LM Studio. Облачная: OpenAI, Claude, OpenRouter, Dewiar.")}
+  <div class="glass n hub" style="left:326px; top:252px; --c:#FF7AC6"><div class="t"><i>{ICON['cloud']}</i>katya3.local</div><p>Аккаунт и синхронизация. Модели YaPro Katya_3 Осмысление, если своей нет. Задачи с телефона, когда компьютер выключен.</p></div>
+  {node(612, 152, "#FFB547", "brain", "Любая модель", "Своя: vLLM, Ollama, LM Studio. Облачная: OpenAI, Claude, OpenRouter, YaPro Katya_3 Осмысление.")}
   {node(612, 392, "#60A5FA", "chat", "Мессенджеры", "Telegram и MAX — ещё один способ поговорить с ней.")}
   <span class="lbl" style="left:250px; top:236px">синхронизация</span>
   <span class="lbl" style="left:556px; top:262px">думает</span>
@@ -221,7 +221,7 @@ def page(ps):
 const PS = {data};
 window.ents = [];
 document.querySelectorAll("canvas[data-style]").forEach(c => {{
-  const e = new DewiarEntity(c, {{ style: c.dataset.style, color: c.dataset.color }});
+  const e = new Katya3Entity(c, {{ style: c.dataset.style, color: c.dataset.color }});
   e.set({{ state: "speaking", level: .45 }}); window.ents.push(e);
 }});
 </script></body></html>"""
@@ -256,7 +256,7 @@ def main():
     styles(tmp, "en")
     if SITE.is_dir():                                   # в открытой копии сайта нет — только картинки README
         site_faces(tmp)
-        Image.open(OUT / "banner.webp").convert("RGB").save(SITE / "dewiar_banner.jpg", "JPEG", quality=86, optimize=True)   # превью ссылки
+        Image.open(OUT / "banner.webp").convert("RGB").save(SITE / "katya3_banner.jpg", "JPEG", quality=86, optimize=True)   # превью ссылки
     if errs:
         print("Ошибки страницы:", errs)
         return 1
@@ -267,7 +267,7 @@ def site_faces(tmp):
     """Круглые лица всей команды (team-<id>.webp, прозрачные углы) и team.json — для раздела «Команда» на странице
     «Скачать» (server/dwrapp/download): там они на HTML, чтобы и на телефоне подписи читались."""
     ps = people()
-    for k in ("lira", "patrik"):
+    for k in ("katya", "katerina"):
         ps[k]["photo"] = f"av/{k}.webp"
     cells = "".join(f'<div class="f" id="f-{k}">' + (f'<img src="{p["photo"]}">' if p["photo"] else
                     f'<canvas data-style="{p["style"]}" data-color="{p["color"]}" width="300" height="300"></canvas>') + "</div>"
@@ -277,7 +277,7 @@ body {{ margin: 0; background: transparent; display: flex; flex-wrap: wrap; gap:
 .f {{ width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: #050508; }}
 .f img, .f canvas {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 </style></head><body>{cells}<script src="entities.js"></script><script>
-window.ents = [...document.querySelectorAll("canvas")].map(c => {{ const e = new DewiarEntity(c, {{ style: c.dataset.style, color: c.dataset.color }}); e.set({{ state: "speaking", level: .45 }}); return e; }});
+window.ents = [...document.querySelectorAll("canvas")].map(c => {{ const e = new Katya3Entity(c, {{ style: c.dataset.style, color: c.dataset.color }}); e.set({{ state: "speaking", level: .45 }}); return e; }});
 </script></body></html>""", encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -297,7 +297,7 @@ window.ents = [...document.querySelectorAll("canvas")].map(c => {{ const e = new
 
 
 def phone(tmp):
-    """Телефон с Лирой: настоящий интерфейс android/assets/www на подменённом мосте, разговор — подставлен."""
+    """Телефон с Катей: настоящий интерфейс android/assets/www на подменённом мосте, разговор — подставлен."""
     import subprocess
     www = tmp / "www"
     shutil.copytree(ROOT / "android/assets/www", www)
@@ -305,7 +305,7 @@ def phone(tmp):
     shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
     (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                     capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-    (www / "radio.js").write_text("window.DEWIAR_RADIO = [];", encoding="utf-8")
+    (www / "radio.js").write_text("window.KATYA3_RADIO = [];", encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -313,26 +313,26 @@ def phone(tmp):
         pg.goto((www / "index.html").as_uri())
         pg.wait_for_timeout(900)
         pg.evaluate("""() => { S.onboarded = true; S.llm.base_url = "https://example.invalid/v1"; saveS(); closeSheets && closeSheets();
-          clearCard(); showYou("Лира, что у меня в среду?"); showBot("В 15:00 — встреча с подрядчиком по кухне. Напомнить за час?"); setState("speaking"); }""")
+          clearCard(); showYou("Катя, что у меня в среду?"); showBot("В 15:00 — встреча с подрядчиком по кухне. Напомнить за час?"); setState("speaking"); }""")
         pg.wait_for_timeout(1600)
         pg.evaluate("() => clearCard()")
         png = tmp / "phone.png"
         pg.screenshot(path=str(png))
-        Image.open(png).convert("RGB").resize((420, 909), Image.LANCZOS).save(OUT / "phone-lira.webp", "WEBP", quality=86, method=6)
-        print(OUT / "phone-lira.webp")
+        Image.open(png).convert("RGB").resize((420, 909), Image.LANCZOS).save(OUT / "phone-katya.webp", "WEBP", quality=86, method=6)
+        print(OUT / "phone-katya.webp")
         b.close()
 
 
-STYLE_TEXT = {"ru": {"names": ["Глассморфизм", "Неоморфизм", "Фирменная", "Вижн", "Белоснежная"], "lira": "Лира",
+STYLE_TEXT = {"ru": {"names": ["Глассморфизм", "Неоморфизм", "Фирменная", "Вижн", "Белоснежная"], "katya": "Катя",
                      "q": "Что у меня в среду?", "a": "В 15:00 — встреча с подрядчиком по кухне. Напомнить за час?"},
-              "en": {"names": ["Glassmorphism", "Neumorphism", "Signature", "Vision", "Snow-white"], "lira": "Lira",
+              "en": {"names": ["Glassmorphism", "Neumorphism", "Signature", "Vision", "Snow-white"], "katya": "Katya",
                      "q": "What do I have on Wednesday?", "a": "At 3 pm — a meeting with the kitchen contractor. Remind you an hour before?"}}
 
 
 def styles(tmp, lang="ru"):
-    """Витрина стилей виджета (docs/img/styles.webp и dewiar_styles.webp для страницы «Скачать»): настоящий виджет
-    ui/hud.html с Лирой в нескольких темах (assets/skins.*), разложенный как на презентации дизайн-студии.
-    lang="en" — то же по-английски (dewiar_styles.en.webp — английской странице «Скачать», владелец 15.11)."""
+    """Витрина стилей виджета (docs/img/styles.webp и katya3_styles.webp для страницы «Скачать»): настоящий виджет
+    ui/hud.html с Катей в нескольких темах (assets/skins.*), разложенный как на презентации дизайн-студии.
+    lang="en" — то же по-английски (katya3_styles.en.webp — английской странице «Скачать», владелец 15.11)."""
     from playwright.sync_api import sync_playwright
     T = STYLE_TEXT[lang]
     shots = list(zip(["glass", "neu", "brand", "vision", "snow"], T["names"]))
@@ -342,9 +342,9 @@ def styles(tmp, lang="ru"):
         pg.add_init_script("window.pywebview = { api: new Proxy({}, { get: () => () => Promise.resolve(true) }) };")
         pg.goto((ROOT / "ui/hud.html").as_uri() + "?mode=card&port=1" + ("&lang=en" if lang == "en" else ""))
         pg.wait_for_timeout(1000)
-        pg.evaluate("""([img, T]) => { personas = [{ id: 'lira', name: T.lira, color: '#9BD4FF', style: 'strings', avatar_url: img, live: 'lira' }];
-            applyPersona('lira'); setState('idle'); core.emit('turn', { seconds: 60 });
-            showCap(T.q, T.a); }""", [(ROOT / "data/avatars/lira.webp").as_uri(), T])
+        pg.evaluate("""([img, T]) => { personas = [{ id: 'katya', name: T.katya, color: '#9BD4FF', style: 'strings', avatar_url: img, live: 'katya' }];
+            applyPersona('katya'); setState('idle'); core.emit('turn', { seconds: 60 });
+            showCap(T.q, T.a); }""", [(ROOT / "data/avatars/katya.webp").as_uri(), T])
         pg.wait_for_timeout(1500)
         for k, _ in shots:
             pg.evaluate("(k) => applyLook({ skin: k })", k)
@@ -371,14 +371,14 @@ figcaption {{ font-size: 18px; font-weight: 600; color: #2a3140; letter-spacing:
     im = Image.open(tmp / "styles.png").convert("RGB")
     if lang == "en":
         if SITE.is_dir():
-            im.save(SITE / "dewiar_styles.en.webp", "WEBP", quality=86, method=6)
-            print(SITE / "dewiar_styles.en.webp")
+            im.save(SITE / "katya3_styles.en.webp", "WEBP", quality=86, method=6)
+            print(SITE / "katya3_styles.en.webp")
         return
     im.save(OUT / "styles.webp", "WEBP", quality=88, method=6)
     print(OUT / "styles.webp")
     if SITE.is_dir():
-        im.save(SITE / "dewiar_styles.webp", "WEBP", quality=86, method=6)
-        print(SITE / "dewiar_styles.webp")
+        im.save(SITE / "katya3_styles.webp", "WEBP", quality=86, method=6)
+        print(SITE / "katya3_styles.webp")
 
 
 if __name__ == "__main__":

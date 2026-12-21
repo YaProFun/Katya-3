@@ -8,7 +8,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 fails = []
 
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     # ---------- №127: «Скопировать», «В заметки», «Скачать» у ответа в «Разговоре» ----------
     pg.evaluate("""(a) => { window._copied = []; window._saved = [];
         D.copy = (t) => { window._copied.push(t); return true; }; D.saveDownload = (n, m, t) => { window._saved.push([n, m, t]); return 'Загрузки/' + n; };
-        history = [{ role: 'user', content: 'План курса?' }, { role: 'assistant', content: a, who: 'lira' }]; }""", ANSWER)
+        history = [{ role: 'user', content: 'План курса?' }, { role: 'assistant', content: a, who: 'katya' }]; }""", ANSWER)
     pg.click("#b-kb"); pg.click("#b-hist"); pg.wait_for_timeout(300)
     btns = pg.evaluate("() => [...document.querySelectorAll('#hlist .msg.a [data-ma]')].map(b => [b.dataset.ma, b.getAttribute('aria-label')])")
     ok([x[0] for x in btns] == ["copy", "note", "save"] and all(x[1] for x in btns), f"у ответа — три действия с подписями: {btns}")
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     r = pg.evaluate("() => ({ copied: window._copied, notes: notes(), saved: window._saved })")
     ok(r["copied"] == [ANSWER], "«Скопировать» — весь ответ")
     added = r["notes"][n0:]
-    ok(len(added) == 1 and added[0]["text"] == ANSWER and added[0]["title"] == "План курса", f"«В заметки» — одна заметка, второй раз не дублирует: {[x['title'] for x in added]}")
+    ok(len(added) == 1 and added[0]["text"] == ANSWER and added[0]["title"] == "План курса", f"«В заметки» — одна заметка, второй раз не дубКатюет: {[x['title'] for x in added]}")
     ok(len(r["saved"]) == 1 and r["saved"][0][0] == "План курса.md" and r["saved"][0][1] == "text/markdown" and r["saved"][0][2] == ANSWER,
        f"«Скачать» — файлом .md: {[x[0] for x in r['saved']]}")
     geo = pg.evaluate("""() => { const m = document.querySelector('#hlist .msg.a'), r = m.getBoundingClientRect();

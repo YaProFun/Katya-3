@@ -1,7 +1,7 @@
-/* Студия Dewiar: значки разделов и справка «?» у заголовков.
+/* Студия YaPro Katya_3 Осмысление: значки разделов и справка «?» у заголовков.
    ICONS — свой набор контуров SVG 24×24 (в духе Lucide), встроен в код: студия работает без интернета. Ключ — data-p
    кнопки меню и id раздела без «p-»; при загрузке значки вставляются в меню и заголовки разделов.
-   Справка берётся из window.DEWIAR_HELP (assets/help.js); «▶» у примера шлёт фразу ассистенту командой say.
+   Справка берётся из window.KATYA3_HELP (assets/help.js); «▶» у примера шлёт фразу ассистенту командой say.
    Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область: при загрузке здесь нужны
    только $/$$ (core.js); escH (folder.js) и SVG (welcome.js) — при открытии справки. */
 /* ---------- иконки ---------- */
@@ -70,7 +70,7 @@ $$("nav button[data-p]").forEach(b => { const i = b.dataset.p === "diary" ? ICON
 $$("main section[id^='p-']").forEach(s => { const i = ICONS[s.id.slice(2)], h = s.querySelector("h1"); if (i && h && !h.id) h.insertAdjacentHTML("afterbegin", `<svg class="hi" viewBox="0 0 24 24">${i}</svg>`); });
 /* «?» у заголовка каждого раздела — как он работает, как настроить, что сказать голосом */
 // раздел студии → раздел руководства на сайте (server/dwrapp/guide, текст — data/guide.json)
-const GUIDE_URL = "https://dewiar.pro/dwrapp/guide";
+const GUIDE_URL = "https://katya3.pro/dwrapp/guide";
 const GUIDE_OF = { ideas: "ideas", devices: "sync", personas: "personas", memory: "notes-memory", calendar: "calendar-money", close: "close", ref: "invite-friend", notes: "notes-memory", music: "music", pay: "payments", vault: "vault", snapshot: "snapshot", reminders: "reminders", tasks: "tasks",
   me: "notes-memory", folder: "folder-docs", docs: "my-docs", senior: "senior", watch: "watch", dw: "brain-account", connect: "install", brain: "brain-account", ears: "talk", voice: "voices",
   hands: "hands", skills: "skills-mcp-servers", sound: "talk", servers: "skills-mcp-servers", safety: "privacy", prompter: "prompter", about: "troubleshooting",
@@ -78,7 +78,7 @@ const GUIDE_OF = { ideas: "ideas", devices: "sync", personas: "personas", memory
 /* Справка раздела: assets/help.js или словарь (12.11, «Радар» — сразу по-русски и по-английски): help.<раздел>.title, .what,
    .how1…, .try1… («фраза → что получится»), .tip1… */
 function helpOf(k) {
-  if ((window.DEWIAR_HELP || {})[k]) return window.DEWIAR_HELP[k];
+  if ((window.KATYA3_HELP || {})[k]) return window.KATYA3_HELP[k];
   const t = (x) => (window.t ? window.t(x) : x), base = "help." + k + ".";
   if (t(base + "title") === base + "title") return null;
   const list = (p) => { const o = []; for (let i = 1; i < 20; i++) { const kk = base + p + i, v = t(kk); if (v === kk) break; o.push(v); } return o; };
@@ -130,7 +130,7 @@ $$("main section[id^='p-']").forEach(s => {
 });
 /* 03.11 (человек: «в версии для Windows на главной Студии нет кнопки-жучка, непонятно, куда выслать скриншот ошибки»;
    идея №98 — «лампочка идеи и жучок возле вопросика на каждой странице»): у заголовка каждого раздела — «жучок» (снимает
-   экран с этим разделом и открывает «Сообщить о проблеме» с названием раздела) и «лампочка» (к «Идеям Лиры»). */
+   экран с этим разделом и открывает «Сообщить о проблеме» с названием раздела) и «лампочка» (к «Идеям Кати»). */
 const HB_BUG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a4 4 0 0 1 8 0"/><rect x="7" y="8.5" width="10" height="11" rx="5"/><path d="M12 11.5v8M3.5 13H7M17 13h3.5M4.5 8.5 7.4 10M19.5 8.5 16.6 10M4.5 18.5l2.9-1.6M19.5 18.5l-2.9-1.6M9.5 5 8 3M14.5 5 16 3"/></svg>';
 const HB_IDEA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 async function hbBug(name) {

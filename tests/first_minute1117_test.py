@@ -7,7 +7,7 @@
 Настоящие engine_intro (IntroMixin), ui/studio/welcome.js в settings.html и app.js телефона."""
 import inspect, os, re, sys, threading, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -23,7 +23,7 @@ from engine_intro import IntroMixin  # noqa: E402
 
 class S:
     def __init__(self, ui):
-        self.d = {"ui": dict(ui), "persona": "lira", "llm": {}}
+        self.d = {"ui": dict(ui), "persona": "katya", "llm": {}}
 
     def get(self, *k, default=None):
         v = self.d
@@ -45,7 +45,7 @@ class E(IntroMixin):
     def __init__(self, mic=True):
         self.s, self.said, self.events, self.listened = S({"intro": "", "first_ask": None}), [], [], []
         self.turn, self.state, self.stopping, self.mic_voice_t, self.muted = None, "idle", threading.Event(), 0.0, False
-        self.personas = types.SimpleNamespace(get=lambda pid: {"name": "Лира"})
+        self.personas = types.SimpleNamespace(get=lambda pid: {"name": "Катя"})
         self.wav_input, self._audio_thread, self._mic = None, object(), mic
 
     def emit(self, kind, **k):

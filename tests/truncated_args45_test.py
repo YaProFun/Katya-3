@@ -1,10 +1,10 @@
-"""GitHub #45 (dewiar-app, 19.11): «Чат: аргументы инструмента, оборванные по лимиту длины, выполняются без пометки
+"""GitHub #45 (katya3-app, 19.11): «Чат: аргументы инструмента, оборванные по лимиту длины, выполняются без пометки
 _truncated — save_note сохраняет только начало заметки и отвечает „Записал“». В «Больших задачах» пометку учитывали, в
 разговоре — нет: Toolbox.run её просто снимал. Теперь в разговоре: то, что меняет данные, с оборванными аргументами не
 выполняется (модели — почему и как повторить частями, ход знает, что не сделано), а чтение и поиск выполняются как есть."""
 import os, queue, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -29,7 +29,7 @@ class Box:
     def describe(self, n, a): return n
     def run(self, n, a):
         RAN.append((n, dict(a)))
-        return "Записал в папку Dewiar: заметка" if n == "save_note" else "нашлось: 2 заметки"
+        return "Записал в папку YaPro Katya_3 Осмысление: заметка" if n == "save_note" else "нашлось: 2 заметки"
 
 
 class E(ToolsMixin):

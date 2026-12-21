@@ -5,7 +5,7 @@
 остаётся; lean_rules=false или big_all≠true — всё как было. Телефон — так же (doneRules)."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import answer_prompt as A  # noqa: E402
 import done as D  # noqa: E402

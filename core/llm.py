@@ -9,7 +9,7 @@ parse_tool_call), проверка и поиск серверов (test_profile,
 
 Части (чистое ядро, 1.0.15): llm_base — общее (журнал, что сервер отверг, «своя ли модель»); llm_text — ответ как текст
 (размышления, вызовы не по протоколу, разбор вызова); llm_messages — история, кеш подсказки, учёт токенов; llm_hints —
-как отвечать на вопрос (думать, температура, чтение, ожидание, иероглифы); llm_net — «Сеть Лиры»; llm_speech — текст
+как отвечать на вопрос (думать, температура, чтение, ожидание, иероглифы); llm_net — «Сеть Кати»; llm_speech — текст
 для озвучки. Здесь — соединение: поток stream_events, повторы, ошибки для человека, свои серверы. Проверки подменяют
 llm.stream_events, llm.stream_chat, llm._port_open… — поэтому они и их вызывающие остаются в этом файле.
 """
@@ -26,27 +26,27 @@ import time
 
 import httpx
 
-_SERVED = threading.local()          # кто ответил на последний запрос в этом потоке (облако Dewiar: X-Dewiar-Server / -Model)
+_SERVED = threading.local()          # кто ответил на последний запрос в этом потоке (Legasy Brain 🧠: X-YaPro Katya_3 Осмысление-Server / -Model)
 
 
 def last_served():
-    """-> {"srv": "main"|"lite"|"w3"|"n…", "model": "…"} последнего ответа облака Dewiar в этом потоке или None."""
+    """-> {"srv": "main"|"lite"|"w3"|"n…", "model": "…"} последнего ответа облака YaPro Katya_3 Осмысление в этом потоке или None."""
     return getattr(_SERVED, "v", None)
 
 
 def served_label(sv):
-    """Кто ответил — для людей: «лёгкий мозг (qwen3-4b)», «основной мозг (…)», «сервер «Мощностей» (…)», «узел «Сети Лиры»»."""
+    """Кто ответил — для людей: «лёгкий мозг (qwen3-4b)», «основной мозг (…)», «сервер «Мощностей» (…)», «узел «Сети Кати»»."""
     if not sv or not sv.get("srv"):
         return ""
     srv = sv["srv"]
-    who = ("основной мозг" if srv == "main" else "лёгкий мозг" if srv == "lite" else "узел «Сети Лиры»" if srv.startswith("n")
+    who = ("основной мозг" if srv == "main" else "лёгкий мозг" if srv == "lite" else "узел «Сети Кати»" if srv.startswith("n")
            else "сервер «Мощностей»" if srv.startswith("w") else srv)
     return who + (f" ({sv['model']})" if sv.get("model") else "")
 
 from settings import LLM_PRESETS
 
 # разбор и подготовка разложены по модулям (чистое ядро, 1.0.15 — docs/CORE_PLAN.md): общее — llm_base, ответ модели как текст — llm_text,
-# история и кеш — llm_messages, поток ответа (SSE, сборка) — llm_sse, подсказки к вопросу — llm_hints, «Сеть Лиры» — llm_net, текст для голоса — llm_speech.
+# история и кеш — llm_messages, поток ответа (SSE, сборка) — llm_sse, подсказки к вопросу — llm_hints, «Сеть Кати» — llm_net, текст для голоса — llm_speech.
 # Здесь — соединение с моделями: поток, повторы, свои серверы. Все прежние имена — по-прежнему llm.<имя>
 from llm_base import (  # noqa: F401,E402 — прежние имена llm.* на месте
     LLMError, _flat, _llamacpp, _local_base, _LOCAL_HOST, log, _no_force, _no_kw, _no_tools, _no_usage, prompt_tools_mode, _REJECT,
@@ -90,7 +90,7 @@ CTX_RX = re.compile(r"context (?:size|length|window)[^.]{0,40}(?:exceed|too)|exc
 NO_MONEY_TEXT = "на ключе нет оплаченного пакета или закончились деньги — пополните баланс у сервиса"
 BAD_KEY_TEXT = "сервер отклонил ключ доступа (проверьте API-ключ)"
 # Сбой 04.11 (27 раз, 8 компьютеров): «пополните баланс у сервиса» — у какого и где? Название и страница пополнения по адресу
-# сервиса, и выход без своего ключа — облако Dewiar
+# сервиса, и выход без своего ключа — Legasy Brain 🧠
 TOPUP_PAGES = (("openrouter.ai", "OpenRouter", "https://openrouter.ai/settings/credits"),
                ("openai.com", "OpenAI", "https://platform.openai.com/settings/organization/billing"),
                ("deepseek.com", "DeepSeek", "https://platform.deepseek.com/top_up"),
@@ -105,7 +105,7 @@ TOPUP_PAGES = (("openrouter.ai", "OpenRouter", "https://openrouter.ai/settings/c
                ("perplexity.ai", "Perplexity", "https://www.perplexity.ai/settings/api"),
                ("yandex", "Yandex Cloud", "https://console.yandex.cloud"), ("sber", "GigaChat", "https://developers.sber.ru/studio"),
                ("vsegpt.ru", "VseGPT", "https://vsegpt.ru/User/Money"))
-NO_MONEY_DEWIAR = "Без своего ключа — в «Мозге» выберите «Dewiar Облако»"
+NO_MONEY_KATYA3 = "Без своего ключа — в «Мозге» выберите «Legasy Brain 🧠»"
 
 
 def topup_page(base_url):
@@ -131,7 +131,7 @@ def ctx_full(e):
 
 
 # №1325 (05.12): в «Слухе» стоял адрес https://console.groq.com/ — это сайт-кабинет сервиса, а не его API: на каждую
-# фразу 500, и Лира «перестала отвечать». Адрес кабинета (или главной) известного сервиса -> адрес его API; остальное — как есть
+# фразу 500, и Катя «перестала отвечать». Адрес кабинета (или главной) известного сервиса -> адрес его API; остальное — как есть
 SITE_API = {"console.groq.com": "https://api.groq.com/openai/v1", "groq.com": "https://api.groq.com/openai/v1",
             "www.groq.com": "https://api.groq.com/openai/v1", "platform.openai.com": "https://api.openai.com/v1",
             "openai.com": "https://api.openai.com/v1", "chatgpt.com": "https://api.openai.com/v1",
@@ -257,8 +257,8 @@ def _humanize(e, base_url, model=""):
                 "(Ollama, LM Studio) в «Мозге» или выключите режим: студия → «Безопасность»")
     if isinstance(e, httpx.ProxyError) and "407" in str(e):
         # владелец 12.11: «Не получилось: 407 Proxy Authentication Required» — по-английски и непонятно, что делать
-        return ("прокси не пустил: просит логин и пароль (407). Если это прокси Dewiar — я уже беру свежий, повторите через "
-                "минуту; если свой — проверьте логин в студии → «Dewiar.pro» → «Сеть»")
+        return ("прокси не пустил: просит логин и пароль (407). Если это прокси YaPro Katya_3 Осмысление — я уже беру свежий, повторите через "
+                "минуту; если свой — проверьте логин в студии → «YaPro Katya_3 Осмысление.pro» → «Сеть»")
     if isinstance(e, httpx.ProxyError) and re.search(r"malformed|protocol", str(e), re.I):
         # владелец 22.11: Gemini через купленный прокси — «Не получилось: Malformed reply». Прокси ответил не на языке
         # выбранного типа, а другой тип (net._px_other) тоже не прошёл
@@ -271,7 +271,7 @@ def _humanize(e, base_url, model=""):
         if host and not re.match(r"^(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)|\.local$", host):
             # облачный сервис (пакет 20.10, №140: «openrouter.ai — сервер запущен?» — человеку непонятно, что делать)
             return (f"не могу подключиться к {host} — нет интернета или сайт недоступен из вашей сети (провайдер бывает, что "
-                    "блокирует). Помогут прокси («Подключение» → «Прокси») или облако Dewiar («Мозг» → «Dewiar Облако»)")
+                    "блокирует). Помогут прокси («Подключение» → «Прокси») или Legasy Brain 🧠 («Мозг» → «Legasy Brain 🧠»)")
         try:
             hint = connect_hint(base_url)
         except Exception:  # noqa: BLE001 — подсказка не главное: без неё — как раньше
@@ -290,7 +290,7 @@ def _humanize(e, base_url, model=""):
             body = e.response.text[:200]
         except Exception:  # noqa: BLE001
             pass
-        try:                                          # облако Dewiar и др. объясняют сами: «заряд закончился…»
+        try:                                          # Legasy Brain 🧠 и др. объясняют сами: «заряд закончился…»
             j = e.response.json()
             j = j[0] if isinstance(j, list) and j else j   # Gemini отдаёт ошибку списком: [{"error": …}]
             ej = ((j or {}).get("error") or {}) if isinstance(j, dict) else {}
@@ -301,7 +301,7 @@ def _humanize(e, base_url, model=""):
         if LOCATION_RX.search(body + " " + msg):
             return ("Gemini недоступен из вашей страны — Google не пускает к API отсюда. Включите VPN или прокси "
                     "(«Подключение» → «Прокси»), подключите Gemini через OpenRouter или выберите другой сервис")
-        if NO_MONEY_RX.search(body + " " + msg) and "Dewiar" not in msg:
+        if NO_MONEY_RX.search(body + " " + msg) and "YaPro Katya_3 Осмысление" not in msg:
             zai = "z.ai" in str(base_url or "")
             name, page = topup_page(base_url)
             if "ollama.com" in (body + " " + msg):
@@ -309,13 +309,13 @@ def _humanize(e, base_url, model=""):
                 name, page = "Ollama (облачные модели)", "https://ollama.com/plans"
             return (NO_MONEY_TEXT + (f" {name}" if name else "") + (f": {page}" if page else "")
                     + (". Подписка GLM Coding Plan работает по своему адресу (…/api/coding/paas/v4), и по правилам Z.ai — "
-                       "только в программах для кода" if zai else "") + ". " + NO_MONEY_DEWIAR)
-        if msg and code == 402 and (ej.get("topup") or "Dewiar" in msg or "Талер" in msg):
-            # облако Dewiar: талеры кончились (0.82.1) — на экран полный текст с номером DW-…, голосом — коротко, без ссылки
+                       "только в программах для кода" if zai else "") + ". " + NO_MONEY_KATYA3)
+        if msg and code == 402 and (ej.get("topup") or "YaPro Katya_3 Осмысление" in msg or "Талер" in msg):
+            # Legasy Brain 🧠: талеры кончились (0.82.1) — на экран полный текст с номером DW-…, голосом — коротко, без ссылки
             t = HumanText(msg.rstrip("."))
             t.say, t.topup = str(ej.get("say") or "Талеры закончились. Пополнить — кнопкой на экране."), True
             return t
-        if msg and (code in (402, 429) or "Dewiar" in msg or "dw-" in msg):
+        if msg and (code in (402, 429) or "YaPro Katya_3 Осмысление" in msg or "dw-" in msg):
             return msg.rstrip(".")
         if code == 402:
             return "на ключе закончились средства — пополните баланс"
@@ -348,8 +348,8 @@ def _humanize(e, base_url, model=""):
             return ("сервис модели сейчас перегружен — это у него, не у вас. Повторите через минуту или выберите в «Мозге» "
                     "другую модель")
         if code in (401, 403):
-            # пакет 27.10 (1437): «Задача: сервер отклонил ключ доступа» 8 раз — облако Dewiar объясняет причину словами
-            # («Ключ Dewiar приостановлен…», «Пробный разговор выключен…») — её и показываем, а не общий совет про API-ключ
+            # пакет 27.10 (1437): «Задача: сервер отклонил ключ доступа» 8 раз — Legasy Brain 🧠 объясняет причину словами
+            # («Ключ YaPro Katya_3 Осмысление приостановлен…», «Пробный разговор выключен…») — её и показываем, а не общий совет про API-ключ
             if re.search(r"[а-яё]{4}", msg, re.I):
                 return msg.strip().rstrip(".")
             return BAD_KEY_TEXT
@@ -389,20 +389,20 @@ def _headers(p):
     elif p.get("api_key"):
         h["Authorization"] = f"Bearer {p['api_key']}"
     if p.get("cloud"):
-        h["X-Dewiar-Pay"] = "2"          # облако Dewiar (0.82.1): умеем кнопку «Пополнить» — 402 с номером DW-… и короткой фразой
+        h["X-YaPro Katya_3 Осмысление-Pay"] = "2"          # Legasy Brain 🧠 (0.82.1): умеем кнопку «Пополнить» — 402 с номером DW-… и короткой фразой
     if "opencode.ai" in str(p.get("base_url") or "").lower():
         # №524 (04.11): OpenCode Go без заголовка сессии отвечает 400 MissingSessionID («cannot be routed efficiently»).
         # Постоянный id этой установки — один и тот же между запусками (сервис держит кэш разговора по сессии)
         h["x-opencode-session"] = opencode_session()
-    # «Сеть Лиры»: человек разрешил общие вопросы на узлы людей (liranet.py) — и только основной ход разговора: флаг _net_turn
+    # «Сеть Кати»: человек разрешил общие вопросы на узлы людей (katyanet.py) — и только основной ход разговора: флаг _net_turn
     # ставит engine_answer._run_turn (не в детском режиме и не «Для старших»); служебные вызовы (плагины, уроки из поправок,
     # перевод итога задачи, бот персонажа, экзамен) идут тем же профилем, но без флага — в сеть никогда (рецензия 04.11)
     if p.get("cloud") and p.get("net") and p.get("_net_turn"):
-        h["X-Dewiar-Net"] = "1"
+        h["X-YaPro Katya_3 Осмысление-Net"] = "1"
     if p.get("cloud") and p.get("_voice"):
-        h["X-Dewiar-Voice"] = "1"        # сказано голосом: простой вопрос — лёгкому мозгу (sitechat.php lite_share)
+        h["X-YaPro Katya_3 Осмысление-Voice"] = "1"        # сказано голосом: простой вопрос — лёгкому мозгу (sitechat.php lite_share)
     if p.get("cloud") and p.get("_bg"):
-        h["X-Dewiar-Bg"] = "1"           # служебное в фоне (сцена разговора): лёгкому мозгу, если он есть (sitechat.php lite_pick)
+        h["X-YaPro Katya_3 Осмысление-Bg"] = "1"           # служебное в фоне (сцена разговора): лёгкому мозгу, если он есть (sitechat.php lite_pick)
     return h
 
 
@@ -480,7 +480,7 @@ def no_chat_help(base_url, models=None):
     if lms:
         names = ", ".join("«" + m + "»" for m in lms[:3])
         t += (f". А в LM Studio на этом компьютере модели для разговора уже есть: {names} — в «Мозге» нажмите «Добавить» → "
-              "«LM Studio», и Dewiar будет думать ими")
+              "«LM Studio», и YaPro Katya_3 Осмысление будет думать ими")
     return t
 
 
@@ -556,7 +556,7 @@ _diag_cache = {}
 def ollama_diag(base, model, timeout=2.5):
     """Почему своя модель в Ollama отвечает так долго -> короткая причина для человека или "" (не Ollama, не узнать,
     модель целиком в видеокарте). 30.11 (владелец: знакомый с Ollama несколько дней видел «Думаю… Модель отвечает
-    долго — 90 с» и решил, что Лира сырая, — а модель у него считал процессор): /api/ps говорит, загружена ли модель
+    долго — 90 с» и решил, что Катя сырая, — а модель у него считал процессор): /api/ps говорит, загружена ли модель
     и сколько её в видеокарте (size_vram из size). Помним 60 с на (адрес, модель)."""
     key = (str(base or ""), str(model or ""))
     hit = _diag_cache.get(key)
@@ -579,10 +579,10 @@ def ollama_diag(base, model, timeout=2.5):
                 gb = lambda v: f"{v / 1073741824:.1f}".replace(".", ",").replace(",0", "")   # noqa: E731
                 if size > 0 and vram <= 0:
                     out = (f"Модель «{name}» ({gb(size)} ГБ) считает процессор — видеокарта не используется, поэтому ответ "
-                           "идёт минутами. Быстрее — модель поменьше (до 4 ГБ) или облако Dewiar в «Мозге».")
+                           "идёт минутами. Быстрее — модель поменьше (до 4 ГБ) или Legasy Brain 🧠 в «Мозге».")
                 elif size > 0 and vram < size * 0.9:
                     out = (f"Модель «{name}» не помещается в видеокарту: там {gb(vram)} из {gb(size)} ГБ, остальное считает "
-                           "процессор — в разы медленнее. Возьмите модель поменьше или облако Dewiar в «Мозге».")
+                           "процессор — в разы медленнее. Возьмите модель поменьше или Legasy Brain 🧠 в «Мозге».")
     except Exception:  # noqa: BLE001 — не Ollama или не ответила — молчим, останется общая подсказка
         out = ""
     _diag_cache[key] = (out, time.monotonic())
@@ -743,7 +743,7 @@ _LMS_WOKE = [0.0]
 
 
 def _lmstudio_wake(url):
-    """№344 (пакет 27.10): сервер LM Studio выключен (по умолчанию он выключен), а Dewiar включал его только кнопкой
+    """№344 (пакет 27.10): сервер LM Studio выключен (по умолчанию он выключен), а YaPro Katya_3 Осмысление включал его только кнопкой
     «Найти». Своя модель на этом компьютере не на порту Ollama и LM Studio установлена — `lms server start` (не чаще
     раза в 10 минут)."""
     try:
@@ -826,7 +826,7 @@ def _stream_retry(method, url, tries=2, **kw):
     """httpx.stream, но соединение не установилось (сеть моргнула, сервер не принял подключение) — ещё раз: запрос
     ещё не ушёл, повторять безопасно. Отчёт №69: «сервер модели не ответил вовремя» через 5 с, а следующий вопрос —
     ответ за 9 с. Ошибки после подключения не повторяем.
-    30.10 (пакет: «не могу подключиться к dewiar.pro» — 25 раз у 15 компьютеров, по одному-два: связь моргнула, ноутбук
+    30.10 (пакет: «не могу подключиться к katya3.local» — 25 раз у 15 компьютеров, по одному-два: связь моргнула, ноутбук
     проснулся и сеть ещё поднимается): облачной модели при отказе соединения даём ещё ≈ 9 с — повтор через 1, 2,5 и 5 с.
     Ожидание соединения (таймаут) так не тянем — каждое и так долгое; своя модель на компьютере и в сети — как было."""
     host = (re.match(r"^\w+://\[?([^/\]:?#]+)", str(url)) or [None, ""])[1]
@@ -914,7 +914,7 @@ def _skip_echo(events, told):
             yield "text", out
 
 
-_NO_GZ = set()                       # хосты облака Dewiar, которые сжатый запрос не приняли (сайт старше 1.0.67)
+_NO_GZ = set()                       # хосты облака YaPro Katya_3 Осмысление, которые сжатый запрос не приняли (сайт старше 1.0.67)
 
 
 def _host_of(url):
@@ -923,14 +923,14 @@ def _host_of(url):
 
 def _gz_send(p, url, body):
     """1.0.67 (владелец 24.11: «каждый ответ неимоверно медленный»; сайт видел первое слово модели через 1,1 с, а компьютер
-    — заголовки через 10 с): запрос к облаку Dewiar — 60–150 КБ, а сети по пути (ТСПУ в РФ) «замирают» на соединениях к
-    зарубежным адресам после ~25 пакетов. Облаку Dewiar — тело в UTF-8 без \\u-кодов и сжатое gzip (в 4–5 раз меньше);
+    — заголовки через 10 с): запрос к облаку YaPro Katya_3 Осмысление — 60–150 КБ, а сети по пути (ТСПУ в РФ) «замирают» на соединениях к
+    зарубежным адресам после ~25 пакетов. Облаку YaPro Katya_3 Осмысление — тело в UTF-8 без \\u-кодов и сжатое gzip (в 4–5 раз меньше);
     сайт старше 1.0.67 откажет 400 — тогда этому серверу как раньше. Чужим серверам — как было: json=.
     -> (аргументы httpx, заголовки, сжато ли)."""
     hdrs = _headers(p)
     host = _host_of(url)
     # дома и в своей сети сжимать незачем (и поддельные облака проверок читают тело как есть)
-    if not p.get("cloud") or host in _NO_GZ or os.environ.get("DEWIAR_NO_GZIP") or LOCAL_HOST_RX.match(host) \
+    if not p.get("cloud") or host in _NO_GZ or os.environ.get("KATYA3_NO_GZIP") or LOCAL_HOST_RX.match(host) \
             or LAN_HOST_RX.search(host):
         return {"json": body}, hdrs, False
     import gzip
@@ -938,9 +938,9 @@ def _gz_send(p, url, body):
     return {"content": gzip.compress(raw, 5)}, dict(hdrs, **{"Content-Encoding": "gzip"}), True
 
 
-_PRE_ON = set()                      # 1.0.94: хосты облака, которые умеют «только новое» (X-Dewiar-Pre-On)
+_PRE_ON = set()                      # 1.0.94: хосты облака, которые умеют «только новое» (X-YaPro Katya_3 Осмысление-Pre-On)
 _PRE_KNOWN = set()                   # (хост, отпечаток) — начало запроса уже лежит на сайте
-_PRE_V2 = set()                      # 1.1.3: хосты, которые хранят правила и каждое действие отдельно (X-Dewiar-Pre-On: 2)
+_PRE_V2 = set()                      # 1.1.3: хосты, которые хранят правила и каждое действие отдельно (X-YaPro Katya_3 Осмысление-Pre-On: 2)
 _PRE_PIECES = set()                  # (хост, отпечаток куска) — кусок (правила или одно действие) уже лежит на сайте
 
 
@@ -954,7 +954,7 @@ def _pre_pack2(host, msgs, body, full=False):
     """«Голос без пауз», 1.1.3 — «только новое» по кусочкам (владелец 29.11: «давай сделаем всё, что можно»). В 1.0.94
     отпечаток был один на правила и весь набор действий, а набор от вопроса к вопросу разный (toolbox.specs по тексту,
     «чистый разговор») — «только новым» уходило 7 запросов из 17. Теперь сайт хранит правила и КАЖДОЕ действие отдельно:
-    шлём отпечатки по порядку (dewiar_pre2) и лишь те куски, которых сайт ещё не видел (dewiar_pre2_put). Почти любой
+    шлём отпечатки по порядку (katya3_pre2) и лишь те куски, которых сайт ещё не видел (katya3_pre2_put). Почти любой
     набор собирается из уже присланного — запрос 3–5 КБ вместо 20+. -> (тело, отпечатки кусков, "use" | "part" | "put")."""
     tools = body.get("tools") or []
     hs = _pre_h(msgs[0]["content"])
@@ -965,22 +965,22 @@ def _pre_pack2(host, msgs, body, full=False):
             put[h] = piece
     out = {k: v for k, v in body.items() if k != "tools"}
     out["messages"] = msgs[1:]
-    out["dewiar_pre2"] = {"s": hs, "t": ht}
+    out["katya3_pre2"] = {"s": hs, "t": ht}
     if put:
-        out["dewiar_pre2_put"] = put
+        out["katya3_pre2_put"] = put
     mode = "use" if not put else ("put" if len(put) == len(ht) + 1 else "part")
     return out, [hs] + ht, mode
 
 
 def _pre_pack(p, url, body):
-    """«Голос без пауз», 1.0.94 — «присылать только новое». 90 % запроса к облаку Dewiar — правила (system) и описания
+    """«Голос без пауз», 1.0.94 — «присылать только новое». 90 % запроса к облаку YaPro Katya_3 Осмысление — правила (system) и описания
     действий (tools), одинаковые от хода к ходу; сжатые — 20–25 КБ, а сети по пути в РФ «замирают» после ~16 КБ. Сайт,
-    который это умеет (X-Dewiar-Pre-On), получает их один раз (dewiar_pre_put = отпечаток), дальше — только отпечаток
-    (dewiar_pre) и новое. Нет на сайте — 409 pre_unknown, тогда целиком (_pre_full). Выключить — профиль "pre": false или
-    DEWIAR_NO_PRE. -> (тело, отпечаток, "use" | "put" | "")."""
+    который это умеет (X-YaPro Katya_3 Осмысление-Pre-On), получает их один раз (katya3_pre_put = отпечаток), дальше — только отпечаток
+    (katya3_pre) и новое. Нет на сайте — 409 pre_unknown, тогда целиком (_pre_full). Выключить — профиль "pre": false или
+    KATYA3_NO_PRE. -> (тело, отпечаток, "use" | "put" | "")."""
     host = _host_of(url)
     msgs = body.get("messages") or []
-    if not p.get("cloud") or p.get("pre") is False or os.environ.get("DEWIAR_NO_PRE") or host not in _PRE_ON \
+    if not p.get("cloud") or p.get("pre") is False or os.environ.get("KATYA3_NO_PRE") or host not in _PRE_ON \
             or not msgs or msgs[0].get("role") != "system" or not isinstance(msgs[0].get("content"), str):
         return body, "", ""
     if host in _PRE_V2:
@@ -991,9 +991,9 @@ def _pre_pack(p, url, body):
     if (host, h) in _PRE_KNOWN and not p.get("_pre_full"):
         out = {k: v for k, v in body.items() if k != "tools"}
         out["messages"] = msgs[1:]
-        out["dewiar_pre"] = h
+        out["katya3_pre"] = h
         return out, h, "use"
-    return dict(body, dewiar_pre_put=h), h, "put"
+    return dict(body, katya3_pre_put=h), h, "put"
 
 
 _SURR = re.compile("[\ud800-\udfff]")
@@ -1071,7 +1071,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         model = resolve_model(p)
         native = p.get("kind") == "ollama" or base in _native    # ещё раз: resolve_model мог узнать, что тут только Ollama
         # своя модель на этом компьютере или в сети (YouTube 26.10: llama.cpp, 27B на встроенной графике — «долгий префил,
-        # Dewiar прерывал генерацию и не отвечал на часть вопросов»): первое слово ждём до 10 минут, облако — 3
+        # YaPro Katya_3 Осмысление прерывал генерацию и не отвечал на часть вопросов»): первое слово ждём до 10 минут, облако — 3
         # соединение: своя модель — 5 с; облако — 10 с (1.0 «без ответа»: «сервер модели не ответил вовремя» — 406 раз у 119
         # компьютеров за 30 дней, отчёт №69 — через 5 с; рукопожатие TLS через прокси, VPN, телефон-модем дольше 5 с)
         near = _local_base(base) or _ip_base(base)
@@ -1142,7 +1142,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         col.no_cjk = not wants_cjk(messages)
         net_buf = []
         _net.v = False
-        if p.get("cloud"):                       # «Сеть Лиры»: что спрашивал человек — для проверки вызовов от узла
+        if p.get("cloud"):                       # «Сеть Кати»: что спрашивал человек — для проверки вызовов от узла
             last_u = next((m for m in reversed(messages) if m.get("role") == "user"), {})
             lc = last_u.get("content")
             col.net_q = ask_text(lc if isinstance(lc, str) else " ".join(str(x.get("text") or "") for x in lc or [] if isinstance(x, dict)))
@@ -1160,14 +1160,14 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         if st is not None:
             send = dict(send, extensions={"trace": _road_trace(st)})
         with _stream_retry("POST", url, **send, headers=hdrs, timeout=timeout) as r:
-            if p.get("cloud") and r.headers.get("x-dewiar-pre-on"):
+            if p.get("cloud") and r.headers.get("x-katya3-pre-on"):
                 _PRE_ON.add(_host_of(url))
-                if re.match(r"\s*([2-9]|\d{2,})", r.headers.get("x-dewiar-pre-on", "")):
+                if re.match(r"\s*([2-9]|\d{2,})", r.headers.get("x-katya3-pre-on", "")):
                     _PRE_V2.add(_host_of(url))             # 1.1.3: сайт хранит куски — со следующего запроса по кусочкам
             if isinstance(pre_h, list):
-                if r.headers.get("x-dewiar-pre2") == "ok":
+                if r.headers.get("x-katya3-pre2") == "ok":
                     _PRE_PIECES.update((_host_of(url), h) for h in pre_h)
-            elif pre_h and r.headers.get("x-dewiar-pre") == pre_h:
+            elif pre_h and r.headers.get("x-katya3-pre") == pre_h:
                 _PRE_KNOWN.add((_host_of(url), pre_h))
             if r.status_code >= 400:
                 r.read()
@@ -1187,7 +1187,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                     return
                 if gz and r.status_code in (400, 415) and re.search(r"bad_request|нужен json|gzip", err):
                     _NO_GZ.add(_host_of(url))          # сайт ещё старый (без req_body) — этому серверу шлём как раньше
-                    log.info("Облако Dewiar не принимает сжатый запрос — шлю несжатым")
+                    log.info("Legasy Brain 🧠 не принимает сжатый запрос — шлю несжатым")
                     yield from stream_events(p, system, messages, cancel, tools, _retry)
                     return
                 n = int(p.get("_rl") or 0)
@@ -1196,7 +1196,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                     # навсегда), а сразу к короткой истории (_ctx_retry) или к сжатию задачи (tasks: _ctx в профиле)
                     raise LLMError(CTX_TEXT)
                 if r.status_code == 407:
-                    # владелец 12.11: прокси между компьютером и моделью просит логин — понятным текстом; прокси Dewiar —
+                    # владелец 12.11: прокси между компьютером и моделью просит логин — понятным текстом; прокси YaPro Katya_3 Осмысление —
                     # сразу свежий логин (net.on_proxy_auth)
                     import net as net407
                     if net407.on_proxy_auth:
@@ -1208,14 +1208,14 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                 if r.status_code in (503, 529) and not p.get("_busy") and (cancel is None or not cancel.is_set()):
                     # перегружен (Gemini «high demand») — часто проходит через пару секунд: один тихий повтор
                     log.info("Сервер %s перегружен (%s) — повторяю через 3 с", base, r.status_code)
-                    end = time.monotonic() + float(os.environ.get("DEWIAR_BUSY_WAIT") or 3)
+                    end = time.monotonic() + float(os.environ.get("KATYA3_BUSY_WAIT") or 3)
                     while time.monotonic() < end:
                         if cancel is not None and cancel.is_set():
                             return
                         time.sleep(0.2)
                     yield from stream_events(dict(p, _busy=True), system, messages, cancel, tools, _retry)
                     return
-                # «много запросов» — подождать (денег нет — не ждать; свой лимит дня или месяца облака Dewiar — тоже: до завтра;
+                # «много запросов» — подождать (денег нет — не ждать; свой лимит дня или месяца облака YaPro Katya_3 Осмысление — тоже: до завтра;
                 # лимит пробного разговора — на час: №1451, 12.12 — «тупой» ждал ответа 245 с, четыре круга по 15+30+60 с,
                 # а каждый повтор ещё и съедал пробные ответы)
                 if r.status_code == 429 and n < len(RATE_WAIT) and not NO_MONEY_RX.search(err) \
@@ -1290,19 +1290,19 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                         yield from stream_events(p, system, messages, cancel, tools, _retry)
                         return
                 r.raise_for_status()
-            # кто ответил на самом деле (владелец 21.11: «через Лиру ответы как у 4B»): облако Dewiar называет сервер
+            # кто ответил на самом деле (владелец 21.11: «через Катю ответы как у 4B»): Legasy Brain 🧠 называет сервер
             # (main / lite / w<номер> / n<узел>) и модель — к «Подробностям» и «Рентгену»; другие серверы — ничего
-            _SERVED.v = ({"srv": str(r.headers.get("x-dewiar-server") or ""), "model": str(r.headers.get("x-dewiar-model") or "")[:80]}
-                         if r.headers.get("x-dewiar-server") else None)
-            if str(r.headers.get("x-dewiar-server") or "").startswith("n"):
-                col.net = True                                   # ответил узел «Сети Лиры» (не потоком — по заголовку)
+            _SERVED.v = ({"srv": str(r.headers.get("x-katya3-server") or ""), "model": str(r.headers.get("x-katya3-model") or "")[:80]}
+                         if r.headers.get("x-katya3-server") else None)
+            if str(r.headers.get("x-katya3-server") or "").startswith("n"):
+                col.net = True                                   # ответил узел «Сети Кати» (не потоком — по заголовку)
             if st is not None:
                 st["phase"] = "stream"                           # сервер ответил — дальше ждём слов модели
                 st.setdefault("t_hdr", time.monotonic())         # 21.11: заголовки ответа пришли (сеть, сайт)
                 try:                                             # 30.11: сколько из этого сайт был внутри PHP (power.php chat_once)
-                    if r.headers.get("x-dewiar-php") is not None:
-                        st.setdefault("php", round(int(r.headers.get("x-dewiar-php")) / 1000, 2))
-                    for h_, k_ in (("x-dewiar-read", "srd"), ("x-dewiar-pre", "spr"), ("x-dewiar-up", "sup")):   # №512: из чего «внутри PHP»
+                    if r.headers.get("x-katya3-php") is not None:
+                        st.setdefault("php", round(int(r.headers.get("x-katya3-php")) / 1000, 2))
+                    for h_, k_ in (("x-katya3-read", "srd"), ("x-katya3-pre", "spr"), ("x-katya3-up", "sup")):   # №512: из чего «внутри PHP»
                         if r.headers.get(h_) is not None:
                             st.setdefault(k_, round(int(r.headers.get(h_)) / 1000, 2))
                 except (TypeError, ValueError):
@@ -1311,7 +1311,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                 if cancel is not None and cancel.is_set():
                     return
                 if st is not None and "t_line" not in st:
-                    st["t_line"] = time.monotonic()              # первая строка потока (у сайта — «: dewiar-server»): копит ли кто-то поток
+                    st["t_line"] = time.monotonic()              # первая строка потока (у сайта — «: katya3-server»): копит ли кто-то поток
                 if _DONE_RX.match(line):
                     # 04.11: «data: [DONE]» — конец ответа; не ждём, пока сервер закроет соединение (шлюз мог держать его
                     # открытым, а облако — слать «: keepalive»: ход ждал минутами)
@@ -1352,14 +1352,14 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         calls = col.tool_calls()
         held, bare_calls = bare.finish()
         if col.net and bare_calls:                               # узел сети: голый JSON — не вызов, просто текст
-            log.warning("🌐 Сеть Лиры: узел прислал вызов голым JSON — не выполняю")
+            log.warning("🌐 Сеть Кати: узел прислал вызов голым JSON — не выполняю")
             bare_calls = []
         if col.net:
             ntext = "".join(net_buf) + (held or "")
             held = ""
             why = "текст узла с вызовами" if col.tags.calls() else net_suspect(ntext, [x["name"] for x in tools_all or []], col.net_q)
             if why and not (cancel is not None and cancel.is_set()):
-                log.warning("🌐 Сеть Лиры: ответ узла не показываю (%s) — спрашиваю главный мозг", why)
+                log.warning("🌐 Сеть Кати: ответ узла не показываю (%s) — спрашиваю главный мозг", why)
                 _net.v = False
                 yield from stream_events(dict(p, _net_turn=False), system, messages, cancel, tools, _retry)
                 return
@@ -1417,7 +1417,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                 # №1245 (01.12): GigaChat на тему человека («СВО, контрразведка») отвечает finish_reason=content_filter —
                 # это отказ поставщика, а не сбой: три повтора давали те же три отказа. Сразу и словами человека
                 raise LLMError(f"модель «{model}» отказалась отвечать — сработал фильтр тем её поставщика (content_filter); "
-                               "такие вопросы задавайте другому мозгу, например облаку Dewiar")
+                               "такие вопросы задавайте другому мозгу, например облаку YaPro Katya_3 Осмысление")
             if _retry == 0 and (col.reasoning or col.finish in ("length", "max_tokens")):
                 log.info("Модель ушла в размышления — повторяю без них и с лимитом %d", max(4 * max_tokens, 4096))
                 yield from stream_events(dict(p, max_tokens=max(4 * max_tokens, 4096)), system, messages, cancel,
@@ -1447,7 +1447,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                 yield from stream_events(dict(p, _blank_retry=True), system, messages, cancel, tools, _retry)
                 return
             if not p.get("_whole") and p.get("kind") not in ("anthropic", "ollama"):
-                # пакет 30.10: «сервер вернул ответ без текста» (qwen3.8-omni-flash у стороннего сервиса, 27 раз) — облако Dewiar
+                # пакет 30.10: «сервер вернул ответ без текста» (qwen3.8-omni-flash у стороннего сервиса, 27 раз) — Legasy Brain 🧠
                 # спасает такие ответы, переспрашивая «целиком», без потока; так и здесь, последней попыткой
                 log.info("Сервер %s дважды пусто в потоке — спрашиваю целиком, без потока", base)
                 yield from stream_events(dict(p, _whole=True), system, messages, cancel, tools, _retry)
@@ -1467,7 +1467,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         # 1) история вызовов — текстом; 2) и сами функции — текстом; 3) короче: начало и последние шаги.
         rejected = not locals().get("got_text") and p.get("kind") != "anthropic" and _REJECT.search(str(e))
         # Сначала — без chat_template_kwargs: облако Ollama за шлюзом отклоняет незнакомое поле, а функции полем tools
-        # принимает. Раньше сразу переходили на функции текстом — хуже для всех на облаке Dewiar (пакеты 21–22.10:
+        # принимает. Раньше сразу переходили на функции текстом — хуже для всех на облаке YaPro Katya_3 Осмысление (пакеты 21–22.10:
         # «Проверка инструментов (native): upstream returned HTTP 400» в каждом журнале).
         if rejected and "chat_template_kwargs" in (locals().get("body") or {}) and base not in _no_kw:
             log.info("Сервер %s отклонил запрос (%s) — повторяю без chat_template_kwargs", base, e)
@@ -1539,7 +1539,7 @@ def test_profile(p):
     win = context_window(dict(p, model=model)) if text.strip() else None
     return {"ok": bool(text.strip()), "models": models, "model": model, "api": "ollama" if base in _native else p.get("kind", "openai"),
             "tools_mode": tools_mode, "ctx": win or 0,
-            "ctx_note": (f"окно контекста {win} — мало: Лира ответит коротко" + (" и без действий" if win < 12000 else " и только с главными действиями")
+            "ctx_note": (f"окно контекста {win} — мало: Катя ответит коротко" + (" и без действий" if win < 12000 else " и только с главными действиями")
                          + ". Поставьте 32768 или больше (LM Studio — Context Length, Ollama — OLLAMA_CONTEXT_LENGTH)") if win and win < 24000 else "",
             "first_token_ms": int((first or 0) * 1000), "total_ms": int((time.monotonic() - t0) * 1000),
             "reply": text.strip()[:80], "error": "" if text.strip() else "модель не ответила текстом"}
@@ -1581,7 +1581,7 @@ def probe_server(address, port=""):
 
 def _models_at(url, timeout=0.6, key="", known=""):
     """Список моделей сервера по адресу …/v1 или None, если там никто не отвечает. key — ключ своего профиля (№821, 17.11:
-    Strata на 127.0.0.1 отвечает на /models только с ключом — «Нода Лиры» её не видела); known — модель профиля: сервер
+    Strata на 127.0.0.1 отвечает на /models только с ключом — «Нода Кати» её не видела); known — модель профиля: сервер
     отвечает, а списка моделей не даёт (нет /models) — значит, есть та, которой уже думаем."""
     try:
         r = httpx.get(url + "/models", timeout=timeout, headers={"Authorization": f"Bearer {key}"} if key else None)

@@ -1,6 +1,6 @@
 """Снимки результатов задачи и откат («Большие задачи», выпуск 5, docs/HARNESS.md; как rewind у Claude Code и
 checkpoints у Cline). Перед первой записью в outputs/ на шаге N (write_file, file_edit, run_python, run_shell, расшифровка)
-Dewiar запоминает outputs/ — «как было перед шагом N». rewind(N) возвращает outputs/ к этому виду (отменяет шаг N и всё
+YaPro Katya_3 Осмысление запоминает outputs/ — «как было перед шагом N». rewind(N) возвращает outputs/ к этому виду (отменяет шаг N и всё
 после); текущий вид перед откатом тоже сохраняется — откат можно отменить.
 
 Хранение — в папке задачи, _snap/: objects/<sha256> — содержимое файлов (одинаковое хранится один раз), <seq>.json — снимок
@@ -19,8 +19,8 @@ import shutil
 from pathlib import Path
 
 DIR = "_snap"
-SNAP_MAX = int(os.environ.get("DEWIAR_SNAP_MAX") or 40)
-OBJ_MAX = int(os.environ.get("DEWIAR_SNAP_BYTES") or 256 << 20)
+SNAP_MAX = int(os.environ.get("KATYA3_SNAP_MAX") or 40)
+OBJ_MAX = int(os.environ.get("KATYA3_SNAP_BYTES") or 256 << 20)
 TREE_MAX = 512 << 20                         # outputs/ больше — снимок не делаем (видео, архивы)
 FILE_MAX = 200 << 20                         # один файл больше — тоже
 FILES_MAX = 3000

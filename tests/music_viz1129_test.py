@@ -1,9 +1,9 @@
 """1.1.0 «Музыка из частиц» (владелец 29.11: «пластинку из частиц не нужно… частицы — внутрь, вот там важнее… как может
 выглядеть на виджете»): в виджете, пока играет радио, под пластинкой — эквалайзер из точек по настоящему спектру (mm_vis);
-нет музыки, показ «Лира показывает» или окно свёрнуто — не рисуется и ядро не спрашивается. Плеер студии — music_player1027."""
+нет музыки, показ «Катя показывает» или окно свёрнуто — не рисуется и ядро не спрашивается. Плеер студии — music_player1027."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -30,7 +30,7 @@ CORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(re
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
   window.VIS = 0; core.call = async (c) => c === "mm_vis" ? (VIS++, { playing: true, bands: [.9, .8, .7, .6, .5, .4, .3, .2] }) : ({});
   setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neusky" }, llm: { active: "m" }, features: {}, tts: { text_only: true } }, status: {},
-    persona: "lira", personas: [{ id: "lira", name: "Лира", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
+    persona: "katya", personas: [{ id: "katya", name: "Катя", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()

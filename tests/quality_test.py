@@ -4,10 +4,10 @@
 import json, os, re, sys, tempfile, threading, time, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_REFLECT_EVERY="0")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_REFLECT_EVERY="0")
 sys.path.insert(0, str(ROOT / "core"))
 import quality as Q  # noqa: E402
 fails = []
@@ -151,7 +151,7 @@ class Host:
         self.said, self.pushes = [], []
         run0 = self.toolbox.run
         self.toolbox.run = lambda name, args: ("1. Погода в Минске: +12, облачно — pogoda.by" if name == "web_search" else run0(name, args))
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 30
@@ -199,7 +199,7 @@ ok(wait_for(lambda: t.status in ("done", "failed")) and t.status == "done", f"«
 ok("САМОПРОВЕРКА отклонила" in user_after("Отчёт", 1) and (t.dir / "outputs/отчёт.md").exists() and "Самопроверка вернула" in J(t),
    "самопроверка вернула итог без файла — файл сделан, итог принят")
 
-tr = Path(os.environ["DEWIAR_STATE_DIR"]) / "task_traces"
+tr = Path(os.environ["KATYA3_STATE_DIR"]) / "task_traces"
 traces = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(tr.glob("*.json"))]
 ok(len(traces) == 4 and {x["reason"] for x in traces} == {"final", "loop_detected"}, f"следы задач сохранены ({[x['reason'] for x in traces]})")
 ok(any(x["refusal"] for x in traces) and any(x["verify_fail"] for x in traces) and any(x["critic"] for x in traces)

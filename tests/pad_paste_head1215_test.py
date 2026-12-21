@@ -6,8 +6,8 @@ headBlocks); 3) кнопка «Обычный текст» (и Ctrl+\\) — сн
 таблицы — на месте. Отмена — Ctrl+Z."""
 import json, os, sys, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS") or ""
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS") or ""
 fails = []
 
 

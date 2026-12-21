@@ -3,7 +3,7 @@
 2) «окно портит линия сверху с тремя кнопками» — строка заголовка студии теперь прозрачная, страница под ней."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "ui"))
 fails = []
 

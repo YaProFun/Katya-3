@@ -1,10 +1,10 @@
 """Телефон: первая фраза ответа — в голос как можно раньше (голос сервера синтезирует фразу целиком; длинное первое
 предложение задерживало первый звук на секунды). Как на компьютере (SentenceSplitter): первая — по запятой или тире
-после 60 знаков; дальше режем только очень длинные (220+); короткие фразы («Отлично, рада слышать.» — у Лиры в женском роде) — целиком."""
+после 60 знаков; дальше режем только очень длинные (220+); короткие фразы («Отлично, рада слышать.» — у Кати в женском роде) — целиком."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

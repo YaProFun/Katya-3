@@ -6,7 +6,7 @@
 страницы при следующем «открыть» пересоздаётся."""
 import os, sys, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -79,7 +79,7 @@ a._pad, a._pad_on, a._pad_tries = None, False, 0
 plan[:] = [False, False, True]
 said.clear()
 a.pad_open("notes"); time.sleep(0.6); time.sleep(0.6)
-ok(any("padFail" in c and "перезапустите Dewiar" in c for c in said) and a._pad is None and not a._pad_on, f"и второй раз пусто — сказано, что делать: {[c for c in said if 'padFail' in c][:1]}")
+ok(any("padFail" in c and "перезапустите YaPro Katya_3 Осмысление" in c for c in said) and a._pad is None and not a._pad_on, f"и второй раз пусто — сказано, что делать: {[c for c in said if 'padFail' in c][:1]}")
 ok(a.pad_toggle("notes") is True and a._pad is Win.made[-1] and a._pad_on, "следующий клик — снова пробует, а не молчит")
 
 # окно было, а теперь мёртвое (старый случай: кнопка давно нажата) — клик пересоздаёт

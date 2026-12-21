@@ -8,7 +8,7 @@ TAG = "Попросите — нарисую открытку, логотип и
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.3-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/><circle cx="17" cy="11" r="1.2"/></svg>'
 SCENES = ["title", "problem", "ask", "draw", "fix", "anim", "gallery", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = KIT_CSS + """
 .win { position: absolute; left: 700px; top: 110px; width: 780px; padding: 14px 16px 18px; border-radius: 30px; background: var(--bg); box-shadow: var(--raise); }
 .win .bar { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 6px 10px; font-size: 18px; font-weight: 800; color: var(--mut); }
@@ -37,7 +37,7 @@ HTML = """
   <div class="layer" id="L-left">
     """ + mess(["🎂 Открытка маме", "🖼 Картинка к посту", "⭐ Значок кружка", "📣 Афиша концерта", "🎄 Сторис к Новому году", "☕ Логотип кофейни"], "Художника под рукой нет") + """
     <div class="say" id="q1">«Нарисуй открытку с днём рождения для мамы»</div>
-    <div class="win" id="w1"><div class="bar"><i></i><i></i><i></i><span>Открытка маме — нарисовала Лира</span></div><div class="pic" id="art">""" + CARD + """</div>
+    <div class="win" id="w1"><div class="bar"><i></i><i></i><i></i><span>Открытка маме — нарисовала Катя</span></div><div class="pic" id="art">""" + CARD + """</div>
       <div class="btns"><span class="p">Сохранить PNG</span><span>PNG ×2</span><span>Галерея</span></div></div>
     <div class="say" id="q2">«Добавь шарики и конфетти»</div>
     <div class="say" id="q3">«Анимацию: снег над ночным городом»</div>

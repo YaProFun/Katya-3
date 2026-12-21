@@ -1,9 +1,9 @@
-"""Первая буква ответа не пропадает (отзыв 17.10: «при озвучивании первая буква пропадает — „Я Лира“ звучит „лира“»).
+"""Первая буква ответа не пропадает (отзыв 17.10: «при озвучивании первая буква пропадает — „Я Катя“ звучит „катя“»).
 Устройство вывода и эхоподавление «просыпаются» на первых долях секунды — перед ответом Player играет 0,25 с тишины;
 в тестах (null) и между кусками одного ответа — без неё."""
 import os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

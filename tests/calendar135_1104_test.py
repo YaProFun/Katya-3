@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -48,7 +48,7 @@ with sync_playwright() as p:
     pg.click(f"#cal-grid .day[data-d='{D}']"); pg.wait_for_timeout(400)
     pg.locator("#dd-body .cit", has_text="Позвонить Артёму").locator(".t").click(); pg.wait_for_timeout(250)
     ok(pg.locator("#dd-body #re-date").count() == 1 and pg.input_value("#dd-body #re-date") == D, "разовое напоминание — поле даты, в нём выбранный день")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-calendar-date135.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-calendar-date135.png"))
     pg.fill("#dd-body #re-date", T); pg.fill("#dd-body #re-time", "09:30"); pg.click("#dd-body #re-save"); pg.wait_for_timeout(300)
     ok(any(c[0] == "reminder_update" and c[1]["id"] == "r2" and c[1]["patch"]["at"] == f"{T}T09:30:00" for c in pg.evaluate("calls")),
        "перенесли на завтра 9:30 — reminder_update с новой датой")

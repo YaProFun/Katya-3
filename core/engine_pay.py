@@ -9,7 +9,7 @@ import threading
 
 from payments import fmt_money, fmt_num, import_apply, parse_import, parse_voice, year_sum
 
-log = logging.getLogger("dewiar.pay")
+log = logging.getLogger("katya3.pay")
 
 IMPORT_PROMPT = (
     "Тебе дают текст из личного органайзера, где человек годами записывает обязательные платежи (коммунальные, связь, "

@@ -4,7 +4,7 @@
    • safe.json на телефоне — {meta, items: {id: {kid, c, u}}}: записи лежат так, как пришли, — шифром. Синхронизация
      (safeSnap/safeApply из syncSnapshot/syncApply в app.js) только хранит и пересылает их, ключ ей не нужен.
    • Открыть — мастер-паролем: ключ K = PBKDF2-HMAC-SHA256(пароль NFC, соль, it повторов) — как safe_derive в vault.py;
-     подошёл ли — по meta.check = seal(K, "dewiar-safe-v1"). K и расшифрованные записи — только в памяти страницы (SF),
+     подошёл ли — по meta.check = seal(K, "katya3-safe-v1"). K и расшифрованные записи — только в памяти страницы (SF),
      никуда не отправляются, не пишутся на диск и не попадают в разговор с моделью и журнал.
    • Закрывается сам: при сворачивании приложения, при закрытии листа и через SAFE_IDLE без дела; на время открытого
      сейфа экран — без снимков (D.secureScreen: ни скриншота, ни картинки в «недавних»).
@@ -12,7 +12,7 @@
      (D.copySecret; без него — D.copy и стирание здесь же).
    • Добавить и изменить можно и здесь: запись шифруется ключом и уходит на компьютеры следующим обменом. */
 "use strict";
-const SAFE_F = "safe.json", SAFE_CHECK = "dewiar-safe-v1", SAFE_IT = 600000, SAFE_MIN = 8;
+const SAFE_F = "safe.json", SAFE_CHECK = "katya3-safe-v1", SAFE_IT = 600000, SAFE_MIN = 8;
 const SAFE_IDLE = 5 * 60e3, SAFE_SHOW = 15e3, SAFE_CLIP = 30;
 const SF = { k: null, kid: "", list: [], q: "", view: "list", cur: "", edit: null, idle: 0, show: 0, busy: false, bio: false, bioMsg: "" };
 const SF_IC = {

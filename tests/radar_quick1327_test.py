@@ -1,10 +1,10 @@
-"""№1327 (05.12, телефон, Sereg@): «Что у меня в радаре?» — Лира искала близких («Рядом») и отвечала, что на радаре никого
+"""№1327 (05.12, телефон, Sereg@): «Что у меня в радаре?» — Катя искала близких («Рядом») и отвечала, что на радаре никого
 нет. «Радар» — лента новостей компьютера; его бриф приходит на телефон (1.1.39). Теперь «что в радаре?» — ответ по брифу
 сразу, без модели; брифа нет — где он; у действия «Рядом» в описании больше нет слова «радар»."""
 import os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

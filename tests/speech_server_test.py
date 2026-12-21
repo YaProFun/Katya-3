@@ -1,10 +1,10 @@
 """Сервер речи (server/speech/server.py): распознавание и голос Vosk TTS с API как у OpenAI — без моделей
-(DEWIAR_SPEECH_FAKE). Голос нужен телефонам без русского синтеза (планшет Huawei без Google): облако отдаёт
-/audio/speech с этого сервера (DEWIAR_CLOUD_TTS в .env сайта)."""
+(KATYA3_SPEECH_FAKE). Голос нужен телефонам без русского синтеза (планшет Huawei без Google): облако отдаёт
+/audio/speech с этого сервера (KATYA3_CLOUD_TTS в .env сайта)."""
 import io, os, shutil, sys, wave
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.update(DEWIAR_SPEECH_FAKE="1", DEWIAR_SPEECH_KEY="k1", DEWIAR_MANIFEST="/nonexistent")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.update(KATYA3_SPEECH_FAKE="1", KATYA3_SPEECH_KEY="k1", KATYA3_MANIFEST="/nonexistent")
 sys.path.insert(0, str(ROOT / "server/speech")); sys.path.insert(1, str(ROOT / "core"))
 try:
     from fastapi.testclient import TestClient
@@ -57,7 +57,7 @@ with TestClient(server.app) as c:
     ok(r.status_code == 200 and r.json()["text"].startswith("test "), f"английская речь — Parakeet: {r.json()}")
     ok(any(m["id"] == server.MODEL_EN for m in c.get("/v1/models", headers=H).json()["data"]), "английская модель — в списке")
     # №455 (01.11): Ubuntu переустановили — onnx_asr нет: не голый 500, а 503 со словами, что поставить; видно в /health
-    os.environ.pop("DEWIAR_SPEECH_FAKE"); server._model = None
+    os.environ.pop("KATYA3_SPEECH_FAKE"); server._model = None
     import builtins
     real_imp = builtins.__import__
 
@@ -69,7 +69,7 @@ with TestClient(server.app) as c:
     try:
         r = c.post("/v1/audio/transcriptions", headers=H, files={"file": ("a.wav", buf.getvalue(), "audio/wav")})
     finally:
-        builtins.__import__ = real_imp; os.environ["DEWIAR_SPEECH_FAKE"] = "1"
+        builtins.__import__ = real_imp; os.environ["KATYA3_SPEECH_FAKE"] = "1"
     h = c.get("/health").json()
     ok(r.status_code == 503 and "install-server.sh" in r.text and not h["ok"] and "onnx_asr" in h["error"],
        f"нет onnx_asr — 503 «что поставить», и в /health: {r.status_code} {h.get('error', '')[:60]}")

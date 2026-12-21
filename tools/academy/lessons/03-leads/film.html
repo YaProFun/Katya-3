@@ -3,9 +3,9 @@
 <link rel="stylesheet" href="../../../../ui/assets/fonts.css">
 <style>
 /* Урок 3 · Заявки с сайта. Тот же неоморфизм, что в уроках 1–2, но с одной сменой света: ночь (сайт открыт, отвечать
-   некому — отвечает Лира) → утро (заявка уже в «Клиентах» и в CRM). Главная вещь урока — этот рассвет. */
+   некому — отвечает Катя) → утро (заявка уже в «Клиентах» и в CRM). Главная вещь урока — этот рассвет. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --sky: #2fc6f6;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --sky: #2fc6f6;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,7 +50,7 @@ body.dark .orb { box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); background: #222a
 #cbtn svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #chat { position: absolute; right: 26px; bottom: 112px; width: 560px; height: 590px; border-radius: 22px; background: #fff; box-shadow: 0 30px 70px -24px rgba(0,0,0,.55); overflow: hidden; display: flex; flex-direction: column; transform-origin: 100% 100%; }
 #chat header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #eaf3fb; }
-#chat header i { width: 44px; height: 44px; border-radius: 50%; background: url(../../../../data/avatars/lira.webp) center / cover; }
+#chat header i { width: 44px; height: 44px; border-radius: 50%; background: url(../../../../data/avatars/katya.webp) center / cover; }
 #chat header b { display: block; font-size: 22px; } #chat header small { font-size: 17px; color: #6b7180; }
 #msgs { flex: 1; min-height: 0; overflow: hidden; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
 .m { max-width: 86%; padding: 12px 16px; border-radius: 18px; font-size: 22px; line-height: 1.4; flex: none; }
@@ -95,7 +95,7 @@ body.dark .orb { box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); background: #222a
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div id="night"><div id="moon"></div></div><div id="sun"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 3 · Заявки с сайта</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 3 · Заявки с сайта</span></div></div>
 
   <div class="layer" id="L-title"><div id="bubble"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
     <div id="t-title"><h1>Заявки с сайта</h1><p>Консультант на сайте ночью — заявка у вас утром</p></div></div>
@@ -105,7 +105,7 @@ body.dark .orb { box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); background: #222a
     <div id="site"><div class="bar"><i></i><i></i><i></i><span>chaidvor.by</span></div>
       <div class="hero"><h2>Чайный двор</h2><p>Улуны, пуэры и зелёные чаи с доставкой</p></div>
       <div class="goods"><div class="good">Зелёные</div><div class="good">Улуны</div><div class="good">Пуэры</div></div>
-      <div id="chat"><header><i></i><div><b>Лира</b><small>Чайный двор · ИИ-помощник</small></div></header>
+      <div id="chat"><header><i></i><div><b>Катя</b><small>Чайный двор · ИИ-помощник</small></div></header>
         <div id="msgs">
           <div class="m a" id="m0">Здравствуйте! Помогу выбрать чай.</div>
           <div class="m u" id="m1">Сколько стоит доставка?</div>
@@ -123,19 +123,19 @@ body.dark .orb { box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); background: #222a
       <h4>Заявка с сайта · 23:41</h4>
       <p><em>Посетитель:</em> Сколько стоит доставка?<br><em>Консультант:</em> 300 ₽, от 3000 ₽ — бесплатно.<br><em>Посетитель:</em> А есть пуэр 2010 года?</p></div>
     <svg id="arrow" viewBox="0 0 120 40"><path d="M4 20h100M90 8l14 12-14 12" fill="none" stroke="#2fc6f6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card" id="crm"><span class="tag">Битрикс24</span><b>Лид №42</b><small>Анна · +375 29 111-22-33<br>Источник: Dewiar<br>Разговор — в комментарии</small></div>
+    <div class="card" id="crm"><span class="tag">Битрикс24</span><b>Лид №42</b><small>Анна · +375 29 111-22-33<br>Источник: YaPro Katya_3 Осмысление<br>Разговор — в комментарии</small></div>
     <div id="step"><i><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Перезвонить Анне</b><small>сегодня в 10:00 · напоминание в «Делах»</small></div></div>
   </div>
 
   <div class="layer" id="L-how">
     <div id="studio"><nav><h5>Работа</h5><span>Поручения</span><span>Клиенты</span><span>Рассылка</span><span class="on">Чат для сайта</span></nav>
-      <main><h3>Чат для сайта</h3><div class="code"><code>&lt;script src="https://dewiar.pro/dwrapp/sitechat.js" data-id="…"&gt;</code><b id="cp">Копировать</b></div>
+      <main><h3>Чат для сайта</h3><div class="code"><code>&lt;script src="https://katya3.local/dwrapp/sitechat.js" data-id="…"&gt;</code><b id="cp">Копировать</b></div>
         <p class="hint">Вставьте на свой сайт — в углу появится кнопка чата. Или отправьте ссылку: в соцсети, на визитку.</p></main></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Поручения сотрудникам»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Поручения сотрудникам»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -150,29 +150,29 @@ const LN = Object.fromEntries(TL.lines.map(l => [l.id, l]));
 const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  night: { lira: [330, 470, 300, 0], patrik: [330, 470, 300, 1] },
-  chat:  { lira: [330, 470, 300, 1], patrik: [330, 470, 300, 0] },
-  lead:  { lira: [330, 470, 300, 1], patrik: [330, 470, 300, 0] },
-  crm:   { lira: [330, 330, 250, 1], patrik: [330, 780, 200, 0] },
-  next:  { lira: [330, 330, 250, 1], patrik: [330, 740, 220, 1] },
-  how:   { lira: [380, 470, 320, 1], patrik: [330, 740, 220, 0] },
-  end:   { lira: [960, 330, 300, 1], patrik: [330, 740, 220, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  night: { katya: [330, 470, 300, 0], katerina: [330, 470, 300, 1] },
+  chat:  { katya: [330, 470, 300, 1], katerina: [330, 470, 300, 0] },
+  lead:  { katya: [330, 470, 300, 1], katerina: [330, 470, 300, 0] },
+  crm:   { katya: [330, 330, 250, 1], katerina: [330, 780, 200, 0] },
+  next:  { katya: [330, 330, 250, 1], katerina: [330, 740, 220, 1] },
+  how:   { katya: [380, 470, 320, 1], katerina: [330, 740, 220, 0] },
+  end:   { katya: [960, 330, 300, 1], katerina: [330, 740, 220, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
 function seatPos(who, T) {
   const i = sceneAt(T), cur = POS[ORDER[i]][who], prev = i ? POS[ORDER[i - 1]][who] : cur;
   const p = cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
-  if (ORDER[i] === "night") {                       // ночью сначала Патрик, на «Есть кому» — Лира на его месте
+  if (ORDER[i] === "night") {                       // ночью сначала Катерина, на «Есть кому» — Катя на его месте
     const sw = out((T - at("s2b") + 0.4) / 0.5);
-    p[3] = who === "patrik" ? 1 - sw : sw;
+    p[3] = who === "katerina" ? 1 - sw : sw;
   }
   return p;
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
 // звёзды ночи
@@ -214,7 +214,7 @@ window.render = function (T, f) {
   vis($("#studio"), out((T - at("s7a") + 0.1) / 0.6), 40, .97);
   const cp = T > at("s7b") + 0.5 && T < at("s7b") + 2.6; $("#cp").classList.toggle("ok", cp); $("#cp").textContent = cp ? "Скопировано" : "Копировать";
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -226,7 +226,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

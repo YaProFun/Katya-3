@@ -5,7 +5,7 @@
 import json, os, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import when as W  # noqa: E402
 fails = []
@@ -58,14 +58,14 @@ cm = (ROOT / "android/www-src/app/11-commands.js").read_text(encoding="utf-8")
 node_ = shutil.which("node")
 if node_:
     pw = subprocess.run([node_, "-e", "global.window=global;require(process.argv[1]);const n=new Date(2026,11,2,0,12);"
-                         "console.log(JSON.stringify(['разбуди завтра в 6:41','разбуди меня завтра в 6:41'].map(t=>{const r=DewiarWhen.parse(t,n);"
+                         "console.log(JSON.stringify(['разбуди завтра в 6:41','разбуди меня завтра в 6:41'].map(t=>{const r=Katya3When.parse(t,n);"
                          "return r&&[r.kind,r.at.getDate(),r.at.getHours(),r.at.getMinutes()];})))", str(ROOT / "android/assets/www/whenparse.js")],
                         capture_output=True, text=True)
     ok(json.loads(pw.stdout or "null") == [["alarm", 2, 6, 41]] * 2, f"телефон: «разбуди завтра в 6:41» — будильник и без «меня» (не «Идеи»): {pw.stdout.strip()}")
-ok("DewiarWhen.parse(" in cm, "телефон: команды «Дел» — через общий слой")
+ok("Katya3When.parse(" in cm, "телефон: команды «Дел» — через общий слой")
 tl = (ROOT / "android/www-src/app/12-tools.js").read_text(encoding="utf-8")
 ok("q.includes(String(i.id).toLowerCase())" in tl, "телефон: отмена находит id и с хвостом строки списка («id …: завтра в 06:41 — Будильник»)")
-ok((ROOT / "android/assets/www/app.js").read_text(encoding="utf-8").count("DewiarWhen.parse(") >= 1
+ok((ROOT / "android/assets/www/app.js").read_text(encoding="utf-8").count("Katya3When.parse(") >= 1
    and "whenparse.js" in (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8"), "app.js собран, whenparse.js подключён")
 if fails:
     print(f"\nИТОГ: провалов {len(fails)}"); sys.exit(1)

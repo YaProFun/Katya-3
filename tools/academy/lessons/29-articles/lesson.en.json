@@ -18,84 +18,84 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "This is Lira's Academy, lesson twenty-nine — “Articles for your website”.",
-   "tts": "This is Lira's Academy, lesson twenty-nine — Articles for your website."
+   "who": "katya",
+   "sub": "This is Katya's Academy, lesson twenty-nine — “Articles for your website”.",
+   "tts": "This is Katya's Academy, lesson twenty-nine — Articles for your website."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "They say a site needs articles to show up in Google. But when am I supposed to write them?",
    "tts": "They say a site needs articles to show up in Google. But when am I supposed to write them?"
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll do the writing. All you do is say “Yes”.",
    "tts": "I'll do the writing. All you do is say Yes."
   },
   {
    "id": "s3a",
    "scene": "on",
-   "who": "lira",
+   "who": "katya",
    "sub": "In “Websites”, open the “Articles” tab and tap “Run articles”. I'll make the topic plan myself.",
    "tts": "In Websites, open the Articles tab and tap Run articles. I'll make the topic plan myself."
   },
   {
    "id": "s4a",
    "scene": "radar",
-   "who": "lira",
+   "who": "katya",
    "sub": "I don't write off the top of my head: I take the latest from your niche's Radar. Radar turns on by itself — nothing to set up.",
    "tts": "I don't write off the top of my head: I take the latest from your niche's Radar. Radar turns on by itself — nothing to set up."
   },
   {
    "id": "s4b",
    "scene": "radar",
-   "who": "lira",
+   "who": "katya",
    "sub": "And facts about your business — only from your own site: I won't make up prices or discounts.",
    "tts": "And facts about your business — only from your own site: I won't make up prices or discounts."
   },
   {
    "id": "s5a",
    "scene": "phone",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "The draft came straight to my phone?",
    "tts": "The draft came straight to my phone?"
   },
   {
    "id": "s5b",
    "scene": "phone",
-   "who": "lira",
+   "who": "katya",
    "sub": "Read it. Want it different — ask for changes in your own words. And “Publish”.",
    "tts": "Read it. Want it different — ask for changes in your own words. And Publish."
   },
   {
    "id": "s6a",
    "scene": "live",
-   "who": "lira",
+   "who": "katya",
    "sub": "The article is on the site at once, “Articles” appears in the menu, and search engines learn about it that same minute.",
    "tts": "The article is on the site at once, Articles appears in the menu, and search engines learn about it that same minute."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All of this is in the studio: “Websites” → your site → “Articles”. Or by voice: “Write an article for my website.”",
    "tts": "All of this is in the studio: Websites, your site, Articles. Or by voice: Write an article for my website."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

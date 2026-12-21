@@ -1,11 +1,11 @@
-"""Телефон 1.0.28 (владелец 07.12, 14:48: «кружок с аватарой Лиры то круглый, то растягивается вверх… раньше Лира чуть
+"""Телефон 1.0.28 (владелец 07.12, 14:48: «кружок с аватарой Кати то круглый, то растягивается вверх… раньше Катя чуть
 покачивалась — это было красиво»). В 1.1.50 размер холста облика стали брать из getBoundingClientRect — он учитывает
 transform, а на телефоне #orb покачивается и «дышит» (scale/translate): холст получал размер покачнувшегося прямоугольника,
 и круг вытягивался. Размер холста — по раскладке: при любом transform пропорции кадра те же, что у самого холста."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 

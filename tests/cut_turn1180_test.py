@@ -1,11 +1,11 @@
-"""№1180 (29.11): «Раздел „Чат“: Лира не улавливает суть просьб. Должно подразумеваться, что просьба имеет отношение к
+"""№1180 (29.11): «Раздел „Чат“: Катя не улавливает суть просьб. Должно подразумеваться, что просьба имеет отношение к
 предыдущему действию?» — «Сделай картинку…», ответ ещё шёл, человек написал «покажи»: новый вопрос остановил ход, а
 остановленный ход в историю не попадал — «покажи» ушло модели без контекста (история 31 токен). Теперь сказанное и
 сделанное до остановки остаётся в разговоре с пометкой «(остановлено)»."""
 import os, sys, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine as E  # noqa: E402
 fails = []
@@ -19,7 +19,7 @@ def ok(c, m):
 
 e = E.Engine.__new__(E.Engine)
 e.history = []
-e.s = SimpleNamespace(get=lambda *k, default=None: "lira" if k == ("persona",) else default)
+e.s = SimpleNamespace(get=lambda *k, default=None: "katya" if k == ("persona",) else default)
 t = SimpleNamespace(full="Картинки как фото пока не поддерживаются, поэтому рисую векторную.", tools_ok=["mcp_artist-main_art_draw"])
 E.Engine._turn_cut(e, t, "Сделай картинку как фото: чашка кофе на подоконнике")
 ok(len(e.history) == 2 and e.history[0]["content"].startswith("Сделай картинку") and e.history[1]["content"].endswith("(остановлено)")

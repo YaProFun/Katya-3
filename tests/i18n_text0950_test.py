@@ -3,11 +3,11 @@
 всё, что на странице, — разметку и дорисованное кодом. Проверяется:
 — словарь покрывает интерфейс компьютера (tools/i18n_texts.py en — почти пусто), подстановки {1} в переводе те же;
 — окна с ?lang=en: все разделы студии, виджет, суфлёр, блокнот, будильник, «Закинуть идею», «Вырезать» — без русского;
-— образцы («Найдено: 5», «3 дела», «Утро с Лирой», «Хранятся у вас.») и склейки предложений;
+— образцы («Найдено: 5», «3 дела», «Утро с Катей», «Хранятся у вас.») и склейки предложений;
 — своё у людей не трогаем (textarea, translate="no"), имя языка — на нём самом; вернулись к русскому — всё как было."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "tools"))
 fails = []
 
@@ -30,7 +30,7 @@ for rel, miss in T.todo("en").items():
     left |= set(miss)
 ok(len(left) <= 90, f"не переведено в интерфейсах компьютера: {len(left)} строк (в основном подсказки модели и куски кода)")
 data_left = sum(len(v) for v in T.todo("en", data=True).values())
-ok(data_left <= 5, f"руководство, «Что я умею» и плагины Dewiar — переведены (осталось {data_left})")
+ok(data_left <= 5, f"руководство, «Что я умею» и плагины YaPro Katya_3 Осмысление — переведены (осталось {data_left})")
 tx = (ROOT / "ui/assets/i18n.tx.js").read_text(encoding="utf-8")
 ok("window.DW_TX" in tx and "DW_TX" not in (ROOT / "ui/assets/i18n.data.js").read_text(encoding="utf-8"),
    "перевод по тексту — отдельным файлом i18n.tx.js: русским окнам грузить его не нужно")
@@ -71,11 +71,11 @@ with sync_playwright() as p:
     ok(not nav, f"меню целиком: {nav[:3]}")
     # образцы и склейки
     got = st.evaluate("""async () => { const d = document.createElement('div'); d.id = 'tx-t';
-      d.innerHTML = '<p>Найдено: 5</p><p>3 дела</p><p>Хранятся у вас.</p><p>Утро с Лирой</p><p>Все вкладки (4)</p>'
+      d.innerHTML = '<p>Найдено: 5</p><p>3 дела</p><p>Хранятся у вас.</p><p>Утро с Катей</p><p>Все вкладки (4)</p>'
         + '<p>Пароли и ключи. Близкие.</p><textarea>Сохранить</textarea><p translate="no">Сохранить</p><input placeholder="Ваш город">';
       document.querySelector('main section.cur').appendChild(d); await new Promise(r => setTimeout(r, 50));
       return [...d.querySelectorAll('p')].map(p => p.textContent).concat([d.querySelector('textarea').value, d.querySelector('input').placeholder]); }""")
-    ok(got[:5] == ["Found: 5", "3 to-dos", "Stored with you.", "Morning with Lira", "All tabs (4)"], f"образцы: «Найдено: 5», «3 дела», точка, имя в подстановке, «(4)»: {got[:5]}")
+    ok(got[:5] == ["Found: 5", "3 to-dos", "Stored with you.", "Morning with Katya", "All tabs (4)"], f"образцы: «Найдено: 5», «3 дела», точка, имя в подстановке, «(4)»: {got[:5]}")
     ok(got[5] == "Passwords and keys. My people.", f"склейка предложений: {got[5]}")
     ok(got[6] == "Сохранить" and got[7] == "Сохранить", "содержимое поля ввода и translate=\"no\" — как есть")
     ok(got[8] == "Your city", f"подписи полей (placeholder) — переводятся: {got[8]}")
@@ -106,6 +106,6 @@ for f in ("prompter", "pad", "alarm", "capture", "snip", "call"):
     ok("assets/i18n.js" in (ROOT / f"ui/{f}.html").read_text(encoding="utf-8"), f"ui/{f}.html подключает словари")
 js = (ROOT / "ui/studio/chat.js").read_text(encoding="utf-8")
 ok('class="tx md" translate="no"' in js and 'id="bot" translate="no"' in (ROOT / "ui/hud.html").read_text(encoding="utf-8"),
-   "ответы Лиры и ваши сообщения (чат, виджет) не переводятся")
+   "ответы Кати и ваши сообщения (чат, виджет) не переводятся")
 print(f"\nИТОГ: {'провалов ' + str(len(fails)) if fails else 'всё прошло'}")
 sys.exit(1 if fails else 0)

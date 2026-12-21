@@ -7,7 +7,7 @@ import json, os, re, sys, tempfile, time, urllib.parse
 from pathlib import Path
 from types import SimpleNamespace
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 import insight as I  # noqa: E402
 import engine_insight as EI  # noqa: E402
@@ -48,7 +48,7 @@ ok(len(calls) == 2 and "hour" in emits, "появилось новое важн�
 
 # ---------- pult_data ----------
 import commands_tasks as CT  # noqa: E402
-fake = SimpleNamespace(insight=R, persona_name=lambda: "Лира", workspace=SimpleNamespace(notes=lambda limit=0: [], memory_get=lambda: "", root=tmp),
+fake = SimpleNamespace(insight=R, persona_name=lambda: "Катя", workspace=SimpleNamespace(notes=lambda limit=0: [], memory_get=lambda: "", root=tmp),
                        reminders=SimpleNamespace(items=[]), sitechat=None, close=None, plugwatch=None)
 R.running = {"k": "analyze", "x": "Разбираемый заголовок"}
 R.st.save("items", items + [{"id": "q1", "title": "В очереди", "ts": now, "seen": now}, {"id": "q2", "title": "Ещё", "ts": now, "seen": now}])

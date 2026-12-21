@@ -3,7 +3,7 @@
 а модель просим: «одна новость из разных источников — один пункт»."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import insight as I  # noqa: E402
 fails = []

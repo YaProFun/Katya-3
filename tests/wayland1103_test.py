@@ -1,11 +1,11 @@
 """№442 (31.10, Ubuntu 24.04, монитор 4K): «шрифт нечёткий, пиксели размазаны». Виджет и студия ради «поверх всех» и
 своего места работают через XWayland (ui.force_x11), а GNOME с дробным масштабом (scale-monitor-framebuffer) рисует
-такие окна в масштабе 1 и растягивает картинкой. Теперь: Dewiar узнаёт этот случай (xwayland_blurry: настройки mutter
+такие окна в масштабе 1 и растягивает картинкой. Теперь: YaPro Katya_3 Осмысление узнаёт этот случай (xwayland_blurry: настройки mutter
 + масштаб мониторов), один раз подсказывает, а студия → «Оформление» → «Чёткий текст на Wayland» (ui.wayland_sharp)
 запускает окна прямо на Wayland — в масштабе экрана; перетаскивает тогда композитор (drag1103)."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -1,8 +1,8 @@
-"""№981 (23.11, Ubuntu): «целый день на виджете висит, что Лира не распознала длинную фразу… ни закрыть, ни стереть».
+"""№981 (23.11, Ubuntu): «целый день на виджете висит, что Катя не распознала длинную фразу… ни закрыть, ни стереть».
 Подсказка про длинную фразу без имени теперь уходит сама через 45 с (если её не сменила другая)."""
 import os, sys, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

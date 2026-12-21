@@ -1,4 +1,4 @@
-"""HARNESS, выпуск 8 «Как среда Claude» (владелец 12.11: «заложи в Лиру важные вещи и фундаментальные подходы твоего
+"""HARNESS, выпуск 8 «Как среда Claude» (владелец 12.11: «заложи в Катю важные вещи и фундаментальные подходы твоего
 харнесса — память и контекст, циклы, сабагенты»; docs/HARNESS.md, раздел 4). Проверки по пунктам по мере готовности.
 
 П.2 — сжатие контекста пересказом: модель переписывает блокнот при уходе ранних шагов; строки прежнего блокнота с
@@ -11,7 +11,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -39,7 +39,7 @@ new = """## Что известно
 out = tasks.keep_facts(old, new)
 ok(out.startswith(new), "пересказ модели — основа блокнота")
 ok("12 500" in out and "ivan@shop.ru" in out and "https://shop.example/order/77" in out, f"потерянные сумма, почта, ссылка — возвращены: {out[len(new):]!r}")
-ok(out.count("4567-123") == 1 and out.count("отчёт.docx") == 1, "то, что в пересказе осталось, не дублируется")
+ok(out.count("4567-123") == 1 and out.count("отчёт.docx") == 1, "то, что в пересказе осталось, не дубКатюется")
 ok("Просто мысль" not in out, "строки без фактов не возвращаются (пересказ вправе их сжать)")
 ok(tasks.keep_facts("", "x") == "x" and tasks.keep_facts("- 123456", "есть 123456") == "есть 123456", "нечего возвращать — как есть")
 src = srctext.text(ROOT, "core/tasks.py")
@@ -142,7 +142,7 @@ i = src.index("begun = bool(")
 blk = src[i:i + 1200]
 ok("if not msgs and begun:" in blk and "продолжаю, где остановился" in blk and "Не начинай заново" in blk,
    "работа уже шла (шаги, план или файлы), а памяти разговора нет — продолжает, а не начинает заново")
-# «посмотреть глазами» (владелец 12.11: «ты смотришь скриншоты результата — было бы здорово, если бы и Лира так умела»)
+# «посмотреть глазами» (владелец 12.11: «ты смотришь скриншоты результата — было бы здорово, если бы и Катя так умела»)
 import llm  # noqa: E402
 pg_dir = Path(tempfile.mkdtemp())
 (pg_dir / "outputs").mkdir()

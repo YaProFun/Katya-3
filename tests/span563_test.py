@@ -4,7 +4,7 @@
 import os, re, subprocess, sys
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -56,7 +56,7 @@ class Stop:
         return self.n > 1
 
 
-os.environ["DEWIAR_CAL_TICK"] = "0.01"
+os.environ["KATYA3_CAL_TICK"] = "0.01"
 mix = next(v for k, v in vars(engine_audio).items() if isinstance(v, type) and hasattr(v, "_calendar_loop"))
 got = {"push": [], "say": []}
 o = type("X", (mix,), {})()

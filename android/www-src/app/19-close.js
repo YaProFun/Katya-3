@@ -5,10 +5,10 @@
    (closecrypto.js — тот же формат, что у компьютера); сервер видит только, кому и когда. Состояние и переписка — файл
    close.json. Входящие: раз в 15 с, пока приложение открыто и есть близкие (иначе — редко), и при каждом открытии.
    Пришло — на экране и вслух «Мама пишет: …», в фоне — уведомлением. Лист «Близкие» — список, переписка, приглашение
-   QR-кодом и ссылкой; ссылка dewiar://close?t=… (с download.php?close=…) — «Принять приглашение от …?». */
+   QR-кодом и ссылкой; ссылка katya3://close?t=… (с download.php?close=…) — «Принять приглашение от …?». */
 const CLH_MAX = 300;
 let CLS = null, clCur = "", clTimer = 0, clBusy = false, clFiles = [], clFast = false;
-const DC = () => window.DewiarCrypto;
+const DC = () => window.Katya3Crypto;
 function clLoad() {
   if (CLS) return CLS;
   try { CLS = JSON.parse(fileGet("close.json") || "{}") || {}; } catch (e) { CLS = {}; }
@@ -25,7 +25,7 @@ function clKeys() {
 }
 const clToken = (s) => { s = String(s || "").trim(); const m = /[?&](?:close|t)=([A-Za-z0-9_-]+)/.exec(s); if (m) s = m[1]; s = s.replace(/[^A-Za-z0-9_-]/g, ""); return s.length >= 8 && s.length <= 64 ? s : ""; };
 async function clReq(method, path, body, query) {
-  const c = syncCred(); if (!c) throw new Error("«Близкие» работают через Dewiar: войдите аккаунтом dewiar.pro или подключите мозг Dewiar.");
+  const c = syncCred(); if (!c) throw new Error("«Близкие» работают через YaPro Katya_3 Осмысление: войдите аккаунтом katya3.local или подключите мозг YaPro Katya_3 Осмысление.");
   const h = { Authorization: "Bearer " + c.token, "Content-Type": "application/json" }; if (c.link && c.link !== c.token) h["X-Sync-Link"] = c.link;
   const r = await http(method, c.base + "?p=" + path + (query || ""), { headers: h, body: body == null ? null : body, timeout: 60000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
@@ -94,18 +94,18 @@ async function nattIn() {
   } finally { nattInBusy = false; }
 }
 /* «Дозор» сработал на компьютере (28.10, владелец: «показать на телефоне то, что увидел ИИ, — убедиться, что сработка
-   не ложная»): карточка — что ждали, что Лира увидела, снимок экрана (файлом «себе», шифрованным) и две кнопки: «Верно» и
-   «Не то — ждать дальше» (конверт своим устройствам watch_more: дозор снова на посту, ошибку Лира запомнит). */
+   не ложная»): карточка — что ждали, что Катя увидела, снимок экрана (файлом «себе», шифрованным) и две кнопки: «Верно» и
+   «Не то — ждать дальше» (конверт своим устройствам watch_more: дозор снова на посту, ошибку Катя запомнит). */
 function watchCard(p) {
   const esc2 = (t) => esc(String(t || ""));
   showCard(`<div class="card wcard"><small class="hint" style="margin:0">👁 Дозор на компьютере${p.dev ? " «" + esc2(p.dev) + "»" : ""}</small>
-    <b>${esc2(p.what || p.text)}</b><p class="hint" style="margin:4px 0 8px">Лира увидела: ${esc2(p.note || "готово")}</p>
+    <b>${esc2(p.what || p.text)}</b><p class="hint" style="margin:4px 0 8px">Катя увидела: ${esc2(p.note || "готово")}</p>
     ${p.shot ? `<div class="wshot" id="wshot"><span class="hint">Загружаю снимок экрана…</span></div>` : ""}
     <div class="row2" style="margin-top:10px"><button class="btn p" id="w-ok" style="flex:1">Верно</button><button class="btn" id="w-more" style="flex:1">Не то — ждать дальше</button></div></div>`);
   cardSticky = Date.now() + 10 * 60000;
   $("#w-ok").onclick = () => { cardSticky = 0; showCard(""); };
   $("#w-more").onclick = async () => {
-    try { await devOwnSend({ watch_more: { id: p.wid, why: p.note || "" } }); toast("Дозор снова смотрит — эту ошибку Лира запомнила", 4000); }
+    try { await devOwnSend({ watch_more: { id: p.wid, why: p.note || "" } }); toast("Дозор снова смотрит — эту ошибку Катя запомнила", 4000); }
     catch (e) { toast(netErr(e.message || e), 4000); }
     cardSticky = 0; showCard("");
   };
@@ -116,7 +116,7 @@ function watchCard(p) {
   }).catch(() => { const box = $("#wshot"); if (box) box.innerHTML = `<span class="hint">Снимок не загрузился</span>`; });
 }
 /* «Дозор» компьютера на телефоне (№468, 01.11: «Дозор включил на компьютере, на телефоне спрашиваю, как там статус, —
-   Лира выдумывает что попало»). Телефон знал только «готово» (ping). Теперь компьютер (0.77+) шлёт снимок дозоров
+   Катя выдумывает что попало»). Телефон знал только «готово» (ping). Теперь компьютер (0.77+) шлёт снимок дозоров
    {watch: {dev, at, items}} — храним по компьютерам в pcwatch.json; вопрос про дозор — ответ по снимку без модели
    (pcWatchQuick) и просьба компьютеру прислать свежий. Снимка нет — честно: отсюда не видно, где посмотреть. */
 const PCW_F = "pcwatch.json";
@@ -143,7 +143,7 @@ function pcWatchQuick(t) {
   if (!PCW_RX.test(t)) return null;
   setTimeout(() => { try { if (typeof devOwnSend === "function") devOwnSend({ want: ["watch"] }).catch(() => {}); } catch (e) { } }, 0);   // свежий снимок — на следующий вопрос
   if (PCW_SET_RX.test(t))
-    return { say: "Дозор работает на компьютере: поставить или остановить его — там, скажите Лире на компьютере, например: «присмотри, когда закончится загрузка», или в студии → «Дозор». Когда сработает — пришлю сюда уведомление." };
+    return { say: "Дозор работает на компьютере: поставить или остановить его — там, скажите Кате на компьютере, например: «присмотри, когда закончится загрузка», или в студии → «Дозор». Когда сработает — пришлю сюда уведомление." };
   const all = pcWatchAll(), devs = Object.keys(all);
   const hm = (ms) => new Date(ms).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
   const ago = (ms) => { const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? "только что" : m < 60 ? `${m} мин назад` : Date.now() - ms < 864e5 ? `в ${hm(ms)}` : new Date(ms).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }); };
@@ -152,7 +152,7 @@ function pcWatchQuick(t) {
     const pg = devs.map(d => Object.assign({ dev: d }, all[d].ping || {})).filter(x => x.at).sort((a, b) => b.at - a.at)[0];
     return { say: "С телефона я не вижу, что сейчас делает Дозор на компьютере: компьютер присылает сюда только «готово», когда дозор сработал."
       + (pg ? ` Последнее такое — ${ago(pg.at)}${devs.length > 1 ? ` с «${pg.dev}»` : ""}: ${clip(pg.what || "дозор", 80)} — ${clip(pg.note || "готово", 120)}.` : " Сегодня таких сообщений не было — значит, дозор пока не сработал или не запущен.")
-      + " Посмотреть сейчас — на компьютере: студия → «Дозор» или спросите Лиру там. Обновите Dewiar на компьютере — и я буду видеть дозоры отсюда." };
+      + " Посмотреть сейчас — на компьютере: студия → «Дозор» или спросите Катю там. Обновите YaPro Katya_3 Осмысление на компьютере — и я буду видеть дозоры отсюда." };
   }
   const ST = { active: "смотрит", done: "сработал", stopped: "остановлен", expired: "закончился по сроку", failed: "не смог проверять" };
   const qt = (x) => { const c = clip(x, 70); return /^[«"]/.test(c) ? c : `«${c}»`; };     // название уже в кавычках — не двоим
@@ -174,9 +174,9 @@ function ownApply(body) {
   if (body && body.natt) nattTake(body.natt);
   try { devBrainsOwn(body); } catch (e) { plog("warn", "мозги со своего устройства: " + e.message); }   // «Устройства» (devices.js)
   try { bsTake(body); } catch (e) { plog("warn", "сотрудники: " + e.message); }   // доска «Поручений» с компьютера (boss.js)
-  if (body && body.morning && typeof body.morning === "object") mornTake(body.morning);   // «Утро с Лирой» с компьютера
+  if (body && body.morning && typeof body.morning === "object") mornTake(body.morning);   // «Утро с Катей» с компьютера
   if (body && body.ping && typeof body.ping === "object" && Date.now() - (+body.ts || Date.now()) < 6 * 3600e3) {   // «Дозор» с компьютера: готово
-    const t = String(body.ping.title || "Dewiar").slice(0, 80), x = String(body.ping.text || "").slice(0, 300);
+    const t = String(body.ping.title || "YaPro Katya_3 Осмысление").slice(0, 80), x = String(body.ping.text || "").slice(0, 300);
     try { D.notify(t, x); } catch (e) { } toast(`${t}: ${x}`, 6000); plog("info", "👁 с компьютера: " + x.slice(0, 80));
     if (body.ping.wid) { watchCard(body.ping); pcWatchPing(body.ping, +body.ts || Date.now()); }
   }
@@ -217,7 +217,7 @@ const clNick = (w) => { const m = CL_NICK_RX.exec(w); return m ? CL_NICK[m[1]] :
    Андрею» — «Готово, открыто в SMS», а что его нет в «Близких», человек так и не узнал). */
 function notCloseHint(who) {
   try { const ps = clLoad().people || []; if (!who || !ps.length || /^[\d+\s()-]+$/.test(who) || clMatch(who, ps)) return "";
-    return ` Скажи ещё одной фразой, что «${String(who).slice(0, 40)}» нет в «Близких» Dewiar: чтобы переписываться через помощников, его можно пригласить («Близкие» → «Пригласить»).`; }
+    return ` Скажи ещё одной фразой, что «${String(who).slice(0, 40)}» нет в «Близких» YaPro Katya_3 Осмысление: чтобы переписываться через помощников, его можно пригласить («Близкие» → «Пригласить»).`; }
   catch (e) { return ""; }
 }
 function clMatch(name, people, all) {                 // «Андрею», «маме», «Исаевой Людмиле» -> человек (по общему началу слов), как match_name в close.py
@@ -251,7 +251,7 @@ async function clSend(who, text, files, kind, extra) {
   if ((kind || "msg") === "msg" && !extra && typeof grMatch === "function") { const g = String(who || "")[0] === "g" && grOf(who) || (!clMatch(who, CLS.people) && grMatch(who));
     if (g) return grSend(g.gid, text, files); }   // «напиши в группу Семья: …»
   const p = clPerson(who), k = clKeys();
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} Dewiar ещё не открывался после приглашения — сообщение дойдёт, когда откроет.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался после приглашения — сообщение дойдёт, когда откроет.`);
   const fl = [];
   for (const f of files || []) {                // {name, type, bytes: Uint8Array}
     if (f.bytes.length > 10 * 1024 * 1024) throw new Error(`«${f.name}» больше 10 МБ — такие пока не отправить.`);
@@ -332,8 +332,8 @@ const CL_EMO_SETS = [["Частые", CL_EMO],
   ["Дела", ["🏠", "🚗", "🚕", "✈️", "🚆", "🏖️", "⚽", "🏃", "🎵", "🎮", "🎁", "📞", "📷", "💻", "📚", "📌", "💡", "⏰", "💤", "✅", "❌", "❓", "⚠️", "💰"]]];
 let clEmoTab = 0;
 /* смайлы картинками Fluent (0.63, ui/assets/emoji/emoji.js): выбор — «Недавние», разделы, поиск; в тексте — картинки */
-const clEmo = (escaped) => window.DewiarEmoji ? DewiarEmoji.html(escaped) : escaped;
-const clEmoNew = () => !!(window.DewiarEmoji && DewiarEmoji.ready);
+const clEmo = (escaped) => window.Katya3Emoji ? Katya3Emoji.html(escaped) : escaped;
+const clEmoNew = () => !!(window.Katya3Emoji && Katya3Emoji.ready);
 const clEmoHtml = () => clEmoNew() ? "" : `<div class="clemo-tabs">${CL_EMO_SETS.map(([n, l], i) => `<button data-t="${i}" class="${i === clEmoTab ? "on" : ""}" aria-label="${n}">${l[0]}</button>`).join("")}</div>`
   + `<div class="clemo-g">${CL_EMO_SETS[clEmoTab][1].map(e => `<button data-e="${e}" aria-label="Вставить ${e}">${e}</button>`).join("")}</div>`;
 function clEmoInsert(e) {
@@ -341,7 +341,7 @@ function clEmoInsert(e) {
   ta.value = ta.value.slice(0, a) + e + ta.value.slice(z); ta.selectionStart = ta.selectionEnd = a + e.length;
 }
 function clEmoBind() {
-  if (clEmoNew() && $("#cl-emo")) return DewiarEmoji.picker($("#cl-emo"), { onPick: clEmoInsert });
+  if (clEmoNew() && $("#cl-emo")) return Katya3Emoji.picker($("#cl-emo"), { onPick: clEmoInsert });
   $$("#cl-emo [data-t]").forEach(b => b.onclick = () => { clEmoTab = +b.dataset.t; $("#cl-emo").innerHTML = clEmoHtml(); clEmoBind(); });
   $$("#cl-emo button[data-e]").forEach(b => b.onclick = () => {           // вставить в текст там, где курсор
     const ta = $("#cl-text"), a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a;
@@ -356,7 +356,7 @@ function clReAt(pid, mid, who, e) {
 async function clReact(pid, mid, e) {
   clLoad(); if (!CLS.me.pid || Date.now() - (CLS.hello || 0) > 600000) await clHello();
   const p = clPerson(pid), k = clKeys();
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} Dewiar ещё не открывался — реакция не дойдёт.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался — реакция не дойдёт.`);
   const was = (((clLoad().hist[p.pid] || []).find(x => x.mid === mid) || {}).rx || {}).me || "";
   clReAt(p.pid, mid, "me", e);
   try {
@@ -369,7 +369,7 @@ function clPubOf(peer, dev, out) {
   if (d) return DC().b64d(d.pub);
   const k = clKeys(); return out && dev === k.dev ? DC().b64d(k.pub) : null;
 }
-/* Служба телефона на «Канале Лиры» (1.1.28) узнала о новом письме, пока приложение на экране, — забрать сразу. */
+/* Служба телефона на «Канале Кати» (1.1.28) узнала о новом письме, пока приложение на экране, — забрать сразу. */
 N.on("close_new", () => clPoll().catch(() => { }));
 async function clPoll() {
   if (clBusy || !syncCred() || !DC()) return 0;
@@ -452,11 +452,11 @@ function clSchedule() {
 function clPrompt() {
   const st = clLoad(); if (!st.people.length) return "";
   // вычитание (1.1.83, как на компьютере): с крупным «Близкие» — только имена; как писать, звать, искать, махать — в его описании
-  if (leanRules()) return "БЛИЗКИЕ (через Dewiar — действием close): " + st.people.map(p => p.name).join(", ")
+  if (leanRules()) return "БЛИЗКИЕ (через YaPro Katya_3 Осмысление — действием close): " + st.people.map(p => p.name).join(", ")
     + ((st.groups || []).length ? "; группы: " + st.groups.map(g => `«${g.name}»`).join(", ") : "")
-    + ". Им — всегда через Dewiar, в первую очередь; людям НЕ из этого списка — телефон (call) и мессенджеры.";
-  return bigView("БЛИЗКИЕ (переписка с их помощниками Dewiar, сообщения шифруются): " + st.people.map(p => p.name).join(", ")
-    + ". Кто-то из них (в любой форме имени: «Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — СНАЧАЛА через Dewiar: «напиши/передай/скажи» — close_send (дойдёт в его Dewiar, он услышит вслух), «позвони» — close_call (video true — «по видео»); «что мне писали», «что ответила мама» — close_read; «где мама?», «далеко ли Андрей?» — close_where (по радару «Рядом»; адресов не называй); «помаши маме» — close_wave. Только людям НЕ из этого списка — телефон (call) и мессенджеры."
+    + ". Им — всегда через YaPro Katya_3 Осмысление, в первую очередь; людям НЕ из этого списка — телефон (call) и мессенджеры.";
+  return bigView("БЛИЗКИЕ (переписка с их помощниками YaPro Katya_3 Осмысление, сообщения шифруются): " + st.people.map(p => p.name).join(", ")
+    + ". Кто-то из них (в любой форме имени: «Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — СНАЧАЛА через YaPro Katya_3 Осмысление: «напиши/передай/скажи» — close_send (дойдёт в его YaPro Katya_3 Осмысление, он услышит вслух), «позвони» — close_call (video true — «по видео»); «что мне писали», «что ответила мама» — close_read; «где мама?», «далеко ли Андрей?» — close_where (по радару «Рядом»; адресов не называй); «помаши маме» — close_wave. Только людям НЕ из этого списка — телефон (call) и мессенджеры."
     + ((st.groups || []).length ? " ГРУППЫ: " + st.groups.map(g => `«${g.name}»`).join(", ") + " — «напиши в группу …» / «напиши семье» (если так называется группа): close_send, to — название группы, письмо получат все." : ""));
 }
 /* «Отправлено» ✓, «Доставлено» ✓✓, «Прочитано» ✓✓ мятным (24.10, владелец: «не понятно, прочитал ли человек сообщение,
@@ -469,7 +469,7 @@ function clMark(m, pid) {
 }
 const CL_TICK = { pend: ["Отправляю…", "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"], sent: ["Отправлено", "M5 12.5l4 4 9-9"], dlv: ["Доставлено", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"], read: ["Прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"] };
 const clTick = (m, pid) => { const k = clMark(m, pid); return k ? `<i class="clck ${k}" aria-label="${CL_TICK[k][0]}"><svg viewBox="0 0 24 24"><path d="${CL_TICK[k][1]}"/></svg></i>` : ""; };
-const CL_MARK_RU = { read: " [прочитано]", dlv: " [доставлено, ещё не прочитано]", sent: " [ещё не доставлено — его Dewiar не забирал почту]" };
+const CL_MARK_RU = { read: " [прочитано]", dlv: " [доставлено, ещё не прочитано]", sent: " [ещё не доставлено — его YaPro Katya_3 Осмысление не забирал почту]" };
 /* переписку открыли (или помощница прочитала её вслух) — близкому «прочитано»: его письма до последнего номера */
 function clSeen(pid) {
   const st = clLoad(), top = Math.max(0, ...(st.hist[pid] || []).filter(m => !m.out).map(m => +m.sid || 0));
@@ -478,7 +478,7 @@ function clSeen(pid) {
 }
 function clRecent(who, n = 8) {
   const g = who && typeof grMatch === "function" ? (grOf(who) || (!clMatch(who, clLoad().people) && grMatch(who))) : null;
-  if (g) {                                   // «что ответили в группе Семья?» — «кто что берёт?»: Лира собирает ответы
+  if (g) {                                   // «что ответили в группе Семья?» — «кто что берёт?»: Катя собирает ответы
     const st = clLoad(), h = (st.hist[g.gid] || []).slice(-20); delete st.unread[g.gid]; clSave(); clBadge();
     return h.length ? `Группа «${g.name}» (участники: ${(g.members || []).map(m => m.name).join(", ")}):\n` + h.map(m => `${new Date(m.ts).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} ${m.out ? "вы" : m.who || "кто-то"}: ${m.t || ""}${(m.f || []).length ? " [файлы: " + m.f.map(x => x.name).join(", ") + "]" : ""}`).join("\n")
       : `В группе «${g.name}» сообщений пока нет.`;
@@ -494,7 +494,7 @@ async function clInvite(renew) {
 }
 async function clAcceptLink(link) {
   const t = clToken(link); if (!t) { showBot("Это не ссылка-приглашение в «Близкие».", "err"); return; }
-  if (!syncCred()) { S.closePending = t; saveS(); showBot("Приглашение в «Близкие» сохранено. Подключите Dewiar (Настройки → Мозг → «Подключить мозг Dewiar») — и я его приму.", ""); return; }
+  if (!syncCred()) { S.closePending = t; saveS(); showBot("Приглашение в «Близкие» сохранено. Подключите YaPro Katya_3 Осмысление (Настройки → Мозг → «Подключить мозг YaPro Katya_3 Осмысление») — и я его приму.", ""); return; }
   try {
     const who = await clReq("GET", "/close/peek", null, "&t=" + encodeURIComponent(t));
     if (!confirm(`Принять приглашение в «Близкие» от «${who.name}»? Ваши помощники смогут передавать друг другу сообщения.`)) return;
@@ -521,38 +521,38 @@ function clTransport(p) {
   };
 }
 async function clCall(who, video) {
-  if (!window.DewiarCall) throw new Error("звонки здесь не поддерживаются");
+  if (!window.Katya3Call) throw new Error("звонки здесь не поддерживаются");
   const p = clPerson(who);
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} Dewiar ещё не открывался — позвонить пока нельзя.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался — позвонить пока нельзя.`);
   if (!(await needPerm("android.permission.RECORD_AUDIO"))) throw new Error("нужен доступ к микрофону");
   if (video && !(await needPerm("android.permission.CAMERA"))) video = false;
   clCallPrep();
   closeSheets();
   // открытый признак «звонят» (без содержимого): у близкого с закрытым приложением служба CloseLive зазвонит сразу
   clReq("POST", "/close/send", { to: p.pid, kind: "ring", env: { v: 0, video: !!video } }).catch(() => { });
-  await DewiarCall.start({ role: "caller", peer: { pid: p.pid, name: p.name, color: clCol(p.pid) }, video: !!video, transport: clTransport(p) });
+  await Katya3Call.start({ role: "caller", peer: { pid: p.pid, name: p.name, color: clCol(p.pid) }, video: !!video, transport: clTransport(p) });
   return p;
 }
 let clAutoAnswer = null;
 function clCallPrep() { try { stopListen(); } catch (e) { } try { D.radioPause(); } catch (e) { } try { D.stopSpeak(); } catch (e) { } }
 function clSig(peer, name, s) {
-  if (!window.DewiarCall) return;
+  if (!window.Katya3Call) return;
   const p = clLoad().people.find(x => x.pid === peer); if (!p) return;
-  DewiarCall.signal(peer, s, {
+  Katya3Call.signal(peer, s, {
     ring: async (r) => {
-      if (document.hidden) D.notify("📞 " + p.name + (r.video ? " — видеозвонок" : " звонит"), "Откройте Dewiar, чтобы ответить");
+      if (document.hidden) D.notify("📞 " + p.name + (r.video ? " — видеозвонок" : " звонит"), "Откройте YaPro Katya_3 Осмысление, чтобы ответить");
       clCallPrep(); closeSheets();
       if (r.video && !D.has("android.permission.CAMERA")) await needPerm("android.permission.CAMERA");
       if (!D.has("android.permission.RECORD_AUDIO")) await needPerm("android.permission.RECORD_AUDIO");
-      await DewiarCall.start({ role: "callee", peer: { pid: p.pid, name: p.name, color: clCol(p.pid) }, video: !!r.video, call: r.call, offer: r.sdp, transport: clTransport(p) });
+      await Katya3Call.start({ role: "callee", peer: { pid: p.pid, name: p.name, color: clCol(p.pid) }, video: !!r.video, call: r.call, offer: r.sdp, transport: clTransport(p) });
       // нажали «Ответить» на уведомлении звонка (приложение было закрыто) — отвечаем сразу
-      if (clAutoAnswer && clAutoAnswer.pid === p.pid && Date.now() < clAutoAnswer.until && DewiarCall.accept) { clAutoAnswer = null; DewiarCall.accept(); }
+      if (clAutoAnswer && clAutoAnswer.pid === p.pid && Date.now() < clAutoAnswer.until && Katya3Call.accept) { clAutoAnswer = null; Katya3Call.accept(); }
     },
     busy: (r) => clSend(peer, "", [], "sig", { s: { type: "busy", call: r.call } }).catch(() => { }),
   });
 }
-/* сканер кодов (assets/codes.js): QR, Aztec и печать Dewiar. Нашёлся код — фирменный звук, дальше по смыслу:
-   приглашение в «Близкие» или от друга, ссылка dewiar:// (настройки с компьютера), обычная ссылка — открыть, текст — показать. */
+/* сканер кодов (assets/codes.js): QR, Aztec и печать YaPro Katya_3 Осмысление. Нашёлся код — фирменный звук, дальше по смыслу:
+   приглашение в «Близкие» или от друга, ссылка katya3:// (настройки с компьютера), обычная ссылка — открыть, текст — показать. */
 function scanChime() {                            // «нашёл!»: искра вверх — две стеклянные ноты и мерцание
   try {
     const AC = window.AudioContext || window.webkitAudioContext, c = new AC(), t0 = c.currentTime + 0.02;
@@ -568,10 +568,10 @@ function scanChime() {                            // «нашёл!»: искра
   try { D.vibrate(25); } catch (e) { }
 }
 async function scanCode() {
-  if (!window.DewiarCodes || !window.ZXing) { toast("Сканер здесь недоступен"); return; }
+  if (!window.Katya3Codes || !window.ZXing) { toast("Сканер здесь недоступен"); return; }
   if (!(await needPerm("android.permission.CAMERA"))) { showBot("Для сканера нужен доступ к камере.", "err"); return; }
   closeSheets(); try { stopListen(); } catch (e) { }
-  DewiarCodes.scan({ title: "Наведите на код", sub: "QR, чек, штрихкод, Data Matrix, печать Dewiar", onError: (m) => showBot("Сканер: " + m, "err"),
+  Katya3Codes.scan({ title: "Наведите на код", sub: "QR, чек, штрихкод, Data Matrix, печать YaPro Katya_3 Осмысление", onError: (m) => showBot("Сканер: " + m, "err"),
     onResult: (txt, fmt) => { scanChime(); scanResult(txt, fmt); } });
 }
 /* №650 (11.11, McDuck: «сканер QR-кода чеков — и бухгалтерия расходов»): QR кассового чека России
@@ -607,7 +607,7 @@ function ereceiptParse(html) {
 async function ereceiptFlow(url, er) {
   showBot(window.t("scan.ereceipt.reading"));
   let rc = null;
-  try { rc = ereceiptParse((await http("GET", url, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Dewiar" }, timeout: 15000 })).body); }
+  try { rc = ereceiptParse((await http("GET", url, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14) YaPro Katya_3 Осмысление" }, timeout: 15000 })).body); }
   catch (e) { plog("warn", "e-receipt: " + e.message); }
   if (!rc) {
     const msg = window.t("scan.ereceipt.nosum");
@@ -650,11 +650,11 @@ function scanResult(txt, format) {
   const t = String(txt || "").trim();
   plog("info", "📷 код (" + (format || "?") + "): " + clip(t, 80));
   if (wkIsLink(t)) return wkLink(t);                      // печать «Работы» от руководителя (work.js)
-  if (/^dewiar:\/\/home\?/.test(t)) return homeClaimFlow(t);     // «Дома по Wi-Fi» с экрана компьютера
-  if (/^dewiar:\/\/pair|download(?:\.php)?\?(?:.*&)?pair=\d{6}/.test(t)) return devClaimFlow(t);   // «Подключить ещё устройство» (devices.js)
-  if (/^dewiar:\/\/close|[?&]close=/.test(t)) return clAcceptLink(t);
-  if (/^dewiar:\/\/ref|download(?:\.php)?\?(?:.*&)?ref=/.test(t)) { const c = (/[?&](?:c|ref)=([A-Za-z0-9]+)/.exec(t) || [])[1] || ""; return handleIntent({ action: "link", url: "dewiar://ref?c=" + c }); }
-  if (/^dewiar:/.test(t)) return handleIntent({ action: "link", url: t });
+  if (/^katya3:\/\/home\?/.test(t)) return homeClaimFlow(t);     // «Дома по Wi-Fi» с экрана компьютера
+  if (/^katya3:\/\/pair|download(?:\.php)?\?(?:.*&)?pair=\d{6}/.test(t)) return devClaimFlow(t);   // «Подключить ещё устройство» (devices.js)
+  if (/^katya3:\/\/close|[?&]close=/.test(t)) return clAcceptLink(t);
+  if (/^katya3:\/\/ref|download(?:\.php)?\?(?:.*&)?ref=/.test(t)) { const c = (/[?&](?:c|ref)=([A-Za-z0-9]+)/.exec(t) || [])[1] || ""; return handleIntent({ action: "link", url: "katya3://ref?c=" + c }); }
+  if (/^katya3:/.test(t)) return handleIntent({ action: "link", url: t });
   if (/^https?:\/\//i.test(t)) {
     const er = ereceiptHost(t);
     if (er) return ereceiptFlow(t, er);
@@ -684,15 +684,15 @@ function scanResult(txt, format) {
 }
 /* Руководство (data/guide.json → guide.js при сборке): тот же поиск, что на сайте и в core/guide.py — основа слова
    против начала слов раздела; на телефоне разделы про телефон — выше. */
-const GUIDE_URL = "https://dewiar.pro/dwrapp/guide";
-const G_STOP = new Set("как мне мой моя мои что где это для или при на в с и а не по из у о к ли же бы то можно хочу надо нужно сделать чтобы dewiar девиар лира приложение".split(" "));
+const GUIDE_URL = "https://katya3.local/dwrapp/guide";
+const G_STOP = new Set("как мне мой моя мои что где это для или при на в с и а не по из у о к ли же бы то можно хочу надо нужно сделать чтобы katya3 девиар катя приложение".split(" "));
 const gNorm = (t) => String(t || "").toLowerCase().replace(/ё/g, "е"), gSplit = (t) => gNorm(t).split(/[^a-zа-я0-9]+/).filter(Boolean);
 const gStem = (w) => w.length >= 6 ? w.slice(0, -2) : w.length >= 4 ? w.slice(0, -1) : w;
 function guideFind(query, n = 2) {
   const split = gSplit, STOP = G_STOP, stem = gStem;
   const q = split(query).filter(w => w.length > 1 && !STOP.has(w)).map(stem);
   if (!q.length) return [];
-  return (window.DEWIAR_GUIDE || []).map(s => {
+  return (window.KATYA3_GUIDE || []).map(s => {
     const kw = split((s.keywords || []).join(" ") + " " + s.title), tx = split([s.lead, ...(s.how || []), ...(s.say || []), ...(s.tips || [])].join(" "));
     let sc = 0, hit = 0;
     for (const w of q) { const a = kw.some(x => x.startsWith(w)), b = a || tx.some(x => x.startsWith(w)); hit += b; sc += a ? 3 : b ? 1 : 0; }
@@ -700,7 +700,7 @@ function guideFind(query, n = 2) {
   }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
 }
 /* Приложить руководство к вопросу о приложении — только если слово вопроса есть в ключевых словах или заголовке найденного
-   раздела (как core/guide.py attach; 1.1.94): совпало лишь где-то в тексте — не уверены, что это про Dewiar. Короткая основа
+   раздела (как core/guide.py attach; 1.1.94): совпало лишь где-то в тексте — не уверены, что это про YaPro Katya_3 Осмысление. Короткая основа
    («брат» → «бра») — только целым словом. -> разделы или [] */
 function guideSure(query) {
   const found = guideFind(query); if (!found.length) return [];

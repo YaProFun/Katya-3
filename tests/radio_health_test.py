@@ -3,7 +3,7 @@
 но которая молчит, — честно: «сейчас не отвечает — включаю …»."""
 import http.server, os, socket, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 for k in [k for k in os.environ if k.lower().endswith("_proxy")]:
     os.environ.pop(k)

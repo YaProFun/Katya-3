@@ -1,10 +1,10 @@
-"""№419 (30.10, Windows 11 сборки 28000, WebView2 156, «Dewiar не запускается»): ядро работало, а окна открылись старым
+"""№419 (30.10, Windows 11 сборки 28000, WebView2 156, «YaPro Katya_3 Осмысление не запускается»): ядро работало, а окна открылись старым
 MSHTML (Internet Explorer) — страница виджета в нём не грузится, окна прятались. pywebview ищет WebView2 в реестре только
 у пользователя и в 32-битной части машины (WOW6432Node); наша диагностика нашла среду — значит, она записана в 64-битной
 части. app.wv2_registry_fix даёт pywebview и это место. Проверяем настоящим кодом pywebview на поддельном реестре."""
 import os, re, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -74,7 +74,7 @@ try:
 except FileNotFoundError:
     ok(True, "другие ключи реестра — как были (ошибка остаётся ошибкой)")
 g["wv2_registry_fix"]()
-ok(getattr(w, "_dewiar_wv2", False), "поправка ставится один раз")
+ok(getattr(w, "_katya3_wv2", False), "поправка ставится один раз")
 ok(re.search(r'wv2_registry_fix\(\)\n    try:\n(?:        harden_webview\("edgechromium"\)\n)?        webview\.start\(on_start, gui="edgechromium"', app) and "Окна: {getattr(_wf, 'renderer'" in app,
    "поправка — перед запуском окон; в журнале — каким движком открылись окна")
 # диагностика: где записана среда

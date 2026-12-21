@@ -8,7 +8,7 @@ import collections, os, queue, sys, threading, time
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -16,7 +16,7 @@ ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 import engine as E  # noqa: E402
 from radio import Radio  # noqa: E402
 
-ALIASES = {"eva": ["эва"], "lira": ["лира"], "patrik": ["патрик"]}
+ALIASES = {"eva": ["эва"], "katya": ["катя"], "katerina": ["катерина"]}
 
 
 def stub():
@@ -26,7 +26,7 @@ def stub():
     e.pending_confirm, e.task_answer_until = None, 0.0
     e.tasks = SimpleNamespace(waiting=lambda: None)
     e.aliases = ALIASES
-    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"эва": "eva", "лира": "lira", "патрик": "patrik"})
+    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"эва": "eva", "катя": "katya", "катерина": "katerina"})
     e.s = SimpleNamespace(get=lambda *k, default=None: {"persona": "eva"}.get(k[0], default) if len(k) == 1 else default)
     e.follow_up_until = 0.0
     e._wake_phrase = ""
@@ -54,10 +54,10 @@ def run(text, by_wake, follow=False, dur=1.0, phrase="эва"):
 ok(run("Игрова.", True, dur=0.9) == [("listen",)], "«Эва» услышана, распознано «Игрова.» — слушаю вопрос, а не гасну")
 ok(run("", True, dur=1.0) == [("listen",)], "распознавание вернуло пусто — тоже слушаю")
 ok(run("Элла.", True, follow=True, dur=1.0) == [("listen",)], "«Элла.» во время ожидания — не вопрос модели, а имя")
-ok(run("Ира.", True, dur=0.8, phrase="лира") == [("persona", "lira"), ("listen",)], "«Лира» → «Ира.»: переключаюсь на Лиру и слушаю")
+ok(run("Ира.", True, dur=0.8, phrase="катя") == [("persona", "katya"), ("listen",)], "«Катя» → «Ира.»: переключаюсь на Катю и слушаю")
 r = run("Так что вот, в принципе, всё, что будем делать. Позвонили, всё, потом дальше", True, dur=9.2, phrase="агент")
 ok(("listen",) not in r and ("state", "idle") in r, "длинный чужой разговор с «именем» — по-прежнему ложное срабатывание")
-ok(run("Лира, включи радио", True, dur=1.8, phrase="лира") == [("persona", "lira"), ("ask", "включи радио")], "«Лира, включи радио» одной фразой — как раньше")
+ok(run("Катя, включи радио", True, dur=1.8, phrase="катя") == [("persona", "katya"), ("ask", "включи радио")], "«Катя, включи радио» одной фразой — как раньше")
 ok(run("Играй.", False, follow=True) == [("ask", "Играй.")], "после «слушаю» — «Играй.» идёт вопросом")
 ok(run("Привет", False, follow=False) == [("state", "idle")], "без имени и не в ожидании — не отвечаем")
 # люди рядом разговаривают (отчёт 11.10): длинная фраза без имени в «продолжении разговора» — не вопрос; «…Пауза.» — стоп
@@ -70,14 +70,14 @@ ok(run("То есть можно ещё пригласить людей? Так,
 r = run("Хорошо, давай расскажи мне, что можно создать сейчас из приложений для Android и Apple, которые, допустим, "
         "пригодились бы людям и которые сейчас в тренде", False, follow=True, dur=12.4)
 ok(r and r[-1][0] == "ask", f"длинная просьба ко мне («…расскажи мне…») в продолжении — вопрос, а не «разговор рядом»: {r}")
-r = run("Я так и начал. Лира, расскажи мне что-нибудь о новых трендах для создания приложений для Android и Apple. Что сейчас "
-        "в тренде? Что нужно людям, какие боли у людей?", True, follow=True, dur=15.3, phrase="лира")
+r = run("Я так и начал. Катя, расскажи мне что-нибудь о новых трендах для создания приложений для Android и Apple. Что сейчас "
+        "в тренде? Что нужно людям, какие боли у людей?", True, follow=True, dur=15.3, phrase="катя")
 ok(r and r[-1][0] == "ask", f"имя во втором предложении длинной фразы — вопрос: {r}")
 r = run("Я внутрь встроил ещё мессенджер безопасный, то есть, собственно, переписываться можно файлами, и звонить, и это всё "
         "работает через наш сервер, вот так", False, follow=True, dur=25.0)
 ok(("note",) in r, "чужую длинную фразу пропустила — один раз подсказала, как обратиться (не «уснула» молча)")
 ok(run("А какая завтра погода?", False, follow=True, dur=2.0) == [("ask", "А какая завтра погода?")], "короткое продолжение — как раньше, вопросом")
-# пакет 22.10, №182/№183 «пропадает, не дослушав вопрос»: позвали по имени («Лира» → «Слушаю») и задали длинный вопрос
+# пакет 22.10, №182/№183 «пропадает, не дослушав вопрос»: позвали по имени («Катя» → «Слушаю») и задали длинный вопрос
 # без повелительного глагола — это вопрос, а не «разговор рядом»
 e7 = stub(); e7._invited_until = time.monotonic() + 30; e7.follow_up_until = time.monotonic() + 5
 q = ("Мне интересно, как лучше устроить рабочее место дома, чтобы спина не уставала, у меня стол у окна, "
@@ -87,37 +87,37 @@ ok(e7.calls and e7.calls[-1] == ("ask", q) and e7._invited_until == 0.0, f"во�
 e8 = stub(); e8.follow_up_until = time.monotonic() + 5
 E.Engine.handle_text(e8, q, False, True, None, dur=15.5)
 ok(("ask", q) not in e8.calls, "та же фраза в обычном продолжении разговора (без «Слушаю») — по-прежнему не вопрос")
-# 28.10 (отзыв: «зову „Лира“, начинаю говорить — через пару секунд молча отключается, примерно в 30 % случаев»):
+# 28.10 (отзыв: «зову „Катя“, начинаю говорить — через пару секунд молча отключается, примерно в 30 % случаев»):
 # быстрый слух слышал имя в начале фразы, а точная модель его ослышала («Мира») или потеряла — это обращение
 
 
 def run_off(text, off, dur=2.5, noisy=False):
-    e = stub(); e._wake_phrase = "лира"; e._wake_off = off; e._noisy = lambda: noisy
+    e = stub(); e._wake_phrase = "катя"; e._wake_off = off; e._noisy = lambda: noisy
     E.Engine.handle_text(e, text, True, False, None, dur=dur)
     return e.calls
 
 
-ok(run_off("Мира, включи музыку", 0.1) == [("persona", "lira"), ("ask", "включи музыку")], "«Лира» в начале, распознано «Мира, …» — вопрос, а не молчаливое «отключилась»")
-ok(run_off("Ирма, какая завтра погода", 0.3) == [("persona", "lira"), ("ask", "какая завтра погода")], "«Ирма, какая погода» — тоже")
-ok(run_off("включи музыку", 0.2) == [("persona", "lira"), ("ask", "включи музыку")], "имя срезано, а это просьба — вопрос")
+ok(run_off("Мира, включи музыку", 0.1) == [("persona", "katya"), ("ask", "включи музыку")], "«Катя» в начале, распознано «Мира, …» — вопрос, а не молчаливое «отключилась»")
+ok(run_off("Ирма, какая завтра погода", 0.3) == [("persona", "katya"), ("ask", "какая завтра погода")], "«Ирма, какая погода» — тоже")
+ok(run_off("включи музыку", 0.2) == [("persona", "katya"), ("ask", "включи музыку")], "имя срезано, а это просьба — вопрос")
 ok(("ask",) not in [c[:1] for c in run_off("Мира, включи музыку", 0.1, noisy=True)], "вокруг разговор — не гадаем (там имя проверяет точная модель)")
 ok(("ask",) not in [c[:1] for c in run_off("Платформа открылась для мира, и теперь каждый может попробовать", 1.5, dur=4.5)], "«…открылась для мира» — по-прежнему не обращение")
 ok(("ask",) not in [c[:1] for c in run_off("ну вот мы и приехали домой наконец-то", 0.2)], "имени нет и это не просьба — не вопрос")
 ok(("ask",) not in [c[:1] for c in run_off("Мира, включи музыку", 3.5, dur=5.0)], "имя прозвучало не в начале — не гадаем")
 from engine_base import to_me as _tm  # noqa: E402
 ok(all(_tm(t) for t in ("Добавь в заметки молоко", "сохрани это", "удали последнюю заметку", "запусти таймер")), "«добавь», «сохрани», «удали», «запусти» — просьбы ко мне")
-# «…открылась для мира» из видео (отчёт 11.10): быстрый слух принял «мира» за «Лиру» — фраза не вопрос, «мира» не имя
-r = run("Платформа открылась для мира, и теперь каждый может попробовать", True, dur=4.5, phrase="лира")
-ok(("ask",) not in [c[:1] for c in r] and ("state", "idle") in r, f"«…открылась для мира» — не обращение к Лире: {r}")
-ok(run("Для мира.", True, dur=0.9, phrase="лира")[-1:] != [("ask", "Для мира.")], "«Для мира.» — тоже не вопрос")
+# «…открылась для мира» из видео (отчёт 11.10): быстрый слух принял «мира» за «Катю» — фраза не вопрос, «мира» не имя
+r = run("Платформа открылась для мира, и теперь каждый может попробовать", True, dur=4.5, phrase="катя")
+ok(("ask",) not in [c[:1] for c in r] and ("state", "idle") in r, f"«…открылась для мира» — не обращение к Кате: {r}")
+ok(run("Для мира.", True, dur=0.9, phrase="катя")[-1:] != [("ask", "Для мира.")], "«Для мира.» — тоже не вопрос")
 from engine_base import find_name as _fn  # noqa: E402
-_A = {"lira": ["лира"], "patrik": ["патрик"]}
-ok([_fn(t, _A)[0] for t in ("для мира", "Тира", "Лира, привет", "лиру позови", "Ира, погода", "Батрик, привет")] == [None, None, "lira", "lira", "lira", "patrik"],
-   "короткое имя: «мира», «тира» — нет; «Лира», «лиру», «Ира» — да; длинное «Батрик» — по-прежнему «Патрик»")
+_A = {"katya": ["катя"], "katerina": ["катерина"]}
+ok([_fn(t, _A)[0] for t in ("для мира", "Тира", "Катя, привет", "Катю позови", "Ира, погода", "Батрик, привет")] == [None, None, "katya", "katya", "katya", "katerina"],
+   "короткое имя: «мира», «тира» — нет; «Катя», «Катю», «Ира» — да; длинное «Батрик» — по-прежнему «Катерина»")
 # «стоп» ослышан (отзыв 11.10: «Вы: Ctop.» → «Хорошо, я слушаю.») — всё равно стоп
 r = {t: run(t, False, follow=True, dur=0.8) for t in ("Ctop.", "Сстоп!", "Стоб.", "Паузу.", "Pauza", "Стопп")}
 ok(all(v == [("sleep",)] for v in r.values()), f"ослышанное «стоп/пауза» в продолжении разговора — сон: {r}")
-ok(run("Лира, Ctop.", True, dur=1.0, phrase="лира") == [("persona", "lira"), ("sleep",)], "«Лира, Ctop.» — стоп")
+ok(run("Катя, Ctop.", True, dur=1.0, phrase="катя") == [("persona", "katya"), ("sleep",)], "«Катя, Ctop.» — стоп")
 ok(run("Стол.", False, follow=True, dur=0.8) == [("ask", "Стол.")] and run("Стопа болит", False, follow=True)[0][0] == "ask",
    "похожие, но другие слова («стол», «стопа болит») — не стоп")
 from engine_base import is_sleep_phrase as _isp  # noqa: E402
@@ -159,7 +159,7 @@ def read():
 
 e.capture = SimpleNamespace(read=read)
 e.vad = SimpleNamespace(prob=lambda f: 0.9 if state["i"] <= frames else 0.05, reset=lambda: None)
-e.spotter = SimpleNamespace(feed=lambda f: [("wake", "лира")] if state["i"] == name_at else [], rec=SimpleNamespace(Reset=lambda: None),
+e.spotter = SimpleNamespace(feed=lambda f: [("wake", "катя")] if state["i"] == name_at else [], rec=SimpleNamespace(Reset=lambda: None),
                             last_final=None)
 e.set_state = lambda st: setattr(e, "state", st)
 e.wav_input = None                 # не запись из файла — обычный микрофон
@@ -168,7 +168,7 @@ e._quiet_until = 0.0
 e.hold = None
 E.Engine._listen(e)
 ok(len(got) == 1 and got[0] < 3.0, f"имя под музыку: фраза начинается с имени, а не тянется 20 с ({got[0] if got else '—':.1f} с)")
-ok(e._wake_phrase == "лира" and e.state == "listening", "имя запомнено, ассистент слушает")
+ok(e._wake_phrase == "катя" and e.state == "listening", "имя запомнено, ассистент слушает")
 ok(e.tones == ["wake"], f"звук «слушаю» — сразу на имя, а не после распознавания фразы: {e.tones}")
 
 # --- «стоп» поверх ответа: одно слово — замолчать и уснуть со звуком (а не 3 с «продолжения» для разговора рядом) ---

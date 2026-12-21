@@ -1,4 +1,4 @@
-"""Синхронизация устройств одного человека через облако Dewiar (cloud.php ?p=/sync): компьютер ↔ телефон ↔ другой компьютер.
+"""Синхронизация устройств одного человека через Legasy Brain 🧠 (cloud.php ?p=/sync): компьютер ↔ телефон ↔ другой компьютер.
 
 Что синхронизируется (вид записи → что это): reminder — напоминания и будильники (дела по расписанию — нет, они
 выполняются на этом компьютере); note — заметки и списки (папка «Заметки»); money — расходы и доходы; memory — строки
@@ -16,7 +16,7 @@
 на двух устройствах сервер оставляет более позднюю (по часам устройства); для vault — см. _apply_vault.
 Формат записей и порядок обмена совпадают с syncSnapshot()/syncRun() в android/assets/www/app.js и с ?p=/sync в cloud.php.
 
-Чьи данные: аккаунт dewiar.pro (если вошли) или ключ Dewiar (dw-…). Если на устройстве есть и то и другое — сервер
+Чьи данные: аккаунт katya3.local (если вошли) или ключ YaPro Katya_3 Осмысление (dw-…). Если на устройстве есть и то и другое — сервер
 связывает их в одно пространство (X-Sync-Link), чтобы телефон с ключом и компьютер с аккаунтом видели одно и то же.
 
 Части (чистое ядро, 1.0.16): sync_base — виды записей, пределы, шифрование записи, id; sync_e2e — сквозное шифрование;
@@ -250,7 +250,7 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
                     "app": "pc", "ver": _version(), "kinds": kinds,
                     "changes": []}
             act = getattr(self.host, "last_act", None)
-            if callable(act):                            # когда здесь последний раз говорили с Лирой — другим устройствам (1.0.36)
+            if callable(act):                            # когда здесь последний раз говорили с Катей — другим устройствам (1.0.36)
                 try:
                     body["act"] = int(act() or 0)
                 except Exception:  # noqa: BLE001
@@ -268,7 +268,7 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
                 try:
                     r = httpx.post(url + "?p=/sync", json=body, headers=headers, timeout=30)
                 except httpx.HTTPError as e:
-                    raise SyncError(("узел синхронизации по Wi-Fi не ответил: " if self.HOME else "облако Dewiar не ответило: ") + str(e)) from e
+                    raise SyncError(("узел синхронизации по Wi-Fi не ответил: " if self.HOME else "Legasy Brain 🧠 не ответило: ") + str(e)) from e
                 if r.status_code >= 400:
                     try:
                         msg = r.json()["error"]["message"]
@@ -298,12 +298,12 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
                     continue
                 sid = str(d.get("sid") or "")
                 if sid and self.state.get("sid") != sid:
-                    # данные этого устройства слились с другой Лирой («Рядом — ещё одна Лира», 1.0.36; связали ключ с
+                    # данные этого устройства слились с другой Катей («Рядом — ещё одна Катя», 1.0.36; связали ключ с
                     # аккаунтом): номер rev — из прежнего пространства, забираем всё с начала (своё уже на сервере)
                     old = self.state.get("sid")
                     self.state["sid"] = sid
                     if old:
-                        log.info("🔗 Синхронизация: теперь одна Лира с другими устройствами — забираю всё с начала")
+                        log.info("🔗 Синхронизация: теперь одна Катя с другими устройствами — забираю всё с начала")
                         self.state["rev"] = 0
                         body["since"] = 0
                         body["changes"] = []
@@ -426,7 +426,7 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
             return []
 
     def _chan_want(self, url, topic):
-        """«Канал Лиры» (1.1.26, №507): облако выдало тему — подписаться. Телефон положил задачу, дело или заметку (или другой
+        """«Канал Кати» (1.1.26, №507): облако выдало тему — подписаться. Телефон положил задачу, дело или заметку (или другой
         компьютер — задачу сюда) — облако будит, обмен сразу, а не через минуту. Будильник от своей же записи — не нам."""
         try:
             import chan
@@ -440,7 +440,7 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
         def woke(frm):
             if frm and frm == me:
                 return
-            log.info("📡 Канал Лиры: в облаке новое от %s — обмен сразу", frm or "другого устройства")
+            log.info("📡 Канал Кати: в облаке новое от %s — обмен сразу", frm or "другого устройства")
             self.soon.set()
         ch.want("sync", topic, woke)
 
@@ -481,7 +481,7 @@ class Sync(E2EMixin, SnapMixin, ApplyMixin, FilesMixin, SafeMixin, PluginsMixin,
 
 
 class HomeSync(Sync):
-    """Тот же обмен — со своим узлом «Дома по Wi-Fi» (core/homehub.py) по 127.0.0.1: телефоны без dewiar.pro.
+    """Тот же обмен — со своим узлом «Дома по Wi-Fi» (core/homehub.py) по 127.0.0.1: телефоны без katya3.local.
     Своё состояние (sync-home.json), тот же номер устройства, что у облачной; облачная и домашняя не идут одновременно
     (общий замок) — что пришло с телефона, следующим обменом уходит в облако, и наоборот: компьютер — мост.
     Шифрование записей на устройстве здесь не нужно: весь обмен телефона с узлом зашифрован его ключом."""
@@ -604,7 +604,7 @@ class HomeSync(Sync):
                 tok = ""
             if not tok:
                 failed[iid] = (d, f"«{name}» не на связи с телефоном: телефон подключён по Wi-Fi к «{me}», а «{me}» передаёт задания "
-                                  f"другим компьютерам только через dewiar.pro — входа в Dewiar на нём нет. Задание не передано.")
+                                  f"другим компьютерам только через katya3.local — входа в YaPro Katya_3 Осмысление на нём нет. Задание не передано.")
                 continue
             try:
                 from_cloud.send_taskreq(data, sender=d.get("from") or "телефон", iid=x.get("iid"), updated=x.get("ts"))
@@ -612,7 +612,7 @@ class HomeSync(Sync):
                 log.info("🔄 Задача с телефона «%s» передана компьютеру «%s» через облако", data["title"], name)
             except SyncError as e:
                 if time.time() - int(x.get("at") or 0) > self.FWD_WAIT:
-                    failed[iid] = (d, f"«{name}» не на связи: облако Dewiar не отвечает ({e}) — задание не передано.")
+                    failed[iid] = (d, f"«{name}» не на связи: Legasy Brain 🧠 не отвечает ({e}) — задание не передано.")
         if not sent and not failed:
             return
         with self._lock:

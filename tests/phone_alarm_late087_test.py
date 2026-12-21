@@ -15,9 +15,9 @@
 сборка — android/tools/build_apk.sh --check (без ключа подписи); интерфейс — app.js в Chromium с заглушкой моста."""
 import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS")
-SRC = ROOT / "android/src/pro/dewiar/app"
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS")
+SRC = ROOT / "android/src/pro/katya3/app"
 fails = []
 
 
@@ -94,9 +94,9 @@ ok("public String alarmHealth()" in br and '"autostart".equals(what)' in br and 
 # ---------- 3. AlarmTime — настоящий код на обычной Java ----------
 if shutil.which("javac") and shutil.which("java"):
     jd = Path(tempfile.mkdtemp())
-    (jd / "pro/dewiar/app").mkdir(parents=True)
-    shutil.copy(SRC / "AlarmTime.java", jd / "pro/dewiar/app/AlarmTime.java")
-    (jd / "pro/dewiar/app/T.java").write_text("""package pro.dewiar.app;
+    (jd / "pro/katya3/app").mkdir(parents=True)
+    shutil.copy(SRC / "AlarmTime.java", jd / "pro/katya3/app/AlarmTime.java")
+    (jd / "pro/katya3/app/T.java").write_text("""package pro.yapro.katya3;
 import java.util.TimeZone;
 public class T { public static void main(String[] a) throws Exception {
   String op = a[0];
@@ -105,12 +105,12 @@ public class T { public static void main(String[] a) throws Exception {
   if (op.equals("wall")) System.out.println(AlarmTime.wall(Long.parseLong(a[1]), TimeZone.getTimeZone(a[2])));
   if (op.equals("moved")) System.out.println(AlarmTime.moved(Long.parseLong(a[1]), a[2], a[3], a[4], a[5], TimeZone.getTimeZone(a[6])));
 } }""", encoding="utf-8")
-    r = subprocess.run(["javac", "-encoding", "UTF-8", "-d", str(jd), str(jd / "pro/dewiar/app/AlarmTime.java"), str(jd / "pro/dewiar/app/T.java")],
+    r = subprocess.run(["javac", "-encoding", "UTF-8", "-d", str(jd), str(jd / "pro/katya3/app/AlarmTime.java"), str(jd / "pro/katya3/app/T.java")],
                        capture_output=True, text=True)
-    ok(r.returncode == 0, f"AlarmTime компилируется отдельно от Android: {r.stderr[:200]}")
+    ok(r.returncode == 0, f"AlarmTime компиКатюется отдельно от Android: {r.stderr[:200]}")
 
     def j(*a):
-        return subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(jd), "pro.dewiar.app.T", *map(str, a)], capture_output=True, text=True,
+        return subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(jd), "pro.yapro.katya3.T", *map(str, a)], capture_output=True, text=True,
                               encoding="utf-8").stdout.strip()
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -145,7 +145,7 @@ else:
 # ---------- 4. сборка без ключа подписи ----------
 if Path("/usr/lib/android-sdk/build-tools/debian/aapt2").exists() and shutil.which("javac") and shutil.which("dalvik-exchange"):
     r = subprocess.run(["bash", str(ROOT / "android/tools/build_apk.sh"), "--check"], capture_output=True, text=True, timeout=600,
-                       env=dict(os.environ, DEWIAR_KEYSTORE="/nonexistent/none.jks", DEWIAR_KEYPASS=""))
+                       env=dict(os.environ, KATYA3_KEYSTORE="/nonexistent/none.jks", KATYA3_KEYPASS=""))
     ok(r.returncode == 0 and "сборка проходит" in r.stdout, f"APK собирается (ресурсы, манифест, Java, dex) без ключа: {(r.stdout + r.stderr)[-400:]}")
 else:
     print("нет инструментов сборки Android — сборку пропускаю")

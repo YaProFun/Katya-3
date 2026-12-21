@@ -7,7 +7,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -24,10 +24,10 @@ shutil.copy(ROOT / "ui/assets/call.js", www / "call.js")
 shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-(www / "radio.js").write_text("window.DEWIAR_RADIO = [];", encoding="utf-8")
+(www / "radio.js").write_text("window.KATYA3_RADIO = [];", encoding="utf-8")
 
 SETUP = """() => {
-  Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-test", model: "chat", cloud: true });
+  Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-test", model: "chat", cloud: true });
   S.onboarded = true; S.memory = ["Любит зелёный чай"]; saveS();
   history.push({ role: "user", content: "Привет" }, { role: "assistant", content: "Привет! Чем помочь?" }); saveH();
   window.resolveModel = async () => "chat";

@@ -5,7 +5,7 @@
 (ошибка), с ним — «браузер, виджет, блокнот»."""
 import os, shutil, subprocess, sys, tempfile, textwrap, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -33,15 +33,15 @@ class W:
         self.parent = p
 
 
-card, mini, pad = W("Dewiar"), W("Dewiar — значок"), W("Dewiar — блокнот")
+card, mini, pad = W("YaPro Katya_3 Осмысление"), W("YaPro Katya_3 Осмысление — значок"), W("YaPro Katya_3 Осмысление — блокнот")
 gtk = types.ModuleType("gi.repository"); gtk.Gtk = types.SimpleNamespace(Window=types.SimpleNamespace(list_toplevels=lambda: [mini, card, pad]))
 sys.modules.setdefault("gi", types.ModuleType("gi")); sys.modules["gi.repository"] = gtk
 logs = []
-ns = {"TITLES": {"card": "Dewiar", "mini": "Dewiar — значок"}, "_ui_log": logs.append}
+ns = {"TITLES": {"card": "YaPro Katya_3 Осмысление", "mini": "YaPro Katya_3 Осмысление — значок"}, "_ui_log": logs.append}
 exec(code, ns)
 me = types.SimpleNamespace(mode="card")
 ns["_pad_attach"](me, pad)
-ok(pad.parent is card, "блокнот — подчинённое окно виджета («Dewiar»)")
+ok(pad.parent is card, "блокнот — подчинённое окно виджета («YaPro Katya_3 Осмысление»)")
 ns["_pad_attach"](me, pad)
 ok(len(logs) == 1, "второй показ — уже подчинён, ничего не меняем")
 for tag in ('self._pad_attach(gw)\n                        gw.show_all()\n                        gw.present()',

@@ -36,17 +36,17 @@ function netRetryTry() {
 }
 window.addEventListener("online", () => setTimeout(netRetryTry, 1500));
 document.addEventListener("visibilitychange", () => { if (!document.hidden && netRetry) setTimeout(netRetryTry, 1500); });
-/* 1.1.88 «первый шаг — действием» на телефоне (как llm.force_first на компьютере): "auto" — у облака Dewiar */
+/* 1.1.88 «первый шаг — действием» на телефоне (как llm.force_first на компьютере): "auto" — у облака YaPro Katya_3 Осмысление */
 function forceFirstOn() {
   const v = S.llm.force_first;
   return v === false ? false : v === true ? true : !!S.llm.cloud;
 }
 /* направление дела — теми же разборами, что быстрые команды (как domains.layer_of на компьютере), и словами о деле */
 function actArea(text) {
-  try { const m = window.DewiarMoney && DewiarMoney.parse(text, CUR); if (m && m.op && m.op !== "query") return "money"; } catch (e) { }
-  try { const np = window.DewiarNotes && DewiarNotes.parse(text); if (np && np.op !== "list_more") return "notes"; } catch (e) { }   // «туда же …» — по истории, не сужаем
-  try { if (window.DewiarWhen && DewiarWhen.parse(text, new Date())) return "reminders"; } catch (e) { }
-  return window.DewiarActAsk ? DewiarActAsk.areaWord(text) : "";
+  try { const m = window.Katya3Money && Katya3Money.parse(text, CUR); if (m && m.op && m.op !== "query") return "money"; } catch (e) { }
+  try { const np = window.Katya3Notes && Katya3Notes.parse(text); if (np && np.op !== "list_more") return "notes"; } catch (e) { }   // «туда же …» — по истории, не сужаем
+  try { if (window.Katya3When && Katya3When.parse(text, new Date())) return "reminders"; } catch (e) { }
+  return window.Katya3ActAsk ? Katya3ActAsk.areaWord(text) : "";
 }
 /* за ход было действие-изменение (удачное или нет)? только смотрела (список, поиск, отчёт) — нет (как changed_any) */
 const ACT_LOOK = new Set(["more_tools", "list_reminders", "find_notes", "money_report", "money_find", "recall", "month_summary",
@@ -105,9 +105,9 @@ async function ask(text, opts = {}) {
   // «мне 80 коп … магазин 30 руб» уходило модели, та звала запись без суммы, и трата так и не записывалась
   // №1514 (17.12): «по этому чеку добавь в мои расходы» следующей фразой, без фото — фото из прошлого сообщения (20 мин)
   const prevPics = !opts.hidden && !att.length && lastPics && Date.now() - lastPics.at < PIC_KEEP_MS ? lastPics.urls : null;
-  const rcWords = !opts.hidden && window.DewiarMoney && window.DewiarMoney.receiptIntent && window.DewiarMoney.receiptIntent(text, CUR);
+  const rcWords = !opts.hidden && window.Katya3Money && window.Katya3Money.receiptIntent && window.Katya3Money.receiptIntent(text, CUR);
   // прошлое фото — только если говорят о нём или суммы нет («запиши в расходы 5 руб такси» — по словам, без чтения фото)
-  const receiptAsk = rcWords && (pics.length || (prevPics && (PIC_REF_RX.test(text) || (window.DewiarMoney.parse(text, CUR) || {}).op === "ask")));
+  const receiptAsk = rcWords && (pics.length || (prevPics && (PIC_REF_RX.test(text) || (window.Katya3Money.parse(text, CUR) || {}).op === "ask")));
   const rcUrls = pics.length ? pics.map(a => a.url) : prevPics;
   // фото без просьбы («посмотри», «вот», без слов) — программа сначала смотрит, не чек ли это (№1514)
   const receiptLook = !opts.hidden && pics.length && !rcWords && photoPlain(text) && !kidsOn();
@@ -115,7 +115,7 @@ async function ask(text, opts = {}) {
   const attQuick = () => remindAttQuick(text, att) || (() => { const say = noteQuick(text, att); return say ? { say } : null; })();
   // чек не прочитан программой (нет облака, названная сумма не совпала): слова о сумме — по словам; иначе — как вложение
   // (ревью 1.1.71: quick(text) без вложения терял фото у заметки и напоминания)
-  const moneySaid = () => { const c = window.DewiarMoney.parse(text, CUR) || {}; return c.op === "add" || c.op === "ask"; };
+  const moneySaid = () => { const c = window.Katya3Money.parse(text, CUR) || {}; return c.op === "add" || c.op === "ask"; };
   let fast = opts.hidden || kidsOn() ? null : rcAns ? rcAns : receiptAsk ? ((await receiptQuick(text, rcUrls)) || (moneySaid() ? await quick(text) : att.length ? attQuick() : null))
     : receiptLook ? ((await receiptPropose(rcUrls)) || attQuick()) : att.length ? attQuick() : await quick(text);
   if (pics.length) lastPics = { urls: pics.map(a => a.url), at: Date.now() };     // и после чека: «а сколько там за хлеб?»
@@ -126,18 +126,18 @@ async function ask(text, opts = {}) {
   // пакет 27.10 (1437), №356: «звони Дмитрий Коновалов» отвечалось без модели, а в журнале ни слова — что сказали, не видно
   if (fast) { fast.say = trL(gfix(fast.say)); plog("info", `⚡ без модели: ${clip(String(fast.say || "(тихо)"), 120)}`); history.push({ role: "user", content: text }, { role: "assistant", content: fast.say, who: persona().id, t: Date.now(), quick: 1 }); saveH(); try { lgQuick(text, fast); } catch (e) { } convAfter(); dayTurn(text, fast.say); answerLocal(fast); return; }
   if (!S.llm.base_url && loggedIn()) showBot("Подключаюсь к мозгу — секунду…", "wait");
-  await ensureBrain();                             // вошли аккаунтом, а мозг не выбран — модели Dewiar по аккаунту сами
+  await ensureBrain();                             // вошли аккаунтом, а мозг не выбран — модели YaPro Katya_3 Осмысление по аккаунту сами
   if (!S.llm.base_url) {
-    answerLocal({ say: loggedIn() ? "Не получилось связаться с моделями Dewiar — проверьте интернет и попробуйте ещё раз."
-      : S.join ? "Заявка на Dewiar ещё ждёт проверки. Пока можно подключить свою модель или ключ сервиса — открываю выбор."
-      : "Чтобы думать, мне нужен «мозг»: своя модель, ключ любимого сервиса или Dewiar. Открываю выбор." });
+    answerLocal({ say: loggedIn() ? "Не получилось связаться с моделями YaPro Katya_3 Осмысление — проверьте интернет и попробуйте ещё раз."
+      : S.join ? "Заявка на YaPro Katya_3 Осмысление ещё ждёт проверки. Пока можно подключить свою модель или ключ сервиса — открываю выбор."
+      : "Чтобы думать, мне нужен «мозг»: своя модель, ключ любимого сервиса или YaPro Katya_3 Осмысление. Открываю выбор." });
     setTimeout(() => openSettings("brain"), 1200); return;
   }
   busy = true;
   const t0 = Date.now();
   turnT = { t0, word: 0, said: 0, logged: false };
   turnMedia = null; turnQ = opts.hidden ? turnQ : text;
-  plog("info", `❓ ${clip(text)} → ${S.llm.cloud ? "Dewiar Облако" : (S.llm.name || S.llm.model || "модель")}`);
+  plog("info", `❓ ${clip(text)} → ${S.llm.cloud ? "YaPro Katya_3 Осмысление Облако" : (S.llm.name || S.llm.model || "модель")}`);
   const ctl = turnAbort = new AbortController();
   const sink = sentenceSink();
   let cueArmed = false;                          // голос во время долгого действия (actCueArm) — один раз за ход
@@ -149,8 +149,8 @@ async function ask(text, opts = {}) {
   const moneyDo = !opts.hidden && MONEY_DO_RX.test(text), heldClaims = [];
   // 1.1.88 «первый шаг — действием» (как 1.1.86 на компьютере): просьба о деле, трате, заметке — первый круг модели только
   // вызовом действия; «перенесла» без единого изменения — круг переделывается действием, а не звучит
-  const actAreaNow = !opts.hidden && !att.length && !kidsOn() && forceFirstOn() && window.DewiarActAsk ? actArea(text) : "";
-  const actTurn = !!actAreaNow && DewiarActAsk.isAct(text);
+  const actAreaNow = !opts.hidden && !att.length && !kidsOn() && forceFirstOn() && window.Katya3ActAsk ? actArea(text) : "";
+  const actTurn = !!actAreaNow && Katya3ActAsk.isAct(text);
   let actRedo = false, forceNext = actTurn;
   if (actTurn) plog("info", "🎯 act turn (" + actAreaNow + "): first step — action only");
   const rudeNow = !opts.hidden && isRude(text);
@@ -217,7 +217,7 @@ async function ask(text, opts = {}) {
       // экзамен 0.9.18: «как вести общий бюджет с женой», «есть видеоуроки?», «как добавить маму» — модель не звала app_help и
       // выдумывала («такой функции нет», поиск по имени). Вопрос о самом приложении — руководство прикладываем сами
       if (appAsk(text) && guideSure(text).length) {
-        ctxParts.push("Из руководства Dewiar (вопрос о самом приложении — отвечай по нему, с точными названиями разделов и кнопок; не говори «такого нет», если это есть здесь):\n" + guideAnswer(text));
+        ctxParts.push("Из руководства YaPro Katya_3 Осмысление (вопрос о самом приложении — отвечай по нему, с точными названиями разделов и кнопок; не говори «такого нет», если это есть здесь):\n" + guideAnswer(text));
         guided = true; plog("info", "📖 вопрос о приложении — руководство приложено к вопросу");
         if (SANDBOX) SANDBOX.dev.push({ name: "app_help", args: clip(text, 80), argsObj: { query: text }, result: "руководство приложено к вопросу приложением", t: Date.now() });
       }
@@ -237,7 +237,7 @@ async function ask(text, opts = {}) {
     putProfile(msgs, systemPersonal());               // личное — справкой в начале разговора, не в подсказке
     let seenOut = "", outRead = false;               // безопасность 22.11: прочитанное в ходе и был ли текст извне (outsideCheck)
     const called = new Set(); let nudged = false;      // какие инструменты уже вызваны в этом ходе; напоминали ли «сделай по-настоящему»
-    let netOk = true, netTurn = false;                 // «Сеть Лиры»: только первый круг хода; ответил ли узел (пометка в истории)
+    let netOk = true, netTurn = false;                 // «Сеть Кати»: только первый круг хода; ответил ли узел (пометка в истории)
     if (guided) called.add("app_help");
     let toolOk = false, toolErr = "", spoke = false;   // хоть один инструмент сработал; первая ошибка; просили ли ответить словами
     let maxRounds = 6;                                 // работа в других приложениях — до 30 кругов (открыть, прочитать, нажать, ввести…)
@@ -277,7 +277,7 @@ async function ask(text, opts = {}) {
       if (moneyDo) sink.holdAll(true);
       const actHold = actTurn && !moneyDo && !actChanged(doneCalls);   // изменений ещё не было — «сделала» не звучит до проверки
       if (actHold) sink.holdAll(true);
-      // принудительный круг — только действия своего направления (как domains.narrow у эксперта на компьютере); «Сеть Лиры»
+      // принудительный круг — только действия своего направления (как domains.narrow у эксперта на компьютере); «Сеть Кати»
       // принуждения не знает — этот круг без неё
       const fsp = forceNext && specs() ? actSpecs(specs(), actAreaNow) : null;
       const fo = fsp ? { force: true, net: false } : null; forceNext = false;
@@ -323,13 +323,13 @@ async function ask(text, opts = {}) {
       }
       if (actHold) {
         const held = sink.takeHeld();
-        if (!r.calls.length && !actRedo && round < maxRounds - 2 && DewiarActAsk.claimsDone(held || r.text || "", lgSaysDone)) {
+        if (!r.calls.length && !actRedo && round < maxRounds - 2 && Katya3ActAsk.claimsDone(held || r.text || "", lgSaysDone)) {
           actRedo = true; forceNext = true;
           plog("warn", "✋ said done, nothing changed — redoing the step with an action");
-          msgs.push(aMsg(r.text), progMsg(DewiarActAsk.REDO));
+          msgs.push(aMsg(r.text), progMsg(Katya3ActAsk.REDO));
           continue;
         }
-        const keep = r.calls.length ? lgSentences(held).filter(x => !DewiarActAsk.claimsDone(x, lgSaysDone)).join("") : held;   // «перенесла» до результата — нет
+        const keep = r.calls.length ? lgSentences(held).filter(x => !Katya3ActAsk.claimsDone(x, lgSaysDone)).join("") : held;   // «перенесла» до результата — нет
         if (keep.trim()) { sink.holdAll(true); sink.push(keep); }   // обратно в придержанное: правила конца круга (числа до calc, «не проверив») — те же
       }
       const updFix = !opts.hidden && !r.calls.length && !xAsked && round < maxRounds - 1 ? updateClaim(text, r.text || "", called) : "";   // №528
@@ -381,7 +381,7 @@ async function ask(text, opts = {}) {
         continue;
       }
       // экзамен 0.9.18: «на столько же минут» — другое число; погода числами без weather; «покажи, как выглядит» — без картинок;
-      // «в Dewiar такого нет» без руководства; «через сколько дней» — без числа; поручение — «Я проверю.» (один раз за ход)
+      // «в YaPro Katya_3 Осмысление такого нет» без руководства; «через сколько дней» — без числа; поручение — «Я проверю.» (один раз за ход)
       const xfix = !opts.hidden && !r.calls.length && !xAsked && round < maxRounds - 1 ? (sameMinutesFix(text, doneCalls) || inventedFacts(text, sink.text() + (r.text || ""), called) || lawUnsourced(text, sink.text() + (r.text || ""), called)
         || imagesMissing(text, r.text || "", called) || appHelpMissing(text, r.text || "", called) || daysMissing(text, sink.text() + (r.text || ""), called)
         || (!nudged && !aboutMe ? orderUndone(text, r.text || "", called) : "")) : "";
@@ -453,15 +453,15 @@ async function ask(text, opts = {}) {
       sink.own(" " + REMIND_NOT_SET);
     }
     // №439 (31.10): прислал скриншот, а своя модель (сторонний сервис) картинок не видит — «нет доступа к файлам
-    // картинок». Говорим, что сделать: выбрать в «Мозге» модель со зрением (облако Dewiar видит картинки)
+    // картинок». Говорим, что сделать: выбрать в «Мозге» модель со зрением (облако YaPro Katya_3 Осмысление видит картинки)
     if (pics.length && !S.llm.cloud && turnAbort === ctl && PIC_BLIND_RX.test(sink.text() || final)) {
       plog("warn", `📎 модель «${S.llm.model || S.llm.name}» не видит картинки — подсказала, как быть`);
-      sink.own(" " + gfix(`Похоже, модель «${S.llm.model || S.llm.name || "ваша"}» не видит картинки. В «Мозге» выберите модель со зрением — например, облако Dewiar («Подключить мозг Dewiar»), — и я прочитаю скриншот.`));
+      sink.own(" " + gfix(`Похоже, модель «${S.llm.model || S.llm.name || "ваша"}» не видит картинки. В «Мозге» выберите модель со зрением — например, облако YaPro Katya_3 Осмысление («Подключить мозг YaPro Katya_3 Осмысление»), — и я прочитаю скриншот.`));
     }
     if (!opts.hidden && turnAbort === ctl && !tgTurn) {
       // владелец 05.12: «Запомни: я живу на …» — ход кончился без единой записи. Просили запомнить — кладёт программа
       // 1.1.85: правило человека («всегда считай в долларах», «говори короче») — в память пишет программа (как core/memrules)
-      try { const rl = window.DewiarMemRules && DewiarMemRules.ruleOf(text);
+      try { const rl = window.Katya3MemRules && Katya3MemRules.ruleOf(text);
         if (rl && ruleAdd(rl)) { called.add("remember"); plog("info", "💬 правило человека — записала сама"); } } catch (e) { }
       const mf = rememberAsked(text, called);
       if (mf) {
@@ -476,7 +476,7 @@ async function ask(text, opts = {}) {
       // money_add не было): сумма названа в её же словах — записывает программа; не названа — честно, что не записалось
       if (moneyDo && !called.has("money_add") && !called.has("money_fix") && turnAbort === ctl) {
         const claimTxt = (heldClaims.join(" ") || (lgSaysDone(sink.text()) ? sink.text() : "")).toLowerCase().replace(/ё/g, "е");
-        const M = window.DewiarMoney, amt = claimTxt && M ? M.amountOf(claimTxt) : 0;
+        const M = window.Katya3Money, amt = claimTxt && M ? M.amountOf(claimTxt) : 0;
         if (amt > 0 && amt < 5e7 && moneyGrounded(amt, text, msgs, turnDocs())) {
           // что — из пометки в кавычках («с пометкой «Евроопт»»), иначе — слова её фразы без «записала / трату / руб»
           const q = /[«"]([^»"]{2,40})[»"]/g, marks = []; for (let mm; (mm = q.exec(claimTxt));) marks.push(mm[1]);
@@ -543,20 +543,20 @@ async function ask(text, opts = {}) {
       turnMedia && turnMedia.length ? { img: turnMedia.map(x => ({ src: x.src, full: x.own ? x.src : x.full, page: x.page, title: x.title, author: x.author, license: x.license })) } : {})); saveH(); convAfter();
     if (!opts.hidden) { dayTurn(text, (sink.text() || final).trim() || quiet); try { dayLogAdd(text, (sink.text() || final).trim() || quiet); } catch (x) { } }
     if (turnAbort === ctl) frameAnswer(sink.text() || final);
-    if (turnAbort === ctl && !opts.hidden) { holoQ = text; holoAfter(text, (sink.text() || final).trim()); }   // «Лира показывает»
+    if (turnAbort === ctl && !opts.hidden) { holoQ = text; holoAfter(text, (sink.text() || final).trim()); }   // «Катя показывает»
     netRecovered(); fsMark("answer"); hCount("turns"); hCount("net_ok"); pauseOk(); setTimeout(() => { try { noticeOffer(); } catch (e) { } }, 4000);
     if (isRefused(sink.text() || final)) hCount("refused");
     if (S.llm.cloud) setTimeout(() => cloudBalance(false).catch(() => {}), 1500);
   } catch (e) {
     if (turnAbort !== ctl) return;
-    // своя модель (домашний сервер) не отвечает, а вход аккаунтом dewiar.pro есть — думают модели Dewiar, без настроек
+    // своя модель (домашний сервер) не отвечает, а вход аккаунтом katya3.local есть — думают модели YaPro Katya_3 Осмысление, без настроек
     if (!e.human && !S.llm.cloud && loggedIn() && !opts.fallback && !sink.text().trim()) {
       let moved = false;
       try {
         const was = S.llm.name || S.llm.model || "ваша модель";
         await cloudConnect(S.account.token, (S.accCloud && S.accCloud.base) || siteUrl((S.account.services || {}).cloud || "dwrapp/cloud.php"), { account: true });
         moved = true;
-        toast(`«${was}» не отвечает — думают модели Dewiar по аккаунту`, 4500);
+        toast(`«${was}» не отвечает — думают модели YaPro Katya_3 Осмысление по аккаунту`, 4500);
       } catch (x) { console.log("облако по аккаунту: " + x.message); }
       if (moved) { busy = false; turnAbort = null; return ask(text, Object.assign({}, opts, { fallback: true })); }
     }
@@ -568,7 +568,7 @@ async function ask(text, opts = {}) {
       showBot(gfix(String(e.say).split(". ")[0].replace(/\.?$/, ".")), "err"); showCard(payCardHtml(null, true)); payCardWire(); say(e.say);
       cloudBalance(true).catch(() => {});
     }
-    else if (e.human) { plog("warn", "облако: " + e.message); showBot(e.message, "err"); say(e.message); }       // облако Dewiar объясняет само: «много людей…»
+    else if (e.human) { plog("warn", "облако: " + e.message); showBot(e.message, "err"); say(e.message); }       // облако YaPro Katya_3 Осмысление объясняет само: «много людей…»
     else if (!D.mock && SELF_HOST_RX.test(llmBase() + "/")) { const m = "Не получилось связаться с мозгом: " + SELF_HOST_TEXT; console.warn(m); showBot(m, "err"); say("Не получилось связаться с мозгом: адрес модели указывает на сам телефон. Как поправить — на экране."); }
     else if (e.net && !ranTools && !opts.hidden && !sink.text().trim() && Date.now() - (opts.netFirst || Date.now()) < NET_RETRY_MS) {
       // №289 (идея, 17.11) и «Голос»: 112 вопросов за неделю на телефоне — «нет связи». Вопрос не теряется: связь вернулась —
@@ -587,7 +587,7 @@ async function ask(text, opts = {}) {
     afterSpeak = () => listen();
   if (sayLeft === 0 && state !== "listening") finishTurn();
 }
-/* «Патрика», «Патрику», «Лиру» → персонаж (имя или прозвище с падежным окончанием). exact — только имя как есть. */
+/* «Катерины», «Катерине», «Катю» → персонаж (имя или прозвище с падежным окончанием). exact — только имя как есть. */
 function findPersona(word, exact) {
   const want = String(word || "").toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z\s-]/g, "").trim();
   if (!want) return null;
@@ -600,13 +600,13 @@ function findPersona(word, exact) {
   const short = (n) => n.length === 3 && /[аяео]$/.test(n) && new RegExp("^" + n.slice(0, 2) + "(?:а|у|ы|е|и|ой|ою|ей|я|ю)$").test(w0);
   return PERSONAS.find(x => names(x).some(n => short(n) || (w0.startsWith(stem(n)) && w0.length - n.length <= 2))) || null;
 }
-/* Слово передали явно («позови Патрика», call_persona): последний ответ помечаем handoff — новому персонажу разговор
+/* Слово передали явно («позови Катерины», call_persona): последний ответ помечаем handoff — новому персонажу разговор
    придёт справкой (chatHistory). Просто выбрали другого персонажа — пометки нет: у каждого свой разговор (как на
    компьютере с 0.39.6; письмо пользователя 23.10: «при переключении они продолжали чужую тему»). */
 function markHandoff(to) {
   for (let i = history.length - 1; i >= 0; i--) if (history[i] && history[i].role === "assistant") { history[i].handoff = to; saveH(); return; }
 }
-function switchPersona(id, question) {             // «позови Патрика» — без модели: переключаемся, и новый персонаж отвечает сам
+function switchPersona(id, question) {             // «позови Катерины» — без модели: переключаемся, и новый персонаж отвечает сам
   markHandoff(id);
   S.persona = id; saveS(); applyPersona();
   ask(question || "(Тебя позвали в разговор. Откликнись одной-двумя фразами от себя и спроси, чем помочь.)", { hidden: !question });

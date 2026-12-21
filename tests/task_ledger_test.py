@@ -9,7 +9,7 @@ import json
 import os
 import threading
 
-os.environ.update(DEWIAR_TASK_STUCK_STEPS="6", DEWIAR_TASK_BROWSER="0", DEWIAR_TASK_POLL_LOCAL="8")   # заглушка модели — на 127.0.0.1
+os.environ.update(KATYA3_TASK_STUCK_STEPS="6", KATYA3_TASK_BROWSER="0", KATYA3_TASK_POLL_LOCAL="8")   # заглушка модели — на 127.0.0.1
 from task_mock import Host, Mock, done, ok, wait_for  # noqa: E402
 import tasks as TK  # noqa: E402
 import tasks_base as TKB  # noqa: E402 — подменяемые имена задач живут здесь (чистое ядро 1.0.10)

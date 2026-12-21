@@ -1,10 +1,10 @@
-"""№1213 (30.11, «Домашний кинотеатр»): «Лира каждый раз просит разрешение на использование плагина… Как это можно
+"""№1213 (30.11, «Домашний кинотеатр»): «Катя каждый раз просит разрешение на использование плагина… Как это можно
 включить один раз». Действие плагина спрашивало «Выполнить?» каждый раз, и сказать «всегда» было нельзя. Теперь у вопроса
 о действии плагина — «всегда» (голосом и кнопкой): это действие этого плагина дальше без вопроса (настройка tools.confirm,
 та же, что в студии); опасное (защита сама просит подтверждения) — по-прежнему каждый раз."""
 import os, queue, sys, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402

@@ -2,14 +2,14 @@
 „Скачать“, и на маленьких превью не хватает „Скачать“… „до“ и „после“ — как у крутых сервисов: половина старая, половина
 новая, разделитель двигаешь»):
 — наведение на сцену — «Скачать» и «+» (чистый лист); «+» в «Нарисовать» — новая картинка, в «Переделать фото» — убрать фото;
-— «Скачать» — файл целиком (photo_file: обложка ровно своего размера), окно «Сохранить как…» (мост dewiar.download);
+— «Скачать» — файл целиком (photo_file: обложка ровно своего размера), окно «Сохранить как…» (мост katya3.download);
   у миниатюр — тоже; мост пропускает только картинки;
 — после правки — «до / после» с чертой посередине: тянут мышью, стрелками — с клавиатуры; «До / после» прячет и показывает."""
 import base64, io, json, os, re, sys, tempfile
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -25,7 +25,7 @@ def pic(w, h, c):
 
 A, B = pic(160, 90, (40, 90, 160)), pic(160, 90, (30, 160, 90))
 mock = """window.CALLS = []; window.DL = []; const A = %s, B = %s; let k = 0;
-window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
+window.katya3 = { run: async (tool, a) => { CALLS.push([tool, a]);
   if (tool === "photo_status") return { ok: true, data: { gen: true, edit: true, left: 9 } };
   if (tool === "photo_history") return { ok: true, data: { items: [{ path: "Рисунки/Фото/Горы.png", name: "Горы", thumb: A, w: 1536, h: 864, prompt: "mountains" }] } };
   if (tool === "photo_get") return { ok: true, data: { path: a.path, name: "Горы", src: A, thumb: A, w: 1536, h: 864 } };
@@ -34,7 +34,7 @@ window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
   return { ok: false, error: "нет" }; }, download: async (d, n) => { DL.push([d.slice(0, 22), n]); return "/home/me/" + n; },
   open: async () => true, ask: async () => true, plugin: { id: "photo" } };""" % (json.dumps(A), json.dumps(B))
 ui = (ROOT / "data/plugins/photo/ui.html").read_text(encoding="utf-8")
-shots = os.environ.get("DEWIAR_SHOTS")
+shots = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1200, "height": 900})
     pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -81,10 +81,10 @@ with sync_playwright() as p:
 # мост студии: только картинки и окно «Сохранить как…»
 pj = (ROOT / "ui/studio/plugpage.js").read_text(encoding="utf-8")
 ok('download:(data,name)=>q("download",{data,name})' in pj and 'd.op === "download"' in pj and "image\\/(?:png|jpeg|webp|gif)" in pj
-   and "save_file_b64" in pj.split('d.op === "download"')[1][:1200], "мост: dewiar.download — только картинки, «Сохранить как…»")
+   and "save_file_b64" in pj.split('d.op === "download"')[1][:1200], "мост: katya3.download — только картинки, «Сохранить как…»")
 # сервер плагина: файл целиком и только из «Рисунки/Фото»
 sys.path.insert(0, str(ROOT / "data/plugins/photo"))
-ws = Path(tempfile.mkdtemp()); os.environ["DEWIAR_WORKSPACE"] = str(ws)
+ws = Path(tempfile.mkdtemp()); os.environ["KATYA3_WORKSPACE"] = str(ws)
 import server as SV  # noqa: E402
 d = SV.folder(); d.mkdir(parents=True, exist_ok=True)
 Image.new("RGB", (2560, 1440), (10, 20, 30)).save(d / "Шапка.png")

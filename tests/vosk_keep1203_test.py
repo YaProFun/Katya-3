@@ -1,11 +1,11 @@
 """№1298 (03.12): «когда вы почините vosk tts… работает 1–2 диалога и сам отваливается и переходит на пипер… переустановка
-Windows не помогла». Vosk на этом компьютере синтезировал фразу из 55 знаков 5,3 с — и через три такие фразы Лира сама
+Windows не помогла». Vosk на этом компьютере синтезировал фразу из 55 знаков 5,3 с — и через три такие фразы Катя сама
 ставила Piper; человек выбирал Vosk снова — и всё повторялось. Теперь: выбрал Vosk руками — он и остаётся."""
 import os
 import sys
 import types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -21,7 +21,7 @@ import engine_remote as ER  # noqa: E402
 
 class FakeS:
     def __init__(self, tts):
-        self.d = {"tts": dict(tts), "persona": "lira"}
+        self.d = {"tts": dict(tts), "persona": "katya"}
 
     def get(self, *k):
         v = self.d

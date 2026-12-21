@@ -20,7 +20,7 @@ class MicMixin:
                 log.debug("проверка вывода звука", exc_info=True)
         a = self.s.get("audio")
         if self.wav_input:
-            use_aec = os.environ.get("DEWIAR_ASSUME_AEC") == "1"      # тесты: в файле нет эха
+            use_aec = os.environ.get("KATYA3_ASSUME_AEC") == "1"      # тесты: в файле нет эха
         else:
             # №370 (28.10, Linux Mint, веб-камера C920): эхоподавление отдавало одни нули и после переоткрытия — тогда до
             # перезапуска программы слушаем микрофон напрямую (_aec_bypass ставит _mic_zero_step)
@@ -115,9 +115,9 @@ class MicMixin:
                     elif isinstance(e, ImportError) and "sounddevice" in str(e):
                         # пакет 24.10: «No module named 'sounddevice'» на 2 компьютерах. На Linux это значит: нет ни libpulse,
                         # ни parec/pacat (звук без PulseAudio/PipeWire-Pulse); на Windows — файлы звука убрал антивирус
-                        why = ("установите звуковую прослойку: sudo apt install pipewire-pulse (или pulseaudio-utils) и перезапустите Dewiar"
+                        why = ("установите звуковую прослойку: sudo apt install pipewire-pulse (или pulseaudio-utils) и перезапустите YaPro Katya_3 Осмысление"
                                if os.name != "nt" else
-                               "часть файлов Dewiar убрал антивирус — запустите установщик Dewiar ещё раз (он вернёт их)")
+                               "часть файлов YaPro Katya_3 Осмысление убрал антивирус — запустите установщик YaPro Katya_3 Осмысление ещё раз (он вернёт их)")
                         log.warning("Нет доступа к звуку: %s — %s", e, why)
                         self.note("Не слышу микрофон и не могу говорить: " + why + ". Писать мне можно и сейчас.")
                     elif disk_full(e):
@@ -159,7 +159,7 @@ class MicMixin:
                     if os.name == "nt" and "9999" in last_err:
                         # №1497 (16.12): «MME error 11» — микрофон есть, но открыть не дают: у человека это был Касперский
                         # (бывает и у занятого другой программой устройства)
-                        self.note("Микрофон есть, но Windows не даёт его открыть: его блокирует антивирус (добавьте Dewiar — "
+                        self.note("Микрофон есть, но Windows не даёт его открыть: его блокирует антивирус (добавьте YaPro Katya_3 Осмысление — "
                                   "pythonw.exe — в доверенные программы) или он занят другой программой. Пока можно писать в виджете.")
                     else:
                         self.note("Микрофон не найден — подключите его или выберите в студии («Звук и поведение» → «Микрофон»)"
@@ -281,8 +281,8 @@ class MicMixin:
                     "Микрофон» и включите «Доступ к микрофону» и «Разрешить классическим приложениям доступ к микрофону». "
                     "Или выберите другой микрофон в студии → «Звук и поведение» → «Микрофон».")
         elif exact and sys.platform == "darwin":
-            text = ("Микрофон молчит: Mac не даёт Dewiar его слушать. Откройте «Системные настройки → Конфиденциальность и "
-                    "безопасность → Микрофон» и включите Dewiar, затем перезапустите Dewiar (значок в строке меню → «Выйти», "
+            text = ("Микрофон молчит: Mac не даёт YaPro Katya_3 Осмысление его слушать. Откройте «Системные настройки → Конфиденциальность и "
+                    "безопасность → Микрофон» и включите YaPro Katya_3 Осмысление, затем перезапустите YaPro Katya_3 Осмысление (значок в строке меню → «Выйти», "
                     "и откройте снова).")
         elif exact:
             text = "Микрофон молчит — проверьте, что он включён и не выключен звук записи, или выберите другой в студии → «Звук и поведение» → «Микрофон»."
@@ -329,7 +329,7 @@ class MicMixin:
         # №876: настоящего микрофона нет — может, он и не нужен. №1043 (24.11, Linux Mint): «у меня нет микрофона», а в списке
         # аналоговый вход звуковой карты (гнездо пустое) — ровные нули; там тоже предлагаем «Текстовый режим»
         if not real or exact:
-            text += (" Микрофона нет и не будет? Включите «Текстовый режим» (студия → «Чат», внизу): Лира не будет его слушать "
+            text += (" Микрофона нет и не будет? Включите «Текстовый режим» (студия → «Чат», внизу): Катя не будет его слушать "
                      "и не станет загружать распознавание — запуск быстрее.")
         self._mic_hint_at = time.monotonic()
         log.warning("🎤 %s от микрофона %s — %s (микрофоны: %s)", "15 с" if exact else "Минута", "полная тишина (нули)" if exact else "почти тишина (пик ≤ 3)",
@@ -345,7 +345,7 @@ class MicMixin:
                 os.startfile("ms-settings:privacy-microphone")  # noqa: S606 — сразу открыть нужную страницу настроек
             except OSError:
                 pass
-        if exact and sys.platform == "darwin" and not fake and not os.environ.get("DEWIAR_FAKE_MIC"):
+        if exact and sys.platform == "darwin" and not fake and not os.environ.get("KATYA3_FAKE_MIC"):
             try:                                          # сразу нужная страница настроек Mac
                 subprocess.Popen(["open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -4,9 +4,9 @@
 а почему sync.json не прочитался — в журнале. Настоящий core/sync.py (Sync._load/_save)."""
 import json, logging, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"))
 (tmp / "cfg").mkdir(); (tmp / "st").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
@@ -20,7 +20,7 @@ def ok(c, m):
 
 import sync as SY  # noqa: E402
 logs = []
-logging.getLogger("dewiar.sync").addHandler(type("H", (logging.Handler,), {"emit": lambda self, r: logs.append(r.getMessage())})())
+logging.getLogger("katya3.sync").addHandler(type("H", (logging.Handler,), {"emit": lambda self, r: logs.append(r.getMessage())})())
 
 
 def fresh():

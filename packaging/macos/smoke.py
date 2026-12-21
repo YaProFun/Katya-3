@@ -1,11 +1,11 @@
-"""Проверка собранного Dewiar.app (tools/build_mac.sh, задание mac в GitHub Actions): библиотеки грузятся, ядро
+"""Проверка собранного YaPro Katya_3 Осмысление.app (tools/build_mac.sh, задание mac в GitHub Actions): библиотеки грузятся, ядро
 запускается и отвечает по WebSocket, окна Cocoa открываются. Падает (код 1), если ядро не поднялось.
 
-    Dewiar.app/Contents/Resources/python/bin/python3 smoke.py Dewiar.app [--ui]
+    YaPro Katya_3 Осмысление.app/Contents/Resources/python/bin/python3 smoke.py YaPro Katya_3 Осмысление.app [--ui]
 
 Ядро — с выдуманным микрофоном (--wav, тишина) и без звука (--null-audio), во временных папках настроек и данных,
 на свободном порту. Журнал ядра печатается в конце — по нему видно, что на Mac пошло не так, даже если ядро живо.
---ui — ещё и сам интерфейс (пускач приложения, DEWIAR_UI_SMOKE=1): виджет должен загрузиться за 90 с."""
+--ui — ещё и сам интерфейс (пускач приложения, KATYA3_UI_SMOKE=1): виджет должен загрузиться за 90 с."""
 import json
 import os
 import socket
@@ -46,7 +46,7 @@ def main():
         fail("библиотеки не грузятся:\n" + r.stdout + r.stderr)
     print(f"библиотеки: {len(MODS)} грузятся ({time.monotonic() - t0:.0f} с)")
 
-    tmp = Path(tempfile.mkdtemp(prefix="dewiar-smoke-"))
+    tmp = Path(tempfile.mkdtemp(prefix="katya3-smoke-"))
     wav = tmp / "silence.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1)
@@ -54,8 +54,8 @@ def main():
         w.setframerate(16000)
         w.writeframes(b"\0\0" * 16000 * 5)
     port = free_port()
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "config"), DEWIAR_STATE_DIR=str(tmp / "state"),
-               DEWIAR_PORT=str(port), PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "config"), KATYA3_STATE_DIR=str(tmp / "state"),
+               KATYA3_PORT=str(port), PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
     env.pop("PYTHONPATH", None)
     log = tmp / "core.log"
     err_f = open(tmp / "core-stderr.txt", "wb")
@@ -122,14 +122,14 @@ def ui_check(tmp):
     """Настоящий запуск приложения (пускач → интерфейс → своё ядро): виджет загрузился — интерфейс пишет метку."""
     port = free_port()
     mark = tmp / "ui-ok.json"
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "ui-config"), DEWIAR_STATE_DIR=str(tmp / "ui-state"),
-               DEWIAR_PORT=str(port), DEWIAR_UI_SMOKE=str(mark), DEWIAR_FAKE_MIC="1")
-    (tmp / "ui-config").mkdir(parents=True, exist_ok=True)     # проверка не подаёт заявок на dewiar.pro (автоподключение)
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "ui-config"), KATYA3_STATE_DIR=str(tmp / "ui-state"),
+               KATYA3_PORT=str(port), KATYA3_UI_SMOKE=str(mark), KATYA3_FAKE_MIC="1")
+    (tmp / "ui-config").mkdir(parents=True, exist_ok=True)     # проверка не подаёт заявок на katya3.local (автоподключение)
     (tmp / "ui-config" / "settings.json").write_text(json.dumps({"cloud": {"auto_join": False}, "ui": {"welcome": "done"}}),
                                                        encoding="utf-8")
     out_f = tmp / "ui-out.txt"
     with open(out_f, "wb") as fo:                       # в файл, а не в трубу: зависший потомок не повесит проверку
-        p = subprocess.Popen([str(APP / "Contents" / "MacOS" / "Dewiar")], env=env, stdout=fo, stderr=subprocess.STDOUT,
+        p = subprocess.Popen([str(APP / "Contents" / "MacOS" / "YaPro Katya_3 Осмысление")], env=env, stdout=fo, stderr=subprocess.STDOUT,
                              start_new_session=True)
     t = time.monotonic()
     while time.monotonic() - t < 120 and not mark.exists() and p.poll() is None:

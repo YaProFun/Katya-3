@@ -9,7 +9,7 @@
   или когда вход не подошёл."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -40,17 +40,17 @@ with sync_playwright() as p:
     pg.add_init_script(FAKE); pg.add_init_script(CORE)
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&skin=neusky"); pg.wait_for_timeout(1000)
     # №184
-    pg.evaluate("() => { ed = { id: 'lira', name: 'Лира' }; $('#drawer').classList.add('open'); }")
+    pg.evaluate("() => { ed = { id: 'katya', name: 'Катя' }; $('#drawer').classList.add('open'); }")
     ok(pg.is_visible("#e-x"), "у панели персонажа — крестик наверху")
     pg.evaluate("$('#drawer').scrollTop = 900"); pg.wait_for_timeout(100)
     bx = pg.locator("#e-x").bounding_box()
     ok(bx and bx["y"] < 120, f"крестик виден и при прокрутке панели вниз: {bx}")
     pg.click("#e-x"); pg.wait_for_timeout(300)
     ok(not pg.evaluate("$('#drawer').classList.contains('open')"), "крестик — закрыл")
-    pg.evaluate("() => { ed = { id: 'lira', name: 'Лира' }; $('#drawer').classList.add('open'); }")
+    pg.evaluate("() => { ed = { id: 'katya', name: 'Катя' }; $('#drawer').classList.add('open'); }")
     pg.click('nav button[data-p="about"]'); pg.wait_for_timeout(300)
     ok(not pg.evaluate("$('#drawer').classList.contains('open')"), "переход в другой раздел — панель закрылась (не висит поверх)")
-    pg.evaluate("() => { ed = { id: 'lira', name: 'Лира' }; $('#drawer').classList.add('open'); }")
+    pg.evaluate("() => { ed = { id: 'katya', name: 'Катя' }; $('#drawer').classList.add('open'); }")
     pg.mouse.click(400, 300); pg.wait_for_timeout(300)
     ok(not pg.evaluate("$('#drawer').classList.contains('open')"), "щелчок мимо панели — закрылась")
     # №179
@@ -77,7 +77,7 @@ with sync_playwright() as p:
         c = [x[0] for x in pg.evaluate("calls") if x[0] in ("pair_claim", "cloud_connect", "account_login")]
         ok(c == ["account_login"], f"№636: логин из 6 цифр с паролем — вход, а не код: {c}")
     else:
-        ok(False, "форма входа в «Dewiar.pro» не найдена")
+        ok(False, "форма входа в «YaPro Katya_3 Осмысление.pro» не найдена")
     ok("Есть код из 6 цифр" in (ROOT / "ui/settings.html").read_text(encoding="utf-8"), "поле для кода подписано понятно")
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()

@@ -58,7 +58,7 @@ def _win_system():
 
 def protected():
     """-> (точные пути, которые трогать нельзя; корни, внутри которых нельзя ничего).
-    /home, /tmp, /media, /mnt, /opt, /run защищены только сами — внутри них работать можно (кроме /opt/dewiar).
+    /home, /tmp, /media, /mnt, /opt, /run защищены только сами — внутри них работать можно (кроме /opt/katya3).
     Считается при каждом вызове: WORKSPACE и папки ассистента могут меняться."""
     home = _home()
     exact = {home} | {_norm(home / f) for f in HOME_FOLDERS}
@@ -71,7 +71,7 @@ def protected():
     else:
         exact |= {Path("/")} | {Path(p) for p in SYSTEM_UNIX}
         inside |= {Path(p) for p in SYSTEM_UNIX if p not in ("/home", "/tmp", "/media", "/mnt", "/opt", "/run")}
-        inside.add(Path("/opt/dewiar"))
+        inside.add(Path("/opt/katya3"))
     for w in WORKSPACE:
         w = _norm(w)
         exact.add(w)
@@ -239,7 +239,7 @@ def _glob_base(p):
 RO_SECRET = re.compile(r"\.ssh|\.gnupg|\.password-store|keyring|keychain|passw|парол|secret|token|credential|\.env\b|config\.php|"
                        r"provision\.json|\.jks|\.pem|\.key\b|id_rsa|id_ed25519|id_ecdsa|wallet|cookies|login data|logins\.json|key[34]\.db|"
                        r"\.netrc|\.pgpass|\.docker|\.kube|\.aws|\.azure|\.gcloud|gh[\\/]+hosts|\.config|appdata|\.local[\\/]+share|"
-                       r"library[\\/]+(?:keychains|application support|cookies)|dewiar|\$env|env:|\bprintenv\b|\benv\b|\bset\b|environ|"
+                       r"library[\\/]+(?:keychains|application support|cookies)|katya3|\$env|env:|\bprintenv\b|\benv\b|\bset\b|environ|"
                        r"\.(?:ppk|p12|pfx|kdbx|keystore|ovpn|gpg|asc)\b|_netrc", re.I)
 RO_PATH_BAD = re.compile(r"::|^[\\/]{2}|~\d|^[a-z]{2,}:|^/(?:proc|sys|dev|run)(?:/|$)|(?:^|[\\/])\.\.(?:[\\/]|$)|[\\/]\.(?:[\\/]|$)|[`$]", re.I)
 # PowerShell: команда -> её разрешённые параметры (полные имена; человек может писать начало — как в самом PowerShell)
@@ -578,9 +578,9 @@ def _trash_win(p):
     команды, чтобы кавычки и $ в имени файла не стали кодом."""
     kind = "DeleteDirectory" if p.is_dir() else "DeleteFile"
     ps = ("Add-Type -AssemblyName Microsoft.VisualBasic; [Microsoft.VisualBasic.FileIO.FileSystem]::" + kind +
-          "($env:DEWIAR_TRASH, 'OnlyErrorDialogs', 'SendToRecycleBin')")
+          "($env:KATYA3_TRASH, 'OnlyErrorDialogs', 'SendToRecycleBin')")
     r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True,
-                       timeout=300, env=dict(os.environ, DEWIAR_TRASH=str(p)), creationflags=0x08000000)
+                       timeout=300, env=dict(os.environ, KATYA3_TRASH=str(p)), creationflags=0x08000000)
     if r.returncode != 0 or p.exists():
         raise OSError((r.stderr or "не удалось").strip()[-300:])
 
@@ -601,12 +601,12 @@ def trash(plan):
 
 # ---------- скрипты Python задач: защита внутри процесса ----------
 # sitecustomize.py, который Python сам загружает при старте скрипта (папка — в PYTHONPATH). Подменяет os.remove,
-# os.unlink, os.rmdir, shutil.rmtree и Path.unlink/rmdir: удалять можно только внутри DEWIAR_ALLOW_DEL (папки задачи
+# os.unlink, os.rmdir, shutil.rmtree и Path.unlink/rmdir: удалять можно только внутри KATYA3_ALLOW_DEL (папки задачи
 # и временная папка, их задаёт workspace.py). Перезапись файлов, os.replace и внешние команды это не ловит.
 
 SITE_GUARD = r'''
 import os, shutil, pathlib
-_ALLOW = [os.path.realpath(p) for p in os.environ.get("DEWIAR_ALLOW_DEL", "").split(os.pathsep) if p]
+_ALLOW = [os.path.realpath(p) for p in os.environ.get("KATYA3_ALLOW_DEL", "").split(os.pathsep) if p]
 def _ok(p):
     try:
         r = os.path.realpath(os.fspath(p))
@@ -616,7 +616,7 @@ def _ok(p):
 def _wrap(f, name):
     def g(p, *a, **k):
         if k.get("dir_fd") is None and not _ok(p):     # dir_fd — изнутри rmtree, корень уже проверен
-            raise PermissionError(f"Dewiar: удалять можно только в папке задачи и во временной папке, а не «{p}». "
+            raise PermissionError(f"YaPro Katya_3 Осмысление: удалять можно только в папке задачи и во временной папке, а не «{p}». "
                                   "Если нужно удалить что-то другое — попроси пользователя.")
         return f(p, *a, **k)
     g.__name__ = name

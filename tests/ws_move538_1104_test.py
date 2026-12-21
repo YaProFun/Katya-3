@@ -1,16 +1,16 @@
 """№538 (04.11, ПК 0.82.0): «Хорошо бы ассистент ставился туда, куда ставишь, без C:\\Документы: поставил на диск F — и вся
 база туда же… и чтобы обновление не влияло на память». Обновление память и так не трогает (она — не в папке программы).
-А папку ассистента («Документы\\Dewiar»: заметки, память, дневник, знания) раньше можно было только «переключить» на другую —
+А папку ассистента («Документы\\YaPro Katya_3 Осмысление»: заметки, память, дневник, знания) раньше можно было только «переключить» на другую —
 пустую, без переноса. Теперь студия → «Папка» → «Перенести…»: выбрать папку — ядро всё копирует, сверяет число файлов и размер,
-и только тогда переключается; старая остаётся на месте. Выбрали корень диска — внутри него «Dewiar»; там уже папка Dewiar —
+и только тогда переключается; старая остаётся на месте. Выбрали корень диска — внутри него «YaPro Katya_3 Осмысление»; там уже папка YaPro Katya_3 Осмысление —
 просто переключиться; мало места, папка внутри старой, чужое непустое — понятный отказ, ничего не меняется."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, shutil, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.pop("DEWIAR_WORKSPACE", None)
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.pop("KATYA3_WORKSPACE", None)
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -23,7 +23,7 @@ def ok(c, m):
 
 import workspace as W  # noqa: E402
 
-conf = {"workspace": {"path": str(tmp / "Документы" / "Dewiar")}}
+conf = {"workspace": {"path": str(tmp / "Документы" / "YaPro Katya_3 Осмысление")}}
 st = types.SimpleNamespace(get=lambda a, b=None: conf.get(a, {}).get(b) if b else conf.get(a))
 ws = W.Workspace(st)
 src = ws.ensure()
@@ -34,7 +34,7 @@ n_src = sum(1 for f in src.rglob("*") if f.is_file())
 
 drive = tmp / "F"; drive.mkdir(); (drive / "Игры").mkdir(); (drive / "фото.jpg").write_bytes(b"jpg")
 r = ws.move_to(str(drive))
-ok(r["path"] == str((drive / "Dewiar").resolve()) and not r["switched"], f"выбрали корень диска с файлами — внутри него «Dewiar»: {r['path']}")
+ok(r["path"] == str((drive / "YaPro Katya_3 Осмысление").resolve()) and not r["switched"], f"выбрали корень диска с файлами — внутри него «YaPro Katya_3 Осмысление»: {r['path']}")
 new = Path(r["path"])
 ok(r["files"] == n_src and (new / "Заметки" / "Покупки.md").read_text(encoding="utf-8").startswith("- хлеб")
    and (new / "Знания" / "договор.pdf").stat().st_size == 5004, f"всё скопировано: файлов {r['files']} из {n_src}")
@@ -44,7 +44,7 @@ ok((drive / "фото.jpg").exists() and (drive / "Игры").is_dir(), "чуж�
 
 conf["workspace"]["path"] = str(new)
 r2 = W.Workspace(st).move_to(str(src))
-ok(r2["switched"] and r2["files"] == 0 and r2["path"] == str(src.resolve()), "там уже папка Dewiar — просто переключиться, ничего не копируя")
+ok(r2["switched"] and r2["files"] == 0 and r2["path"] == str(src.resolve()), "там уже папка YaPro Katya_3 Осмысление — просто переключиться, ничего не копируя")
 
 conf["workspace"]["path"] = str(src)
 for bad, why in [(str(src / "Заметки" / "тут"), "внутри"), ("", "укажите"), ("relative/path", "полный путь"), (str(src), "уже здесь")]:
@@ -53,13 +53,13 @@ for bad, why in [(str(src / "Заметки" / "тут"), "внутри"), ("", 
     except W.WorkspaceError as e:
         got = str(e)
     ok(why in got, f"«{bad or 'пусто'}» — отказ: {got}")
-busy = tmp / "Чужое"; busy.mkdir(); (busy / "Dewiar").mkdir(); (busy / "Dewiar" / "чужой.txt").write_text("x")
+busy = tmp / "Чужое"; busy.mkdir(); (busy / "YaPro Katya_3 Осмысление").mkdir(); (busy / "YaPro Katya_3 Осмысление" / "чужой.txt").write_text("x")
 (busy / "x.txt").write_text("x")
 try:
     W.Workspace(st).move_to(str(busy)); got = "перенеслось"
 except W.WorkspaceError as e:
     got = str(e)
-ok("уже что-то есть" in got, f"непустая чужая папка (и «Dewiar» в ней чужая) — отказ: {got}")
+ok("уже что-то есть" in got, f"непустая чужая папка (и «YaPro Katya_3 Осмысление» в ней чужая) — отказ: {got}")
 real = shutil.disk_usage
 W.shutil.disk_usage = lambda p: types.SimpleNamespace(free=10, total=10, used=0)
 try:
@@ -79,8 +79,8 @@ ok("self.workspace.move_to(" in h and 'cmd = "ws_set_path"' in h and '"ws_move"'
 from playwright.sync_api import sync_playwright  # noqa: E402
 CORE = r"""(() => { window.calls = []; const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} }
-  core.call = async (c, a) => { calls.push([c, a]); if (c === "ws_move") return { path: "F:\\Dewiar", old: "C:\\Users\\u\\Documents\\Dewiar", files: 42, bytes: 1, switched: false };
-    if (c === "ws_tree") return { root: "F:\\Dewiar", items: [] }; return {}; }; }; ready(); })();"""
+  core.call = async (c, a) => { calls.push([c, a]); if (c === "ws_move") return { path: "F:\\YaPro Katya_3 Осмысление", old: "C:\\Users\\u\\Documents\\YaPro Katya_3 Осмысление", files: 42, bytes: 1, switched: false };
+    if (c === "ws_tree") return { root: "F:\\YaPro Katya_3 Осмысление", items: [] }; return {}; }; }; ready(); })();"""
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 1400, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e)))

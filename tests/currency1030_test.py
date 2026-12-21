@@ -5,7 +5,7 @@
 прежние записи в ошибочной валюте — поменять разом (суммы те же)."""
 import json, os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money  # noqa: E402
 fails = []
@@ -20,9 +20,9 @@ def ok(c, m):
 ok([money._country_of_locale(x) for x in ("uk_UA.UTF-8", "ru-BY", "Ukrainian_Ukraine.1251", "ru_RU.UTF-8", "C")] == ["UA", "BY", "UA", "RU", ""],
    "страна из языка и формата системы: uk_UA, ru-BY, Ukrainian_Ukraine")
 for reg, cur in (("UA", "UAH"), ("BY", "BYN"), ("KZ", "KZT"), ("DE", "EUR"), ("", "RUB")):
-    os.environ["DEWIAR_REGION"] = reg
+    os.environ["KATYA3_REGION"] = reg
     ok(money.region_currency("RUB") == cur, f"регион «{reg or 'не узнали'}» → {cur}")
-os.environ.pop("DEWIAR_REGION")
+os.environ.pop("KATYA3_REGION")
 P = lambda t, d="RUB": (money.parse(t, d) or {})
 ok(P("купил хлеб за 30 гривен")["currency"] == "UAH" and P("купил хлеб за 30 гривен")["note"] == "хлеб", "«30 гривен» — гривны, «хлеб» без хвоста")
 ok(P("получил зарплату 20000 гривень")["currency"] == "UAH" and P("заплатил 40 грн за такси")["currency"] == "UAH", "«гривень», «грн» — тоже")
@@ -54,7 +54,7 @@ CORE = """(() => { window.calls = []; const ready = () => { if (!window.core) re
       return null; };
     setTimeout(() => core.emit("hello", {}), 200); };
   ready(); })();""".replace("ITEMS", json.dumps(ITEMS, ensure_ascii=False))
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 1300, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e)))

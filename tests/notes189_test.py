@@ -9,11 +9,11 @@ import tempfile
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
-os.environ.setdefault("DEWIAR_DATA", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
+os.environ.setdefault("KATYA3_DATA", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 
@@ -27,7 +27,7 @@ def ok(c, m):
 import notekind as K  # noqa: E402
 ok(K.kind_of("- [ ] хлеб\n- [x] молоко") == "list" and K.kind_of("https://tproger.ru/news/x") == "link"
    and K.kind_of("sudo docker compose restart app") == "code" and K.kind_of("просто мысль", "a.png") == "photo"
-   and K.kind_of("Идея: заметки в Лире") == "text", "вид заметки: список, ссылка, команды, фото, текст")
+   and K.kind_of("Идея: заметки в Кате") == "text", "вид заметки: список, ссылка, команды, фото, текст")
 ib = K.inbox_of("8,19 за столовую", "8,19 за столовую", {}, "")
 ok(ib and ib["what"] == "money" and ib["amount"] == 8.19 and "8,19" in ib["say"], f"«8,19 за столовую» — трата: {ib}")
 ok((K.inbox_of("В расходы", "В расходы", {}, "") or {}).get("what") == "money_ask", "«В расходы» — трата без суммы")
@@ -38,7 +38,7 @@ ok(K.inbox_of("Обновить на понедельник", "Обновить 
    "дело с датой вне «Идей» — обычная заметка (не прячем настоящие планы)")
 ok(K.inbox_of("8,19 за столовую", "8,19 за столовую", {"inbox_ok": True}, "") is None and K.inbox_of("x", "200 за такси", {"tags": ["еда"]}, "") is None
    and K.inbox_of("x", "200 за такси", {}, "Работа") is None, "«Оставить заметкой», с меткой, в своей папке — не трогаем")
-ok(K.inbox_of("Идея: заметки в Лире", "В Лире есть заметки, но я их не просматриваю.", {}, "") is None, "обычная мысль — не «Разобрать»")
+ok(K.inbox_of("Идея: заметки в Кате", "В Кате есть заметки, но я их не просматриваю.", {}, "") is None, "обычная мысль — не «Разобрать»")
 # ревью 1.1.89: классы, которые раньше уходили в «Разобрать» ложно
 ok(all(K.inbox_of(t, "", {}, "") is None for t in ("2025", "A1", "C++", "12")), "«2025», «A1», «C++» без текста — названия, не пустые заготовки")
 ok(all(K.inbox_of(t, t, {}, "") is None for t in ("3 за ночь", "5 за тобой", "1945 за родину", "10 за два дня")),
@@ -53,12 +53,12 @@ ok(ib and ib["date"] == (_dt.date.fromtimestamp(wk) - _dt.timedelta(days=1)).iso
 import workspace  # noqa: E402
 w = workspace.Workspace(None); w.ensure()
 w.save_note("8,19 за столовую", "8,19 за столовую")
-w.save_note("Идея", "В Лире есть заметки")
+w.save_note("Идея", "В Кате есть заметки")
 w.new_note("Купила платье за 120", "Заметки", "")                        # своя заметка из студии — не Лирина
 ns = {n["title"]: n for n in w.notes(rich=True)}
 ok(ns["8,19 за столовую"]["inbox"] and ns["Идея"]["inbox"] is None and ns["Идея"]["kind"] == "text", "в списке ядра — inbox и kind")
-ok(ns["8,19 за столовую"]["lira"] and not ns["Купила платье за 120"]["lira"],
-   "что записала Лира — отмечено (прячется из общего списка), своя заметка человека — нет (остаётся на месте)")
+ok(ns["8,19 за столовую"]["katya"] and not ns["Купила платье за 120"]["katya"],
+   "что записала Катя — отмечено (прячется из общего списка), своя заметка человека — нет (остаётся на месте)")
 ok("inbox" not in (w.notes(limit=1) or [{}])[0], "без rich (подсказка модели и прочее) — без разбора трат на каждый ответ")
 p = ns["8,19 за столовую"]["path"]
 w.note_meta(p, {"inbox_ok": True})
@@ -112,18 +112,18 @@ def N(path, title, ago, **kw):
                  "pinned": False, "archived": False, "locked": False, "kind": "text", "inbox": None}, **kw)
 
 
-NOTES = [N("Заметки/Идея заметки в Лире.md", "Идея: заметки в Лире", 60, snippet="В Лире есть заметки, но я их не просматриваю"),
+NOTES = [N("Заметки/Идея заметки в Кате.md", "Идея: заметки в Кате", 60, snippet="В Кате есть заметки, но я их не просматриваю"),
          N("Заметки/Покупки.md", "Купить в магазине", 90000, kind="list", snippet="хлеб, молоко"),
          N("Заметки/Работа/Проблемы на сервере.md", "Проблемы на сервере", 200000, folder="Работа", kind="code", pinned=True, snippet="перезапустить"),
          N("Заметки/tproger.md", "Статья на tproger", 400000, kind="link", tags=["чтение"], snippet="tproger.ru"),
          N("Заметки/Блокнот/Главное.md", "Главное", 30, folder="Блокнот", snippet="вкладка блокнота"),
-         N("Заметки/8,19 за столовую.md", "8,19 за столовую", 100, snippet="8,19 за столовую", lira=True,
+         N("Заметки/8,19 за столовую.md", "8,19 за столовую", 100, snippet="8,19 за столовую", katya=True,
            inbox={"what": "money", "text": "8,19 за столовую", "amount": 8.19, "currency": "BYN", "category": "Еда", "say": "Похоже на трату: 8,19 BYN · Еда"}),
-         N("Заметки/000.md", "000", 500, snippet="", lira=True, inbox={"what": "empty", "say": "Пустая заготовка — без текста"}),
+         N("Заметки/000.md", "000", 500, snippet="", katya=True, inbox={"what": "empty", "say": "Пустая заготовка — без текста"}),
          N("Заметки/Платье.md", "Купила платье за 120", 700, snippet="",
            inbox={"what": "money", "text": "Купила платье за 120", "amount": 120, "currency": "BYN", "category": "Одежда", "say": "Похоже на трату: 120 BYN · Одежда"}),
          N("Заметки/Поездка.md", "Поездка", 800000, snippet="маршрут", hid="гродно")]
-FILES = {"Заметки/Идея заметки в Лире.md": "# Идея: заметки в Лире\n\nВ Лире есть заметки, но я их никогда не просматриваю.\n\n### Что проверить\n\n- [x] мусор отдельно\n- [ ] Ctrl+K\n"}
+FILES = {"Заметки/Идея заметки в Кате.md": "# Идея: заметки в Кате\n\nВ Кате есть заметки, но я их никогда не просматриваю.\n\n### Что проверить\n\n- [x] мусор отдельно\n- [ ] Ctrl+K\n"}
 INIT = """([notes, files]) => { window._calls = []; window._notes = notes; window._files = files; window._toasts = [];
   const t0 = window.toast; window.toast = (m, ms) => { _toasts.push(m); return t0 && t0(m, ms); };
   core.call = (c, a) => { _calls.push([c, a]);
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
             ok(side[:2] == ["=Все заметки6", "@pin=Закреплённые1"] and "/Работа=Работа1" in side and "@pad=Блокнот Пульта1" in side
                and any(x.startswith("@inbox=Разобрать") and x.endswith("3") for x in side), f"разделы: все, закреплённые, папки, Блокнот, «Разобрать» со счётчиком: {side}")
             ok(rows[0] == "Проблемы на сервере" and "Главное" not in rows and "8,19 за столовую" not in rows and "Купила платье за 120" in rows and len(rows) == 6,
-               f"«Все заметки» — без вкладок Блокнота и без того, что записала Лира, а своя заметка «Купила платье за 120» — на месте: {rows}")
+               f"«Все заметки» — без вкладок Блокнота и без того, что записала Катя, а своя заметка «Купила платье за 120» — на месте: {rows}")
             ok(pg.evaluate("[...document.querySelectorAll('#nt-list .nt-row .nt-ico')].map(i => i.className.replace('nt-ico ', ''))")[:2] == ["k-code", "k-text"],
                "у строки — значок вида")
             ok(not pg.evaluate("document.querySelector('#nt-vw') || document.querySelector('.nt-tile')"), "плиток больше нет")
@@ -156,9 +156,9 @@ with sync_playwright() as pw:
             ok(len(fs) <= 3, f"шрифт раздела — не больше трёх размеров: {fs}")
             # стрелки — по списку
             pg.click("#nt-list .nt-row"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(400)
-            ok(pg.evaluate("document.querySelector('#nt-list .nt-row.cur b').textContent") == "Идея: заметки в Лире", "стрелка вниз — следующая заметка")
+            ok(pg.evaluate("document.querySelector('#nt-list .nt-row.cur b').textContent") == "Идея: заметки в Кате", "стрелка вниз — следующая заметка")
             pg.click("#nt-view .nt-body"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(400)
-            ok(pg.evaluate("document.querySelector('#nt-list .nt-row.cur b').textContent") == "Идея: заметки в Лире",
+            ok(pg.evaluate("document.querySelector('#nt-list .nt-row.cur b').textContent") == "Идея: заметки в Кате",
                "щёлкнули по листу — стрелка листает заметку, а не открывает следующую (ревью)")
             # Ctrl+K
             pg.keyboard.press("Control+k"); pg.wait_for_timeout(200)
@@ -191,7 +191,7 @@ with sync_playwright() as pw:
             ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "узкое окно — без прокрутки вбок")
             pg.set_viewport_size({"width": 1440, "height": 900}); pg.wait_for_timeout(300)
         if SHOTS:
-            pg.click('#nt-list .nt-row[data-p="Заметки/Идея заметки в Лире.md"]'); pg.wait_for_timeout(500)
+            pg.click('#nt-list .nt-row[data-p="Заметки/Идея заметки в Кате.md"]'); pg.wait_for_timeout(500)
             pg.screenshot(path=str(Path(SHOTS) / f"notes189-{skin or 'brand'}.png"))
         pg.close()
     b_.close()

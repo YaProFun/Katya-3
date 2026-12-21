@@ -20,7 +20,7 @@ class ServicesCommands:
                         self.s.update({"smarthome": {"client_id": tok.lower()}})
                         return dict(self.home.public(), client_saved=True)
                     r = self.home.connect(tok)
-                    self.own_share()                # и на телефоне Лира сможет — ключ уходит зашифрованным
+                    self.own_share()                # и на телефоне Катя сможет — ключ уходит зашифрованным
                 elif cmd == "home_forget":
                     r = self.home.forget()
                     self.own_share()
@@ -157,10 +157,10 @@ class ServicesCommands:
                 if cmd == "mail_test":
                     return self.mail.test(int(a.get("box") or 0))
                 if cmd == "mail_send_test":
-                    return self.mail.box(int(a.get("box") or 0)).send("", "Dewiar: проверка почты",
-                                          "Здравствуйте!\n\nЭто проверочное письмо от голосового ассистента Dewiar. "
+                    return self.mail.box(int(a.get("box") or 0)).send("", "YaPro Katya_3 Осмысление: проверка почты",
+                                          "Здравствуйте!\n\nЭто проверочное письмо от голосового ассистента YaPro Katya_3 Осмысление. "
                                           "Почта подключена: теперь можно сказать «пришли мне это на почту» или "
-                                          "«что нового в почте?».\n\n— Dewiar")
+                                          "«что нового в почте?».\n\n— YaPro Katya_3 Осмысление")
                 if cmd == "mail_forget":
                     r = self.mail.forget(int(a["box"]) if a.get("box") is not None else None)
                     self.emit("tools", tools=self.toolbox.catalog())
@@ -168,12 +168,12 @@ class ServicesCommands:
                 return self.mail.public()
             except MailError as e:
                 raise ValueError(str(e)) from e
-        if cmd == "holo_seen":                  # «Лира показывает» (1.0.96): вопрос «про что-то» — показала образ или нечего показать
+        if cmd == "holo_seen":                  # «Катя показывает» (1.0.96): вопрос «про что-то» — показала образ или нечего показать
             k = str(a.get("kind") or "")
             if k in ("ask", "weather", "news", "story", "show") and hasattr(self, "health_use"):
                 self.health_use("holo_" + k if a.get("shown") else "holo_miss")
             return {"ok": True}
-        if cmd.startswith("course_"):           # курс «Неделя с Лирой» (core/course.py, studio/course.js)
+        if cmd.startswith("course_"):           # курс «Неделя с Катей» (core/course.py, studio/course.js)
             c = self.course
             if cmd == "course_seen":
                 sec = str(a.get("section") or "")
@@ -243,10 +243,10 @@ class ServicesCommands:
             if len(q) < 2:
                 return {"items": []}
             try:
-                return {"items": W.search(q, (getattr(self.toolbox, "hooks", None) or {}).get("dewiar_web"), cc=W.home_cc(self))}
+                return {"items": W.search(q, (getattr(self.toolbox, "hooks", None) or {}).get("katya3_web"), cc=W.home_cc(self))}
             except W.WeatherError as e:
                 raise ValueError(f"поиск города сейчас не работает: {e}") from e
-        if cmd in ("morning_get", "morning_set"):                   # «Утро с Лирой» (morning.py): карточка на главной студии
+        if cmd in ("morning_get", "morning_set"):                   # «Утро с Катей» (morning.py): карточка на главной студии
             import morning
             if cmd == "morning_set":
                 patch = {}
@@ -324,13 +324,13 @@ class ServicesCommands:
                 return ob.public()
             except ObsidianError as e:
                 raise ValueError(str(e)) from e
-        if cmd == "rag_scope":                   # базы сайта Dewiar: свои папки и публичная библиотека
+        if cmd == "rag_scope":                   # базы сайта YaPro Katya_3 Осмысление: свои папки и публичная библиотека
             from account import AccountError
             try:
                 return self.account.scope(force=bool(a.get("force")))
             except AccountError as e:
                 raise ValueError(str(e)) from e
-        if cmd.startswith("server_"):            # «Серверы»: SSH-профили, ключ Dewiar, проверка входа
+        if cmd.startswith("server_"):            # «Серверы»: SSH-профили, ключ YaPro Katya_3 Осмысление, проверка входа
             from servers import ServerError
             sv = self.servers
             try:
@@ -353,9 +353,9 @@ class ServicesCommands:
             if cmd in ("server_add", "server_remove"):
                 self.emit("tools", tools=self.toolbox.catalog())
             return sv.public()
-        if cmd == "max_shared":                  # 15.11 (№748): бот Dewiar в MAX настроен на сайте? (раз в 30 минут)
+        if cmd == "max_shared":                  # 15.11 (№748): бот YaPro Katya_3 Осмысление в MAX настроен на сайте? (раз в 30 минут)
             return self._max_shared_ok()
-        if cmd.startswith("max_"):               # MAX: бот Dewiar (через сайт) или свой бот организации
+        if cmd.startswith("max_"):               # MAX: бот YaPro Katya_3 Осмысление (через сайт) или свой бот организации
             from telegram import TelegramError
             from maxbot import SHARED_URL as MAX_URL
             mx = self.max
@@ -499,7 +499,7 @@ class ServicesCommands:
         if op == "on":
             tok, _, _ = self.credentials()
             if not tok and hs is None:
-                raise ValueError("сначала подключите синхронизацию устройств: «Устройства» → вход или ключ Dewiar")
+                raise ValueError("сначала подключите синхронизацию устройств: «Устройства» → вход или ключ YaPro Katya_3 Осмысление")
             if tok:                                      # свежие параметры из облака: сейф могли включить на другом устройстве
                 try:
                     sy.run_once()
@@ -520,7 +520,7 @@ class ServicesCommands:
         if op == "reset":                              # забыли мастер-пароль: сейф этого компьютера — общим под новым
             tok, _, _ = self.credentials()
             if not tok and hs is None:
-                raise ValueError("сначала подключите синхронизацию устройств: «Устройства» → вход или ключ Dewiar")
+                raise ValueError("сначала подключите синхронизацию устройств: «Устройства» → вход или ключ YaPro Katya_3 Осмысление")
             k, meta = safe_meta_new(pw)                  # новые параметры позже прежних — другие устройства попросят новый пароль
             sk.set(k, meta)
             log.info("🔐 Сейф: начат заново с новым мастер-паролем на этом компьютере")

@@ -23,11 +23,11 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "ust"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "ucfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "ust"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "ucfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -49,14 +49,14 @@ ok(Q.url_unread("Посмотри сайт https://www.python.org/ и корот
 ok(Q.ask_url("глянь, что на example.com") == "example.com" and Q.ask_url("пиши на ivan@mail.ru") == "", "ссылка в вопросе, почта — не ссылка")
 ok(Q.invented_numbers("Еду в Дубай с 3 по 10 ноября. Что взять с собой?", "Днём жарко, около 30-33 градусов.") != "",
    "поездка: градусы без weather — переспрос")
-ok(Q.invented_numbers("[Утро с Лирой] сводка", "В Минске около +4.", known="Погода: данных нет") != ""
-   and Q.invented_numbers("[Утро с Лирой] сводка", "В Минске +4.", known="Погода (уже узнана): Минск: сейчас +4°") == "",
+ok(Q.invented_numbers("[Утро с Катей] сводка", "В Минске около +4.", known="Погода: данных нет") != ""
+   and Q.invented_numbers("[Утро с Катей] сводка", "В Минске +4.", known="Погода (уже узнана): Минск: сейчас +4°") == "",
    "утро: градусы, которых нет в данных, — переспрос; из данных — нет")
 ok(Q.invented_numbers("Сколько градусов в прямом угле?", "90 градусов.") == "" and Q.invented_numbers("Какая погода?", "+4", {"weather"}) == ""
    and Q.invented_numbers("При какой температуре кипит вода?", "При 100 градусах.") == "", "градусы не о погоде и погода из weather — без переспроса")
 ok(Q.writing_missing("Сколько я написал сегодня?", "4 812 слов.") != "" and Q.writing_missing("Сколько я написал сегодня?", "…", {"writing_today"}) == "",
    "«сколько написал» без writing_today — переспрос")
-ok(Q.council_missing("Собери совет: учить Python или английский?", "Передаю слово Лире.", {"call_persona"}) != ""
+ok(Q.council_missing("Собери совет: учить Python или английский?", "Передаю слово Кате.", {"call_persona"}) != ""
    and Q.council_missing("Дай совет, что подарить маме", "Цветы.") == "", "«собери совет» без council — переспрос; «дай совет» — нет")
 ok(Q.feature_deny("А есть у тебя видеоуроки?", "Я голос, роликов со мной нет.") != "" and Q.feature_deny("У тебя есть брат?", "У меня нет брата.") == "",
    "«такого нет» о приложении — переспрос с руководством; о себе — нет")
@@ -76,7 +76,7 @@ ok(Q.money_claim("Запиши потраченную 2.000 руб.", "Запи�
 
 # ---------- рецензия 0.82: проверки не срабатывают на нормальных ответах ----------
 # 1) «нужен совет» — просьба посоветовать, а не совет персонажей
-for q_ in ("Мне нужен совет: что подарить маме?", "Нужен твой совет по ремонту", "Позови Патрика, нужен его совет", "Давай совет, что почитать",
+for q_ in ("Мне нужен совет: что подарить маме?", "Нужен твой совет по ремонту", "Позови Катерины, нужен его совет", "Давай совет, что почитать",
            "Дай совет, что подарить маме"):
     ok(not Q.COUNCIL_ASK.search(q_) and Q.council_missing(q_, "Цветы и открытку.") == "", f"«{q_}» — не совет персонажей")
 for q_ in ("Собери совет: учить Python или английский?", "Созови совет — переезжать ли мне?", "Устрой совет персонажей", "Проведи совет команды",
@@ -118,9 +118,9 @@ ok(not Q.hold_sentence("Какая погода в Минске?", "Какая �
    "погода после weather — фразы идут сразу")
 ok(Q.hold_sentence("Какая погода в Минске?", "Какая погода в Минске?", "В Минске около +4.", set(), NM)
    and not Q.hold_sentence("Какая погода в Минске?", "Какая погода в Минске?", "Сейчас узнаю.", set(), NM), "без weather — придерживаем только фразу с градусами")
-ok(not Q.hold_sentence("[Утро с Лирой] сводка", "[Утро с Лирой] сводка", "Доброе утро! Сегодня среда.", set(), NM, known="Погода: данных нет")
-   and Q.hold_sentence("[Утро с Лирой] сводка", "[Утро с Лирой] сводка", "В Минске около +4.", set(), NM, known="Погода: данных нет")
-   and not Q.hold_sentence("[Утро с Лирой] сводка", "[Утро с Лирой] сводка", "В Минске +4.", set(), NM, known="Погода (уже узнана): Минск: +4°"),
+ok(not Q.hold_sentence("[Утро с Катей] сводка", "[Утро с Катей] сводка", "Доброе утро! Сегодня среда.", set(), NM, known="Погода: данных нет")
+   and Q.hold_sentence("[Утро с Катей] сводка", "[Утро с Катей] сводка", "В Минске около +4.", set(), NM, known="Погода: данных нет")
+   and not Q.hold_sentence("[Утро с Катей] сводка", "[Утро с Катей] сводка", "В Минске +4.", set(), NM, known="Погода (уже узнана): Минск: +4°"),
    "утро: придерживаем только выдуманные градусы, обычные фразы — сразу")
 ok(not Q.hold_sentence("Напиши четверостишие", "Напиши четверостишие", "Осень бродит по садам,", set(), NM)
    and not Q.hold_step("Напиши четверостишие", set(), NM) and not Q.hold_step("А есть у тебя видеоуроки?", set(), NM),
@@ -186,7 +186,7 @@ for q, want in (("Как сделать, чтобы сын мог разгова
                 ("Я руковожу небольшой фирмой. Как давать задания сотрудникам через Телеграм, чтобы они отмечали, что сделали?", "@BotFather"),
                 ("Хочу, чтобы у меня на сайте был консультант, отвечал людям и собирал заявки. Так можно?", "Консультант по ссылке"),
                 ("Хочу вести общий бюджет с женой, чтобы видеть траты друг друга. Как это сделать?", "«Семья»"),
-                ("Я поставил Dewiar на второй компьютер. Где взять код, чтобы связать его с моим телефоном?", "Подключить ещё устройство")):
+                ("Я поставил YaPro Katya_3 Осмысление на второй компьютер. Где взять код, чтобы связать его с моим телефоном?", "Подключить ещё устройство")):
     g = guide.attach(q, "pc")
     ok(want in g, f"руководство к вопросу «{q[:45]}…» — «{want}»")
 for q in ("Как дела?", "Как сварить борщ?", "У тебя есть брат?", "Есть у тебя любимая книга?", "Посоветуй, что посмотреть"):
@@ -280,7 +280,7 @@ class H(BaseHTTPRequestHandler):
         elif "Собери совет" in ask:
             later_tools = [str(m.get("content")) for m in later if m["role"] == "tool"]
             if not later_tools:
-                call("call_persona", {"name": "Лира"})
+                call("call_persona", {"name": "Катя"})
             elif len(later_tools) == 1:
                 call("council", {"question": "учить Python или английский"})
             else:
@@ -292,7 +292,7 @@ class H(BaseHTTPRequestHandler):
                 call("writing_today", {}) if not tres else say("По вашим текстам за сегодня: " + tres[-1][:60])
         elif "четверостиш" in ask:
             say(GOOD if n else BAD)
-        elif "[Утро с Лирой]" in ask:
+        elif "[Утро с Катей]" in ask:
             say("Доброе утро! Сегодня можно не спешить." if n else "Доброе утро! В Минске около +4, пасмурно.")
         elif "по плану" in ask:
             say("Через полчаса — полить цветы." if n else f"В {LATE} подготовить презентацию, и ещё полить цветы.")
@@ -317,12 +317,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False}, "tools": {"search_url": f"http://127.0.0.1:{UP}"}, "welcome": {"on": False},
     "llm": {"active": "m", "tools_probe_v": 5, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m", "context": 131072}}}}, ensure_ascii=False), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_DRY_TOOLS=str(tmp / "launched.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_DRY_TOOLS=str(tmp / "launched.jsonl"))
 R, EV = {}, []
 ASKS = [("wiki", "Открой, пожалуйста, сайт википедии."),
         ("url", f"Посмотри сайт http://127.0.0.1:{UP}/page и коротко напиши, что там есть"),
@@ -428,12 +428,12 @@ ok("«Обучение» → «Видеоуроки»" in R["video"] and any(e.g
 cr = reqs("Собери совет")
 ok(cr and "СЕЙЧАС ПРОСЯТ СОБРАТЬ СОВЕТ" in cr[0]["system"], "совет: подсказка вызвать council")
 ok(any("Не передано: это просьба собрать совет" in r["all"] for r in cr), "совет: call_persona не выполнен — просим council")
-ok("Лира откликнется" not in " ".join(r["all"] for r in cr), "передачи слова Лире не было")
+ok("Катя откликнется" not in " ".join(r["all"] for r in cr), "передачи слова Кате не было")
 wr = reqs("написал")
 ok(wr and "СЕЙЧАС СПРАШИВАЮТ, СКОЛЬКО НАПИСАНО" in wr[0]["system"] and any("writing_today" in r["nudge"] for r in wr) and "4 812" not in R["writing"],
    f"«сколько написал»: подсказка, переспрос, выдуманного числа нет: {R['writing']!r}")
 ok(R["poem"] == GOOD, f"четверостишие без рифмы — переписано, плохое не осталось: {R['poem']!r}")
-mo = reqs("[Утро с Лирой]")
+mo = reqs("[Утро с Катей]")
 ok(mo and "Погода: данных нет" in mo[0]["ask"] and "+4" not in R["morning"] and any("погоду" in r["nudge"] for r in mo),
    f"утро: «погоды нет» в данных, выдуманные +4 — переспрос: {R['morning']!r}")
 ok(LATE not in R["plan"] and any(LATE in r["nudge"] for r in reqs("по плану")), f"план: выдуманное дело в {LATE} — переспрос: {R['plan']!r}")

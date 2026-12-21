@@ -1,6 +1,6 @@
 """«Близкие», владелец 01.12, 21:01: «мне написали в Близкие, и оно начало пересказывать написанное, нажатие никуда не
 вело, открыл Пульт — там из Близких сообщений нет… Перешёл в раздел — там в превью видео не видно, только ссылки».
-Компьютер включили вечером — из ящика пришли 12 утренних сообщений Арса (на телефоне уже прочитанные и отвеченные), Лира
+Компьютер включили вечером — из ящика пришли 12 утренних сообщений Арса (на телефоне уже прочитанные и отвеченные), Катя
 читала их одно за другим и приняла хвост своего пересказа за вопрос. Проверяем:
   • пачка и старые — одной фразой «Арс: N сообщений, пока вас не было — в «Близких»», отвеченные с телефона — не новые;
   • свежее одно-два — вслух, как раньше;
@@ -9,7 +9,7 @@
   • «Пульт»: входящие из «Близких» за 12 ч — точками дня."""
 import os, sys, time, types, shutil, subprocess, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -87,7 +87,7 @@ if ff:
     import commands_brain as CB  # noqa: E402
     tmp = Path(tempfile.mkdtemp()); v = tmp / "clip.mp4"
     subprocess.run([ff, "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=10", "-t", "2", "-pix_fmt", "yuv420p", str(v)], check=True, timeout=60)
-    os.environ["DEWIAR_STATE_DIR"] = str(tmp / "state")
+    os.environ["KATYA3_STATE_DIR"] = str(tmp / "state")
     d = CB._video_poster(v)
     ok(d.startswith("data:image/jpeg;base64,") and len(d) > 1000, f"кадр из видео: {len(d)} знаков")
     ok(CB._video_poster(tmp / "нет.mp4") == "", "нет файла — пусто, без ошибки")
@@ -95,7 +95,7 @@ else:
     print("ffmpeg нет — кадр не проверяю")
 js = (ROOT / "ui/studio/close.js").read_text(encoding="utf-8")
 ok("clIsVid(f) && f.path" in js and 'class="cl-ph vid"' in js and "noposter" in js, "студия: видео — плиткой с ▶ (кадра нет — плитка с именем)")
-dw = (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8")
+dw = (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 ok("/^close:([\\w-]+)$/" in dw and "clOpen(cp[1])" in dw and "(?:plg|close|insight)" in dw, "студия: «close:<кто>» — сразу его переписка (и при открытии окна)")
 hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")
 ok('open_settings(CLB.pid ? "close:" + CLB.pid : "close")' in hud, "плашка «Открыть переписку» — в переписку этого человека")
@@ -104,7 +104,7 @@ ok('close: ["Близкие", "close"]' in pp and '"close:" + x.pid' in pp, "«�
 
 # 6) «Пульт»: входящие за 12 ч
 import commands_tasks as CT  # noqa: E402
-eng = types.SimpleNamespace(persona_name=lambda: "Лира", workspace=types.SimpleNamespace(notes=lambda limit=0: [], memory_get=lambda: "", root=Path(tempfile.mkdtemp())),
+eng = types.SimpleNamespace(persona_name=lambda: "Катя", workspace=types.SimpleNamespace(notes=lambda limit=0: [], memory_get=lambda: "", root=Path(tempfile.mkdtemp())),
                             reminders=types.SimpleNamespace(items=[]),
                             close=types.SimpleNamespace(st={"people": [{"pid": "pA", "name": "Арс"}], "groups": [],
                                                             "hist": {"pA": [{"ts": now - 3600e3, "out": False, "t": "надо бы связь протестить"},

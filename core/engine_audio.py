@@ -1,4 +1,4 @@
-"""Движок Dewiar — слух и голос: выбор движков распознавания и речи, скачивание моделей, аудиопоток
+"""Движок YaPro Katya_3 Осмысление — слух и голос: выбор движков распознавания и речи, скачивание моделей, аудиопоток
 (VAD, слово запуска, нарезка фраз, перебивание), распознавание и поиск имени, созвоны, своё эхо.
 Часть класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Потоки: audio (_audio_loop → _listen), stt (_stt_worker), name-check (_check_worker) и фоновые циклы.
@@ -63,7 +63,7 @@ class AudioMixin(ModelsMixin, MicMixin, ListenMixin, NameMixin, EchoMixin):
     def _calendar_loop(self):
         """Календари Google/Яндекс: обновлять раз в 30 минут; за N минут до встречи — напомнить."""
         told, last = set(), 0.0
-        tick = float(os.environ.get("DEWIAR_CAL_TICK") or 30)      # шаг проверки, с; тесты ставят меньше
+        tick = float(os.environ.get("KATYA3_CAL_TICK") or 30)      # шаг проверки, с; тесты ставят меньше
         self.stopping.wait(min(20, tick))
         while not self.stopping.is_set():
             try:
@@ -93,7 +93,7 @@ class AudioMixin(ModelsMixin, MicMixin, ListenMixin, NameMixin, EchoMixin):
         """№551: задача, шаг которой молчит вдвое дольше порога, или час без единого пункта плана — на паузу с понятной
         причиной (taskguard.py), а не «висит 2 часа». Раз в 30 с."""
         import taskguard
-        tick = float(os.environ.get("DEWIAR_TASK_GUARD_TICK") or 30)
+        tick = float(os.environ.get("KATYA3_TASK_GUARD_TICK") or 30)
         while not self.stopping.wait(tick):
             try:
                 for tid, why in taskguard.check(self):
@@ -183,8 +183,8 @@ class AudioMixin(ModelsMixin, MicMixin, ListenMixin, NameMixin, EchoMixin):
                 self.switch_persona(pid)
             rest = text[end:].lstrip(" ,.!?:;—-").strip()
             word = _norm(re.sub(r"[^\w ]", "", rest)).strip()
-            word = stop_word(word) or word if " " not in word else word      # «Лира, Ctop» → «стоп»
-            if thanks_phrase(rest):                          # «Лира, спасибо» — «Пожалуйста!» и сон
+            word = stop_word(word) or word if " " not in word else word      # «Катя, Ctop» → «стоп»
+            if thanks_phrase(rest):                          # «Катя, спасибо» — «Пожалуйста!» и сон
                 self._thanks(rest)
             elif (word in STOP_WORDS or is_sleep_phrase(rest)) and not self._undo_due(rest):
                 self.go_sleep(word, media=False)
@@ -204,7 +204,7 @@ class AudioMixin(ModelsMixin, MicMixin, ListenMixin, NameMixin, EchoMixin):
             if self.s.get("audio", "follow_long"):      # №226: «рассказ секунд на 10 теряется» — человек сам выбрал: длинное тоже мне
                 long_ = False
             named = name_inside(text, self.aliases)
-            # позвали по имени и ждём вопрос («Лира» → «Слушаю») — это вопрос мне, какой бы длинный ни был (пакет 22.10,
+            # позвали по имени и ждём вопрос («Катя» → «Слушаю») — это вопрос мне, какой бы длинный ни был (пакет 22.10,
             # №182/№183: «пропадает, не дослушав вопрос»: 15-секундный вопрос после имени принимался за разговор рядом)
             invited = time.monotonic() < getattr(self, "_invited_until", 0.0)
             self._invited_until = 0.0

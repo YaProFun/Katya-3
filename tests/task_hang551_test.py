@@ -8,10 +8,10 @@ import srctext  # noqa: E402 — текст модуля с частями (чи
 import os, re, sys, tempfile, threading, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -129,7 +129,7 @@ e = E.Engine.__new__(E.Engine)
 answered, emits = [], []
 wt = SimpleNamespace(id="106bc925", title="Анализ кода и БД проекта")
 e.tasks = SimpleNamespace(waiting=lambda: wt, answer=lambda tid, text: answered.append((tid, text)))
-e.aliases = {"lira": ["лира"], "patrick": ["патрик"]}
+e.aliases = {"katya": ["катя"], "patrick": ["катерина"]}
 e.task_answer_until = 0.0
 e.emit = lambda kind, **k: emits.append((kind, k))
 e._g = lambda x: x
@@ -137,7 +137,7 @@ ok(e._task_reply("Разрешаю, дай права на папку F:\\Bot"),
 ok(answered and answered[-1][1].startswith("Разрешаю"), "задача получила ответ")
 ok(any(k == "answer" and "Передала в задачу" in d.get("text", "") for k, d in emits), "в чате видно: передала в задачу")
 ok(e._task_reply("да"), "«да» — ответ задаче")
-ok(not e._task_reply("Патрик, а какая завтра погода?"), "«Патрик, …» — разговор с персонажем, не задаче")
+ok(not e._task_reply("Катерина, а какая завтра погода?"), "«Катерина, …» — разговор с персонажем, не задаче")
 ok(not e._task_reply("Расскажи анекдот про программистов"), "посторонняя просьба через полчаса — разговор")
 e.task_answer_until = time.monotonic() + 100
 ok(e._task_reply("В папке Bot на диске F"), "сразу после вопроса — любой короткий ответ уходит задаче")

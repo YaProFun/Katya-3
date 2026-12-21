@@ -24,8 +24,8 @@ class VoiceMixin:
         return out
 
     def _chain(self, voice):
-        """Голоса по порядку попыток: облако Dewiar (если подключено и человек не выбрал свой сервер голоса или ElevenLabs),
-        потом голоса, которыми говорит сама Лира (в том числе при «Текстовом режиме» — прежний), Piper, eSpeak."""
+        """Голоса по порядку попыток: Legasy Brain 🧠 (если подключено и человек не выбрал свой сервер голоса или ElevenLabs),
+        потом голоса, которыми говорит сама Катя (в том числе при «Текстовом режиме» — прежний), Piper, eSpeak."""
         out = []
         cl = self._voice_cloud()
         if cl is not None:
@@ -35,7 +35,7 @@ class VoiceMixin:
             try:
                 out += [e for e in f(voice, True) if not (cl is not None and getattr(e, "cfg", {}).get("cloud"))]
             except Exception as e:  # noqa: BLE001
-                log.info("Подкаст: голоса Лиры: %s", e)
+                log.info("Подкаст: голоса Кати: %s", e)
         piper = getattr(self.host, "piper", None)
         if piper is not None and not any(e is piper for e in out):
             vid = voice.get("piper") or ("ru_RU-denis-medium" if voice.get("_gender") == "male" else "ru_RU-irina-medium")
@@ -75,7 +75,7 @@ class VoiceMixin:
         speed = float((self.host.s.get("tts") or {}).get("speed") or 1.0)
         chains = {k: self._chain(v) for k, v in voices.items()}
         if not any(chains.values()):
-            raise PodcastError("нет голоса, чтобы озвучить: подключите «Голос Dewiar» (студия → «Голос») или скачайте голос Piper")
+            raise PodcastError("нет голоса, чтобы озвучить: подключите «Голос YaPro Katya_3 Осмысление» (студия → «Голос») или скачайте голос Piper")
         locked = {}
         res = [None] * len(lines)
         failed = []
@@ -85,7 +85,7 @@ class VoiceMixin:
             v, chain = voices[x["who"]], chains[x["who"]]
             order = ([locked[x["who"]]] if x["who"] in locked else []) + [e for e in chain if e is not locked.get(x["who"])]
             if not final and x["who"] in locked:
-                # владелец 11.11: «часть ответов Патрика — голосом Патрика, часть — другим движком, картавым и быстрым»:
+                # владелец 11.11: «часть ответов Катерины — голосом Катерины, часть — другим движком, картавым и быстрым»:
                 # голос сервера был занят, и реплика сразу уходила к запасному голосу. Теперь в первом проходе — только
                 # закреплённый голос; не вышло — реплика ждёт второго прохода (сервер к тому времени освобождается)
                 order = order[:1]
@@ -190,7 +190,7 @@ class VoiceMixin:
         m = job["meta"]
         a, b = m["hosts"]["a"]["name"], m["hosts"]["b"]["name"]
         src = ", ".join(s.get("title") or s.get("name") for s in m.get("sources") or [] if not s.get("skipped"))
-        head = [f"# {m.get('title')}", "", f"Подкаст Dewiar · ведут {a} и {b} · {STYLES[m['style']].lower()} · "
+        head = [f"# {m.get('title')}", "", f"Подкаст YaPro Katya_3 Осмысление · ведут {a} и {b} · {STYLES[m['style']].lower()} · "
                 f"{fmt_dur(m.get('duration')) if m.get('duration') else str(m['minutes']) + ' мин'}"]
         if src:
             head += ["", f"Материал: {src}"]

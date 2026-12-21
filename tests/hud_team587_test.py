@@ -6,7 +6,7 @@
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
@@ -18,8 +18,8 @@ def ok(c, m):
         fails.append(m)
 
 
-P = [{"id": "lira", "name": "Лира", "gender": "female", "role": "Главная помощница", "style": "face"},
-     {"id": "patrik", "name": "Патрик", "gender": "male", "role": "Наставник"}]
+P = [{"id": "katya", "name": "Катя", "gender": "female", "role": "Главная помощница", "style": "face"},
+     {"id": "katerina", "name": "Катерина", "gender": "male", "role": "Наставник"}]
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -33,15 +33,15 @@ with sync_playwright() as p:
         ok(r[0] == 0 and r[1] == 1, f"[{skin}] списка нет — пустая полоса не открывается, виджет спрашивает ядро заново: {r}")
         # приветствие ядра, где один шаг спотыкается (битые напоминания) — команда всё равно на месте
         pg.evaluate("""([P, skin]) => (core.handlers.hello || []).forEach(f => f({ reminders: 'битые', settings: { ui: { skin }, features: {}, privacy: {}, tts: {}, llm: { active: 'x' } },
-            personas: P, muted: false, persona: 'lira', radio: null, state: 'idle', status: '' }))""", [P, skin])
+            personas: P, muted: false, persona: 'katya', radio: null, state: 'idle', status: '' }))""", [P, skin])
         pg.wait_for_timeout(400)
         r = pg.evaluate("() => [personas.length, current && current.name]")
-        ok(r == [2, "Лира"], f"[{skin}] шаг приветствия споткнулся — персонажи всё равно загружены: {r}")
+        ok(r == [2, "Катя"], f"[{skin}] шаг приветствия споткнулся — персонажи всё равно загружены: {r}")
         pg.click("#b-team"); pg.wait_for_timeout(300)
         r = pg.evaluate("() => [...document.querySelectorAll('#team button b')].map(x => x.textContent)")
-        ok(r == ["Лира", "Патрик"], f"[{skin}] меню «Кто отвечает» — со списком: {r}")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / f"hud-team587-{skin}.png"))
+        ok(r == ["Катя", "Катерина"], f"[{skin}] меню «Кто отвечает» — со списком: {r}")
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / f"hud-team587-{skin}.png"))
         pg.close()
     b.close()
 ok(not [e for e in errs if "битые" not in e and "forEach" not in e], f"без ошибок на странице: {errs[:3]}")
@@ -51,7 +51,7 @@ import app as UI  # noqa: E402
 seen = []
 os.environ["HYPRLAND_INSTANCE_SIGNATURE"] = "test"
 r = UI.hypr_rules(run=lambda a: (seen.append(a), "invalid field\n\n" if "windowrulev2" in a[1] else "ok\n\nok\n\nok\n\nok")[1])
-ok(r == "windowrule" and "float, class:^(Dewiar)$" in seen[-1][1] and "Dewiar — студия" not in seen[-1][1],
+ok(r == "windowrule" and "float, class:^(YaPro Katya_3 Осмысление)$" in seen[-1][1] and "YaPro Katya_3 Осмысление — студия" not in seen[-1][1],
    f"Hyprland: карточки плавающие (старый синтаксис не принят — новый), студию не трогаем: {r}")
 os.environ.pop("HYPRLAND_INSTANCE_SIGNATURE")
 ok(UI.hypr_rules(run=lambda a: "ok") == "", "не Hyprland — ничего не делаем")

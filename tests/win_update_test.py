@@ -3,17 +3,17 @@ Windows — свой раздел "windows"; контрольная сумма �
 На Linux Windows-клиент изображается подменой updater.WIN; под Windows (Wine) — настоящий."""
 import http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SRC = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 import updater  # noqa: E402
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 
 site = tmp / "www" / "dwrapp"; site.mkdir(parents=True)
-deb = tmp / "dewiar-assistant_99.2.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(4000))
-exe = tmp / "Dewiar-Setup-99.3.0.exe"; exe.write_bytes(b"MZ" + os.urandom(6000))
+deb = tmp / "katya3-assistant_99.2.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(4000))
+exe = tmp / "YaPro Katya_3 Осмысление-Setup-99.3.0.exe"; exe.write_bytes(b"MZ" + os.urandom(6000))
 pub = lambda *a: subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), *map(str, a)], capture_output=True,
                                 text=True, encoding="utf-8", errors="replace")
 if os.name == "nt":      # publish_update — инструмент сервера (Linux); под Wine shutil.copy2 не работает (нет CopyFile2)

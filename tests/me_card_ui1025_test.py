@@ -9,7 +9,7 @@ import base64, io, json, os, re
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     pg.click("#cl-me"); pg.wait_for_timeout(200)
     ok(pg.is_visible("#cl-card") and not pg.is_visible("#cl-chat") and pg.input_value("#cl-myname") == "Миша", "нажали — панель карточки вместо переписки, имя заполнено")
     ok(not pg.is_checked("#cl-face-meet"), "фото во «Встречах» — по умолчанию выключено")
-    ok("dewiar.pro" in pg.text_content("#cl-card") and "только ваши близкие" in pg.text_content("#cl-card"), "честно сказано, где хранится фото и кто его видит")
+    ok("katya3.local" in pg.text_content("#cl-card") and "только ваши близкие" in pg.text_content("#cl-card"), "честно сказано, где хранится фото и кто его видит")
     # фото: выбрать файл — сжимается до 256×256 JPEG
     pg.set_input_files("#cl-face-file", files=[{"name": "me.png", "mimeType": "image/png", "buffer": base64.b64decode(PHOTO)}]); pg.wait_for_timeout(500)
     d = pg.evaluate("CL.cardFace || ''")

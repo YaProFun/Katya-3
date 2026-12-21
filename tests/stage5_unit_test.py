@@ -2,7 +2,7 @@
 import base64, io, json, os, subprocess, sys, tempfile, threading, time, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-tmp = Path(tempfile.mkdtemp()); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+tmp = Path(tempfile.mkdtemp()); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "core"))
 from settings import Settings
@@ -46,8 +46,8 @@ check("удалённые из настроек серверы отключаю�
 m.close(); [p.terminate() for p in hp]
 
 # ---- подключение по адресу ----
-MAN = {"dewiar": 1, "name": "Dewiar Cloud", "key": {"required": True, "hint": "Код из кабинета"},
-       "llm": {"active": "cloud", "profiles": {"cloud": {"name": "Dewiar Cloud", "kind": "openai", "base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}}},
+MAN = {"katya3": 1, "name": "YaPro Katya_3 Осмысление Cloud", "key": {"required": True, "hint": "Код из кабинета"},
+       "llm": {"active": "cloud", "profiles": {"cloud": {"name": "YaPro Katya_3 Осмысление Cloud", "kind": "openai", "base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}}},
        "stt": {"engine": "remote", "remote": {"base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}},
        "tts": {"engine": "remote", "remote": {"base_url": "http://127.0.0.1:8153/v1", "model": "qwen3-tts", "sample_rate": 24000}},
        "skills": [{"name": "hello", "url": "http://127.0.0.1:8153/skills/hello.zip"}],
@@ -58,7 +58,7 @@ z.writestr("hello/references/extra.md", "дополнительно"); z.close()
 class S(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
-        if self.path == "/.well-known/dewiar.json":
+        if self.path == "/.well-known/katya3.json":
             b = json.dumps(MAN).encode(); self.send_response(200); self.send_header("Content-Type", "application/json")
         elif self.path == "/skills/hello.zip":
             b = ZIP; self.send_response(200); self.send_header("Content-Type", "application/zip")
@@ -67,11 +67,11 @@ class S(BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(b)
 srv = ThreadingHTTPServer(("127.0.0.1", 8153), S); threading.Thread(target=srv.serve_forever, daemon=True).start()
 check("адрес: 127.0.0.1:8153 → http://…", provision.normalize_address("127.0.0.1:8153") == "http://127.0.0.1:8153")
-check("адрес: dewiar.ru → https://…", provision.normalize_address("dewiar.ru") == "https://dewiar.ru")
-check("ссылка dewiar://connect?server=…", provision.normalize_address("dewiar://connect?server=https%3A%2F%2Fa.ru") == "https://a.ru")
+check("адрес: katya3.ru → https://…", provision.normalize_address("katya3.ru") == "https://katya3.ru")
+check("ссылка katya3://connect?server=…", provision.normalize_address("katya3://connect?server=https%3A%2F%2Fa.ru") == "https://a.ru")
 man = provision.fetch_manifest("127.0.0.1:8153")
 pv = provision.preview(man, s.snapshot())
-check("нашёл /.well-known/dewiar.json", man["url"].endswith("/.well-known/dewiar.json"))
+check("нашёл /.well-known/katya3.json", man["url"].endswith("/.well-known/katya3.json"))
 check("предпросмотр: просит код и предупреждает о программе MCP", pv["need_key"] and any("npx" in w for w in pv["warnings"]))
 try:
     provision.to_patch(man, ""); check("без кода — отказ", False)
@@ -83,7 +83,7 @@ provision.apply_patch(s, patch)
 snap = s.snapshot()
 check("код подставлен в адреса", snap["llm"]["profiles"]["cloud"]["api_key"] == "SECRET-42" and snap["stt"]["remote"]["api_key"] == "SECRET-42")
 check("свой vLLM не потерялся", "home" in snap["llm"]["profiles"] and snap["llm"]["active"] == "cloud")
-check("запомнил, откуда обновляться", snap["provision"]["url"].endswith("dewiar.json"))
+check("запомнил, откуда обновляться", snap["provision"]["url"].endswith("katya3.json"))
 exp = provision.export_settings(snap)
 check("экспорт без ключей", exp["llm"]["profiles"]["cloud"]["api_key"] == "" and "ui" not in exp)
 check("экспорт с ключами", provision.export_settings(snap, True)["llm"]["profiles"]["cloud"]["api_key"] == "SECRET-42")
@@ -91,7 +91,7 @@ check("экспорт снова импортируется", provision.preview(
 
 # ---- навыки ----
 sk = Skills(s)
-check("встроенные навыки найдены", {"dewiar-help", "morning-brief"} <= set(sk.items))
+check("встроенные навыки найдены", {"katya3-help", "morning-brief"} <= set(sk.items))
 check("навык с сервера по ссылке", sk.install_url(skl[0]["url"]) == "hello" and "hello" in sk.items)
 check("use_skill: инструкции + список файлов", "стихами" in sk.use("hello") and "references/extra.md" in sk.use("hello"))
 check("read_skill_file", sk.read_file("hello", "references/extra.md") == "дополнительно")

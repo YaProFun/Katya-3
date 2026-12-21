@@ -4,7 +4,7 @@
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,10 +22,10 @@ FAKE_CORE = """(() => {
     core.call = async (c, a) => { calls.push([c, a]);
       if (c === "sitechat_get" || c === "sitechat_save") return Object.assign({}, base, window.SITES_ON ? { site: a.site || "", sites: [{ name: "trt", own: a.site === "trt" }, { name: "ai-academy", own: false }],
         title: a.site === "trt" ? "Матрица ролей" : "" } : {});
-      if (c === "sitechat_publish") return Object.assign({}, base, a.patch, { on: true, remote: { id: "abc123def0", link: "https://dewiar.pro/dwrapp/sitechat.php?id=abc123def0",
-        embed: '<script src="https://dewiar.pro/dwrapp/sitechat.js" data-id="abc123def0" async></script>', today: 3, total: 41, leads_wait: 0 },
+      if (c === "sitechat_publish") return Object.assign({}, base, a.patch, { on: true, remote: { id: "abc123def0", link: "https://katya3.local/dwrapp/sitechat.php?id=abc123def0",
+        embed: '<script src="https://katya3.local/dwrapp/sitechat.js" data-id="abc123def0" async></script>', today: 3, total: 41, leads_wait: 0 },
         recent: [{ ts: 1761800000, name: "Анна", contact: "+375 29 111-22-33", cid: "c1" }] });
-      if (c === "sitechat_tg") return Object.assign({}, base, { on: true, remote: { id: "abc123def0", link: "https://dewiar.pro/dwrapp/sitechat.php?id=abc123def0",
+      if (c === "sitechat_tg") return Object.assign({}, base, { on: true, remote: { id: "abc123def0", link: "https://katya3.local/dwrapp/sitechat.php?id=abc123def0",
         embed: "<script></script>", today: 3, total: 41, tg: a.token ? "@elektro_help_bot" : "" }, recent: [] });
       if (c === "sitechat_forget") return base;
       return {}; };
@@ -38,24 +38,24 @@ with sync_playwright() as p:
     st.route(re.compile(r"^https?://"), lambda r: r.abort())
     st.add_init_script(FAKE_CORE)
     st.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); st.wait_for_timeout(1500)
-    st.evaluate("""() => { personas = [{ id: "lira", name: "Лира", color: "#5aa9e6", character: "тёплая", knowledge: [{ kind: "folder", path: "/home/u/Прайс", label: "Прайс" }] },
-        { id: "patrik", name: "Патрик", color: "#e59a1f", character: "деловой", knowledge: [] }]; if (!S) S = {}; S.persona = "lira"; S.features = { clients: true }; featuresApply(); }""")
+    st.evaluate("""() => { personas = [{ id: "katya", name: "Катя", color: "#5aa9e6", character: "тёплая", knowledge: [{ kind: "folder", path: "/home/u/Прайс", label: "Прайс" }] },
+        { id: "katerina", name: "Катерина", color: "#e59a1f", character: "деловой", knowledge: [] }]; if (!S) S = {}; S.persona = "katya"; S.features = { clients: true }; featuresApply(); }""")
     ok(st.locator('nav button[data-p="sitechat"]').is_visible(), "в меню «Работа» — «Чат для сайта» (когда включены «Клиенты»)")
     st.evaluate("document.querySelector('nav button[data-p=\"sitechat\"]').click()"); st.wait_for_timeout(600)
-    ok(st.locator("#sc-ps .co-m").count() == 2 and "on" in st.get_attribute("#sc-ps .co-m[data-id=lira]", "class"), "персонажи на выбор, текущий — отмечен")
-    ok(st.is_enabled("#sc-fold") and "Прайс" in st.inner_text("#sc-foldtip"), "у Лиры есть папка «Прайс» — её можно добавить в знания")
+    ok(st.locator("#sc-ps .co-m").count() == 2 and "on" in st.get_attribute("#sc-ps .co-m[data-id=katya]", "class"), "персонажи на выбор, текущий — отмечен")
+    ok(st.is_enabled("#sc-fold") and "Прайс" in st.inner_text("#sc-foldtip"), "у Кати есть папка «Прайс» — её можно добавить в знания")
     st.fill("#sc-title", "Чайный двор"); st.fill("#sc-greet", "Здравствуйте! Помогу выбрать чай."); st.wait_for_timeout(800)
     pv = st.inner_text("#sc-prev")
     ok("Чайный двор · ИИ-помощник" in pv and "Помогу выбрать чай" in pv and "Оставить контакт" in pv, f"окно чата справа — на лету: {pv[:120]!r}")
     ok(any(c == "sitechat_save" and a["patch"]["title"] == "Чайный двор" for c, a in st.evaluate("calls")), "черновик сохраняется сам")
-    st.click("#sc-ps .co-m[data-id=patrik]"); st.wait_for_timeout(200)
-    ok("Патрик" in st.inner_text("#sc-prev") and st.evaluate("getComputedStyle(document.querySelector('#sc-prev')).getPropertyValue('--sc').trim()") == "#956313"
-       and st.is_disabled("#sc-fold"), "выбрали Патрика — его имя и цвет (темнее — чтобы белый текст читался); папок у него нет")
+    st.click("#sc-ps .co-m[data-id=katerina]"); st.wait_for_timeout(200)
+    ok("Катерина" in st.inner_text("#sc-prev") and st.evaluate("getComputedStyle(document.querySelector('#sc-prev')).getPropertyValue('--sc').trim()") == "#956313"
+       and st.is_disabled("#sc-fold"), "выбрали Катерины — его имя и цвет (темнее — чтобы белый текст читался); папок у него нет")
     st.fill("#sc-kb", "Доставка 300 ₽"); st.wait_for_timeout(100)
     ok("14 из 60 000" in st.inner_text("#sc-kbn"), "счётчик знаков знаний")
     st.click("#sc-pub"); st.wait_for_timeout(400)
     pub = [a for c, a in st.evaluate("calls") if c == "sitechat_publish"]
-    ok(pub and pub[0]["patch"]["persona"] == "patrik" and pub[0]["patch"]["kb"] == "Доставка 300 ₽" and pub[0]["patch"]["folders"] is False, f"«Опубликовать»: {pub[:1]}")
+    ok(pub and pub[0]["patch"]["persona"] == "katerina" and pub[0]["patch"]["kb"] == "Доставка 300 ₽" and pub[0]["patch"]["folders"] is False, f"«Опубликовать»: {pub[:1]}")
     ok(st.locator("#sc-live").is_visible() and st.input_value("#sc-link").endswith("id=abc123def0") and "sitechat.js" in st.input_value("#sc-code")
        and st.inner_text("#sc-pub") == "Обновить на сайте", "после — ссылка, код для сайта, «Обновить на сайте»")
     ok("3вопросов сегодня" in st.inner_text("#sc-stats").replace("\n", "") and "Анна" in st.inner_text("#sc-leads"), "счётчики и последние заявки")
@@ -65,7 +65,7 @@ with sync_playwright() as p:
        "«И в Telegram»: как получить токен у @BotFather и поле для него")
     st.click("#sc-tg-go"); st.wait_for_timeout(150)
     ok(not [a for c, a in st.evaluate("calls") if c == "sitechat_tg"], "пустой токен — никуда не отправляем")
-    st.fill("#sc-tg-tok", "7012345678:AAHfakeTokenForDewiarTests_abcdefghijk"); st.press("#sc-tg-tok", "Enter"); st.wait_for_timeout(400)
+    st.fill("#sc-tg-tok", "7012345678:AAHfakeTokenForKatya3Tests_abcdefghijk"); st.press("#sc-tg-tok", "Enter"); st.wait_for_timeout(400)
     tgc = [a for c, a in st.evaluate("calls") if c == "sitechat_tg"]
     ok(tgc and tgc[-1]["token"].startswith("7012345678:") and tgc[-1]["site"] == "", f"«Подключить» — токен в ядро: {tgc[-1:]}")
     ok(st.locator("#sc-tg-on").is_visible() and st.inner_text("#sc-tg-bot") == "@elektro_help_bot"

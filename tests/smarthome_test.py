@@ -3,14 +3,14 @@
 «включи музыку» и «выключи компьютер» — не умный дом; ключ без прав — понятная ошибка. Яндекс — заглушка."""
 import asyncio, http.server, json, os, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 sys.path.insert(0, str(ROOT / "core"))
 IOT = 8159
-os.environ["DEWIAR_YANDEX_IOT"] = f"http://127.0.0.1:{IOT}/v1.0"
+os.environ["KATYA3_YANDEX_IOT"] = f"http://127.0.0.1:{IOT}/v1.0"
 from smarthome import Home, parse, HomeError  # noqa: E402
 
 ONOFF = {"type": "devices.capabilities.on_off", "state": {"instance": "on", "value": False}}
@@ -67,7 +67,7 @@ for t in ("", "bd46169129964deea1f608cf45f7122a", "abc"):
         errs.append(str(e))
 ok("Получить ключ" in errs[0] and "ClientID" in errs[1] and "y0_" in errs[1] and "y0_" in errs[2] and not h.connected(),
    f"пусто, ClientID вместо ключа, обрывок — понятно, что делать: {errs}")
-ok("client_id=bd46169129964deea1f608cf45f7122a" in h.public()["auth_url"], "«Получить ключ» сразу ведёт в общее приложение Dewiar — своё создавать не нужно")
+ok("client_id=bd46169129964deea1f608cf45f7122a" in h.public()["auth_url"], "«Получить ключ» сразу ведёт в общее приложение YaPro Katya_3 Осмысление — своё создавать не нужно")
 try:
     h.connect("noscope_token_0123456789abcdef"); e1 = ""
 except HomeError as e:
@@ -89,10 +89,10 @@ import websockets  # noqa: E402
 PORT, LLM_PORT = 8825, 8155
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -179,8 +179,8 @@ ph = R.get("phone") or {}
 c = ph.get("url", "").split("c=", 1)[-1]
 d = json.loads(base64.urlsafe_b64decode(c + "=" * (-len(c) % 4)).decode()) if c else {}
 ok(d.get("llm", {}).get("profiles", {}).get("p", {}).get("model") == "chat" and d.get("home", {}).get("token") == "good_token_0123456789abcdef"
-   and ph.get("apk", "").endswith("/Dewiar.apk") and ph.get("lan"), "QR для телефона: мозг и умный дом этого компьютера, ссылка на приложение")
+   and ph.get("apk", "").endswith("/YaPro Katya_3 Осмысление.apk") and ph.get("lan"), "QR для телефона: мозг и умный дом этого компьютера, ссылка на приложение")
 hq = (R.get("homeqr") or {}).get("url", "").split("c=", 1)[-1]
 dh = json.loads(base64.urlsafe_b64decode(hq + "=" * (-len(hq) % 4)).decode()) if hq else {}
-ok(dh == {"dewiar": 1, "home": {"token": "good_token_0123456789abcdef"}}, f"«На телефон»: в коде только умный дом, без мозга и ключей: {sorted(dh)}")
+ok(dh == {"katya3": 1, "home": {"token": "good_token_0123456789abcdef"}}, f"«На телефон»: в коде только умный дом, без мозга и ключей: {sorted(dh)}")
 

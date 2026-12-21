@@ -1,4 +1,4 @@
-/* Темы оформления Dewiar — общие для виджета (ui/hud.html), студии (образцы в «Оформлении») и телефона.
+/* Темы оформления YaPro Katya_3 Осмысление — общие для виджета (ui/hud.html), студии (образцы в «Оформлении») и телефона.
    Класс .skin-<id> задаёт переменные: --skin-bg — фон (значение для свойства background), --glass и --glass-shadow —
    стеклянные блоки, --muted — второстепенный текст (на светлых темах — плотнее; 25.10 ещё плотнее, №242: «неудобно читать светлые буквы на сером фоне»). Список, названия и группы —
    assets/skins.js. Текстура — зерно матового стекла (skins/grain.webp; url() — прямыми правилами: относительный url в var() считается от страницы, а не от этого файла; #card — карточка виджета
@@ -119,7 +119,7 @@ html body.skin-vision > #card, html body.skin-vision #scene, .lk-prev.skin-visio
 /* «Цветное стекло» (29.11, владелец: «в стекле таком можно даже несколько цветных градиентных тем… Просто ВАУ!!!»):
    небо из трёх цветных полей поверх диагонального градиента и редкие звёзды; панели — почти прозрачное стекло
    (--glass 9 %) с размытием и насыщением (--glass-blur), тень снизу и тонкий блик по кромке. Белый текст; «Стоп» —
-   светлая (hud.html / app.css: body.vivid). Тот же вид, что у капсулы во время «Лира показывает». */
+   светлая (hud.html / app.css: body.vivid). Тот же вид, что у капсулы во время «Катя показывает». */
 .skin-skynight, .skin-skyamethyst, .skin-skylagoon, .skin-skyemerald, .skin-skysunset, .skin-skydawn {
   --skin-bg: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 70% 20%, #fff8, transparent),
              radial-gradient(1px 1px at 40% 70%, #fff6, transparent), radial-gradient(1px 1px at 85% 60%, #fff7, transparent),

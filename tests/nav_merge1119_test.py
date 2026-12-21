@@ -1,12 +1,12 @@
 """19.11, владелец (вычитание меню): «все верно, это самые не популярные разделы… Убрать лишнее.. но как-то так элегантно,
 чтобы и было, но не мелькало лишний раз без необходимости». Разделы не пропали, а ушли вкладками в соседние:
-«Обучение» (Неделя с Лирой, Видеоуроки, Вопрос — ответ, Что я умею) — один пункт внизу; «Память и душа» (Память, Дневник,
+«Обучение» (Неделя с Катей, Видеоуроки, Вопрос — ответ, Что я умею) — один пункт внизу; «Память и душа» (Память, Дневник,
 Душа, Конституция, Обо мне); «Семья» — вкладкой «Платежей» («+ Семья», пока не включена); «Рефералы» — вкладкой
-«Dewiar.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»)."""
+«YaPro Katya_3 Осмысление.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»)."""
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -35,8 +35,8 @@ with sync_playwright() as p:
     vis = pg.evaluate(VIS)
     for gone in ("lessons", "qa", "tricks", "diary", "family", "ref", "kids", "senior"):
         ok(gone not in vis, f"в меню нет отдельного «{gone}»")
-    ok("#Обучение" not in vis and "#Режимы Лиры" not in vis, f"пустые заголовки групп («Обучение», «Режимы Лиры») — прочь: {vis}")
-    ok(vis.index("course") > vis.index("insight") and vis.index("course") < vis.index("ideas"), "«Обучение» — внизу, рядом с «Идеями Лиры»")
+    ok("#Обучение" not in vis and "#Режимы Кати" not in vis, f"пустые заголовки групп («Обучение», «Режимы Кати») — прочь: {vis}")
+    ok(vis.index("course") > vis.index("insight") and vis.index("course") < vis.index("ideas"), "«Обучение» — внизу, рядом с «Идеями Кати»")
     ok(pg.inner_text('nav button[data-p="course"]').strip() == "Обучение" and pg.inner_text('nav button[data-p="memory"]').strip() == "Память и душа",
        "названия пунктов: «Обучение», «Память и душа»")
     ok(len([x for x in vis if not x.startswith("#")]) <= 38, f"пунктов в меню — 38 (было 45): {len(vis)}")
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     # «Обучение»: вкладки, возврат на последнюю
     pg.click('nav button[data-p="course"]'); pg.wait_for_timeout(200)
     tabs = pg.evaluate("[...document.querySelectorAll('#p-course > .ntabs > button')].filter(x => x.offsetParent).map(x => x.textContent.trim())")
-    ok(tabs == ["Неделя с Лирой", "Видеоуроки", "Вопрос — ответ"], f"«Обучение» — три вкладки, «Что я умею» — в «Ещё» (28.11): {tabs}")
+    ok(tabs == ["Неделя с Катей", "Видеоуроки", "Вопрос — ответ"], f"«Обучение» — три вкладки, «Что я умею» — в «Ещё» (28.11): {tabs}")
     ok(pg.is_visible("#p-course .nmore-b") and not pg.is_visible("#p-course .nmore-pop"), "«Ещё ▾» в конце полоски, меню закрыто")
     pg.click("#p-course .nmore-b"); pg.wait_for_timeout(150)
     more = pg.evaluate("[...document.querySelectorAll('#p-course .nmore-pop button')].filter(x => x.offsetParent).map(x => x.dataset.go)")
@@ -60,7 +60,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.querySelector('#p-qa > .ntabs button[data-go=qa]').classList.contains('on')"), "вкладка отмечена")
     pg.click('nav button[data-p="home"]'); pg.wait_for_timeout(100); pg.click('nav button[data-p="course"]'); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.querySelector('#p-qa').classList.contains('cur')"), "снова «Обучение» — та же вкладка, где были")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-learn.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-learn.png"))
 
     # «Память и душа»
     pg.click('nav button[data-p="memory"]'); pg.wait_for_timeout(200)
@@ -89,17 +89,17 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('nav button[data-p=pay] .ndot')].some(x => x.classList.contains('on'))"),
        "зовут в семью — точка у «Платежей» слева")
 
-    # «Dewiar.pro» + «Рефералы»
+    # «YaPro Katya_3 Осмысление.pro» + «Рефералы»
     pg.click('nav button[data-p="dw"]'); pg.wait_for_timeout(200)
     tabs = pg.evaluate("[...document.querySelectorAll('#p-dw > .ntabs button[data-go]')].filter(x => x.offsetParent).map(x => x.dataset.go)")
-    ok(tabs == ["dw"] and pg.is_visible("#p-dw .nmore-b"), f"«Dewiar.pro» — «Рефералы» в «Ещё»: {tabs}")
+    ok(tabs == ["dw"] and pg.is_visible("#p-dw .nmore-b"), f"«YaPro Katya_3 Осмысление.pro» — «Рефералы» в «Ещё»: {tabs}")
     q = pg.evaluate("() => { fdIndex(); FD.at = 0; return fdIndex().filter(o => o.p === 'tricks' || o.p === 'ref' || o.p === 'soul').map(o => o.p); }")
     ok({"tricks", "ref", "soul"} <= set(q), f"спрятанные в «Ещё» находятся поиском: {sorted(set(q))}")
 
     # режимы: в меню — только включённый
     pg.evaluate("() => { _mode = 'senior'; mdLoad(); }"); pg.wait_for_timeout(300)
     vis = pg.evaluate(VIS)
-    ok("senior" in vis and "kids" not in vis and "#Режимы Лиры" in vis, f"включили «Для старших» — он в меню, «Для ребёнка» — нет: {vis[-30:]}")
+    ok("senior" in vis and "kids" not in vis and "#Режимы Кати" in vis, f"включили «Для старших» — он в меню, «Для ребёнка» — нет: {vis[-30:]}")
     pg.evaluate("() => { _mode = 'me'; mdLoad(); }"); pg.wait_for_timeout(300)
     ok("senior" not in pg.evaluate(VIS), "выключили — снова не мелькает")
     pg.click('nav button[data-p="features"]'); pg.wait_for_timeout(200)
@@ -107,7 +107,7 @@ with sync_playwright() as p:
     pg.click("#ft-mode"); pg.wait_for_timeout(300)
     ok(pg.is_visible("#md-dlg"), "«Выбрать режим» — тот же выбор, что на «Главной»")
     pg.keyboard.press("Escape")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-nav-merge.png"), clip={"x": 0, "y": 0, "width": 260, "height": 1300})
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-nav-merge.png"), clip={"x": 0, "y": 0, "width": 260, "height": 1300})
     b.close()
 ok(not errs, "без ошибок JavaScript" + (f": {errs[:3]}" if errs else ""))
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

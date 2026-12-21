@@ -5,9 +5,9 @@
 import json, os, sys, tempfile, threading, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 (tmp / "st").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
@@ -37,7 +37,7 @@ srv = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serv
 import health as HL  # noqa: E402
 
 ev, pushes, said = [], [], []
-me = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k: "lira"), chatlog=None, bridge=None,
+me = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k: "katya"), chatlog=None, bridge=None,
                            emit=lambda t, **k: ev.append((t, k)), push=lambda t, x="", **k: pushes.append((t, x, k)), announce=said.append,
                            _cloud_base=lambda: f"http://127.0.0.1:{srv.server_address[1]}/cloud.php", _thanks_list=(9e12, []))
 for n in ("_complaints", "_complaints_save", "complaints_check", "complaints_view", "complaint_message", "complaints_seen"):
@@ -49,7 +49,7 @@ news = me.complaints_check()
 ok(len(news) == 1 and pushes and pushes[0][0] == "Ваша жалоба №401 исправлена" and pushes[0][2].get("telegram", True) is not False,
    f"ответили — уведомление системы и в Telegram: {pushes[:1]}")
 ok(any(t == "dev_reply" and k.get("id") == 401 and k.get("unread") == 1 for t, k in ev), "виджету — строка «ответ разработчика»")
-ok(said and "Вам ответил разработчик Dewiar — на жалобу номер 401. Нашли и исправили" in said[0], f"голосом — коротко: {said[:1]}")
+ok(said and "Вам ответил разработчик YaPro Katya_3 Осмысление — на жалобу номер 401. Нашли и исправили" in said[0], f"голосом — коротко: {said[:1]}")
 v = me.complaints_view()
 ok(v["unread"] == 1 and v["mine"][0].get("unread"), "в «О программе» — новый ответ отмечен")
 me.complaints_seen()
@@ -57,7 +57,7 @@ ok(me.complaints_view()["unread"] == 0 and any(t == "dev_reply" and k.get("unrea
 pushes.clear(); said.clear()
 ok(me.complaints_check() == [] and not pushes and not said, "тот же ответ второй раз — не повторяем")
 hs = (ROOT / "core/health.py").read_text(encoding="utf-8")
-ok("def _complaints_loop" in hs and 'DEWIAR_COMPLAINTS_EVERY") or 600' in hs and "target=self._complaints_loop" in hs, "проверка раз в 10 минут, пока есть жалобы без ответа")
+ok("def _complaints_loop" in hs and 'KATYA3_COMPLAINTS_EVERY") or 600' in hs and "target=self._complaints_loop" in hs, "проверка раз в 10 минут, пока есть жалобы без ответа")
 hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")
 ok('id="drb"' in hud and 'core.on("dev_reply", drbSet)' in hud and 'open_settings("about")' in hud, "виджет: строка, нажатие — «О программе»")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")

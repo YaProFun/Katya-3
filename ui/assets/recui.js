@@ -1,11 +1,11 @@
-/* Диктофон — вид записи (1.1.93, владелец 16.12: «эффектно, когда пишет Лира диктофоном, чтобы это красиво смотрелось»).
+/* Диктофон — вид записи (1.1.93, владелец 16.12: «эффектно, когда пишет Катя диктофоном, чтобы это красиво смотрелось»).
    Один и тот же на компьютере (ui/hud.html) и телефоне (android 21-rec.js; www_assemble.sh копирует файл).
-   Вокруг Лиры — кольцо волны: голос бежит по кругу (история уровней), громче — длиннее лучи и ярче свечение; пауза — кольцо
+   Вокруг Кати — кольцо волны: голос бежит по кругу (история уровней), громче — длиннее лучи и ярче свечение; пауза — кольцо
    застывает и дышит. Под ней — плашка: мигающая точка, «Запись», крупное время, «Пауза» и «Стоп» (и «✕» — удалить, с
    подтверждением тем же нажатием). После «Стоп» — «Запись сохранена» и одна главная кнопка «Расшифровать и сделать выжимку».
    Цвета — из оформления (skins.css: --accent, --ink, --muted), запасные — свои; движение уважает prefers-reduced-motion.
 
-   DewiarRec.mount({ ring: элемент, вокруг которого кольцо (аватар), panel: куда плашку,
+   Katya3Rec.mount({ ring: элемент, вокруг которого кольцо (аватар), panel: куда плашку,
                      onPause(on), onStop(), onCancel(), onBrief(), onClose() }) -> { start(), update({level, sec, paused, warn}),
                      saved({name, sec, size, where}), hide(), on } */
 (function () {
@@ -180,7 +180,7 @@
       saved(r) {
         st.on = false; cancelAnimationFrame(st.raf); cv.classList.remove("on");
         p.classList.add("on", "done");
-        $(".dwrec-info").textContent = [fmt(r && r.sec), mb(r && r.size), (r && r.where) || "в «Облаке Лиры»"].filter(Boolean).join(" · ");
+        $(".dwrec-info").textContent = [fmt(r && r.sec), mb(r && r.size), (r && r.where) || "в «Облаке Кати»"].filter(Boolean).join(" · ");
         print.hidden = tl.length < 3;                       // отпечаток всей записи (запись с другого окна — без него)
         if (!print.hidden) { const n = 64, out = []; for (let i = 0; i < n; i++) { const a = Math.floor(i * tl.length / n), b = Math.max(a + 1, Math.floor((i + 1) * tl.length / n)); out.push(Math.max(...tl.slice(a, b))); }
           requestAnimationFrame(() => strip(print, out, n, false)); }
@@ -201,5 +201,5 @@
     $(".dwrec-later").onclick = () => { ctl.hide(); o.onClose && o.onClose(); };
     return ctl;
   }
-  window.DewiarRec = { mount, fmt };
+  window.Katya3Rec = { mount, fmt };
 })();

@@ -8,7 +8,7 @@ TAG = "Переписка, фото и звонки своих — в одном
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>'
 SCENES = ["title", "problem", "invite", "chat", "call", "group", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 CSS = KIT_CSS + """
 #seal { left: 760px; top: 160px; width: 560px; text-align: center; }
 #seal .ring { width: 300px; height: 300px; margin: 18px auto 10px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--press);
@@ -29,7 +29,7 @@ CSS = KIT_CSS + """
 HTML = """
   <div class="layer" id="L-left">
     """ + mess(["📷 Фото — в мессенджер", "📎 Файл — на почту", "📞 Звонок — по телефону", "💬 Чат — в другом", "🔑 Пароль — от всех", "🗂 Ищи потом…"], "Всё в разных местах") + """
-    <div class="card" id="seal"><small>ПРИГЛАШЕНИЕ</small><div class="ring"><i>💗</i></div><p>Покажите печать Dewiar — или отправьте ссылку</p></div>
+    <div class="card" id="seal"><small>ПРИГЛАШЕНИЕ</small><div class="ring"><i>💗</i></div><p>Покажите печать YaPro Katya_3 Осмысление — или отправьте ссылку</p></div>
     <div class="card" id="chat"><small>МАМА</small>
       <div class="bub" id="c1">Как доехали? 😊</div><div class="bub me" id="c2">Отлично! Смотри 👇</div><div class="ph" id="c3" style="margin-left:auto"></div>
       <div class="bub me" id="c4">Я выезжаю, буду в семь</div></div>

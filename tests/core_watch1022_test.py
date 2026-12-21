@@ -1,5 +1,5 @@
 """Пакет здоровья 22.10, №188 (Windows 10, 2 ядра): «нет связи с ядром». После обновления 0.38.95 → 0.38.99 ядро
-не поднялось, 14 минут сторож ничего не делал, а потом показал «Ядро не запустилось: 08:39:17 INFO dewiar.skills:
+не поднялось, 14 минут сторож ничего не делал, а потом показал «Ядро не запустилось: 08:39:17 INFO katya3.skills:
 Навыки: … explain-error …» — строку из прошлого запуска (слово error — в имени навыка). Помогла кнопка «Перезапустить».
 Теперь (ui/app.py core_watch):
 - ядра нет на связи, а его процесс завершился (или его нет вовсе) — запускаем ещё раз (до двух раз), потом объясняем;
@@ -9,7 +9,7 @@
 - core/main.py: ядро, которое после «Останавливаюсь…» держит не-фоновый поток, через 5 с завершается само."""
 import json, os, re, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -23,9 +23,9 @@ app = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 src = app[app.index("CORE_PROC = []"):app.index("    print(f\"Ядро не запустилось:")]
 tmp = Path(tempfile.mkdtemp())
 logs = tmp / "logs"; logs.mkdir()
-OLD = ("08:39:16 INFO    dewiar: Dewiar 0.38.95 — запуск ядра\n"
-       "08:39:17 INFO    dewiar.skills: Навыки: archive, code-review, debugging, explain-error, git\n"
-       "08:40:29 INFO    dewiar: Останавливаюсь…\n")
+OLD = ("08:39:16 INFO    katya3: YaPro Katya_3 Осмысление 0.38.95 — запуск ядра\n"
+       "08:39:17 INFO    katya3.skills: Навыки: archive, code-review, debugging, explain-error, git\n"
+       "08:40:29 INFO    katya3: Останавливаюсь…\n")
 (logs / "core.log").write_text(OLD, encoding="utf-8")
 (tmp / "core.fail").write_text(json.dumps({"time": 1000, "error": "ImportError: старая ошибка"}), encoding="utf-8")
 
@@ -50,10 +50,10 @@ def start_core(root):
     if b == "ok":
         world["alive"] = True
         with open(logs / "core.log", "a", encoding="utf-8") as f:
-            f.write("08:54:33 INFO    dewiar: Dewiar 0.39.1 — запуск ядра\n")
+            f.write("08:54:33 INFO    katya3: YaPro Katya_3 Осмысление 0.39.1 — запуск ядра\n")
     if b == "crash":
         with open(logs / "core.log", "a", encoding="utf-8") as f:
-            f.write("09:00:01 ERROR   dewiar: Ядро не запустилось\nTraceback (most recent call last):\n"
+            f.write("09:00:01 ERROR   katya3: Ядро не запустилось\nTraceback (most recent call last):\n"
                     "OSError: [WinError 1114] Ошибка в подпрограмме инициализации DLL\n")
     return Proc("die" if b in ("die", "crash") else "hang" if b == "hang" else "ok")
 
@@ -109,7 +109,7 @@ world.update(plan=["die", "die"], started=0, clock=0.0)
 err = ns["core_watch"]()
 ok(world["started"] == 2, f"не встаёт — ещё две попытки, не больше: {world['started']}")
 ok("explain-error" not in err and "старая ошибка" not in err, f"причина — не строка навыков прошлого запуска и не старый core.fail: {err!r}")
-ok(ns["CORE_ERR_RX"].search("08:39:17 INFO    dewiar.skills: Навыки: explain-error, git") is None,
+ok(ns["CORE_ERR_RX"].search("08:39:17 INFO    katya3.skills: Навыки: explain-error, git") is None,
    "«explain-error» в списке навыков — не ошибка")
 
 # 5) упало с ошибкой — она и показывается

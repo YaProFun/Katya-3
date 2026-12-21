@@ -6,11 +6,11 @@
 import json, os, re, sys, tempfile, threading, time, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_TASK_HANG_SEC="1.5", DEWIAR_TASK_PROGRESS_FIRST="1", DEWIAR_TASK_PROGRESS_EVERY="2",
-                  DEWIAR_TASK_ASK_REMIND_SEC="1.5", DEWIAR_JOB_RETRY_SCALE="0.001")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_TASK_HANG_SEC="1.5", KATYA3_TASK_PROGRESS_FIRST="1", KATYA3_TASK_PROGRESS_EVERY="2",
+                  KATYA3_TASK_ASK_REMIND_SEC="1.5", KATYA3_JOB_RETRY_SCALE="0.001")
 sys.path.insert(0, str(ROOT / "core"))
 from workspace import Workspace  # noqa: E402
 import tasks as TK  # noqa: E402
@@ -84,7 +84,7 @@ class Host:
     def __init__(self):
         self.workspace = Workspace(None); self.toolbox = T.Toolbox(FakeS(), None); self.toolbox.hooks["workspace"] = self.workspace
         self.said, self.pushes, self.problems, self.stopping = [], [], [], threading.Event()
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 30

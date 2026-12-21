@@ -4,12 +4,12 @@
    формы из одного материала: двойные тени), vivid — «Цветное стекло» (владелец 29.11: «в стекле таком можно даже несколько
    цветных градиентных тем»): яркое небо со звёздами, панели — прозрачное стекло с размытием, белый текст, светлая «Стоп».
    Общие для виджета, студии и телефона. */
-window.DEWIAR_SKINS = [
+window.KATYA3_SKINS = [
   // владелец 30.11: «первым рядом — 5 главных: Небесный, Полночь, Фирменная, Туманность, Сияние; остальные — как получится»
   // («Небесный» — по умолчанию и первым, 29.11)
   { id: "neusky", name: "Небесный", group: "Главные", sub: "Светло-голубой, мягкий и прохладный", light: true, tone: "neu", neu: true },
   { id: "vision", name: "Полночь", group: "Главные", sub: "Гладкий графит с сиреневым отсветом — как «Пульт» блокнота" },
-  { id: "brand", name: "Фирменная", group: "Главные", sub: "Цвета Dewiar: сиреневый, розовый и голубой" },
+  { id: "brand", name: "Фирменная", group: "Главные", sub: "Цвета YaPro Katya_3 Осмысление: сиреневый, розовый и голубой" },
   // владелец 01.12: «понравилась тема „Неон“ — в первый список, сразу после „Фирменной“»
   { id: "neon", name: "Неон", group: "Главные", sub: "Свечение и цвет персонажа на чёрном", tone: "color" },
   { id: "nebula", name: "Туманность", group: "Главные", sub: "Звёзды и далёкие облака газа" },
@@ -36,30 +36,30 @@ window.DEWIAR_SKINS = [
   { id: "skydawn", name: "Рассвет", group: "Цветное стекло", sub: "Персиковый и розовый, мягкое утро", vivid: true },
   { id: "ocean", name: "Глубина", group: "Атмосфера", sub: "Свет сверху сквозь толщу воды" },
 ];
-window.DEWIAR_SKIN_IDS = window.DEWIAR_SKINS.map(s => s.id);
+window.KATYA3_SKIN_IDS = window.KATYA3_SKINS.map(s => s.id);
 /* 1.1.50 (владелец 07.12: «удалить неудачные дизайны»): убраны «Жемчужный», «Небесный вечер», «Мятный», «Графитовый»,
    «Платина», «Туман». Кто их выбрал — получает ближайшую из оставшихся: светлые — «Небесный»,
    тёмные — «Полночь», тёмный металл — «Графит», стекло — «Сумерки». «Ночной» (№1399), «Жемчужный», «Графитовый» и
    «Матовое стекло» (№1450) вернули. */
-window.DEWIAR_SKIN_GONE = { neumint: "neusky", neudusk: "vision", platinum: "graphite", fog: "dusk" };
+window.KATYA3_SKIN_GONE = { neumint: "neusky", neudusk: "vision", platinum: "graphite", fog: "dusk" };
 // не задана или неизвестна — «Небесный» (стиль по умолчанию с 20.10)
-window.dewiarSkin = (id) => { id = window.DEWIAR_SKIN_GONE[id] || id;
-  return window.DEWIAR_SKINS.find(s => s.id === id) || window.DEWIAR_SKINS.find(s => s.id === "neusky") || window.DEWIAR_SKINS[0]; };
+window.katya3Skin = (id) => { id = window.KATYA3_SKIN_GONE[id] || id;
+  return window.KATYA3_SKINS.find(s => s.id === id) || window.KATYA3_SKINS.find(s => s.id === "neusky") || window.KATYA3_SKINS[0]; };
 /* «Тема — каждый день новая» (владелец 29.11: «включатель рандомной темы… по умолчанию отключено»; ui.skin_auto, на
    телефоне S.skin_auto): днём (7–22) — любая тема, вечером и ночью — только тёмная (светлая ночью режет глаз). Порядок —
    из номера дня, поэтому на компьютере и телефоне одна и та же тема; два соседних отрезка (день → вечер) не повторяются. */
-window.dewiarSkinAuto = (now = new Date()) => {
+window.katya3SkinAuto = (now = new Date()) => {
   const h = now.getHours(), night = h >= 22 || h < 7;
   const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) - (h < 7 ? 1 : 0);   // после полуночи — вечер прошлого дня
   const pick = (slot, isNight) => {
-    const pool = window.DEWIAR_SKINS.filter(s => !isNight || !s.light);
+    const pool = window.KATYA3_SKINS.filter(s => !isNight || !s.light);
     let x = (slot * 2654435761 + 12345) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x = (x ^ (x >>> 13)) >>> 0;
     return pool[x % pool.length].id;
   };
   // отрезки по порядку: совпала с предыдущим (уже поправленным) — следующая по списку; шесть отрезков назад хватает
   let slot = day * 2 + (night ? 1 : 0) - 6, isN = night, prev = "";
   for (let k = 0; k <= 6; k++, slot++) {
-    const n = k % 2 === 0 ? isN : !isN, pool = window.DEWIAR_SKINS.filter(s => !n || !s.light);
+    const n = k % 2 === 0 ? isN : !isN, pool = window.KATYA3_SKINS.filter(s => !n || !s.light);
     let id = pick(slot, n);
     if (id === prev) id = pool[(pool.findIndex(s => s.id === id) + 1) % pool.length].id;
     prev = id;
@@ -67,4 +67,4 @@ window.dewiarSkinAuto = (now = new Date()) => {
   return prev;
 };
 // какая тема сейчас: выбранная или (включено «каждый день новая») — сегодняшняя
-window.dewiarSkinPick = (id, auto) => window.dewiarSkin(auto ? window.dewiarSkinAuto() : id);
+window.katya3SkinPick = (id, auto) => window.katya3Skin(auto ? window.katya3SkinAuto() : id);

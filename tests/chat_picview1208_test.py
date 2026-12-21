@@ -1,10 +1,10 @@
 """Владелец 08.12: «в Личке сделанное изображение не увеличивается в полный просмотр кликом». Картинка в «Чате» студии
-(вложение, нарисованное Лирой) и фото «Близких» открываются на весь экран в самой студии — тем же просмотром, что у схем
-(ui/assets/rich.js DewiarRich.picture: колёсико — масштаб, «По размеру», «В папке» — программой компьютера, Esc — закрыть);
+(вложение, нарисованное Катей) и фото «Близких» открываются на весь экран в самой студии — тем же просмотром, что у схем
+(ui/assets/rich.js Katya3Rich.picture: колёсико — масштаб, «По размеру», «В папке» — программой компьютера, Esc — закрыть);
 оригинал — из папки ассистента (ядро ws_image), не дался — миниатюра."""
 import base64, os, re, sys, struct, zlib
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 
 bad = 0
@@ -23,7 +23,7 @@ def png(w, h):
 # ядро: ws_image — только картинки папки ассистента
 import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as d:
-    os.environ["DEWIAR_WORKSPACE"] = d
+    os.environ["KATYA3_WORKSPACE"] = d
     from workspace import Workspace  # noqa: E402
     from commands_files import FilesCommands  # noqa: E402
     (Path(d) / "Рисунки").mkdir()
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route(re.compile(r"^https?://"), lambda r: r.abort())
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1300)
-    ok(pg.evaluate("typeof picOpen === 'function' && !!(window.DewiarRich && DewiarRich.picture)"), "просмотр загрузился")
+    ok(pg.evaluate("typeof picOpen === 'function' && !!(window.Katya3Rich && Katya3Rich.picture)"), "просмотр загрузился")
     pg.evaluate("""([data, thumb]) => {
       window.__calls = [];
       core.call = (cmd, a) => { __calls.push([cmd, a]);

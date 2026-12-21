@@ -1,12 +1,12 @@
 """ИИ-правка в блокноте (24.10, владелец: «выделяю фрагмент, правой клавишей — „перевести“, „переформулировать“,
-„проверить орфографию“, „упростить“, „саммари“, „структурировать“, „mermaid-диаграмма“… переформулируется выделенное
+„проверить орфографию“, „упростить“, „саммари“, „структурировать“, „mermaid-диаграмма“… переформуКатюется выделенное
 с учётом всей вкладки… одни функции — для выделенного, другие — для всей страницы»).
 core/padai.py: подсказки модели, чистка ответа, поток событий; ui/padai.js: меню по правой кнопке и ✨, карточка ответа,
 «Заменить» / «Вставить сверху» / «Вставить схему», Ctrl+Z, схема Mermaid картинкой и блоком ```mermaid в файле."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, threading, time, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -139,8 +139,8 @@ with sync_playwright() as p:
     items = pg.evaluate("[...document.querySelectorAll('#aim [data-act]')].map(b => b.dataset.act)")
     ok(pg.is_visible("#aim") and items[:6] == ["cut", "copy", "paste", "rephrase", "simplify", "shorter"] and "tr" in items and "fix" in items and "ask" in items,
        f"правая кнопка на выделенном — меню действий над ним: {items}")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/padai-menu.png")
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/padai-menu.png")
     pg.click("#aim [data-act='rephrase']"); pg.wait_for_timeout(120)
     ok(pg.is_visible("#aip") and not pg.is_visible("#aim"), "карточка ответа появилась сразу")
     answer()
@@ -148,8 +148,8 @@ with sync_playwright() as p:
     ok(args["text"].strip() == "Иван отвечает за смету до пятницы." and "Ромашка" in args["doc"] and args["scope"] == "sel",
        f"в ядро — выделенное и вся вкладка для контекста: {args}")
     ok("Смету готовит Иван" in pg.inner_text("#aip .aib") and "Заменить" in pg.inner_text("#aip .aia"), "ответ в карточке, кнопка «Заменить»")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/padai-card.png")
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/padai-card.png")
     ok("Иван отвечает за смету" in md(pg), "до «Заменить» лист не тронут")
     pg.click("#aip .aib2.p"); pg.wait_for_timeout(250)
     m1 = md(pg)
@@ -217,11 +217,11 @@ with sync_playwright() as p:
     ok(not pg.is_visible("#aim"), "Shift + правая кнопка — своё меню не мешает")
     pg.keyboard.press("Escape")
     # тёмная тема — снимок
-    if os.environ.get("DEWIAR_SHOTS"):
+    if os.environ.get("KATYA3_SHOTS"):
         pg.evaluate("AI_REPLY.rephrase = 'Смету готовит Иван — к пятнице. А договор — следующим шагом.'")
         select_text("Обсудили бюджет проекта Ромашка.")
         pg.mouse.click(bx[0], bx[1], button="right"); pg.wait_for_timeout(100); pg.click("#aim [data-act='rephrase']"); answer()
-        pg.screenshot(path=os.environ["DEWIAR_SHOTS"] + "/padai-card2.png")
+        pg.screenshot(path=os.environ["KATYA3_SHOTS"] + "/padai-card2.png")
     ok(not errs, f"без ошибок на странице: {errs[:3]}")
     b.close()
 

@@ -1,11 +1,11 @@
-"""№1439 (11.12): «при чтении писем Лира видит только текстовую часть письма, не html — не видит ссылки» (кнопка
+"""№1439 (11.12): «при чтении писем Катя видит только текстовую часть письма, не html — не видит ссылки» (кнопка
 «Посмотреть вакансию» в письме HH). Модели шла только text/plain; ссылки письма теперь — списком в конце read_email
 (подпись кнопки и адрес), открыть — read_webpage; так и в описании read_email и «Почты» (op read)."""
 import email, os, sys
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

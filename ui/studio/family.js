@@ -1,4 +1,4 @@
-/* Студия Dewiar, раздел «Семья» (27.10, по макету «Dewiar — новые режимы», экран Budget): общий бюджет с близкими.
+/* Студия YaPro Katya_3 Осмысление, раздел «Семья» (27.10, по макету «YaPro Katya_3 Осмысление — новые режимы», экран Budget): общий бюджет с близкими.
    Ядро: fam_get (+ people — кого можно позвать из «Близких»), fam_invite/fam_accept/fam_leave {pid},
    fam_bill {name, amount, due, payer}, fam_paid {id, paid}, fam_bill_del {id}, fam_remind {id}, fam_limit {v},
    fam_share {on}; событие «family». Сами траты пишутся как обычно — в «Деньгах» или голосом (money.on_add → family).

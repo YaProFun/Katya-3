@@ -1,17 +1,17 @@
 """№455/№464 (01.11, ПК 0.76.0): «не загружаются onnx_asr» — распознавание речи падало ModuleNotFoundError.
-— №455: на своём сервере распознавания (Ubuntu переустановили с нуля) не оказалось onnx_asr: сервер отвечал 500, а Лира
+— №455: на своём сервере распознавания (Ubuntu переустановили с нуля) не оказалось onnx_asr: сервер отвечал 500, а Катя
   молча переходила на маленький Vosk («эйра сколько время»). Теперь запасной — GigaAM на этом компьютере, если загружен,
   и подсказка словами: сервер ответил ошибкой — что сделать;
 — onnx_asr нет на этом компьютере — ядро докачивает его само (core/pydeps.py, своя папка, без зависимостей); не вышло —
-  понятная причина, как починить и «через облако»; установщик Linux (dewiar-env) — по одной библиотеке, если общий список
+  понятная причина, как починить и «через облако»; установщик Linux (katya3-env) — по одной библиотеке, если общий список
   не встал;
 — №464: диагностика Windows писала «ОШИБКА onnx_asr: код 3221225477», хотя ядро GigaAM загрузило: сбой процесса
   проверки — повтор и словами; в журнале ядра «GigaAM готов» — не ошибка; «нет связи с моделью» — в ИТОГ."""
 import os, subprocess, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -63,7 +63,7 @@ ok(not good and "не хватает библиотеки dwr_fake_two" in why a
 n = len(calls)
 good2, why2 = pydeps.ensure("dwr_fake_two", run=bad_run)
 ok(not good2 and len(calls) == n and why2 == why, "второй раз за запуск не качаем снова")
-ok("dewiar-env" in pydeps.fix_hint() or "pip install" in pydeps.fix_hint() or "переустановите" in pydeps.fix_hint(), "есть подсказка, как починить")
+ok("katya3-env" in pydeps.fix_hint() or "pip install" in pydeps.fix_hint() or "переустановите" in pydeps.fix_hint(), "есть подсказка, как починить")
 
 # ---------- GigaAM: библиотеки нет и не докачалась ----------
 import stt as S  # noqa: E402
@@ -74,7 +74,7 @@ ok(g.load() is False and "библиотеки onnx_asr" in g.error, f"GigaAM н
 pydeps.ensure = real
 import engine_audio as EA  # noqa: E402
 t = EA.AudioMixin._gigaam_fail_text(g.error)
-ok("Пока слушаю запасной" in t and "Починить" in t and "Dewiar Облако" in t, f"подсказка человеку — что делать и запасной путь: {t}")
+ok("Пока слушаю запасной" in t and "Починить" in t and "YaPro Katya_3 Осмысление Облако" in t, f"подсказка человеку — что делать и запасной путь: {t}")
 ok("GigaAM не загрузился: файл повреждён. Работаю на Vosk." == EA.AudioMixin._gigaam_fail_text("файл повреждён"), "другие причины — как раньше")
 src = (ROOT / "core/stt.py").read_text(encoding="utf-8")
 ok('pydeps.ensure("onnx_asr", on_status=on_status)' in src, "загрузка GigaAM сначала докачивает onnx_asr")
@@ -91,7 +91,7 @@ class Fake:
         self.name, self.ready = name, ready
 
     def transcribe(self, pcm):
-        return "Лира, сколько время"
+        return "Катя, сколько время"
 
 
 giga, vosk = S.GigaAMSTT("gigaam-v3-e2e-rnnt"), Fake("Vosk")
@@ -109,18 +109,18 @@ ok(EA.AudioMixin._stt_spare(eng2, remote, e500) is vosk, "GigaAM не загру
 nt = []
 eng3 = types.SimpleNamespace(gigaam=None, vosk_stt=None, note=nt.append)
 ok(EA.AudioMixin._stt_spare(eng3, remote, e500) is None and "писать текстом" in nt[0], f"запасного нет — сказано честно: {nt}")
-cloud = S.RemoteSTT({"base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "cloud": True})
-ok("Облако Dewiar" in S.stt_error_text(cloud, e500, vosk), "облако — своими словами, без советов про свой сервер")
+cloud = S.RemoteSTT({"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True})
+ok("Облако YaPro Katya_3 Осмысление" in S.stt_error_text(cloud, e500, vosk), "облако — своими словами, без советов про свой сервер")
 eto = httpx.ConnectTimeout("timed out")
 ok("не отвечает" in S.stt_error_text(remote, eto, vosk), "сервер не отвечает — так и сказано")
 asrc = srctext.text(ROOT, "core/engine_audio.py")
 ok(asrc.count("self._stt_spare(") >= 2 and "пробую Vosk" not in asrc, "фразы и диктовка — через _stt_spare")
 
 # ---------- установщик Linux: по одной, если общий список не встал ----------
-env = (ROOT / "packaging/dewiar-env").read_text(encoding="utf-8")
-ok("def install_each(" in env and "return install_each(have_uv, cmd)" in env and 'import onnx_asr' in env, "dewiar-env: по одной библиотеке и проверка onnx_asr")
+env = (ROOT / "packaging/katya3-env").read_text(encoding="utf-8")
+ok("def install_each(" in env and "return install_each(have_uv, cmd)" in env and 'import onnx_asr' in env, "katya3-env: по одной библиотеке и проверка onnx_asr")
 ns = {"__name__": "x"}
-exec(compile(env, "dewiar-env", "exec"), ns)
+exec(compile(env, "katya3-env", "exec"), ns)
 rq = tmp / "requirements.txt"; rq.write_text("numpy>=1.24\nonnx-asr>=0.12\ntruststore>=0.10        # коммент\n\n")
 ns["REQ"] = rq
 ok(ns["requirements"]() == ["numpy>=1.24", "onnx-asr>=0.12", "truststore>=0.10"], "строки requirements без комментариев")
@@ -136,12 +136,12 @@ doctor.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, seq.p
 good, info = doctor.check_module("onnx_asr")
 doctor.subprocess.run = orig
 ok(good and "со второго раза" in info, f"сбой процесса проверки — повтор: {info}")
-log = ["14:44:16 INFO    dewiar.stt: GigaAM готов за 29.6 с"]
+log = ["14:44:16 INFO    katya3.stt: GigaAM готов за 29.6 с"]
 ok("работает" in doctor.works_in_core("onnx_asr", log) and doctor.works_in_core("onnx_asr", []) == "", "в журнале ядра «GigaAM готов» — не ошибка")
-cl = ["13:31:21 INFO    dewiar.llm: Сервер модели: соединение не установилось (ConnectTimeout)"] * 4
+cl = ["13:31:21 INFO    katya3.llm: Сервер модели: соединение не установилось (ConnectTimeout)"] * 4
 ok("нет связи" in doctor.net_note(cl) and doctor.net_note(log) == "", "модель не отвечает — в ИТОГ")
 # №1047 (24.11): своя модель отвечала, а «нет связи» шло от команды студии (каталог курсов) — это не модель
-_br = ["21:31:35 WARNING dewiar.bridge: Команда academy_list: нет связи с облаком Dewiar — проверьте интернет."] * 6
-ok(doctor.net_note(_br) == "", "«нет связи» у команд студии (dewiar.bridge) — не «модель не отвечает»")
+_br = ["21:31:35 WARNING katya3.bridge: Команда academy_list: нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет."] * 6
+ok(doctor.net_note(_br) == "", "«нет связи» у команд студии (katya3.bridge) — не «модель не отвечает»")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

@@ -1,15 +1,15 @@
 """№552 и идея №140 (пакет 05.11): «Раздел „Сайты“: добавь поле для вставки ссылки на сайт-референс, по которому
-пользователь хочет создать свой сайт». Теперь: поле «Сайт-образец» в «Сайтах» и ref у site_create — Лира читает схему
+пользователь хочет создать свой сайт». Теперь: поле «Сайт-образец» в «Сайтах» и ref у site_create — Катя читает схему
 страницы (заголовок, разделы по порядку, меню, кнопки, цвета — без её текстов) и делает по мотивам: разделы и тон, но
 тексты, названия и бренды — свои. Образец не открылся — сайт всё равно делается по описанию."""
 import srctext  # noqa: E402 — текст модуля с частями (чистое ядро)
 import json, os, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_DRY_TOOLS=str(tmp / "dry.txt"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_DRY_TOOLS=str(tmp / "dry.txt"))
 fails = []
 
 

@@ -18,70 +18,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson eleven — “Scheduled jobs”.",
    "tts": "Hi! This is AI Academy, lesson eleven — Scheduled jobs."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Every morning — exchange rates, mail, news. Half an hour on the same thing.",
    "tts": "Every morning — exchange rates, mail, news. Half an hour on the same thing."
   },
   {
    "id": "s3a",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hand it to me: “Every weekday at nine, send me the dollar rate in Telegram.”",
    "tts": "Hand it to me: Every weekday at nine, send me the dollar rate in Telegram."
   },
   {
    "id": "s3b",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll do it myself on time and send you only the result.",
    "tts": "I'll do it myself on time and send you only the result."
   },
   {
    "id": "s4a",
    "scene": "hourly",
-   "who": "lira",
+   "who": "katya",
    "sub": "“On weekdays from nine to six, check my mail every hour and tell me about anything important.”",
    "tts": "On weekdays from nine to six, check my mail every hour and tell me about anything important."
   },
   {
    "id": "s5a",
    "scene": "quiet",
-   "who": "lira",
+   "who": "katya",
    "sub": "Nothing new — I stay quiet and don't distract you.",
    "tts": "Nothing new — I stay quiet and don't distract you."
   },
   {
    "id": "s6a",
    "scene": "where",
-   "who": "lira",
+   "who": "katya",
    "sub": "Where to tell you — by voice, in Telegram or in MAX.",
    "tts": "Where to tell you — by voice, in Telegram or in MAX."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "All jobs are in the studio: “Tasks and reminders”.",
    "tts": "All jobs are in the studio: Tasks and reminders."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

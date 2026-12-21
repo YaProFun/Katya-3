@@ -1,9 +1,9 @@
-"""Запасной вход через SSH — только для владельца сервера Dewiar (29.10, владелец: «после пропадания света не удаётся
-восстановить домен… сервер Лиры по SSH виден, а сервер с доменом — нет; можно ли, чтобы Лира работала через SSH?»;
+"""Запасной вход через SSH — только для владельца сервера YaPro Katya_3 Осмысление (29.10, владелец: «после пропадания света не удаётся
+восстановить домен… сервер Кати по SSH виден, а сервер с доменом — нет; можно ли, чтобы Катя работала через SSH?»;
 «только для меня нужно»).
 
-Сайт (папка dwrapp с cloud.php) живёт на сервере Лиры, а домен dewiar.pro — на другом сервере. Упал тот — встало всё,
-хотя сам сайт жив. Здесь: раз в CHECK_SEC проверяем, открывается ли dewiar.pro; не открывается — поднимаем туннель
+Сайт (папка dwrapp с cloud.php) живёт на сервере Кати, а домен katya3.local — на другом сервере. Упал тот — встало всё,
+хотя сам сайт жив. Здесь: раз в CHECK_SEC проверяем, открывается ли katya3.local; не открывается — поднимаем туннель
 `ssh -N -L 127.0.0.1:<свой порт>:<адрес сайта на сервере>` тем же ключом, которым владелец заходит из терминала
 (BatchMode: пароля не спрашиваем и не храним), и net.set_ssh направляет запросы к папке сайта в туннель. Наш ли это
 сайт — проверяется подписью метки сайта (net._lan_ok, как «дома — напрямую»): метку сайт выдаёт вошедшим (net.lan).
@@ -22,7 +22,7 @@ import time
 
 import httpx
 
-log = logging.getLogger("dewiar.sshlink")
+log = logging.getLogger("katya3.sshlink")
 
 CHECK_SEC = 30                 # как часто проверять домен
 DOWN_AFTER = 2                 # столько неудачных проверок подряд — домен «лёг», поднимаем туннель
@@ -57,7 +57,7 @@ def clean(cfg):
     target = str(cfg.get("target") or DEFAULT_TARGET).strip()
     bad = lambda x: not x or any(c in x for c in " \t\n'\"`;|&$<>\\")   # noqa: E731 — в командную строку ssh
     if bad(host):
-        raise ValueError("впишите адрес сервера Лиры — как в терминале: 178.124.…, или имя")
+        raise ValueError("впишите адрес сервера Кати — как в терминале: 178.124.…, или имя")
     if bad(user):
         raise ValueError("впишите имя пользователя на сервере — как в ssh имя@сервер")
     if bad(target) or ":" not in target:
@@ -131,7 +131,7 @@ class SshLink:
             self._kill()
             public, lid = self._lan()
             if not public or not lid:
-                self.error = "сайт ещё не выдал свою метку — один раз войдите аккаунтом, пока dewiar.pro открывается"
+                self.error = "сайт ещё не выдал свою метку — один раз войдите аккаунтом, пока katya3.local открывается"
                 self.state = "error"
                 return False
             self.lport = _free_port()
@@ -186,7 +186,7 @@ class SshLink:
     def domain_ok(self):
         """Открывается ли сайт по имени — напрямую, мимо туннеля и «дома» (иначе он «открылся» бы через туннель)."""
         public, _ = self._lan()
-        url = (public or "https://dewiar.pro/dwrapp/") + "cloud.php?p=/ping"
+        url = (public or "https://katya3.local/dwrapp/") + "cloud.php?p=/ping"
         try:
             with httpx.HTTPTransport(retries=0) as t:
                 r = t.handle_request(httpx.Request("GET", url, extensions={"timeout": {"connect": 6, "read": 8, "write": 6, "pool": 6}}))

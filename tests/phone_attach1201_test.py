@@ -5,8 +5,8 @@ ShotProvider) и «Фото или файл»; скрепка — выпукла
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOT = os.environ.get("DEWIAR_SHOT")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOT = os.environ.get("KATYA3_SHOT")
 fails = []
 
 
@@ -16,7 +16,7 @@ def ok(c, m):
         fails.append(m)
 
 
-ma = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
+ma = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
 ok("p.isCaptureEnabled()" in ma and "ACTION_IMAGE_CAPTURE" in ma and "ShotProvider.URI" in ma and "SHOT_PERM" in ma,
    "Android: «Сфотографировать» — камера сразу (разрешение спросит, если его нет), снимок — вложением")
 mf = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")

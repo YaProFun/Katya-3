@@ -5,9 +5,9 @@
 №767: «Музыка» — окно уже: «Пауза» сплющивалась в овал, громкость вылезала за карточку."""
 import json, os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 d = tempfile.mkdtemp()
-os.environ.update(DEWIAR_CONFIG_DIR=d + "/cfg", DEWIAR_STATE_DIR=d + "/st")
+os.environ.update(KATYA3_CONFIG_DIR=d + "/cfg", KATYA3_STATE_DIR=d + "/st")
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

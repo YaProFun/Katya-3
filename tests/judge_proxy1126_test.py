@@ -6,7 +6,7 @@
 import os, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -52,7 +52,7 @@ for i in range(3):
 ok(not net._direct_ok, "«ходить напрямую 15 минут» для своего прокси не запоминается")
 src = (ROOT / "core/net.py").read_text(encoding="utf-8")
 ok('_Lazy(hp, kw.get("verify", True), kw.get("cert"), strict=True)' in src, "прокси профилей модели (bind_hosts, profile_proxy) — строгие")
-ok("t = _Lazy(px, kw.get(\"verify\", True), kw.get(\"cert\")) if px" in src, "прокси Dewiar к серверам Dewiar — как было (может пойти напрямую)")
+ok("t = _Lazy(px, kw.get(\"verify\", True), kw.get(\"cert\")) if px" in src, "прокси YaPro Katya_3 Осмысление к серверам YaPro Katya_3 Осмысление — как было (может пойти напрямую)")
 
 # ---------- судья: повторяет оценку ----------
 import exam  # noqa: E402

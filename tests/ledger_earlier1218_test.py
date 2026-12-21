@@ -8,7 +8,7 @@
 import os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
 fails = []
 
@@ -68,7 +68,7 @@ money = [{"ts": 1, "q": "кофе 5 рублей", "acts": [{"name": "cmd:money_
                                                    "result": "Записала расход 5 BYN — кофе."}]}]
 CASES = [  # (просьба, ответ, раньше, к модели ли)
     ("Привет, как дела?", "Привет! Всё спокойно, только что записала тебе напоминание на завтра. А у тебя как?", rem, False),
-    ("Лира, как ты?", "Хорошо! Напоминание про заказ я уже поставила на завтра.", rem, False),
+    ("Катя, как ты?", "Хорошо! Напоминание про заказ я уже поставила на завтра.", rem, False),
     ("ну что там", "Трату за кофе записала, всё в порядке.", money, False),
     ("Спасибо!", "Пожалуйста! Записала, как просили.", money, False),
     ("Привет!", "Привет! Всё отлично, только что записала тебе напоминание.", rem, False),

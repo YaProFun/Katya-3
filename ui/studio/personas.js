@@ -1,10 +1,10 @@
-/* Студия Dewiar, раздел «Персонажи»: карточки личностей, галерея специалистов, редактор (имя, слова вызова, характер,
-   облик или фото, голос, базы знаний сайта Dewiar).
+/* Студия YaPro Katya_3 Осмысление, раздел «Персонажи»: карточки личностей, галерея специалистов, редактор (имя, слова вызова, характер,
+   облик или фото, голос, базы знаний сайта YaPro Katya_3 Осмысление).
    Команды ядра: persona_set, persona_save, persona_delete, gallery, gallery_add, rag_scope, voice_test; список личностей
-   приходит в hello и событии personas (dewiar.js) и рисуется renderPersonas(). Облики — DewiarEntity (assets/entities.js);
+   приходит в hello и событии personas (katya3.js) и рисуется renderPersonas(). Облики — Katya3Entity (assets/entities.js);
    у каждого свой цикл анимации — перед перерисовкой старые destroy(), иначе циклы копятся.
    Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область; при загрузке здесь создаётся
-   только облик предпросмотра (pv); карточки и галерея — при первом открытии раздела (secLazy, core.js). S_voices, S_fx (dewiar.js), vkSpeakers (brain.js), startCalib (connect.js) нужны
+   только облик предпросмотра (pv); карточки и галерея — при первом открытии раздела (secLazy, core.js). S_voices, S_fx (katya3.js), vkSpeakers (brain.js), startCalib (connect.js) нужны
    лишь при открытии редактора. */
 /* ---------- персонажи ---------- */
 function accent(color) { document.documentElement.style.setProperty("--persona", color); }   // интерфейс — в фирменных цветах, цвет персонажа — только у его облика
@@ -16,7 +16,7 @@ function renderPersonas() {
   if (!secSeen("personas")) return;
   if (!Array.isArray(personas)) personas = [];
   if (!personas.length && !renderPersonas._ask && window.core && core.connected) {
-    // №864/№870: персонажей в студии нет вовсе (Лира есть всегда) — список пришёл пустым; спросить ядро заново, один раз
+    // №864/№870: персонажей в студии нет вовсе (Катя есть всегда) — список пришёл пустым; спросить ядро заново, один раз
     renderPersonas._ask = true;
     core.call("hello").then(d => { if (d && Array.isArray(d.personas) && d.personas.length) { personas = d.personas; renderPersonas(); }
       else jsErr("персонажи: ядро отдало пустой список"); }).catch(() => {}).finally(() => setTimeout(() => { renderPersonas._ask = false; }, 5000));
@@ -38,7 +38,7 @@ function renderPersonas() {
       m.textContent = "🧠 " + brainLabel(p.id); $("h3", c).after(m); }
     if (ownMem().includes(p.name)) { const m = document.createElement("span"); m.className = "pbrain"; m.title = "Своя память персонажа"; m.textContent = "🗂 своя память"; $("h3", c).after(m); }
     (p.skills || []).slice(0, 4).forEach(t => { const li = document.createElement("li"); li.textContent = t; $("ul.sk", c).appendChild(li); });
-    // №864/№870 («включил ноутбук — в „Персонажах“ никого, даже Лиры»): облик не нарисовался (холст не создался, мало
+    // №864/№870 («включил ноутбук — в „Персонажах“ никого, даже Кати»): облик не нарисовался (холст не создался, мало
     // памяти после сна) — карточка всё равно остаётся, облик — простым кругом или фото
     const e = faceOf($("canvas", c), { style: p.avatar_url && p.style !== "aura" ? "photo" : p.style, color: p.color, image: p.avatar_url || null, live: p.live || "", still: true }, p);
     if (e) { e.calm = !!stTight; e.set({ state: "idle", level: 0 }); entities.push(e);   // оживает при наведении — иначе десяток анимаций грузит компьютер
@@ -56,7 +56,7 @@ function renderPersonas() {
 }
 /* облик карточки; не вышло — круг цвета персонажа или его фото, и строка в журнал (один раз за отрисовку) */
 function faceOf(canvas, opts, p) {
-  try { return new DewiarEntity(canvas, opts); }
+  try { return new Katya3Entity(canvas, opts); }
   catch (err) {
     cardErr("облик", p, err);
     const d = canvas.parentElement; canvas.remove();
@@ -101,7 +101,7 @@ function brandPick() {
   b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); brandPick(); } if (e.key === "Escape") { const m = $("#br-pick"); if (m) m.remove(); } });
 })();
 
-// первое открытие «Персонажей»: карточки, галерея и голоса Vosk для редактора (раньше их грузили при запуске — dewiar.js)
+// первое открытие «Персонажей»: карточки, галерея и голоса Vosk для редактора (раньше их грузили при запуске — katya3.js)
 secLazy("personas", () => { renderPersonas(); if (typeof vkSpeakers !== "undefined" && !vkSpeakers.length && typeof loadVosk === "function") loadVosk(); });
 
 /* Компьютеру не хватает памяти (status.tight от ядра) — все облики студии почти неподвижны */
@@ -142,7 +142,7 @@ if ($("#pr-new")) {
 }
 
 /* редактор */
-let ed = null, pv = new DewiarEntity($("#pv"), { style: "nexus", color: "#8A9BFF" }), styleEnts = [];
+let ed = null, pv = new Katya3Entity($("#pv"), { style: "nexus", color: "#8A9BFF" }), styleEnts = [];
 function openEditor(p) {
   ed = p ? JSON.parse(JSON.stringify(p)) : { name: "", gender: "female", wake: [], tagline: "", character: "", style: "particles", color: COLORS[Math.floor(Math.random() * (COLORS.length - 1))], voice: { piper: "ru_RU-irina-medium", length_scale: 1, remote: "" } };
   ed.avatar_data = null;
@@ -173,14 +173,14 @@ function openEditor(p) {
    на Claude»): чипы — «Как у всех» и все модели из «Мозга»; выбор сохраняется сразу (llm.persona[id]). */
 function brainName(prof, id) {
   if (!prof) return "";
-  if (prof.cloud) return "Dewiar";                 // какая модель стоит на сервере Dewiar — не показываем (владелец 15.11)
+  if (prof.cloud) return "YaPro Katya_3 Осмысление";                 // какая модель стоит на сервере YaPro Katya_3 Осмысление — не показываем (владелец 15.11)
   return prof.name || prof.model || id;
 }
 function brainOf(pid) {
   const own = ((S.llm || {}).persona || {})[pid] || "", profs = (S.llm || {}).profiles || {};
   return own && profs[own] ? own : "";
 }
-/* №845 (17.11): у Патрика выбрана своя модель профиля (llm.persona_model, «Модель Патрик» → gemini), а карточка и кнопка
+/* №845 (17.11): у Катерины выбрана своя модель профиля (llm.persona_model, «Модель Катерина» → gemini), а карточка и кнопка
    показывали модель профиля (deepseek) — казалось, что выбор не сохранился. Своя модель — в названии везде. */
 function brainLabel(pid) {
   const own = brainOf(pid), prof = ((S.llm || {}).profiles || {})[own], m = (((S.llm || {}).persona_model || {})[pid] || "").trim();
@@ -220,7 +220,7 @@ function renderBrain() {
   const ids = Object.keys(profs);
   box.innerHTML = `<button role="radio" data-b="" class="bp${cur ? "" : " on"}" aria-checked="${!cur}"><b>Как у всех</b><small>${escH(brainName(profs[act], act) || "общий мозг не выбран")}</small></button>`
     + ids.map(id => { const mm = cur === id && !profs[id].cloud ? (((S.llm || {}).persona_model || {})[ed.id] || "") : "";
-      return `<button role="radio" data-b="${escH(id)}" class="bp${cur === id ? " on" : ""}" aria-checked="${cur === id}"><b>${escH(cur === id ? brainLabel(ed.id) : brainName(profs[id], id))}</b><small>${escH(profs[id].cloud ? "облако Dewiar" : (mm || profs[id].model || "") + (profs[id].base_url ? " · " + profs[id].base_url.replace(/^https?:\/\//, "").split("/")[0] : ""))}</small></button>`; }).join("")
+      return `<button role="radio" data-b="${escH(id)}" class="bp${cur === id ? " on" : ""}" aria-checked="${cur === id}"><b>${escH(cur === id ? brainLabel(ed.id) : brainName(profs[id], id))}</b><small>${escH(profs[id].cloud ? "облако YaPro Katya_3 Осмысление" : (mm || profs[id].model || "") + (profs[id].base_url ? " · " + profs[id].base_url.replace(/^https?:\/\//, "").split("/")[0] : ""))}</small></button>`; }).join("")
     + `<button class="bp add" id="e-brain-add"><b>＋ Другая модель</b><small>добавить в «Мозге»: GPT, Claude, Gemini, своя</small></button>`
     // №403 (29.10: «не получается установить персонажам разные модели — слетает к последнему»): у сервера вроде Ollama много
     // моделей — персонажу своя модель того же сервера (llm.persona_model[id]), профиль у остальных не меняется
@@ -277,7 +277,7 @@ function renderStyles() {
   Object.entries(STYLE_NAMES).forEach(([k, name]) => {
     const b = document.createElement("button"); b.className = ed.style === k && !ed.avatar_data ? "on" : "";
     b.innerHTML = "<canvas></canvas>" + name; $("#e-styles").appendChild(b);
-    const e = new DewiarEntity($("canvas", b), { style: k, color: ed.color, ring: false, still: true }); styleEnts.push(e);
+    const e = new Katya3Entity($("canvas", b), { style: k, color: ed.color, ring: false, still: true }); styleEnts.push(e);
     b.onclick = () => { ed.style = k; ed.avatar_data = null; ed.avatar_url = ""; ed.avatar = ""; renderStyles(); updatePreview(); };
   });
 }
@@ -315,7 +315,7 @@ $("#e-photo").onchange = (ev) => {
 };
 $("#e-nophoto").onclick = () => { ed.avatar_data = null; ed.avatar = ""; ed.avatar_url = ""; if (ed.style === "photo") ed.style = "particles"; renderStyles(); updatePreview(); };
 /* ---------- персонаж: базы знаний сайта ----------
-   Папки пользователя и публичная библиотека на dewiar.pro (нужен вход в аккаунт); ed.knowledge — [{kind, id, label, lib?}],
+   Папки пользователя и публичная библиотека на katya3.pro (нужен вход в аккаунт); ed.knowledge — [{kind, id, label, lib?}],
    не больше шести — столько же оставляет ядро (core/personas.py). Список баз запрашивается один раз за сеанс (kbBases). */
 let kbBases = null;
 // папка на компьютере — kind "folder" с путём; «Мои папки» сайта — тоже "folder", но с id (25.11: ключ был один на все)
@@ -323,23 +323,23 @@ function kbKey(b) { return b.kind === "folder" && b.path ? `folder:${b.path}` : 
 function renderKb(open) {
   const box = $("#e-kb"); if (!box || !ed) return;
   const sel = ed.knowledge || [];
-  box.innerHTML = `<div class="kbsel"></div><div class="actions" style="margin:0"><button class="btn small" id="kb-cloud" title="Файлы «Облака Лиры» — те же на всех ваших устройствах">☁️ Облако Лиры</button><button class="btn small" id="kb-folder">Папка на компьютере…</button>`
+  box.innerHTML = `<div class="kbsel"></div><div class="actions" style="margin:0"><button class="btn small" id="kb-cloud" title="Файлы «Облака Кати» — те же на всех ваших устройствах">☁️ Облако Кати</button><button class="btn small" id="kb-folder">Папка на компьютере…</button>`
     + `<button class="btn small" id="kb-pick">${open ? "Свернуть" : sel.some(b => !b.path) ? "Изменить базы сайта" : "Базы с сайта…"}</button></div>`;
   const chips = $(".kbsel", box);
   if (!sel.length) chips.innerHTML = '<span class="hint" style="background:none;padding:0">Не подключено — персонаж отвечает по своим знаниям.</span>';
-  sel.forEach((b, i) => { const c = document.createElement("span"); c.textContent = (b.path ? (b.label === "Облако Лиры" ? "☁️ " : "📁 ") : "") + b.label; if (b.path) c.title = b.path;
+  sel.forEach((b, i) => { const c = document.createElement("span"); c.textContent = (b.path ? (b.label === "Облако Кати" ? "☁️ " : "📁 ") : "") + b.label; if (b.path) c.title = b.path;
     const x = document.createElement("button"); x.textContent = "×"; x.title = "Отключить";
     x.onclick = () => { ed.knowledge.splice(i, 1); renderKb(open); }; c.appendChild(x); chips.appendChild(c); });
   $("#kb-pick").onclick = () => renderKb(!open);
-  // «Облако Лиры» (1.0.23, владелец 17.11: «оттуда же могут брать знания боты на Лире в Telegram или виджет на сайт»):
+  // «Облако Кати» (1.0.23, владелец 17.11: «оттуда же могут брать знания боты на Кате в Telegram или виджет на сайт»):
   // папка облака на этом компьютере — как своя папка персонажа; бот персонажа и чат для сайта берут знания из неё
   $("#kb-cloud").onclick = async () => {
     let st = null; try { st = await core.call("drive_status", {}); } catch (e) { return toast(e.message); }
-    if (!st || !st.root) return toast("Облако Лиры появится после обновления программы");
+    if (!st || !st.root) return toast("Облако Кати появится после обновления программы");
     ed.knowledge = ed.knowledge || [];
-    if (ed.knowledge.some(x => x.kind === "folder" && x.path === st.root)) return toast("Облако Лиры уже подключено");
+    if (ed.knowledge.some(x => x.kind === "folder" && x.path === st.root)) return toast("Облако Кати уже подключено");
     if (ed.knowledge.length >= 6) return toast("Не больше шести баз у одного персонажа");
-    ed.knowledge.push({ kind: "folder", path: st.root, label: "Облако Лиры" });
+    ed.knowledge.push({ kind: "folder", path: st.root, label: "Облако Кати" });
     renderKb(open); toast("Сохраните персонажа — он будет отвечать по файлам облака, и его бот в Telegram тоже", 4000);
   };
   // YouTube 27.10: «нет возможности добавить знания из локальной папки, только с сервера»
@@ -372,7 +372,7 @@ function renderKb(open) {
       list.appendChild(l);
     });
   }).catch(e => { list.innerHTML = ""; const p = document.createElement("p"); p.className = "hint"; p.style.padding = "8px";
-    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт Dewiar: «Dewiar.pro» → «Аккаунт dewiar.pro». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
+    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт YaPro Katya_3 Осмысление: «YaPro Katya_3 Осмысление.pro» → «Аккаунт katya3.pro». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
 }
 /* Какой голос на самом деле звучит (YouTube 27.10: «ставил голоса Денис, Руслан и Дмитрий — они одинаковые»): при
    голосах Vosk TTS выбор Piper ничего не менял — Piper звучал, только если Vosk недоступен. Теперь выбрали голос Piper —

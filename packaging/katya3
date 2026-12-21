@@ -1,0 +1,4 @@
+#!/bin/sh
+# Запуск YaPro Katya_3 Осмысление: донастроить службу пользователя (идемпотентно) и открыть виджет.
+/opt/katya3/venv/bin/python3 /opt/katya3/katya3-setup
+exec /opt/katya3/venv/bin/python3 /opt/katya3/ui/app.py "$@"

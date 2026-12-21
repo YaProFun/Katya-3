@@ -1,16 +1,16 @@
-"""Команда: Агент (главный) сам передаёт вопрос специалисту (код — Кодеру, поздравление — Лире), после ответа — снова Агент;
+"""Команда: Агент (главный) сам передаёт вопрос специалисту (код — Кодеру, поздравление — Кате), после ответа — снова Агент;
 выключенная передача и разговор с не-главным — без передачи; галерея специалистов добавляет нового в команду."""
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "core"))
 from tts import cyr_only  # noqa: E402
-ok(cyr_only("Dewiar — это GPT-4o!") == "девиар — это гпт-4о!" or "девиар" in cyr_only("Dewiar — это GPT-4o!").lower(),
-   f"латиница для Vosk TTS — русскими буквами: «{cyr_only('Dewiar — это GPT-4o!')}»")
+ok(cyr_only("YaPro Katya_3 Осмысление — это GPT-4o!") == "девиар — это гпт-4о!" or "девиар" in cyr_only("YaPro Katya_3 Осмысление — это GPT-4o!").lower(),
+   f"латиница для Vosk TTS — русскими буквами: «{cyr_only('YaPro Katya_3 Осмысление — это GPT-4o!')}»")
 import websockets  # noqa: E402
 PORT, LLM_PORT = 8809, 8139
 (tmp / "cfg").mkdir()
@@ -18,10 +18,10 @@ PORT, LLM_PORT = 8809, 8139
 for _pid in ['agent', 'jarvis', 'eva']:
     (tmp / "cfg/personas" / f"{_pid}.json").write_text('{"template": true}')
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -58,7 +58,7 @@ async def run():
     await call("say", text="Напиши скрипт на питоне, который считает файлы в папке")
     R["h1"] = await wait_for(lambda e: e["type"] == "handoff", 5)
     R["a1"] = await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 15)
-    R["back1"] = await wait_for(lambda e: e["type"] == "persona" and e["persona"] == "dewiar", 5)
+    R["back1"] = await wait_for(lambda e: e["type"] == "persona" and e["persona"] == "katya3", 5)
     events.clear()
     await call("say", text="Напиши поздравление маме с днём рождения")
     R["h2"] = await wait_for(lambda e: e["type"] == "handoff", 5)
@@ -79,7 +79,7 @@ async def run():
     await call("say", text="Напиши скрипт для бэкапа")
     await wait_for(lambda e: e["type"] == "answer" and e.get("done"), 15)
     R["not_main"] = not any(e["type"] == "handoff" for e in events)
-    await call("persona_set", id="dewiar")
+    await call("persona_set", id="katya3")
     g = (await call("gallery"))["data"]
     R["gallery"] = len(g) >= 8 and all(x.get("role") and x.get("skills") for x in g)
     r = (await call("gallery_add", id="gaston"))["data"]
@@ -95,7 +95,7 @@ try:
 finally:
     core.terminate(); mock.terminate(); core.wait(); mock.wait()
 ok(R.get("h1") and R["h1"]["to"] == "agent" and R.get("a1") and R.get("back1"), "«напиши скрипт…» — Агент передал Кодеру, тот ответил, снова Агент")
-ok(R.get("h2") and R["h2"]["to"] == "lira", "«напиши поздравление…» — Лире")
+ok(R.get("h2") and R["h2"]["to"] == "katya", "«напиши поздравление…» — Кате")
 ok(R.get("no_route_general"), "обычный вопрос Агент отвечает сам")
 ok(R.get("off"), "передача выключена в студии — отвечает сам")
 ok(R.get("not_main"), "говорите с Эвой — Эва и отвечает (передаёт только главный)")

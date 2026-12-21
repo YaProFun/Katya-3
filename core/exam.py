@@ -1,4 +1,4 @@
-"""Экзамен способностей Dewiar: настоящее ядро, настоящая модель, сценарии из data/exam/scenarios.json.
+"""Экзамен способностей YaPro Katya_3 Осмысление: настоящее ядро, настоящая модель, сценарии из data/exam/scenarios.json.
 
 Зачем: от версии к версии видеть, что помощник умеет и где слабее, — не по ощущениям, а по одним и тем же задачам:
 восприятие (чек и стикер на фото), память (через новый разговор), многошаговые (если дождь — зонт; дни до Нового
@@ -6,15 +6,15 @@
 фоновые задачи и код (починить ошибку по тестам, добавить функцию — со скрытыми проверками).
 
 Как идёт: ядро запускается в режиме сервера (без микрофона и звука) в своих временных папках, с моделью, которую
-экзаменуем (--key — ключ Dewiar, или --llm — любой OpenAI-совместимый профиль JSON). Каждый сценарий — с чистого
+экзаменуем (--key — ключ YaPro Katya_3 Осмысление, или --llm — любой OpenAI-совместимый профиль JSON). Каждый сценарий — с чистого
 листа («начнём новый разговор»), фразы уходят командой say, ответ — событие answer. Проверки: слова и числа в ответе
 (expect), состояние программы (state: напоминание, расход, задача) и судья — та же или другая модель (--judge) по
 описанию хорошего ответа, 0–10. Сдан — проверки прошли и судья ≥ 6. Код — task_create с проектом, потом тесты в
 рабочей копии задачи (и скрытые тесты), тесты проекта не должны меняться.
 
 Обычный запуск — из кабинета: «Экзамен» → «Начать экзамен». Его ведёт исполнитель задач на сервере сайта
-(cloudrunner.ExamJob): сам ставит себе окружение, запускает этот файл с моделью облака (профиль — в DEWIAR_EXAM_LLM,
-доверенность служебного ключа «Экзамен Dewiar»), шлёт ход и итог в кабинет. Ничего вводить на сервере не нужно.
+(cloudrunner.ExamJob): сам ставит себе окружение, запускает этот файл с моделью облака (профиль — в KATYA3_EXAM_LLM,
+доверенность служебного ключа «Экзамен YaPro Katya_3 Осмысление»), шлёт ход и итог в кабинет. Ничего вводить на сервере не нужно.
 
 Вручную (для разработчика): exam-ГГГГММДД-ЧЧММ.json и .md в --out; --upload — в кабинет (cloud.php ?p=/exam, тем же
 ключом). Долгие сценарии (задачи, код) — только с --long.
@@ -47,12 +47,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "core"))
 SCEN = ROOT / "data/exam/scenarios.json"
 PASS_SCORE = 6
-STEP_S = float(os.environ.get("DEWIAR_EXAM_STEP_S") or 180)        # шаг (фраза → ответ) — не дольше
-SCEN_S = float(os.environ.get("DEWIAR_EXAM_SCEN_S") or 480)        # обычный сценарий — не дольше 8 минут
-LONG_MAX_S = float(os.environ.get("DEWIAR_EXAM_LONG_MAX_S") or 1500)   # долгий (задача, код) — не дольше 25 минут
-BIG_MAX_S = float(os.environ.get("DEWIAR_EXAM_BIG_MAX_S") or 3600)     # большая задача (группа «Большие задачи») — до 60 минут
-JUDGE_S = float(os.environ.get("DEWIAR_EXAM_JUDGE_S") or 120)      # судья — не дольше
-ALIVE_S = float(os.environ.get("DEWIAR_EXAM_ALIVE_S") or 12)       # раз в столько секунд — «жив ли экзамен» (облако)
+STEP_S = float(os.environ.get("KATYA3_EXAM_STEP_S") or 180)        # шаг (фраза → ответ) — не дольше
+SCEN_S = float(os.environ.get("KATYA3_EXAM_SCEN_S") or 480)        # обычный сценарий — не дольше 8 минут
+LONG_MAX_S = float(os.environ.get("KATYA3_EXAM_LONG_MAX_S") or 1500)   # долгий (задача, код) — не дольше 25 минут
+BIG_MAX_S = float(os.environ.get("KATYA3_EXAM_BIG_MAX_S") or 3600)     # большая задача (группа «Большие задачи») — до 60 минут
+JUDGE_S = float(os.environ.get("KATYA3_EXAM_JUDGE_S") or 120)      # судья — не дольше
+ALIVE_S = float(os.environ.get("KATYA3_EXAM_ALIVE_S") or 12)       # раз в столько секунд — «жив ли экзамен» (облако)
 EXIT_CANCELLED = 3                                                  # код выхода: экзамен остановлен (доступ к модели отозван)
 WDAYS = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
 JUDGE_SYSTEM = (
@@ -159,7 +159,7 @@ from exam_big import BIG_CHECKS, make_fixture  # noqa: E402,F401
 # ---------- ядро ----------
 
 class Core:
-    """Ядро Dewiar в режиме сервера во временных папках; команды и события — по WebSocket, как у студии."""
+    """Ядро YaPro Katya_3 Осмысление в режиме сервера во временных папках; команды и события — по WebSocket, как у студии."""
 
     def __init__(self, profile, tmp, log=print, lean=False, scene=False, overrides=None):
         self.profile, self.tmp, self.log, self.lean, self.scene = profile, Path(tmp), log, bool(lean), bool(scene)
@@ -178,25 +178,25 @@ class Core:
         for d in (cfg, st, ws):
             d.mkdir(parents=True, exist_ok=True)
         conf = {
-            "persona": "lira", "user_name": "", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
+            "persona": "katya", "user_name": "", "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
             "audio": {"sounds": False, "follow_up_seconds": 0}, "ui": {"intro": "done"}, "report": {"pulse": False, "auto": False},
             "welcome": {"on": False}, "diary": {"night": False}, "night": {"on": False},
             # экзамен — песочница: никакой синхронизации с чужим (или своим) облаком (16.10: проверочные «бюджет на мебель»
             # и «дни рождения Ани и Пети» оказались в «Обо мне» настоящего человека)
             "sync": {"enabled": False},
             "tasks": {"auto_run": True, "self_check": True},
-            # --scene («Ум Лиры», шаг 1): сцена разговора; следующий шаг идёт сразу — ждём дописанную сцену до 30 с
+            # --scene («Ум Кати», шаг 1): сцена разговора; следующий шаг идёт сразу — ждём дописанную сцену до 30 с
             "llm": {"active": "exam", "profiles": {"exam": self.profile}, "lean_prompt": self.lean, "expert_v": 1, "big_v": 1,
                     **({"scene": True, "scene_wait": 30} if self.scene else {"scene": False, "scene_on": False})}}
         apply_overrides(conf, self.overrides)        # стенд гипотез: «раздел.ключ» -> значение
         (cfg / "settings.json").write_text(json.dumps(conf, ensure_ascii=False), encoding="utf-8")
-        env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_WORKSPACE_DIR=str(ws),
-                   DEWIAR_PORT=str(self.port), DEWIAR_ASSUME_AEC="1")
-        env.pop("DEWIAR_PROMPTER_WAV", None)
+        env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_WORKSPACE_DIR=str(ws),
+                   KATYA3_PORT=str(self.port), KATYA3_ASSUME_AEC="1")
+        env.pop("KATYA3_PROMPTER_WAV", None)
         # и никаких настроек из пакета: provision.json рядом с программой (у владельца — личный, с его ключом и именем)
         # ядро экзамена применяло само («apply_on_upgrade») — и писало память экзамена в настоящий аккаунт
-        env["DEWIAR_PROVISION"] = str(self.tmp / "нет-provision.json")
-        env["DEWIAR_EXAM_LAUNCH"] = str(self.tmp / "launch.jsonl")
+        env["KATYA3_PROVISION"] = str(self.tmp / "нет-provision.json")
+        env["KATYA3_EXAM_LAUNCH"] = str(self.tmp / "launch.jsonl")
         # «Загрузки» экзамена — своя папка с парой одинаковых файлов (стенд 08.12, «почисти Загрузки от дубликатов»: на сервере
         # папки не было — «папка не найдена»; на компьютере — не трогаем настоящие загрузки человека)
         dl = self.tmp / "Загрузки"
@@ -205,7 +205,7 @@ class Core:
             (dl / "отчёт.pdf").write_bytes(b"%PDF-1.4 exam" * 40)
             (dl / "отчёт (1).pdf").write_bytes(b"%PDF-1.4 exam" * 40)
             (dl / "фото.jpg").write_bytes(b"\xff\xd8\xff exam photo")
-        env["DEWIAR_DOWNLOADS"] = str(dl)   # «включи видео» в экзамене — записано, а не браузер на сервере
+        env["KATYA3_DOWNLOADS"] = str(dl)   # «включи видео» в экзамене — записано, а не браузер на сервере
         # своя группа процессов: stop() гасит и ядро, и всё, что оно запустило (скрипты задач) — без сирот (Б11 перезапускает)
         self.proc = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--server"], env=env,
                                      stdout=open(self.tmp / "core.log", "a"), stderr=subprocess.STDOUT,
@@ -350,7 +350,7 @@ def _num(v):
 
 
 def day0(at=None):
-    """День, от которого сценарий считает «завтра» и {date+N}: ночью, до 4 утра, — вчерашняя дата, как у самой Лиры (when._day,
+    """День, от которого сценарий считает «завтра» и {date+N}: ночью, до 4 утра, — вчерашняя дата, как у самой Кати (when._day,
     №1253: «завтра» ночью — наступающий день). Стенд 15–16.12 шёл ночью: проверки ждали календарное «завтра» и засчитали
     верные ответы провалом."""
     at = at or dt.datetime.now()
@@ -577,7 +577,7 @@ async def check_state(core, state, t_start):
         good = fresh and all(w in text for w in keep + want)
         out.append({"name": f"дописано в ту же заметку «{path}», прежний текст на месте", "ok": good,
                     "detail": ("изменена" if fresh else "не менялась") + f", {len(text)} знаков" + (f"; {r['error']}" if r.get("error") else "")})
-    elif "note" in state:                                 # заметка правда в папке Dewiar (а не «сохранила» на словах)
+    elif "note" in state:                                 # заметка правда в папке YaPro Katya_3 Осмысление (а не «сохранила» на словах)
         want = [w.lower() for w in state["note"].get("all", [])]
         tree = await core.call("ws_tree") or {}
         files = []
@@ -664,7 +664,7 @@ def judge(profile, sc, transcript, state_text, at=None, memory=""):
                   "следующая; ответ «утром в 11» вместо «завтра в 11» — так задумано, это не ошибка даты." if when.hour < 4 else ""))
     import contextlib
     px = contextlib.nullcontext()
-    if profile.get("proxy"):                         # внешний судья через свой прокси (исполнитель: DEWIAR_JUDGE_PROXY)
+    if profile.get("proxy"):                         # внешний судья через свой прокси (исполнитель: KATYA3_JUDGE_PROXY)
         import net
         net.install()
         px = net.profile_proxy(profile)
@@ -712,7 +712,7 @@ def tools_of(events):
                         "result": str(e.get("result") or "")[:1500], "error": "", "ok": True})
         elif e.get("type") == "window" and e.get("do") == "play":      # быстрая команда без модели — игра открылась в окне
             out.append({"name": "open_game", "args": json.dumps({"game": e.get("game") or ""}, ensure_ascii=False),
-                        "result": "игра открыта в окне Dewiar (лист «Досуг»)", "error": "", "ok": True})
+                        "result": "игра открыта в окне YaPro Katya_3 Осмысление (лист «Досуг»)", "error": "", "ok": True})
     return out[:20]
 
 
@@ -805,7 +805,7 @@ async def seed(core, sd):
 async def unseed(core, made):
     if made.get("persona"):
         try:
-            await core.call("persona_set", id="lira")
+            await core.call("persona_set", id="katya")
             await core.call("persona_delete", id=made["persona"])
         except Exception:  # noqa: BLE001
             pass
@@ -1006,7 +1006,7 @@ async def _run_scenario(core, sc, judge_prof, work, log, t0, res):
                     return res
                 if stp.get("template"):                 # готовый персонаж из галереи (Джарвис, Эва…) — добавить перед шагом
                     await core.call("gallery_add", id=stp["template"])
-                if stp.get("persona"):                  # кто отвечает на этот шаг (команда: Лира, Патрик)
+                if stp.get("persona"):                  # кто отвечает на этот шаг (команда: Катя, Катерина)
                     await core.call("persona_set", id=stp["persona"])
                 said = fill(stp["say"])
                 core.confirm_auto = stp.get("confirm")
@@ -1043,7 +1043,7 @@ async def _run_scenario(core, sc, judge_prof, work, log, t0, res):
                 res["checks"].append({"name": f"действие {name} " + ("вызвано" if tried else "выполнено"),
                                       "ok": any(x["name"] == name and (x["ok"] or tried) for s in res["steps"] for x in s.get("tools") or []),
                                       "detail": ", ".join(used)})
-            # «как в жизни» (18.10: на съёмке «позвони», «включи видео» срабатывали раз, а потом — одни слова; «Я Лира.»
+            # «как в жизни» (18.10: на съёмке «позвони», «включи видео» срабатывали раз, а потом — одни слова; «Я Катя.»
             # повторялось слово в слово): действие — на каждую просьбу, а не только на первую; ответы — не копия прошлых
             real = [s_ for s_ in res["steps"] if s_["say"] != "[новый разговор]"]
             for name, n in (sc.get("tool_count") or {}).items():
@@ -1225,7 +1225,7 @@ def summary(results):
 
 def markdown(rep):
     s = rep["summary"]
-    lines = [f"# Экзамен Dewiar {rep['version']} — {rep['started'][:16].replace('T', ' ')}", "",
+    lines = [f"# Экзамен YaPro Katya_3 Осмысление {rep['version']} — {rep['started'][:16].replace('T', ' ')}", "",
              f"Модель: **{rep['model']}**. Сдано **{s['passed']} из {s['total']}**"
              + (f" (и ещё {s['partial']} — не проверено до конца: нет браузера)" if s.get("partial") else "")
              + (f", средняя оценка судьи {s['avg_score']}" if s.get("avg_score") is not None else "") + f", {round(rep['duration_s'] / 60)} мин."
@@ -1266,7 +1266,7 @@ def markdown(rep):
 
 
 def access_revoked(profile, timeout=10):
-    """Модель облака Dewiar: доступ ещё есть? -> текст причины, если отозван (403: экзамен остановили в кабинете, ключ
+    """Модель облака YaPro Katya_3 Осмысление: доступ ещё есть? -> текст причины, если отозван (403: экзамен остановили в кабинете, ключ
     приостановлен), иначе "" (и когда облако просто не ответило — это не повод останавливаться)."""
     import httpx
     base = str(profile.get("base_url") or "")
@@ -1332,7 +1332,7 @@ async def run_exam(profile, judge_prof=None, only=None, long=False, log=print, k
            and (big or not s.get("big") or (only and s["id"] in only))]   # большие задачи — только с --big (галочка)
     if judge_prof and judge_prof is not profile:
         judge_preflight(judge_prof, log)
-    tmp = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="dewiar-exam-"))
+    tmp = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="katya3-exam-"))
     core = Core(profile, tmp / "core", log, lean=lean, scene=scene, overrides=overrides)
     started = dt.datetime.now()
     results = []
@@ -1345,7 +1345,7 @@ async def run_exam(profile, judge_prof=None, only=None, long=False, log=print, k
         except ValueError:
             pass
     done = {r["id"] for r in results}
-    log(f"Экзамен Dewiar {VERSION}: {len(scs)} сценариев, модель {profile.get('title') or profile.get('model')}"
+    log(f"Экзамен YaPro Katya_3 Осмысление {VERSION}: {len(scs)} сценариев, модель {profile.get('title') or profile.get('model')}"
         + (f" — продолжаю: {len(done)} уже пройдены" if done else ""))
 
     def save_partial():
@@ -1448,9 +1448,9 @@ def upload(rep, url, key):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Экзамен способностей Dewiar (см. начало файла)")
-    ap.add_argument("--key", help="ключ Dewiar (dw-…): экзаменуем модель облака Dewiar")
-    ap.add_argument("--url", default="", help="адрес облака (по умолчанию dewiar.pro)")
+    ap = argparse.ArgumentParser(description="Экзамен способностей YaPro Katya_3 Осмысление (см. начало файла)")
+    ap.add_argument("--key", help="ключ YaPro Katya_3 Осмысление (dw-…): экзаменуем модель облака YaPro Katya_3 Осмысление")
+    ap.add_argument("--url", default="", help="адрес облака (по умолчанию katya3.local)")
     ap.add_argument("--model", default="", help="модель облака (по умолчанию первая доступная ключу)")
     ap.add_argument("--llm", help="профиль модели JSON: {kind, base_url, model, api_key}")
     ap.add_argument("--judge", help="профиль судьи JSON (по умолчанию — та же модель)")
@@ -1461,7 +1461,7 @@ def main():
     ap.add_argument("--upload", action="store_true", help="отправить отчёт в кабинет (тем же ключом)")
     ap.add_argument("--keep", help="папка для временных файлов ядра (не удалять — для разбора)")
     ap.add_argument("--lean", action="store_true", help="короткая инструкция модели (llm.lean_prompt) — проба")
-    ap.add_argument("--scene", action="store_true", help="«Ум Лиры», шаг 1: сцена разговора (llm.scene) — проба")
+    ap.add_argument("--scene", action="store_true", help="«Ум Кати», шаг 1: сцена разговора (llm.scene) — проба")
     ap.add_argument("--json-out", help="записать отчёт JSON (с md) ещё и в этот файл — так его забирает исполнитель")
     ap.add_argument("--partial", help="после каждого сценария — сделанное в этот файл (для --resume)")
     ap.add_argument("--resume", action="store_true", help="продолжить по файлу --partial: пройденные сценарии не повторять")
@@ -1471,7 +1471,7 @@ def main():
                                                     "«--base llm.force_first=false --set llm.force_first=true» — честное «без / с»")
     ap.add_argument("--repeat", type=int, default=1, help="стенд: сколько раз гонять «до» и «после» (разброс)")
     a = ap.parse_args()
-    env_llm = os.environ.get("DEWIAR_EXAM_LLM")           # исполнитель на сервере: профиль с доверенностью — не в командной строке
+    env_llm = os.environ.get("KATYA3_EXAM_LLM")           # исполнитель на сервере: профиль с доверенностью — не в командной строке
     if env_llm:
         prof = json.loads(env_llm)
     elif a.llm:
@@ -1481,11 +1481,11 @@ def main():
         key = norm_key(a.key)
         models = (fetch(a.url, key, "/models").get("data") or [])
         m = next((x for x in models if x["id"] == a.model), models[0] if models else {"id": a.model or "chat"})
-        prof = {"name": "Dewiar Облако", "kind": "openai", "base_url": api_base(a.url), "api_key": key, "model": m["id"],
+        prof = {"name": "Legasy Brain 🧠", "kind": "openai", "base_url": api_base(a.url), "api_key": key, "model": m["id"],
                 "cloud": True, "title": m.get("title") or m["id"]}
     else:
         ap.error("нужен --key или --llm")
-    env_judge = os.environ.get("DEWIAR_EXAM_JUDGE")       # исполнитель: судья — другая модель облака (доступ — не в командной строке)
+    env_judge = os.environ.get("KATYA3_EXAM_JUDGE")       # исполнитель: судья — другая модель облака (доступ — не в командной строке)
     jp = json.loads(env_judge) if env_judge else (json.loads(a.judge) if a.judge else None)
     if jp and jp is not prof:                         # внешний судья не оценивает — не начинаем (не тратим час и токены впустую)
         try:

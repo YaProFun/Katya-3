@@ -1,11 +1,11 @@
-"""Лира 2, глубокая дорожка (владелец 06.12: «рисуется схема задачи, пишется план и подзадачи, ведётся дневник статуса — с
+"""Катя 2, глубокая дорожка (владелец 06.12: «рисуется схема задачи, пишется план и подзадачи, ведётся дневник статуса — с
 таким подходом я готов ждать и по 20 минут»): идущая фоновая задача — карточкой на Пульте: что делает, план с отметками
 (сделано / делаю / ждёт), полоса хода, сколько идёт, кнопка «Журнал задачи». Задача кончилась — карточка уходит. Данные — из
 события task (Task.public: status_ru и todos — только у идущих)."""
 import json, os, re, sys, tempfile, time, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

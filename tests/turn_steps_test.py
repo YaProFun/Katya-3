@@ -3,7 +3,7 @@ _turn_prepare → _turn_steps → _turn_finish. Проверка следит, �
 900 строк, и что о сбое модели сообщается по той модели, которой шёл ход (e.turn_prof: экономный режим или запасная)."""
 import ast, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

@@ -1,4 +1,4 @@
-"""Ссылки в ответах (26.11, владелец): «Ссылка не нажимается в ответе Лиры в беседе и в виджете на компьютере. В виджете ещё
+"""Ссылки в ответах (26.11, владелец): «Ссылка не нажимается в ответе Кати в беседе и в виджете на компьютере. В виджете ещё
 и она обрезается… на просьбу открыть в браузере — открыла, но не в браузере, а в программе z-code».
 - студия: голая https-ссылка в ответе — ссылка (длинная — короче, целиком в подсказке), не разъезжается;
 - виджет: то же в карточке ответа и в «целиком»; длинная строка переносится, а не обрезается;
@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -73,7 +73,7 @@ with sync_playwright() as p:
 # ---------- «Открой в браузере» — та самая ссылка, без модели ----------
 sys.path.insert(0, str(ROOT / "core"))
 dry = Path(tempfile.mkdtemp()) / "launch.jsonl"
-os.environ["DEWIAR_DRY_TOOLS"] = str(dry)
+os.environ["KATYA3_DRY_TOOLS"] = str(dry)
 import acts_quick  # noqa: E402
 
 

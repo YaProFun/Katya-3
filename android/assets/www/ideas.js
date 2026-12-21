@@ -1,15 +1,15 @@
-/* «Идеи Лиры» на телефоне (0.59; владелец 28.10: «видеть идеи красиво, за что проголосовали другие, есть ли уже моя, если нет —
-   добавить, и повлиять на рейтинг голосом; сделанные — со страницами и поиском»). Лист #sh-ideas из «Всё» и «Настройки» → «Идеи Лиры»:
+/* «Идеи Кати» на телефоне (0.59; владелец 28.10: «видеть идеи красиво, за что проголосовали другие, есть ли уже моя, если нет —
+   добавить, и повлиять на рейтинг голосом; сделанные — со страницами и поиском»). Лист #sh-ideas из «Всё» и «Настройки» → «Идеи Кати»:
    «Опишите идею» (похожие — сразу, поддержать голосом; нет — «Предложить»), вкладки «Будем делать» / «Сделано» / «Мои»,
    поиск, «Ещё» (страницы). Сайт: cloud.php ?p=/ideas, /ideas/similar, /ideas/vote, /ideas/new; голос — с устройства
-   (X-Dewiar-Dev — devId(), сайт хранит отпечаток). Новое в плане с прошлого раза — «новое» (pref idea_seen). */
+   (X-YaPro Katya_3 Осмысление-Dev — devId(), сайт хранит отпечаток). Новое в плане с прошлого раза — «новое» (pref idea_seen). */
 "use strict";
 const IDEA_SVG = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 const IDV = { tab: "plan", q: "", page: 1, items: [], d: null, sim: [], seen: +(prefGet("idea_seen") || 0), simT: 0, findT: 0, busy: false };
 const ideaBase = () => CLOUD_URL.split("?")[0];
 async function ideaCall(path, params, body) {
   const qs = Object.entries(params || {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => "&" + k + "=" + encodeURIComponent(v)).join("");
-  const r = await http(body ? "POST" : "GET", ideaBase() + "?p=" + path + qs, { headers: { "X-Dewiar-Dev": devId(), "Content-Type": "application/json" }, body: body || null, timeout: 15000 });
+  const r = await http(body ? "POST" : "GET", ideaBase() + "?p=" + path + qs, { headers: { "X-YaPro Katya_3 Осмысление-Dev": devId(), "Content-Type": "application/json" }, body: body || null, timeout: 15000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status >= 400) throw new Error((d.error && d.error.message) || "сайт ответил " + r.status);
   return d;
@@ -27,10 +27,10 @@ function ideaItem(x) {
 function ideasHtml() {
   const d = IDV.d || { counts: {} }, c = d.counts || {};
   const tab = (k, t) => `<button role="tab" data-itab="${k}" class="${IDV.tab === k ? "on" : ""}" aria-selected="${IDV.tab === k}"><span>${t}</span>${c[k] ? `<b>${c[k]}</b>` : ""}</button>`;
-  const empty = IDV.q ? `По «${esc(IDV.q)}» ничего — предложите это сверху.` : IDV.tab === "mine" ? "Вы ещё не предлагали идей — напишите сверху, что Лире уметь."
+  const empty = IDV.q ? `По «${esc(IDV.q)}» ничего — предложите это сверху.` : IDV.tab === "mine" ? "Вы ещё не предлагали идей — напишите сверху, что Кате уметь."
     : IDV.tab === "done" ? "Здесь появятся сделанные идеи — с версией." : "Пока пусто — станьте первым.";
-  return `<p class="hint" style="margin-top:0">Что Лире уметь дальше — решаем вместе. Поддержите голосом нужное: чем больше голосов, тем раньше возьмёмся.</p>
-    <div class="idnew"><div class="idq">${IDEA_SVG}<input id="idq" maxlength="120" placeholder="Ваша идея в двух словах: что Лире уметь?" value="${esc(IDV.draft || "")}"></div>
+  return `<p class="hint" style="margin-top:0">Что Кате уметь дальше — решаем вместе. Поддержите голосом нужное: чем больше голосов, тем раньше возьмёмся.</p>
+    <div class="idnew"><div class="idq">${IDEA_SVG}<input id="idq" maxlength="120" placeholder="Ваша идея в двух словах: что Кате уметь?" value="${esc(IDV.draft || "")}"></div>
       <div id="idsim"></div><div id="idsend"><textarea id="idbody" rows="2" maxlength="2000" placeholder="Подробнее (необязательно)"></textarea>
       <button class="btn p w" id="idgo">Предложить идею</button></div><div class="res" id="idres"></div></div>
     <div class="idtabs" role="tablist">${tab("plan", "В планах")}${tab("done", "Сделано")}${tab("mine", "Мои")}</div>
@@ -106,9 +106,9 @@ async function ideaSuggest(title, text) {
       // №440: версия компьютера (1.x) человеку с телефоном (0.9.x) — с подписью, иначе «1.0.53» кажется будущей
       if (x.status === "done") return `Это уже сделано${x.ver ? " в версии " + x.ver + (/^1\./.test(x.ver) ? " для компьютера" : "") : ""}: «${x.title}». Скажи об этом и предложи обновиться.`;
       if (!x.voted) x = Object.assign({}, x, await ideaCall("/ideas/vote", {}, { id: x.id, on: true }));
-      return `Похожая идея уже есть: «${x.title}» — голос за неё отдан (голосов: ${x.votes}). Скажи коротко: такую уже предлагали, проголосовала; все идеи — «Всё» → «Идеи Лиры».`; }
+      return `Похожая идея уже есть: «${x.title}» — голос за неё отдан (голосов: ${x.votes}). Скажи коротко: такую уже предлагали, проголосовала; все идеи — «Всё» → «Идеи Кати».`; }
     const d = await ideaCall("/ideas/new", {}, { title, text: String(text || "").slice(0, 2000), who: S.who || S.user_name || "", app: D.web ? "web" : "phone" });
-    return `Идея «${d.item.title}» отправлена разработчику — на рассмотрении. Скажи коротко, что предложила; посмотреть — «Всё» → «Идеи Лиры».`;
+    return `Идея «${d.item.title}» отправлена разработчику — на рассмотрении. Скажи коротко, что предложила; посмотреть — «Всё» → «Идеи Кати».`;
   } catch (e) { return "Ошибка: идея не отправилась — " + (e.message || e) + ". Скажи об этом коротко."; }
 }
 function openIdeas() { openSheet("#sh-ideas"); IDV.d = null; ideasRender(); ideasLoad(); }

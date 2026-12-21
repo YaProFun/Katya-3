@@ -4,7 +4,7 @@ API Ollama получает num_ctx под настоящий размер за�
 перезагрузка модели); своё число — "num_ctx" в профиле."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import llm  # noqa: E402
 fails = []

@@ -1,10 +1,10 @@
 """Телефон по отзывам первых людей (10.10): понятное подключение «мозга» при первом запуске; фото и файлы — показать
-Лире (скрепка у поля ввода); длинный ответ — в рамке с «Копировать», «В заметки», «Скачать»; «сохранила заметкой»
+Кате (скрепка у поля ввода); длинный ответ — в рамке с «Копировать», «В заметки», «Скачать»; «сохранила заметкой»
 без save_note — не верим, просим сделать по-настоящему. Страница приложения в Chromium, модель — заглушка."""
 import json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
 fails = []
 
@@ -65,12 +65,12 @@ try:
         # первый запуск: одна главная кнопка — бесплатно; остальное — второй кнопкой
         first = pg.evaluate("() => [...document.querySelectorAll('#card .start button')].map(b => b.textContent)")
         # 23.10 (№216): второе устройство — код, а не вторая заявка
-        ok(first == ["Подключить мозг Dewiar", "Dewiar уже есть на компьютере — ввести код", "Свой ключ или своя модель"], f"первый запуск — понятные кнопки: {first}")
+        ok(first == ["Подключить мозг YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление уже есть на компьютере — ввести код", "Свой ключ или своя модель"], f"первый запуск — понятные кнопки: {first}")
         ok("подключить" in pg.evaluate("document.querySelector('#bot').textContent") and "Ollama" not in pg.content().split('id="sheet')[0],
            "приветствие простыми словами, без названий моделей")
         pg.evaluate("openBrain()"); pg.wait_for_timeout(400)
         tiles = pg.evaluate("() => [...document.querySelectorAll('.tiles > .tile')].map(t => [t.querySelector('b').textContent, !!t.closest('details.pro')])")
-        ok(tiles[0] == ["Подключить мозг Dewiar", False] and all(pro for n, pro in tiles if n in ("Своя модель", "Ключ любимого сервиса")),
+        ok(tiles[0] == ["Подключить мозг YaPro Katya_3 Осмысление", False] and all(pro for n, pro in tiles if n in ("Своя модель", "Ключ любимого сервиса")),
            f"в выборе мозга — сначала бесплатно, своя модель и ключи — в «Для опытных»: {tiles}")
         ok(not pg.evaluate("() => [...document.querySelectorAll('.card, .tile')].some(e => getComputedStyle(e).borderTopWidth !== '0px')"),
            "карточки и плитки — без рамок (стекло и тень)")
@@ -122,7 +122,7 @@ try:
         ok(pg.evaluate("notes().length") == n0 + 1 and "Belhard" in pg.evaluate("notes().slice(-1)[0].text"), "«В заметки» — заметка появилась")
         pg.click("#bot .acts button[data-a=save]"); pg.wait_for_timeout(200)
         dl = pg.evaluate("window._downloads || []")
-        ok(dl and dl[-1][0].endswith(".md") and "Belhard" in dl[-1][1], f"«Скачать» — файл в «Загрузки/Dewiar»: {dl and dl[-1][0]}")
+        ok(dl and dl[-1][0].endswith(".md") and "Belhard" in dl[-1][1], f"«Скачать» — файл в «Загрузки/YaPro Katya_3 Осмысление»: {dl and dl[-1][0]}")
         pg.evaluate("showBot('Коротко.')")
         ok(pg.evaluate("document.querySelector('#bot').className") == "" and not pg.evaluate("document.querySelector('#stage').classList.contains('long')"),
            "короткий ответ — как раньше, без рамки")
@@ -137,8 +137,8 @@ try:
         b.close()
 finally:
     mock.terminate()
-src = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
+src = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
 ok("EXTRA_ALLOW_MULTIPLE" in src and "getAcceptTypes" in src and "getClipData" in src, "Android: выбор фото и файлов, несколько сразу")
-ok("public boolean copy(" in (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8"), "Android: копирование в буфер")
+ok("public boolean copy(" in (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8"), "Android: копирование в буфер")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

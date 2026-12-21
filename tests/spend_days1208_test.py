@@ -10,7 +10,7 @@
 import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # общий модуль
     pg = b.new_page(); pg.set_content("<script>" + (ROOT / "ui/assets/spend.js").read_text(encoding="utf-8") + "</script>")
-    g = pg.evaluate("""(IT) => { const S = DewiarSpend, ops = IT.slice().sort(S.newest), d = S.days(ops, x => x.amount);
+    g = pg.evaluate("""(IT) => { const S = Katya3Spend, ops = IT.slice().sort(S.newest), d = S.days(ops, x => x.amount);
       return { n: d.length, page: S.DAYS_PAGE, first: [d[0].title, d[0].sub, d[0].sum], second: [d[1].title, d[1].sub], third: [d[2].title, d[2].sub, d[2].sum, d[2].items.length],
                order: d.every((x, i) => !i || d[i - 1].iso > x.iso), clock: S.clock(IT[1]),
                late: S.clock(Object.assign({}, IT[1], { created: IT[1].created + 86400 })) }; }""", items)

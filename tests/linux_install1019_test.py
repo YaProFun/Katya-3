@@ -6,7 +6,7 @@ install.sh в корне — узнаёт систему по /etc/os-release и
 настоящего пакета в папку и удаление."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -24,7 +24,7 @@ ok(subprocess.run(["bash", "-n", str(SH)]).returncode == 0, "install.sh без �
 def dry(osrel, *extra):
     f = tmp / "os-release"; f.write_text(osrel, encoding="utf-8")
     r = subprocess.run(["bash", str(SH), "--dry-run", "--yes", *extra], capture_output=True, text=True, timeout=60,
-                       env=dict(os.environ, DEWIAR_OS_RELEASE=str(f), DEWIAR_ROOT_DIR=str(tmp / "dry")))
+                       env=dict(os.environ, KATYA3_OS_RELEASE=str(f), KATYA3_ROOT_DIR=str(tmp / "dry")))
     return r.returncode, r.stdout + r.stderr
 
 
@@ -50,19 +50,19 @@ if shutil.which("dpkg-deb"):
     deb = subprocess.run(["bash", str(ROOT / "tools/build_deb.sh"), str(tmp / "dist")], capture_output=True, text=True).stdout.strip().splitlines()[-1]
     root = tmp / "root"
     f = tmp / "os-release"; f.write_text('NAME="Arch Linux"\nID=arch\n', encoding="utf-8")
-    env = dict(os.environ, DEWIAR_OS_RELEASE=str(f), DEWIAR_ROOT_DIR=str(root))
+    env = dict(os.environ, KATYA3_OS_RELEASE=str(f), KATYA3_ROOT_DIR=str(root))
     r = subprocess.run(["bash", str(SH), "--yes", "--no-deps", "--no-postinst", "--deb", deb], capture_output=True, text=True, timeout=300, env=env)
-    files = (root / "opt/dewiar/.installed-files").read_text(encoding="utf-8").split() if (root / "opt/dewiar/.installed-files").exists() else []
-    ok(r.returncode == 0 and (root / "opt/dewiar/core/main.py").is_file() and (root / "usr/bin/dewiar").is_file()
-       and (root / "usr/share/applications/dewiar.desktop").is_file() and os.access(root / "usr/bin/dewiar", os.X_OK),
-       f"пакет разложен без dpkg: /opt/dewiar, запуск dewiar, меню приложений: {r.stdout[-300:]}{r.stderr[-300:]}")
-    ok("/usr/bin/dewiar" in files and (root / "opt/dewiar/install.sh").is_file(), "список файлов для удаления; install.sh — внутри (им и обновляется)")
+    files = (root / "opt/katya3/.installed-files").read_text(encoding="utf-8").split() if (root / "opt/katya3/.installed-files").exists() else []
+    ok(r.returncode == 0 and (root / "opt/katya3/core/main.py").is_file() and (root / "usr/bin/katya3").is_file()
+       and (root / "usr/share/applications/katya3.desktop").is_file() and os.access(root / "usr/bin/katya3", os.X_OK),
+       f"пакет разложен без dpkg: /opt/katya3, запуск katya3, меню приложений: {r.stdout[-300:]}{r.stderr[-300:]}")
+    ok("/usr/bin/katya3" in files and (root / "opt/katya3/install.sh").is_file(), "список файлов для удаления; install.sh — внутри (им и обновляется)")
     app_src = (ROOT / "ui/app.py").read_text(encoding="utf-8")
-    ok('"/opt/dewiar/install.sh", "--yes", "--no-deps", "--deb"' in app_src and 'shutil.which("dpkg")' in app_src,
+    ok('"/opt/katya3/install.sh", "--yes", "--no-deps", "--deb"' in app_src and 'shutil.which("dpkg")' in app_src,
        "обновление из программы там, где нет dpkg, — через install.sh")
     r = subprocess.run(["bash", str(SH), "--remove"], capture_output=True, text=True, timeout=120, env=env)
-    ok(r.returncode == 0 and not (root / "opt/dewiar").exists() and not (root / "usr/bin/dewiar").exists()
-       and not (root / "usr/share/applications/dewiar.desktop").exists(), f"--remove убирает разложенное: {r.stdout[-200:]}{r.stderr[-200:]}")
+    ok(r.returncode == 0 and not (root / "opt/katya3").exists() and not (root / "usr/bin/katya3").exists()
+       and not (root / "usr/share/applications/katya3.desktop").exists(), f"--remove убирает разложенное: {r.stdout[-200:]}{r.stderr[-200:]}")
 else:
     print("нет dpkg-deb — раскладку пакета не проверяю")
 shutil.rmtree(tmp, ignore_errors=True)

@@ -2,13 +2,13 @@
 Вместо микрофона — WAV со сценарием, вместо vLLM — mock_llm.py, голос — eSpeak (в тишину).
 Проверяет: имя → вопрос → потоковый ответ → озвучка; перебивание другим именем со
 сменой персонажа; продолжение разговора без имени; вырезание <think>.
-    python3 tests/e2e_voice_test.py /tmp/dewiar-test-audio/scenario.wav"""
+    python3 tests/e2e_voice_test.py /tmp/katya3-test-audio/scenario.wav"""
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 WAV = sys.argv[1]
 if os.environ.get("SCENARIO") in ("smart_barge", "half_stop"):   # «хватит» поверх рассказа слышит модель имён Vosk
@@ -26,25 +26,25 @@ tmp = Path(tempfile.mkdtemp())
 (tmp / "cfg/personas").mkdir(parents=True, exist_ok=True)
 (tmp / "cfg/personas/deviar.json").write_text(json.dumps({"name": "Девиар", "gender": "male", "wake": ["девиар"], "style": "nexus",
     "character": "Тебя зовут Девиар. Ты внимательный помощник."}, ensure_ascii=False), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "state"),
-           DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="0" if os.environ.get("SCENARIO") == "half_stop" else "1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "state"),
+           KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="0" if os.environ.get("SCENARIO") == "half_stop" else "1")
 # Что «распознает» сервер для каждой фразы сценария (по порядку). Сценарий:
 #   фоновая фраза без имени → «Девиар, …» (имени нет в словаре Vosk — ловит точная модель) →
-#   «Патрик, расскажи историю» → посреди рассказа «Лира, привет» → «как дела» без имени →
-#   снова история Патрика → посреди неё «Девиар, привет» (перебивание фирменным именем).
-SCRIPT = ["Игра была отличной.", "Девиар, сколько будет два плюс два?", "Патрик, расскажи историю.", "Лира, привет!",
-          "Как дела?", "Патрик, расскажи историю.", "Девиар, привет!"]
+#   «Катерина, расскажи историю» → посреди рассказа «Катя, привет» → «как дела» без имени →
+#   снова история Катерины → посреди неё «Девиар, привет» (перебивание фирменным именем).
+SCRIPT = ["Игра была отличной.", "Девиар, сколько будет два плюс два?", "Катерина, расскажи историю.", "Катя, привет!",
+          "Как дела?", "Катерина, расскажи историю.", "Девиар, привет!"]
 if os.environ.get("SCENARIO") == "classic":
-    SCRIPT = ["Патрик, сколько будет два плюс два?", "Патрик, расскажи историю.", "Лира, привет!", "Как дела?"]
+    SCRIPT = ["Катерина, сколько будет два плюс два?", "Катерина, расскажи историю.", "Катя, привет!", "Как дела?"]
 if os.environ.get("SCENARIO") == "long_barge":
     # перебивание речью случается раньше проверки имени, поэтому распознаётся одна целая фраза
-    SCRIPT = ["Патрик, расскажи историю.", "Девиар, подожди, расскажи лучше про космос и звёзды."]
+    SCRIPT = ["Катерина, расскажи историю.", "Девиар, подожди, расскажи лучше про космос и звёзды."]
 if os.environ.get("SCENARIO") == "smart_barge":
-    SCRIPT = ["Патрик, расскажи историю.", "Патрик, расскажи историю.", "Подожди, лучше расскажи про космос."]
+    SCRIPT = ["Катерина, расскажи историю.", "Катерина, расскажи историю.", "Подожди, лучше расскажи про космос."]
 if os.environ.get("SCENARIO") == "half_stop":      # без эхоподавления: «хватит» поверх рассказа всё равно слышно
-    SCRIPT = ["Патрик, расскажи историю.", "Патрик, расскажи историю.", "Подожди, лучше расскажи про космос."]
+    SCRIPT = ["Катерина, расскажи историю.", "Катерина, расскажи историю.", "Подожди, лучше расскажи про космос."]
 # Разговор общий: ответы других персонажей приходят модели в истории. Заглушка повторяет только последнюю реплику —
-# иначе ответ Лиры растягивается на всю историю и «как дела» попадает на её речь.
+# иначе ответ Кати растягивается на всю историю и «как дела» попадает на её речь.
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)] + SCRIPT, env=dict(os.environ, MOCK_ECHO_LAST="1"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", WAV, "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -92,14 +92,14 @@ checks = {
     "think вырезан": all("надо ответить" not in a for a in answers),
     "звучал голос (speaking)": any(e["type"] == "state" and e["state"] == "speaking" for e in events),
     "перебивание сработало": any(e["type"] == "interrupted" for e in events),
-    "переключились на Лиру": any(e["type"] == "persona" and e["persona"] == "lira" for e in events),
-    "Лира ответила": any(a.startswith("Я Лира") for a in answers),
+    "переключились на Катю": any(e["type"] == "persona" and e["persona"] == "katya" for e in events),
+    "Катя ответила": any(a.startswith("Я Катя") for a in answers),
     "продолжение без имени": any("как дела" in a.lower() for a in answers),
-    "Девиар перебил Патрика": sum(e["type"] == "interrupted" for e in events) >= 2 and answers[-1].startswith("Я Девиар") and "привет" in answers[-1],
+    "Девиар перебил Катерины": sum(e["type"] == "interrupted" for e in events) >= 2 and answers[-1].startswith("Я Девиар") and "привет" in answers[-1],
 }
 if os.environ.get("SCENARIO") == "classic":
     checks = {k: v for k, v in checks.items() if "Девиар" not in k}
-    checks["Патрик ответил"] = any((a.startswith("Я Патрик") and "два плюс два" in a) or "будет 4" in a for a in answers)
+    checks["Катерина ответил"] = any((a.startswith("Я Катерина") and "два плюс два" in a) or "будет 4" in a for a in answers)
 if os.environ.get("SCENARIO") == "long_barge":
     t_int = next((e["t"] for e in events if e["type"] == "interrupted"), None)
     t_think = next((e["t"] for e in events if e["type"] == "heard" and "космос" in e.get("text", "")), None)
@@ -115,7 +115,7 @@ if os.environ.get("SCENARIO") == "smart_barge":
     checks = {"«хватит» остановило рассказ": t_stop is not None,
               "после «хватит» — тишина, без нового ответа": t_stop is not None and not after_stop,
               "перебил просто речью, без имени": t_speech is not None and (t_stop is None or t_speech > t_stop),
-              "ответил на сказанное поверх ответа": any("космос" in a for a in answers) and answers[-1].startswith("Я Патрик")}
+              "ответил на сказанное поверх ответа": any("космос" in a for a in answers) and answers[-1].startswith("Я Катерина")}
 if os.environ.get("SCENARIO") == "half_stop":
     ints = [e for e in events if e["type"] == "interrupted"]
     t_stop = next((e["t"] for e in ints if e.get("reason") in ("хватит", "стоп")), None)

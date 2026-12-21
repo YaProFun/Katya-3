@@ -1,6 +1,6 @@
 """№1190 (пакет 30.11): «Мои файлы» не видели файлы Word — у людей договоры и заявки годами лежат в старом .doc (Word
 97–2003), а читали мы только .docx. Теперь .doc читается своим разбором (core/msdoc.py, без сторонних библиотек):
-«Мои файлы», «Знания», file_read задач, папка ассистента, «Облако Лиры». Образец — tests/data/dogovor1190.doc
+«Мои файлы», «Знания», file_read задач, папка ассистента, «Облако Кати». Образец — tests/data/dogovor1190.doc
 (сохранён LibreOffice как «MS Word 97»); если есть LibreOffice — ещё большой русский и английский .doc."""
 import os
 import shutil
@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -46,7 +46,7 @@ except Exception as e:  # noqa: BLE001
 import tasks_files  # noqa: E402
 import workspace  # noqa: E402
 import drive  # noqa: E402
-ok(".doc" in tasks_files.DOC_EXT and ".doc" in drive.EXTS and drive.kind_of("a.doc") == "doc", "задачи и «Облако Лиры» — тоже")
+ok(".doc" in tasks_files.DOC_EXT and ".doc" in drive.EXTS and drive.kind_of("a.doc") == "doc", "задачи и «Облако Кати» — тоже")
 html = (ROOT / "ui/settings.html").read_text(encoding="utf-8")
 ok('id="kn-file" multiple accept=".pdf,.docx,.doc,' in html, "«Добавить файлы…» предлагает и .doc")
 so = shutil.which("soffice")

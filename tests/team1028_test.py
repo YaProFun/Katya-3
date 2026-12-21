@@ -1,5 +1,5 @@
 """«Команда» — поручения сотрудникам в Telegram (28.10, по макету «Команда», владелец: «прекрасны, идеальны»).
-Часть 1 — core/team.py с поддельным Telegram (DEWIAR_TG_API): бот компании, приглашения по коду, чужие не проходят,
+Часть 1 — core/team.py с поддельным Telegram (KATYA3_TG_API): бот компании, приглашения по коду, чужие не проходят,
 поручение с кнопками «Беру» → «Сделано» (отчёт и фото) → «Принять»; «Перенести…» — новый срок и причина; двое Иванов —
 вопрос «кому?»; поручение до входа сотрудника приходит после входа; напоминание за час и «просрочено»; «Вернуть с
 замечанием»; календарь и сводка для модели. Часть 2 — настоящее ядро: голосом «поручи Анне…» (мок модели), студия →
@@ -8,10 +8,10 @@ import json, os, re, socket, sys, tempfile, threading, time
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = ROOT / "tests"
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 
@@ -25,8 +25,8 @@ def free():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
 
-TOKEN = "987654321:AAHteamTokenForDewiarTests_abcdefghijk"
-PERSONAL = "123456789:AAHpersonalTokenForDewiarTests_abcdefg"
+TOKEN = "987654321:AAHteamTokenForKatya3Tests_abcdefghijk"
+PERSONAL = "123456789:AAHpersonalTokenForKatya3Tests_abcdefg"
 ANNA, IVAN, IVAN2, STRANGER = 601, 602, 603, 777
 JPEG = b"\xff\xd8\xff\xe0" + b"0" * 200 + b"\xff\xd9"
 
@@ -96,9 +96,9 @@ class H(BaseHTTPRequestHandler):
 TGP = free()
 srv = ThreadingHTTPServer(("127.0.0.1", TGP), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-os.environ["DEWIAR_TG_API"] = f"http://127.0.0.1:{TGP}"
+os.environ["KATYA3_TG_API"] = f"http://127.0.0.1:{TGP}"
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg0")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg0")
 sys.path.insert(0, str(ROOT / "core"))
 import team as T  # noqa: E402
 
@@ -293,12 +293,12 @@ st = tmp / "st"; st.mkdir()
 (st / "team.json").write_text((tmp / "team.json").read_text())
 (st / "team").mkdir(); [(st / "team" / f.name).write_bytes(f.read_bytes()) for f in (tmp / "team").iterdir()]
 (cfg / "team_bot.json").write_text((tmp / "team_bot.json").read_text())
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "user_name": "Михаил", "audio": {"sounds": False, "follow_up_seconds": 0},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "user_name": "Михаил", "audio": {"sounds": False, "follow_up_seconds": 0},
     "ui": {"news_seen": "99.0.0", "welcome": "done"}, "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False},
     "features": {"team": True, "games": True},
     "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(st), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(st), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 R, events = {}, []

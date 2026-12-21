@@ -1,4 +1,4 @@
-"""«Дозор» (0.58; владелец 28.10: «хожу по дому и раз в 5–10 минут смотрю, нет ли ответа… вот бы Лира так умела — смотрела
+"""«Дозор» (0.58; владелец 28.10: «хожу по дому и раз в 5–10 минут смотрю, нет ли ответа… вот бы Катя так умела — смотрела
 на экран по заданию и, если выполнено, сообщала на компе и на телефоне»; «описать везде, в уроках, в курсе… и показать»).
 Ядро: дозор за папкой (новый докачанный файл), страницей (слово или изменение), экраном (сначала своё сравнение, модель —
 только если экран изменился; «ДА — …» — готово); срок — сам кончается; «Стоп». Готово — голос, уведомление, конверт
@@ -6,9 +6,9 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import io, os, re, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 
@@ -123,7 +123,7 @@ _pings = [b["ping"] for b in e.close.sent if "ping" in b]      # рядом — 
 ok(_pings and _pings[0]["title"] == "👁 Дозор: готово" and "отчёт.pdf" in _pings[0]["text"], "своему телефону — уведомление (конверт своим устройствам)")
 ok(e.chat.sent and "отчёт.pdf" in e.chat.sent[0], "в Telegram — тоже")
 # экран: модель со зрением
-os.environ["DEWIAR_FAKE_SCREEN"] = str(tmp / "screen.png"); (tmp / "screen.png").write_bytes(A)
+os.environ["KATYA3_FAKE_SCREEN"] = str(tmp / "screen.png"); (tmp / "screen.png").write_bytes(A)
 asked = []
 
 
@@ -151,16 +151,16 @@ llm.stream_events = lambda prof, system, msgs, cancel=None, tools=None: (asked.a
 e4 = E()
 s4 = e4.watch_add({"kind": "screen", "what": "Claude ответил и дал файлы", "every_minutes": 2}); time.sleep(0.5)
 x4 = e4.watches.get(s4["id"])
-ok(len(asked) == 1 and x4["status"] == "active" and "окно Dewiar" in x4["note"] and not e4.said, f"«да» по панели «Дозор» самой Dewiar — не готово: {x4['note']!r}")
+ok(len(asked) == 1 and x4["status"] == "active" and "окно YaPro Katya_3 Осмысление" in x4["note"] and not e4.said, f"«да» по панели «Дозор» самой YaPro Katya_3 Осмысление — не готово: {x4['note']!r}")
 x5 = e4.watches.get(e4.watch_add({"kind": "screen", "what": "загрузка закончилась", "every_minutes": 2})["id"])
 llm.stream_events = lambda prof, system, msgs, cancel=None, tools=None: (asked.append(msgs) or iter([("text", "ДА — в окне загрузок 100%")]))
 e4._watch_check(x5); time.sleep(0.3)
 ok(x5["status"] == "active" and "проверю ещё раз" in x5["note"], f"первое «да» сразу после начала — перепроверю: {x5['note']!r}")
 e4.watches.stop(x5["id"]); asked.clear()
 llm.stream_events = lambda prof, system, msgs, cancel=None, tools=None: (asked.append(msgs) or iter([("text", "ДА — в правой панели «Дозор» виден текст условия")]))
-ok("Окна самой Dewiar" in W.VERDICT_SYSTEM, "модели сказано: окна Dewiar (студия, «Дозор») с текстом условия — не результат")
+ok("Окна самой YaPro Katya_3 Осмысление" in W.VERDICT_SYSTEM, "модели сказано: окна YaPro Katya_3 Осмысление (студия, «Дозор») с текстом условия — не результат")
 (tmp / "screen.png").write_bytes(B); e4._watch_check(x4); time.sleep(0.3)
-ok(len(asked) == 1 and x4["status"] == "active" and "окно Dewiar" in x4["note"], f"«да» по панели «Дозор» самой Dewiar (три экрана) — не результат: {x4['note']!r}")
+ok(len(asked) == 1 and x4["status"] == "active" and "окно YaPro Katya_3 Осмысление" in x4["note"], f"«да» по панели «Дозор» самой YaPro Katya_3 Осмысление (три экрана) — не результат: {x4['note']!r}")
 llm.stream_events = lambda prof, system, msgs, cancel=None, tools=None: (asked.append(msgs) or iter([("text", "ДА — в браузере Claude: ответ и кнопки скачать ARK и ZIP")]))
 (tmp / "screen.png").write_bytes(A); e4._watch_check(x4); time.sleep(0.3)
 ok(len(asked) == 2 and x4["status"] == "done", "в окне Claude появились файлы — готово")
@@ -212,7 +212,7 @@ with sync_playwright() as p:
       $('nav button[data-p="watch"]').click(); }""", ST)
     pg.wait_for_timeout(600)
     t = pg.inner_text("#p-watch")
-    ok("Лира присмотрит и скажет, когда готово" in t and "Claude ответил" in t and "смотрела в" in t and "появился файл «фильм.mp4»" in t,
+    ok("Катя присмотрит и скажет, когда готово" in t and "Claude ответил" in t and "смотрела в" in t and "появился файл «фильм.mp4»" in t,
        "раздел «Дозор»: что это, что ждёт сейчас (с последней проверкой), чем кончилось")
     ok(pg.evaluate("document.querySelector('#wt-dot').classList.contains('on')"), "в меню — точка, пока идёт дозор")
     if SHOTS: pg.screenshot(path=str(Path(SHOTS) / "studio-watch.png"), full_page=True)
@@ -225,8 +225,8 @@ with sync_playwright() as p:
     ok(["watch_stop", {"id": "a1"}] in pg.evaluate("_calls"), "«Стоп»")
     ok(pg.evaluate("HM_APPS.some(a => a.id === 'watch') && HM_DEFAULT.includes('watch')"), "на «Главной» — значок «Дозор»")
     nav = pg.evaluate("[...document.querySelectorAll('nav > *')].map(x => x.dataset.p || x.textContent)")
-    i = nav.index("Лира делает сама")
-    ok(nav[i + 1:i + 3] == ["tasks", "watch"], f"в меню — группа «Лира делает сама»: «Задачи» и «Дозор» (28.10, владелец: «где разместить разумно»): {nav[i:i + 3]}")
+    i = nav.index("Катя делает сама")
+    ok(nav[i + 1:i + 3] == ["tasks", "watch"], f"в меню — группа «Катя делает сама»: «Задачи» и «Дозор» (28.10, владелец: «где разместить разумно»): {nav[i:i + 3]}")
     pg.set_viewport_size({"width": 720, "height": 1000}); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "узкое окно — без прокрутки вбок")
     # виджет
@@ -240,7 +240,7 @@ with sync_playwright() as p:
     ok(h.evaluate("document.getElementById('b-watch').hidden"), "виджет: дозоров нет — глаза нет")
     h.evaluate("(st) => core.emit('watch', st)", ST); h.wait_for_timeout(200)
     ok(not h.evaluate("document.getElementById('b-watch').hidden") and "Claude ответил" in h.evaluate("document.getElementById('b-watch').title"),
-       "идёт дозор — у виджета глаз, в подсказке — что Лира ждёт")
+       "идёт дозор — у виджета глаз, в подсказке — что Катя ждёт")
     h.click("#b-watch"); h.wait_for_timeout(100)
     calls = h.evaluate("window.apiCalls || []")      # с 0.71 — toggle_settings: второе нажатие сворачивает студию
     ok(["open_settings", "watch"] in calls or ["toggle_settings", "watch"] in calls, f"нажали на глаз — «Дозор» в студии: {calls[-2:]}")
@@ -260,7 +260,7 @@ with sync_playwright() as p:
       ownApply({ ts: Date.now(), ping: { title: '👁 Дозор: готово', text: 'Claude — файлы', wid: 'w1', what: 'Claude даст файлы ARK и ZIP', note: 'в окне Claude: кнопки скачать ARK и ZIP', dev: 'Рабочий', shot: { id: 'f1', key: 'k' } } });
       await new Promise(r => setTimeout(r, 300));
       const c = document.querySelector('.wcard'); return [c ? c.innerText : '', !!document.querySelector('#wshot img')]; }""")
-    ok("Лира увидела: в окне Claude" in r[0] and "Не то — ждать дальше" in r[0] and r[1], f"телефон: карточка «Дозор» — что ждали, что увидела, снимок: {r[0][:80]!r}")
+    ok("Катя увидела: в окне Claude" in r[0] and "Не то — ждать дальше" in r[0] and r[1], f"телефон: карточка «Дозор» — что ждали, что увидела, снимок: {r[0][:80]!r}")
     pg.click("#w-more"); pg.wait_for_timeout(200)
     ok(pg.evaluate("sentOwn") == [{"watch_more": {"id": "w1", "why": "в окне Claude: кнопки скачать ARK и ZIP"}}], "«Не то — ждать дальше» — компьютеру")
     b.close()
@@ -272,6 +272,6 @@ guide = {a["id"]: a for a in json.loads((ROOT / "data/guide.json").read_text(enc
 tricks = json.loads((ROOT / "data/tricks.json").read_text(encoding="utf-8"))
 ok("watch" in guide and any(l["title"].startswith("Дозор") and any(s_.get("open") == "watch" for s_ in l["steps"]) for c in course.COURSES for l in c["lessons"])
    and any(g["id"] == "watch" for g in tricks["groups"]) and re.search(r"\n  watch: \{", (ROOT / "ui/assets/help.js").read_text(encoding="utf-8")),
-   "описано: статья в справке, урок в курсе «Лира для работы», «Что я умею», «?» в разделе")
+   "описано: статья в справке, урок в курсе «Катя для работы», «Что я умею», «?» в разделе")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

@@ -17,11 +17,11 @@ from pathlib import Path
 
 import httpx
 
-log = logging.getLogger("dewiar.radio")
-API = [s for s in [os.environ.get("DEWIAR_RADIO_API", "")] if s] or [
+log = logging.getLogger("katya3.radio")
+API = [s for s in [os.environ.get("KATYA3_RADIO_API", "")] if s] or [
     "https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info",
     "https://all.api.radio-browser.info"]
-UA = {"User-Agent": "Dewiar/0.17 (voice assistant)"}           # каталог radio-browser просит честно называть программу
+UA = {"User-Agent": "YaPro Katya_3 Осмысление/0.17 (voice assistant)"}           # каталог radio-browser просит честно называть программу
 # Потоки: многие станции (101.ru, hostingradio…) не отдают звук «непонятным» программам — представляемся браузером
 STREAM_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 RATE = 44100                                                    # Гц; звук s16le — 2 байта на отсчёт
@@ -122,7 +122,7 @@ def diagnose(ff, url, timeout=20):
     nw = 0x08000000 if os.name == "nt" else 0       # Windows: CREATE_NO_WINDOW — без мелькающего окна консоли
     last = lambda b: ((b or b"").decode(errors="replace").strip().splitlines() or [""])[-1][:200]  # noqa: E731
     if not ff:
-        return "нет ffmpeg — без него радио не играет", "переустановите Dewiar (или: sudo apt install ffmpeg)"
+        return "нет ffmpeg — без него радио не играет", "переустановите YaPro Katya_3 Осмысление (или: sudo apt install ffmpeg)"
     try:
         r = subprocess.run([ff, "-hide_banner", "-version"], capture_output=True, timeout=15, stdin=subprocess.DEVNULL, creationflags=nw)
         if r.returncode != 0:
@@ -435,7 +435,7 @@ class Radio:
         """Остановить текущее и запустить station ({"name", "url", …}); ss — с какой секунды (файл); RadioError — нет ffmpeg."""
         ff = self.ffmpeg()
         if not ff:
-            raise RadioError("для радио нужен ffmpeg, а он не запускается — переустановите ffmpeg (sudo apt install --reinstall ffmpeg) или Dewiar")
+            raise RadioError("для радио нужен ffmpeg, а он не запускается — переустановите ffmpeg (sudo apt install --reinstall ffmpeg) или YaPro Katya_3 Осмысление")
         self._ff = ff
         real = playlist_stream(station.get("url") or "")
         if real:                                       # №920: ссылка на список (.m3u, .pls) — играем поток из него

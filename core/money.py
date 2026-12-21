@@ -23,7 +23,7 @@ CURRENCIES = {"BYN": ("руб.", r"бел(?:орусск\w*)?\s*руб\w*|byn|br
               "KGS": ("сом", r"киргизск\w*\s*сом\w*|кыргызск\w*\s*сом\w*|kgs"), "AMD": ("֏", r"драм\w*|amd|֏"),
               "GEL": ("₾", r"лари\b|gel|₾"), "AZN": ("₼", r"манат\w*|azn|₼"), "MDL": ("лей", r"молдавск\w*\s*ле\w*|mdl"),
               "GBP": ("£", r"фунт\w*\s*стерлинг\w*|фунт\w*|gbp|£"), "ILS": ("₪", r"шекел\w*|ils|₪"), "CZK": ("Kč", r"чешск\w*\s*крон\w*|czk"),
-              "TRY": ("₺", r"турецк\w*\s*лир\w*|₺")}       # просто «лира» — имя помощницы, не валюта
+              "TRY": ("₺", r"турецк\w*\s*лир\w*|₺")}       # просто «катя» — имя помощницы, не валюта
 _EURO = "DE FR IT ES PT NL BE AT FI IE GR SK SI EE LV LT LU MT CY HR".split()
 COUNTRY_CUR = dict({"BY": "BYN", "RU": "RUB", "UA": "UAH", "KZ": "KZT", "UZ": "UZS", "KG": "KGS", "AM": "AMD", "GE": "GEL",
                     "AZ": "AZN", "MD": "MDL", "PL": "PLN", "US": "USD", "GB": "GBP", "IL": "ILS", "CZ": "CZK", "TR": "TRY",
@@ -57,9 +57,9 @@ def _country_of_locale(name):
 
 def region_country():
     """Страна из настроек системы: Windows — «Регион» (GetUserDefaultGeoName), иначе язык и формат (uk-UA);
-    Linux — LC_MONETARY/LC_ALL/LANG; потом часовой пояс. DEWIAR_REGION — подменить (проверки). -> «UA» | ""."""
+    Linux — LC_MONETARY/LC_ALL/LANG; потом часовой пояс. KATYA3_REGION — подменить (проверки). -> «UA» | ""."""
     import os, sys
-    env = os.environ.get("DEWIAR_REGION")
+    env = os.environ.get("KATYA3_REGION")
     if env is not None:
         return env.strip().upper()[:2]
     if sys.platform == "win32":
@@ -363,7 +363,7 @@ def _clean_note(rest):
 
 
 def parse(text, default_currency="BYN"):
-    """Обращение и вежливость перед тратой («Лира, будь добра, запиши…», «…, пожалуйста») — общий слой core/lead.py
+    """Обращение и вежливость перед тратой («Катя, будь добра, запиши…», «…, пожалуйста») — общий слой core/lead.py
     (1.1.97, набор «Денег»: было 39 % с такими вариантами); дальше — _parse."""
     return __import__("lead").parse_with(lambda x: _parse(x, default_currency), (text or "").strip())
 
@@ -686,7 +686,7 @@ def parse_more(text, last, default_currency="BYN"):
 
 
 # ---- поправка и удаление записи словами (владелец 15.12, пакет 1481: «если оставил расход, а потом попытался отменить или
-# откорректировать, Лира не понимала и не видела его»). Слой, а не фраза: классы — tests/money_fix1215_test.py; то же —
+# откорректировать, Катя не понимала и не видела его»). Слой, а не фраза: классы — tests/money_fix1215_test.py; то же —
 # android/assets/www/moneyparse.js. Какую запись править, решает программа по записям (acts_day._money_fix), не модель.
 _BOOK = r"(?:расход\w*|трат\w*|доход\w*|покупк\w*)"
 _DEL_V = r"(?:отмени|удали|убери|сотри|вычеркни)"
@@ -822,7 +822,7 @@ _NOT_ITEM = ("запи", "расх", "трат", "рубл", "руб", "копе
              "сего", "вчер", "завт", "пожа", "тоже", "надо", "нужн", "сдел", "внес", "внёс", "доба", "прос", "сказ", "гово", "поче",
              "разв", "сейч", "тепе", "толь", "было", "были", "была", "уже", "твой", "твоя", "меня", "мене", "тебе", "тебя", "забы",
              "почт", "прав", "точн", "ладн", "хоро", "долж", "этот", "этой", "того", "весь", "свою", "свой", "поже", "мой", "моих",
-             "дохо", "дене", "день", "деньг", "сумм", "итог", "сколь", "надо", "ведь", "тоже", "проч", "други", "лира", "лера", "патр", "dewi")   # и обращение к персонажу
+             "дохо", "дене", "день", "деньг", "сумм", "итог", "сколь", "надо", "ведь", "тоже", "проч", "други", "катя", "лера", "патр", "dewi")   # и обращение к персонажу
 
 
 def _item_stems(x):
@@ -984,7 +984,7 @@ class Money:
             try:
                 self.on_add(it)
             except Exception:  # noqa: BLE001
-                logging.getLogger("dewiar.money").exception("семья: трата не ушла")
+                logging.getLogger("katya3.money").exception("семья: трата не ушла")
         return it
 
     def update(self, iid, patch):
@@ -1001,7 +1001,7 @@ class Money:
             try:
                 self.on_update(dict(it))
             except Exception:  # noqa: BLE001
-                logging.getLogger("dewiar.money").exception("семья: правка не ушла")
+                logging.getLogger("katya3.money").exception("семья: правка не ушла")
         return it
 
     def upsert(self, item):
@@ -1049,7 +1049,7 @@ class Money:
             try:
                 self.on_delete(iid)
             except Exception:  # noqa: BLE001
-                logging.getLogger("dewiar.money").exception("семья: удаление не ушло")
+                logging.getLogger("katya3.money").exception("семья: удаление не ушло")
         return it
 
     def twin(self, kind, amount, currency=None, date=None, words="", within=900, since=0):  # noqa: C901

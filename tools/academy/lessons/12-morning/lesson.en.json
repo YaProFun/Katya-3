@@ -1,5 +1,5 @@
 {
- "title": "Lesson 12 · Morning with Lira",
+ "title": "Lesson 12 · Morning with Katya",
  "fps": 30,
  "gap_in": 0.32,
  "gap_scene": 1.0,
@@ -19,70 +19,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "Hi! This is “AI Academy”, lesson twelve — “Morning with Lira”.",
-   "tts": "Hi! This is AI Academy, lesson twelve — Morning with Lira."
+   "who": "katya",
+   "sub": "Hi! This is “AI Academy”, lesson twelve — “Morning with Katya”.",
+   "tts": "Hi! This is AI Academy, lesson twelve — Morning with Katya."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Every morning I open five apps: weather, calendar, mail, tasks…",
    "tts": "Every morning I open five apps: weather, calendar, mail, tasks…"
   },
   {
    "id": "s3a",
    "scene": "brief",
-   "who": "lira",
+   "who": "katya",
    "sub": "One summary instead of five: weather, meetings and today's tasks.",
    "tts": "One summary instead of five: weather, meetings and today's tasks."
   },
   {
    "id": "s4a",
    "scene": "work",
-   "who": "lira",
+   "who": "katya",
    "sub": "Employees — what's overdue and what's waiting for review. Clients — who to call today.",
    "tts": "Employees — what's overdue and what's waiting for review. Clients — who to call today."
   },
   {
    "id": "s5a",
    "scene": "mail",
-   "who": "lira",
+   "who": "katya",
    "sub": "Emails from people — briefly, newsletters — just a count. And what got done overnight.",
    "tts": "Emails from people — briefly, newsletters — just a count. And what got done overnight."
   },
   {
    "id": "s6a",
    "scene": "voice",
-   "who": "lira",
+   "who": "katya",
    "sub": "Say: “Tell me about the morning” — or I'll tell you myself at eight, by voice.",
    "tts": "Say: Tell me about the morning — or I'll tell you myself at eight, by voice."
   },
   {
    "id": "s7a",
    "scene": "phone",
-   "who": "lira",
+   "who": "katya",
    "sub": "The same summary comes to your phone too.",
    "tts": "The same summary comes to your phone too."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
-   "sub": "In the mornings — on the studio's “Home”, the “Morning with Lira” card.",
-   "tts": "In the mornings — on the studio's Home, the Morning with Lira card."
+   "who": "katya",
+   "sub": "In the mornings — on the studio's “Home”, the “Morning with Katya” card.",
+   "tts": "In the mornings — on the studio's Home, the Morning with Katya card."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

@@ -4,12 +4,12 @@
 (чистый цикл Python), и синтезирует так же. Проверяем:
 - пока голоса грузятся, поток ядра тикает без задержек (раньше — замирал на всё время загрузки);
 - синтез работает (речь — PCM int16), дикторы, скорость доходят до библиотеки;
-- словарь ударений — на диске (dewiar-dic.sqlite), процесс не держит его в памяти (отчёт 11.10: 1,6 ГБ), вариант
+- словарь ударений — на диске (katya3-dic.sqlite), процесс не держит его в памяти (отчёт 11.10: 1,6 ГБ), вариант
   с наибольшей вероятностью — как у vosk_tts; второй запуск словарь не собирает заново;
 - процесс голосов упал — следующая фраза поднимает его сама; ошибка синтеза — исключение, а не зависание."""
 import json, os, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
 FAILS = []
 
@@ -76,16 +76,16 @@ ok(max(gaps) < 0.5, f"пока голоса грузились, ядро не з
 ok(len(v.speakers) == 12 and all("gender" in s for s in v.speakers), f"дикторы определены: {len(v.speakers)}")
 rate, pcm = next(v.synth("Привет, мир", {"vosk": 1}, speed=1.0))
 ok(rate == 22050 and len(pcm) == 2 * (2205 * 2 + 5000), f"синтез через процесс: {len(pcm)} байт")
-ok((model / "dewiar-dic.sqlite").exists() and not (model / "dewiar-dic.pickle").exists(), "словарь ударений — на диске (sqlite), не в памяти")
+ok((model / "katya3-dic.sqlite").exists() and not (model / "katya3-dic.pickle").exists(), "словарь ударений — на диске (sqlite), не в памяти")
 reads1 = (model / "reads.log").read_text().split()
-built = (model / "dewiar-dic.sqlite").stat().st_mtime
+built = (model / "katya3-dic.sqlite").stat().st_mtime
 v.synth_.close()
 v2 = tts.VoskTTS(tmp)
-(model / "dewiar-speakers.json").unlink()
+(model / "katya3-speakers.json").unlink()
 v2._load(model)
 reads2 = (model / "reads.log").read_text().split()
 rate, pcm = next(v2.synth("Ещё раз", {"vosk": 0}))
-ok(reads2[-1] == "0" and reads1[-1] == "0" and len(pcm) == 2 * (2205 + 5000) and (model / "dewiar-dic.sqlite").stat().st_mtime == built,
+ok(reads2[-1] == "0" and reads1[-1] == "0" and len(pcm) == 2 * (2205 + 5000) and (model / "katya3-dic.sqlite").stat().st_mtime == built,
    f"модель словарь не разбирает, второй запуск не собирает его заново (строк прочитано моделью: {reads1[-1]} → {reads2[-1]}), слова на месте")
 # как vosk_tts: у слова — вариант с наибольшей вероятностью; «in» и [] работают; нет слова — KeyError
 import tts_worker as TW  # noqa: E402
@@ -106,8 +106,8 @@ os.environ["FAKE_LOAD"] = "0"
 
 
 def worker_rss(mode):
-    os.environ["DEWIAR_TTS_DIC"] = mode
-    for f in big.glob("dewiar-*"):
+    os.environ["KATYA3_TTS_DIC"] = mode
+    for f in big.glob("katya3-*"):
         f.unlink()
     w = tts.VoskTTS(tmp); w._load(big)
     next(w.synth("Привет", {"vosk": 0}))
@@ -120,7 +120,7 @@ import re  # noqa: E402
 if Path("/proc/self/status").exists():
     mem, disk = worker_rss("memory"), worker_rss("disk")
     ok(disk < mem - 40, f"процесс голосов: словарь на диске — {disk} МБ вместо {mem} МБ")
-os.environ.pop("DEWIAR_TTS_DIC", None)
+os.environ.pop("KATYA3_TTS_DIC", None)
 try:
     v2.synth_.synth_audio("сломайся"); ok(False, "ошибка синтеза — исключение")
 except RuntimeError as e:

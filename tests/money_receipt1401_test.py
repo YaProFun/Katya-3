@@ -4,7 +4,7 @@
 (дубль); «2 руб 70 коп на минералку, 37 руб до магазина, не 37 а 27» — одна трата из двух и пометка «минералку до магазина не а».
 
 Слой «Деньги» классами (разбор фраз — data/money_phrases.json и tests/money_layer1207_test.py):
-1) сумма — только из слов человека (эта просьба, прошлый обмен за 10 минут) или с чека: money.grounded / DewiarMoney.grounded —
+1) сумма — только из слов человека (эта просьба, прошлый обмен за 10 минут) или с чека: money.grounded / Katya3Money.grounded —
    одинаково на компьютере и телефоне; model money_add без такой суммы не записывается (tools_money, 09-brain-ask);
 2) «запиши в расходы» без суммы — op "ask": спросить сумму (и следующий ответ — трата) или прочитать недавнее фото чека;
    заметкой не становится (capture / noteparse);
@@ -20,7 +20,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money as M  # noqa: E402
 fails = []

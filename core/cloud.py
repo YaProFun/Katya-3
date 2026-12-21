@@ -1,8 +1,8 @@
-"""Dewiar Облако: модели сервера Dewiar по ключу (dw-…) и «заряд» в талерах.
+"""Legasy Brain 🧠: модели сервера YaPro Katya_3 Осмысление по ключу (dw-…) и «заряд» в талерах.
 
-Ключ выдаёт администратор Dewiar и пополняет его баланс; вместо ключа можно войти аккаунтом сайта (connect(account=True)).
+Ключ выдаёт администратор YaPro Katya_3 Осмысление и пополняет его баланс; вместо ключа можно войти аккаунтом сайта (connect(account=True)).
 Программа ходит к моделям через cloud.php на сайте как к обычному OpenAI-совместимому серверу (адрес …/cloud.php?p= —
-к нему приписывается /chat/completions): профиль модели "dewiar-cloud" в настройках llm. Человек видит не деньги,
+к нему приписывается /chat/completions): профиль модели "katya3-cloud" в настройках llm. Человек видит не деньги,
 а полосу заряда и сколько примерно ответов осталось. Серверная часть — server/dwrapp/cloud.php."""
 import os
 import logging
@@ -12,9 +12,9 @@ import time
 
 import httpx
 
-log = logging.getLogger("dewiar.cloud")
-DEFAULT_URL = "https://dewiar.pro/dwrapp/cloud.php"
-PROFILE_ID = "dewiar-cloud"
+log = logging.getLogger("katya3.cloud")
+DEFAULT_URL = "https://katya3.local/dwrapp/cloud.php"
+PROFILE_ID = "katya3-cloud"
 REFRESH = 600                       # заряд в фоне — раз в 10 минут
 AFTER_TURN = 20                     # и через 20 с после ответа облачной модели (не чаще)
 
@@ -24,7 +24,7 @@ class CloudError(Exception):
 
 
 def base_of(url):
-    """Адрес облака в любом виде -> https://…/cloud.php без параметров (пусто — облако на dewiar.pro)."""
+    """Адрес облака в любом виде -> https://…/cloud.php без параметров (пусто — облако на katya3.local)."""
     u =(url or "").strip() or DEFAULT_URL
     u = u.split("?", 1)[0].rstrip("/")
     if not u.startswith(("http://", "https://")):
@@ -40,7 +40,7 @@ def api_base(url):
 
 
 def is_cloud(profile):
-    """Профиль модели ведёт в облако Dewiar? (флаг cloud или адрес вида cloud.php?p=)"""
+    """Профиль модели ведёт в Legasy Brain 🧠? (флаг cloud или адрес вида cloud.php?p=)"""
     return bool(profile and (profile.get("cloud") or "cloud.php?p=" in (profile.get("base_url") or "")))
 
 
@@ -52,17 +52,17 @@ def norm_key(key):
 
 def fetch(url, key, path, timeout=10, body=None):
     """Запрос к облаку (GET, с body — POST) -> JSON-словарь. Ошибка — CloudError с текстом облака;
-    нет связи — с подсказкой, что делать, если dewiar.pro блокирует провайдер."""
+    нет связи — с подсказкой, что делать, если katya3.local блокирует провайдер."""
     try:
         h = {"Authorization": f"Bearer {norm_key(key)}"}
         r = httpx.post(api_base(url) + path, headers=h, json=body, timeout=timeout) if body is not None else \
             httpx.get(api_base(url) + path, headers=h, timeout=timeout)
     except httpx.ConnectError as e:
         from net import blocked_hint
-        raise CloudError("нет связи с облаком Dewiar — проверьте интернет." + blocked_hint()) from e
+        raise CloudError("нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет." + blocked_hint()) from e
     except httpx.TimeoutException as e:
         from net import blocked_hint
-        raise CloudError("облако Dewiar не ответило вовремя." + blocked_hint()) from e
+        raise CloudError("Legasy Brain 🧠 не ответило вовремя." + blocked_hint()) from e
     try:
         d = r.json()
     except ValueError:
@@ -83,7 +83,7 @@ def low_text(c):
     n = int(c.get("turns") or 0)
     left = f" — осталось около {n} " + ("ответа" if n % 10 == 1 and n % 100 != 11 else "ответов") + ". "
     co = c.get("company") if isinstance(c.get("company"), dict) else None
-    if co and co.get("own_wallet"):                    # руководитель со счётом dewiar.pro (30.11): заряд — его собственный
+    if co and co.get("own_wallet"):                    # руководитель со счётом katya3.local (30.11): заряд — его собственный
         co = None
     if co and co.get("role") != "owner":
         return (f"Баланс компании «{co.get('name')}» закончился — я не смогу отвечать, пока руководитель его не пополнит. " if c.get("empty")
@@ -91,7 +91,7 @@ def low_text(c):
     if co:
         return (f"Баланс компании «{co.get('name')}» закончился — сотрудники и я не сможем отвечать. " if c.get("empty")
                 else f"Баланс компании «{co.get('name')}» на исходе{left}") + "Пополнить: студия → «Мозг» → «Пополнить»."
-    return (("Талеры Dewiar закончились — пока вы не пополните, я не смогу отвечать. " if c.get("empty") else
+    return (("Талеры YaPro Katya_3 Осмысление закончились — пока вы не пополните, я не смогу отвечать. " if c.get("empty") else
              ("Талеры заканчиваются" if c.get("paid", True) else "Подарок почти закончился") + left)
             + "Пополнить: студия → «Мозг» → «Пополнить».")
 
@@ -126,7 +126,7 @@ def gift_month_text(g, lang="ru"):
                     + f" {dd.day}")                          # не strftime: «%-d» нет в Windows, «%B» — по языку системы
         except (ValueError, TypeError):
             when = "the end of the month"
-        return (f"Monthly gift: {amt} talers for Lira's answers. It is spent first; whatever you don't use by {when} "
+        return (f"Monthly gift: {amt} talers for Katya's answers. It is spent first; whatever you don't use by {when} "
                 "expires — and a new one arrives then.")
     amt = amt.replace(".", ",")
     try:
@@ -134,7 +134,7 @@ def gift_month_text(g, lang="ru"):
         when = f"{d} {MONTHS_GEN[m - 1]}"
     except (ValueError, IndexError):
         when = "конца месяца"
-    return (f"Подарок месяца: {amt} талера на ответы Лиры. Тратится первым; что не потратите до {when}, сгорит — "
+    return (f"Подарок месяца: {amt} талера на ответы Кати. Тратится первым; что не потратите до {when}, сгорит — "
             "тогда же придёт новый.")
 
 
@@ -144,7 +144,7 @@ def public(url, path, body=None, timeout=20):
         r = httpx.post(api_base(url) + path, json=body, timeout=timeout) if body is not None else httpx.get(api_base(url) + path, timeout=timeout)
     except httpx.HTTPError as e:
         from net import blocked_hint
-        raise CloudError("нет связи с облаком Dewiar — проверьте интернет." + blocked_hint()) from e
+        raise CloudError("нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет." + blocked_hint()) from e
     try:
         d = r.json()
     except ValueError:
@@ -157,7 +157,7 @@ def public(url, path, body=None, timeout=20):
 
 
 def join_send(url, name, contact, note="", device="компьютер", auto=False, ids=()):
-    """Заявка на модели Dewiar без регистрации (cloud.php ?p=/join) -> {id, secret, status: new|ok, key?, gift, gift_turns, text}.
+    """Заявка на модели YaPro Katya_3 Осмысление без регистрации (cloud.php ?p=/join) -> {id, secret, status: new|ok, key?, gift, gift_turns, text}.
     auto — автоподключение при первом запуске (0.69): без контакта, сайт одобряет сам. ids — постоянные номера этого
     компьютера (device_ids, 0.82.1): по ним сайт узнаёт его и вместо нового подарка возвращает прежний ключ."""
     body = {"name": name, "contact": contact, "note": note, "device": device}
@@ -197,7 +197,7 @@ def _machine_id():
 def device_ids(settings):
     """Постоянные номера этого компьютера для /join (0.82.1, владелец 04.11: «Убрать ключ» и переустановка давали новый
     подарок): номер установки (cloud.dev — «Убрать ключ» его не трогает) и хэш номера машины (переживает переустановку).
-    Сам номер машины наружу не уходит — только sha256 с солью Dewiar."""
+    Сам номер машины наружу не уходит — только sha256 с солью YaPro Katya_3 Осмысление."""
     import hashlib
     import secrets
     dev = settings.get("cloud", "dev") or ""
@@ -208,19 +208,19 @@ def device_ids(settings):
     out = [dev]
     mid = _machine_id()
     if mid:
-        out.append("mid-" + hashlib.sha256(("dewiar-join|" + mid).encode("utf-8")).hexdigest()[:40])
+        out.append("mid-" + hashlib.sha256(("katya3-join|" + mid).encode("utf-8")).hexdigest()[:40])
     return out
 
 
-DEV_REG = r"Software\Dewiar"          # №567: номер установки — и в реестре пользователя: «удалить настройки» при удалении его не стирает
+DEV_REG = r"Software\YaPro Katya_3 Осмысление"          # №567: номер установки — и в реестре пользователя: «удалить настройки» при удалении его не стирает
 
 
 def _dev_kept():
-    """Номер установки, сохранённый вне папки настроек (Windows — HKCU\\Software\\Dewiar, значение cloud_dev) или ''.
+    """Номер установки, сохранённый вне папки настроек (Windows — HKCU\\Software\\YaPro Katya_3 Осмысление, значение cloud_dev) или ''.
     №567/569/571 (05.11): переустановка с «удалить настройки» стирала номер — сайт не узнавал программу и выдавал новый
-    ключ с нулём, а заряд оставался на прежнем. Тесты подменяют хранилище переменной DEWIAR_DEV_KEEP (путь к файлу)."""
+    ключ с нулём, а заряд оставался на прежнем. Тесты подменяют хранилище переменной KATYA3_DEV_KEEP (путь к файлу)."""
     import sys
-    f = os.environ.get("DEWIAR_DEV_KEEP")
+    f = os.environ.get("KATYA3_DEV_KEEP")
     try:
         if f:
             v = open(f, encoding="ascii").read().strip()
@@ -237,7 +237,7 @@ def _dev_kept():
 
 def _dev_keep(dev):
     import sys
-    f = os.environ.get("DEWIAR_DEV_KEEP")
+    f = os.environ.get("KATYA3_DEV_KEEP")
     try:
         if f:
             open(f, "w", encoding="ascii").write(dev)
@@ -254,7 +254,7 @@ def gift_text(d):
     d = d or {}
     if d.get("prev"):                     # №567: новый ключ, а заряд — на прежнем ключе этого компьютера: не пропал
         if not re.fullmatch(r"DW-\d+", str(d["prev"])):      # совпал только номер машины — номер ключа сайт не называет
-            return ("Подключено новым ключом. Если раньше на этом компьютере у вас был заряд Dewiar, он не пропал: студия → «Мозг» → "
+            return ("Подключено новым ключом. Если раньше на этом компьютере у вас был заряд YaPro Katya_3 Осмысление, он не пропал: студия → «Мозг» → "
                     "«Перенести прежний заряд» — администратор проверит и перенесёт.")
         return (f"Подключено новым ключом. Прежний заряд этой программы не пропал — он на ключе {d['prev']}. "
                 "Перенести его сюда: студия → «Мозг» → «Перенести прежний заряд».")
@@ -289,7 +289,7 @@ def pair_claim(url, code):
 
 def key_gone(e):
     """Ключ dw- удалён или перевыпущен на сайте (облако его не знает)? Узнаём по тексту ошибки cloud.php."""
-    return bool(re.search(r"ключ dewiar не найден|invalid_api_key|ключ отозван", str(e), re.I))
+    return bool(re.search(r"ключ katya3 не найден|invalid_api_key|ключ отозван", str(e), re.I))
 
 
 class Cloud:
@@ -322,18 +322,18 @@ class Cloud:
         активным -> status() + выбранная модель. Ответ /models заодно говорит, есть ли в облаке распознавание речи."""
         key, url = norm_key(key), (url or "").strip() or self.url
         if not account and key and key == norm_key(self.key) and self.s.get("cloud", "account"):
-            account = True                     # переподключение тем же входом аккаунтом («Отвечать моделями Dewiar»)
+            account = True                     # переподключение тем же входом аккаунтом («Отвечать моделями YaPro Katya_3 Осмысление»)
         if not account and not key.startswith("dw-"):
-            raise CloudError("это не ключ Dewiar: он начинается с dw-. Вошли аккаунтом dewiar.pro — ключ не нужен")
+            raise CloudError("это не ключ YaPro Katya_3 Осмысление: он начинается с dw-. Вошли аккаунтом katya3.local — ключ не нужен")
         info = fetch(url, key, "/balance")
         md = fetch(url, key, "/models")
         models = md.get("data") or []
         if not models:
             raise CloudError("в облаке пока нет доступных моделей — напишите администратору")
         m = models[0]
-        prof = {"name": "Dewiar Облако", "kind": "openai", "base_url": api_base(url), "api_key": key, "model": m["id"],
+        prof = {"name": "Legasy Brain 🧠", "kind": "openai", "base_url": api_base(url), "api_key": key, "model": m["id"],
                 "cloud": True, "title": m.get("title") or m["id"],
-                "net": bool(self.s.get("cloud", "net_share"))}       # «Сеть Лиры»: X-Dewiar-Net — только если человек разрешил (liranet.py)
+                "net": bool(self.s.get("cloud", "net_share"))}       # «Сеть Кати»: X-YaPro Katya_3 Осмысление-Net — только если человек разрешил (katyanet.py)
         profiles = dict(self.s.get("llm", "profiles") or {})
         profiles[PROFILE_ID] = prof
         llm = {"profiles": profiles}
@@ -342,7 +342,7 @@ class Cloud:
         self.s.update({"llm": llm, "cloud": {"key": key, "url": base_of(url), "account": bool(account), "stt_ok": bool(md.get("stt")), "tts_ok": bool(md.get("tts")),
                                              "forgot": 0}})        # подключили снова — автоподключение опять можно (0.82.1)
         self._set(info)
-        log.info("☁ Подключён ключ Dewiar Облака …%s (%s): заряд %s%%", key[-4:], info.get("label"), info.get("percent"))
+        log.info("☁ Подключён ключ YaPro Katya_3 Осмысление Облака …%s (%s): заряд %s%%", key[-4:], info.get("label"), info.get("percent"))
         return dict(self.status(), model=m["id"], title=prof["title"], profile=PROFILE_ID)
 
     def stt_is_cloud(self):
@@ -424,7 +424,7 @@ class Cloud:
     def limits_set(self, day=None, month=None):
         """1.0.31: свои лимиты трат (талеры в день и в месяц, 0 — без лимита) — на сайте, для всех устройств этого ключа."""
         if not self.key:
-            raise CloudError("сначала подключите ключ Dewiar")
+            raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление")
         body = {k: v for k, v in (("day", day), ("month", month)) if v is not None and str(v).strip() != ""}
         return fetch(self.url, self.key, "/limits", body=body)
 
@@ -432,7 +432,7 @@ class Cloud:
         """1.0.32: автопополнение — on, below, amount, cap, forget (POST /autopay). Без сохранённой карты сайт отвечает
         need_card и адресом страницы оплаты (setup.url)."""
         if not self.key:
-            raise CloudError("сначала подключите ключ Dewiar")
+            raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление")
         body = {k: args[k] for k in ("on", "below", "amount", "cap", "forget") if k in args and args[k] not in (None, "")}
         return fetch(self.url, self.key, "/autopay", body=body)
 
@@ -440,7 +440,7 @@ class Cloud:
         """«Компания» (пилот 18.11, сервер — cloud/company.php): op info|join|create {name, move}|invite|seat|remove|limit|leave|uninvite|fund {amount}|withdraw {amount}.
         Ответ — {company: {...}} (и code у приглашения); после изменения заряд обновляется сразу (кто платит — поменялось)."""
         if not self.key:
-            raise CloudError("сначала подключите ключ Dewiar")
+            raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление")
         body = {k: args[k] for k in ("op", "code", "name", "key", "lim", "move", "amount") if k in args and args[k] is not None}
         r = fetch(self.url, self.key, "/company", body=body)
         if body.get("op") in ("join", "leave", "remove", "seat", "limit", "create", "fund", "withdraw"):
@@ -453,7 +453,7 @@ class Cloud:
     def topup_request(self, amount=0, note="", image=""):
         """Заявка «я оплатил»: сумма, комментарий, снимок оплаты (data:image/…;base64,…). Администратор проверит и зачислит."""
         if not self.key:
-            raise CloudError("сначала подключите ключ Dewiar")
+            raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление")
         r = fetch(self.url, self.key, "/topup", timeout=40, body={"amount": amount, "note": note, "image": image})
         log.info("☁ Заявка на пополнение №%s отправлена", r.get("id"))
         return r
@@ -477,7 +477,7 @@ class Cloud:
         """Распознавание речи через облако (для слабых компьютеров) — или снова своё (GigaAM)."""
         if on:
             if not self.key:
-                raise CloudError("сначала подключите ключ Dewiar")
+                raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление")
             self.s.update({"stt": {"engine": "remote", "remote": {"base_url": api_base(self.url), "api_key": self.key, "model": "gigaam",
                                                                   "language": "ru", "cloud": True}}})
         else:
@@ -485,12 +485,12 @@ class Cloud:
         return self.s.get("stt")
 
     def set_tts(self, on, local="vosk"):
-        """«Голос Dewiar»: говорит облако — те же голоса, что у телефона («Голос Dewiar»), у каждого персонажа свой
+        """«Голос YaPro Katya_3 Осмысление»: говорит облако — те же голоса, что у телефона («Голос YaPro Katya_3 Осмысление»), у каждого персонажа свой
         (voice.remote: serena, aiden…). Облако отдаёт WAV целиком (cloud.php proxy_tts), поэтому extra — wav без потока.
         Выключить — снова свой голос (local)."""
         if on:
             if not self.key:
-                raise CloudError("сначала подключите ключ Dewiar или войдите аккаунтом")
+                raise CloudError("сначала подключите ключ YaPro Katya_3 Осмысление или войдите аккаунтом")
             self.s.update({"tts": {"engine": "remote", "remote": {"base_url": api_base(self.url), "api_key": self.key, "model": "tts-1",
                                                                   "sample_rate": 24000, "voice_f": "", "voice_m": "",
                                                                   "extra": {"response_format": "wav", "stream": False},

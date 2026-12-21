@@ -3,9 +3,9 @@ SMTP и IMAP серверы (без шифрования, на 127.0.0.1)."""
 import base64, email, os, socket, socketserver, sys, tempfile, threading
 from email.message import EmailMessage
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 sys.path.insert(0, str(ROOT / "core"))
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 USER, PASS = "anna@example.com", "app-pass-123"
@@ -135,7 +135,7 @@ ok([x["uid"] for x in box] == ["2", "1"] and box[1]["files"] == ["счёт.pdf"]
 ok([x["uid"] for x in m.inbox(unread=True)] == ["2"], "только непрочитанные")
 ok([x["uid"] for x in m.inbox(query="счёт")] == ["1"], "поиск по слову")
 full = m.read("1")
-# 30.10 (владелец: «прочитал письмо через Лиру — а оно всё равно непрочитанное»)
+# 30.10 (владелец: «прочитал письмо через Катю — а оно всё равно непрочитанное»)
 CMDS.clear(); m.read("2")
 ok(BOX[2][1] is False and "EXAMINE" in CMDS and not any(c.startswith("UID STORE") for c in CMDS), "чтение без отметки — почта не тронута (EXAMINE, без STORE)")
 CMDS.clear(); m.read("2", mark=True)

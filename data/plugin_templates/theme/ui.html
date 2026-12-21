@@ -62,10 +62,10 @@
   </section>
   <section>
     <div class="pv" id="pv" aria-label="Как будет выглядеть студия">
-      <nav><b>Dewiar</b><i>Главная</i><i class="on">Плагины</i><i>Чат</i><i>Заметки</i><i>Оформление</i></nav>
+      <nav><b>YaPro Katya_3 Осмысление</b><i>Главная</i><i class="on">Плагины</i><i>Чат</i><i>Заметки</i><i>Оформление</i></nav>
       <main><h3>Добрый вечер</h3><p>Вот как будет выглядеть студия.</p>
         <div class="c"><div class="row"><span class="ac">Сегодня</span><span style="opacity:.7">· 3 дела</span></div><div class="bars"><span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span><span style="height:90%"></span><span style="height:65%"></span><span style="height:80%"></span></div></div>
-        <div class="f">Спросите Лиру…</div>
+        <div class="f">Спросите Катю…</div>
         <div class="row"><span class="bt">Сохранить</span><span class="bt2">Отмена</span></div></main>
     </div>
     <div class="saved" id="saved"></div>
@@ -113,7 +113,7 @@ function draw() {
   $("#name").innerHTML = `Палитра <b>«${esc(pal.text)}»</b> · ${v.mode === "light" ? "светлая" : "тёмная"}`;
   $("#sw").innerHTML = [["акцент", 0], ["кнопки", 1], ["фон", 2], ["фон 2", 3], ["текст", 4]].map(([n, i]) => `<div style="background:${pal.dots[i]}"><small>${n}</small></div>`).join("");
 }
-function pick(text) { seed = 0; pal = make(text, 0); draw(); dewiar.store.set("last", text).catch(() => {}); }
+function pick(text) { seed = 0; pal = make(text, 0); draw(); katya3.store.set("last", text).catch(() => {}); }
 function drawSaved() {
   $("#saved").innerHTML = saved.length ? `<h2>Сохранённые</h2><div class="sv">${saved.map((p, i) => `<button data-i="${i}"><span class="dots">${p.dots.map(c => `<i style="background:${c}"></i>`).join("")}</span><small>${esc(p.text)}</small></button>`).join("")}</div>` : "";
   document.querySelectorAll(".sv button").forEach(b => b.onclick = () => { pal = saved[+b.dataset.i]; draw(); });
@@ -124,15 +124,15 @@ $("#pick").onclick = () => pick($("#q").value || IDEAS[0]);
 $("#q").onkeydown = (e) => { if (e.key === "Enter") $("#pick").click(); };
 $("#more").onclick = () => { seed = seed >= 0 ? -(seed + 1) : -seed; pal = make(pal.text, seed); draw(); };
 $("#apply").onclick = async () => {
-  try { await dewiar.theme(pal.vars); $("#now").textContent = `Студия — в палитре «${pal.text}». Вернуть — кнопкой выше или в «Оформлении» → «Сбросить тему».`; dewiar.toast("Готово — студия перекрашена"); }
-  catch (e) { dewiar.toast(e.message); }
+  try { await katya3.theme(pal.vars); $("#now").textContent = `Студия — в палитре «${pal.text}». Вернуть — кнопкой выше или в «Оформлении» → «Сбросить тему».`; katya3.toast("Готово — студия перекрашена"); }
+  catch (e) { katya3.toast(e.message); }
 };
-$("#reset").onclick = async () => { try { await dewiar.theme(null); $("#now").textContent = "Студия — в своём обычном оформлении."; } catch (e) { dewiar.toast(e.message); } };
+$("#reset").onclick = async () => { try { await katya3.theme(null); $("#now").textContent = "Студия — в своём обычном оформлении."; } catch (e) { katya3.toast(e.message); } };
 $("#keep").onclick = async () => { saved = [pal, ...saved.filter(p => p.text !== pal.text)].slice(0, 12); drawSaved();
-  try { await dewiar.store.set("saved", saved); dewiar.toast("Палитра сохранена"); } catch (e) { dewiar.toast(e.message); } };
+  try { await katya3.store.set("saved", saved); katya3.toast("Палитра сохранена"); } catch (e) { katya3.toast(e.message); } };
 (async () => {
   let last = "";
-  try { saved = (await dewiar.store.get("saved")) || []; last = (await dewiar.store.get("last")) || ""; } catch (e) { }
+  try { saved = (await katya3.store.get("saved")) || []; last = (await katya3.store.get("last")) || ""; } catch (e) { }
   $("#q").value = last; pick(last || IDEAS[0]); drawSaved();
 })();
 </script>

@@ -1,15 +1,15 @@
-"""«Пульт Лиры» (1.0.6; владелец 16.11: «после экзамена пульт делаем сразу же, он невероятен!»; макеты 15.11):
+"""«Пульт Кати» (1.0.6; владелец 16.11: «после экзамена пульт делаем сразу же, он невероятен!»; макеты 15.11):
 - первая вкладка блокнота «Пульт», есть всегда (выключить совсем — «Оформление», ui.pult_on); значок у виджета;
 - светится только настоящее: созвездие — реальные заметки (pult_data), к вопросу тянутся заметки из события recall,
   шаги — события tool; фон — дневник, Радар, «Дальше» из pult_data; заявка с сайта — зелёная карточка;
-- сам открывается, когда Лира думает (вы не печатаете 5 с), и через 4 с после ответа возвращает на вашу вкладку;
+- сам открывается, когда Катя думает (вы не печатаете 5 с), и через 4 с после ответа возвращает на вашу вкладку;
   печатаете — не перехватывает: точка на вкладке и живая полоса внизу листа;
 - первый раз — карточка «Это Пульт»; что показывать — шестерёнка на вкладке (ui.pult)."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, sys, tempfile, time, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -59,23 +59,23 @@ import datetime as dt  # noqa: E402
 _n = dt.datetime.now()                     # записи дневника — сегодня и не дальше 12 ч от «сейчас» в любое время запуска
 _b = min(dt.timedelta(hours=2), (_n - _n.replace(hour=0, minute=0, second=0, microsecond=0)) / 2)
 T1, T2 = (_n - _b).strftime("%H:%M"), (_n - _b / 2).strftime("%H:%M")
-(d / "Дневник" / f"{dt.date.today():%Y-%m-%d}.md").write_text(f"# Дневник\n\n### {T1}\n\nУтро.\n\n### {T2} · Лира\n\nРазобрала почту и\nнапомнила про торт.\n", encoding="utf-8")
+(d / "Дневник" / f"{dt.date.today():%Y-%m-%d}.md").write_text(f"# Дневник\n\n### {T1}\n\nУтро.\n\n### {T2} · Катя\n\nРазобрала почту и\nнапомнила про торт.\n", encoding="utf-8")
 
 
 class E(EC.CommandsMixin):
     def __init__(self):
         self.workspace, self.insight, self.reminders, self.sitechat = WS(d), Ins(), Rem(), SC()
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
 
 
 r = E()._pult_data()
 ok([n["t"] for n in r["notes"]] == ["Рецепт торта", "План на неделю"] and r["notes"][0]["f"] == "Кухня" and r["counts"] == {"notes": 2, "memory": 2},
    f"pult_data: заметки для созвездия и счёт памяти: {r['notes']} {r['counts']}")
-ok(r["diary"] and r["diary"]["at"] == f"{T2} · Лира" and r["diary"]["text"] == "Разобрала почту и напомнила про торт.", f"дневник — последняя запись сегодня: {r['diary']}")
+ok(r["diary"] and r["diary"]["at"] == f"{T2} · Катя" and r["diary"]["text"] == "Разобрала почту и напомнила про торт.", f"дневник — последняя запись сегодня: {r['diary']}")
 ok(r["radar"]["trend"]["name"] == "торты без сахара" and r["radar"]["items"][0]["src"] == "РБК", f"Радар — растущая тема и свежее: {r['radar']}")
 ok([x["text"] for x in r["next"]] == ["Позвонить маме"], f"«Дальше» — только будущее и не на паузе: {r['next']}")
 ok([x["name"] for x in r["leads"]] == ["Анна"] and "contact" not in r["leads"][0], f"заявки — за сутки, без контакта на пульте: {r['leads']}")
-ok(r["who"] == "Лира", "имя помощницы")
+ok(r["who"] == "Катя", "имя помощницы")
 src = srctext.text(ROOT, "core/engine_commands.py")
 ok('if cmd == "pult_data":' in src, "команда pult_data")
 ea = srctext.text(ROOT, "core/engine_answer.py")
@@ -191,7 +191,7 @@ with sync_playwright() as p:
     ok(not pg.is_visible("#pult") and pg.is_visible("#ed"), "своя вкладка — пульт уступает место")
     pg.wait_for_timeout(5200)
     think(pg, "Какая погода завтра?", ())
-    ok(pg.is_visible("#pult") and pg.is_visible("#pu-q"), "Лира думает, вы не печатаете — пульт открылся сам")
+    ok(pg.is_visible("#pult") and pg.is_visible("#pu-q"), "Катя думает, вы не печатаете — пульт открылся сам")
     pg.evaluate('core.emit("state", { state: "speaking" })'); pg.wait_for_timeout(300)
     pg.evaluate('core.emit("state", { state: "listening" })'); pg.wait_for_timeout(2500)
     ok(pg.is_visible("#pult"), "ответила — пульт ещё виден 4 с")

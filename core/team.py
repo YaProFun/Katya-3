@@ -1,13 +1,13 @@
 """«Поручения» — задания сотрудникам через Telegram (внутри — team; название «Поручения» выбрал владелец 28.10:
-«команда» путалась с командами голосом и «командой помощников»). 28.10, по макету «Dewiar — обучение и «Команда»», владелец:
+«команда» путалась с командами голосом и «командой помощников»). 28.10, по макету «YaPro Katya_3 Осмысление — обучение и «Команда»», владелец:
 «прекрасны, идеальны»; просьба пользователя: «задачи сотрудникам в Telegram: берут, сделано с фото, перенос с причиной»).
 
 Как устроено. Руководитель создаёт в @BotFather бота компании (это две минуты) и вставляет его токен в студии →
 «Поручения». Сотрудники приходят по личной ссылке-приглашению t.me/<бот>?start=<код> — у каждого свой код, бот узнаёт
-человека по нему. Dewiar сам опрашивает бота (тот же приём, что у личного Telegram, telegram.py), поэтому сообщения
+человека по нему. YaPro Katya_3 Осмысление сам опрашивает бота (тот же приём, что у личного Telegram, telegram.py), поэтому сообщения
 обрабатываются, пока программа запущена; Telegram хранит их сутки — включили компьютер, и всё догоняется.
 
-Поручение — голосом («Лира, поручи Анне обновить прайс до пятницы»), в студии или моделью (инструмент team_assign).
+Поручение — голосом («Катя, поручи Анне обновить прайс до пятницы»), в студии или моделью (инструмент team_assign).
 Сотруднику приходит карточка с кнопками:
   • «Беру» — в работе; кнопки сменяются на «Сделано» и «Перенести…»;
   • «Сделано» — бот просит пару слов и фото (если нужно); отчёт и фото — руководителю (студия, вслух, личный Telegram);
@@ -35,7 +35,7 @@ from pathlib import Path
 from maxbot import Max
 from telegram import Telegram, TelegramError
 
-log = logging.getLogger("dewiar.team")
+log = logging.getLogger("katya3.team")
 CODE_DAYS = 14
 OPEN = ("new", "work", "moved")                  # ещё не сделано
 STATES = {"new": "Новое", "work": "В работе", "done": "Сделано", "moved": "Перенесено", "ok": "Принято"}
@@ -274,13 +274,13 @@ class TeamMaxBot(Max):
 
 
 class TeamApp:
-    """Канал «Приложение Dewiar» (режим «Сотрудник», 0.55; владелец: «рассчитывать только на мессенджеры не стоит»).
-    Сотрудник получает поручения в своей Лире (раздел «Работа» на телефоне), бота нет. Транспорт — close.py ядра:
+    """Канал «Приложение YaPro Katya_3 Осмысление» (режим «Сотрудник», 0.55; владелец: «рассчитывать только на мессенджеры не стоит»).
+    Сотрудник получает поручения в своей Кате (раздел «Работа» на телефоне), бота нет. Транспорт — close.py ядра:
     связь «работа» на сайте (work_links), конверты kind «work» со сквозным шифрованием. Сотруднику уходит «снимок» —
     его поручения целиком (новые, в работе, перенесённые, недавно сделанные) и текст для уведомления; от него —
     действия {act: take|done|move|msg}. «Подключён» — когда руководитель включил этот способ и на компьютере есть вход
-    в Dewiar (аккаунт или ключ)."""
-    CH, NAME, LINK = "app", "Приложение Dewiar", ""
+    в YaPro Katya_3 Осмысление (аккаунт или ключ)."""
+    CH, NAME, LINK = "app", "Приложение YaPro Katya_3 Осмысление", ""
 
     def __init__(self, team):
         self.team, self.data, self.problem, self._thread = team, {"bot": {}}, "", None
@@ -289,7 +289,7 @@ class TeamApp:
         return getattr(self.team.host, "close", None)
 
     def ready(self):
-        """Есть чем ходить на сайт: вход в Dewiar на этом компьютере."""
+        """Есть чем ходить на сайт: вход в YaPro Katya_3 Осмысление на этом компьютере."""
         try:
             return self.close() is not None and bool(self.team.host.credentials()[0])
         except Exception:  # noqa: BLE001
@@ -406,12 +406,12 @@ class Team:
         self._tick_stop.set()
 
     def connect(self, token, ch="tg"):
-        """Подключить бота компании в канале ch (tg | max) или способ «Приложение Dewiar» (app — без токена)."""
+        """Подключить бота компании в канале ch (tg | max) или способ «Приложение YaPro Katya_3 Осмысление» (app — без токена)."""
         if ch not in self.bots:
             raise TeamError("такого мессенджера нет")
         if ch == "app":
             if not self.bots["app"].ready():
-                raise TeamError("для приложения Dewiar нужен вход в аккаунт dewiar.pro или ключ Dewiar на этом компьютере — студия → «Мозг»")
+                raise TeamError("для приложения YaPro Katya_3 Осмысление нужен вход в аккаунт katya3.local или ключ YaPro Katya_3 Осмысление на этом компьютере — студия → «Мозг»")
             with self._lock:
                 self.st["app_on"] = True
             self.start()
@@ -470,7 +470,7 @@ class Team:
         bot = self.bots.get(self._ch(ch))
         if bot is None or not bot.connected():
             return None
-        if bot.CH == "app":                              # приложение Dewiar: снимок поручений сотрудника и текст уведомления
+        if bot.CH == "app":                              # приложение YaPro Katya_3 Осмысление: снимок поручений сотрудника и текст уведомления
             return self._app_push(self._mid_by_tg(chat, "app"), text)
         params = {"chat_id": chat, "text": text[:4000], "disable_web_page_preview": True}
         if buttons:
@@ -664,7 +664,7 @@ class Team:
             return None
         name = str(lead.get("name") or "").strip()
         contact = str(lead.get("contact") or "").strip()
-        where = "из Telegram" if lead.get("via") == "tg" else (f"с сайта {lead['site']}.dewiar.pro" if lead.get("site") else "с сайта")
+        where = "из Telegram" if lead.get("via") == "tg" else (f"с сайта {lead['site']}.katya3.local" if lead.get("site") else "с сайта")
         asks = [str(m.get("text") or "") for m in (lead.get("talk") or []) if m.get("role") == "user"]
         now = datetime.now()
         due = now + timedelta(hours=2)
@@ -763,7 +763,7 @@ class Team:
     def message(self, who, text):
         """Написать сотруднику не по поручению — ответить на его сообщение или сказать что-то (0.56; владелец: «сотрудник может
         написать руководителю, а ответить ему из студии нельзя»). who — id или имя. Уходит туда же, где он получает поручения:
-        в Telegram, MAX или приложение Dewiar. В «Сообщения» — со стрелкой «вы → он». -> public()"""
+        в Telegram, MAX или приложение YaPro Katya_3 Осмысление. В «Сообщения» — со стрелкой «вы → он». -> public()"""
         text = str(text or "").strip()[:1000]
         if not text:
             raise TeamError("что написать?")
@@ -791,20 +791,20 @@ class Team:
         chat = (m.get("tg") or {}).get("chat")
         return bool(chat) and self._send(chat, text, buttons, ch=self._mch(m)) is not None
 
-    # ---------- приложение Dewiar (режим «Сотрудник») ----------
+    # ---------- приложение YaPro Katya_3 Осмысление (режим «Сотрудник») ----------
 
     def _app_close(self):
         c = self.bots["app"].close()
         if c is None:
-            raise TeamError("на этом компьютере нет связи с Dewiar")
+            raise TeamError("на этом компьютере нет связи с YaPro Katya_3 Осмысление")
         return c
 
     def hire(self, name, role=""):
         """«Компания» (18.11): «Пригласить сотрудника» у руководителя — одно приглашение на всё. Сотрудник в «Поручениях»
-        (способ «Приложение Dewiar» включается сам) и, тем же входом, — место в компании: ответы его Лиры оплачивает котёл.
+        (способ «Приложение YaPro Katya_3 Осмысление» включается сам) и, тем же входом, — место в компании: ответы его Кати оплачивает котёл.
         -> public() + {hired: {id, name, link, expires}}."""
         if not self.bots["app"].ready():
-            raise TeamError("нужен вход в Dewiar на этом компьютере — студия → «Мозг»")
+            raise TeamError("нужен вход в YaPro Katya_3 Осмысление на этом компьютере — студия → «Мозг»")
         name = re.sub(r"\s+", " ", str(name or "")).strip()[:60]
         mid = next((k for k, m in self.st["members"].items() if name and m["name"].lower() == name.lower() and not m.get("tg")), None)
         if not mid:
@@ -819,13 +819,13 @@ class Team:
                                           "expires": (m.get("app_inv") or {}).get("expires", 0)})
 
     def app_invite(self, mid, renew=False, seat=False):
-        """Код для входа сотрудника в приложении: печать Dewiar (ссылка) — 14 дней. Новый телефон или другой аккаунт —
+        """Код для входа сотрудника в приложении: печать YaPro Katya_3 Осмысление (ссылка) — 14 дней. Новый телефон или другой аккаунт —
         «Новая ссылка» (renew) тому же сотруднику: история и поручения на месте, прежняя связь заменится."""
         m = self.st["members"].get(mid)
         if not m:
             raise TeamError("нет такого сотрудника")
         if not self.bots["app"].connected():
-            raise TeamError("включите способ «Приложение Dewiar» — «Поручения» → «Как это работает»")
+            raise TeamError("включите способ «Приложение YaPro Katya_3 Осмысление» — «Поручения» → «Как это работает»")
         from close import CloseError
         try:
             d = self._app_close().work_invite(mid, team=self.company(), who=m["name"], boss=self.boss(), renew=renew,
@@ -899,7 +899,7 @@ class Team:
                 m.pop("app_inv", None)
                 m.pop("left", None)
             again = was and was != pid
-            self._tell("👥 Поручения", f"{m['name']} {verb(m['name'], 'подключился')} к поручениям в приложении Dewiar"
+            self._tell("👥 Поручения", f"{m['name']} {verb(m['name'], 'подключился')} к поручениям в приложении YaPro Katya_3 Осмысление"
                        + (" (новый телефон или аккаунт)" if again else "") + ".", speak=False)
             self._app_push(mid, f"Здравствуйте, {m['name']}! Поручения «{self.company()}» теперь приходят сюда, в «Работу».")
             self._changed()

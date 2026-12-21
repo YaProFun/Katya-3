@@ -1,45 +1,45 @@
-# Lesson 30 · Lira for your company
+# Lesson 30 · Katya for your company
 
 ## title
-Лира: This is Lira's Academy, lesson thirty — “Lira for your company”. | This is Lira's Academy, lesson thirty — Lira for your company.
+Катя: This is Katya's Academy, lesson thirty — “Katya for your company”. | This is Katya's Academy, lesson thirty — Katya for your company.
 
 ## problem
-Патрик: I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait. | I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait.
-Лира: Let's put it all on one screen — “Company”. Half an hour of setup — and then your company runs itself. | Let's put it all on one screen: Company. Half an hour of setup — and then your company runs itself.
+Катерина: I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait. | I have ten people, a website and a Telegram channel. I can't see who's doing what, leads get lost, and clients wait.
+Катя: Let's put it all on one screen — “Company”. Half an hour of setup — and then your company runs itself. | Let's put it all on one screen: Company. Half an hour of setup — and then your company runs itself.
 
 ## company
-Лира: In the studio, open “Company”. Name it — and you're the manager. One balance for everyone, and you see what each person spends. | In the studio, open Company. Name it — and you're the manager. One balance for everyone, and you see what each person spends.
-Лира: The “Company launch” ring shows what's left. Every step is right here, one click away. | The Company launch ring shows what's left. Every step is right here, one click away.
+Катя: In the studio, open “Company”. Name it — and you're the manager. One balance for everyone, and you see what each person spends. | In the studio, open Company. Name it — and you're the manager. One balance for everyone, and you see what each person spends.
+Катя: The “Company launch” ring shows what's left. Every step is right here, one click away. | The Company launch ring shows what's left. Every step is right here, one click away.
 
 ## people
-Лира: “Invite”: a name and what they do — and the link is ready. They open it on their phone — nothing to install. | Invite: a name, and what they do — and the link is ready. They open it on their phone — nothing to install.
+Катя: “Invite”: a name and what they do — and the link is ready. They open it on their phone — nothing to install. | Invite: a name, and what they do — and the link is ready. They open it on their phone — nothing to install.
 
 ## tasks
-Патрик: Lira, tell Sergey to replace the wiring at the Ivanovs' by Friday. | Lira, tell Sergey to replace the wiring at the Ivanovs' by Friday.
-Лира: Sergey taps “I'll take it”, then “Done” — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself. | Sergey taps I'll take it, then Done — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself.
-Лира: The “Tasks” tile opens the board: who's doing what, what's waiting for your review, and what's overdue. | The Tasks tile opens the board: who's doing what, what's waiting for your review, and what's overdue.
+Катерина: Katya, tell Sergey to replace the wiring at the Ivanovs' by Friday. | Katya, tell Sergey to replace the wiring at the Ivanovs' by Friday.
+Катя: Sergey taps “I'll take it”, then “Done” — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself. | Sergey taps I'll take it, then Done — with a photo. He can only reschedule with a reason. An hour before the deadline, I'll remind him myself.
+Катя: The “Tasks” tile opens the board: who's doing what, what's waiting for your review, and what's overdue. | The Tasks tile opens the board: who's doing what, what's waiting for your review, and what's overdue.
 
 ## site
-Лира: The “Channels” step — a chat for your website and your own Telegram bot. The “Knowledge” step — prices, services, address: that's what I answer from. | The Channels step — a chat for your website and your own Telegram bot. The Knowledge step — prices, services, address: that's what I answer from.
-Лира: The assistant answers clients day and night — on the site and in the company's Telegram bot, even when the computer is off.
+Катя: The “Channels” step — a chat for your website and your own Telegram bot. The “Knowledge” step — prices, services, address: that's what I answer from. | The Channels step — a chat for your website and your own Telegram bot. The Knowledge step — prices, services, address: that's what I answer from.
+Катя: The assistant answers clients day and night — on the site and in the company's Telegram bot, even when the computer is off.
 
 ## lead
-Лира: The last step — “Requests”: who gets them. A client left a phone number — a card appears in “Clients”, and an employee gets a task: get in touch within two hours. | The last step — Requests: who gets them. A client left a phone number — a card appears in Clients, and an employee gets a task: get in touch within two hours.
+Катя: The last step — “Requests”: who gets them. A client left a phone number — a card appears in “Clients”, and an employee gets a task: get in touch within two hours. | The last step — Requests: who gets them. A client left a phone number — a card appears in Clients, and an employee gets a task: get in touch within two hours.
 
 ## clients
-Лира: The card shows what you agreed and the next step. Deals move from lead to payment, and who owes you is shown in red.
+Катя: The card shows what you agreed and the next step. Deals move from lead to payment, and who owes you is shown in red.
 
 ## week
-Лира: Every Friday — the week in review: tasks given and done, who did how much, how many leads came in, and what's overdue.
-Патрик: And all of this from my phone?
-Лира: From your phone: the same board — assign, accept, send back with a comment.
+Катя: Every Friday — the week in review: tasks given and done, who did how much, how many leads came in, and what's overdue.
+Катерина: And all of this from my phone?
+Катя: From your phone: the same board — assign, accept, send back with a comment.
 
 ## everyone
-Лира: And every day, I'm an assistant for everyone: I'll remind you of a meeting, sort your mail, find what you need in your documents. For the manager and for every employee — by voice, on the computer and on the phone.
+Катя: And every day, I'm an assistant for everyone: I'll remind you of a meeting, sort your mail, find what you need in your documents. For the manager and for every employee — by voice, on the computer and on the phone.
 
 ## how
-Лира: Studio, “Company”: name your company — and the ring walks you through five steps until it closes. | Studio, Company: name your company — and the ring walks you through five steps until it closes.
+Катя: Studio, “Company”: name your company — and the ring walks you through five steps until it closes. | Studio, Company: name your company — and the ring walks you through five steps until it closes.
 
 ## end
-Лира: Dewiar — at dewiar.pro. | Dewiar — at dewiar dot pro.
-Лира: See you in the next lesson!
+Катя: YaPro Katya_3 Осмысление — at katya3.local. | YaPro Katya_3 Осмысление — at katya3 dot pro.
+Катя: See you in the next lesson!

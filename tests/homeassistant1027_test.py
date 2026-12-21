@@ -6,8 +6,8 @@
 import asyncio, http.server, json, os, socket, stat, subprocess, sys, tempfile, threading, time
 from datetime import datetime, timezone
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
@@ -256,11 +256,11 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 PORT, LLM_PORT = free(), free()
 cfg = tmp / "cfg"; cfg.mkdir()
 (cfg / "settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "ui": {"news_seen": "99.0.0", "welcome": "done"}, "updates": {"auto_check": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"),
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"),
            NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
@@ -272,7 +272,7 @@ for _ in range(200):
 time.sleep(2)
 tok = (cfg / "token").read_text().strip()
 R = {}
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 try:
     errs = []
     with sync_playwright() as pw:

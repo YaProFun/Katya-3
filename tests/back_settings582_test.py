@@ -3,7 +3,7 @@
 как стрелка в шапке; со списка — закрыть настройки; другие листы и просмотр картинки — как раньше."""
 import os, re, subprocess, sys, json
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

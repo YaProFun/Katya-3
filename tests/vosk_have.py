@@ -1,6 +1,6 @@
 """Модель имён Vosk (vosk-model-small-ru-0.22, 45 МБ) для проверок, где ядро слушает речь из WAV: «хватит» поверх
 рассказа, «пауза» и «громче» без имени, отпечаток имени, голосовое в Telegram. В пакете её нет — ядро берёт zip из data/
-или скачивает с alphacephei.com (или DEWIAR_VOSK_URL). Где ни того, ни другого (среда без доступа к сайту, 04.11) —
+или скачивает с alphacephei.com (или KATYA3_VOSK_URL). Где ни того, ни другого (среда без доступа к сайту, 04.11) —
 такие проверки не «красные», а пропущены с причиной: «⏭ ПРОПУСК: …» (run_all.sh показывает их отдельно).
 
     from vosk_have import vosk_missing, skip_without_vosk
@@ -19,7 +19,7 @@ def vosk_missing(root) -> str:
     root = Path(root)
     if (root / "data" / f"{NAME}.zip").exists():
         return ""
-    urls = [u for u in (os.environ.get("DEWIAR_VOSK_URL"), URL) if u]
+    urls = [u for u in (os.environ.get("KATYA3_VOSK_URL"), URL) if u]
     key = tuple(urls)
     if key in _cache:
         return _cache[key]
@@ -35,7 +35,7 @@ def vosk_missing(root) -> str:
         except Exception as e:  # noqa: BLE001 — нет сети, прокси не пускает
             why.append(f"{u.split('/')[2]} недоступен ({type(e).__name__})")
     _cache[key] = (f"нет модели Vosk {NAME}: в data/ её zip нет, скачать нельзя — " + "; ".join(why)
-                   + f". Положите {NAME}.zip в data/ или задайте DEWIAR_VOSK_URL")
+                   + f". Положите {NAME}.zip в data/ или задайте KATYA3_VOSK_URL")
     return _cache[key]
 
 

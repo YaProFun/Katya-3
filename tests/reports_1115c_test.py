@@ -7,7 +7,7 @@
      «впишите с http://»."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -25,7 +25,7 @@ eval(fs.readFileSync(R + '/ui/assets/qrcode.js', 'utf8') + ';global.qrcode = qrc
 const day = fs.readFileSync(R + '/ui/studio/day.js', 'utf8');
 eval(day.slice(day.indexOf('function qrPretty'), day.indexOf('/* Первый код')) + ';global.qrPretty = qrPretty; global.qrSvg = qrSvg;');
 const us = ['192.168.1.101', '172.25.208.1', '192.168.128.1', '172.21.240.1'].map(i => `http://${i}:8766/`).join(',');
-const link = `dewiar://home?u=${encodeURIComponent(us)}&t=abcdef0123456789&k=${'A'.repeat(44)}&h=0123456789abcdef&n=Serg`;
+const link = `katya3://home?u=${encodeURIComponent(us)}&t=abcdef0123456789&k=${'A'.repeat(44)}&h=0123456789abcdef&n=Serg`;
 const svg = qrSvg(link);
 const q = qrcode(0, 'M'); q.addData(link); q.make();
 const n = q.getModuleCount(); let dark = 0;

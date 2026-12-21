@@ -1,4 +1,4 @@
-"""№1199 (пакет 30.11): «пишу Лире через MAX, на компьютере открыта студия — вопрос вызвал окно с лицом Лиры, хотя она была
+"""№1199 (пакет 30.11): «пишу Кате через MAX, на компьютере открыта студия — вопрос вызвал окно с лицом Кати, хотя она была
 скрыта». По журналу — в ту же секунду ушла весточка «Компьютеру не хватает памяти», а громкая весточка поднимает виджет из
 трея (hud.html: push → popUp). Служебные весточки (память, лёгкий режим) — тихие: строкой в виджете и студии, без окна."""
 import os
@@ -6,7 +6,7 @@ import sys
 import types
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

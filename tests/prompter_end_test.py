@@ -4,7 +4,7 @@
 — «Продолжить» и Escape — встреча идёт дальше; «Закончить» — итог (prompter_stop summary) и окно закрывается."""
 import os, shutil, sys, tempfile
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,7 +17,7 @@ def ok(c, m):
 from playwright.sync_api import sync_playwright  # noqa: E402
 tmp = Path(tempfile.mkdtemp()) / "ui"
 shutil.copytree(SRC / "ui", tmp)
-(tmp / "assets/dewiar.js").write_text("""
+(tmp / "assets/katya3.js").write_text("""
 window.CALLS = []; window.CLOSED = 0;
 window.pywebview = { api: { close_prompter() { window.CLOSED++; }, open_settings() {} } };
 window.api = () => window.pywebview.api;

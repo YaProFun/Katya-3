@@ -1,4 +1,4 @@
-"""Письмо 15.12: «ограничение 4000 файлов на папку, которую добавляешь для Лиры, — можно поменять? Приходится дробить
+"""Письмо 15.12: «ограничение 4000 файлов на папку, которую добавляешь для Кати, — можно поменять? Приходится дробить
 папки». Предел на папку ничего не берёг (раздробленная папка его обходила), настоящий предел — всего текста в своих папках
 (EXTRA_CHUNKS). На папку теперь 20 000 (только чтобы не обходить весь диск), и студия пишет, сколько это, а не «дальше —
 не берём»."""
@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -18,7 +18,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "ucfg"), DEWIAR_STATE_DIR=str(tmp / "ust"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "ucfg"), KATYA3_STATE_DIR=str(tmp / "ust"))
 sys.path.insert(0, str(ROOT / "core"))
 import knowledge  # noqa: E402
 

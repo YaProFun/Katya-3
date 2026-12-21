@@ -5,11 +5,11 @@ core.js); его модуль падал ещё до обновления («can
 загрузке (страница и скрипты из разных версий), и обработчик подключения так и не встал. Ошибку видно не было.
 Теперь: связь отмечается из первого файла студии; основной файл студии не дошёл до конца — вверху честная плашка «Студия
 загрузилась не целиком — ошибка в файле …; переустановите поверх», ошибка — в журнал ядра (в отчёт). Ошибки в обработчиках
-событий ядра тоже идут в журнал. Проверка: элемент страницы, который ждёт studio/dewiar.js, убран — как при смеси версий."""
+событий ядра тоже идут в журнал. Проверка: элемент страницы, который ждёт studio/katya3.js, убран — как при смеси версий."""
 import functools, http.server, os, re, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,7 +25,7 @@ CORE = r"""
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
     core.call = async (c, a) => { calls.push([c, a]); return {}; };
     setTimeout(() => { core.connected = true; core.emit("hello", { settings: { ui: {}, llm: { profiles: {}, active: "" }, features: {}, tts: {}, stt: {}, audio: {} },
-      personas: [], persona: "lira", presets: {}, piper_voices: [], status: {} }); }, 300); };
+      personas: [], persona: "katya", presets: {}, piper_voices: [], status: {} }); }, 300); };
   ready(); })();
 """
 BREAK = r"""
@@ -58,12 +58,12 @@ with sync_playwright() as p:
         else:
             ok(errs and "dw-e2e" not in errs[0] and pg.evaluate("!window.__studioReady"), f"смесь версий: студия падает при загрузке ({errs[:1]})")
             ok(conn.strip() == "ядро на связи", f"но ядро на связи — так и написано, а не «нет связи с ядром» ({conn!r})")
-            ok("Студия загрузилась не целиком" in ban and "dewiar.js" in ban and "Переустановите Dewiar поверх" in ban and "сохранятся" in ban,
+            ok("Студия загрузилась не целиком" in ban and "katya3.js" in ban and "Переустановите YaPro Katya_3 Осмысление поверх" in ban and "сохранятся" in ban,
                f"плашка: какой файл и что делать: {ban[:160]!r}")
             js = [c for c in pg.evaluate("calls") if c[0] == "js_errors"]
-            ok(js and "студия не загрузилась целиком" in js[0][1]["errors"][0] and any("dewiar.js" in x for x in js[0][1]["errors"]),
+            ok(js and "студия не загрузилась целиком" in js[0][1]["errors"][0] and any("katya3.js" in x for x in js[0][1]["errors"]),
                "ошибка — в журнал ядра (уйдёт в отчёт)")
-            if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-broken530.png"))
+            if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-broken530.png"))
         pg.close()
     # ошибка в обработчике события ядра — не молча
     pg = b.new_page(); pg.add_init_script(CORE)

@@ -17,7 +17,7 @@ Object.entries(HM_NAV).forEach(([a, ps]) => ps.forEach(p => { SH_APP[p] = a; }))
 /* готовые наборы — что скрыть (остальное показать) */
 const SH_WORK = new Set(["team", "clients", "mailing", "sites", "sitechat", "prompter", "pbot", "ref"]);
 const SH_MIN = new Set(["chat", "calendar", "reminders", "notes", "close", "memory", "qa", "course", "dw"]);   // course — «Обучение» (там «Вопрос — ответ», 19.11)
-/* «Для работы» (пилот «Лира для компании», владелец 18.11: «часть функций скрывать… клиенты, поручения, радар, виджет, сайты
+/* «Для работы» (пилот «Катя для компании», владелец 18.11: «часть функций скрывать… клиенты, поручения, радар, виджет, сайты
    и телеграм повыше»): личное и развлечения — скрыть; рабочее — включить и поднять на «Главной» первым */
 const SH_HOME = new Set(["node", "music", "pay", "art", "council", "podcast", "family", "ref", "kids", "senior", "course", "diary", "soul", "const"]);
 const SH_WORK_FIRST = ["team", "clients", "insight", "sites", "chat", "reminders", "calendar", "notes", "docs", "tasks"];
@@ -62,7 +62,7 @@ window.shNav = shNav;
 
 /* группы — по меню: заголовок .ng начинает группу; после «распорки» (.grow) — нижняя группа «Ещё» */
 function shModel() {
-  // разделы над первой группой (0.87: «Нода Лиры» — на видном месте, сразу под «Главной») — своя группа «Главное»
+  // разделы над первой группой (0.87: «Нода Кати» — на видном месте, сразу под «Главной») — своя группа «Главное»
   const out = []; let g = { name: "Главное", items: [] }; out.push(g);
   for (const el of $("nav").children) {
     if (el.classList.contains("ng")) {

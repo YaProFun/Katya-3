@@ -5,7 +5,7 @@
 import inspect, json, os, re, sys, threading, time, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,7 +26,7 @@ ok("first_asked(self, text)" in inspect.getsource(AnswerMixin._ask) and "self._a
 
 class S:
     def __init__(self, ui):
-        self.d = {"ui": dict(ui), "persona": "lira"}
+        self.d = {"ui": dict(ui), "persona": "katya"}
 
     def get(self, *k, default=None):
         v = self.d
@@ -48,7 +48,7 @@ class E(IntroMixin):
     def __init__(self, ui):
         self.s, self.said, self.events = S(ui), [], []
         self.turn, self.state, self.stopping, self.mic_voice_t = None, "idle", threading.Event(), 0.0
-        self.personas = types.SimpleNamespace(get=lambda pid: {"name": "Лира"})
+        self.personas = types.SimpleNamespace(get=lambda pid: {"name": "Катя"})
         self.wav_input = None
 
     def emit(self, kind, **k):
@@ -64,7 +64,7 @@ orig = e.stopping.wait
 e.stopping.wait = lambda t: orig(0.1)
 e.intro_auto()
 time.sleep(1.5)
-ok(len(e.said) == 1 and "Спросите что угодно" in e.said[0] and "Лира" in e.said[0] and e.s.get("ui", "first_nudged"),
+ok(len(e.said) == 1 and "Спросите что угодно" in e.said[0] and "Катя" in e.said[0] and e.s.get("ui", "first_nudged"),
    f"познакомились и молчат — один раз мягко напомнила: {e.said}")
 ok(("first_ask", {"on": True, "phrases": e.first_try()}) in e.events, "и снова показала фразы-кнопки")
 e.intro_auto(); time.sleep(1.0)
@@ -92,7 +92,7 @@ CORE = """(() => { window.calls = []; const ready = () => { if (!window.core) re
     setTimeout(() => { core.emit("hello", { version: "0.74.0", settings: { ui: { first_ask: FA }, features: {}, tts: {}, privacy: {} }, personas: [], muted: false, reminders: [] });
                        core.emit("state", { state: "idle" }); }, 200); };
   ready(); })();"""
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     for fa in ("false", "null"):

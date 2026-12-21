@@ -13,7 +13,7 @@ import time
 import types
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import guard  # noqa: E402
 fails = []
@@ -108,7 +108,7 @@ ok(settings.DEFAULTS["tools"].get("run_ask") == "all", "настройка по 
 
 # 2) «не спрашивай подтверждения» — отвечает программа
 from acts_quick import QuickMixin as QM  # noqa: E402
-YES = ["Не спрашивай подтверждения", "Лира, всегда отвечай «да», когда выполняешь действие", "выполняй без подтверждения",
+YES = ["Не спрашивай подтверждения", "Катя, всегда отвечай «да», когда выполняешь действие", "выполняй без подтверждения",
        "больше не спрашивай меня", "не надо спрашивать каждый раз", "не проси разрешения", "выполняй команды без вопросов",
        "Делай всё без подтверждений"]
 NO = ["не спрашивай, а просто напиши", "не спрашивай как дела", "без вопросов не обойтись", "почему ты не спрашиваешь разрешения?",
@@ -137,7 +137,7 @@ q, said, saved = eng({"name": "kino_play", "title": "Кинотеатр: вкл�
 ok(QM._no_ask_cmd(q, "больше не спрашивай меня об этом") and not saved, "ревью 1.1.84: «больше не спрашивай меня об этом» — объясняем, права не даём")
 q, said, saved = eng({"name": "run_command", "title": "Команда", "loc": True, "plug": False, "ro": False, "t": time.monotonic(), "ok": True})
 ok(not QM._no_ask_cmd(q, "не проси разрешения у мамы") or not saved, "«не проси разрешения у мамы» — не о подтверждениях, права не даём")
-for ph_ in ("Лира, всегда отвечай «да», когда выполняешь действие", "выполняй команды без вопросов", "не спрашивай у меня разрешения"):
+for ph_ in ("Катя, всегда отвечай «да», когда выполняешь действие", "выполняй команды без вопросов", "не спрашивай у меня разрешения"):
     q, said, saved = eng({"name": "run_command", "title": "Команда", "loc": True, "plug": False, "ro": False, "t": time.monotonic(), "ok": True})
     ok(QM._no_ask_cmd(q, ph_) and saved == [{"tools": {"run_ask": "changes"}}], f"ясная просьба после «да» — права: «{ph_}»")
 q, said, saved = eng({"name": "run_command", "title": "Команда", "loc": True, "plug": False, "ro": False, "t": time.monotonic(), "ok": False})

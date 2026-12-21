@@ -5,9 +5,9 @@
 «ещё одна / снова / второй» — новая трата, другая покупка той же цены — новая. Компьютер и телефон — одним правилом."""
 import json, os, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -35,7 +35,7 @@ def node(js, *args):
 AG = [("ещё одна 150 за кофе", True), ("запиши ещё 150 за кофе", True), ("снова кофе 150", True), ("второй кофе за 150", True),
       ("и опять такси 12 рублей", True), ("два раза по 5 за проезд", True), ("повторно 13,71", True),
       ("ты ещё не записала", False), ("опять не записала!", False), ("Ещё раз: 13,71 за столовую", False), ("ты же не записала 13,71", False),
-      ("почему не внесла трату?", False), ("Лира, ты так и не записала мои расходы", False), ("снова не внесла", False),
+      ("почему не внесла трату?", False), ("Катя, ты так и не записала мои расходы", False), ("снова не внесла", False),
       ("ты опять ничего не записала!", False), ("опять забыла записать 13,71", False), ("ты не записала, запиши снова", False),
       ("запиши снова 13,71", False)]
 js = node(f"const M=require({MP!r});console.log(JSON.stringify(JSON.parse(process.argv[1]).map(t=>M.again(t))))", json.dumps([t for t, _ in AG], ensure_ascii=False))
@@ -44,7 +44,7 @@ for (t, want), j in zip(AG, js or [None] * len(AG)):
     ok(p == want and j == want, f"«{t}» — {'ещё одна трата' if want else 'не новая (упрёк / повтор просьбы)'}: компьютер {p}, телефон {j}")
 
 ST = ["Ты же не записала 13,71 за столовую!", "ты же не записала!", "купил куртку в магазине за 100", "Записала расход 13,71 руб. — кафе",
-      "Лира, почему ты не внесла трату", "хлеб 1,90", "молоко 1,90"]
+      "Катя, почему ты не внесла трату", "хлеб 1,90", "молоко 1,90"]
 js = node(f"const M=require({MP!r});console.log(JSON.stringify(JSON.parse(process.argv[1]).map(t=>[...M.contentStems(t)].sort())))", json.dumps(ST, ensure_ascii=False))
 for t, j in zip(ST, js or [None] * len(ST)):
     p = sorted(M.content_stems(t))
@@ -66,7 +66,7 @@ def add(said, amount=13.71, cat="Кафе и рестораны", note="", t0=No
 r = add("13,71 за столовую", note="столовая")
 ok(str(r).startswith("Записано") and len(m.items) == 1, "первая запись — записано")
 for said, cat in (("Ты же не записала!", "Еда"), ("ты не записала 13,71 за столовую", "Кафе и рестораны"),
-                  ("Почему не внесла в расходы?", ""), ("Лира, ещё раз: запиши 13,71", "Другое")):
+                  ("Почему не внесла в расходы?", ""), ("Катя, ещё раз: запиши 13,71", "Другое")):
     r = add(said, cat=cat)
     ok(str(r).startswith("Не записано повторно") and len(m.items) == 1 and getattr(r, "out", {}).get("op") == "exists"
        and "уже записана в" in (getattr(r, "out", {}).get("say") or ""), f"упрёк «{said}» (модель: «{cat or '—'}») — второй раз не записано: {str(r)[:70]}")

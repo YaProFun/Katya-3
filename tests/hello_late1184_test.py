@@ -1,8 +1,8 @@
 """№1184 (пакет 30.11): студия, открытая из виджета, — пустая лента. Сокет открывается в конструкторе
-ui/assets/dewiar.js, и «hello» успевал прийти между двумя <script>: подписчик из следующего файла снимок пропускал.
+ui/assets/katya3.js, и «hello» успевал прийти между двумя <script>: подписчик из следующего файла снимок пропускал.
 Теперь поздний подписчик на «hello» получает текущий снимок сразу — один раз; ранний — как раньше, тоже один раз.
 
-Проверяем настоящий dewiar.js в node с поддельным WebSocket. Нет node — проверка пропускается."""
+Проверяем настоящий katya3.js в node с поддельным WebSocket. Нет node — проверка пропускается."""
 import json
 import os
 import shutil
@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -45,7 +45,7 @@ node = shutil.which("node")
 if not node:
     print("⏭ нет node — проверка пропущена")
     sys.exit(0)
-out = subprocess.run([node, "-e", JS, str(ROOT / "ui/assets/dewiar.js")], capture_output=True, text=True, timeout=30)
+out = subprocess.run([node, "-e", JS, str(ROOT / "ui/assets/katya3.js")], capture_output=True, text=True, timeout=30)
 try:
     got = json.loads(out.stdout.strip().splitlines()[-1])
 except Exception:
@@ -56,7 +56,7 @@ ok(got.get("late") == 1 and (got.get("lateData") or {}).get("settings") == {"x":
    f"поздний подписчик (лента студии) получает текущий снимок ({got.get('late')})")
 ok(got.get("during") == 1, f"подписка внутри обработчика «hello» — тоже получает снимок, один раз ({got.get('during')})")
 ok(got.get("gone") == 0, "отписавшийся до показа — не вызывается")
-src = (ROOT / "ui/assets/dewiar.js").read_text(encoding="utf-8")
+src = (ROOT / "ui/assets/katya3.js").read_text(encoding="utf-8")
 ok("№1184" in src, "в коде — почему так")
 
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

@@ -8,7 +8,7 @@ import json, os, shutil, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -119,7 +119,7 @@ try:
         pg.route(f"http://127.0.0.1:{LLM}/**", route)
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
         pg.evaluate(f"""() => {{ Object.assign(S.llm, {{ kind: "openai", base_url: "http://127.0.0.1:{LLM}/v1", model: "chat", name: "тест" }});
-            S.persona = "lira"; S.relations = {{}}; saveS(); applyPersona();
+            S.persona = "katya"; S.relations = {{}}; saveS(); applyPersona();
             const BOOK = [{{ name: "Женя Петров", number: "+375291111111" }}, {{ name: "Наташа МТС", number: "+375292222222" }},
                           {{ name: "Мама старая", number: "+375293333333" }}];
             D.contact = (q) => {{ q = String(q).toLowerCase(); const c = BOOK.find(x => x.name.toLowerCase() === q)

@@ -4,10 +4,10 @@
    Без «капельного» ICE: предложение и ответ уходят целиком (после сбора адресов, до 3 с) — два сообщения на звонок.
      ring {call, video, sdp, ts} → answer {call, sdp} | decline | busy;  cancel — звонящий передумал;  bye — повесили;
      taken — ответили на другом устройстве (остальные перестают звонить).
-   DewiarCall.start({role: "caller"|"callee", peer: {pid, name, color}, video, call, offer, transport})
+   Katya3Call.start({role: "caller"|"callee", peer: {pid, name, color}, video, call, offer, transport})
      transport: send(s) -> Promise, ice() -> Promise<iceServers>, fast(on) — опрашивать чаще во время звонка,
                 done(info) — звонок закончен ({reason, secs}), say(text) — сказать/показать (необязательно).
-   DewiarCall.signal(peerPid, s) — входящий сигнал; DewiarCall.active() — идёт ли звонок. */
+   Katya3Call.signal(peerPid, s) — входящий сигнал; Katya3Call.active() — идёт ли звонок. */
 (function (root) {
   "use strict";
   let cur = null;
@@ -208,7 +208,7 @@
   function decline() { send({ type: "decline" }); finish("Отклонено"); }
   function hangup() { send({ type: cur && !cur.started && cur.role === "caller" ? "cancel" : "bye" }); finish(""); }
 
-  root.DewiarCall = {
+  root.Katya3Call = {
     active: () => !!cur,
     accept: () => { if (cur && cur.role === "callee" && !cur.pc) accept(); },   // «Ответить» на уведомлении звонка
     peer: () => cur && cur.peer && cur.peer.pid,

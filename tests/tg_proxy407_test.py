@@ -1,18 +1,18 @@
 """Telegram и прокси, который просит логин (407 Proxy Authentication Required) — письмо владельцу 10.11: «бот готовит
 ответ, а при отправке — ошибка 407; проверка подключения Telegram показывает то же самое».
-До Telegram такой запрос не доходит, поэтому Dewiar пробует напрямую: связь есть — отправляет и полчаса ходит мимо
+До Telegram такой запрос не доходит, поэтому YaPro Katya_3 Осмысление пробует напрямую: связь есть — отправляет и полчаса ходит мимо
 прокси; связи нет — говорит, чей прокси просит логин и как его вписать. Telegram и прокси — поддельные, на 127.0.0.1."""
 import json, os, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 for k in [k for k in os.environ if k.lower().endswith("_proxy")]:
     os.environ.pop(k)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
-TOKEN = "123456789:AAHfakeTokenForDewiarTests_abcdefghijk"
+TOKEN = "123456789:AAHfakeTokenForKatya3Tests_abcdefghijk"
 SEEN = {"tg": 0, "proxy": 0}
 
 

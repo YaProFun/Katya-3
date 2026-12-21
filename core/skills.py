@@ -1,7 +1,7 @@
 """Навыки: папки с SKILL.md (формат Agent Skills — как у Claude и ZCode).
 
 Где лежат: встроенные — DATA_DIR/skills; свои — в папке ассистента «Навыки» (set_folder), а также в
-~/.config/dewiar/skills (оттуда они переносятся в папку ассистента). Свой навык с тем же именем перекрывает встроенный;
+~/.config/katya3/skills (оттуда они переносятся в папку ассистента). Свой навык с тем же именем перекрывает встроенный;
 встроенный нельзя удалить, только выключить (настройка skills.disabled).
 
 <папка>/<имя>/SKILL.md:
@@ -27,7 +27,7 @@ import httpx
 
 from settings import CONFIG_DIR, DATA_DIR
 
-log = logging.getLogger("dewiar.skills")
+log = logging.getLogger("katya3.skills")
 USER_DIR = CONFIG_DIR / "skills"
 BUILTIN_DIR = DATA_DIR / "skills"
 MAX_ZIP = 20 * 1024 * 1024
@@ -51,7 +51,7 @@ def parse_skill(path: Path):
             if k.strip() and v.strip():
                 meta[k.strip().lower()] = v.strip().strip("'\"")
     name = meta.get("name") or path.parent.name
-    # Навык-сценарий для фоновой задачи (Лира 2, 06.12: «готовые планы — это скилы?» — да): task — по каким словам цели
+    # Навык-сценарий для фоновой задачи (Катя 2, 06.12: «готовые планы — это скилы?» — да): task — по каким словам цели
     # задача берёт его сама (регулярное выражение), allowed-tools — какие инструменты ей нужны (поле Agent Skills), раздел
     # «## План» — готовые шаги (строки «- …»): задача начинает с них, а не придумывает порядок заново
     plan = []
@@ -87,7 +87,7 @@ class Skills:
         self.reload()
 
     def set_folder(self, folder):
-        """Свои навыки — в папке ассистента, где их видно. Навыки из ~/.config/dewiar/skills переносим туда
+        """Свои навыки — в папке ассистента, где их видно. Навыки из ~/.config/katya3/skills переносим туда
         (если там ещё нет навыка с тем же именем папки). Папка недоступна — остаёмся на прежней."""
         folder = Path(folder)
         try:

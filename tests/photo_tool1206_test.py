@@ -1,5 +1,5 @@
-"""«Фото» в разговоре (1.1.48; владелец 06.12: «прикрепить фото к Лире и попросить что-то с ним сделать — и получить в ответ
-переделанное»; «Лира должна понимать, доступна ли генерация»; «нужно будет всегда переводить на английский»):
+"""«Фото» в разговоре (1.1.48; владелец 06.12: «прикрепить фото к Кате и попросить что-то с ним сделать — и получить в ответ
+переделанное»; «Катя должна понимать, доступна ли генерация»; «нужно будет всегда переводить на английский»):
 — действие photo есть у модели, только когда облако умеет рисовать (cloud.img.gen) — иначе его нет вовсе, и честный отказ;
 — make: размер по пропорциям, готовое — в «Рисунки» и сразу на экран (миниатюра и крупно);
 — edit: приложенное фото (Входящие/…) и образцы уходят JPEG до 1024 точек, маска — отдельно; правки облако не умеет —
@@ -9,10 +9,10 @@
 import base64, io, json, os, sys, tempfile, threading, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 from PIL import Image  # noqa: E402
 import tools_photo as P  # noqa: E402
 from tools_base import ToolError  # noqa: E402

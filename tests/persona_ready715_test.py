@@ -1,13 +1,13 @@
-"""№715 (14.11): «попросила подключить Гастона, Лира пишет, что не понимает, о ком речь». Гастон — готовый персонаж,
+"""№715 (14.11): «попросила подключить Гастона, Катя пишет, что не понимает, о ком речь». Гастон — готовый персонаж,
 но в команду его ещё не добавили, и call_persona знал только команду. Теперь «подключи/позови Гастона» добавляет готового
 персонажа в команду и передаёт ему слово; неизвестное имя — ошибка со списком команды и готовых."""
 import os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"))
 fails = []
 
 
@@ -26,7 +26,7 @@ e = E.Engine.__new__(E.Engine)
 e.personas = Personas()
 ev = []
 e.emit = lambda t, **k: ev.append(t)
-e.s = SimpleNamespace(get=lambda *k: "lira")
+e.s = SimpleNamespace(get=lambda *k: "katya")
 e.turn = SimpleNamespace()
 ok(not any(p["name"] == "Гастон" for p in e.personas.all()), "сначала Гастона в команде нет")
 r = e._tool_call_persona("Гастона")

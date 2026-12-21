@@ -5,10 +5,10 @@ data/mem_rules.json): правило пишет программа в «Обо �
 в каждом ответе»; напоминание по расписанию, «всегда отвечай да», вопрос, письмо, «я всегда пью кофе» — не правило."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -39,7 +39,7 @@ ok(R.line([]) == "", "правил нет — строки нет")
 JS = r"""
 global.window = {}; require(process.argv[1]);
 const set = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8')).cases;
-const R = window.DewiarMemRules;
+const R = window.Katya3MemRules;
 console.log(JSON.stringify({ rules: set.map(([s]) => R.ruleOf(s)), is: set.map(([, w]) => w ? R.isRule(R.mark(w)) : false),
   bare: set.map(([, w]) => w ? R.isRule(w) : false), unmark: R.unmark("Правило: всегда отвечай да"),
   line: R.line([R.mark("Всегда считай в долларах") + " _(15.12.2026)_", "Как со мной говорить: Говори короче", R.mark("всегда считай в долларах")]) }));
@@ -56,12 +56,12 @@ ok(len(got["rules"]) == len(SET) and not badj, "телефон: тот же на
 ok(all(got["is"][i] for i, (_, w) in enumerate(SET) if w) and not any(got.get("bare", [True])) and got["line"] == ln
    and got.get("unmark") == "всегда отвечай да", "телефон: правило — только с меткой; строку к вопросу пишет так же")
 
-# компьютер: правило — в «Обо мне» (общую), к вопросу — строкой; в подсказке «Обо мне» — не дублируется
+# компьютер: правило — в «Обо мне» (общую), к вопросу — строкой; в подсказке «Обо мне» — не дубКатюется
 import workspace  # noqa: E402
 import memory as MEM  # noqa: E402
 ws = workspace.Workspace(None)
 ws.remember("Любит кофе")
-ws.remember(R.mark(R.rule_of("Лира, запомни: всегда считай в долларах")), who="", dates=False, mark_ok=True)
+ws.remember(R.mark(R.rule_of("Катя, запомни: всегда считай в долларах")), who="", dates=False, mark_ok=True)
 ws.remember("Правило: всегда отвечай на английском")                 # так пишет модель — метка снимается
 ok("Правило: всегда отвечай на английском" not in ws.memory_get("") and "всегда отвечай на английском" in ws.memory_get(""),
    "запись модели с меткой — метка снята, правилом не стала")
@@ -81,13 +81,13 @@ line = cls.rules_line(host)
 ok("Всегда считай в долларах" in line and "важнее характера" in line, f"к вопросу: {line[:100]}")
 ea = (ROOT / "core/engine_answer.py").read_text(encoding="utf-8")
 ok("rule = memrules.rule_of(text)" in ea and 'self.workspace.remember(memrules.mark(rule), who="", dates=False, mark_ok=True)' in ea
-   and 'called_n.add("remember")' in ea, "ядро: правило пишет программа (с меткой), в общую «Обо мне»; «просили запомнить» не дублирует")
+   and 'called_n.add("remember")' in ea, "ядро: правило пишет программа (с меткой), в общую «Обо мне»; «просили запомнить» не дубКатюет")
 
 # телефон: правило пишет программа после хода; к каждому вопросу — строкой; файл подключён
 app = "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "android/www-src/app").glob("*.js")))
-ok(re.search(r"DewiarMemRules\.ruleOf\(text\)[^\n]*\n[^\n]*ruleAdd\(rl\)", app) is not None and "const m = S.memory || (S.memory = [])" in app,
+ok(re.search(r"Katya3MemRules\.ruleOf\(text\)[^\n]*\n[^\n]*ruleAdd\(rl\)", app) is not None and "const m = S.memory || (S.memory = [])" in app,
    "телефон: правило — программой, в общую память (не свою память персонажа)")
-ok("DewiarMemRules.line(rulesNow())" in app and "DewiarMemRules.unmark(" in app, "телефон: правила — к каждому вопросу; метку из remember модели снимает")
+ok("Katya3MemRules.line(rulesNow())" in app and "Katya3MemRules.unmark(" in app, "телефон: правила — к каждому вопросу; метку из remember модели снимает")
 ok('<script src="memrules.js"></script>' in (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8"), "memrules.js подключён")
 if fails:
     sys.exit(1)

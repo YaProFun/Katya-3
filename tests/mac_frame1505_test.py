@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,7 +26,7 @@ def ok(c, m):
 mac = (ROOT / "ui/macui.py").read_text(encoding="utf-8")
 code = "\n".join(l for l in mac.splitlines() if not l.lstrip().startswith("#"))
 ok(not re.search(r"setStyleMask_\([^)]*&\s*~\s*1\b", code), "у окна студии строку заголовка не снимаем (NSWindowStyleMaskTitled остаётся)")
-ok("standardWindowButton_forStyleMask_" not in code and "DewiarWinButtons" not in code, "своих кнопок окна не рисуем — системный «светофор»")
+ok("standardWindowButton_forStyleMask_" not in code and "Katya3WinButtons" not in code, "своих кнопок окна не рисуем — системный «светофор»")
 ok("mac_titlebar" not in code and "_no_titlebar" not in code and "_bare_" not in code, "режима «без строки» и его настройки нет")
 seam = mac[mac.index("def seamless(win):"):mac.index("\n\n\n", mac.index("def seamless(win):"))]
 ok("setTitlebarAppearsTransparent_(True)" in seam and "_drag_strip(nw)" in seam and "setOpaque_(False)" not in seam,

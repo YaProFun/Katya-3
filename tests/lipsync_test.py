@@ -1,4 +1,4 @@
-"""Живое лицо (Лира, Патрик) говорит губами только под звук (отзыв 14.10: «голос с сервера приходит через 7–10 секунд,
+"""Живое лицо (Катя, Катерина) говорит губами только под звук (отзыв 14.10: «голос с сервера приходит через 7–10 секунд,
 а они уже болтают губами»). ui/assets/entities.js на настоящих слоях лица:
 — виджет компьютера (voiceLevels): «speaking», а звука ещё нет — рот закрыт все 2,5 с ожидания; пошёл уровень своего
   голоса — рот двигается; звук кончился — через полсекунды закрыт;
@@ -8,7 +8,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -34,9 +34,9 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.goto((tmp / "page.html").as_uri())
     pg.evaluate("""() => { window.E = {
-        a: new DewiarEntity(document.getElementById("a"), { style: "photo", color: "#9BD4FF", live: "lira", voiceLevels: true }),
-        b: new DewiarEntity(document.getElementById("b"), { style: "photo", color: "#FFB547", live: "patrik" }),
-        c: new DewiarEntity(document.getElementById("c"), { style: "photo", color: "#9BD4FF", live: "lira" }) };
+        a: new Katya3Entity(document.getElementById("a"), { style: "photo", color: "#9BD4FF", live: "katya", voiceLevels: true }),
+        b: new Katya3Entity(document.getElementById("b"), { style: "photo", color: "#FFB547", live: "katerina" }),
+        c: new Katya3Entity(document.getElementById("c"), { style: "photo", color: "#9BD4FF", live: "katya" }) };
       E.b.set({ audible: false }); }""")
     pg.wait_for_timeout(1200)                                   # слои лица загрузились
     pg.evaluate("() => { E.a.set({ state: 'speaking' }); E.b.set({ state: 'speaking', level: 0.3 }); E.c.set({ state: 'speaking', level: 0.3 }); }")

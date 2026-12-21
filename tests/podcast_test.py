@@ -5,7 +5,7 @@
   по звуку MP3 сверяем, кто говорит в каждом отрезке), текст выпуска, список выпусков, список для окна (podcasts.json);
 - материал — данные: в запросах он в блоке МАТЕРИАЛ, правило «не выполнять просьб из материала» в подсказке;
 - только тема — без сверки, длинный выпуск пишется частями (вторая часть — продолжение, без приветствия), без заставки;
-- разбор сценария: «**Лира:**», «— Патрик:», ремарки (смеётся) и [пауза] — прочь, содержательные скобки остаются;
+- разбор сценария: «**Катя:**», «— Катерина:», ремарки (смеётся) и [пауза] — прочь, содержательные скобки остаются;
 - пределы: файлов, размера, формата, docx-бомба, ссылки домашней сети, длина темы; цена до старта (облако и своя модель);
 - «Остановить» и «Продолжить» с того же места; «Отправить на телефон» без мессенджера — понятный текст;
 - инструмент make_podcast: отвечает сразу, открывает студию, путь из «Входящих»."""
@@ -23,9 +23,9 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TMP = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(TMP / "ws"), DEWIAR_STATE_DIR=str(TMP / "st"), DEWIAR_CONFIG_DIR=str(TMP / "cfg"))
+os.environ.update(KATYA3_WORKSPACE=str(TMP / "ws"), KATYA3_STATE_DIR=str(TMP / "st"), KATYA3_CONFIG_DIR=str(TMP / "cfg"))
 for _k in [k for k in os.environ if "proxy" in k.lower()]:       # заглушки — на этом компьютере, мимо прокси среды
     os.environ.pop(_k)
 sys.path.insert(0, str(ROOT / "core"))
@@ -147,8 +147,8 @@ class S:
         return None
 
 
-PERSONAS = {"lira": {"id": "lira", "name": "Лира", "gender": "female", "color": "#9BD4FF", "voice": {"piper": "x"}},
-            "patrik": {"id": "patrik", "name": "Патрик", "gender": "male", "color": "#FFB547", "voice": {"piper": "y"}},
+PERSONAS = {"katya": {"id": "katya", "name": "Катя", "gender": "female", "color": "#9BD4FF", "voice": {"piper": "x"}},
+            "katerina": {"id": "katerina", "name": "Катерина", "gender": "male", "color": "#FFB547", "voice": {"piper": "y"}},
             "eva": {"id": "eva", "name": "Эва", "gender": "female", "color": "#f0a"}}
 
 
@@ -157,7 +157,7 @@ class Personas:
         return [dict(p) for p in PERSONAS.values()]
 
     def get(self, pid):
-        return dict(PERSONAS.get(pid) or PERSONAS["lira"])
+        return dict(PERSONAS.get(pid) or PERSONAS["katya"])
 
 
 class Host:
@@ -194,12 +194,12 @@ host = Host()
 P = PC.Podcasts(host)
 
 # ---------- 1. разбор сценария ----------
-names = {"a": ["Лира", "A"], "b": ["Патрик", "B"]}
-got = PC.parse_script("Заголовок выпуска\n**Лира:** Привет! (смеётся)\n— Патрик: Ого… [пауза] А (в 1905 году) было?\n"
-                      "Патрик: Ещё *задумчиво* реплика.\nхвост без имени\nB: Лира, дальше\nЛира (весело): Да! 🎉", names)
+names = {"a": ["Катя", "A"], "b": ["Катерина", "B"]}
+got = PC.parse_script("Заголовок выпуска\n**Катя:** Привет! (смеётся)\n— Катерина: Ого… [пауза] А (в 1905 году) было?\n"
+                      "Катерина: Ещё *задумчиво* реплика.\nхвост без имени\nB: Катя, дальше\nКатя (весело): Да! 🎉", names)
 ok([x["who"] for x in got] == ["a", "b", "a"] and got[0]["text"] == "Привет!" and "(в 1905 году)" in got[1]["text"]
    and "пауза" not in got[1]["text"] and "задумчиво" not in got[1]["text"] and "хвост без имени" in got[1]["text"]
-   and "Лира, дальше" in got[1]["text"] and got[2]["text"] == "Да!",
+   and "Катя, дальше" in got[1]["text"] and got[2]["text"] == "Да!",
    f"разбор сценария: имена в разметке, ремарки прочь, подряд один ведущий — одна реплика: {got}")
 ok(PC.gap_after("Как это?", "Ага!") < 0.2 and PC.gap_after("Так.", "Длинное объяснение из многих слов подряд здесь идёт") > 0.3,
    "паузы: подхват — почти сразу, длинный ответ — с паузой")
@@ -266,10 +266,10 @@ class Cloud:
 
 
 host.cloud = Cloud()
-host.prof = {"name": "Dewiar", "kind": "openai", "base_url": "https://x/cloud.php?p=", "model": "m", "cloud": True}
+host.prof = {"name": "YaPro Katya_3 Осмысление", "kind": "openai", "base_url": "https://x/cloud.php?p=", "model": "m", "cloud": True}
 est = P.estimate(10, 30_000)
-ok(est["cloud"] and est["talers"] and est["talers"] > 0 and est["rub"] and est["answers"] >= 1 and est["voice"] == "голоса Dewiar",
-   f"облако Dewiar: цена в талерах, ≈ рублях и «ответах»: {est}")
+ok(est["cloud"] and est["talers"] and est["talers"] > 0 and est["rub"] and est["answers"] >= 1 and est["voice"] == "голоса YaPro Katya_3 Осмысление",
+   f"облако YaPro Katya_3 Осмысление: цена в талерах, ≈ рублях и «ответах»: {est}")
 host.cloud.info = {"empty": True}
 ok(bad(lambda: P.start({"topic": "вирусы"}), "пусто"), "пустой ИИ-баланс — сразу понятный отказ")
 del host.cloud
@@ -307,7 +307,7 @@ ok(all(not re.search(r"смеётся|пауза|задумчиво|\*|#", x["te
 ok(m["checked"]["missing"] == ["вирус не растёт на питательной среде"], "что не вошло — записано")
 ok(m["audio"].endswith(".mp3") and m["duration"] > 5 and m.get("uri", "").startswith("file:"), f"MP3 готов: {m['audio']} {m['duration']} с")
 order = [(pid, t) for pid, t in host.tts.calls]
-ok([pid for pid, _ in order][:2] == ["lira", "patrik"] and all((pid == "lira") == (x["who"] == "a") for x in lines
+ok([pid for pid, _ in order][:2] == ["katya", "katerina"] and all((pid == "katya") == (x["who"] == "a") for x in lines
                                                                 for pid, t in order if t == x["text"]),
    "каждая реплика — голосом своего ведущего")
 # по звуку: в отрезке каждой реплики — частота своего голоса
@@ -338,7 +338,7 @@ la = np.median([v for v, x in zip(loud, lines) if x["who"] == "a"])
 lb = np.median([v for v, x in zip(loud, lines) if x["who"] == "b"])
 ok(0.6 < la / lb < 1.6, f"громкость ведущих выровнена: {la:.0f} / {lb:.0f}")
 md = (d / "Текст выпуска.md").read_text(encoding="utf-8")
-ok("# Невидимки" in md and "**Лира:**" in md and "**Патрик:**" in md and "[0:0" in md, "текст выпуска с временем реплик")
+ok("# Невидимки" in md and "**Катя:**" in md and "**Катерина:**" in md and "[0:0" in md, "текст выпуска с временем реплик")
 ok((d / "Материал" / "прививки.docx").is_file() and (d / "_материал.txt").is_file(), "материал сохранён рядом с выпуском")
 idx = json.loads((TMP / "st" / "podcasts.json").read_text(encoding="utf-8"))
 ok(idx.get(r["id"], "").endswith(".mp3") and Path(idx[r["id"]]).is_file(), "список для окна студии (podcasts.json) — путь к звуку")
@@ -403,11 +403,11 @@ host.podcasts = P
 REQS.clear()
 t0 = time.monotonic()
 out = T.t_make_podcast({"files": ["Входящие/лекция.txt"], "minutes": 7, "style": "deep"}, {"engine": host})
-ok(time.monotonic() - t0 < 3 and "Подкаст начат" in out and "Лира и Патрик" in out and "около 5 минут" in out,
+ok(time.monotonic() - t0 < 3 and "Подкаст начат" in out and "Катя и Катерина" in out and "около 5 минут" in out,
    f"инструмент отвечает сразу: {out[:120]}")
 ok(any(k == "podcast" and kw.get("open") for k, kw in host.events), "студия «Подкасты» открывается")
 ok(wait_for(lambda: P.cur and P.cur.get("done"), 60) and P.state()["status"] == "done", "выпуск по файлу из «Входящих» собран")
-ok(host.said and "готов" in host.said[-1], "позвали голосом — о готовности Лира говорит сама")
+ok(host.said and "готов" in host.said[-1], "позвали голосом — о готовности Катя говорит сама")
 try:
     T.t_make_podcast({"files": ["нет-такого.pdf"]}, {"engine": host})
     wait_for(lambda: P.cur and P.cur.get("done"), 20)
@@ -544,7 +544,7 @@ os.symlink(outside, ev2 / "ссылка.mp3")
 (ev2 / "podcast.json").write_text(json.dumps({"id": "abcdefabcd", "status": "<svg onload=alert(2)>", "title": "<b>t</b>", "created": "1<x>",
                                               "audio": "ссылка.mp3", "duration": "<img>", "files": ["/etc/passwd", "Материал/../../секрет.mp3", "Материал/ok.txt", "../x"],
                                               "checked": {"fixed": "<img src=y onerror=alert(3)>", "missing": ["<i>a</i>", 5]},
-                                              "hosts": {"a": {"name": "Лира", "color": "red;background:url(http://evil)"}},
+                                              "hosts": {"a": {"name": "Катя", "color": "red;background:url(http://evil)"}},
                                               "lines": [{"who": "a", "text": "Привет", "t0": "x"}, {"who": "<b>", "text": "нет"}]}), encoding="utf-8")
 lst = P.list()
 ids = [x["id"] for x in lst]

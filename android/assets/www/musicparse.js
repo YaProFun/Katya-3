@@ -5,7 +5,7 @@
    компьютер). Общий набор фраз (data/music_phrases.json) обязан разбираться одинаково здесь и в core/music.py — сверяет
    tests/music_layer1209_test.py. Меняете разбор — меняйте в обоих местах и добавляйте фразу в набор (классом).
    Без «взгляда назад» (старый Safari в веб-версии).
-   DewiarMusic.parse(text, active, asked) -> {op:"ask"} | {op:"play", query, strict[, service]} | {op:"next"} | {op:"prev"} |
+   Katya3Music.parse(text, active, asked) -> {op:"ask"} | {op:"play", query, strict[, service]} | {op:"next"} | {op:"prev"} |
    {op:"stop"} | {op:"app", service} | null;  control(text) -> "play" | "pause" | "next" | "previous" | null (кнопки плеера);
    genreTag(query) -> тег каталога («электронную» → «electronic»). Что делать с итогом — решает свой плеер каждой стороны. */
 (function () {
@@ -49,8 +49,8 @@
     for (const w of words(query)) for (const k in GENRE_EN) if (w.startsWith(k) && w.length - k.length <= 4) return GENRE_EN[k];
     return "";
   }
-  // 1.1.97: «Лира, включи музыку», «Будь добра, пауза» — обращение и вежливость снимает общий слой leadparse.js (как music._lead)
-  const POLITE = (typeof window !== "undefined" && window.DewiarLead) || (typeof require === "function" ? require("./leadparse.js")
+  // 1.1.97: «Катя, включи музыку», «Будь добра, пауза» — обращение и вежливость снимает общий слой leadparse.js (как music._lead)
+  const POLITE = (typeof window !== "undefined" && window.Katya3Lead) || (typeof require === "function" ? require("./leadparse.js")
     : { strip: (t) => String(t || ""), parseWith: (one, t) => one(t) })   // без leadparse.js (страница с одним разбором) — как раньше;
   const lead = (text) => POLITE.strip(String(text || ""));
   function control(text) {
@@ -93,6 +93,6 @@
   const RESUME_RX = /^(?:(?:давай|можно|снова|опять|пожалуйста)\s+)*(?:продолжи(?:те)?|продолжай(?:те)?|играй(?:те)?|включи(?:те)?\s+(?:обратно|снова|опять|радио|музыку)|верни\s+(?:радио|музыку)|сними\s+с\s+паузы|дальше\s+играй|play|плей)(?:\s+(?:играть|играй|дальше|радио|музыку|снова|обратно|пожалуйста))*$/;
   const resume = (text) => RESUME_RX.test(norm(lead(text)));       // своё радио на паузе — продолжить (звать, только когда на паузе)
   const api = { parse, control, genreTag, resume };
-  if (typeof window !== "undefined") window.DewiarMusic = api;
+  if (typeof window !== "undefined") window.Katya3Music = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

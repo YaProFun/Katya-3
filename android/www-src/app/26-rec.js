@@ -2,14 +2,14 @@
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
 /* ---------- диктофон и выжимка записи (1.1.93, владелец 16.12) ----------
    «Транскрибация — по умолчанию у всех… режим „диктофон“: в скрепке не только загрузить аудио, но и „записать“ — любой длины…
-   доступно в „Облаке Лиры“; эффектно, когда пишет; после записи одним нажатием — расшифровка и выжимка, краткая суть с
+   доступно в „Облаке Кати“; эффектно, когда пишет; после записи одним нажатием — расшифровка и выжимка, краткая суть с
    возможностью добавить в заметки». Как на компьютере (core/recorder.py, transcribe.py, recbrief.py; виджет ui/hud.html):
    - скрепка: «Записать звук» (RecService.java — служба с микрофоном, пишет и с погасшим экраном) и «Аудиофайл» (выбор
-     системы, копия в files/rec); вид записи — ui/assets/recui.js (кольцо волны вокруг Лиры, таймер, «Пауза» и «Стоп»);
+     системы, копия в files/rec); вид записи — ui/assets/recui.js (кольцо волны вокруг Кати, таймер, «Пауза» и «Стоп»);
    - «Расшифровать и сделать выжимку»: запись -> сервер распознавания кусками (AudioFile.java, «[мм:сс] …»), выжимка — та же
-     модель, то же описание (data/recbrief.json -> window.DEWIAR_BRIEF), карточка — ui/assets/recbrief.js в листе «Запись»;
+     модель, то же описание (data/recbrief.json -> window.KATYA3_BRIEF), карточка — ui/assets/recbrief.js в листе «Запись»;
    - «В заметки» — заметка «Запись: …» в папке «Записи» (тот же вид, что у компьютера), «Напомнить о задачах» — задачам
-     со сроком («до пятницы») напоминания; запись — в «Облако Лиры» (шифром, по кускам из файла — Bridge.fileChunk).
+     со сроком («до пятницы») напоминания; запись — в «Облако Кати» (шифром, по кускам из файла — Bridge.fileChunk).
    Записи и их выжимки — recs.json (последние 60). */
 const RCX = { ui: null, on: false, saved: null, jobs: null, open: "", msg: "", full: false, pick: "" };
 const REC_AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|amr|wav|flac|3gp|webm)$/i;
@@ -29,14 +29,14 @@ function recSave() {
   RCX.jobs = keep; fileSave("recs.json", JSON.stringify(RCX.jobs));
 }
 const recJob = (id) => recJobs().find(j => j.id === id);
-const recFmt = (s) => window.DewiarRec ? DewiarRec.fmt(s) : String(Math.round(s || 0));
+const recFmt = (s) => window.Katya3Rec ? Katya3Rec.fmt(s) : String(Math.round(s || 0));
 
 /* ---------- запись ---------- */
 function recUi() {
-  if (RCX.ui || !window.DewiarRec) return RCX.ui;
+  if (RCX.ui || !window.Katya3Rec) return RCX.ui;
   const panel = document.createElement("div"); panel.id = "recpanel";
   $("#stage").insertBefore(panel, $("#talk"));
-  RCX.ui = DewiarRec.mount({ ring: $("#orbwrap"), panel, scale: 1.3, focus: false,
+  RCX.ui = Katya3Rec.mount({ ring: $("#orbwrap"), panel, scale: 1.3, focus: false,
     onPause: (on) => D.recPause && D.recPause(on),
     onStop: () => D.recStop && D.recStop(),
     onCancel: () => D.recCancel && D.recCancel(),
@@ -44,12 +44,12 @@ function recUi() {
     onClose: () => { const r = RCX.saved; recEnd(); if (!r) return;           // «Позже»: запись — в списке, расшифровать можно потом
       const job = { id: uid("r"), name: r.name.replace(/\.[^.]+$/, ""), file: r.name, path: r.path, dur: r.sec || 0, size: r.size || 0, at: Date.now(), state: "new" };
       recJobs().push(job); recSave(); recCloud(job);
-      showBot(`«${r.name}» сохранена${e2eKey() ? " и уходит в «Облако Лиры» — там её и расшифровать, когда будет удобно" : "."}`); } });
+      showBot(`«${r.name}» сохранена${e2eKey() ? " и уходит в «Облако Кати» — там её и расшифровать, когда будет удобно" : "."}`); } });
   return RCX.ui;
 }
 function recEnd() { RCX.on = false; if (RCX.ui) RCX.ui.hide(); document.body.classList.remove("recording"); }
 async function recStart() {
-  if (!D.recStart) { showBot("Запись звука есть в приложении Dewiar для Android — обновите его.", "err"); return; }
+  if (!D.recStart) { showBot("Запись звука есть в приложении YaPro Katya_3 Осмысление для Android — обновите его.", "err"); return; }
   if (state === "listening") { try { stopListen(); } catch (e) { } setState("idle"); }
   stopVoice();
   let r = D.recStart();
@@ -66,7 +66,7 @@ N.on("rec", (e) => {
     RCX.ui.update({ level: e.level, sec: e.sec, paused: e.state === "pause" });
   } else if (e.state === "idle") {
     if (!RCX.ui || !RCX.on) { if (e.done) recCatchUp(); return; }
-    if (e.done) { RCX.saved = e.done; RCX.on = false; RCX.ui.saved(Object.assign({ where: e2eKey() ? "в «Облако Лиры» и на телефоне" : "на телефоне" }, e.done));
+    if (e.done) { RCX.saved = e.done; RCX.on = false; RCX.ui.saved(Object.assign({ where: e2eKey() ? "в «Облако Кати» и на телефоне" : "на телефоне" }, e.done));
       plog("info", `🎙 диктофон: сохранено «${e.done.name}» — ${recFmt(e.done.sec)}${e.why ? " (" + e.why + ")" : ""}`); if (e.why) showBot("Запись остановлена: " + e.why); }
     else { recEnd(); showBot(e.why ? (e.why[0].toUpperCase() + e.why.slice(1) + ".") : "Запись не сохранена."); }
   }
@@ -89,7 +89,7 @@ setTimeout(recCatchUp, 1500);
 
 /* ---------- аудиофайл из скрепки ---------- */
 function recPick() {
-  if (!D.pickAudio) { showBot("Выбор аудиофайла есть в приложении Dewiar для Android — обновите его.", "err"); return; }
+  if (!D.pickAudio) { showBot("Выбор аудиофайла есть в приложении YaPro Katya_3 Осмысление для Android — обновите его.", "err"); return; }
   RCX.pick = uid("p"); D.pickAudio(RCX.pick);
 }
 N.on("audio_picked", (e) => {
@@ -111,7 +111,7 @@ function recBrief(r) {
   if (!job.cloud) recCloud(job);
   const c = recEars();
   if (!c || !D.transcribeFile) {
-    job.state = "err"; job.err = "нужно распознавание на сервере — войдите аккаунтом dewiar.pro (Настройки → Мозг) или укажите свой сервер распознавания (Настройки → Слух)";
+    job.state = "err"; job.err = "нужно распознавание на сервере — войдите аккаунтом katya3.local (Настройки → Мозг) или укажите свой сервер распознавания (Настройки → Слух)";
     recSave(); recRender(); return;
   }
   plog("info", `🎙 расшифровываю «${job.name}»`);
@@ -157,7 +157,7 @@ function briefParse(raw) {
     points: list(d.points, 7), decisions: list(d.decisions, 5), tasks };
 }
 async function recBriefRun(j) {
-  const s = window.DEWIAR_BRIEF;
+  const s = window.KATYA3_BRIEF;
   if (!s) { j.bstate = "err"; j.berr = "описание выжимки не загрузилось — обновите приложение"; recSave(); recRender(); return; }
   j.bstate = "run"; j.berr = ""; j.reminded = []; recSave(); recRender();      // новая выжимка — новые задачи, отметки «напомнила» с нуля
   const ask = (system, user, n) => llmStream([{ role: "system", content: system }, { role: "user", content: user }], null, null, null, { think: false, max: n }).then(r => r.text || "");
@@ -174,13 +174,13 @@ async function recBriefRun(j) {
 
 /* заметка — как recbrief.note_md: суть, главное, договорились, задачи галочками, где запись, полный текст */
 function briefNote(j) {
-  const s = window.DEWIAR_BRIEF || { labels: {}, note_title: "Запись: {title}" }, L = s.labels || {}, b = j.brief || {};
+  const s = window.KATYA3_BRIEF || { labels: {}, note_title: "Запись: {title}" }, L = s.labels || {}, b = j.brief || {};
   const title = String(s.note_title || "Запись: {title}").replace("{title}", b.title || j.name), out = [];
   if (b.summary) out.push(`## ${L.summary || "Суть"}`, "", b.summary, "");
   if ((b.points || []).length) out.push(`## ${L.points || "Главное"}`, "", ...b.points.map(x => "- " + x), "");
   if ((b.decisions || []).length) out.push(`## ${L.decisions || "Договорились"}`, "", ...b.decisions.map(x => "- " + x), "");
   if ((b.tasks || []).length) out.push(`## ${L.tasks || "Задачи"}`, "", ...b.tasks.map(t => "- [ ] " + briefTaskLine(t)), "");
-  if (j.file) out.push(`${L.audio || "Запись"}: «${j.file}» — ${j.cloud ? "в «Облаке Лиры»" : "на телефоне"}.`, "");
+  if (j.file) out.push(`${L.audio || "Запись"}: «${j.file}» — ${j.cloud ? "в «Облаке Кати»" : "на телефоне"}.`, "");
   if (j.text) { const NT = 60000; out.push(`## ${L.text || "Полный текст"}`, "", j.text.slice(0, NT) + (j.text.length > NT ? "\n\n…дальше — в файле расшифровки целиком." : ""), ""); }
   return { title, text: out.join("\n").trim() + "\n" };
 }
@@ -188,12 +188,12 @@ const briefTaskLine = (t) => t.what + ([t.who, t.when].filter(Boolean).length ? 
 /* срок задачи словами -> Date (when_fix из описания, потом тот же разбор, что у напоминаний) */
 function briefWhen(t) {
   let w = String((t && t.when) || "").trim().toLowerCase(); if (!w) return null;
-  for (const [p, r] of ((window.DEWIAR_BRIEF || {}).when_fix || [])) w = w.replace(new RegExp(p, "i"), r).trim();
+  for (const [p, r] of ((window.KATYA3_BRIEF || {}).when_fix || [])) w = w.replace(new RegExp(p, "i"), r).trim();
   const x = typeof parseWhen === "function" ? parseWhen(`напомни ${w} ${t.what || "задача"}`) : null;
   return x && x.at && !x.repeat && (!x.kind || x.kind === "reminder") ? new Date(x.at) : null;
 }
 
-/* ---------- в «Облако Лиры»: запись телефона — шифром, кусками из файла (как drvPut, но без чтения целиком в память) ---------- */
+/* ---------- в «Облако Кати»: запись телефона — шифром, кусками из файла (как drvPut, но без чтения целиком в память) ---------- */
 async function recCloud(j) {
   const k = e2eKey(); if (!k || !syncCred() || !D.fileInfo || !D.fileChunk || !j.path) return;
   try {
@@ -207,7 +207,7 @@ async function recCloud(j) {
         headers: Object.assign({ "Content-Type": "text/plain", "X-Drive-B64": "1" }, n === 0 ? { "X-Drive-Meta": meta, "X-Drive-Size": String(info.size) } : {}) });
     }
     const x = recJob(j.id); if (x) { x.cloud = true; recSave(); }
-    plog("info", `☁️ «${j.file}» — в «Облаке Лиры»`); DRV.at = 0;
+    plog("info", `☁️ «${j.file}» — в «Облаке Кати»`); DRV.at = 0;
   } catch (e) { plog("warn", "☁️ запись в облако не ушла: " + (e.message || e)); }
 }
 
@@ -218,7 +218,7 @@ function recSheet() {
     sh = document.createElement("section"); sh.className = "sheet tall"; sh.id = "sh-rec"; sh.setAttribute("aria-labelledby", "rc-h");
     sh.innerHTML = `<div class="grab"></div><h2 id="rc-h">Запись</h2><div id="rec-body"></div>`;
     document.body.appendChild(sh);
-    if (window.DewiarBrief) DewiarBrief.bind(sh, {
+    if (window.Katya3Brief) Katya3Brief.bind(sh, {
       note: () => { const j = recJob(RCX.open); if (!j) return; const nt = briefNote(j), n = notes();
         if (j.note) { const i = n.findIndex(x => x.id === j.note); if (i >= 0) n.splice(i, 1); }
         const id = uid("n"); n.push({ id, title: nt.title, text: nt.text, time: Date.now(), folder: "Записи" }); saveNotes(n);
@@ -240,12 +240,12 @@ function recSheet() {
 }
 function recOpen(id) { recSheet(); RCX.open = id; RCX.msg = ""; RCX.full = false; recRender(); openSheet("#sh-rec"); }
 function recRender() {
-  const sh = $("#sh-rec"); if (!sh || !window.DewiarBrief) return;
+  const sh = $("#sh-rec"); if (!sh || !window.Katya3Brief) return;
   const j = recJob(RCX.open); if (!j) return;
   const x = Object.assign({}, j, { name: j.name, src: j.path, files: [] });
   if (x.state === "run" && x.pct == null && j.heard) x.pct = null;
   const others = recJobs().filter(o => o.id !== j.id).slice(-5).reverse();
-  $("#rec-body").innerHTML = DewiarBrief.html(x, RCX.msg)
+  $("#rec-body").innerHTML = Katya3Brief.html(x, RCX.msg)
     + (RCX.full && j.text ? `<pre class="rec-full">${esc(j.text)}</pre>` : "")
     + (others.length ? `<div class="rec-more"><h5>Другие записи</h5>${others.map(o => `<button type="button" class="rec-o" data-rec="${esc(o.id)}"><b>${esc((o.brief && o.brief.title) || o.name)}</b><small>${esc(o.dur ? recFmt(o.dur) : "")}</small></button>`).join("")}</div>` : "");
 }

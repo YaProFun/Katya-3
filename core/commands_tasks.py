@@ -33,7 +33,7 @@ class TasksCommands:
             if not rel or t.dir.resolve() not in src.parents:     # безопасность: только файлы внутри папки задачи (не «../»)
                 raise ValueError("такого результата у задачи нет")
             if cmd == "task_open_result":
-                if os.environ.get("DEWIAR_DRY_TOOLS"):
+                if os.environ.get("KATYA3_DRY_TOOLS"):
                     return {"opened": str(src)}
                 X.open_file(src)
                 return {"opened": str(src)}
@@ -42,7 +42,7 @@ class TasksCommands:
                 out = X.export(src, title, a.get("fmt") or "file", root=t.dir)
             except X.ExportError as e:
                 raise ValueError(str(e)) from e
-            if a.get("reveal", True) and not os.environ.get("DEWIAR_DRY_TOOLS"):
+            if a.get("reveal", True) and not os.environ.get("KATYA3_DRY_TOOLS"):
                 X.reveal(out)
             return {"path": str(out), "name": out.name, "dir": str(out.parent)}
         if cmd in ("task_stop", "task_resume", "task_answer", "task_tell", "task_accept", "task_discard", "task_delete"):
@@ -205,7 +205,7 @@ class TasksCommands:
             return list_devices()
         if cmd == "tools":
             return self.toolbox.catalog()
-        if cmd == "pult_data":                         # «Пульт Лиры» в окне заметок (16.11)
+        if cmd == "pult_data":                         # «Пульт Кати» в окне заметок (16.11)
             return self._pult_data()
         if cmd == "confirm_answer":
             box = self.pending_confirm
@@ -218,11 +218,11 @@ class TasksCommands:
             import base64
             if not self.home.connected() and not self.ha.connected():
                 raise ValueError("умный дом не подключён")
-            raw = json.dumps(dict({"dewiar": 1}, **self._phone_homes()), separators=(",", ":")).encode("utf-8")
-            return {"url": "dewiar://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("=")}
+            raw = json.dumps(dict({"katya3": 1}, **self._phone_homes()), separators=(",", ":")).encode("utf-8")
+            return {"url": "katya3://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("=")}
         if cmd == "phone_config":                 # QR для телефона: мозг, слух, голос, умный дом — одним снимком камеры
             # безопасность: в ссылке открытым текстом ключи API и токен умного дома — QR показывать только владельцу;
-            # формат dewiar://import?c=<base64url JSON без «=»> разбирает приложение (android/: MainActivity.java, app.js)
+            # формат katya3://import?c=<base64url JSON без «=»> разбирает приложение (android/: MainActivity.java, app.js)
             import base64
             snap = self.s.snapshot()
             llm = snap.get("llm") or {}
@@ -236,7 +236,7 @@ class TasksCommands:
                               "Network», в Ollama — переменная OLLAMA_HOST=0.0.0.0; телефон — в той же сети Wi-Fi."
                               if not re.search(r"//(127\.|localhost|0\.0\.0\.0)", keep["base_url"]) else
                               "Модель на этом компьютере, а адреса в домашней сети у него нет — телефон до неё не дотянется. Подключите в приложении облако или сервер.")
-            out = {"dewiar": 1, "llm": {"active": "p", "profiles": {"p": keep}}, "persona": snap.get("persona", "lira")}
+            out = {"katya3": 1, "llm": {"active": "p", "profiles": {"p": keep}}, "persona": snap.get("persona", "katya")}
             if snap.get("user_name"):
                 out["user_name"] = snap["user_name"]
             for sec in ("stt", "tts"):
@@ -246,8 +246,8 @@ class TasksCommands:
                     out[sec] = {"engine": "remote", "remote": {k: r[k] for k in ("base_url", "api_key", "model", "voice") if r.get(k)}}
             out.update(self._phone_homes())
             raw = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-            return {"url": "dewiar://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("="),
-                    "apk": (self.s.get("updates", "url") or "https://dewiar.pro/dwrapp/latest.json").rsplit("/", 1)[0] + "/Dewiar.apk",
+            return {"url": "katya3://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("="),
+                    "apk": (self.s.get("updates", "url") or "https://katya3.local/dwrapp/latest.json").rsplit("/", 1)[0] + "/YaPro Katya_3 Осмысление.apk",
                     "brain": keep.get("name") or keep.get("base_url", ""), "local_note": local_note, "lan": was_local or bool(re.match(r"https?://(192\.168|10\.|172\.(1[6-9]|2\d|3[01])|localhost|127\.)", keep.get("base_url", "")))}
         if cmd == "config_export":
             return provision.export_settings(self.s.snapshot(), bool(a.get("secrets")),
@@ -321,7 +321,7 @@ class TasksCommands:
         return out
 
     def _pult_data(self):
-        """«Пульт Лиры» (16.11, макеты владельца): чем она занята в фоне и что в тишине — одним ответом для окна заметок.
+        """«Пульт Кати» (16.11, макеты владельца): чем она занята в фоне и что в тишине — одним ответом для окна заметок.
         Только то, что уже есть: заметки (созвездие), дневник сегодня, Радар (свежее и растущая тема), что дальше по
         напоминаниям и делам, заявки с сайтов за сутки. Ничего не придумывает и не грузит модель."""
         now = time.time()
@@ -374,7 +374,7 @@ class TasksCommands:
                                           for x in fresh],
                                 "trend": ins.day_trend(), "n": len(ins.analyzed(24))}
                 # тихий «Пульт» (владелец 16.11: «в моменты, когда тихо, — что-то из новых трендов»): сильнейшее за сутки
-                # с «Сутью от Лиры» — одна карточка «Из Радара» вместо пустой ленты «Сегодня»
+                # с «Сутью от Кати» — одна карточка «Из Радара» вместо пустой ленты «Сегодня»
                 best = max(ins.analyzed(24), key=lambda x: float((x.get("a") or {}).get("signal") or 0), default=None)
                 if best and str((best.get("a") or {}).get("summary") or "").strip():
                     gist = " ".join(str(best["a"]["summary"]).split())
@@ -513,7 +513,7 @@ class TasksCommands:
         except (PluginError, ToolError, KeyError) as e:
             raise ValueError(str(e)) from e
         self.skills.reload()
-        # plugin_values — тоже: сервер плагина получает настройки при запуске (DEWIAR_PLUGIN_SETTINGS), без перезапуска
+        # plugin_values — тоже: сервер плагина получает настройки при запуске (KATYA3_PLUGIN_SETTINGS), без перезапуска
         # новая «Папка с резюме» не доходила до него до перезапуска программы (03.11)
         if cmd in ("plugin_install", "plugin_remove", "plugin_zip", "plugin_delete", "plugin_values"):
             self.mcp.reconcile()
@@ -523,7 +523,7 @@ class TasksCommands:
         return out
 
     def plugins_changed(self, pid="", code=False, open_=False):
-        """Плагин сделан или изменён Лирой: навыки, серверы (если есть код), меню студии и страница — сразу."""
+        """Плагин сделан или изменён Катей: навыки, серверы (если есть код), меню студии и страница — сразу."""
         self.skills.reload()
         if code:
             self.mcp.reconcile()
@@ -536,7 +536,7 @@ class TasksCommands:
         self.emit("plugin_made", id=pid, name=p.get("name", ""), icon=p.get("icon", ""), open=bool(open_))
 
     def _plugin_make_cmd(self, cmd, a):
-        """Лира делает плагин по описанию (core/plugin_maker.py) и расширенный мост страницы (core/plugin_bridge.py):
+        """Катя делает плагин по описанию (core/plugin_maker.py) и расширенный мост страницы (core/plugin_bridge.py):
         plugin_make {describe, code, template} / plugin_change {id, request, code} / plugin_versions {id} /
         plugin_restore {id, v} / plugin_undo {id} / plugin_templates / plugin_store {id, op: get|set, key, value} /
         plugin_data {id, scope} — только с разрешения / plugin_grant {id, scope, on: true|false|null} /
@@ -591,7 +591,7 @@ class TasksCommands:
     def _plugin_page_cmd(self, cmd, a):
         """Страница плагина в студии (core/plugin_pages.py, ui/studio/plugpage.js): plugin_page {id} — всё для страницы;
         plugin_run {id, tool, args} — действие плагина напрямую, без модели (только свои действия плагина);
-        plugin_restart {id}; plugin_files {id}; plugin_open {id, path} — только внутри папок плагина и папки Dewiar;
+        plugin_restart {id}; plugin_files {id}; plugin_open {id, path} — только внутри папок плагина и папки YaPro Katya_3 Осмысление;
         plugin_ui {id} — своя страница плагина (ui.html) для фрейма-песочницы."""
         import plugin_pages as PP
         from tools import ToolError

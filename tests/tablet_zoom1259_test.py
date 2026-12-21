@@ -6,7 +6,7 @@
 1280×800 — разговор не уже 300; планшет стоя 800×1280 — меню слева, как было."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg.add_init_script(f"window.__font = {font};")
         pg.route("https://**", lambda r: r.abort())
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(700)
-        pg.evaluate("(f) => { D.fontScale = () => f; fontApply(); showYou('Лира, какая погода завтра в Минске и что надеть?'); "
+        pg.evaluate("(f) => { D.fontScale = () => f; fontApply(); showYou('Катя, какая погода завтра в Минске и что надеть?'); "
                     "showBot('Завтра в Минске около нуля, ветер умеренный, к вечеру мокрый снег. Наденьте куртку потеплее и непромокаемую обувь.'); }", font)
         pg.wait_for_timeout(500)
         g = pg.evaluate(GEOM)

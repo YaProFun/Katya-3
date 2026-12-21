@@ -8,8 +8,8 @@ import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-d = tempfile.mkdtemp(); os.environ.update(DEWIAR_CONFIG_DIR=d + "/cfg", DEWIAR_STATE_DIR=d + "/st")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+d = tempfile.mkdtemp(); os.environ.update(KATYA3_CONFIG_DIR=d + "/cfg", KATYA3_STATE_DIR=d + "/st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -3,7 +3,7 @@
 или нет, и что это значит («выключен — получит всё сам, когда включится»). То же — во всплывающей подсказке «Синхронизировать сейчас»."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 bad = 0
 
 
@@ -39,6 +39,6 @@ ok('id="dv-pc"' in js and "devSyncHuman(s.error)" in js, "в «Устройст�
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("devSyncHuman(bad.err.message)" in app, "«Синхронизировать сейчас» — подсказка словами")
 st = (ROOT / "ui/studio/devices.js").read_text(encoding="utf-8")
-ok("dvSyncHuman(st.error)" in st and "Нет связи с dewiar.pro" in st, "компьютер, студия → «Устройства»: ошибка обмена тоже словами")
+ok("dvSyncHuman(st.error)" in st and "Нет связи с katya3.local" in st, "компьютер, студия → «Устройства»: ошибка обмена тоже словами")
 print("ИТОГ:", "всё в порядке" if not bad else f"ошибок {bad}")
 sys.exit(1 if bad else 0)

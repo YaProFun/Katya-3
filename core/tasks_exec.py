@@ -155,7 +155,7 @@ class ExecMixin:
             _wr(part, b"", root=t.dir)                     # B2: ни ссылки на месте файла, ни папки-ссылки наружу
             try:
                 with httpx.stream("GET", url, follow_redirects=True, timeout=httpx.Timeout(20, read=120),
-                                  headers={"User-Agent": "Mozilla/5.0 (Dewiar)"}) as r:
+                                  headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление)"}) as r:
                     r.raise_for_status()
                     try:
                         size = int(r.headers.get("content-length") or 0)
@@ -194,7 +194,7 @@ class ExecMixin:
     @staticmethod
     def _py_env(t, ff):
         """Окружение скриптов задачи. Безопасность: sitecustomize из guard.site_dir разрешает удалять файлы только
-        в папке задачи и во временной папке (DEWIAR_ALLOW_DEL). UTF-8 для вывода, Agg — matplotlib без окон,
+        в папке задачи и во временной папке (KATYA3_ALLOW_DEL). UTF-8 для вывода, Agg — matplotlib без окон,
         FFMPEG — путь к ffmpeg программы."""
         import tempfile
         import guard
@@ -202,7 +202,7 @@ class ExecMixin:
         allow = os.pathsep.join([str(t.dir.resolve()), os.path.realpath(tempfile.gettempdir())])
         old = os.environ.get("PYTHONPATH", "")
         return dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", MPLBACKEND="Agg", FFMPEG=ff,
-                    PYTHONPATH=pp + (os.pathsep + old if old else ""), DEWIAR_ALLOW_DEL=allow)
+                    PYTHONPATH=pp + (os.pathsep + old if old else ""), KATYA3_ALLOW_DEL=allow)
 
     def _run_python(self, t, code, timeout):
         """Сохранить код шагом _run/шагN.py и выполнить в папке задачи в песочнице (до 600 с) -> код выхода, вывод и
@@ -256,7 +256,7 @@ class ExecMixin:
         v = guard.check_command(cmd, cwd=str(t.dir))
         if v["level"] == "block":
             t.journal(f"🛡 Защита не дала: {cmd} — {v['reason']}")
-            return f"Защита Dewiar запретила эту команду: {v['reason']}. Найди другой путь."
+            return f"Защита YaPro Katya_3 Осмысление запретила эту команду: {v['reason']}. Найди другой путь."
         if not SBX.real_sandbox(m):
             # под охраной команда оболочки ничем не заперта — спрашиваем всегда, даже при автозапуске кода (N3)
             warn = guard.describe_warn(v) + " " if v["level"] == "warn" else ""
@@ -327,7 +327,7 @@ class ExecMixin:
 
     def _git_check(self, t, was):
         """После кода: «рабочая копия/.git» — как был (код мог направить его на свой gitdir с core.fsmonitor — а git по копии
-        Dewiar и code_run запускают вне песочницы)."""
+        YaPro Katya_3 Осмысление и code_run запускают вне песочницы)."""
         if was is None:
             return
         g = t.dir / "рабочая копия" / ".git"
@@ -403,7 +403,7 @@ class ExecMixin:
     def _relink_work(self, t, links):
         """Ссылки рабочей копии, которые были в проекте ещё до задачи (проект/shared → ../ext), sandbox.purge_links убрал как
         «ведущие наружу» — возвращаем их как в проекте, иначе они выглядели бы удалёнными, и «Принять» удалил бы их в проекте
-        (вторая рецензия). Код и Dewiar по ним не ходят: codework.path() — только внутри копии. -> остальные пути (для журнала)."""
+        (вторая рецензия). Код и YaPro Katya_3 Осмысление по ним не ходят: codework.path() — только внутри копии. -> остальные пути (для журнала)."""
         code = t.code()
         rest = []
         for rel in links:
@@ -439,10 +439,10 @@ class ExecMixin:
             p = t.dir / n
             try:
                 if p.is_symlink() or (os.path.lexists(p) and not p.is_dir() and not _regular(p)):
-                    p.unlink()                             # служебное — ссылкой или FIFO/сокетом: Dewiar по нему не пойдёт
+                    p.unlink()                             # служебное — ссылкой или FIFO/сокетом: YaPro Katya_3 Осмысление по нему не пойдёт
                     fixed.append(n)
                     continue
-                if was is None and p.exists():             # создал код (Dewiar в это время их не пишет), в том числе _snap
+                if was is None and p.exists():             # создал код (YaPro Katya_3 Осмысление в это время их не пишет), в том числе _snap
                     (p.unlink() if not p.is_dir() else __import__("shutil").rmtree(p, ignore_errors=True))
                     fixed.append(n)
                 elif isinstance(was, bytes) and (not p.is_file() or p.read_bytes() != was):

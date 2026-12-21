@@ -6,7 +6,7 @@ get local issuer certificate; и непонятно, как править пл�
    само заменяется на {QUERY}; ✕ — убрать; встроенные — галочкой."""
 import http.server, os, shutil, ssl, subprocess, sys, tempfile, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -19,7 +19,7 @@ def ok(c, m):
 if not shutil.which("openssl"):
     print("✅ пропуск: нет openssl"); sys.exit(0)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_PLUGIN_DATA"] = str(tmp / "data")
+os.environ["KATYA3_PLUGIN_DATA"] = str(tmp / "data")
 
 
 def sh(*a):

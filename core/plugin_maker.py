@@ -1,4 +1,4 @@
-"""Лира делает плагин по описанию словами (Creator, 03.11 — владелец увидел «Creator Mode» у DeepSeek: «человек описывает
+"""Катя делает плагин по описанию словами (Creator, 03.11 — владелец увидел «Creator Mode» у DeepSeek: «человек описывает
 идею, агент пишет плагин и встраивает в интерфейс»).
 
 «Сделай плагин, который показывает статистику наших разговоров» → текущая модель пишет plugin.json (название, значок,
@@ -27,7 +27,7 @@ from pathlib import Path
 import plugins as PL
 from settings import DATA_DIR
 
-log = logging.getLogger("dewiar.maker")
+log = logging.getLogger("katya3.maker")
 TEMPLATES_DIR = DATA_DIR / "plugin_templates"
 KEEP = 10
 MAX_HTML = 400_000
@@ -38,12 +38,12 @@ UNDO_RX = re.compile(r"верн\w*\s+(?:как\s+было|назад|обрат�
 
 SERVER_SKELETON = r'''import json, os, sys
 from pathlib import Path
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or ".")          # своя папка данных
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or ".")          # своя папка данных
 
 def hello(args):                                                   # действие: args — словарь из inputSchema
     return {"text": "Привет, " + str(args.get("name") or "мир")}
 
-TOOLS = {   # имя: (описание для Лиры, inputSchema, функция, только_читает)
+TOOLS = {   # имя: (описание для Кати, inputSchema, функция, только_читает)
     "myplug_hello": ("Поздороваться", {"type": "object", "properties": {"name": {"type": "string"}}}, hello, True),
 }
 
@@ -97,8 +97,8 @@ EXAMPLE = r'''=== plugin.json ===
 <script>
 const day = () => new Date().toISOString().slice(0, 10);
 let log = {};
-async function load() { log = (await dewiar.store.get("log")) || {}; draw(); }
-async function save() { await dewiar.store.set("log", log); draw(); }
+async function load() { log = (await katya3.store.get("log")) || {}; draw(); }
+async function save() { await katya3.store.set("log", log); draw(); }
 function draw() {
   const n = log[day()] || 0; document.getElementById("n").textContent = n;
   document.getElementById("cups").innerHTML = Array.from({ length: 8 }, (_, i) => `<i class="cup ${i < n ? "on" : ""}"></i>`).join("");
@@ -108,44 +108,44 @@ function draw() {
     return `<div class="bar" style="height:${Math.max(2, v / max * 100)}%" title="${v} ст."></div>`; }).join("");
   document.getElementById("wl").innerHTML = days.map(d => `<span>${d.toLocaleDateString("ru-RU", { weekday: "short" })}</span>`).join("");
 }
-document.getElementById("add").onclick = () => { log[day()] = (log[day()] || 0) + 1; save(); dewiar.toast("Записала стакан"); };
+document.getElementById("add").onclick = () => { log[day()] = (log[day()] || 0) + 1; save(); katya3.toast("Записала стакан"); };
 document.getElementById("undo").onclick = () => { log[day()] = Math.max(0, (log[day()] || 0) - 1); save(); };
-load().catch(e => dewiar.toast(e.message));
+load().catch(e => katya3.toast(e.message));
 </script></body></html>'''
 
-SYSTEM = """Ты — опытный дизайнер и фронтенд-разработчик Dewiar. По описанию человека ты делаешь ПЛАГИН — маленькую
-страницу, которая живёт внутри студии Dewiar (программа голосового ассистента Лиры) в меню «Плагины».
+SYSTEM = """Ты — опытный дизайнер и фронтенд-разработчик YaPro Katya_3 Осмысление. По описанию человека ты делаешь ПЛАГИН — маленькую
+страницу, которая живёт внутри студии YaPro Katya_3 Осмысление (программа голосового ассистента Кати) в меню «Плагины».
 
 ФОРМАТ ОТВЕТА — только разделы, без пояснений до и после:
 === plugin.json ===
 {JSON}
 === ui.html ===
 <!doctype html>… целая страница …
-=== skill.md ===   ← необязательно: если Лире в разговоре нужно знать, как помогать с этим плагином (3–8 строк)
+=== skill.md ===   ← необязательно: если Кате в разговоре нужно знать, как помогать с этим плагином (3–8 строк)
 {SERVER_PART}
 plugin.json: id (латиница, цифры, дефис; по смыслу), name (по-русски, 1–3 слова), icon (ОДИН эмодзи), color (#RRGGBB),
 category («Дом», «Работа», «Здоровье», «Учёба», «Развлечения», «Оформление», «Разное»), tagline (одна строка), description
-(2–3 предложения для человека), phrases (2–4 фразы, которые можно сказать Лире), words (2–6 слов, по которым просьба — к
-плагину), data (список — только если странице нужны данные Лиры: "notes", "reminders", "money", "chat_stats", "chat"),
+(2–3 предложения для человека), phrases (2–4 фразы, которые можно сказать Кате), words (2–6 слов, по которым просьба — к
+плагину), data (список — только если странице нужны данные Кати: "notes", "reminders", "money", "chat_stats", "chat"),
 theme (true — только для плагина, который меняет оформление студии), ui: {"page_title": подпись вкладки, 1–2 слова}.
 
 СТРАНИЦА ui.html — во фрейме-песочнице: НЕТ сети, НЕТ доступа к студии. Всё — внутри файла (CSS в <style>, JS в <script>).
-Можно и нужно — мост window.dewiar (всё возвращает Promise, оборачивай в try/catch и показывай ошибку словами):
-  dewiar.store.get(ключ) / dewiar.store.set(ключ, значение) — своё хранилище (JSON, до 500 КБ) — вместо localStorage;
-  dewiar.data(область) — данные Лиры (только области из plugin.json → data; человек сам разрешит):
-    "chat_stats" → {days:[{date,you,lira}] (60 дней), hours:[24 числа], weekdays:[7 чисел, пн=0], personas:[{name,count}],
-                   topics:[{word,count}], total:{you,lira,messenger}, active_days, streak, since};
-    "chat" → {items:[{at,role:"you"|"lira",who,text}]}; "notes" → {items:[{title,folder,at,text}]};
+Можно и нужно — мост window.katya3 (всё возвращает Promise, оборачивай в try/catch и показывай ошибку словами):
+  katya3.store.get(ключ) / katya3.store.set(ключ, значение) — своё хранилище (JSON, до 500 КБ) — вместо localStorage;
+  katya3.data(область) — данные Кати (только области из plugin.json → data; человек сам разрешит):
+    "chat_stats" → {days:[{date,you,katya}] (60 дней), hours:[24 числа], weekdays:[7 чисел, пн=0], personas:[{name,count}],
+                   topics:[{word,count}], total:{you,katya,messenger}, active_days, streak, since};
+    "chat" → {items:[{at,role:"you"|"katya",who,text}]}; "notes" → {items:[{title,folder,at,text}]};
     "reminders" → {items:[{id,at,text,repeat,kind}]}; "money" → {items:[{date,amount,currency,category,note,kind}]};
-    человек может отказать — тогда покажи понятную карточку «Нужен доступ…» с кнопкой, которая снова вызывает dewiar.data;
-  dewiar.ask(фраза) — отправить Лире в чат (по нажатию кнопки; Лира ответит в «Чате»);
-  dewiar.readUrl(адрес) → {url,title,text} — текст статьи по ссылке (по нажатию);
-  dewiar.openUrl(адрес) — открыть сайт в браузере (вместо <a href>);
-  dewiar.theme({"--accent": "#…", "--brand": "linear-gradient(…)", "--scene": "…", "--ink": "#…", "--muted": "…",
+    человек может отказать — тогда покажи понятную карточку «Нужен доступ…» с кнопкой, которая снова вызывает katya3.data;
+  katya3.ask(фраза) — отправить Кате в чат (по нажатию кнопки; Катя ответит в «Чате»);
+  katya3.readUrl(адрес) → {url,title,text} — текст статьи по ссылке (по нажатию);
+  katya3.openUrl(адрес) — открыть сайт в браузере (вместо <a href>);
+  katya3.theme({"--accent": "#…", "--brand": "linear-gradient(…)", "--scene": "…", "--ink": "#…", "--muted": "…",
                "--panel": "…", "--field": "…", "--line": "…", "mode": "dark"|"light"}) — перекрасить студию (только с theme:true);
-               dewiar.theme(null) — вернуть как было;
-  dewiar.toast(текст) — короткое сообщение (alert/confirm/prompt в песочнице НЕ работают);
-  dewiar.plugin → {id,name,icon,color}.
+               katya3.theme(null) — вернуть как было;
+  katya3.toast(текст) — короткое сообщение (alert/confirm/prompt в песочнице НЕ работают);
+  katya3.plugin → {id,name,icon,color}.
 {RUN_PART}
 НЕЛЬЗЯ: fetch, XMLHttpRequest, WebSocket, внешние картинки, шрифты и стили, <link>, <a href="http…">, <form action>,
 localStorage/sessionStorage/cookie, parent/top. Внешний <script src> — только при крайней нужде и только
@@ -166,10 +166,10 @@ var(--good) / var(--bad) хорошо / плохо; смешивай через 
 ПРИМЕР (стиль и устройство, не копируй содержание):
 """ + EXAMPLE
 
-RUN_NO = ("dewiar.run, settings, saveSettings — НЕ используй: у этого плагина нет своей программы, только страница.")
+RUN_NO = ("katya3.run, settings, saveSettings — НЕ используй: у этого плагина нет своей программы, только страница.")
 RUN_YES = ("Человек РАЗРЕШИЛ плагину свою программу на компьютере: можно добавить раздел «=== server.py ===» — MCP-сервер на "
            "Python без сторонних библиотек по заготовке ниже (действия — в TOOLS, имена с приставкой плагина). Страница "
-           "вызывает их через dewiar.run(имя, аргументы) → {ok, error, data, text}. Не трогай файлы вне DEWIAR_PLUGIN_DATA, "
+           "вызывает их через katya3.run(имя, аргументы) → {ok, error, data, text}. Не трогай файлы вне KATYA3_PLUGIN_DATA, "
            "ничего не удаляй и не отправляй в интернет без явной просьбы человека. Заготовка:\n```python\n"
            + SERVER_SKELETON + "```")
 
@@ -229,17 +229,17 @@ def _json_obj(raw):
 
 
 BAD = [
-    (re.compile(r"\bfetch\s*\(", re.I), "fetch — сети на странице нет (статья по ссылке — dewiar.readUrl)"),
+    (re.compile(r"\bfetch\s*\(", re.I), "fetch — сети на странице нет (статья по ссылке — katya3.readUrl)"),
     (re.compile(r"XMLHttpRequest|new\s+WebSocket|EventSource|sendBeacon|importScripts|new\s+Worker\s*\(", re.I), "сетевые запросы — сети на странице нет"),
-    (re.compile(r"\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie"), "localStorage/cookie — в песочнице их нет, нужен dewiar.store"),
+    (re.compile(r"\b(?:localStorage|sessionStorage|indexedDB)\b|document\.cookie"), "localStorage/cookie — в песочнице их нет, нужен katya3.store"),
     (re.compile(r"<link\b[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//", re.I), "внешние стили или шрифты (<link>) — всё внутри файла"),
     (re.compile(r"@import\b", re.I), "@import — всё внутри файла"),
     (re.compile(r"url\(\s*[\"']?(?:https?:)?//", re.I), "картинка или шрифт по внешнему адресу — url(http…)"),
     (re.compile(r"<(?:img|iframe|audio|video|source|embed|object|track)\b[^>]*\bsrc\s*=\s*[\"']?(?:https?:)?//", re.I), "внешняя картинка или видео — только свои (SVG, data:)"),
-    (re.compile(r"\bhref\s*=\s*[\"']?(?:https?:)?//", re.I), "ссылка <a href=\"http…\"> — открывай сайты через dewiar.openUrl"),
+    (re.compile(r"\bhref\s*=\s*[\"']?(?:https?:)?//", re.I), "ссылка <a href=\"http…\"> — открывай сайты через katya3.openUrl"),
     (re.compile(r"<form\b[^>]*\baction\s*=", re.I), "форма с отправкой наружу"),
     (re.compile(r"<base\b|http-equiv\s*=\s*[\"']?refresh", re.I), "<base> и обновление страницы"),
-    (re.compile(r"(?<![\w.$])(?:window\.)?(?:alert|confirm|prompt)\s*\(", re.I), "alert/confirm/prompt не работают в песочнице — dewiar.toast"),
+    (re.compile(r"(?<![\w.$])(?:window\.)?(?:alert|confirm|prompt)\s*\(", re.I), "alert/confirm/prompt не работают в песочнице — katya3.toast"),
     (re.compile(r"\b(?:window\.)?(?:top|parent)\.(?:document|location|postMessage)|window\.opener"), "обращение к студии (parent/top)"),
 ]
 
@@ -282,23 +282,23 @@ def check(files, code=False, pid=""):
             man["color"] = "#8B8CF7"
         for k, n in (("phrases", 5), ("words", 8)):
             man[k] = [str(x)[:120] for x in (man.get(k) or []) if isinstance(x, (str, int))][:n] if isinstance(man.get(k), list) else []
-        used = set(re.findall(r"dewiar\.data\(\s*[\"'](\w+)[\"']", html))
+        used = set(re.findall(r"katya3\.data\(\s*[\"'](\w+)[\"']", html))
         data = [x for x in (man.get("data") or []) if x in PL.DATA_SCOPES] if isinstance(man.get("data"), list) else []
         for u in used:
             if u in PL.DATA_SCOPES and u not in data:
                 data.append(u)                               # страница просит — объявим, человек всё равно разрешит сам
             elif u not in PL.DATA_SCOPES:
-                probs.append(f"dewiar.data(\"{u}\") — таких данных нет; есть notes, reminders, money, chat_stats, chat")
+                probs.append(f"katya3.data(\"{u}\") — таких данных нет; есть notes, reminders, money, chat_stats, chat")
         man["data"] = data
-        man["theme"] = bool(man.get("theme")) or "dewiar.theme(" in html
+        man["theme"] = bool(man.get("theme")) or "katya3.theme(" in html
         ui = man.get("ui") if isinstance(man.get("ui"), dict) else {}
         man["ui"] = {k: v for k, v in ui.items() if k in ("page_title", "labels", "asks", "tools")}
         for k in ("links", "video", "skills"):
             man.pop(k, None)
         man["version"] = str(man.get("version") or "1.0")[:20]
-        man["author"] = "Лира"
+        man["author"] = "Катя"
         tpl = (man.get("made") or {}).get("template") if isinstance(man.get("made"), dict) else ""
-        man["made"] = {"by": "lira", "code": bool(code)} | ({"template": str(tpl)[:40]} if tpl else {})
+        man["made"] = {"by": "katya", "code": bool(code)} | ({"template": str(tpl)[:40]} if tpl else {})
         if code:
             srv = str(f.get("server.py") or "").strip()
             if srv:
@@ -315,8 +315,8 @@ def check(files, code=False, pid=""):
         else:
             man.pop("mcp", None)
             f.pop("server.py", None)
-            if re.search(r"dewiar\.(?:run|saveSettings)\s*\(", html):
-                probs.append("dewiar.run — у плагина нет своей программы; храни в dewiar.store, данные — dewiar.data, просьбы — dewiar.ask")
+            if re.search(r"katya3\.(?:run|saveSettings)\s*\(", html):
+                probs.append("katya3.run — у плагина нет своей программы; храни в katya3.store, данные — katya3.data, просьбы — katya3.ask")
         f["plugin.json"] = json.dumps(man, ensure_ascii=False, indent=1)
     sk = str(f.get("skill.md") or "").strip()
     if sk and man is not None:
@@ -340,8 +340,8 @@ class Maker:
         self.by = None          # id персонажа, который делает плагин (None — тот, кто сейчас отвечает)
 
     def using(self, by):
-        """Кто делает плагин (04.11, пользователь: «у Лиры модель слабее, а Патрик для таких дел настроен — не смог
-        поручить Патрику»): модель этого персонажа (студия → «Персонажи» → «Мозг»), а не общий «Мозг»."""
+        """Кто делает плагин (04.11, пользователь: «у Кати модель слабее, а Катерина для таких дел настроен — не смог
+        поручить Катерине»): модель этого персонажа (студия → «Персонажи» → «Мозг»), а не общий «Мозг»."""
         import contextlib
 
         @contextlib.contextmanager
@@ -481,7 +481,7 @@ class Maker:
     def _made(self, pid):
         p = self.P.items.get(pid)
         if not p or p["builtin"] or not p.get("made"):
-            raise MakerError("этот плагин сделан не Лирой — его можно только настроить" if p else "нет такого плагина")
+            raise MakerError("этот плагин сделан не Катей — его можно только настроить" if p else "нет такого плагина")
         return p
 
     # ---------- создать, изменить, вернуть ----------
@@ -535,7 +535,7 @@ class Maker:
         if keep_code is not None:
             files["server.py"] = keep_code
             man["mcp"] = json.loads(cur["plugin.json"]).get("mcp") or {"main": {"type": "stdio", "command": "{python}", "args": ["{plugin_dir}/server.py"]}}
-            man["made"] = {"by": "lira", "code": True}
+            man["made"] = {"by": "katya", "code": True}
             files["plugin.json"] = json.dumps(man, ensure_ascii=False, indent=1)
         v = self._write(pid, files, request[:160])
         self.P.reload()
@@ -553,7 +553,7 @@ class Maker:
         files = {n: (vd / n).read_text(encoding="utf-8") for n in FILES if (vd / n).is_file()}
         cur = self._current(pid)
         if files.get("server.py") and files["server.py"] != cur.get("server.py") and not code:
-            raise MakerError("в той версии своя программа — не та, что сейчас; вернуть её можно только с вашего разрешения: попросите Лиру")
+            raise MakerError("в той версии своя программа — не та, что сейчас; вернуть её можно только с вашего разрешения: попросите Катю")
         if not files.get("server.py") and cur.get("server.py") and e.get("code"):
             files["server.py"] = cur["server.py"]           # программу той версии сюда не перенесли (другой компьютер) — остаётся нынешняя
         self._write(pid, files, f"Вернула версию {e['v']}", to=e["v"])
@@ -580,10 +580,10 @@ class Maker:
                 "version": idx[-1]["v"] if idx else 1}
 
     def find(self, ref=""):
-        """Сделанный Лирой плагин по названию или id; пусто — последний изменённый."""
+        """Сделанный Катей плагин по названию или id; пусто — последний изменённый."""
         made = [p for p in self.P.items.values() if p.get("made")]
         if not made:
-            raise MakerError("сделанных Лирой плагинов пока нет")
+            raise MakerError("сделанных Катей плагинов пока нет")
         ref = str(ref or "").strip().lower().replace("ё", "е")
         if ref:
             for p in made:
@@ -617,7 +617,7 @@ class Maker:
             files["skill.md"] = (d / "skill.md").read_text(encoding="utf-8")
         try:
             m0 = json.loads(files["plugin.json"])
-            m0["made"] = {"by": "lira", "code": False, "template": d.name}
+            m0["made"] = {"by": "katya", "code": False, "template": d.name}
             files["plugin.json"] = json.dumps(m0, ensure_ascii=False)
         except ValueError:
             pass

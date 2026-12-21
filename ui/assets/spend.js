@@ -37,7 +37,7 @@
     if (FOOD_WORDS.test(low)) return CAFE_NOTE.test(note || "") ? "Кафе и рестораны" : "Продукты";
     // своя категория («Такси», «Парикмахер», «Сладости») — внутри общей по тем же словам, что и запись (как show_category;
     // слова — в moneyparse.js; в студии категорию для показа присылает ядро — x.cat)
-    if (!ORDER.includes(c) && window.DewiarMoney && DewiarMoney.category) { const g = DewiarMoney.category(low, "expense"); if (g && g !== "Другое") return g; }
+    if (!ORDER.includes(c) && window.Katya3Money && Katya3Money.category) { const g = Katya3Money.category(low, "expense"); if (g && g !== "Другое") return g; }
     return c;
   }
   function key(n) {
@@ -90,5 +90,5 @@
   }
   // сколько дней показать сразу и сколько добавляет «Ещё» — длинный месяц не строится целиком (там же: «скроллю, аж подтормаживает»)
   const DAYS_PAGE = 7;
-  window.DewiarSpend = { ICON, ORDER, show, icon, hue, iso, range, title, sub, plural, at, clock, newest, days, DAYS_PAGE };
+  window.Katya3Spend = { ICON, ORDER, show, icon, hue, iso, range, title, sub, plural, at, clock, newest, days, DAYS_PAGE };
 })();

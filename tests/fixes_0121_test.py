@@ -2,12 +2,12 @@
 голос не меняется посреди ответа, отчёт для разработчика."""
 import asyncio, base64, io, json, os, queue, subprocess, sys, tempfile, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg0"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st0")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg0"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st0")
 os.environ["HOME"] = str(tmp / "home"); (tmp / "home").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 
@@ -81,10 +81,10 @@ PORT, LLM_PORT = 8801, 8133
 for _pid in ['eva', 'jarvis', 'agent']:
     (tmp / "cfg/personas" / f"{_pid}.json").write_text('{"template": true}')
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1",
                                               "model": "blind", "api_key": "sk-very-secret-4242"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1")
 sil = TESTS / "silence90.wav"
 if not sil.exists():
     import wave
@@ -123,9 +123,9 @@ async def run():
             elif e["type"] != "level": events.append(e)
     rd = asyncio.ensure_future(reader())
     await wait_for(lambda e: e["type"] == "status" and e["status"].get("input"), 60)
-    await call("say", text="Позови Лиру")
-    R["lira"] = await wait_for(lambda e: e["type"] == "persona" and e.get("persona") == "lira", 10)
-    R["greet"] = await wait_for(lambda e: e["type"] == "answer" and e.get("done") and "Лира" in e.get("text", ""), 20)
+    await call("say", text="Позови Катю")
+    R["katya"] = await wait_for(lambda e: e["type"] == "persona" and e.get("persona") == "katya", 10)
+    R["greet"] = await wait_for(lambda e: e["type"] == "answer" and e.get("done") and "Катя" in e.get("text", ""), 20)
     events.clear()
     await call("say", text="Дай слово Эве, как дела?")
     R["eva"] = await wait_for(lambda e: e["type"] == "persona" and e.get("persona") == "eva", 10)
@@ -145,14 +145,14 @@ try:
     asyncio.run(run())
 finally:
     core.terminate(); mock.terminate(); core.wait(); mock.wait()
-ok(R.get("lira"), "«Позови Лиру» — Лира сразу, без модели")
-ok(R.get("greet"), "Лира поздоровалась сама")
+ok(R.get("katya"), "«Позови Катю» — Катя сразу, без модели")
+ok(R.get("greet"), "Катя поздоровалась сама")
 ok(R.get("eva") and R.get("eva_q"), "«Дай слово Эве, как дела?» — Эва отвечает на вопрос")
 ok(R.get("masha"), "«Позови Машу» (не персонаж) — персонаж не меняется")
 ok(R.get("blind") and not R.get("blind_err"), "модель без зрения: картинку убрали, ответ есть, ошибки нет")
 rep = R.get("report", {})
 path = Path(rep.get("data", "")) if rep.get("ok") else None
 txt = path.read_text(encoding="utf-8") if path and path.exists() else ""
-ok(bool(txt) and "Dewiar" in txt and "== Журнал" in txt and "Лира" in txt, f"отчёт сохранён: {path.name if path else rep}")
+ok(bool(txt) and "YaPro Katya_3 Осмысление" in txt and "== Журнал" in txt and "Катя" in txt, f"отчёт сохранён: {path.name if path else rep}")
 ok(txt and "very-secret-4242" not in txt and "***" in txt, "в отчёте нет ключей")
 ok("👥" in txt and "⏱" in txt, "в журнале видно: вызов без модели и время ответа")

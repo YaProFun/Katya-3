@@ -4,8 +4,8 @@
 в историю разговора (а значит, в модель) не попадает."""
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
@@ -36,7 +36,7 @@ for d in (cfg / "personas", st / "voiceprints", ws / "Заметки", ws / "Ф�
 (cfg / "mail.json").write_text(json.dumps({"address": "a@b.ru", "password": "почтовый-пароль"}), encoding="utf-8")
 (cfg / "personas/eva.webp").write_bytes(b"RIFF....WEBP")
 (st / "reminders.json").write_text("[]")
-(st / "voiceprints/dewiar.json").write_text("{}")
+(st / "voiceprints/katya3.json").write_text("{}")
 (ws / "Заметки/Отпуск.md").write_text("# Отпуск\nМоре", encoding="utf-8")
 (ws / "Финансы/2026-10.md").write_text("кофе 8,50", encoding="utf-8")
 (ws / "Задачи/2026-10-01 отчёт/рабочая копия/big.py").write_text("x")
@@ -52,7 +52,7 @@ man, z = b.open(plain["path"])
 names = set(z.namelist())
 mail = json.loads(z.read("config/mail.json"))
 ok("workspace/Заметки/Отпуск.md" in names and "config/money.json" in names and "state/reminders.json" in names
-   and "config/personas/eva.webp" in names and "state/voiceprints/dewiar.json" in names,
+   and "config/personas/eva.webp" in names and "state/voiceprints/katya3.json" in names,
    f"копия: заметки, деньги, напоминания, персонажи, отпечатки ({plain['size_text']})")
 ok("config/token" not in names and "vault.json" not in names and "config/vault.bin" not in names and "password" not in mail
    and not any("рабочая копия" in n for n in names), "без пароля в копии нет сейфа, пароля почты, служебного токена, рабочих копий")
@@ -96,11 +96,11 @@ import websockets  # noqa: E402
 PORT, LLM_PORT = 8821, 8151
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0},
     "backup": {"dir": str(tmp / "core-копии"), "auto": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws3"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws3"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -166,7 +166,7 @@ C = tmp / "C"
 cfg3, st3, ws3 = C / "cfg", C / "st", C / "ws"
 for d in (cfg3, st3, ws3):
     d.mkdir(parents=True)
-(cfg3 / "settings.json").write_text(json.dumps({"persona": "lira", "cloud": {"key": "dw-свой", "url": "old"},
+(cfg3 / "settings.json").write_text(json.dumps({"persona": "katya", "cloud": {"key": "dw-свой", "url": "old"},
     "llm": {"profiles": {"a": {"name": "старое", "api_key": "sk-свой"}}}}), encoding="utf-8")
 (cfg3 / "telegram.json").write_text(json.dumps({"token": "777:свой", "owner": {"id": 1}}), encoding="utf-8")
 b3 = Backup(cfg3, st3, ws3, Vault(cfg3 / "vault.bin", cfg3 / "vault.key"), "0.20.0")

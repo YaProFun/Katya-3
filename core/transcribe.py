@@ -6,12 +6,12 @@
 
 Отдельный контур: включается только вместе с плагином «Расшифровка» (data/plugins/transcribe), раздела в меню нет —
 вкладка «Расшифровки» на странице плагина (ui/studio/transcribe.js) и два действия модели (modules.py, id «transcribe»):
-  transcribe   — начать расшифровку файла; готово — Лира скажет сама;
+  transcribe   — начать расшифровку файла; готово — Катя скажет сама;
   transcripts  — список, поиск по тексту («где говорили про сроки») или текст одной записи (для выжимки и вопросов).
 
 Хранение — STATE_DIR/transcripts/<id>.json {id, name, src, at, dur, state, segs: [[начало, конец, текст]], err};
 готовый текст и субтитры — ещё и в «Мои файлы» → «Расшифровки» (<имя>.txt и <имя>.srt), чтобы их можно было открыть,
-переслать и чтобы Лира находила их обычным поиском по файлам. Одновременно идёт одна расшифровка, остальные ждут
+переслать и чтобы Катя находила их обычным поиском по файлам. Одновременно идёт одна расшифровка, остальные ждут
 (слух один, и большой файл не должен мешать голосу)."""
 
 import json
@@ -23,7 +23,7 @@ import time
 import uuid
 from pathlib import Path
 
-log = logging.getLogger("dewiar.transcribe")
+log = logging.getLogger("katya3.transcribe")
 PLUGIN = "transcribe"
 EXT = {".mp3", ".wav", ".m4a", ".ogg", ".oga", ".opus", ".flac", ".aac", ".wma", ".amr", ".webm",
        ".mp4", ".mkv", ".mov", ".avi", ".wmv", ".m4v", ".3gp", ".mpeg", ".mpg", ".ts"}
@@ -129,7 +129,7 @@ class Transcripts:
 
     # ---------- команды ----------
     def start(self, path, name="", voice=False, brief=False):
-        """Поставить файл в очередь (voice — попросили голосом: готово — Лира скажет вслух; brief — сразу и выжимку,
+        """Поставить файл в очередь (voice — попросили голосом: готово — Катя скажет вслух; brief — сразу и выжимку,
         1.1.93: «Расшифровать и сделать выжимку» одним нажатием). -> запись (state wait|run)."""
         self._need_on()
         p = Path(os.path.expanduser(str(path or "").strip().strip('"')))
@@ -269,7 +269,7 @@ class Transcripts:
             if x["state"] == "done" and x.get("want_brief"):
                 self._brief(x)                   # 1.1.93: выжимка следом, той же очередью (слух свободен, модель занята недолго)
             if x["state"] == "done" and x.get("voice"):
-                self._tell(x)                    # просили голосом — Лира скажет сама; из студии — студия покажет сама
+                self._tell(x)                    # просили голосом — Катя скажет сама; из студии — студия покажет сама
 
     # ---------- выжимка, заметка, напоминания (1.1.93, recbrief.py) ----------
     def brief(self, tid):
@@ -372,7 +372,7 @@ class Transcripts:
         return {"set": out, "skipped": skipped}
 
     def _in_files(self, src):
-        """Запись лежит в «Моих файлах» (= «Облако Лиры»)? Тогда в заметке — где её найти."""
+        """Запись лежит в «Моих файлах» (= «Облако Кати»)? Тогда в заметке — где её найти."""
         kn = getattr(self.h, "knowledge", None)
         try:
             return bool(src and kn is not None and Path(src).resolve().parent == Path(kn.root).resolve())
@@ -391,7 +391,7 @@ class Transcripts:
             while (d / f"{stem}.txt").exists() and not self._ours(d / f"{stem}.txt", x["id"]):
                 n += 1
                 stem = f"{x['name']} ({n})"
-            head = f"{x['name']}\nИсточник: {Path(x['src']).name} · Расшифровано Лирой {time.strftime('%d.%m.%Y %H:%M')} · id {x['id']}\n\n"
+            head = f"{x['name']}\nИсточник: {Path(x['src']).name} · Расшифровано Катей {time.strftime('%d.%m.%Y %H:%M')} · id {x['id']}\n\n"
             (d / f"{stem}.txt").write_text(head + as_text(x["segs"]) + "\n", encoding="utf-8")
             (d / f"{stem}.srt").write_text(as_srt(x["segs"]), encoding="utf-8")
             return [f"{FOLDER}/{stem}.txt", f"{FOLDER}/{stem}.srt"]
@@ -420,7 +420,7 @@ class Transcripts:
         p = Path(os.path.expanduser(str(path or "").strip().strip('"')))
         kn = getattr(self.h, "knowledge", None)
         if not p.is_absolute() and ws is not None:
-            for c in (ws.root / p, ws.root / "Входящие" / p) + ((Path(kn.root) / p.name,) if kn is not None else ()):   # и «Облако Лиры» (1.1.93)
+            for c in (ws.root / p, ws.root / "Входящие" / p) + ((Path(kn.root) / p.name,) if kn is not None else ()):   # и «Облако Кати» (1.1.93)
                 if c.is_file():
                     p = c
                     break

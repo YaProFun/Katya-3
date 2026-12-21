@@ -1,14 +1,14 @@
-/* Dewiar в браузере (веб-версия, dewiar.pro/dwrapp/web/): тот же интерфейс, что у Android (android/assets/www/app.js),
+/* YaPro Katya_3 Осмысление в браузере (веб-версия, katya3.local/dwrapp/web/): тот же интерфейс, что у Android (android/assets/www/app.js),
    а вместо Bridge.java — возможности браузера. 19.10: «iPhone», «MacBook», «не хочу ставить на каждый компьютер» —
-   один путь для всех. Загружается ДО app.js: app.js берёт заглушку браузера и отдаёт её сюда (window.DewiarWeb) —
+   один путь для всех. Загружается ДО app.js: app.js берёт заглушку браузера и отдаёт её сюда (window.Katya3Web) —
    здесь настоящие слух (Web Speech или запись для сервера), голос (speechSynthesis и голос сервера по очереди),
    напоминания (пока вкладка открыта + уведомление), радио (<audio>), ссылки. Чего браузер не умеет (звонки, SMS,
    фонарик, громкость, чужие приложения) — честно «нет»: app.js убирает эти инструменты у модели (D.web).
-   Настройки и файлы — в localStorage этого сайта (у каждого браузера свои; общие — через синхронизацию Dewiar). */
+   Настройки и файлы — в localStorage этого сайта (у каждого браузера свои; общие — через синхронизацию YaPro Katya_3 Осмысление). */
 (function () {
   "use strict";
   const ev = (o) => setTimeout(() => { if (window.N) window.N.ev(JSON.stringify(o)); }, 0);
-  // распознавание браузера — только где оно надёжно (Chrome, Edge; на iPhone и в Safari — слушает сервер Dewiar)
+  // распознавание браузера — только где оно надёжно (Chrome, Edge; на iPhone и в Safari — слушает сервер YaPro Katya_3 Осмысление)
   const SR0 = window.SpeechRecognition || window.webkitSpeechRecognition;
   const SR = SR0 && /Chrome\/|Edg\//.test(navigator.userAgent) && !/iPhone|iPad|iPod|CriOS|EdgiOS/.test(navigator.userAgent) ? SR0 : null;
   let SRuse = SR;
@@ -36,7 +36,7 @@
   function ruVoices() { return (synth ? synth.getVoices() : []).filter(v => /^ru/i.test(v.lang)); }
   // №561 (05.11, Mac): голос Safari читал кавычки вслух («Прогулка в парке» — «кавычка… кавычка») — последний рубеж перед
   // speechSynthesis: всё, что дойдёт до голоса браузера, — без кавычек, разметки и «!!!» (ui/assets/speechnorm.js clean)
-  const forVoice = (t) => { try { return window.DewiarSpeech && window.DewiarSpeech.clean ? window.DewiarSpeech.clean(t) || String(t || "") : String(t || ""); } catch (e) { return String(t || ""); } };
+  const forVoice = (t) => { try { return window.Katya3Speech && window.Katya3Speech.clean ? window.Katya3Speech.clean(t) || String(t || "") : String(t || ""); } catch (e) { return String(t || ""); } };
   function sayLocal(id, text, rate, pitch, voice, lang) {
     text = forVoice(text);
     return new Promise(done => {
@@ -109,7 +109,7 @@
     };
     // «network», «service-not-allowed», «audio-capture», «language-not-supported»: распознавания у браузера на деле нет
     // (Chrome и Chromium на Linux — без сервиса Google; 21.10: «нажимаю — через секунду сбрасывает»). Код 13 — app.js
-    // переводит слух на сервер Dewiar насовсем (или честно говорит, что слуха нет), а не молча гасит кнопку как «отменено» (5)
+    // переводит слух на сервер YaPro Katya_3 Осмысление насовсем (или честно говорит, что слуха нет), а не молча гасит кнопку как «отменено» (5)
     r.onerror = (e) => { said = true; const er = String(e.error || "");
       ev({ type: "stt_error", g, code: er === "no-speech" ? 6 : er === "not-allowed" ? 9 : er === "aborted" ? 5
         : /network|service-not-allowed|audio-capture|language-not-supported|bad-grammar/.test(er) ? 13 : 5, msg: er || "ошибка" }); };
@@ -187,7 +187,7 @@
     } catch (e) { }
   }
   function notify(title, text) {
-    try { if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body: text, icon: "icon-192.png", tag: "dewiar-" + Date.now() }); } catch (e) { }
+    try { if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body: text, icon: "icon-192.png", tag: "katya3-" + Date.now() }); } catch (e) { }
   }
   function nextAt(x, now) {            // как Alarms.next на Android: днями календаря (летнее время не сдвигает), будни — без выходных
     const d = new Date(+x.at), step = x.repeat === "weekly" ? 7 : 1;
@@ -251,27 +251,27 @@
 
   // свой сайт: веб-версия лежит в <сайт>/dwrapp/web/ — вход, облако и голоса там же (тот же адрес — без CORS)
   if (/^https?:$/.test(location.protocol) && /\/dwrapp\/web\//.test(location.pathname)) {
-    window.DEWIAR_SITE = window.DEWIAR_SITE || location.origin;
-    window.DEWIAR_CLOUD_URL = window.DEWIAR_CLOUD_URL || new URL("../cloud.php", location.href).href;
+    window.KATYA3_SITE = window.KATYA3_SITE || location.origin;
+    window.KATYA3_CLOUD_URL = window.KATYA3_CLOUD_URL || new URL("../cloud.php", location.href).href;
     /* Свежая версия сама (пакет 30.10: iPhone на 0.9.10-web, когда на сайте давно 0.9.13, — «На экран Домой» не
        перезагружается неделями): вернулись к странице — не чаще раза в 30 минут спросить webver.js мимо кэша; на сайте
        новее — перезагрузить сейчас, пока человек ещё ничего не начал. */
     let verAt = Date.now();
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden || !window.DEWIAR_WEB_VERSION || Date.now() - verAt < 30 * 60e3) return;
+      if (document.hidden || !window.KATYA3_WEB_VERSION || Date.now() - verAt < 30 * 60e3) return;
       verAt = Date.now();
       fetch("webver.js?fresh=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
-        const v = (/DEWIAR_WEB_VERSION\s*=\s*"([^"]+)"/.exec(t) || [])[1];
-        if (v && v !== window.DEWIAR_WEB_VERSION && !document.hidden) location.reload();
+        const v = (/KATYA3_WEB_VERSION\s*=\s*"([^"]+)"/.exec(t) || [])[1];
+        if (v && v !== window.KATYA3_WEB_VERSION && !document.hidden) location.reload();
       }).catch(() => { });
     });
   }
 
-  window.DewiarWeb = function (stub) {
+  window.Katya3Web = function (stub) {
     const has = (n) => /RECORD_AUDIO|CAMERA|LOCATION/.test(n) ? true : /POST_NOTIFICATIONS/.test(n) ? ("Notification" in window && Notification.permission === "granted") : false;
     return Object.assign(stub, {
       mock: false, web: true,
-      info: () => JSON.stringify({ version: window.DEWIAR_WEB_VERSION || "web", sdk: 0, web: true, ios: IOS, device: IOS ? "iPhone / iPad" : "Браузер", recognizer: !!SR, tts: !!synth, crash: "" }),
+      info: () => JSON.stringify({ version: window.KATYA3_WEB_VERSION || "web", sdk: 0, web: true, ios: IOS, device: IOS ? "iPhone / iPad" : "Браузер", recognizer: !!SR, tts: !!synth, crash: "" }),
       has,
       perm(n) {
         if (/POST_NOTIFICATIONS/.test(n) && "Notification" in window) { Notification.requestPermission().then(p => ev({ type: "perm", name: n, granted: p === "granted" })); return; }
@@ -298,7 +298,7 @@
       keepScreen() { }, setFace() { }, bars() { },
       immersive(on) { try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => { }); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } },
       recognizer: () => !!SRuse,
-      // №712 (14.11: «на айфоне распознавание речи — просит только писать»): сервера Dewiar нет (не вошли) — лучше
+      // №712 (14.11: «на айфоне распознавание речи — просит только писать»): сервера YaPro Katya_3 Осмысление нет (не вошли) — лучше
       // распознавание Safari, чем «пишите текстом»; не справится (Siri выключена) — код 13, app.js скажет честно
       recognizerAny: () => !!SR0, useAnyRecognizer() { SRuse = SR0; },
       listen(g) { listenWeb(g, false); }, listenHold(g) { listenWeb(g, true); },

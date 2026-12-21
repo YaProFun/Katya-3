@@ -6,9 +6,9 @@
 import json, os, re, sys, tempfile, time, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -80,9 +80,9 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelector('#p-insight h1 .hbtn:not(.hb-x)').click()"); pg.wait_for_timeout(300)
         hb = pg.evaluate("document.getElementById('help-body').innerText")
         if lang == "ru":
-            ok("Радар — Лира следит за вашей темой" in hb and "читалка" in hb and "Что нового в моей теме?" in hb and "help.insight" not in hb, f"справка по-русски: {hb[:90]!r}")
+            ok("Радар — Катя следит за вашей темой" in hb and "читалка" in hb and "Что нового в моей теме?" in hb and "help.insight" not in hb, f"справка по-русски: {hb[:90]!r}")
         else:
-            ok("Radar — Lira keeps an eye on your field" in hb and "reader" in hb and "help.insight" not in hb, f"справка по-английски: {hb[:90]!r}")
+            ok("Radar — Katya keeps an eye on your field" in hb and "reader" in hb and "help.insight" not in hb, f"справка по-английски: {hb[:90]!r}")
         pg.evaluate("document.getElementById('help').classList.remove('open')")
         if lang == "en":
             pg.close(); continue
@@ -90,7 +90,7 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelector('#rd-tabs button[data-t=feed]').click()"); pg.wait_for_timeout(500)
         pg.click(f'#rd-feed [data-rid="{ids[TITLE]}"]'); pg.wait_for_timeout(500)
         rr = pg.evaluate("(() => { const d = document.getElementById('rd-reader'); return d ? {open: d.classList.contains('open'), t: d.innerText, ps: d.querySelectorAll('.rr-text p').length} : {} })()")
-        ok(rr.get("open") and TITLE in rr["t"] and "Суть от Лиры" in rr["t"] and "Почему важно" in rr["t"] and rr["ps"] >= 30 and "Открыть оригинал" in rr["t"],
+        ok(rr.get("open") and TITLE in rr["t"] and "Суть от Кати" in rr["t"] and "Почему важно" in rr["t"] and rr["ps"] >= 30 and "Открыть оригинал" in rr["t"],
            f"«Лента»: нажатие на материал — читалка с сутью и текстом целиком ({rr.get('ps')} абзацев)")
         if os.environ.get("SHOT"):
             pg.screenshot(path=os.environ["SHOT"])
@@ -105,11 +105,11 @@ with sync_playwright() as p:
         pg.click(f'#rd-feed [data-rid="{ids[TITLE]}"]'); pg.wait_for_timeout(500)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         ok(not pg.evaluate("document.getElementById('rd-reader').classList.contains('open')"), "Esc закрывает")
-        # «Спросить Лиру» из читалки — вопрос на «Пульсе»
+        # «Спросить Катю» из читалки — вопрос на «Пульсе»
         pg.evaluate(f"rdRead('{ids[TITLE]}')"); pg.wait_for_timeout(400)
         pg.click("#rr-ask"); pg.wait_for_timeout(900)
         qs = [c for c in pg.evaluate("window.__calls") if c[0] == "insight_question"]
-        ok(qs and TITLE in qs[-1][1]["q"], f"«Спросить Лиру» — вопрос о материале: {qs[-1][1]['q'][:80] if qs else None!r}")
+        ok(qs and TITLE in qs[-1][1]["q"], f"«Спросить Катю» — вопрос о материале: {qs[-1][1]['q'][:80] if qs else None!r}")
         # весточка виджета и «Главная» — сразу в читалку
         pg.evaluate("rrClose = null; document.getElementById('rd-reader').classList.remove('open')")
         pg.evaluate("document.querySelector('nav button[data-p=home]').click()"); pg.wait_for_timeout(300)

@@ -4,7 +4,7 @@ need_card и адресом оплаты, программа его открыв
 по-русски — ЮMoney, по-английски — израильская система). Ядро: команда cloud_autopay → POST /autopay."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -15,7 +15,7 @@ def ok(c, m):
         fails.append(m)
 
 
-for name, path, html in (("студия", "ui/studio/dewiar.js", "ui/settings.html"), ("телефон", "android/www-src/app/17-cloud.js", "android/www-src/app/15-leisure-settings.js")):
+for name, path, html in (("студия", "ui/studio/katya3.js", "ui/settings.html"), ("телефон", "android/www-src/app/17-cloud.js", "android/www-src/app/15-leisure-settings.js")):
     src = (ROOT / path).read_text(encoding="utf-8")
     m = re.search(r"^const payLangOk = .*?;$", src, re.M)
     js = (m.group(0) if m else "") + """
@@ -40,7 +40,7 @@ calls = []
 CL.fetch = lambda url, key, path, timeout=10, body=None: calls.append((path, body)) or {"ok": True}
 cls = next(v for v in vars(CL).values() if isinstance(v, type) and hasattr(v, "autopay_set"))
 c = cls.__new__(cls)
-c.s = type("S", (), {"get": lambda self, *k: {("cloud", "key"): "dw-test", ("cloud", "url"): "https://dewiar.pro/dwrapp/cloud.php?p="}.get(k)})()
+c.s = type("S", (), {"get": lambda self, *k: {("cloud", "key"): "dw-test", ("cloud", "url"): "https://katya3.local/dwrapp/cloud.php?p="}.get(k)})()
 c.autopay_set({"on": True, "below": "1", "amount": "5", "cap": "", "x": 1})
 ok(calls == [("/autopay", {"on": True, "below": "1", "amount": "5"})], f"ядро: POST /autopay без пустых и лишних полей: {calls}")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

@@ -6,8 +6,8 @@
 import os, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
 sys.path.insert(0, str(ROOT / "core"))
 import workspace  # noqa: E402
 fails = []
@@ -80,7 +80,7 @@ with sync_playwright() as p:
     top1 = pg.evaluate("document.querySelector('#nt-list').getBoundingClientRect().top")
     moved = pg.evaluate("document.querySelector('#nt-view').getBoundingClientRect().top")
     ok(moved < top0 - 500 and top1 > -5, f"длинная заметка листается, список остаётся на виду: список {top0:.0f}→{top1:.0f}, текст → {moved:.0f}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-notes-front.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-notes-front.png"))
     b.close()
 ok(not errs, f"без ошибок на странице: {errs[:3]}")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

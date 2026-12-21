@@ -1,20 +1,20 @@
 """Плагин «Кафе и ресторан» — MCP-сервер (stdio). Первый набор для бизнеса (владелец 30.11: «алгоритм для ресторана и
 нужные QR-коды и всё необходимое — в плагине»; «по максимуму — лучше потом что-то скрыть»).
 
-Заведение живёт на сервере dewiar.pro (server/dwrapp/cloud/venue.php): компьютер владельца может быть выключен, а гость
+Заведение живёт на сервере katya3.local (server/dwrapp/cloud/venue.php): компьютер владельца может быть выключен, а гость
 за столом — нет. Здесь — то, что видит и делает владелец:
 
-  • cafe_page   — всё для страницы плагина: настройки заведения (черновик здесь же, в DEWIAR_PLUGIN_DATA/venue.json) и
+  • cafe_page   — всё для страницы плагина: настройки заведения (черновик здесь же, в KATYA3_PLUGIN_DATA/venue.json) и
                   «Сегодня» с сервера (вызовы по столам, время ответа, заказы, оценки, официанты, подписчики бота);
   • cafe_save   — сохранить заведение и опубликовать (меню, столы, кнопки гостя, Wi-Fi…) — /venue/save;
-  • cafe_menu   — разобрать меню из текста или файла (PDF, Word, фото — текст из файла достаёт ядро Dewiar: knowledge,
-                  ocr) моделью облака Dewiar в разделы, блюда, цены, граммовку, метки; владелец правит и сохраняет;
+  • cafe_menu   — разобрать меню из текста или файла (PDF, Word, фото — текст из файла достаёт ядро YaPro Katya_3 Осмысление: knowledge,
+                  ocr) моделью облака YaPro Katya_3 Осмысление в разделы, блюда, цены, граммовку, метки; владелец правит и сохраняет;
   • cafe_translate — английское меню (те же блюда и номера) для гостей-иностранцев;
   • cafe_tg / cafe_staff / cafe_news — бот заведения, официанты, новость подписчикам;
-  • cafe_today  — для Лиры голосом: «как дела в кафе?» — вызовы, заказы, оценки, кто ждёт;
-  • cafe_stop   — стоп-лист голосом: «Лира, борщ закончился» / «борщ снова есть».
+  • cafe_today  — для Кати голосом: «как дела в кафе?» — вызовы, заказы, оценки, кто ждёт;
+  • cafe_stop   — стоп-лист голосом: «Катя, борщ закончился» / «борщ снова есть».
 
-Вход в облако — DEWIAR_CLOUD_URL и DEWIAR_CLOUD_KEY (core/mcp.py даёт их только встроенным плагинам из CLOUD_PLUGINS)."""
+Вход в облако — KATYA3_CLOUD_URL и KATYA3_CLOUD_KEY (core/mcp.py даёт их только встроенным плагинам из CLOUD_PLUGINS)."""
 
 import base64
 import json
@@ -25,10 +25,10 @@ import tempfile
 import time
 from pathlib import Path
 
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or Path.home() / ".dewiar-cafe")
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or Path.home() / ".katya3-cafe")
 DATA.mkdir(parents=True, exist_ok=True)
 DRAFT = DATA / "venue.json"            # заведение, как его видит владелец (и до публикации)
-LAST = DATA / "today.json"             # последний ответ сервера — Лире голосом, если облако не ответило
+LAST = DATA / "today.json"             # последний ответ сервера — Кате голосом, если облако не ответило
 TAGS = ("hit", "new", "veg", "vegan", "spicy", "gf", "kids", "lent")
 TAG_WORDS = {"хит": "hit", "новинка": "new", "вегетарианск": "veg", "без мяса": "veg", "веган": "vegan", "остр": "spicy",
              "без глютена": "gf", "детск": "kids", "постн": "lent"}
@@ -63,16 +63,16 @@ def draft():
 # ---------------- облако ----------------
 
 def cloud(path, body=None, timeout=30):
-    """Запрос к облаку Dewiar от имени владельца -> dict; ошибка облака — CafeError словами. Путь — общий с ядром
+    """Запрос к облаку YaPro Katya_3 Осмысление от имени владельца -> dict; ошибка облака — CafeError словами. Путь — общий с ядром
     (core/sitecall.py: дома — напрямую, как ядро; №1377)."""
     import sitecall
     if not sitecall.ready():
-        raise CafeError("нужен вход в облако Dewiar — студия → «Мозг» → «Dewiar Облако» (аккаунт dewiar.pro или ключ). "
+        raise CafeError("нужен вход в облако YaPro Katya_3 Осмысление — студия → «Мозг» → «YaPro Katya_3 Осмысление Облако» (аккаунт katya3.local или ключ). "
                         "Заведение живёт на сервере: гость сканирует QR, даже когда компьютер выключен")
     try:
         return sitecall.call(path, body, timeout)
     except sitecall.SiteError as e:
-        raise CafeError(str(e) if e.code else "нет связи с облаком Dewiar — проверьте интернет") from e
+        raise CafeError(str(e) if e.code else "нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет") from e
 
 
 def ask_model(system, user, max_tokens=6000):
@@ -250,7 +250,7 @@ def page():
             save(LAST, v)
     except CafeError as e:
         err = str(e)
-    has_cloud = bool(os.environ.get("DEWIAR_CLOUD_URL") and os.environ.get("DEWIAR_CLOUD_KEY"))
+    has_cloud = bool(os.environ.get("KATYA3_CLOUD_URL") and os.environ.get("KATYA3_CLOUD_KEY"))
     steps = {"name": bool(d["name"]), "menu": bool(d["menu"]), "tables": bool(v), "staff": bool(v and v.get("staff")),
              "stay": bool(v and v.get("bot"))}
     return {"draft": d, "venue": v, "error": err, "cloud": has_cloud, "steps": steps, "qrlib": "qrlib" in QR_CACHE}
@@ -270,7 +270,7 @@ def qrlib():
 
 
 def today():
-    """Для Лиры голосом — коротко и по делу."""
+    """Для Кати голосом — коротко и по делу."""
     try:
         v = cloud("/venue/get", {})
         save(LAST, v)
@@ -287,7 +287,7 @@ def today():
     low = [n for n in v.get("notes") or [] if 0 < n.get("stars", 0) <= 3 and n.get("ts", 0) > time.time() - 86400]
     return {"fresh": fresh, "calls": t.get("calls", 0), "orders": t.get("orders", 0), "orders_sum": t.get("sum", 0),
             "waiting_now": [{"table": c["t"], "what": c["kind"], "min": round((time.time() - c["ts"]) / 60)} for c in wait],
-            "answer_avg_sec": t.get("resp_avg"), "busiest_tables": (t.get("by_table") or [])[:3], "lira_answers": t.get("asks", 0),
+            "answer_avg_sec": t.get("resp_avg"), "busiest_tables": (t.get("by_table") or [])[:3], "katya_answers": t.get("asks", 0),
             "rating_30d": v.get("rating"), "ratings": v.get("ratings", 0), "low_today": [{"table": n["t"], "stars": n["stars"], "text": n["text"]} for n in low],
             "staff": [s["name"] for s in v.get("staff") or []], "bot": v.get("bot") or "", "guests_in_bot": v.get("guests", 0), **({"note": v["note"]} if v.get("note") else {})}
 
@@ -312,7 +312,7 @@ def stop(item, on=False):
         raise CafeError(f"в меню нет «{item}»")
     best["off"] = not bool(on)
     r = publish({"menu": d["menu"]})
-    return {"dish": best["n"], "now": "сегодня нет — гости видят «Сегодня нет», Лира его не советует" if best["off"] else "снова в меню",
+    return {"dish": best["n"], "now": "сегодня нет — гости видят «Сегодня нет», Катя его не советует" if best["off"] else "снова в меню",
             "published": r.get("published")}
 
 
@@ -320,17 +320,17 @@ def stop(item, on=False):
 
 def _t(name, desc, props=None, req=None, title="", page=False, ro=True):
     return {"name": name, "description": desc, "annotations": {"readOnlyHint": ro, "title": title or name},
-            **({"_meta": {"dewiar/page": True}} if page else {}),
+            **({"_meta": {"katya3/page": True}} if page else {}),
             "inputSchema": {"type": "object", "properties": props or {}, **({"required": req} if req else {})}}
 
 
 TOOLS = [
     _t("cafe_today", "Как дела в заведении сегодня: сколько раз звали официанта и просили счёт, заказы и сумма, кто ждёт прямо "
        "сейчас (стол и сколько минут), среднее время ответа официантов, самые занятые столы, оценки гостей (средняя за 30 дней и "
-       "плохие за сутки с текстом), сколько ответила Лира гостям. Для вопросов «как дела в кафе», «кто ждёт», «какие отзывы».",
+       "плохие за сутки с текстом), сколько ответила Катя гостям. Для вопросов «как дела в кафе», «кто ждёт», «какие отзывы».",
        title="Как дела в заведении"),
     _t("cafe_stop", "Стоп-лист: блюдо закончилось (on=false) или снова есть (on=true). item — название словами («борщ», «стейк "
-       "из лосося»). Гости сразу видят «Сегодня нет», Лира у стола его не советует.",
+       "из лосося»). Гости сразу видят «Сегодня нет», Катя у стола его не советует.",
        {"item": {"type": "string"}, "on": {"type": "boolean"}}, ["item"], title="Стоп-лист", ro=False),
     _t("cafe_page", "Всё для страницы плагина.", title="Страница", page=True),
     _t("cafe_qrlib", "Генератор QR для страницы.", title="QR", page=True),
@@ -382,7 +382,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-cafe", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-cafe", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

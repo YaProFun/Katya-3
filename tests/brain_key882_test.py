@@ -8,7 +8,7 @@
 import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,7 +29,7 @@ STUB = r"""(models) => { window._calls = []; window.ask = () => Promise.resolve(
     if (c === 'settings_save') { merge(SS, a.patch || {}); return JSON.parse(JSON.stringify(SS)); }
     if (c === 'settings') return SS;
     return {}; };
-  core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: [], persona: "lira", piper_voices: [], voice_fx: [],
+  core.emit("hello", { settings: JSON.parse(JSON.stringify(SS)), personas: [], persona: "katya", piper_voices: [], voice_fx: [],
     presets: { openrouter: { name: "OpenRouter", kind: "openai", base_url: "https://openrouter.ai/api/v1" } } }); }"""
 MODELS = {"sk-list": ["anthropic/claude-opus-4.5", "openai/gpt-5", "qwen/qwen3-coder:free", "z-ai/glm-4.5-air:free", "text-embedding-3"],
           "sk-or": ["anthropic/claude-opus-4.5", "google/gemini-2.5-flash", "openai/gpt-4.1-mini"]}

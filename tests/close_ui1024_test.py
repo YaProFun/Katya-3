@@ -7,7 +7,7 @@
 import json, os, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -60,8 +60,8 @@ with sync_playwright() as p:
     pg.click("#cl-emo-b"); pg.wait_for_timeout(150)
     tabs = pg.evaluate("[...document.querySelectorAll('#cl-emo [data-t]')].map(b => b.title)")
     ok(len(tabs) == 10 and tabs[0] == "Недавние и частые" and "Еда" in tabs, f"смайлы (0.63, Fluent): недавние и частые + 9 разделов: {tabs}")
-    total = pg.evaluate("DEWIAR_EMOJI_DATA.reduce((a, s) => a + s[1].length, 0)")
-    ok(total >= 1500 and pg.evaluate("new Set(DEWIAR_EMOJI_DATA.flatMap(s => s[1].map(x => x[1]))).size") == total, f"смайлов {total}, без повторов")
+    total = pg.evaluate("KATYA3_EMOJI_DATA.reduce((a, s) => a + s[1].length, 0)")
+    ok(total >= 1500 and pg.evaluate("new Set(KATYA3_EMOJI_DATA.flatMap(s => s[1].map(x => x[1]))).size") == total, f"смайлов {total}, без повторов")
     pg.click("#cl-emo [data-t='3']"); pg.wait_for_timeout(100)
     pg.fill("#cl-text", "Пойдём на "); pg.click("#cl-emo button[data-e^='☕']")
     ok(pg.input_value("#cl-text").replace("\ufe0f", "") == "Пойдём на ☕", f"вкладка «Еда» — ☕ в поле: {pg.input_value('#cl-text')!r}")

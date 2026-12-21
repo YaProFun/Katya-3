@@ -6,7 +6,7 @@ skill_create_782: create_skill ждал «Выполнить?», ответа н
 open_folder_after_shot573: «Сделай снимок экрана» → «Открой эту папку» — путь снимка не остался в истории, папку угадывала."""
 import os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -17,7 +17,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "ucfg"), DEWIAR_STATE_DIR=str(tmp / "ust"), HOME=str(tmp / "home"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "ucfg"), KATYA3_STATE_DIR=str(tmp / "ust"), HOME=str(tmp / "home"))
 (tmp / "home").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 import quality  # noqa: E402

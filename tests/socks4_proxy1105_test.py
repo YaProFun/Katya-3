@@ -1,4 +1,4 @@
-"""Сбой из пакета 04.11 (8 раз, 4 компьютера, 0.81.2): «dewiar.sync: Синхронизация — ValueError: Unknown scheme for proxy URL
+"""Сбой из пакета 04.11 (8 раз, 4 компьютера, 0.81.2): «katya3.sync: Синхронизация — ValueError: Unknown scheme for proxy URL
 URL('socks4://127.0.0.1:10808')». Windows отдаёт системный прокси «socks=адрес:порт» (v2rayN, Clash) как socks4:// —
 httpx такого не знает и не создавал ни одного соединения: синхронизация, облако, обновления падали.
 Теперь: прокси компьютера SOCKS4 — тот же адрес как SOCKS5 (программы VPN понимают оба), «Сеть» объясняет, что делать,
@@ -6,7 +6,7 @@ httpx такого не знает и не создавал ни одного с
 import json, os, socket, struct, subprocess, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -27,7 +27,7 @@ fixed = net._socks4_fix({"all://": "socks4://127.0.0.1:10808", "all://localhost"
 ok(fixed == {"all://": "socks5://127.0.0.1:10808", "all://localhost": None} and net.SOCKS4["seen"], f"прокси системы socks4 → socks5: {fixed}")
 ok("SOCKS4" in net.SOCKS4_HINT and "SOCKS5 или HTTP" in net.SOCKS4_HINT, "подсказка «Сети»: что это и что делать")
 eb = (ROOT / "core" / "engine_brain.py").read_text(encoding="utf-8")
-ok('"sys_socks4"' in eb and "n.sys_socks4" in (ROOT / "ui" / "studio" / "dewiar.js").read_text(encoding="utf-8"), "«Сеть» показывает подсказку")
+ok('"sys_socks4"' in eb and "n.sys_socks4" in (ROOT / "ui" / "studio" / "katya3.js").read_text(encoding="utf-8"), "«Сеть» показывает подсказку")
 
 
 # настоящий запрос: прокси системы socks4:// (как из реестра Windows), на том адресе — SOCKS5 (как v2rayN)

@@ -1,12 +1,12 @@
-"""«Лира показывает» (1.0.95, владелец 29.11: «сверхсовременно и круто, и реально полезно… и уместно»).
-Пока Лира объясняет или рассказывает, портрет раскрывается в окно с образом из частиц (ui/assets/holo.js) — в виджете
+"""«Катя показывает» (1.0.95, владелец 29.11: «сверхсовременно и круто, и реально полезно… и уместно»).
+Пока Катя объясняет или рассказывает, портрет раскрывается в окно с образом из частиц (ui/assets/holo.js) — в виджете
 компьютера и на телефоне. Проверяем: когда показывать (вопрос о предмете, погода, сказка, «покажи») и когда НЕТ
 (команды, дела, вопросы о своём, «нарисуй» — это картинки); охват типичных вопросов «почему / как / что такое»;
-на фразах экзамена (обычная жизнь с Лирой) образ почти не всплывает; подключение в виджете, на телефоне и в студии;
+на фразах экзамена (обычная жизнь с Катей) образ почти не всплывает; подключение в виджете, на телефоне и в студии;
 живой показ в виджете начинается и заканчивается сам."""
 import json, os, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -36,7 +36,7 @@ def plans(cases):
 A = "Это интересный вопрос, и вот короткий ответ на него."
 P = plans([
     ["saturn", "Почему у Сатурна кольца?", "Кольца Сатурна — это лёд и камень."],
-    ["whale", "Лира, покажи как выглядит кит", "Вот он — синий кит."],
+    ["whale", "Катя, покажи как выглядит кит", "Вот он — синий кит."],
     ["weather", "Какая погода завтра?", "Завтра облачно, днём до плюс трёх, к вечеру дождь."],
     ["tale", "Уго, расскажи сказку", "Жила-была лиса в густом лесу. Однажды она встретила зайца у реки. Ночью взошла луна."],
     ["photo", "Объясни, что такое фотосинтез", "Растение ловит свет. Дерево берёт энергию солнца и воду."],
@@ -95,7 +95,7 @@ P2 = plans([[str(i), q, A] for i, q in enumerate(QS)])
 hit = sum(1 for v in P2.values() if v)
 ok(hit >= 54, f"охват вопросов «почему / как / что такое»: {hit} из {len(QS)} (было 33 до своих образов и понятий)")
 
-# фразы экзамена — обычная жизнь с Лирой: дела, команды, о своём. Образ — редкость, а не на каждый ответ
+# фразы экзамена — обычная жизнь с Катей: дела, команды, о своём. Образ — редкость, а не на каждый ответ
 says = []
 t = (ROOT / "data/exam/scenarios.json").read_text(encoding="utf-8")
 says += [json.loads('"' + m + '"') for m in re.findall(r'"say": "((?:[^"\\]|\\.)*)"', t)]
@@ -128,7 +128,7 @@ try:
     CORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
       core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
       core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "snow" }, llm: { active: "m" }, features: {}, tts: { text_only: true } }, status: {},
-        persona: "lira", personas: [{ id: "lira", name: "Лира", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
+        persona: "katya", personas: [{ id: "katya", name: "Катя", color: "#9BD4FF" }], reminders: [], state: "idle" }); }, 120); }; ready(); })();"""
     errs = []
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
@@ -149,9 +149,9 @@ try:
         lay = pg.evaluate("""() => { const q = id => document.getElementById(id).getBoundingClientRect(), h = document.querySelector('.holo-host').getBoundingClientRect();
           return { holoBottom: h.bottom, bubTop: q('bubble').top, bubBottom: q('bubble').bottom, capTop: document.getElementById('cap').classList.contains('show') ? q('cap').top : 1e9 }; }""")
         ok(lay["holoBottom"] <= (lay["bubTop"] + lay["bubBottom"]) / 2 + 2 and lay["bubBottom"] <= lay["capTop"] + 1,
-           f"экран кончается на середине строки «Лира · Стоп», строка не налезает на ответ (владелец 29.11): {lay}")
+           f"экран кончается на середине строки «Катя · Стоп», строка не налезает на ответ (владелец 29.11): {lay}")
         bl = pg.evaluate("() => { const L = holoLayout('banner'), b = document.getElementById('bubble'); return { h: L.box.h, w: L.box.w, cw: document.getElementById('card').clientWidth, pill: b.offsetTop + L.dy + b.offsetHeight / 2 }; }")
-        ok(abs(bl["h"] - bl["pill"]) <= 3 and abs(bl["w"] - bl["cw"]) <= 2, f"вид «экран во всю ширину»: от края до края, «Лира · Стоп» — на его нижнем крае ({bl})")
+        ok(abs(bl["h"] - bl["pill"]) <= 3 and abs(bl["w"] - bl["cw"]) <= 2, f"вид «экран во всю ширину»: от края до края, «Катя · Стоп» — на его нижнем крае ({bl})")
         pg.wait_for_timeout(16000)
         ok(not pg.evaluate("!!document.querySelector('.holo-host')") and not pg.evaluate("document.getElementById('card').classList.contains('holo-on')"),
            "показ сам закончился (ответ без голоса прочитан), портрет вернулся")

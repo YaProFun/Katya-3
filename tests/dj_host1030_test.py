@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -152,7 +152,7 @@ e.dj_said.clear()
 for _ in range(4):
     e._mine_ended(e.radio.station)
 ok(not e.dj_said, "и правда молчит")
-ok(e._mine_cmd("Лира, веди эфир") and e.s.get("music", "dj_talk") is True and "Веду эфир" in e.said[-1] and "2 песни" in e.said[-1],
+ok(e._mine_cmd("Катя, веди эфир") and e.s.get("music", "dj_talk") is True and "Веду эфир" in e.said[-1] and "2 песни" in e.said[-1],
    f"«веди эфир» — снова говорит: {e.said[-1]}")
 e.radio.station = None
 ok(not e._mine_cmd("хватит болтать"), "«хватит болтать» без музыки — это не про ведущего, дальше — разговор")
@@ -183,7 +183,7 @@ ui = tmp / "ui"
 shutil.copytree(ROOT / "ui", ui)
 html = (ui / "settings.html").read_text(encoding="utf-8")
 ok('data-k="music.dj_say.tasks"' in html and 'data-k="music.dj_radio"' in html and 'id="mm-every"' in html, "в студии — галочки, частота и ведущий на радио")
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 import json  # noqa: E402
 ST = json.loads(json.dumps(SET.DEFAULTS))
 ST["music"].update({"dj_every": 3, "dj_say": {"track": True, "time": True, "weather": True, "tasks": False, "mail": True}})
@@ -195,7 +195,7 @@ CORE = """(() => { window.calls = []; const ready = () => { if (!window.core) re
       if (c === "settings_save") { const m = (o, p) => { for (const k in p) { if (p[k] && typeof p[k] === "object" && !Array.isArray(p[k])) m(o[k] = o[k] || {}, p[k]); else o[k] = p[k]; } return o; };
         return m(JSON.parse(JSON.stringify(S)), a.patch); }
       return null; };
-    setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "lira", presets: {}, piper_voices: [] }), 200); };
+    setTimeout(() => core.emit("hello", { settings: ST, personas: [], persona: "katya", presets: {}, piper_voices: [] }), 200); };
   ready(); })();""".replace("ST", json.dumps(ST, ensure_ascii=False))
 with sync_playwright() as p:
     b = p.chromium.launch()

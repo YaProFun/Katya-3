@@ -3,15 +3,15 @@
 /* ---------- настройки: одна строка JSON в pref "settings" (SharedPreferences, Bridge.java); чего нет — из DEF ---------- */
 const DEF = {
   sync: { on: true },
-  persona: "lira", user_name: "", follow: "ask",
-  join: null,                                   // заявка на Dewiar из приложения: {id, secret, base} — ждём ключ (joinPoll)
+  persona: "katya", user_name: "", follow: "ask",
+  join: null,                                   // заявка на YaPro Katya_3 Осмысление из приложения: {id, secret, base} — ждём ключ (joinPoll)
   welcome: { on: true, seen: 0, at: 0 },        // «сам замечает»: seen — когда приложение последний раз было на экране, at — когда здоровались
   llm: { kind: "openai", name: "", base_url: "", api_key: "", model: "", disable_thinking: true, temperature: 0.7, cloud: false, title: "", account: false },
   stt: { engine: "system", url: "", key: "", model: "" },
   account: { server: "", login: "", token: "", user: {}, rag_url: "", services: {}, problem: "" },
-  net: { proxy: "", dewiar: false, dewiar_secret: "", dewiar_at: 0, web_via: true },   // прокси для серверов Dewiar: свой или «прокси Dewiar»
+  net: { proxy: "", katya3: false, katya3_secret: "", katya3_at: 0, web_via: true },   // прокси для серверов YaPro Katya_3 Осмысление: свой или «прокси YaPro Katya_3 Осмысление»
   kb: {}, accCloud: null, tg: { linked: false },
-  // голос: system — устройства (sys_voice — героинь и по умолчанию, sys_voice_m — героев; пусто — подберём сами), cloud — Dewiar,
+  // голос: system — устройства (sys_voice — героинь и по умолчанию, sys_voice_m — героев; пусто — подберём сами), cloud — YaPro Katya_3 Осмысление,
   // server — свой OpenAI-совместимый сервер (voice / voice_m), eleven — ElevenLabs своим ключом (el_*)
   tts: { engine: "system", url: "", key: "", model: "", voice: "", voice_m: "", rate: 1.0, sys_voice: "", sys_voice_m: "",
          el_key: "", el_model: "eleven_flash_v2_5", el_voice_f: "", el_voice_m: "" },
@@ -31,9 +31,9 @@ let S = (() => { try { return Object.assign({}, DEF, JSON.parse(prefGet("setting
 for (const k of ["llm", "stt", "tts", "home", "account", "net", "tg"]) S[k] = Object.assign({}, DEF[k], S[k] || {});
 { let raw = {}; try { raw = JSON.parse(prefGet("settings") || "{}") || {}; } catch (e) { }
   if (!raw.features || typeof raw.features !== "object") S.features = Object.keys(raw).length ? { games: true, near: true, meet: true } : Object.assign({}, DEF.features); }
-/* «Сеть Лиры» (владелец 14.11, вариант А: «на ноды ничего не приходит» — переключатель у всех был выключен): у НОВОЙ
+/* «Сеть Кати» (владелец 14.11, вариант А: «на ноды ничего не приходит» — переключатель у всех был выключен): у НОВОЙ
    установки общие вопросы (без личного; имена и телефоны — метками) иногда отвечает Сеть; кто уже пользовался — как было.
-   Честная строка — в «Мозге» у облака и в карточке «Сеть Лиры». */
+   Честная строка — в «Мозге» у облака и в карточке «Сеть Кати». */
 { let raw = {}; try { raw = JSON.parse(prefGet("settings") || "{}") || {}; } catch (e) { }
   if (!Object.keys(raw).length && S.netShare === undefined) S.netShare = true; }
 /* Язык приложения (0.96): «auto» — по языку системы (русский — если система на русском, украинском, белорусском,
@@ -66,9 +66,9 @@ const feat = (k) => { const v = (S.features || {})[k]; return v === undefined ? 
 // проверим заново: теперь сначала пробуется запрос без chat_template_kwargs, с функциями полем (так они работают лучше)
 // 22.10, вечер: настоящая причина — сайт превращал пустой {} в схеме функции в [] (cloud.php chat_schema_fix): ещё раз
 if (S.llm.tools_prompt && !S.llm.rej_v3) { delete S.llm.tools_prompt; S.llm.rej_v3 = 1; }
-applyProxy();                                      // прокси для серверов Dewiar — с первого запроса
+applyProxy();                                      // прокси для серверов YaPro Katya_3 Осмысление — с первого запроса
 function saveS() { llmRemember(); prefSet("settings", JSON.stringify(S)); applyProxy(); setTimeout(startCardCheck, 0); setTimeout(() => { try { noticeSync(); } catch (e) { } }, 0); }
-/* Прежние мозги (отчёт №117, 19.10: «отправил настройки с компьютера — телефон не подключается, и на Dewiar не вернуться; на
+/* Прежние мозги (отчёт №117, 19.10: «отправил настройки с компьютера — телефон не подключается, и на YaPro Katya_3 Осмысление не вернуться; на
    компьютере между моделями переключаюсь, на телефоне нет»). Подключили другой мозг — прежний запоминается (до 5) и в
    «Мозге» его можно вернуть одной кнопкой. Забыли ключ или вышли из аккаунта — облачные из списка уходят. */
 function llmId(l) { return l && l.base_url && !l.trial ? (l.cloud ? "cloud|" + (l.account ? "acc" : l.api_key || "") : l.base_url.replace(/\/+$/, "") + "|" + (l.model || "")) : ""; }
@@ -83,23 +83,23 @@ function llmRemember() {
   S.llmSaved = list.filter(x => llmId(x) && llmId(x) !== b).slice(0, 5);
   llmSeen = JSON.parse(JSON.stringify(S.llm || {}));
 }
-/* Что можно вернуть: прежние мозги, а для тех, кто подключался до этого списка, — Dewiar Облако по ключу, что остался у слуха. */
+/* Что можно вернуть: прежние мозги, а для тех, кто подключался до этого списка, — YaPro Katya_3 Осмысление Облако по ключу, что остался у слуха. */
 function llmBack() {
   const out = (S.llmSaved || []).filter(x => !(x.cloud && x.account && !loggedIn()) && !(x.forgot && Date.now() - x.forgot > 30 * 864e5));
   if (!S.llm.cloud && !out.some(x => x.cloud) && /^dw-/.test(S.stt.key || "") && /cloud\.php/.test(S.stt.url || ""))
-    out.push({ cloud: true, base_url: S.stt.url, api_key: S.stt.key, name: "Dewiar Облако", restore: "key" });
+    out.push({ cloud: true, base_url: S.stt.url, api_key: S.stt.key, name: "YaPro Katya_3 Осмысление Облако", restore: "key" });
   return out;
 }
-function brainNameOf(l) { return l.cloud ? "Dewiar Облако" + (l.account ? " · по аккаунту" : l.forgot ? ` · забытый ключ …${String(l.api_key || "").slice(-4)}` : "") : `${l.name || l.base_url.replace(/^https?:\/\//, "")}${l.model ? " · " + l.model : ""}${l.got ? ` · с «${l.got}»` : ""}`; }
+function brainNameOf(l) { return l.cloud ? "YaPro Katya_3 Осмысление Облако" + (l.account ? " · по аккаунту" : l.forgot ? ` · забытый ключ …${String(l.api_key || "").slice(-4)}` : "") : `${l.name || l.base_url.replace(/^https?:\/\//, "")}${l.model ? " · " + l.model : ""}${l.got ? ` · с «${l.got}»` : ""}`; }
 async function llmRestore(i) {
   const l = llmBack()[i]; if (!l) return;
   if (l.cloud) await cloudConnect(l.account ? S.account.token : l.api_key, l.base_url.split("?")[0], { account: !!l.account });
   else { S.llm = Object.assign({}, DEF.llm, l); delete S.llm.restore; delete S.llm.got; saveS(); }
   cloudInfo = l.cloud ? cloudInfo : null;
 }
-/* Первый запуск показывает «Подключить мозг Dewiar» / «У меня есть код». Подключились любым путём (вход аккаунтом, ключ,
-   код с другого устройства, одобренная заявка) — карточка уходит, Лира говорит, что готова (отчёт №50, 13.10: вошёл
-   логином и паролем, а на экране всё ещё «Подключить мозг Dewiar» — человек решил, что не подключился). */
+/* Первый запуск показывает «Подключить мозг YaPro Katya_3 Осмысление» / «У меня есть код». Подключились любым путём (вход аккаунтом, ключ,
+   код с другого устройства, одобренная заявка) — карточка уходит, Катя говорит, что готова (отчёт №50, 13.10: вошёл
+   логином и паролем, а на экране всё ещё «Подключить мозг YaPro Katya_3 Осмысление» — человек решил, что не подключился). */
 /* №454 (01.11, телефон 0.9.16): «ИИ дописывает ответ — и его закрывает баннер „Готово, всё подключено…“». Искали любую
    .start в карточке, так же выглядят и карточки «Звук на нуле — включить и прочитать ответ» (volCard) и «В коде ссылка»:
    после ответа saveS() звал проверку, и она «убирала карточку первого запуска» — затирала ответ. Теперь только своя
@@ -195,13 +195,13 @@ function netHealed(n) {
   prefSet("net_inc", JSON.stringify(l));
 }
 /* Совет к ошибке связи: Wi‑Fi подключён, а имя сайта то находится, то нет — сбоит DNS этой сети (пакет 25.10, №257:
-   «всё время теряет связь и долго думает» — «Unable to resolve host dewiar.pro (wifi)» вперемешку с обрывами). */
+   «всё время теряет связь и долго думает» — «Unable to resolve host katya3.local (wifi)» вперемешку с обрывами). */
 function netHint() {
   let l = []; try { l = JSON.parse(prefGet("net_inc") || "[]") || []; } catch (x) { }
   const rec = l.filter(x => Date.now() - x.ts < 3 * 60e3 && x.online !== false);
   if (!rec.some(x => /Unable to resolve host|No address associated|UnknownHost/i.test(x.err || "") && !HOME_URL.test("http://" + x.host))) return "";
   return /wifi/i.test(rec.map(x => x.type).join(" "))
-    ? ". Wi‑Fi подключён, но телефон то находит сервер, то нет — так бывает, когда у сети сбоит DNS или провайдер мешает связи с dewiar.pro. Помогает: в настройках Android найдите поиском «Частный DNS» и впишите dns.google; не помогло — мобильный интернет или VPN"
+    ? ". Wi‑Fi подключён, но телефон то находит сервер, то нет — так бывает, когда у сети сбоит DNS или провайдер мешает связи с katya3.local. Помогает: в настройках Android найдите поиском «Частный DNS» и впишите dns.google; не помогло — мобильный интернет или VPN"
     : ". Телефон то находит сервер, то нет — похоже на сбой DNS или помехи у оператора. Помогает: в настройках Android найдите поиском «Частный DNS» и впишите dns.google; не помогло — другая сеть или VPN";
 }
 function netRecovered() {
@@ -232,7 +232,7 @@ function problem(sig, summary, err) {
   problem.pending = (problem.pending || []).concat(summary);
   if (problem.pending.length > 1) return;                                // уже ждём — уйдёт одним отчётом
   setTimeout(() => { const sm = problem.pending.join(" | ").slice(0, 500); problem.pending = [];
-    reportSend("", true, sm).catch(e => console.log("отчёт о сбое не ушёл: " + e.message)); }, window.DEWIAR_REPORT_WAIT || 15000);
+    reportSend("", true, sm).catch(e => console.log("отчёт о сбое не ушёл: " + e.message)); }, window.KATYA3_REPORT_WAIT || 15000);
 }
 function reportOffer(summary) {
   showCard(`<div class="repask"><b>Что-то пошло не так.</b> Отправлять разработчику отчёт о таких сбоях самому? В нём — журнал работы
@@ -261,7 +261,7 @@ async function reportSend(note, auto, summary, extra) {
   // 1.0.29 (Политика конфиденциальности): «без фраз разговора» — строки с текстом человека и ответами не уходят
   const plog = extra && extra.talk === false ? PLOG.filter(l => !TALK_LINE_RX.test(l)) : PLOG;
   note = String(note || "").trim().slice(0, 2000);
-  let text = [`Dewiar (телефон) ${info.version || ""} — отчёт ${new Date().toLocaleString("ru-RU")}`,
+  let text = [`YaPro Katya_3 Осмысление (телефон) ${info.version || ""} — отчёт ${new Date().toLocaleString("ru-RU")}`,
     `Android ${info.android || ""}; ${info.device || ""}; распознаватель: ${info.recognizer}; голос: ${info.tts}`,
     `TZ: ${(() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return "?"; } })()} (UTC${(() => { const o = -new Date().getTimezoneOffset(); return (o >= 0 ? "+" : "-") + String(Math.floor(Math.abs(o) / 60)).padStart(2, "0") + String(Math.abs(o) % 60).padStart(2, "0"); })()}); UTC ${new Date().toISOString().slice(11, 16)}`, "",
     ...(note ? ["== Со слов человека", note, ""] : []),

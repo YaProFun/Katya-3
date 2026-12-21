@@ -1,5 +1,5 @@
 """Пачка 15.11, 23:27:
-№760: своя qwen3-4b в LM Studio с малым окном — запрос с действиями (~17 тыс. токенов) не помещался, Лира отвечала без
+№760: своя qwen3-4b в LM Studio с малым окном — запрос с действиями (~17 тыс. токенов) не помещался, Катя отвечала без
      действий и называла курс евро «по памяти», да ещё говорила, что взяла его с cbr.ru. Теперь без действий в подсказке
      прямо: свежие данные (курсы, цены, погода, новости, что по ссылке) не называть и не говорить, что где-то посмотрела;
      совет про окно — 16384 (с действиями нужно 12–16 тыс.), а не 8192.
@@ -7,7 +7,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

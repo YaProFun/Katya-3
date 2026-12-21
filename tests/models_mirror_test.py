@@ -1,13 +1,13 @@
-"""Модели со своего сайта (dewiar.pro/dwrapp): publish_update.py --models собирает папку из «исходных сайтов»
+"""Модели со своего сайта (katya3.local/dwrapp): publish_update.py --models собирает папку из «исходных сайтов»
 (здесь — локальные подделки alphacephei и Hugging Face), ядро берёт оттуда Vosk, GigaAM, Vosk TTS и Piper
 с проверкой sha256; подмена отвергается; без сайта — последний сохранённый список."""
 import functools, json, os, shutil, subprocess, sys, tempfile, threading, zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SRC = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 from updater import Updater, DEFAULT_URL  # noqa: E402
 from settings import MODELS_DIR, VOICES_DIR  # noqa: E402
@@ -22,7 +22,7 @@ base = f"http://127.0.0.1:{srv.server_port}"
 
 # «исходные сайты»
 alpha = www / "alpha"; alpha.mkdir(parents=True)
-real_vosk = next((p for p in [Path("/opt/dewiar/data/vosk-model-small-ru-0.22.zip"), SRC / "data/vosk-model-small-ru-0.22.zip"] if p.exists()), None)
+real_vosk = next((p for p in [Path("/opt/katya3/data/vosk-model-small-ru-0.22.zip"), SRC / "data/vosk-model-small-ru-0.22.zip"] if p.exists()), None)
 if real_vosk:
     shutil.copy(real_vosk, alpha / "vosk-model-small-ru-0.22.zip")
 (alpha / "model-list.json").write_text(json.dumps([{"name": "vosk-model-tts-ru-0.9-multi"}, {"name": "vosk-model-tts-ru-0.10-multi"},
@@ -44,8 +44,8 @@ for vid in ["ru_RU-denis-medium", "ru_RU-dmitri-medium", "ru_RU-ruslan-medium", 
     (d / f"{vid}.onnx").write_bytes(vid.encode() * 1000); (d / f"{vid}.onnx.json").write_text("{}")
 
 site = www / "dwrapp"
-deb = tmp / "dewiar-assistant_99.2.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(3000))
-env = dict(os.environ, DEWIAR_SRC_ALPHACEPHEI=f"{base}/alpha", DEWIAR_SRC_HF=f"{base}/hf")
+deb = tmp / "katya3-assistant_99.2.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(3000))
+env = dict(os.environ, KATYA3_SRC_ALPHACEPHEI=f"{base}/alpha", KATYA3_SRC_HF=f"{base}/hf")
 r = subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), str(deb), str(site), "--models"], capture_output=True, text=True, env=env)
 man = json.loads((site / "latest.json").read_text())
 m = man.get("models", {})
@@ -106,5 +106,5 @@ u2 = Updater(Down(), "0.11.2", tmp / "st")
 ok(u2.model("piper") and u2.model("gigaam"), "сайт недоступен — последний сохранённый список моделей")
 
 class Old:
-    def get(self, *k): return "https://dewiar.pro/dwr/latest.json" if k == ("updates", "url") else None
-ok(Updater(Old(), "0.11.2", tmp / "st2").url == DEFAULT_URL == "https://dewiar.pro/dwrapp/latest.json", "старый адрес dwr → dwrapp")
+    def get(self, *k): return "https://katya3.local/dwr/latest.json" if k == ("updates", "url") else None
+ok(Updater(Old(), "0.11.2", tmp / "st2").url == DEFAULT_URL == "https://katya3.local/dwrapp/latest.json", "старый адрес dwr → dwrapp")

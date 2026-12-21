@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-log = logging.getLogger("dewiar.listen")
+log = logging.getLogger("katya3.listen")
 
 STOP_WORDS = ["стоп", "хватит", "замолчи", "стой", "тихо", "пауза", "достаточно", "помолчи", "прекрати", "остановись",
               "перестань", "отмена", "замолкни", "тишина"]
@@ -57,8 +57,8 @@ class SileroVAD:
 
 VOSK_NAME = "vosk-model-small-ru-0.22"
 VOSK_URLS = ["https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip"]
-if __import__("os").environ.get("DEWIAR_VOSK_URL"):                   # зеркало (например, ваш сервер)
-    VOSK_URLS.insert(0, __import__("os").environ["DEWIAR_VOSK_URL"])
+if __import__("os").environ.get("KATYA3_VOSK_URL"):                   # зеркало (например, ваш сервер)
+    VOSK_URLS.insert(0, __import__("os").environ["KATYA3_VOSK_URL"])
 VOSK_SHA256 = "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4"
 
 
@@ -67,8 +67,8 @@ def ensure_vosk(data_dir: Path, models_dir: Path, on_status=None, mirror=None) -
     В пакете её нет, чтобы он оставался маленьким; packaging/DEBIAN/postinst скачивает её при установке,
     а если тогда не было сети — докачиваем здесь, при первом запуске. mirror — свой сервер, пробуется первым.
     -> папка модели; RuntimeError, если не скачалась ни с одного адреса."""
-    if os.environ.get("DEWIAR_VOSK_OFF") == "1":   # проверки: как будто модель не скачалась (tests/hearing_nonames_test.py)
-        raise RuntimeError("модель имён выключена для проверки (DEWIAR_VOSK_OFF)")
+    if os.environ.get("KATYA3_VOSK_OFF") == "1":   # проверки: как будто модель не скачалась (tests/hearing_nonames_test.py)
+        raise RuntimeError("модель имён выключена для проверки (KATYA3_VOSK_OFF)")
     return ensure_model(VOSK_NAME, VOSK_URLS, VOSK_SHA256, data_dir, models_dir, on_status, mirror)
 
 
@@ -145,23 +145,23 @@ def kaldi_path(model_dir: Path, name: str = "") -> Path:
     """Путь к модели Vosk, который Kaldi откроет. В Windows он открывает файлы «узкими» путями: папка с русскими
     буквами (C:\\Users\\Виталий\\AppData\\…) для него не существует — «Failed to create a model», и слух не поднимался
     вовсе: ни имя, ни кнопка микрофона (отчёты №120–125, 19.10: «глухой», «по пробелу тоже не слышит»).
-    Путь не ASCII — короткое имя 8.3; его нет — копия модели (45 МБ, один раз) в ASCII-папку: %ProgramData%\\Dewiar,
-    %PUBLIC%\\Dewiar или C:\\DewiarData. DEWIAR_KALDI_NT=1 и DEWIAR_KALDI_BASE — для проверок не в Windows.
+    Путь не ASCII — короткое имя 8.3; его нет — копия модели (45 МБ, один раз) в ASCII-папку: %ProgramData%\\YaPro Katya_3 Осмысление,
+    %PUBLIC%\\YaPro Katya_3 Осмысление или C:\\Katya3Data. KATYA3_KALDI_NT=1 и KATYA3_KALDI_BASE — для проверок не в Windows.
     Так же — словари eSpeak голоса Piper (№895, 19.11: имя пользователя кириллицей, eSpeak не открыл словари и завершил
     всё ядро — exit(1) на каждом ответе голосом); name — своё имя копии (с версией: старая копия не подменит новую)."""
     s = str(model_dir)
-    nt = os.name == "nt" or os.environ.get("DEWIAR_KALDI_NT") == "1"
+    nt = os.name == "nt" or os.environ.get("KATYA3_KALDI_NT") == "1"
     if not nt or s.isascii():
         return model_dir
     short = _short_path(s) if os.name == "nt" else ""
     if short and short.isascii():
         return Path(short)
-    bases = [os.environ.get("DEWIAR_KALDI_BASE")] if os.environ.get("DEWIAR_KALDI_BASE") else \
-        [os.environ.get("ProgramData"), os.environ.get("PUBLIC"), "C:\\DewiarData"]
+    bases = [os.environ.get("KATYA3_KALDI_BASE")] if os.environ.get("KATYA3_KALDI_BASE") else \
+        [os.environ.get("ProgramData"), os.environ.get("PUBLIC"), "C:\\Katya3Data"]
     for base in bases:
         if not base or not str(base).isascii():
             continue
-        dst = Path(base) / "Dewiar" / "models" / (name or model_dir.name)
+        dst = Path(base) / "YaPro Katya_3 Осмысление" / "models" / (name or model_dir.name)
         try:
             if not (dst / ".complete").exists():
                 tmp = dst.with_name(dst.name + ".copy")

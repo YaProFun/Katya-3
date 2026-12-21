@@ -1,10 +1,10 @@
-"""24.10, владелец: «быстрая кнопка на экране удобная, но может в нашем новом светлом стиле её сделать — Лира оформлена
+"""24.10, владелец: «быстрая кнопка на экране удобная, но может в нашем новом светлом стиле её сделать — Катя оформлена
 красиво в белом». Значок «Записать» берёт тему приложения: светлая (pref look_body содержит « light ») — светлый
 неоморфизм с чернильным мозгом; тёмная — прежний матово-чёрный. Сменили тему в приложении — значок обновляется сразу."""
 import os, re
 from pathlib import Path
 from PIL import Image
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 A = ROOT / "android"
 fails = []
 
@@ -26,10 +26,10 @@ ok("layer-list" in bg and "#99B8C5D6" in bg and "#F2F7FBFF" in bg, "фон — �
 im = Image.open(A / "res/drawable-nodpi/w_brain_ink.png").convert("RGBA")
 px = [p for p in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()) if p[3] > 0]
 ok(im.size == (192, 192) and px and all(p[:3] == (0x24, 0x32, 0x4a) for p in px), "мозг перекрашен в чернила #24324a, форма из w_brain.png")
-cw = (A / "src/pro/dewiar/app/CaptureWidget.java").read_text(encoding="utf-8")
+cw = (A / "src/pro/katya3/app/CaptureWidget.java").read_text(encoding="utf-8")
 ok('if ("theme".equals(w)) return light(c) ? "light" : "dark";' in cw and '"look_body"' in cw and '" light "' in cw,
    "вид «Как тема» — по теме приложения (светлый или тёмный)")
-br = (A / "src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+br = (A / "src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok(re.search(r'"look_body"\.equals\(key\) \|\| "widget_look"\.equals\(key\)\)\s*CaptureWidget\.refresh', br) is not None,
    "сменили тему или вид значка — значок обновился")
 

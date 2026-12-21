@@ -2,7 +2,7 @@
 
 Любой ящик по SMTP/IMAP: Яндекс, Mail.ru, Gmail, Outlook, Rambler, iCloud или свой сервер (серверы подставляются
 по домену адреса — guess()). Для больших почт нужен «пароль приложения» (обычный пароль они сторонним программам
-не дают) — студия подсказывает, где его взять. Настройки — в ~/.config/dewiar/mail.json (0600); пароль в студию
+не дают) — студия подсказывает, где его взять. Настройки — в ~/.config/katya3/mail.json (0600); пароль в студию
 не отдаётся (public()). Чтение не помечает письма прочитанными (папка открывается только для чтения, BODY.PEEK).
 """
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 from settings import CONFIG_DIR
 
-log = logging.getLogger("dewiar.mail")
+log = logging.getLogger("katya3.mail")
 PATH = CONFIG_DIR / "mail.json"
 
 # почтовая служба → (smtp, порт, защита: ssl — TLS сразу, starttls — по команде; imap, порт; где взять пароль приложения)
@@ -286,7 +286,7 @@ class Box:
                 except (OSError, smtplib.SMTPException):
                     pass
             raise MailError(f"не удалось подключиться к {host}:{port} — {e}. Похоже, порт закрыт антивирусом или сетью: "
-                            "в антивирусе отключите «проверку почты» или добавьте Dewiar в исключения") from e
+                            "в антивирусе отключите «проверку почты» или добавьте YaPro Katya_3 Осмысление в исключения") from e
 
     def _imap(self):
         """Вход в IMAP. Порт 993 — TLS сразу; другой порт — STARTTLS, и без него не входим: пароль открытым текстом
@@ -361,9 +361,9 @@ class Box:
                 raise MailError(f"неверный адрес: {x}")
         msg = EmailMessage()
         me = self.data["address"]
-        msg["From"] = email.utils.formataddr((self.data.get("name") or "Dewiar", me))
+        msg["From"] = email.utils.formataddr((self.data.get("name") or "YaPro Katya_3 Осмысление", me))
         msg["To"] = ", ".join(to)
-        msg["Subject"] = (subject or "Сообщение от Dewiar").strip()[:200]
+        msg["Subject"] = (subject or "Сообщение от YaPro Katya_3 Осмысление").strip()[:200]
         msg["Date"] = email.utils.formatdate(localtime=True)
         msg["Message-ID"] = email.utils.make_msgid(domain=me.split("@")[-1])
         for k, v in (headers or {}).items():
@@ -628,8 +628,8 @@ class Box:
     def read(self, uid, folder="INBOX", mark=False, html_view=False):
         """Письмо целиком по uid из inbox() -> {uid, from, to, subject, date, text, files}; html_view — ещё html (безопасный),
         html_links, html_remote и plain (есть ли в письме своя текстовая часть) — для студии (№562).
-        mark — человек его прочитал (открыл в студии или попросил Лиру прочитать): отметить «прочитано» и на почте
-        (30.10, владелец: «прочитал через Лиру — а оно всё равно непрочитанное»). Меняем только флаг \\Seen этого
+        mark — человек его прочитал (открыл в студии или попросил Катю прочитать): отметить «прочитано» и на почте
+        (30.10, владелец: «прочитал через Катю — а оно всё равно непрочитанное»). Меняем только флаг \\Seen этого
         письма; просмотр списка (inbox) и чтение без mark ничего на почте не трогают."""
         m = self._imap()
         try:

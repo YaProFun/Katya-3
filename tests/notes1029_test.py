@@ -10,12 +10,12 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, re, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
-os.environ.setdefault("DEWIAR_DATA", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
+os.environ.setdefault("KATYA3_DATA", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 import workspace  # noqa: E402
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 fails = []
 
 

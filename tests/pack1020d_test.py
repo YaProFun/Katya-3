@@ -6,9 +6,9 @@
        записью исчезло: распознаватель телефона на время записи глушит звук и возвращает не сразу — ждём ~2 с."""
 import os, subprocess, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -41,8 +41,8 @@ u = Up({"version": "0.38.96"})
 r = fn({}, {"engine": types.SimpleNamespace(updater=u)})
 ok(u.calls == 1 and "0.38.96" in r and "нажмите, чтобы обновить" in r and "сама не ставь" in r, f"есть новая — проверила сейчас же и сказала, как поставить: {r[:90]}")
 r = fn({}, {"engine": types.SimpleNamespace(updater=Up())})
-ok("последняя версия Dewiar 0.38.95" in r, f"нового нет — так и говорит: {r}")
-r = fn({}, {"engine": types.SimpleNamespace(updater=Up(err="dewiar.pro: timeout"))})
+ok("последняя версия YaPro Katya_3 Осмысление 0.38.95" in r, f"нового нет — так и говорит: {r}")
+r = fn({}, {"engine": types.SimpleNamespace(updater=Up(err="katya3.local: timeout"))})
 ok("не получилось" in r and "«Проверить обновления»" in r, f"сайт недоступен — честно и где проверить руками: {r[:80]}")
 import engine_answer as EA  # noqa: E402
 ok("app_update" in EA.INFO_TOOLS, "это «узнать»: после него — ответ словами, а не «Готово»")
@@ -50,7 +50,7 @@ ok("app_update" in EA.INFO_TOOLS, "это «узнать»: после него 
 # Windows: занятый файл не срывает обновление
 import updater as UP  # noqa: E402
 import hashlib  # noqa: E402
-data = b"dewiar-update" * 1000
+data = b"katya3-update" * 1000
 sha = hashlib.sha256(data).hexdigest()
 
 
@@ -66,13 +66,13 @@ import httpx  # noqa: E402
 httpx.stream = lambda *a, **k: Resp()
 u = UP.Updater(types.SimpleNamespace(get=lambda *a, **k: None), "0.38.95", tmp / "st")
 u.dir.mkdir(parents=True, exist_ok=True)
-(u.dir / "dewiar.deb").write_bytes(b"old")
+(u.dir / "katya3.deb").write_bytes(b"old")
 real = Path.replace
 busy = {"n": 0}
 
 
 def fake_replace(self, target):
-    if Path(target).name == "dewiar.deb" and not busy["n"]:
+    if Path(target).name == "katya3.deb" and not busy["n"]:
         busy["n"] += 1
         raise PermissionError(32, "файл занят другим процессом")
     return real(self, target)
@@ -80,10 +80,10 @@ def fake_replace(self, target):
 
 Path.replace = fake_replace
 real_unlink = Path.unlink
-Path.unlink = lambda self, missing_ok=False: (_ for _ in ()).throw(PermissionError(32, "занят")) if self.name == "dewiar.deb" else real_unlink(self, missing_ok=missing_ok)
+Path.unlink = lambda self, missing_ok=False: (_ for _ in ()).throw(PermissionError(32, "занят")) if self.name == "katya3.deb" else real_unlink(self, missing_ok=missing_ok)
 try:
-    p = u._download({"url": "https://example.test/dewiar.deb", "sha256": sha, "version": "0.38.96"})
-    ok(p.exists() and p.read_bytes() == data and p.name != "dewiar.deb", f"прежний пакет занят — новый рядом, под другим именем: {p.name}")
+    p = u._download({"url": "https://example.test/katya3.deb", "sha256": sha, "version": "0.38.96"})
+    ok(p.exists() and p.read_bytes() == data and p.name != "katya3.deb", f"прежний пакет занят — новый рядом, под другим именем: {p.name}")
 except Exception as e:  # noqa: BLE001
     ok(False, f"занятый файл сорвал скачивание: {e}")
 finally:

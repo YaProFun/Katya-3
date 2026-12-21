@@ -3,8 +3,8 @@ YouTube; «нажми на кнопку воспроизведения», «сл
 «дальше» в обычном разговоре — не кнопка плеера; выбор «где включать музыку»; ярлык «Yandex Music» помнит, что открыт."""
 import asyncio, json, os, subprocess, sys, tempfile, time, wave
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 tmp = Path(tempfile.mkdtemp())
@@ -14,7 +14,7 @@ apps = tmp / "apps"; apps.mkdir()
 
 # ярлык программы: open_app помнит, что открыта Яндекс Музыка
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.update(DEWIAR_DRY_TOOLS=str(tmp / "dry0.jsonl"), DEWIAR_APPS_DIR=str(apps))
+os.environ.update(KATYA3_DRY_TOOLS=str(tmp / "dry0.jsonl"), KATYA3_APPS_DIR=str(apps))
 import tools  # noqa: E402
 seen = []
 tools.t_open_app({"name": "яндекс музыку"}, {"music_app": seen.append})
@@ -23,11 +23,11 @@ ok(seen == ["yandex"], f"«запусти Яндекс Музыку» через
 import websockets  # noqa: E402
 PORT = 8816
 (tmp / "cfg").mkdir()
-(tmp / "cfg/settings.json").write_text(json.dumps({"persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "ui": {"welcome": "done"},
+(tmp / "cfg/settings.json").write_text(json.dumps({"persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "ui": {"welcome": "done"},
                                                    "audio": {"sounds": False, "follow_up_seconds": 0}}))
 DRY = tmp / "dry.jsonl"
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_DRY_TOOLS=str(DRY), DEWIAR_FAKE_YANDEX_APP="1", DEWIAR_APPS_DIR=str(apps))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_DRY_TOOLS=str(DRY), KATYA3_FAKE_YANDEX_APP="1", KATYA3_APPS_DIR=str(apps))
 sil = TESTS / "silence90.wav"
 if not sil.exists():
     with wave.open(str(sil), "wb") as w:
@@ -70,7 +70,7 @@ async def run():
     R["further2"] = await say("дальше")
     R["explicit"] = await say("Поставь джаз в Яндекс Музыке")
     # №341 (пакет 27.10): пока открыта Яндекс Музыка, «давай / хочу / можно …» без музыки — не поиск в ней
-    R["plan"] = await say("Лира, давай заполним расписание преподавателя")
+    R["plan"] = await say("Катя, давай заполним расписание преподавателя")
     R["want"] = await say("хочу узнать курс доллара")
     R["radio"] = await say("включи радио")
     R["wantjazz"] = await say("давай джаз")

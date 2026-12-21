@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- «Запись к мастеру» — страница владельца (1.1.12). Путь из пяти шагов вверху — он же навигация: Место → Услуги →
      Мастера → Ссылка и QR → Telegram; после запуска первым открывается «Расписание» (по мастерам, на день, две недели вперёд).
-     Связь — только window.dewiar: run — действия ЭТОГО плагина (book_page, book_save, book_services, book_visit, book_block,
+     Связь — только window.katya3: run — действия ЭТОГО плагина (book_page, book_save, book_services, book_visit, book_block,
      book_tg, book_staff, book_qrlib), openUrl — страница клиента и лист для печати. Всё, что пришло с сервера и от клиентов,
      выводится только через esc(). Цвета — студии; свои оттенки — смесью, без обводок (тень или оттенок). -->
 <html lang="ru">
@@ -138,7 +138,7 @@
 (() => {
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const run = async (tool, args) => { const r = await dewiar.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; };
+  const run = async (tool, args) => { const r = await katya3.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; };
   const msg = (t, cls) => { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
   const busy = (b, on, label) => { if (!b) return; if (on) { b.dataset.t = b.textContent; b.disabled = true; b.innerHTML = `<span class="spin"></span> ${esc(label || "Минутку…")}`; } else { b.disabled = false; b.textContent = b.dataset.t || b.textContent; } };
   const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
@@ -156,7 +156,7 @@
     D = P.draft; V = P.place;
     document.documentElement.style.setProperty("--c", D.color || "#7a4a8c");
     if (!keepTab || !tab) tab = V && done().length >= 4 ? "sched" : (STEPS.find(([k]) => !stepOk(k)) || STEPS[0])[0];
-    if (!P.cloud) msg("Нужен вход в облако Dewiar: запись живёт на сервере, чтобы клиенты записывались, даже когда компьютер выключен. Студия → «Мозг» → «Dewiar Облако».", "bad");
+    if (!P.cloud) msg("Нужен вход в облако YaPro Katya_3 Осмысление: запись живёт на сервере, чтобы клиенты записывались, даже когда компьютер выключен. Студия → «Мозг» → «YaPro Katya_3 Осмысление Облако».", "bad");
     else if (P.error) msg(P.error, "bad");
     head(); render();
   }
@@ -243,11 +243,11 @@
         </div>
         <div class="legend"><span><i style="background:color-mix(in srgb, #E8A317 45%, var(--panel))"></i>ждёт подтверждения</span><span><i style="background:color-mix(in srgb, var(--c) 45%, var(--panel))"></i>подтверждена</span><span><i style="background:color-mix(in srgb, var(--ok) 45%, var(--panel))"></i>пришёл</span><span><i style="background:color-mix(in srgb, var(--bad) 40%, var(--panel))"></i>не пришёл</span><span><i style="background:var(--soft2)"></i>закрыто</span></div>
         ${!dv.length ? `<p class="hint" style="margin-top:10px">На этот день записей нет. Ссылка для клиентов — в шаге «Ссылка и QR»; поделитесь ею в соцсетях и мессенджерах.</p>` : ""}</section>
-      <div class="row"><button class="btn ghost" id="s-open">Открыть страницу клиента</button><span class="hint">Записи дня Лира может присылать в 9:00 — «Настройки» плагина → дела по расписанию.</span></div>`;
+      <div class="row"><button class="btn ghost" id="s-open">Открыть страницу клиента</button><span class="hint">Записи дня Катя может присылать в 9:00 — «Настройки» плагина → дела по расписанию.</span></div>`;
     $$(".days button").forEach(x => x.onclick = () => { day = x.dataset.d; pop(); render(); });
     $$(".vs").forEach(x => x.onclick = (e) => { e.stopPropagation(); visitPop(+x.dataset.v, x); });
     $("#s-re").onclick = () => load(true);
-    $("#s-open").onclick = () => dewiar.openUrl(V.link);
+    $("#s-open").onclick = () => katya3.openUrl(V.link);
     $("#s-blk").onclick = () => blockForm(ms);
   }
   const SN = { new: "ждёт подтверждения", ok: "подтверждена", done: "пришёл", noshow: "не пришёл", cancel: "отменена" };
@@ -308,12 +308,12 @@
 
   /* ---------- 1. Место ---------- */
   function place(v) {
-    v.innerHTML = `<section class="card"><h2>Место</h2><p class="lead">Это клиент увидит вверху страницы записи, а Лира — будет знать, отвечая клиентам.</p>
+    v.innerHTML = `<section class="card"><h2>Место</h2><p class="lead">Это клиент увидит вверху страницы записи, а Катя — будет знать, отвечая клиентам.</p>
       <div class="grid2"><label class="f">Название<input type="text" id="p-name" maxlength="60" placeholder="Студия «Лаванда»" value="${esc(D.name)}"></label>
         <label class="f">Адрес<input type="text" id="p-address" maxlength="200" placeholder="ул. Садовая, 12, 2 этаж" value="${esc(D.address)}"></label>
         <label class="f">Телефон<input type="text" id="p-phone" maxlength="40" placeholder="+375 29 000-00-00" value="${esc(D.phone)}"></label>
         <label class="f">Пара слов о месте<input type="text" id="p-about" maxlength="600" placeholder="Стрижки, окрашивание и уход — в двух минутах от метро." value="${esc(D.about)}"></label></div>
-      <label class="f" style="margin-top:12px">Что важно знать Лире (правила, предоплата, парковка, как найти)<textarea id="p-note" maxlength="3000" placeholder="Вход со двора, домофон 12. Опоздание больше 15 минут — запись переносится. Для окрашивания нужна консультация.">${esc(D.note)}</textarea></label></section>
+      <label class="f" style="margin-top:12px">Что важно знать Кате (правила, предоплата, парковка, как найти)<textarea id="p-note" maxlength="3000" placeholder="Вход со двора, домофон 12. Опоздание больше 15 минут — запись переносится. Для окрашивания нужна консультация.">${esc(D.note)}</textarea></label></section>
       <section class="card"><h2>Часы работы</h2><p class="lead">Свободное время клиенту — только в эти часы. У мастера свой график — задайте на шаге «Мастера».</p>${weekEd(D.week, "place")}
         <div class="row" style="margin-top:12px"><label class="f" style="width:170px">Шаг записи<select id="p-step">${[15, 20, 30, 60].map(x => `<option value="${x}" ${+D.step === x ? "selected" : ""}>каждые ${x} мин</option>`).join("")}</select></label>
           <label class="f" style="width:200px">Записаться не позже чем<select id="p-lead">${[[0, "в любой момент"], [30, "за 30 мин"], [60, "за час"], [120, "за 2 часа"], [1440, "за сутки"]].map(([x, t]) => `<option value="${x}" ${+D.lead === x ? "selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -335,20 +335,20 @@
   function svcs(v) {
     if (!S || !dirty) S = JSON.parse(JSON.stringify(D.services || []));
     const est = S.filter(x => x.est).length;
-    v.innerHTML = `<section class="card"><h2>Услуги</h2><p class="lead">Вставьте прайс текстом (с сайта, из Instagram, из Word) или перетащите файл — PDF, Word или фото. Лира разложит по услугам, цене и длительности; вы поправите и сохраните.</p>
+    v.innerHTML = `<section class="card"><h2>Услуги</h2><p class="lead">Вставьте прайс текстом (с сайта, из Instagram, из Word) или перетащите файл — PDF, Word или фото. Катя разложит по услугам, цене и длительности; вы поправите и сохраните.</p>
       <div class="grid2"><textarea id="v-text" placeholder="Стрижки&#10;Мужская стрижка — 1500, 45 мин&#10;Женская стрижка — от 2200&#10;&#10;Маникюр&#10;Маникюр с покрытием — 2500, 1,5 часа" style="min-height:120px"></textarea>
         <label class="drop" id="v-drop"><input type="file" id="v-file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" hidden><b>Файл прайса</b>перетащите сюда или нажмите — PDF, Word, фото</label></div>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="v-parse">Разобрать</button><span class="hint">${S.length ? `Сейчас ${S.length} ${plural(S.length, "услуга", "услуги", "услуг")} — новый разбор заменит список.` : "Разбирает модель облака Dewiar: обычно полминуты."}</span></div></section>
-      <section class="card" id="v-ed">${S.length ? `${est ? `<p class="hint" style="margin:0 0 8px">Длительность, подсвеченную жёлтым, Лира поставила сама — в прайсе её не было. Проверьте.</p>` : ""}
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="v-parse">Разобрать</button><span class="hint">${S.length ? `Сейчас ${S.length} ${plural(S.length, "услуга", "услуги", "услуг")} — новый разбор заменит список.` : "Разбирает модель облака YaPro Katya_3 Осмысление: обычно полминуты."}</span></div></section>
+      <section class="card" id="v-ed">${S.length ? `${est ? `<p class="hint" style="margin:0 0 8px">Длительность, подсвеченную жёлтым, Катя поставила сама — в прайсе её не было. Проверьте.</p>` : ""}
         <div class="shead"><span>Услуга</span><span class="p2">Раздел</span><span>Цена</span><span>Длится</span><span></span></div>${S.map((x, i) => `<div class="svc ${x.est ? "est" : ""}" data-i="${i}">
           <input type="text" data-f="n" value="${esc(x.n)}" placeholder="Услуга" aria-label="Услуга"><input type="text" class="p2" data-f="cat" value="${esc(x.cat)}" placeholder="раздел" aria-label="Раздел">
           <input type="text" data-f="p" value="${esc(x.p)}" placeholder="цена" aria-label="Цена"><span class="mn"><input type="number" min="10" max="600" step="5" data-f="min" value="${esc(x.min)}" aria-label="Минут"><span>мин</span></span>
-          <button class="ib" data-a="del" title="Убрать услугу">×</button><input type="text" class="d" data-f="d" value="${esc(x.d)}" placeholder="что входит — прочтёт клиент и Лира" aria-label="Описание"></div>`).join("")}`
+          <button class="ib" data-a="del" title="Убрать услугу">×</button><input type="text" class="d" data-f="d" value="${esc(x.d)}" placeholder="что входит — прочтёт клиент и Катя" aria-label="Описание"></div>`).join("")}`
         : `<div class="empty">Услуг пока нет — вставьте прайс или файл выше. Можно и вручную: «+ Услуга».</div>`}
         <div class="row" style="margin-top:10px"><button class="btn ghost small" id="v-add">+ Услуга</button></div>
         <div class="stick" id="v-bar" ${dirty ? "" : "hidden"}><span class="grow">Есть несохранённые правки</span><button class="btn ghost" id="v-undo">Отменить</button><button class="btn primary" id="v-save">Сохранить услуги</button></div></section>`;
     const take = async (args) => {
-      const b = $("#v-parse"); busy(b, true, "Лира разбирает прайс…"); msg("");
+      const b = $("#v-parse"); busy(b, true, "Катя разбирает прайс…"); msg("");
       try { const r = await run("book_services", args); S = r.services; dirty = true; render(); msg(`Разобрала: ${r.count} ${plural(r.count, "услуга", "услуги", "услуг")}${r.guessed ? `, у ${r.guessed} длительность поставила сама — проверьте` : ""}. Потом — «Сохранить услуги».`, "ok"); }
       catch (e) { msg(e.message, "bad"); } finally { busy($("#v-parse"), false); }
     };
@@ -420,12 +420,12 @@
           <li><span><b>Распечатайте лист</b> — плакат на вход и четыре карточки на зеркала и к кассе (A4).</span></li>
           <li><span><b>Запишитесь сами</b> — посмотрите глазами клиента и проверьте, что запись пришла (шаг 5).</span></li></ol>
           <div class="row" style="margin-top:12px"><button class="btn primary" id="l-print">Открыть лист для печати</button><button class="btn ghost" id="l-try">Как видит клиент</button></div></div></div>
-        <label class="sw" style="margin-top:14px"><input type="checkbox" id="l-ask" ${D.ask !== false ? "checked" : ""}><span><b>«Спросить Лиру» на странице записи</b><small>отвечает о ценах, услугах и адресе на языке клиента — с вашего баланса</small></span></label>
+        <label class="sw" style="margin-top:14px"><input type="checkbox" id="l-ask" ${D.ask !== false ? "checked" : ""}><span><b>«Спросить Катю» на странице записи</b><small>отвечает о ценах, услугах и адресе на языке клиента — с вашего баланса</small></span></label>
         <label class="sw" style="margin-top:8px"><input type="checkbox" id="l-on" ${D.on !== false ? "checked" : ""}><span><b>Запись открыта</b><small>выключите — страница попросит позвонить</small></span></label>`
       : `<div class="row"><button class="btn primary" id="l-pub" ${can ? "" : "disabled"}>Опубликовать</button><span class="hint">${can ? "Опубликуйте — и здесь появятся ссылка и QR." : !D.name ? "Сначала назовите место (шаг 1)." : "Сначала услуги (шаг 2)."}</span></div>`}</section>`;
     if ($("#l-pub")) $("#l-pub").onclick = (e) => saveCfg({}, e.target, "Опубликовано — ссылка и QR готовы.");
-    if ($("#l-print")) $("#l-print").onclick = () => dewiar.openUrl(V.print);
-    if ($("#l-try")) $("#l-try").onclick = () => dewiar.openUrl(V.link);
+    if ($("#l-print")) $("#l-print").onclick = () => katya3.openUrl(V.print);
+    if ($("#l-try")) $("#l-try").onclick = () => katya3.openUrl(V.link);
     if ($("#l-copy")) $("#l-copy").onclick = (e) => { (navigator.clipboard ? navigator.clipboard.writeText(V.link) : Promise.reject()).then(() => { e.target.textContent = "Скопировано"; }, () => msg(V.link)); };
     $$("#l-ask, #l-on").forEach(i => i.onchange = () => saveCfg({ ask: $("#l-ask").checked, on: $("#l-on").checked }, null, $("#l-on").checked ? "Сохранено." : "Запись закрыта — страница просит позвонить."));
   }
@@ -438,7 +438,7 @@
           <li><span>В Telegram откройте <b>@BotFather</b> → <b>/newbot</b> → имя («Лаванда — запись») и адрес бота (например, <b>lavanda_book_bot</b>).</span></li>
           <li><span>BotFather пришлёт <b>токен</b> — строку вида <b>123456789:AA…</b>. Скопируйте её сюда:</span></li></ol>
         <div class="row" style="margin-top:10px"><input type="text" id="t-tok" class="grow" placeholder="123456789:AA…" autocomplete="off" style="max-width:460px"><button class="btn primary" id="t-con">Подключить бота</button></div>
-        <p class="hint" style="margin-top:6px">Токен хранится только на сервере Dewiar и никому не показывается. Без бота записи приходят вам в общий бот Dewiar, если он привязан.</p>`
+        <p class="hint" style="margin-top:6px">Токен хранится только на сервере YaPro Katya_3 Осмысление и никому не показывается. Без бота записи приходят вам в общий бот YaPro Katya_3 Осмысление, если он привязан.</p>`
       : `<div class="qrs"><span class="qr" data-qr="${esc(V.staff_link)}"></span><div><h3>Мастеру — отсканировать этот QR</h3>
           <p class="muted" style="font-size:13.5px">Камерой телефона → откроется бот @${esc(bot)} → «Старт» → выбрать себя. Записи к нему будут приходить туда. Администратор выбирает «Все записи».</p>
           <div class="staff">${(V.staff || []).map(s => `<span>${esc(s.name || "мастер")} <small>${s.m ? "→ " + esc(mn(s.m) || "мастер") : "· все записи"}</small><button data-rm="${esc(s.chat)}" title="Убрать">×</button></span>`).join("") || `<span style="padding-right:12px">Пока никого — отсканируйте QR</span>`}</div>
@@ -447,7 +447,7 @@
       try { V = await run("book_tg", { token: $("#t-tok").value.trim() }); msg(`Бот @${V.bot} подключён. Теперь — QR мастерам.`, "ok"); head(); render(); } catch (x) { msg(x.message, "bad"); } finally { busy(e.target, false); } };
     $$("[data-rm]").forEach(b => b.onclick = async () => { try { V = await run("book_staff", { remove: b.dataset.rm }); head(); render(); } catch (x) { msg(x.message, "bad"); } });
     if ($("#t-code")) $("#t-code").onclick = async () => { try { V = await run("book_staff", { new_code: true }); msg("Новый QR готов — старый больше не подключает.", "ok"); render(); } catch (x) { msg(x.message, "bad"); } };
-    if ($("#t-off")) $("#t-off").onclick = async () => { try { V = await run("book_tg", { token: "" }); msg("Бот отключён — записи будут приходить вам в общий бот Dewiar, если он привязан."); head(); render(); } catch (x) { msg(x.message, "bad"); } };
+    if ($("#t-off")) $("#t-off").onclick = async () => { try { V = await run("book_tg", { token: "" }); msg("Бот отключён — записи будут приходить вам в общий бот YaPro Katya_3 Осмысление, если он привязан."); head(); render(); } catch (x) { msg(x.message, "bad"); } };
     if ($("#t-re")) $("#t-re").onclick = () => load(true);
   }
 

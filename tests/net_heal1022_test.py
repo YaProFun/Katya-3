@@ -4,7 +4,7 @@
 повтор сразу (0,3 с), без ожидания 2 с."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 js = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 a = js.index("function netIncident(e, count = true)")
 b = js.index("function problem(sig, summary, err)")
@@ -20,7 +20,7 @@ netHealed(1); netRecovered(); out.healed = sent.length; out.left = P.net_inc;
 netIncident({ url: "https://openrouter.ai/x", raw: "timeout" }, false);
 netIncident({ url: "https://openrouter.ai/x", raw: "timeout" }, true);
 netRecovered(); out.real = sent.slice();
-sent.length = 0; P.net_inc = JSON.stringify([{ ts: 1, host: "dewiar.pro", err: 'Unable to resolve host "dewiar.pro": No address associated with hostname', online: false, type: "none" }]);
+sent.length = 0; P.net_inc = JSON.stringify([{ ts: 1, host: "katya3.local", err: 'Unable to resolve host "katya3.local": No address associated with hostname', online: false, type: "none" }]);
 netRecovered(); out.offline = sent.length; out.offline_left = P.net_inc;
 out.stale = STALE_CONN.test("unexpected end of stream on com.android.okhttp.Address@d930ece4") && !STALE_CONN.test("timeout");
 console.log(JSON.stringify(out));

@@ -1,5 +1,5 @@
 /* Студия → «Сайты» (studio/sites.js). Список: поле «Расскажите о деле», мои сайты и шаблоны карточками с живым
-   превью. Редактор: полоса сверху, вкладки, слева — панель настройки, справа — сцена с предпросмотром и «Сказать Лире».
+   превью. Редактор: полоса сверху, вкладки, слева — панель настройки, справа — сцена с предпросмотром и «Сказать Кате».
    Графики «Аналитики» — по навыку dataviz: две серии (синяя и оранжевая) на одной оси, волосяная сетка, подсказка при
    наведении, таблица для чтения с экрана. Классы st-…; цвета — переменные студии (тёмная тема, светлые — theme.css). */
 #p-sites { --st-s1: #3987e5; --st-s2: #d95926; --st-line: rgba(255,255,255,.08); --st-card: rgba(255,255,255,.055); --st-card2: rgba(255,255,255,.085);
@@ -12,7 +12,7 @@
 /* ---------- список ---------- */
 .st-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; }
 .st-top .lead { margin-bottom: 18px; }
-/* «Чат Лиры на сайте» (05.11): строка состояния над «Расскажите о деле» и чип над предпросмотром */
+/* «Чат Кати на сайте» (05.11): строка состояния над «Расскажите о деле» и чип над предпросмотром */
 .st-chat { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; max-width: 1040px; box-sizing: border-box;
   padding: 12px 14px 12px 14px; margin: 0 0 16px; border-radius: 18px; background: var(--st-card); box-shadow: inset 0 0 0 1px var(--st-line); }
 .st-chati { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--st-soft2); color: var(--muted); }

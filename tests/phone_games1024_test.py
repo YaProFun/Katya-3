@@ -1,11 +1,11 @@
 """24.10, владелец: «Досуг» и «Возможности» на телефоне. Значок с джойстиком вверху — лист «Досуг» с пятью играми
 (arcade/shelf.js — тот же список, что у компьютера), игра — во весь экран; «Игры» в игре и «Назад» — снова полка.
-«Лира, давай поиграем» — без модели. «Возможности» (Настройки → Ещё): «Досуг», «Рядом», «Встречи»; у новых «Рядом» и
+«Катя, давай поиграем» — без модели. «Возможности» (Настройки → Ещё): «Досуг», «Рядом», «Встречи»; у новых «Рядом» и
 «Встречи» выключены, у прежних — всё как было; выключенная вкладка в «Близких» не показывается."""
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -50,8 +50,8 @@ try:
         next(fr for fr in pg.frames if "snake" in fr.url).locator("#aBack").click(); pg.wait_for_timeout(400)
         ok(not pg.is_visible("#gameov") and pg.is_visible("#sh-play"), "«Игры» в самой игре — снова полка")
         pg.evaluate("closeSheets()")
-        r = pg.evaluate("async () => { const r = await quick('Лира, давай поиграем'); await new Promise(z => setTimeout(z, 600)); return r && r.say; }")
-        ok(r and "игру" in r and pg.is_visible("#sh-play"), f"«Лира, давай поиграем» — без модели, полка: {r}")
+        r = pg.evaluate("async () => { const r = await quick('Катя, давай поиграем'); await new Promise(z => setTimeout(z, 600)); return r && r.say; }")
+        ok(r and "игру" in r and pg.is_visible("#sh-play"), f"«Катя, давай поиграем» — без модели, полка: {r}")
         pg.evaluate("closeSheets()")
         r = pg.evaluate("async () => { const r = await quick('поиграем в змейку'); await new Promise(z => setTimeout(z, 900)); return r && r.say; }")
         ok(r == "Открываю Змейку." and pg.evaluate("$('#gamef').getAttribute('src')").startswith("arcade/snake/"), f"«поиграем в змейку» — сразу игра: {r}")
@@ -73,7 +73,7 @@ try:
         r = pg.evaluate("async () => { const r = await quick('давай поиграем'); return r && r.say; }")
         ok(r and "Возможности" in r, f"и голосом — подсказка, где включить: {r}")
         # вкладки «Близких»
-        tabs = pg.evaluate("""() => { S.llm = Object.assign({}, S.llm, { cloud: true, account: false, api_key: 'dw-test', base_url: 'https://dewiar.pro/dwrapp/cloud.php?p=' });
+        tabs = pg.evaluate("""() => { S.llm = Object.assign({}, S.llm, { cloud: true, account: false, api_key: 'dw-test', base_url: 'https://katya3.local/dwrapp/cloud.php?p=' });
             clHello = async () => ({}); clTab = 'near'; try { openClose(''); } catch (e) { } return [...document.querySelectorAll('#cl-tabs button')].map(b => b.dataset.t); }""")
         ok(tabs and "close" in tabs and "near" not in tabs and "meet" not in tabs, f"у нового в «Близких» нет «Рядом» и «Встречи»: {tabs}")
         pg.evaluate("() => { S.features = { games: true, near: true, meet: true }; closeSheets(); openClose(''); }")
@@ -81,7 +81,7 @@ try:
         ok("near" in tabs and "meet" in tabs, f"включили — вкладки на месте: {tabs}")
         pg.close()
         # прежний человек — ничего не прячем
-        pg = page('{"persona":"lira","user_name":"Миша"}')
+        pg = page('{"persona":"katya","user_name":"Миша"}')
         f = pg.evaluate("() => S.features")
         ok(f == {"games": True, "near": True, "meet": True}, f"у прежних всё как было: {f}")
         pg.close()

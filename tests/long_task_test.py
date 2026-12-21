@@ -4,10 +4,10 @@
 import json, os, re, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_TASK_RETRY="0.03,0.03,0.03", DEWIAR_TASK_RESUME_SEC="1")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_TASK_RETRY="0.03,0.03,0.03", KATYA3_TASK_RESUME_SEC="1")
 sys.path.insert(0, str(ROOT / "core"))
 from workspace import Workspace  # noqa: E402
 import tasks as TK  # noqa: E402
@@ -112,7 +112,7 @@ class Host:
     def __init__(self):
         self.workspace = Workspace(None); self.toolbox = T.Toolbox(FakeS(), None); self.toolbox.hooks["workspace"] = self.workspace
         self.said, self.pushes, self.stopping = [], [], threading.Event()
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 30
@@ -191,7 +191,7 @@ TKB.BUDGET = 60000
 # ---------- 3. сбой модели — не падаем, повторяем позже ----------
 C = "Сбой модели"
 fail_left[0] = 4                  # 24.10: на 503 ядро само один раз тихо повторяет — две попытки задачи = четыре отказа
-os.environ["DEWIAR_BUSY_WAIT"] = "0.1"
+os.environ["KATYA3_BUSY_WAIT"] = "0.1"
 tc_ = tm.create(C, "Проверка повтора")
 ok(wait_for(lambda: tc_.status == "sleeping"), f"сбой → ждёт повтора, а не «не получилось» ({tc_.status} {tc_.error})")
 ok(wait_for(lambda: tc_.status == "done", 25), f"после двух сбоев задача выполнена ({tc_.status} {tc_.error})")

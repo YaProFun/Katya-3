@@ -1,7 +1,7 @@
 """Плагины ходят к сайту тем же путём, что ядро (1.1.53, №1377; владелец 07.12: «Облако не ответило: Connection refused»
 в «Фото», а сервер картинок работает). Ядро дома ходит к сайту напрямую (net: «дома — напрямую»), а плагины — отдельные
 процессы — шли по имени сайта, и роутер изнутри отказывал. Класс — любой встроенный плагин с облаком, любой путь:
-— core/mcp.py даёт плагину адрес по имени и тот же сайт в домашней сети (DEWIAR_CLOUD_LAN), если ядро его знает;
+— core/mcp.py даёт плагину адрес по имени и тот же сайт в домашней сети (KATYA3_CLOUD_LAN), если ядро его знает;
 — core/sitecall.py: по имени отказ — идёт домой; дома (подтверждено) — сразу домой; ушли из дома — снова по имени;
 — домашний адрес получает ключ только после подписи «это наш сайт»: чужой сервер по тому же адресу ключа не видит;
 — ошибка самого сайта (запрос дошёл) — не повторяется другим путём: рисунок не закажется дважды;
@@ -10,9 +10,9 @@ import hashlib, hmac, json, os, socket, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -67,13 +67,13 @@ h = net.home_of(PUBLIC + "cloud.php?p=")
 ok(h and h["url"] == HOME + "cloud.php?p=" and h["id"] == LID and h["first"] is False, f"ядро знает тот же сайт дома: {h}")
 ok(net.home_of("https://other.example/cloud.php?p=") is None, "чужой адрес — без домашнего")
 x = M.plugin_expand({"plugin": "photo", "command": "{python}", "args": ["{plugin_dir}/server.py"], "_cloud": {"base": PUBLIC + "cloud.php?p=", "key": "dw-k"}})
-lan = json.loads(x["env"].get("DEWIAR_CLOUD_LAN") or "{}")
-ok(x["env"].get("DEWIAR_CLOUD_URL") == PUBLIC + "cloud.php?p=" and lan.get("url") == HOME + "cloud.php?p=",
-   f"плагин получает и адрес по имени, и домашний: {x['env'].get('DEWIAR_CLOUD_URL')} · {lan.get('url')}")
+lan = json.loads(x["env"].get("KATYA3_CLOUD_LAN") or "{}")
+ok(x["env"].get("KATYA3_CLOUD_URL") == PUBLIC + "cloud.php?p=" and lan.get("url") == HOME + "cloud.php?p=",
+   f"плагин получает и адрес по имени, и домашний: {x['env'].get('KATYA3_CLOUD_URL')} · {lan.get('url')}")
 y = M.plugin_expand({"plugin": "tenders", "command": "{python}", "args": ["{plugin_dir}/server.py"]})
-ok("DEWIAR_CLOUD_LAN" not in y["env"] and "DEWIAR_CLOUD_KEY" not in y["env"], "плагину без облака — ничего")
+ok("KATYA3_CLOUD_LAN" not in y["env"] and "KATYA3_CLOUD_KEY" not in y["env"], "плагину без облака — ничего")
 
-os.environ.update(DEWIAR_CLOUD_URL=x["env"]["DEWIAR_CLOUD_URL"], DEWIAR_CLOUD_KEY="dw-k", DEWIAR_CLOUD_LAN=x["env"]["DEWIAR_CLOUD_LAN"])
+os.environ.update(KATYA3_CLOUD_URL=x["env"]["KATYA3_CLOUD_URL"], KATYA3_CLOUD_KEY="dw-k", KATYA3_CLOUD_LAN=x["env"]["KATYA3_CLOUD_LAN"])
 import sitecall as SC  # noqa: E402
 d = SC.call("/balance", timeout=10)
 ok(d.get("images", {}).get("left") == 7, f"№1377: по имени отказ — пошёл домой и получил ответ: {d}")
@@ -106,8 +106,8 @@ Site.lid = LID
 
 # ушли из дома: дома нет, по имени — работает
 SC._home.update(ok_until=0.0, bad_until=0.0)
-os.environ["DEWIAR_CLOUD_URL"] = HOME + "cloud.php?p="          # «по имени» снова открывается
-os.environ["DEWIAR_CLOUD_LAN"] = json.dumps({"url": f"http://127.0.0.1:{dead}/dwrapp/cloud.php?p=", "base": f"http://127.0.0.1:{dead}/dwrapp/", "id": LID, "first": True})
+os.environ["KATYA3_CLOUD_URL"] = HOME + "cloud.php?p="          # «по имени» снова открывается
+os.environ["KATYA3_CLOUD_LAN"] = json.dumps({"url": f"http://127.0.0.1:{dead}/dwrapp/cloud.php?p=", "base": f"http://127.0.0.1:{dead}/dwrapp/", "id": LID, "first": True})
 d = SC.call("/balance", timeout=10)
 ok(d.get("images", {}).get("left") == 7, "дом не отвечает (ушли) — по имени, без ошибки человеку")
 

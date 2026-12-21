@@ -8,9 +8,9 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import base64, email, json, os, re, socket, socketserver, sys, tempfile, threading
 from email.message import EmailMessage
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -301,7 +301,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 reset("special")
 READ = mm.read("2", html_view=True)
 MAIL = [{"uid": "2", "from": READ["from"], "subject": READ["subject"], "date": READ["date"], "snippet": "Здравствуйте", "unread": True, "files": READ["files"]}]
-CORE = r"""(() => { window.calls = []; window.DEWIAR_AUTO_ASK = true; const MAIL = __MAIL__, READ = __READ__;
+CORE = r"""(() => { window.calls = []; window.KATYA3_AUTO_ASK = true; const MAIL = __MAIL__, READ = __READ__;
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
     core.call = async (c, a) => { calls.push([c, a]);

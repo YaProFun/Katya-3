@@ -4,7 +4,7 @@
 «получилось» — не «получил»."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money  # noqa: E402
 fails = []
@@ -16,12 +16,12 @@ def ok(c, m):
         fails.append(m)
 
 
-LONG = """Лира, результат чтения тестовой заметки принимаю как предварительный.
+LONG = """Катя, результат чтения тестовой заметки принимаю как предварительный.
 
 Теперь выполни только диагностику, без создания новых файлов.
 
 Установи:
-1. Полный физический путь к DEWIAR_LOCAL_TEST.md.md на диске Windows.
+1. Полный физический путь к KATYA3_LOCAL_TEST.md.md на диске Windows.
 3. Какой конкретно инструмент создал файл.
 4. Почему получилось двойное расширение .md.md."""
 ok(money.parse(LONG) is None, "письмо в несколько строк — не вопрос о деньгах (ответит модель)")

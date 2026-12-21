@@ -3,8 +3,8 @@ ModuleNotFoundError: onnx_asr» — после переустановки сис
 обрывается на одной, а без onnx_asr точное распознавание GigaAM молча не работало).
 
 ensure("onnx_asr") — есть библиотека — сразу True; нет — ставим её сами в свою папку STATE_DIR/pylib/pyXY (туда может
-писать сам человек: /opt/dewiar/venv и Program Files — только администратор) установщиком, что есть: uv рядом с
-программой (/opt/dewiar/bin/uv, его кладёт dewiar-env) или pip этого Python. Только сама библиотека, без зависимостей
+писать сам человек: /opt/katya3/venv и Program Files — только администратор) установщиком, что есть: uv рядом с
+программой (/opt/katya3/bin/uv, его кладёт katya3-env) или pip этого Python. Только сама библиотека, без зависимостей
 (--no-deps): numpy и onnxruntime уже в основном окружении, а второй onnxruntime в своей папке перекрыл бы основной.
 Своя папка добавляется в sys.path в КОНЕЦ — ничего из основного окружения она не заменяет. Не вышло — (False, причина
 словами): распознаватель скажет человеку, что делать, и пока слушает запасной моделью."""
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from settings import APP_DIR, STATE_DIR
 
-log = logging.getLogger("dewiar.pydeps")
+log = logging.getLogger("katya3.pydeps")
 # модуль → что ставить (версия — как в requirements.txt). Строка — одна библиотека без зависимостей; словарь —
 # {"pkgs": [...], "deps": True — с зависимостями (у них их много, а в основном окружении их нет), "what": что говорим человеку}.
 # Распознавание текста (ocr.py, «Поставить распознавание текста»): rapidocr тянет opencv, shapely, omegaconf… — с ними;
@@ -132,9 +132,9 @@ def ensure(module, on_status=None, run=subprocess.run):
 def fix_hint():
     """Как поставить библиотеки заново — словами для этой системы."""
     if os.name == "nt":
-        return "переустановите Dewiar поверх (установщик с dewiar.pro) — библиотеки поставятся заново"
+        return "переустановите YaPro Katya_3 Осмысление поверх (установщик с katya3.local) — библиотеки поставятся заново"
     if sys.platform == "darwin" and ".app/Contents/" in str(APP_DIR):
-        return "скачайте Dewiar для Mac с dewiar.pro заново и перетащите в «Программы» с заменой — библиотеки внутри приложения"
-    if str(APP_DIR).startswith("/opt/dewiar"):
-        return "в терминале: sudo /opt/dewiar/dewiar-env — поставит библиотеки заново"
+        return "скачайте YaPro Katya_3 Осмысление для Mac с katya3.local заново и перетащите в «Программы» с заменой — библиотеки внутри приложения"
+    if str(APP_DIR).startswith("/opt/katya3"):
+        return "в терминале: sudo /opt/katya3/katya3-env — поставит библиотеки заново"
     return "в терминале: pip install -r requirements.txt"

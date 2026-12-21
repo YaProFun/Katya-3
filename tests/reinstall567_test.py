@@ -8,7 +8,7 @@
 import os, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -20,7 +20,7 @@ def ok(c, m):
 
 
 keep = Path(tempfile.mkdtemp()) / "dev"
-os.environ["DEWIAR_DEV_KEEP"] = str(keep)
+os.environ["KATYA3_DEV_KEEP"] = str(keep)
 import cloud  # noqa: E402
 
 
@@ -46,9 +46,9 @@ s2 = S()                                       # переустановка с �
 ids2 = cloud.device_ids(s2)
 ok(ids2[0] == ids1[0] and s2.get("cloud", "dev") == ids1[0], "после переустановки — тот же номер установки: сайт вернёт прежний ключ с зарядом")
 src = (ROOT / "core/cloud.py").read_text(encoding="utf-8")
-ok('HKEY_CURRENT_USER, DEV_REG' in src and r'DEV_REG = r"Software\Dewiar"' in src, "Windows: HKCU\\Software\\Dewiar (удаление программы этот раздел не трогает)")
-nsi = (ROOT / "packaging/windows/dewiar.nsi").read_text(encoding="utf-8")
-ok('DeleteRegKey HKCU "Software\\Dewiar"' not in nsi, "удаление программы не стирает номер установки в реестре")
+ok('HKEY_CURRENT_USER, DEV_REG' in src and r'DEV_REG = r"Software\YaPro Katya_3 Осмысление"' in src, "Windows: HKCU\\Software\\YaPro Katya_3 Осмысление (удаление программы этот раздел не трогает)")
+nsi = (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8")
+ok('DeleteRegKey HKCU "Software\\YaPro Katya_3 Осмысление"' not in nsi, "удаление программы не стирает номер установки в реестре")
 t = cloud.gift_text({"gift": "none", "prev": "DW-1700"})
 ok("не пропал" in t and "DW-1700" in t and "Перенести прежний заряд" in t, f"уведомление — не «подарок уже был», а «заряд не пропал»: {t}")
 ok("уже был" in cloud.gift_text({"gift": "none"}), "без прежнего заряда — как раньше")
@@ -73,8 +73,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(400)
         r = pg.evaluate("() => [!$('#cc-prev').hidden, $('#cc-prev-t').textContent, !$('#cc-prev-go').hidden]")
         ok(r[0] and "не пропал" in r[1] and "DW-1700" in r[1] and r[2], f"[{theme}] «Мозг»: новый ключ с нулём — «прежний заряд не пропал» и кнопка: {r[1][:80]}")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.locator("#cloud-card").screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / f"reinstall567-{theme}.png"))
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.locator("#cloud-card").screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / f"reinstall567-{theme}.png"))
         pg.click("#cc-prev-go"); pg.wait_for_timeout(600)
         sent = pg.evaluate("_sent")
         ok(sent and "Перенести прежний заряд" in sent[0]["note"] and "DW-" not in sent[0]["note"] and not sent[0]["amount"] and not sent[0]["image"],

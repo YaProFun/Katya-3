@@ -1,6 +1,6 @@
-"""«Рентген» ответа (план «Качество», владелец 21.11): что увидела Лира, как решила и что сделала — по каждому ходу.
+"""«Рентген» ответа (план «Качество», владелец 21.11): что увидела Катя, как решила и что сделала — по каждому ходу.
 
-Владелец: «для меня сейчас в Лире всё работает вслепую, какая комбинация промптов уходит на обработку, почему так
+Владелец: «для меня сейчас в Кате всё работает вслепую, какая комбинация промптов уходит на обработку, почему так
 непредсказуемо». Рентген записывает ход целиком, ничего не меняя в поведении:
   услышала  — текст вопроса (и откуда: голос, набор, мессенджер, дело по расписанию);
   поняла    — кто ответил: быстрая команда без модели (какая) или модель;
@@ -22,7 +22,7 @@ import time
 from collections import deque
 from pathlib import Path
 
-log = logging.getLogger("dewiar.xray")
+log = logging.getLogger("katya3.xray")
 
 _tl = threading.local()
 _lock = threading.RLock()
@@ -86,7 +86,7 @@ class _Cap(logging.Handler):
 
     def emit(self, record):
         xr = getattr(_tl, "xr", None)
-        if xr is None or xr.get("_end") or record.name == "dewiar.xray":
+        if xr is None or xr.get("_end") or record.name == "katya3.xray":
             return
         try:
             msg = record.getMessage()
@@ -396,7 +396,7 @@ def export(xid, folder, meta=None):
             return {k: clean(x) for k, x in v.items() if not str(k).startswith("_")}
         return v
     rec = clean(rec)
-    body = {"dewiar_xray": 1, "meta": clean(meta or {}), "turn": rec}
+    body = {"katya3_xray": 1, "meta": clean(meta or {}), "turn": rec}
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y-%m-%d-%H%M%S", time.localtime(rec.get("ts") or time.time()))

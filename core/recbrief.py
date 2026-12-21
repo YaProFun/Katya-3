@@ -13,7 +13,7 @@ import logging
 import re
 from pathlib import Path
 
-log = logging.getLogger("dewiar.recbrief")
+log = logging.getLogger("katya3.recbrief")
 SPEC_PATH = Path(__file__).resolve().parent.parent / "data" / "recbrief.json"
 NOTE_FOLDER = "Записи"
 NOTE_TEXT = 60_000                 # полный текст в заметке — до 60 тыс. знаков (заметка синхронизируется целиком)
@@ -124,7 +124,7 @@ def note_md(b, audio="", text="", files=()):
     if b.get("tasks"):
         out += [f"## {L['tasks']}", ""] + [f"- [ ] {task_line(t)}" for t in b["tasks"]] + [""]
     if audio:
-        out += [f"{L['audio']}: «{Path(audio).name}» — в «Облаке Лиры»" + (f", текст — «{files[0]}»" if files else "") + ".", ""]
+        out += [f"{L['audio']}: «{Path(audio).name}» — в «Облаке Кати»" + (f", текст — «{files[0]}»" if files else "") + ".", ""]
     if text:
         body = str(text)
         more = len(body) > NOTE_TEXT

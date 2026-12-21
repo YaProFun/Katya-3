@@ -5,7 +5,7 @@ startCardCheck искал в карточке любую .start — так же 
 import os, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     pg.route("https://**", lambda r: r.abort())
     pg.goto((w / "index.html").as_uri()); pg.wait_for_timeout(900)
     # мозг подключён (облако), звук на нуле: ответ показан, под ним — «Звук на нуле — включить и прочитать ответ»
-    pg.evaluate("""(a) => { S.llm = Object.assign({}, S.llm, { base_url: 'https://dewiar.pro/dwrapp/cloud.php?p=', api_key: 'k', cloud: true, trial: false });
+    pg.evaluate("""(a) => { S.llm = Object.assign({}, S.llm, { base_url: 'https://katya3.local/dwrapp/cloud.php?p=', api_key: 'k', cloud: true, trial: false });
       busy = false; setState('idle'); showCard(''); showBot(a); volMuted = a; volCard(); saveS(); }""", ANSWER)
     pg.wait_for_timeout(300)
     ok(pg.inner_text("#bot") == ANSWER, f"после сохранения настроек ответ на месте, не «Готово, всё подключено»: {pg.inner_text('#bot')[:60]!r}")
@@ -33,8 +33,8 @@ with sync_playwright() as p:
     pg.evaluate("() => { showCard(''); scanResult('https://example.org/page', 'qr'); saveS(); }")
     pg.wait_for_timeout(300)
     ok("example.org" in pg.inner_text("#bot") and pg.evaluate("!!document.querySelector('#sc-open')"), "результат сканирования не затирается")
-    # карточка первого запуска — по-прежнему уходит, и Лира говорит, что готова
-    pg.evaluate("""() => { showBot('Привет! Я Лира. Чтобы мы могли поговорить, меня нужно один раз подключить.');
+    # карточка первого запуска — по-прежнему уходит, и Катя говорит, что готова
+    pg.evaluate("""() => { showBot('Привет! Я Катя. Чтобы мы могли поговорить, меня нужно один раз подключить.');
       showCard(`<div class="start" data-first="1"><button class="btn p w" onclick="openBrain('join')">Подключить бесплатно</button></div>`); saveS(); }""")
     pg.wait_for_timeout(300)
     ok(pg.inner_text("#card").strip() == "" and "Готово, всё подключено" in pg.inner_text("#bot"), "подключились с первого запуска — карточка ушла, «Готово»")

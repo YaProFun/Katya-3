@@ -6,7 +6,7 @@
 import json, os, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import when as W  # noqa: E402
 fails = []
@@ -65,7 +65,7 @@ ok(r and r["repeat"] == {"kind": "monthly", "day": 5, "time": "09:00"}, "«ка�
 node = shutil.which("node")
 if node:
     js = ("global.window=global;require(process.argv[1]);const C=JSON.parse(process.argv[2]);"
-          "console.log(JSON.stringify(C.map(([t,n])=>{const r=DewiarWhen.parse(t,new Date(n[0],n[1]-1,n[2],n[3],n[4]));"
+          "console.log(JSON.stringify(C.map(([t,n])=>{const r=Katya3When.parse(t,new Date(n[0],n[1]-1,n[2],n[3],n[4]));"
           "return r&&[r.at.getFullYear(),r.at.getMonth()+1,r.at.getDate(),r.at.getHours(),r.at.getMinutes(),r.text];})))")
     arg = json.dumps([[t, [n.year, n.month, n.day, n.hour, n.minute]] for t, n, _, _ in C], ensure_ascii=False)
     p = subprocess.run([node, "-e", js, str(ROOT / "android/assets/www/whenparse.js"), arg], capture_output=True, text=True, timeout=60)

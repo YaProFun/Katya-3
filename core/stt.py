@@ -1,5 +1,5 @@
 """Распознавание речи (фразы целиком, 16 кГц int16): GigaAM v3 локально (onnx-asr), любой OpenAI-совместимый
-/audio/transcriptions удалённо (свой сервер или Dewiar Облако), Vosk — запасной: его маленькая модель уже есть
+/audio/transcriptions удалённо (свой сервер или Legasy Brain 🧠), Vosk — запасной: его маленькая модель уже есть
 для слова запуска (listen.py), поэтому работает сразу. Выбор движка и зеркала моделей — engine_audio.py.
 У всех классов одно лицо: name, transcribe(pcm) -> текст; у GigaAM и удалённого — ещё ready."""
 
@@ -17,7 +17,7 @@ import numpy as np
 
 from settings import MODELS_DIR
 
-log = logging.getLogger("dewiar.stt")
+log = logging.getLogger("katya3.stt")
 
 
 def pcm_to_wav(pcm: bytes, rate=16000) -> bytes:
@@ -85,7 +85,7 @@ class GigaAMSTT:
         self.error = ""
         self.oom = False                # не загрузился из-за нехватки памяти — повторять в фоне бессмысленно
         self.loading = False
-        self.mirror = None              # {"url", "sha256"} — архив модели на своём сайте (dewiar.pro/dwrapp)
+        self.mirror = None              # {"url", "sha256"} — архив модели на своём сайте (katya3.local/dwrapp)
         self._lock = threading.Lock()
 
     @property
@@ -245,18 +245,18 @@ def stt_error_text(stt, e, spare=None):
     st = getattr(getattr(e, "response", None), "status_code", None)
     low = str(e).lower()
     if isinstance(stt, RemoteSTT) and cfg.get("cloud"):
-        what = "Облако Dewiar сейчас не распознало речь" + (f" (ошибка {st})" if st else "")
+        what = "Legasy Brain 🧠 сейчас не распознало речь" + (f" (ошибка {st})" if st else "")
         fix = "обычно это ненадолго"
     elif isinstance(stt, RemoteSTT):
         host = re.sub(r"^https?://", "", str(cfg.get("base_url") or "")).split("/")[0] or "сервер"
-        own = bool(re.match(r"^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$", host)) or "dewiar" in host
-        if st and st >= 500 and not own:               # №1325: у чужого сервиса (Groq…) нет «службы dewiar-speech»
+        own = bool(re.match(r"^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$", host)) or "katya3" in host
+        if st and st >= 500 and not own:               # №1325: у чужого сервиса (Groq…) нет «службы katya3-speech»
             what = f"Сервис распознавания {host} ответил ошибкой {st}"
             fix = "проверьте адрес API в студии → «Слух» (нужен адрес API сервиса, а не сайта) или попробуйте позже — у сервиса бывают сбои"
         elif st and st >= 500:
             what = f"Ваш сервер распознавания {host} ответил ошибкой {st} — на нём сбой"
-            fix = ("проверьте службу на сервере (журнал: sudo journalctl -u dewiar-speech -n 50); если сервер переустанавливали — "
-                   "поставьте службу заново (sudo ./install-server.sh из архива Dewiar Server)")
+            fix = ("проверьте службу на сервере (журнал: sudo journalctl -u katya3-speech -n 50); если сервер переустанавливали — "
+                   "поставьте службу заново (sudo ./install-server.sh из архива YaPro Katya_3 Осмысление Server)")
         elif st in (401, 403):
             what, fix = f"Сервер распознавания {host} не принял ключ (ошибка {st})", "проверьте ключ в студии → «Слух»"
         elif st:
@@ -279,7 +279,7 @@ class RemoteSTT:
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
-        self.name = "Dewiar Облако" if cfg.get("cloud") else f"Удалённый ({cfg.get('base_url', '')})"
+        self.name = "Legasy Brain 🧠" if cfg.get("cloud") else f"Удалённый ({cfg.get('base_url', '')})"
 
     @property
     def ready(self):

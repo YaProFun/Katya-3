@@ -1,12 +1,12 @@
-"""Идея №492, шаг 2 (владелец 02.12: «прикрепил Лире PDF на телефоне, написал „распечатай“ — она синхронизировалась с моим
-компьютером и отдала документ на печать… высший пилотаж»). Телефон: print_file — файл шифром в «Облако Лиры» (drvPut) и
+"""Идея №492, шаг 2 (владелец 02.12: «прикрепил Кате PDF на телефоне, написал „распечатай“ — она синхронизировалась с моим
+компьютером и отдала документ на печать… высший пилотаж»). Телефон: print_file — файл шифром в «Облако Кати» (drvPut) и
 задача компьютеру с print {id, name, copies}. Компьютер (_start_task → _print_job): скачать из облака, во «Входящие»,
 напечатать (printer.py), убрать из облака, итог телефону — записью задачи «Печать: …» (готово / не вышло) трое суток.
-Проверяем компьютерную часть с поддельными облаком и принтером и телефонную — по коду; плюс архивы в «Облаке Лиры»
+Проверяем компьютерную часть с поддельными облаком и принтером и телефонную — по коду; плюс архивы в «Облаке Кати»
 (владелец 02.12: «очень не хватает класть архивы — пусть даже просто для скачивания»)."""
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import sync_tasks as ST  # noqa: E402
 import printer as PR  # noqa: E402
@@ -104,7 +104,7 @@ ok("x.print ? { print: x.print }" in sy, "телефон: print уходит в 
 att = (ROOT / "android/www-src/app/18-messengers-start.js").read_text(encoding="utf-8")
 ok(att.count("file: f }") >= 3, "вложение хранит исходный файл (печатается оригинал)")
 
-ok(DR.kind_of("ФИНАЛЬНЫЙ.zip") == "archive" and ".7z" in DR.EXTS and ".rar" in DR.EXTS, "архивы — в «Облаке Лиры» (вид archive)")
+ok(DR.kind_of("ФИНАЛЬНЫЙ.zip") == "archive" and ".7z" in DR.EXTS and ".rar" in DR.EXTS, "архивы — в «Облаке Кати» (вид archive)")
 for f in ("ui/padcloud.js", "ui/studio/drive.js", "android/www-src/app/14-sheets.js"):
     t = (ROOT / f).read_text(encoding="utf-8")
     ok("zip|7z|rar|tar|gz|tgz" in t and 'archive: "ZIP"' in t, f"{f}: архивы принимаются и подписаны ZIP")

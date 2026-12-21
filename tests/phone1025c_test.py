@@ -2,12 +2,12 @@
 — №254 «как удалять однажды добавленные, но неработающие мозги? В списке только „Вернуть“» — рядом корзина: первое
   нажатие спрашивает («Убрать»), второе убирает из «Прежних мозгов»; «Вернуть» и подключённый мозг — как были;
 — №256: токены в журнале (JWT, ключи API, «токен: …») в отчёт уходят звёздочками;
-— №257 «всё время теряет связь и долго думает» (Wi‑Fi, «Unable to resolve host dewiar.pro» вперемешку с обрывами) —
+— №257 «всё время теряет связь и долго думает» (Wi‑Fi, «Unable to resolve host katya3.local» вперемешку с обрывами) —
   к ошибке связи совет: мобильный интернет или «Частный DNS» → dns.google; без сбоев DNS совета нет."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -27,7 +27,7 @@ shutil.copytree(ROOT / "ui/assets/arcade", www / "arcade", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 errs = []
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 400, "height": 820})
     pg.on("pageerror", lambda x: errs.append(str(x)))
@@ -58,13 +58,13 @@ with sync_playwright() as p:
     pg.evaluate("() => prefSet('net_inc', '[]')")
     ok(pg.evaluate("netHint()") == "", "сбоев нет — совета нет")
     pg.evaluate("""() => prefSet('net_inc', JSON.stringify([
-      { ts: Date.now() - 5000, host: 'dewiar.pro', err: 'Software caused connection abort', online: true, type: 'wifi' },
-      { ts: Date.now() - 2000, host: 'dewiar.pro', err: 'Unable to resolve host "dewiar.pro": No address associated with hostname', online: true, type: 'wifi' }]))""")
+      { ts: Date.now() - 5000, host: 'katya3.local', err: 'Software caused connection abort', online: true, type: 'wifi' },
+      { ts: Date.now() - 2000, host: 'katya3.local', err: 'Unable to resolve host "katya3.local": No address associated with hostname', online: true, type: 'wifi' }]))""")
     h = pg.evaluate("netHint()")
     ok("Wi‑Fi" in h and "Частный DNS" in h and "dns.google" in h, f"Wi‑Fi и сайт то находится, то нет — совет про DNS: {h[:90]!r}")
     pg.evaluate("""() => prefSet('net_inc', JSON.stringify([{ ts: Date.now() - 2000, host: '192.168.1.5:1234', err: 'Unable to resolve host', online: true, type: 'wifi' }]))""")
     ok(pg.evaluate("netHint()") == "", "домашний сервер не найден — это «вы не дома», не DNS")
-    pg.evaluate("""() => prefSet('net_inc', JSON.stringify([{ ts: Date.now() - 600000, host: 'dewiar.pro', err: 'Unable to resolve host', online: true, type: 'wifi' }]))""")
+    pg.evaluate("""() => prefSet('net_inc', JSON.stringify([{ ts: Date.now() - 600000, host: 'katya3.local', err: 'Unable to resolve host', online: true, type: 'wifi' }]))""")
     ok(pg.evaluate("netHint()") == "", "старый сбой (10 минут назад) — не считается")
     # №256: токен в журнале телефона — в отчёт уходит звёздочками
     jwt = "eyJhbGciOiJIUzI1NiJ9." + "eyJpc3MiOiJ4eXoxMjMifQ" + ".Zm9vYmFyYmF6cXV4MTIzNDU2"

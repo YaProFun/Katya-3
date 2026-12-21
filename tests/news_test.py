@@ -3,13 +3,13 @@
 — только выпуски новее того, что человек видел, и только пункты для этой платформы; новая установка — без листа;
 — студия: окно один раз, «Понятно» — больше не показывать; «О программе» → «Что нового» — снова (настоящее ядро);
 — помощница при встрече говорит о новом одной фразой (presence.plan news);
-— телефон: лист после обновления, «Попробовать: «…»» — Лира слышит фразу; «Ещё» → «Что нового»; сборка кладёт whatsnew.js."""
+— телефон: лист после обновления, «Попробовать: «…»» — Катя слышит фразу; «Ещё» → «Что нового»; сборка кладёт whatsnew.js."""
 import json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ N = json.loads((ROOT / "data/whatsnew.json").read_text(encoding="utf-8"))
 ok(N and all(r.get("pc") and r.get("phone") and r.get("items") for r in N) and all(i.get("title") and i.get("text") and i.get("where") for r in N for i in r["items"]),
    "whatsnew.json: у выпусков — версии компьютера и телефона, у пунктов — заголовок, текст и где")
 ok(N[0]["pc"] == VERSION, f"верхний выпуск — текущая версия компьютера ({N[0]['pc']} = {VERSION})")
-bi = (ROOT / "android/src/pro/dewiar/app/BuildInfo.java").read_text(encoding="utf-8")
+bi = (ROOT / "android/src/pro/katya3/app/BuildInfo.java").read_text(encoding="utf-8")
 ok(f'"{N[0]["phone"]}"' in bi, "и телефона")
 r = news.releases("0.38.21", VERSION)
 PC_RELS = [x["pc"] for x in N if any("pc" in i["where"] for i in x["items"])]       # выпуски, где есть новое для компьютера
@@ -41,7 +41,7 @@ ok(news.releases(VERSION, VERSION) == [], "всё увидено — пусто"
 f = news.say_fact(news.releases("0.38.20", VERSION, "pc", 3))
 p = presence.plan(3600, __import__("datetime").datetime.now().replace(hour=12) - __import__("datetime").timedelta(hours=1), [], [], None,
                   now=__import__("datetime").datetime.now().replace(hour=12), news=f)
-ok(p and f in p["facts"] and f.startswith(f"Dewiar обновился до {PC_RELS[0]}") and "Что нового" not in f.split("Скажи")[0], f"приветствие: скажет, что нового: {f[:80]}")
+ok(p and f in p["facts"] and f.startswith(f"YaPro Katya_3 Осмысление обновился до {PC_RELS[0]}") and "Что нового" not in f.split("Скажи")[0], f"приветствие: скажет, что нового: {f[:80]}")
 ok("whatsnew.json" in (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8") and 'src="whatsnew.js"' in (ROOT / "android/assets/www/index.html").read_text(),
    "телефон: сборка кладёт whatsnew.js")
 
@@ -49,9 +49,9 @@ ok("whatsnew.json" in (ROOT / "android/tools/www_assemble.sh").read_text(encodin
 tmp = Path(tempfile.mkdtemp())
 for case, ui in (("обновились", {"welcome": "done", "news_seen": "0.38.20"}), ("новая установка", {"welcome": ""})):
     PORT = free(); cfg = tmp / case / "cfg"; cfg.mkdir(parents=True)
-    (cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": ui, "welcome": {"on": False}}))
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / case / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-               DEWIAR_WORKSPACE_DIR=str(tmp / case / "ws"))
+    (cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": ui, "welcome": {"on": False}}))
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / case / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+               KATYA3_WORKSPACE_DIR=str(tmp / case / "ws"))
     core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -110,7 +110,7 @@ shutil.copytree(ROOT / "android/assets/www", www)
 for f_ in ("entities.js", "skins.css", "skins.js", "privacy.js"):
     shutil.copy(ROOT / "ui/assets" / f_, www / f_)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)], capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-(www / "whatsnew.js").write_text("window.DEWIAR_NEWS = " + json.dumps(N, ensure_ascii=False) + ";", encoding="utf-8")
+(www / "whatsnew.js").write_text("window.KATYA3_NEWS = " + json.dumps(N, ensure_ascii=False) + ";", encoding="utf-8")
 with sync_playwright() as pw:
     b = pw.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 393, "height": 820}); pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -124,14 +124,14 @@ with sync_playwright() as pw:
     r = pg.evaluate("""(v) => { D.info = () => JSON.stringify({ version: v }); prefSet("news_seen", "0.6.18"); S.llm.base_url = "http://x/v1"; window._asked = []; ask = (t) => _asked.push(t);
         const shown = newsCheck(); return { shown, items: [...document.querySelectorAll('#news-body .nwi b')].map(x => x.textContent), sub: document.querySelector('.nwsub').textContent,
           seen: prefGet("news_seen"), tries: document.querySelectorAll('.nwtry').length }; }""", v)
-    ok(r["shown"] and r["seen"] == v and f"Dewiar {v}" in r["sub"] and r["items"] == PH_WANT and "Отмечайте сделанное — получайте достижения" not in r["items"],
+    ok(r["shown"] and r["seen"] == v and f"YaPro Katya_3 Осмысление {v}" in r["sub"] and r["items"] == PH_WANT and "Отмечайте сделанное — получайте достижения" not in r["items"],
        f"телефон после обновления с 0.6.18: лист — только новее увиденного: {r}")
     if os.environ.get("NEWS_SHOT"):
         pg.screenshot(path=os.environ["NEWS_SHOT"])
     if not pg.evaluate("document.querySelectorAll('.nwtry').length"):      # в последних выпусках нет фразы «попробовать» — покажем выпуск, где она есть
         pg.evaluate("() => newsShow(newsList('', '0.6.19'))"); pg.wait_for_timeout(300)
     pg.click(".nwtry"); pg.wait_for_timeout(300)
-    ok(pg.evaluate("_asked.length") == 1 and not pg.evaluate("document.getElementById('sh-news').classList.contains('on')"), f"«Попробовать» — Лира слышит фразу: {pg.evaluate('_asked')}")
+    ok(pg.evaluate("_asked.length") == 1 and not pg.evaluate("document.getElementById('sh-news').classList.contains('on')"), f"«Попробовать» — Катя слышит фразу: {pg.evaluate('_asked')}")
     ok(pg.evaluate("newsCheck()") is False, "второй раз — не показывает")
     pg.evaluate("() => openSettings('about')"); pg.wait_for_timeout(400)
     pg.click("#news-open"); pg.wait_for_timeout(500)

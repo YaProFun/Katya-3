@@ -3,7 +3,7 @@
 dow); «я руковожу компанией — чем поможет?» — полный цикл по руководству (урок 30). На компьютере и телефоне — одинаково."""
 import json, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

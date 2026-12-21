@@ -52,7 +52,7 @@ MUSIC_APPS = {"yandex": {"name": "Яндекс Музыка", "words": ("yandex"
 def yandex_music_installed():
     """Стоит ли приложение Яндекс Музыки (оно открывает ссылки yandexmusic://)."""
     if base.DRY:
-        return bool(os.environ.get("DEWIAR_FAKE_YANDEX_APP"))
+        return bool(os.environ.get("KATYA3_FAKE_YANDEX_APP"))
     if base.WIN:
         try:
             import winreg
@@ -99,7 +99,7 @@ def t_play_radio(a, ctx):
         st = eng.radio_custom_save(q, url) if eng is not None and hasattr(eng, "radio_custom_save") else {"name": q or "Своя станция", "url": url}
         found, mine = [dict(st, tags="своя", own=True)], True
     else:
-        mine = ctx.get("music").match(q or "*") if ctx.get("music") else []     # сначала свой список станций (с сайта Dewiar)
+        mine = ctx.get("music").match(q or "*") if ctx.get("music") else []     # сначала свой список станций (с сайта YaPro Katya_3 Осмысление)
     if url.startswith(("http://", "https://")):
         st = found[0]
     elif mine:
@@ -178,7 +178,7 @@ def media_players():
     if base.WIN or base.MAC:
         return None
     if base.DRY:
-        return 1 if os.environ.get("DEWIAR_FAKE_PLAYING") or os.environ.get("DEWIAR_FAKE_PLAYER") else 0
+        return 1 if os.environ.get("KATYA3_FAKE_PLAYING") or os.environ.get("KATYA3_FAKE_PLAYER") else 0
     try:
         return len(_mpris_players(desktop_env())) if shutil.which("gdbus") else None
     except (OSError, subprocess.SubprocessError):
@@ -193,7 +193,7 @@ def media_playing():
     if base.MAC and not base.DRY:             # спросить «Музыку» можно только с разрешением на управление — не дёргаем его без просьбы
         return None
     if base.WIN or base.DRY:
-        return None if base.WIN else bool(os.environ.get("DEWIAR_FAKE_PLAYING"))
+        return None if base.WIN else bool(os.environ.get("KATYA3_FAKE_PLAYING"))
     env = desktop_env()
     try:
         if shutil.which("playerctl"):
@@ -366,7 +366,7 @@ def _catt(args, timeout=40, device=""):
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace",
                            creationflags=0x08000000 if base.WIN else 0)
     except FileNotFoundError as e:
-        raise ToolError("не установлен модуль трансляции (catt) — переустановите Dewiar") from e
+        raise ToolError("не установлен модуль трансляции (catt) — переустановите YaPro Katya_3 Осмысление") from e
     except subprocess.TimeoutExpired as e:
         raise ToolError("телевизор не ответил вовремя") from e
     return r.returncode, (r.stdout + r.stderr).strip()

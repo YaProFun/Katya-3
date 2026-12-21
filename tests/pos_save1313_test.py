@@ -5,10 +5,10 @@
 строкой в ui.log; перетаскивание запоминает тем же путём (а не тихим вызовом из страницы)."""
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ.setdefault("DEWIAR_NO_GTK", "1")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ.setdefault("KATYA3_NO_GTK", "1")
 sys.path.insert(0, str(ROOT / "core")); sys.path.insert(0, str(ROOT / "ui"))
 fails = []
 
@@ -26,7 +26,7 @@ except Exception as e:  # noqa: BLE001
 from settings import SETTINGS_PATH  # noqa: E402
 
 SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-SETTINGS_PATH.write_text(json.dumps({"ui": {"hud_x": 1597, "hud_y": 392, "zoom": 1.1}, "persona": "lira"}), encoding="utf-8")
+SETTINGS_PATH.write_text(json.dumps({"ui": {"hud_x": 1597, "hud_y": 392, "zoom": 1.1}, "persona": "katya"}), encoding="utf-8")
 CALLS = []
 
 
@@ -58,7 +58,7 @@ MODE["busy"] = True; logs.clear()
 api.save_pos = lambda m="card": [1700, 500]
 api._remember_pos("перед обновлением")
 d = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
-ok(d["ui"]["hud_x"] == 1700 and d["ui"]["hud_y"] == 500 and d["ui"]["zoom"] == 1.1 and d["persona"] == "lira",
+ok(d["ui"]["hud_x"] == 1700 and d["ui"]["hud_y"] == 500 and d["ui"]["zoom"] == 1.1 and d["persona"] == "katya",
    "ядро не ответило — место записано в файл настроек сами, остальное не тронуто")
 ok(logs and "в файл — ядро не ответило" in logs[-1], "и в ui.log — почему в файл: " + (logs[-1] if logs else ""))
 

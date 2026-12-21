@@ -1,4 +1,4 @@
-"""№1132 (27.11, Windows 11, Logitech C525): «не могу добиться использования Лирой микрофона веб-камеры, при этом Chrome
+"""№1132 (27.11, Windows 11, Logitech C525): «не могу добиться использования Катей микрофона веб-камеры, при этом Chrome
 слышит». В журнале каждые 10 минут: MME не открывает микрофон с 16 кГц («MME error 11» — неверный параметр), и
 «по умолчанию» — он же. Chrome слушает через WASAPI в родном формате устройства. Теперь так же: MME не открыл — тот же
 микрофон через WASAPI (потом DirectSound) на его частоте и каналах, к 16 кГц моно приводим сами. Проверка без Windows:
@@ -6,9 +6,9 @@
 import os, sys, types
 import numpy as np
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_AUDIO_BACKEND"] = "sounddevice"
+os.environ["KATYA3_AUDIO_BACKEND"] = "sounddevice"
 fails = []
 
 

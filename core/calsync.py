@@ -17,7 +17,7 @@ import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-log = logging.getLogger("dewiar.calsync")
+log = logging.getLogger("katya3.calsync")
 WD = {"MO": 0, "TU": 1, "WE": 2, "TH": 3, "FR": 4, "SA": 5, "SU": 6}
 COLORS = ["#4FC3FF", "#FF9E5E", "#B78CFF", "#5EE0B5", "#FF7AB6", "#F5E663"]
 
@@ -277,7 +277,7 @@ class Calendars:
         """Скачать календарь -> текст ICS. 401/403/404 и «не VCALENDAR» обычно значат, что скопирована не та ссылка
         (публичная или ссылка на страницу) — об этом и говорим."""
         import httpx
-        r = httpx.get(url, follow_redirects=True, timeout=25, headers={"User-Agent": "Dewiar calendar"})
+        r = httpx.get(url, follow_redirects=True, timeout=25, headers={"User-Agent": "YaPro Katya_3 Осмысление calendar"})
         if r.status_code in (401, 403, 404):
             raise CalError("календарь не открылся по ссылке — нужна именно секретная ссылка iCal (ответ сервера "
                            f"{r.status_code})")

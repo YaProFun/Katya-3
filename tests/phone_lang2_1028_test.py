@@ -1,11 +1,11 @@
-"""Телефон: второй язык — английский (28.10, №365: «Патрик не понимает английскую речь»). «Слух и голос» → «Понимать
+"""Телефон: второй язык — английский (28.10, №365: «Катерина не понимает английскую речь»). «Слух и голос» → «Понимать
 английскую речь» → распознавателю телефона (D.sttLang2 → Speech.java: язык фразы узнаёт сам, Android 14+); вопрос
 по-английски — подсказка модели ответить по-английски; английская фраза ответа — голосом телефона на английском
 (D.speakLang, en-US), голосу сервера — без русской «нормализации» чисел."""
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -52,11 +52,11 @@ with sync_playwright() as p:
     b.close()
 ok(not errs, "без ошибок JavaScript" + (f": {errs[:3]}" if errs else ""))
 # нативная часть
-sp = (ROOT / "android/src/pro/dewiar/app/Speech.java").read_text(encoding="utf-8")
+sp = (ROOT / "android/src/pro/katya3/app/Speech.java").read_text(encoding="utf-8")
 ok("ENABLE_LANGUAGE_DETECTION" in sp and "LANGUAGE_SWITCH_ALLOWED_LANGUAGES" in sp and re.search(r'"en"\.equals\(lang2\)|lang2 != null && !lang2\.isEmpty\(\)', sp),
    "Speech.java: второй язык — определение языка и переключение (Android 14+)")
-tts = (ROOT / "android/src/pro/dewiar/app/Tts.java").read_text(encoding="utf-8")
-br = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+tts = (ROOT / "android/src/pro/katya3/app/Tts.java").read_text(encoding="utf-8")
+br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok("isLanguageAvailable" in tts and "speakLang" in br and "sttLang2" in br, "Tts.java — фраза на другом языке, мост — speakLang и sttLang2")
 wb = (ROOT / "android/web/webbridge.js").read_text(encoding="utf-8")
 ok("speakLang(" in wb and "sttLang2()" in wb, "веб-версия: английская фраза — английским голосом браузера")

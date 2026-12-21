@@ -7,10 +7,10 @@
 import json, os, re, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_TASK_BREATHER_SEC="0.2", DEWIAR_TASK_STUCK_STEPS="12")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_TASK_BREATHER_SEC="0.2", KATYA3_TASK_STUCK_STEPS="12")
 sys.path.insert(0, str(ROOT / "core"))
 from workspace import Workspace  # noqa: E402
 import tasks as TK  # noqa: E402
@@ -31,7 +31,7 @@ def wait_for(cond, sec=30):
     return False
 
 # модель «как у Admin»: перебирает варианты одной команды, каждый раз чуть другие аргументы
-DIRS = [f'Get-ChildItem "C:\\Users\\Admin\\Documents\\Dewiar\\Задачи\\вариант {i}"' for i in range(200)]
+DIRS = [f'Get-ChildItem "C:\\Users\\Admin\\Documents\\YaPro Katya_3 Осмысление\\Задачи\\вариант {i}"' for i in range(200)]
 SCRIPTS = {
     "Отказы": [("run_command", {"command": c}) for c in DIRS],
     "Молчание": [("run_command", {"command": c}) for c in DIRS],
@@ -76,7 +76,7 @@ class Host:
         self.workspace = Workspace(None); self.s = FakeS(); self.toolbox = T.Toolbox(self.s, None); self.toolbox.hooks["workspace"] = self.workspace
         self.toolbox.run = lambda name, args: "Готово: выполнено."          # настоящие команды в проверке не запускаем
         self.said, self.asked, self.stopping, self.answer = [], [], threading.Event(), False
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 80

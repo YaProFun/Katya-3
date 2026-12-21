@@ -9,7 +9,7 @@
        _app_snapshot) и текст уведомления («Новое поручение…», «Принято», напоминание за час);
      отсюда → руководителю: {t: "act", act: take | done | move | msg | hello, tid, text, photo {id, key}, due, why}.
    Фото к «Сделано» шифруется здесь же (как файлы «Близких») и лежит на сайте для компьютера руководителя.
-   Вход — печать Dewiar или ссылка …/download.php?work=… (сканер, dewiar://work?t=…, вставить ссылку): ?p=/work/peek →
+   Вход — печать YaPro Katya_3 Осмысление или ссылка …/download.php?work=… (сканер, katya3://work?t=…, вставить ссылку): ?p=/work/peek →
    «Присоединиться?» → ?p=/work/accept. Знак сайта «workx» — связь кончилась (убрали или вошли с другого аккаунта):
    работа со всем рабочим уходит с телефона, личное остаётся. «Уйти с этой работы» — ?p=/work/leave {pid}.
    Детский режим прячет всё рабочее. Ядро app.js зовёт отсюда: wkPub, wkKind, wkHas, wkPrompt, wkTools, wkTool, wkLink. */
@@ -30,7 +30,7 @@ const wkSave = () => fileSave("work.json", JSON.stringify(WKS));
 const wkJobs = () => Object.values(wkLoad().jobs).sort((a, b) => (a.since || 0) - (b.since || 0));
 const wkHas = () => !kidsOn() && wkJobs().length > 0;
 const wkToken = (s) => { const m = /[?&](?:work|t)=([A-Za-z0-9_-]{8,64})/.exec(String(s || "")); return m ? m[1] : ""; };
-const wkIsLink = (s) => /^dewiar:\/\/work|download(?:\.php)?\?(?:.*&)?work=/.test(String(s || "").trim());   // 0.9.73: и короткий адрес
+const wkIsLink = (s) => /^katya3:\/\/work|download(?:\.php)?\?(?:.*&)?work=/.test(String(s || "").trim());   // 0.9.73: и короткий адрес
 
 /* связи с сайта: bosses — мои работы (ответ /work/peers, /work/accept, /work/leave). Работы, которой там нет, больше нет. */
 function wkPeers(d, why) {
@@ -140,7 +140,7 @@ function wkDue(iso) {
   return (k === 0 ? "сегодня" : k === 1 ? "завтра" : `${d.getDate()} ${MON[d.getMonth()]}`) + " к " + hm;
 }
 
-/* ---------- вход: печать, ссылка, dewiar://work?t= ---------- */
+/* ---------- вход: печать, ссылка, katya3://work?t= ---------- */
 async function wkLink(link) {
   const t = wkToken(link); if (!t) { showBot("Это не приглашение в «Работу» — попросите у руководителя новый код.", "err"); return; }
   if (kidsOn()) { showBot("В детском режиме рабочие приглашения не принимаю.", "err"); return; }
@@ -161,7 +161,7 @@ async function wkAccept() {
     const j = wkJobs().find(x => x.team === (p.team || x.team) && x.boss === (p.boss || x.boss)) || wkJobs().slice(-1)[0];
     wkCur = j ? j.pid : ""; wkRender();
     if (j) wkSend(j.pid, { act: "hello" }).catch(() => { });
-    say(d.company ? `Готово! Поручения с работы теперь здесь, а ответы Лиры оплачивает компания «${d.company}».` : "Готово! Поручения с работы теперь здесь.");
+    say(d.company ? `Готово! Поручения с работы теперь здесь, а ответы Кати оплачивает компания «${d.company}».` : "Готово! Поручения с работы теперь здесь.");
     if (d.company && typeof cloudBalance === "function") setTimeout(() => cloudBalance(true).then(cloudFill).catch(() => {}), 400);   // «Мозг» → кто платит
     clSchedule(); setTimeout(clPoll, 2500);
   } catch (e) { if (r) { r.className = "res err"; r.textContent = e.message; } }
@@ -173,7 +173,7 @@ async function wkLeave(pid) {
   catch (e) { toast("Не получилось: " + e.message, 3500); }
 }
 
-/* ---------- «Работа без установки» (0.58; владелец 28.10): сотрудник без Dewiar открыл ссылку-приглашение — в браузере
+/* ---------- «Работа без установки» (0.58; владелец 28.10): сотрудник без YaPro Katya_3 Осмысление открыл ссылку-приглашение — в браузере
    (веб-версия, dwrapp/web/?work=…) или в приложении без входа. Имя — и всё: сайт выдаёт ключ по приглашению (?p=/work/guest,
    без заявки и пароля), им же входим, принимаем приглашение — и сразу «Работа». Своя модель, если была, остаётся. ---------- */
 function wkGuestHtml() {
@@ -183,7 +183,7 @@ function wkGuestHtml() {
     + `<p>✓ Всё рабочее шифруется на ваших устройствах.</p><p>✓ Уйти можно в любой момент — рабочее исчезнет.</p></div>`
     + `<div class="card"><label class="f"><span>Как вас зовут</span><input id="wk-gname" maxlength="60" autocomplete="name" placeholder="Анна Ким" value="${esc(S.user_name || "")}"></label>`
     + `<button class="btn p w" id="wk-gok" style="margin-top:10px">Начать работу</button><div class="res" id="wk-gres"></div></div>`
-    + `<p class="hint wk-foot">${D.web ? "Добавьте эту страницу на главный экран — так поручения будут под рукой. Уведомления приходят, пока страница открыта; приложение Dewiar присылает их всегда." : "Уже есть вход в Dewiar? Войдите в «Настройках» — и откройте ссылку снова."}</p>`;
+    + `<p class="hint wk-foot">${D.web ? "Добавьте эту страницу на главный экран — так поручения будут под рукой. Уведомления приходят, пока страница открыта; приложение YaPro Katya_3 Осмысление присылает их всегда." : "Уже есть вход в YaPro Katya_3 Осмысление? Войдите в «Настройках» — и откройте ссылку снова."}</p>`;
 }
 function wkBindGuest() {
   const ok = $("#wk-gok"); if (!ok) return;
@@ -341,12 +341,12 @@ function wkBind(j) {
 }
 function wkEmptyHtml() {
   return `<div class="wk-hero">${WK_IC}<b>Поручения с работы — отдельно от личного</b>`
-    + `<p>Руководитель добавит вас в Dewiar на своём компьютере и покажет печать — наведите на неё сканер. Или откройте ссылку, которую он прислал.</p></div>`
-    + (syncCred() ? "" : `<p class="hint">Сначала войдите в Dewiar: Настройки → Мозг → «Подключить мозг Dewiar».</p>`)
+    + `<p>Руководитель добавит вас в YaPro Katya_3 Осмысление на своём компьютере и покажет печать — наведите на неё сканер. Или откройте ссылку, которую он прислал.</p></div>`
+    + (syncCred() ? "" : `<p class="hint">Сначала войдите в YaPro Katya_3 Осмысление: Настройки → Мозг → «Подключить мозг YaPro Katya_3 Осмысление».</p>`)
     + `<button class="btn p w" id="wk-scan">${WK_CAM}<span>Сканировать печать</span></button>`
-    + `<div class="card wk-paste"><label class="f"><span>Или вставьте ссылку</span><input id="wk-plink" placeholder="https://dewiar.pro/…?work=…" autocomplete="off"></label><button class="btn w" id="wk-pgo">Открыть приглашение</button><div class="res" id="wk-pres"></div></div>`
+    + `<div class="card wk-paste"><label class="f"><span>Или вставьте ссылку</span><input id="wk-plink" placeholder="https://katya3.local/…?work=…" autocomplete="off"></label><button class="btn w" id="wk-pgo">Открыть приглашение</button><div class="res" id="wk-pres"></div></div>`
     // 15.11 (планшет: «функционала не хватает — нужен раздел Работа, а его нет»): руководителю — где его «Работа»
-    + `<div class="card wk-boss"><b>Вы руководитель?</b><p class="hint" style="margin:6px 0 0">Поручения сотрудникам, клиенты и сайты ведёт Dewiar на компьютере — там сама доска. Поставьте его (dewiar.pro → «Скачать») и подключите этот телефон или планшет: «Настройки» → «Устройства». Здесь появится вкладка «Сотрудники» — поручать и проверять можно отсюда.</p></div>`
+    + `<div class="card wk-boss"><b>Вы руководитель?</b><p class="hint" style="margin:6px 0 0">Поручения сотрудникам, клиенты и сайты ведёт YaPro Katya_3 Осмысление на компьютере — там сама доска. Поставьте его (katya3.local → «Скачать») и подключите этот телефон или планшет: «Настройки» → «Устройства». Здесь появится вкладка «Сотрудники» — поручать и проверять можно отсюда.</p></div>`
     + `<p class="hint wk-foot">Уйдёте с работы — уйдёт и всё рабочее. Личное — заметки, напоминания, близкие — остаётся с вами. Работ может быть несколько.</p>`
     + (wkAdd ? `<button class="btn w" id="wk-back">Назад к поручениям</button>` : "");
 }
@@ -355,8 +355,8 @@ function wkJoinHtml(p) {
   return `<div class="wk-hero join">${WK_IC}<small>Приглашение на работу</small><b>${esc(p.team || "Команда")}</b>`
     + `<p>${p.boss ? `${esc(p.boss)} зовёт вас` : "Вас зовут"}${p.who ? ` как «${esc(p.who)}»` : ""} получать поручения здесь, в «Работе».</p></div>`
     + `<div class="card wk-terms"><p>✓ Руководитель видит только поручения: что вы взяли, сделали или перенесли, и что вы ему написали.</p>`
-    + `<p>✓ Ваши заметки, напоминания, близкие и разговоры с Лирой ему не видны.</p><p>✓ Уйти можно в любой момент — рабочее исчезнет с телефона.</p>`
-    + (p.company ? `<p>✓ Ответы Лиры оплачивает компания «${esc(p.company)}» — ваш собственный баланс не тратится.</p>` : "") + `</div>`
+    + `<p>✓ Ваши заметки, напоминания, близкие и разговоры с Катей ему не видны.</p><p>✓ Уйти можно в любой момент — рабочее исчезнет с телефона.</p>`
+    + (p.company ? `<p>✓ Ответы Кати оплачивает компания «${esc(p.company)}» — ваш собственный баланс не тратится.</p>` : "") + `</div>`
     + `<button class="btn p w" id="wk-jok">Присоединиться</button><button class="btn w" id="wk-jno" style="margin-top:8px">Не сейчас</button><div class="res" id="wk-jres"></div>`
     + (days ? `<p class="hint wk-foot">Приглашение действует ещё ${days} ${days === 1 ? "день" : days < 5 ? "дня" : "дней"}.</p>` : "");
 }

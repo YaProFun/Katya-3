@@ -2,9 +2,9 @@
 <html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../../../ui/assets/fonts.css">
 <style>
-/* Урок 31 · Лира в ресторане. Светлый неоморфизм серии. Первый набор для бизнеса (владелец 30.11: «видео — урок Лиры: Лира в ресторане»; «просто и понятно»): QR на столе — меню на телефоне гостя, заказ, «Позвать официанта», «Счёт», совет Лиры только по меню; официант — в Telegram с «Беру», гость видит «Анна идёт к вам»; стоп-лист голосом; оценка — плохая сразу владельцу; «Сегодня» — зал по столам; английское меню одной кнопкой. Настройка — пять шагов в «Компании» → «Наборы для бизнеса». */
+/* Урок 31 · Катя в ресторане. Светлый неоморфизм серии. Первый набор для бизнеса (владелец 30.11: «видео — урок Кати: Катя в ресторане»; «просто и понятно»): QR на столе — меню на телефоне гостя, заказ, «Позвать официанта», «Счёт», совет Кати только по меню; официант — в Telegram с «Беру», гость видит «Анна идёт к вам»; стоп-лист голосом; оценка — плохая сразу владельцу; «Сегодня» — зал по столам; английское меню одной кнопкой. Настройка — пять шагов в «Компании» → «Наборы для бизнеса». */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --tg: #2AABEE;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -170,9 +170,9 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 31 · Лира в ресторане</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 31 · Катя в ресторане</span></div></div>
   <div class="layer" id="L-title"><div id="plane"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/></svg></div>
-    <div id="t-title"><h1>Лира в ресторане</h1><p>QR на столе: меню, заказ, официант и счёт — и Лира у каждого гостя</p></div></div>
+    <div id="t-title"><h1>Катя в ресторане</h1><p>QR на столе: меню, заказ, официант и счёт — и Катя у каждого гостя</p></div></div>
 <div class="mess" id="mess"><span style="left:0px;top:0px">Официант, можно меню?</span><span style="left:420px;top:50px">Что у вас без мяса?</span><span style="left:800px;top:10px">Счёт, пожалуйста!</span><span style="left:120px;top:170px">Стол 7 ждёт 10 минут</span><span style="left:560px;top:200px">Пароль от Wi-Fi?</span><span style="left:30px;top:320px">Есть детское меню?</span><span style="left:480px;top:330px">Борщ закончился!</span><span style="left:860px;top:300px">Отзыв: 2 из 5</span><b>Пятница, полный зал</b></div>
   <div class="layer" id="L-left">
     <div class="st" id="stu"><nav><div class="g">Главное</div><span data-n=""><i>🏠</i>Главная</span><div class="g">Для себя</div><span data-n=""><i>💬</i>Чат</span><span data-n=""><i>📅</i>Календарь</span><div class="g">Работа</div><span data-n="team"><i>🏢</i>Компания</span><span data-n="clients"><i>👥</i>Клиенты</span><span data-n="sites"><i>🌐</i>Сайты</span><div class="g">Настройка</div><span data-n="brain"><i>🧠</i>Мозг</span></nav>
@@ -195,12 +195,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
     <div class="toast" id="qn"><i>🖨</i><div><small>12 СТОЛОВ · A4</small><b>Лист QR готов к печати</b></div></div>
     <div class="toast" id="so"><i>🚫</i><div><small>СТОП-ЛИСТ</small><b>Борщ — «Сегодня нет»</b></div></div>
     <div class="toast" id="fx"><i>⚠️</i><div><small>СТОЛ 5 · ★★★☆☆ · ВАМ И ОФИЦИАНТАМ</small><b>«Долго несли горячее»</b></div></div>
-    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Лира в ресторане</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Кафе и ресторан»</small></div>
+    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Катя в ресторане</h3><small>Студия → «Компания» → «Наборы для бизнеса» → «Кафе и ресторан»</small></div>
       <div class="ring lg" id="hR"><b id="hN">0<small>из 5</small></b></div></div>
       <div class="chk" id="chk"><span><i>✓</i>Заведение</span><span><i>✓</i>Меню</span><span><i>✓</i>Столы и QR</span><span><i>✓</i>Официанты</span><span><i>✓</i>Гости</span></div>
-      <div class="row"><i>📱</i>Гость: меню, заказ, официант, счёт, Лира<em>по QR, без приложения</em></div>
+      <div class="row"><i>📱</i>Гость: меню, заказ, официант, счёт, Катя<em>по QR, без приложения</em></div>
       <div class="row"><i>✋</i>Официант: вызов в Telegram, «Беру»<em>гость видит, кто идёт</em></div>
-      <div class="row"><i>☁️</i>Работает на сервере Dewiar<em class="ok">компьютер можно выключить</em></div></div>
+      <div class="row"><i>☁️</i>Работает на сервере YaPro Katya_3 Осмысление<em class="ok">компьютер можно выключить</em></div></div>
   </div>
   <div class="layer" id="Gp"><div class="phone gp"><div class="scr" id="gs">
     <div class="gh"><span class="tb">Стол 5</span><span class="ln2" id="lng">RU · EN</span></div>
@@ -208,10 +208,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
     <div id="gmw"><div id="gm"><h6 data-en="Soups">Супы</h6><div class="gi" data-k="0"><b data-en="Beef borscht">Борщ с говядиной</b><span class="pr">420 ₽</span><div class="rw">350 г <span class="tg hit" data-en="popular">хит</span><span class="pl">+</span></div></div><div class="gi" data-k="1"><b data-en="Tom yum">Том ям</b><span class="pr">590 ₽</span><div class="rw">300 г <span class="tg spicy" data-en="spicy">острое</span><span class="pl">+</span></div></div><div class="gi" data-k="2"><b data-en="Pumpkin cream soup">Крем-суп из тыквы</b><span class="pr">360 ₽</span><div class="rw">300 г <span class="tg veg" data-en="vegetarian">без мяса</span><span class="pl">+</span></div></div><h6 data-en="Mains">Горячее</h6><div class="gi" data-k="3"><b data-en="Salmon steak">Стейк из лосося</b><span class="pr">890 ₽</span><div class="rw">280 г <span class="pl">+</span></div></div><div class="gi" data-k="4"><b data-en="Pasta carbonara">Паста карбонара</b><span class="pr">560 ₽</span><div class="rw">300 г <span class="pl">+</span></div></div><div class="gi" data-k="5"><b data-en="Duck leg confit">Утиная ножка конфи</b><span class="pr">780 ₽</span><div class="rw">320 г <span class="tg new" data-en="new">новинка</span><span class="pl">+</span></div></div><h6 data-en="Desserts">Десерты</h6><div class="gi" data-k="6"><b data-en="Honey cake">Медовик</b><span class="pr">310 ₽</span><div class="rw">150 г <span class="tg hit" data-en="popular">хит</span><span class="pl">+</span></div></div><div class="gi" data-k="7"><b data-en="Chocolate fondant">Шоколадный фондан</b><span class="pr">380 ₽</span><div class="rw">160 г <span class="pl">+</span></div></div></div></div>
     <div class="dock2"><div class="stt" id="gst"><i></i><span id="gstT">Заказ у официанта — он подтвердит</span></div>
       <div class="cbar" id="cb"><span id="cbN">Заказ · 3 позиции</span><i>≈ 1 230 ₽</i></div>
-      <div class="acts"><span><i>🛎</i><em data-en="Waiter" style="font-style:normal">Официант</em></span><span><i>🧾</i><em data-en="Bill" style="font-style:normal">Счёт</em></span><span class="lr"><i>✦</i>Лира</span><span><i>☆</i><em data-en="Rate" style="font-style:normal">Оценить</em></span></div></div>
+      <div class="acts"><span><i>🛎</i><em data-en="Waiter" style="font-style:normal">Официант</em></span><span><i>🧾</i><em data-en="Bill" style="font-style:normal">Счёт</em></span><span class="lr"><i>✦</i>Катя</span><span><i>☆</i><em data-en="Rate" style="font-style:normal">Оценить</em></span></div></div>
     <div class="sheet2" id="shO"><h5>Ваш заказ</h5><div class="dsh" style="padding:6px 2px"><span>Борщ с говядиной ×2</span><em></em><b>840 ₽</b><span></span></div>
       <div class="dsh" style="padding:6px 2px"><span>Медовик</span><em></em><b>310 ₽</b><span></span></div><div class="note">без лука, пожалуйста</div><span class="ok2" id="oGo">Отправить официанту</span></div>
-    <div class="sheet2" id="shL"><h5>Спросить Лиру</h5><div class="bb me" id="lq">Что взять к вину? Только не острое</div>
+    <div class="sheet2" id="shL"><h5>Спросить Катю</h5><div class="bb me" id="lq">Что взять к вину? Только не острое</div>
       <div class="bb" id="la">Стейк из лосося — 890 ₽, с пюре из цветной капусты. К белому вину — то, что нужно.</div></div>
     <div class="sheet2" id="shR"><h5>Как всё прошло?</h5><div class="stars" id="rS">★★★☆☆</div><div class="note">Долго несли горячее</div><span class="ok2">Отправить</span></div>
   </div></div></div>
@@ -226,10 +226,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   </div></div></div>
   <svg id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#24324a" stroke-width="1.6" stroke-linejoin="round"/></svg>
 
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Скоро — новые уроки</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -245,18 +245,18 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const P = (who, x, y, sz, o) => ({ [who]: [x, y, sz, o] });
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  setup: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  qr: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  guest: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  waiter: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  stop: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  rate: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  today: { lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] },
-  foreign: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  how: { lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] },
-  end: { lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  setup: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  qr: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  guest: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  waiter: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  stop: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  rate: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  today: { katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] },
+  foreign: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  how: { katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] },
+  end: { katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -265,8 +265,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave", lipsync: true });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -325,7 +325,7 @@ window.render = function (T, f) {
   scene($("#sheet"), T, S("qr") + 0.2, E("qr"), 24);
   [...$("#sheet").children].forEach((c, i) => vis(c, out((T - S("qr") - 0.8 - i * 0.22) / 0.4), 10));
   scene($("#qn"), T, S("qr") + LN.s4a.dur * 0.5, E("qr"), 20);
-  // телефон гостя: меню → корзина → заказ → Лира → статус → стоп-лист → оценка → английский
+  // телефон гостя: меню → корзина → заказ → Катя → статус → стоп-лист → оценка → английский
   const gpA = T < S("today") ? [S("guest") + 0.2, S("today")] : [S("foreign") + 0.1, E("foreign")];   // в «Сегодня» — студия без телефона
   layer("Gp", T, gpA[0], gpA[1]);
   const g0 = S("guest"), gd = LN.s5a.dur, tAdd = g0 + gd * 0.3, tCart = g0 + gd * 0.6, tSend = g0 + gd * 0.86;
@@ -369,7 +369,7 @@ window.render = function (T, f) {
   cursor(walk([[m0, [1500, 760]], [tGo, ctr($("#mGo"))]]), Math.min(out((T - m0 - md * 0.6) / 0.4), 1 - out((T - tGo - 0.9) / 0.4)));
 
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -381,7 +381,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

@@ -13,7 +13,7 @@ import threading
 from datetime import date, timedelta
 from pathlib import Path
 
-log = logging.getLogger("dewiar.rates")
+log = logging.getLogger("katya3.rates")
 
 NET_MAX = 8
 TIMEOUT = 4
@@ -21,7 +21,7 @@ TIMEOUT = 4
 
 def _get(url):
     import httpx
-    r = httpx.get(url, timeout=TIMEOUT, headers={"User-Agent": "Dewiar"}, follow_redirects=True)
+    r = httpx.get(url, timeout=TIMEOUT, headers={"User-Agent": "YaPro Katya_3 Осмысление"}, follow_redirects=True)
     if r.status_code != 200:
         raise ValueError(f"HTTP {r.status_code}")
     return r.json()

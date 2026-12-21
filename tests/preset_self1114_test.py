@@ -4,7 +4,7 @@
 import json, os, re, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 from settings import Settings  # noqa: E402
 new = Settings(tmp / "new.json")
 ok(new.get("ui", "preset") == "self", f"новая установка — набор «Для себя»: {new.get('ui', 'preset')}")

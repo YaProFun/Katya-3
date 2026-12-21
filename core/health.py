@@ -1,7 +1,7 @@
 """«Здоровье» и жалобы: как программа живёт у людей и что им мешает (сервер — cloud.php, вкладка «Здоровье»).
 
 Пульс (/pulse): через ~2,5 минуты после запуска и раз в 6 часов — случайный номер установки (report.dev), версия,
-система, железо, где думает (local | server | cloud | dewiar | none — без адресов и ключей), запуски (за сколько
+система, железо, где думает (local | server | cloud | katya3 | none — без адресов и ключей), запуски (за сколько
 секунд слух готов, когда загрузилось всё, пик нагрузки процессора на старте, первый ли запуск), счётчики ответов и
 неудачных запросов к модели, сбои по подписям (ERROR в журнале и ошибки модели). Ни разговоров, ни файлов, ни ключей.
 Выключается настройкой report.pulse. Что не ушло (нет связи) — копится в STATE_DIR/health.json.
@@ -32,7 +32,7 @@ BUG_RX = re.compile(r"^(?:(?:сообщи|передай|напиши|отпра
 # Жалоба оборвалась на паузе (отчёт №90, 19.10: «передай разработчику приложения что» — распознавание закончило фразу
 # на вдохе, и «приложения что» ушло разработчику; человек: «меня до конца дослушай»). Хвост — служебное слово или
 # суть короче двух слов — не отправляем, а переспрашиваем и следующую фразу дописываем к началу.
-BUG_LEAD = re.compile(r"^(?:разработчик\w*\s*[,:—-]?\s*)?(?:(?:этого\s+|этой\s+)?(?:приложени\w*|программ\w*|dewiar\w*|девиар\w*|деви\s+ар\w*|лиры|ассистент\w*)\s*[,:]?\s*)?(?:что\s+|о\s+том,?\s+что\s+)?", re.I)
+BUG_LEAD = re.compile(r"^(?:разработчик\w*\s*[,:—-]?\s*)?(?:(?:этого\s+|этой\s+)?(?:приложени\w*|программ\w*|katya3\w*|девиар\w*|деви\s+ар\w*|Кати|ассистент\w*)\s*[,:]?\s*)?(?:что\s+|о\s+том,?\s+что\s+)?", re.I)
 BUG_TAIL = {"что", "чтобы", "и", "а", "но", "или", "в", "во", "на", "про", "о", "об", "у", "с", "со", "к", "ко", "по", "за",
             "для", "из", "от", "до", "когда", "если", "потому", "как", "где", "это", "вот", "ну", "типа", "не", "очень",
             "приложения", "программы", "мне", "меня", "там", "тут", "так"}
@@ -89,9 +89,9 @@ def _proc_start():
 
 
 def _boot_launch():
-    """Запуск вместе с системой: флаг от интерфейса (--autostart → DEWIAR_AUTOSTART, Windows и Mac запускают ядро сами) или
+    """Запуск вместе с системой: флаг от интерфейса (--autostart → KATYA3_AUTOSTART, Windows и Mac запускают ядро сами) или
     ядро стартовало в первые 3 минуты после включения (Linux — служба systemd при входе)."""
-    if os.environ.get("DEWIAR_AUTOSTART") == "1":
+    if os.environ.get("KATYA3_AUTOSTART") == "1":
         return True
     try:
         if os.name == "nt":
@@ -124,13 +124,13 @@ def _cpu_total():
 
 
 def brain_kind(prof):
-    """Где думает ассистент — словом, без адреса: dewiar | local | server | cloud | none."""
+    """Где думает ассистент — словом, без адреса: katya3 | local | server | cloud | none."""
     if not prof:
         return "none"
     url = str(prof.get("base_url") or "").lower()
     host = re.sub(r"^\w+://", "", url).split("/")[0].split(":")[0]
-    if "dewiar" in host or prof.get("cloud"):
-        return "dewiar"
+    if "katya3" in host or prof.get("cloud"):
+        return "katya3"
     if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0") or not host:
         return "local"
     if re.match(r"^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)", host) or host.endswith(".local") or "." not in host:
@@ -201,7 +201,7 @@ def _bug_pub(lst):
     return [{"id": b["id"], "preview": b["preview"]} for b in lst]
 
 
-# «Рентген дороги» (1.0.70): дорога до dewiar.pro из России, Беларуси и других стран разная (ТСПУ, №977). Страна — только
+# «Рентген дороги» (1.0.70): дорога до katya3.local из России, Беларуси и других стран разная (ТСПУ, №977). Страна — только
 # двухбуквенный код, из настроек системы (Windows — «Страна или регион»; Linux и Mac — часовой пояс), не по адресу.
 _TZ_CC = {"Europe/Minsk": "BY", "Europe/Kiev": "UA", "Europe/Kyiv": "UA", "Asia/Almaty": "KZ", "Asia/Qostanay": "KZ",
           "Asia/Aqtobe": "KZ", "Asia/Aqtau": "KZ", "Asia/Atyrau": "KZ", "Asia/Oral": "KZ", "Asia/Qyzylorda": "KZ",
@@ -270,7 +270,7 @@ class HealthMixin:
         took = getattr(getattr(self, "updater", None), "took", None)
         if took:                                         # №1270: обновление Windows — от «Обновить» до запуска новой версии
             self.health_lag("upd", took)
-        if self.wav_input and not os.environ.get("DEWIAR_PULSE_URL"):
+        if self.wav_input and not os.environ.get("KATYA3_PULSE_URL"):
             return                                       # прогон по wav-файлу — не пульс человека
         threading.Thread(target=self._cpu_watch, name="health-cpu", daemon=True).start()
         threading.Thread(target=self._pulse_loop, name="pulse", daemon=True).start()
@@ -288,7 +288,7 @@ class HealthMixin:
     def _cpu_watch(self):
         """Пик нагрузки процессора всей машины (окна по 5 с) первые 2 минуты после запуска."""
         peak, prev = 0, _cpu_total()
-        end = time.monotonic() + float(os.environ.get("DEWIAR_CPU_WATCH", "120"))
+        end = time.monotonic() + float(os.environ.get("KATYA3_CPU_WATCH", "120"))
         while prev and time.monotonic() < end and not self.stopping.wait(5.0):
             cur = _cpu_total()
             if cur and cur[1] > prev[1]:
@@ -343,7 +343,7 @@ class HealthMixin:
     DAY_MISS_KEEP = 7 * 86400
 
     def day_miss(self, kind, ask, said=""):
-        """«Ум Лиры», шаг 3 — сначала замер: промах хода (promise — пообещала и не сделала, fake_call — написала вызов
+        """«Ум Кати», шаг 3 — сначала замер: промах хода (promise — пообещала и не сделала, fake_call — написала вызов
         текстом, task — не запустила задачу, refusal — «нет доступа», не попробовав, correction — человек поправил) — в пульс
         (miss_<kind>) и в журнал промахов STATE_DIR/misses.jsonl (7 дней; просьба и сказанное — по 160 знаков). Из него ночью
         будут «Уроки дня»; сейчас — сколько их и каких."""
@@ -395,7 +395,7 @@ class HealthMixin:
 
     @staticmethod
     def _qual_kind(rec):
-        """«Где думает» для замера по мозгам: dewiar_main, local, cloud… (как в qual_note)."""
+        """«Где думает» для замера по мозгам: katya3_main, local, cloud… (как в qual_note)."""
         kind = str(((rec or {}).get("model") or {}).get("kind") or "?")[:12]
         srv = str(((rec or {}).get("model") or {}).get("srv") or "")
         return f"{kind}_{srv}"[:24] if srv else kind
@@ -422,7 +422,7 @@ class HealthMixin:
         try:
             if (rec.get("route") or {}).get("kind") != "model" or rec.get("cancelled") or self._health_lock is None:
                 return
-            kind = self._qual_kind(rec)                # облако Dewiar: кто ответил — основной, лёгкий, сервер «Мощностей» (21.11)
+            kind = self._qual_kind(rec)                # Legasy Brain 🧠: кто ответил — основной, лёгкий, сервер «Мощностей» (21.11)
             ans = (rec.get("answer") or {}).get("text") or ""
             with self._health_lock:
                 q = self._h.setdefault("qual", {})
@@ -434,7 +434,7 @@ class HealthMixin:
             log.debug("качество по мозгам", exc_info=True)
 
     def dom_note(self, rec):
-        """План 06.12 «Лира умная и надёжная», шаг 1 — замер «куда вопрос» (domains.py): ходы модели — сколько с действиями,
+        """План 06.12 «Катя умная и надёжная», шаг 1 — замер «куда вопрос» (domains.py): ходы модели — сколько с действиями,
         сколько уложились в одно направление, угадали ли его слова вопроса (и первым ли), сколько действий предложено и вызвано;
         ходы без действий — сколько действий было предложено зря. Только числа: {n, one, hit, top, off, use, t0, off0, by}."""
         try:
@@ -520,7 +520,7 @@ class HealthMixin:
         return u
 
     def health_why(self, prof, err):
-        """Сбой ответа модели — в разбивку «где думает : почему» (dewiar:timeout, local:connect…), только числа."""
+        """Сбой ответа модели — в разбивку «где думает : почему» (katya3:timeout, local:connect…), только числа."""
         if self._health_lock is None:
             return
         k = f"{brain_kind(prof)}:{why_kind(err)}"
@@ -602,7 +602,7 @@ class HealthMixin:
 
     def _cloud_base(self):
         from cloud import DEFAULT_URL, base_of
-        return (os.environ.get("DEWIAR_REPORT_URL") or base_of(self.s.get("cloud", "url") or DEFAULT_URL)).split("?", 1)[0]
+        return (os.environ.get("KATYA3_REPORT_URL") or base_of(self.s.get("cloud", "url") or DEFAULT_URL)).split("?", 1)[0]
 
     def pulse_payload(self):
         from device import cores, ram_gb
@@ -620,13 +620,13 @@ class HealthMixin:
                 "rude": h.get("rude", 0), "refused": h.get("refused", 0), "net_why": h.get("net_why") or {},
                 "problems": [{"sig": k, "text": mask_personal(v["text"]), "n": v["n"]} for k, v in (h.get("problems") or {}).items()],
                 "lat": self._lat_summary(), "uses": self._uses(), "pcache": h.get("pcache") or {}, "first": h.get("first") or {},
-                "misses": {k[5:]: v for k, v in h.items() if k.startswith("miss_") and isinstance(v, int)},   # «Ум Лиры», шаг 3: замер
+                "misses": {k[5:]: v for k, v in h.items() if k.startswith("miss_") and isinstance(v, int)},   # «Ум Кати», шаг 3: замер
                 "qual": h.get("qual") or {},                     # «Качество», шаг 4: по «где думает» [ходов, поправлено, пусто]
                 "dom": h.get("dom") or {},                       # 06.12: «куда вопрос» — замер направлений (dom_note)
                 "lag": h.get("lag") or {}}                       # №507: секунды от телефона до компьютера (health_lag)
 
     def _lat_how(self):
-        """Чем думает ассистент — для разбивки задержки голоса (dewiar, local, cloud…)."""
+        """Чем думает ассистент — для разбивки задержки голоса (katya3, local, cloud…)."""
         try:
             return brain_kind(self.s.active_llm())
         except Exception:  # noqa: BLE001
@@ -645,7 +645,7 @@ class HealthMixin:
             by.setdefault(x.get("how") or "?", []).append(x["total"])
         out["by"] = {k: [len(v), Latency.summary([{"total": t} for t in v])["total"][0]] for k, v in list(by.items())[:6]}
         # 21.11 (пакет: первая строка потока 5,3 с при «первом слове модели» у сайта 1,2 с — но в это число входят и своя
-        # модель, и ключ сервиса): путь до сервера — по «где думает», чтобы облако Dewiar было видно отдельно
+        # модель, и ключ сервиса): путь до сервера — по «где думает», чтобы Legasy Brain 🧠 было видно отдельно
         net = {}
         for x in xs:
             if "line" in x:
@@ -655,30 +655,30 @@ class HealthMixin:
                                  Latency.summary([{"total": 0, "line": y["line"]} for y in v]).get("line"),
                                  Latency.summary([{"total": 0, "sent": y["sent"]} for y in v if "sent" in y]).get("sent")]
                              for k, v in list(net.items())[:6]}
-        # 1.0.93: облако Dewiar — заголовки ответа по размеру запроса (сжатого, КБ): ступенька после ~16 КБ — это сеть
+        # 1.0.93: Legasy Brain 🧠 — заголовки ответа по размеру запроса (сжатого, КБ): ступенька после ~16 КБ — это сеть
         # по пути (ТСПУ), а не сайт; тогда лечится тем, что запрос короче, а не сервером
         kb = {}
         for x in xs:
-            if x.get("how") == "dewiar" and "hdr" in x and x.get("kb"):
+            if x.get("how") == "katya3" and "hdr" in x and x.get("kb"):
                 b = next(str(u) for u in KB_BUCKETS if float(x["kb"]) <= u)
                 kb.setdefault(b, []).append(x["hdr"])
         if kb:
             out["kb_by"] = {b: [len(v), _med(v)] for b, v in kb.items()}
-        # 30.11: облако Dewiar — заголовки ответа делим на «внутри PHP» (сайт сказал X-Dewiar-Php) и всё остальное: сеть,
+        # 30.11: Legasy Brain 🧠 — заголовки ответа делим на «внутри PHP» (сайт сказал X-YaPro Katya_3 Осмысление-Php) и всё остальное: сеть,
         # входной nginx, очередь PHP-FPM. Без поправки на часы: оба отрезка меряет одна сторона
         # 06.12 (голос): живое соединение (llm._pooled) — заголовки, когда соединение уже было открыто, и когда открывали новое
-        dw = [x for x in xs if x.get("how") == "dewiar" and "hdr" in x and "sent" in x]
+        dw = [x for x in xs if x.get("how") == "katya3" and "hdr" in x and "sent" in x]
         ru_ = [x["hdr"] for x in dw if "conn" not in x]
         if ru_:
             fr_ = [x["hdr"] for x in dw if "conn" in x]
             out["reuse"] = [len(ru_), _med(ru_), len(fr_), _med(fr_) if fr_ else 0]
-        ed = [x for x in xs if x.get("how") == "dewiar" and "hdr" in x and "php" in x]
+        ed = [x for x in xs if x.get("how") == "katya3" and "hdr" in x and "php" in x]
         if ed:
             out["edge"] = [len(ed), _med([max(0.0, x["hdr"] - x["php"]) for x in ed]), _med([x["php"] for x in ed])]
             st = [x for x in ed if "srd" in x and "sup" in x]   # №512: из чего «внутри PHP» — чтение, подготовка, модель
             if st:
                 out["edge"] += [len(st), _med([x["srd"] for x in st]), _med([x.get("spr", 0) for x in st]), _med([x["sup"] for x in st])]
-        cl = [x for x in xs if x.get("how") == "dewiar" and x.get("kb")]
+        cl = [x for x in xs if x.get("how") == "katya3" and x.get("kb")]
         if cl:                                           # 1.0.94: сколько запросов ушло «только новым»
             out["pre"] = [sum(1 for x in cl if x.get("pre") in ("use", "part")), len(cl)]   # 1.1.3: «part» — дослали 1–2 новых куска
         out["cc"] = device_country()                     # «Рентген дороги» (1.0.70): дорога — по странам
@@ -693,7 +693,7 @@ class HealthMixin:
         import httpx
         body = self.pulse_payload()
         try:
-            r = httpx.post(os.environ.get("DEWIAR_PULSE_URL") or self._cloud_base() + "?p=/pulse", json=body, timeout=20)
+            r = httpx.post(os.environ.get("KATYA3_PULSE_URL") or self._cloud_base() + "?p=/pulse", json=body, timeout=20)
             if r.status_code >= 400:
                 log.info("💓 Пульс не принят: %s", r.status_code)
                 return False
@@ -776,7 +776,7 @@ class HealthMixin:
 
     def _pulse_loop(self):
         """Поток pulse: первый — через 2,5 минуты (запуск уже измерен), дальше раз в 6 часов; там же — ответы на жалобы."""
-        wait = float(os.environ.get("DEWIAR_PULSE_WAIT", "150"))
+        wait = float(os.environ.get("KATYA3_PULSE_WAIT", "150"))
         while not self.stopping.wait(wait):
             try:
                 self.pulse_send()
@@ -786,7 +786,7 @@ class HealthMixin:
                 self.complaints_check()
             except Exception as e:  # noqa: BLE001
                 log.info("🐞 ответы на жалобы: %s", e)
-            wait = float(os.environ.get("DEWIAR_PULSE_EVERY", PULSE_EVERY))
+            wait = float(os.environ.get("KATYA3_PULSE_EVERY", PULSE_EVERY))
 
     # ---------- жалобы ----------
 
@@ -794,7 +794,7 @@ class HealthMixin:
         """Голосом или сообщением: «сообщи об ошибке: радио не включается» — жалоба без снимка экрана (журнал — да).
         Сказали только «сообщи об ошибке» — переспросить и следующую фразу (40 с) считать жалобой. -> True, если это было оно."""
         t = text.strip()
-        m0 = re.match(r"^([\w-]+)\s*,\s*(.+)$", t, re.S)          # написали с обращением: «Лира, сообщи об ошибке…»
+        m0 = re.match(r"^([\w-]+)\s*,\s*(.+)$", t, re.S)          # написали с обращением: «Катя, сообщи об ошибке…»
         if m0:
             try:
                 names = {str(p.get("name", "")).lower() for p in self.personas.all()}
@@ -1010,7 +1010,7 @@ class HealthMixin:
             self.emit("complaints", **self.complaints_view())
             c = news[-1]
             try:
-                self.announce(f"Вам ответил разработчик Dewiar — на жалобу номер {c['id']}." + (" " + c["reply"].strip()[:240] if c.get("reply") else "")
+                self.announce(f"Вам ответил разработчик YaPro Katya_3 Осмысление — на жалобу номер {c['id']}." + (" " + c["reply"].strip()[:240] if c.get("reply") else "")
                               + (" Подробности — в студии, «О программе»." if len(news) == 1 else f" И ещё ответов: {len(news) - 1}. Всё — в студии, «О программе»."))
             except Exception as e:  # noqa: BLE001
                 log.info("🐞 ответ вслух: %s", e)
@@ -1029,7 +1029,7 @@ class HealthMixin:
     def _complaints_loop(self):
         """Ответы на жалобы — раз в 10 минут, пока есть жалобы без ответа (раньше — только с пульсом, раз в 6 часов: ответ
         приходил, когда человек уже забыл). Нет открытых жалоб — проверять нечего, сервер не дёргаем."""
-        base = float(os.environ.get("DEWIAR_COMPLAINTS_EVERY") or 600)
+        base = float(os.environ.get("KATYA3_COMPLAINTS_EVERY") or 600)
         last = 0.0
         while not self.stopping.wait(base):
             try:
@@ -1049,7 +1049,7 @@ class HealthMixin:
         if c["status"] == "fixed":
             return (f"Ваша жалоба №{c['id']} исправлена",
                     f"{what} — исправлено{(' в версии ' + c['fixed']) if c.get('fixed') else ''}.{reply}{reward} "
-                    "Спасибо, что помогаете делать Dewiar лучше!")
+                    "Спасибо, что помогаете делать YaPro Katya_3 Осмысление лучше!")
         if c["status"] == "work":
             return f"Жалоба №{c['id']} — в работе", f"{what}: разработчик подтвердил и чинит.{reply}{reward} Спасибо!"
         if c["status"] == "no":

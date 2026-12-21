@@ -3,7 +3,7 @@
 куски тегов на стыках; обычный ответ проходит как есть. Код и команды вслух не читаются. Итог задачи — по-русски."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from llm import CodeFilter, SentenceSplitter, ThinkStripper  # noqa: E402
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)

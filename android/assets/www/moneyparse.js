@@ -1,11 +1,11 @@
 /* Разбор трат и доходов словами — тот же, что core/money.py parse() на компьютере (1.1.53, владелец 07.12: «с затратами
-   просто позорище… Лира не справляется с простейшими вещами»; №1374, №1375). Было: компьютер понимал «купил хлеб за 3»,
+   просто позорище… Катя не справляется с простейшими вещами»; №1374, №1375). Было: компьютер понимал «купил хлеб за 3»,
    «потратил 20 на такси», «2 руб 10 коп», «две покупки сразу» без модели, а телефон — только «запиши в расходы …», и
    остальное уходило модели, которая говорила «записала», не записав. Теперь одна логика на обеих сторонах; общий набор фраз
    (data/money_phrases.json) обязан разбираться одинаково здесь и в core/money.py — сверяет tests/money_layer1207_test.py.
    Меняете разбор — меняйте в обоих местах и добавляйте фразу в набор.
    Без «взгляда назад» в выражениях (старый Safari в веб-версии): границы слов — явным символом перед словом.
-   DewiarMoney.parse(text, cur) -> {op:"add", kind, amount, currency, category, note, date:"today"|"yesterday"} |
+   Katya3Money.parse(text, cur) -> {op:"add", kind, amount, currency, category, note, date:"today"|"yesterday"} |
    {op:"multi", items:[…]} | {op:"undo"} | {op:"query"} | {op:"ask"} (записать трату, суммы нет) | null; parseMore(text, last, cur) — «и ещё 1250 на кафе». */
 (function () {
   const L = "а-яёa-z0-9_";                                  // буквы слова (текст уже в нижнем регистре)
@@ -242,7 +242,7 @@
     return String(text || "").toLowerCase().replace(/ё/g, "е").replace(/[«»"“”!?]/g, " ").replace(/\s+/g, " ").trim().replace(/^[\s.]+|[\s.]+$/g, "");
   }
   /* Поправка и удаление записи словами — как money.fix_of на компьютере (владелец 15.12, пакет 1481: «оставил расход, потом
-     попытался отменить или откорректировать — Лира не понимала и не видела его»). Классы — tests/money_fix1215_test.py.
+     попытался отменить или откорректировать — Катя не понимала и не видела его»). Классы — tests/money_fix1215_test.py.
      op "fix": act "delete" (find — какую) | "update" (was — что названо «было», to — [сумма|null, валюта|null]); какую запись
      править, решает программа по записям (moneyFixQuick в 11-commands.js), а не модель. */
   const BOOK = "(?:расход[а-яё]*|трат[а-яё]*|доход[а-яё]*|покупк[а-яё]*)", DEL_V = "(?:отмени|удали|убери|сотри|вычеркни)";
@@ -303,7 +303,7 @@
     return null;
   }
   // 1.1.97: обращение и вежливость перед тратой — общий слой leadparse.js (как money.parse → core/lead.py)
-  const POLITE = (typeof window !== "undefined" && window.DewiarLead) || (typeof require === "function" ? require("./leadparse.js")
+  const POLITE = (typeof window !== "undefined" && window.Katya3Lead) || (typeof require === "function" ? require("./leadparse.js")
     : { strip: (t) => String(t || ""), parseWith: (one, t) => one(t) })   // без leadparse.js (страница с одним разбором) — как раньше;
   function parse(text, def) { return POLITE.parseWith((x) => parse0(x, def), String(text || "").trim()); }
   function parse0(text, def) {
@@ -448,7 +448,7 @@
     "сего", "вчер", "завт", "пожа", "тоже", "надо", "нужн", "сдел", "внес", "внёс", "доба", "прос", "сказ", "гово", "поче",
     "разв", "сейч", "тепе", "толь", "было", "были", "была", "уже", "твой", "твоя", "меня", "мене", "тебе", "тебя", "забы",
     "почт", "прав", "точн", "ладн", "хоро", "долж", "этот", "этой", "того", "весь", "свою", "свой", "поже", "мой", "моих",
-    "дохо", "дене", "день", "деньг", "сумм", "итог", "сколь", "надо", "ведь", "тоже", "проч", "други", "лира", "лера", "патр", "dewi"];   // и обращение к персонажу
+    "дохо", "дене", "день", "деньг", "сумм", "итог", "сколь", "надо", "ведь", "тоже", "проч", "други", "катя", "лера", "патр", "dewi"];   // и обращение к персонажу
   function contentStems(text) {
     const t = String(text || "").toLowerCase().replace(/ё/g, "е"), out = new Set();
     for (const w of t.match(/[а-яa-z]{4,}/g) || []) { const s = w.slice(0, 4); if (!NOT_ITEM.some(p => s.startsWith(p))) out.add(s); }
@@ -502,6 +502,6 @@
     return RECEIPT_WORDS.test(t);
   }
   const api = { receiptIntent, receiptAgrees, parse, parseMore, fixOf, sameSpend, curNamed: (t) => new RegExp(CUR_IN).test(String(t || "").toLowerCase()), amountOf, category, cleanNote, amountsIn, grounded, RECEIPT_ASK, receiptOf, contentStems, again, twin };
-  if (typeof window !== "undefined") window.DewiarMoney = api;
+  if (typeof window !== "undefined") window.Katya3Money = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

@@ -1,12 +1,12 @@
 """Ответ сотруднику из студии (0.56; владелец: «сотрудник может написать руководителю, а ответить ему из студии нельзя»).
-Ядро: Team.message(who, text) — уходит туда же, где сотрудник получает поручения (бот или приложение Dewiar), с подписью
+Ядро: Team.message(who, text) — уходит туда же, где сотрудник получает поручения (бот или приложение YaPro Katya_3 Осмысление), с подписью
 руководителя; в «Сообщения» ложится исходящее «вы → он»; не вошедшему — понятная ошибка. Голосом — team_message.
 Студия: у входящего — «Ответить» → team_message {id, text}; исходящее — «Вы → Анна Ким»; в поручении — «Написать»."""
 import os, sys, tempfile, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.setdefault("DEWIAR_HOME", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.setdefault("KATYA3_HOME", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     ok(items and items[0][0] == "out" and items[0][1] == "Вы → Анна Ким" and not items[0][2], f"исходящее — «Вы → Анна Ким», без «Ответить»: {items[:1]}")
     inc = [x for x in items if x[0] != "out"]
     ok(inc and inc[0][1] == "Анна Ким" and inc[0][2], f"входящее — с «Ответить»: {inc}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-team-reply.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-team-reply.png"))
     pg.locator("#tm-detail .tm-reply").first.click(); pg.wait_for_timeout(400)
     ok(["team_message", {"id": "m1", "text": "Хорошо, жду отчёт"}] in pg.evaluate("_calls") and "Отправлено: Анна Ким" in pg.inner_text("#toast"),
        "«Ответить» → team_message, «Отправлено: Анна Ким»")

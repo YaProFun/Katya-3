@@ -357,7 +357,7 @@ def dark_title(h):
 
 
 def set_icon(h, ico):
-    """Знак Dewiar в заголовке окна и на панели задач (№260, 25.10: там был значок Python — окна pywebview берут его
+    """Знак YaPro Katya_3 Осмысление в заголовке окна и на панели задач (№260, 25.10: там был значок Python — окна pywebview берут его
     у pythonw.exe). Большой и маленький значки — из одного .ico."""
     path = str(ico)
     user32.LoadImageW.restype = wintypes.HANDLE
@@ -389,11 +389,11 @@ def dpi_aware():
         return False
 
 
-APP_ID = "Dewiar.Assistant"
+APP_ID = "Katya3.Assistant"
 
 
 def app_id(name=APP_ID):
-    """Свой AppUserModelID процесса: Windows группирует окна на панели задач под Dewiar, а не под Python. Звать до
+    """Свой AppUserModelID процесса: Windows группирует окна на панели задач под YaPro Katya_3 Осмысление, а не под Python. Звать до
     первого окна (иначе Windows уже запомнила окна под pythonw.exe). -> удалось ли."""
     try:
         sh = ctypes.WinDLL("shell32")
@@ -405,7 +405,7 @@ def app_id(name=APP_ID):
 
 
 # Ярлык со своим AppUserModelID: по нему панель задач Windows 11 берёт значок. №453 (01.11, Windows 11 26H2): «на панели
-# задач значок Python, а не Dewiar» — одного ID процесса и WM_SETICON мало: кнопки на панели (они там всегда
+# задач значок Python, а не YaPro Katya_3 Осмысление» — одного ID процесса и WM_SETICON мало: кнопки на панели (они там всегда
 # сгруппированы) показывают значок ПРИЛОЖЕНИЯ, а его Windows ищет по ID среди ярлыков меню «Пуск»; не нашла — берёт
 # значок программы процесса, pythonw.exe. Установщик (NSIS) ID ярлыку записать не умеет — записываем сами при запуске.
 
@@ -476,12 +476,12 @@ def link_app_id(path, aumid=APP_ID):
             ole32.CoUninitialize()
 
 
-def dewiar_links():
-    """Ярлыки Dewiar, по которым панель задач узнаёт приложение: «Пуск» (пользователя и общий) и закреплённый на панели."""
+def katya3_links():
+    """Ярлыки YaPro Katya_3 Осмысление, по которым панель задач узнаёт приложение: «Пуск» (пользователя и общий) и закреплённый на панели."""
     out = []
-    for env, sub in (("APPDATA", r"Microsoft\Windows\Start Menu\Programs\Dewiar.lnk"),
-                     ("PROGRAMDATA", r"Microsoft\Windows\Start Menu\Programs\Dewiar.lnk"),
-                     ("APPDATA", r"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Dewiar.lnk")):
+    for env, sub in (("APPDATA", r"Microsoft\Windows\Start Menu\Programs\YaPro Katya_3 Осмысление.lnk"),
+                     ("PROGRAMDATA", r"Microsoft\Windows\Start Menu\Programs\YaPro Katya_3 Осмысление.lnk"),
+                     ("APPDATA", r"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\YaPro Katya_3 Осмысление.lnk")):
         base = os.environ.get(env)
         if base:
             p = Path(base) / sub
@@ -491,9 +491,9 @@ def dewiar_links():
 
 
 def links_app_id(aumid=APP_ID):
-    """Всем найденным ярлыкам Dewiar — наш ID (в своём потоке: COM). -> сколько ярлыков в порядке."""
+    """Всем найденным ярлыкам YaPro Katya_3 Осмысление — наш ID (в своём потоке: COM). -> сколько ярлыков в порядке."""
     n = 0
-    for p in dewiar_links():
+    for p in katya3_links():
         try:
             n += bool(link_app_id(p, aumid))
         except Exception as e:  # noqa: BLE001 — общий «Пуск» без прав администратора и т. п.: не главное
@@ -516,7 +516,7 @@ def single_instance(name):
     """True — мы первые. Именованный мьютекс сеанса (Local\\): живёт, пока жив процесс (дескриптор держим в _MUTEX).
     Второй запуск получает False и просит первый показаться через файл signal_path()."""
     kernel32.CreateMutexW.restype = wintypes.HANDLE
-    h = kernel32.CreateMutexW(None, False, f"Local\\Dewiar-{name}")
+    h = kernel32.CreateMutexW(None, False, f"Local\\YaPro Katya_3 Осмысление-{name}")
     if not h:
         return True
     if ctypes.get_last_error() == 183:          # ERROR_ALREADY_EXISTS
@@ -526,7 +526,7 @@ def single_instance(name):
     return True
 
 
-def message_box(text, title="Dewiar", wait=False):
+def message_box(text, title="YaPro Katya_3 Осмысление", wait=False):
     """Обычное окно-сообщение Windows поверх всех (не держит программу: в отдельном потоке; wait — дождаться «ОК»)."""
     show = lambda: user32.MessageBoxW(None, str(text), str(title), 0x40 | 0x40000 | 0x10000)  # noqa: E731
     if wait:
@@ -535,7 +535,7 @@ def message_box(text, title="Dewiar", wait=False):
     threading.Thread(target=show, daemon=True).start()
 
 
-def ask_yes_no(text, title="Dewiar"):
+def ask_yes_no(text, title="YaPro Katya_3 Осмысление"):
     """Вопрос «Да / Нет» поверх всех окон (ждёт ответа) → True, если «Да»."""
     return user32.MessageBoxW(None, str(text), str(title), 0x4 | 0x30 | 0x40000 | 0x10000) == 6       # MB_YESNO, IDYES
 
@@ -556,7 +556,7 @@ def kill_pid(pid):
 
 
 def our_pythons(folder):
-    """Процессы python/pythonw из папки программы (folder — папка Dewiar) -> [pid, …] без нашего и родителя. Для №555:
+    """Процессы python/pythonw из папки программы (folder — папка YaPro Katya_3 Осмысление) -> [pid, …] без нашего и родителя. Для №555:
     мьютекс держит осиротевший процесс прошлого запуска, а номер в ui.pid — уже не его."""
     try:
         # №728 (15.11): вывод — в кодировке консоли (cp866), а читали как UTF-8 — «UnicodeDecodeError» в потоке чтения, список
@@ -598,7 +598,7 @@ def pid_alive(pid):
 
 def signal_path():
     """Файл-сигнал «покажись» для уже запущенного интерфейса (пишет второй запуск, читает main_win в app.py)."""
-    return Path(tempfile.gettempdir()) / f"dewiar-show-{os.environ.get('USERNAME', 'user')}"
+    return Path(tempfile.gettempdir()) / f"katya3-show-{os.environ.get('USERNAME', 'user')}"
 
 
 # ---------- ядро ----------
@@ -619,14 +619,14 @@ def log_dir():
 
 def start_core(root):
     """Ядро — отдельный процесс без окна, который переживает интерфейс; журнал —
-    %LOCALAPPDATA%\\Dewiar\\logs\\core.log. -> Popen (по нему сторож в app.py видит, что ядро упало)."""
+    %LOCALAPPDATA%\\YaPro Katya_3 Осмысление\\logs\\core.log. -> Popen (по нему сторож в app.py видит, что ядро упало)."""
     return subprocess.Popen([pythonw(), "-X", "utf8", str(root / "core" / "main.py"), "--log", str(log_dir() / "core.log")],
                             cwd=str(root), creationflags=DETACHED | NO_WINDOW, close_fds=True,
                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def core_call(port, token, cmd, args=None, timeout=4):
-    """Одна команда ядру через WebSocket по тому же протоколу, что у страниц (assets/dewiar.js): hello с токеном,
+    """Одна команда ядру через WebSocket по тому же протоколу, что у страниц (assets/katya3.js): hello с токеном,
     затем {id, cmd, args} -> data из ответа или None. Ошибки связи и таймауты — исключением."""
     import json
     from wslocal import connect   # №1477: без системного прокси
@@ -655,7 +655,7 @@ MF_STRING, MF_SEPARATOR, MF_DEFAULT = 0, 0x800, 0x1000
 IMAGE_ICON, LR_LOADFROMFILE, LR_DEFAULTSIZE = 1, 0x10, 0x40
 TRAY_MSG = WM_APP + 1
 WM_HOTKEY, WM_HOTKEY_SET, HOTKEY_ID = 0x0312, WM_APP + 2, 0xD3A1    # «Закинуть идею» (ui/hotkey.py)
-HOTKEY_MIC_ID = 0xD3A2                                                # «Позвать Лиру» (идея №154, 0.86)
+HOTKEY_MIC_ID = 0xD3A2                                                # «Позвать Катю» (идея №154, 0.86)
 
 
 class WNDCLASSEXW(ctypes.Structure):
@@ -717,7 +717,7 @@ class Tray:
         rest — (подпись(), действие): «Отдых на час» / «Вернуть из отдыха» (№540); подпись спрашивается при каждом меню."""
         self.icon_path, self.hwnd, self.ok = str(icon_path), None, False
         self._hk_lock, self._hk_fns = threading.Lock(), {}
-        self.items = [(1, "Показать Dewiar", on_show)] + ([(4, "Закинуть идею", on_capture)] if on_capture else []) + \
+        self.items = [(1, "Показать YaPro Katya_3 Осмысление", on_show)] + ([(4, "Закинуть идею", on_capture)] if on_capture else []) + \
                      ([(6, rest[0], rest[1])] if rest else []) + \
                      [(2, "Студия", on_studio)] + ([(0, None, None), (5, fix[0], fix[1])] if fix else []) + \
                      [(0, None, None), (3, "Выход", on_quit)]
@@ -734,7 +734,7 @@ class Tray:
     def _add(self):
         n = self._nid()
         n.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP
-        n.uCallbackMessage, n.hIcon, n.szTip = TRAY_MSG, self.hicon, "Dewiar — голосовой ассистент"
+        n.uCallbackMessage, n.hIcon, n.szTip = TRAY_MSG, self.hicon, "YaPro Katya_3 Осмысление — голосовой ассистент"
         return bool(self.s.Shell_NotifyIconW(NIM_ADD, ctypes.byref(n)))
 
     def _menu(self):
@@ -795,12 +795,12 @@ class Tray:
             self._wndproc = WNDPROC(self._proc)            # держим ссылку — иначе сборщик мусора уберёт колбэк
             wc = WNDCLASSEXW()
             wc.cbSize, wc.lpfnWndProc, wc.hInstance = ctypes.sizeof(WNDCLASSEXW), self._wndproc, hinst
-            wc.lpszClassName = f"DewiarTray{os.getpid()}"
+            wc.lpszClassName = f"Katya3Tray{os.getpid()}"
             if not self.u.RegisterClassExW(ctypes.byref(wc)):
                 raise ctypes.WinError()
             self.taskbar_created = self.u.RegisterWindowMessageW("TaskbarCreated")
             # обычное скрытое окно верхнего уровня: только такие получают TaskbarCreated
-            self.hwnd = self.u.CreateWindowExW(0, wc.lpszClassName, "Dewiar tray", 0, 0, 0, 0, 0, None, None, hinst, None)
+            self.hwnd = self.u.CreateWindowExW(0, wc.lpszClassName, "YaPro Katya_3 Осмысление tray", 0, 0, 0, 0, 0, None, None, hinst, None)
             if not self.hwnd:
                 raise ctypes.WinError()
             self.hicon = self.u.LoadImageW(None, self.icon_path, IMAGE_ICON, 0, 0, LR_LOADFROMFILE | LR_DEFAULTSIZE)
@@ -820,7 +820,7 @@ class Tray:
     def hotkey(self, mods, vk, fn, hid=HOTKEY_ID):
         """Сочетание клавиш на всю систему (RegisterHotKey окна значка): fn — в своём потоке. Регистрировать можно только
         из потока окна — просим его сообщением и ждём ответа. mods=None — снять. hid — номер сочетания (у каждого своё:
-        «Закинуть идею» HOTKEY_ID, «Позвать Лиру» HOTKEY_MIC_ID). -> True, если Windows приняла."""
+        «Закинуть идею» HOTKEY_ID, «Позвать Катю» HOTKEY_MIC_ID). -> True, если Windows приняла."""
         if not (self.ok and self.hwnd):
             return False
         with self._hk_lock:                      # два сочетания назначаются из разных потоков — по одному
@@ -840,7 +840,7 @@ class Tray:
         finally:
             done.set()
 
-    def notify(self, text, title="Dewiar"):
+    def notify(self, text, title="YaPro Katya_3 Осмысление"):
         """Всплывающее сообщение от значка (в Windows 10/11 — уведомление). Длины обрезаем под поля NOTIFYICONDATAW."""
         if not (self.ok and self.hwnd):
             return False

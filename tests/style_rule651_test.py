@@ -8,7 +8,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -35,7 +35,7 @@ for s in ("почему ты повторяешь одно и то же?", "на
 tmp = Path(tempfile.mkdtemp())
 p = tmp / "Память" / "Уроки.md"
 ok(Q.add_style_rule(p, "Убери все вопросы в конце своих ответов"), "правило записано в «Уроки»")
-ok(not Q.add_style_rule(p, "убери все вопросы в конце своих ответов."), "то же правило второй раз — не дублируется")
+ok(not Q.add_style_rule(p, "убери все вопросы в конце своих ответов."), "то же правило второй раз — не дубКатюется")
 ok(Q.add_style_rule(p, "Говори короче"), "второе правило")
 txt = p.read_text(encoding="utf-8")
 ok(txt.startswith("# Уроки") and "- Как со мной говорить: Говори короче" in txt, "файл «Уроки» — с заголовком, строкой «- …»")

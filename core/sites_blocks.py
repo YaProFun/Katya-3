@@ -201,8 +201,8 @@ def b_reviews(b, c, v):
     if not xs:
         if c.mode != "preview":
             return ""
-        return (f'<div class="w">{head2(b)}<div class="card ph"><p>Здесь будут отзывы ваших клиентов. Пришлите их Лире — она добавит. '
-                f'Выдумывать отзывы Лира не будет.</p></div></div>')
+        return (f'<div class="w">{head2(b)}<div class="card ph"><p>Здесь будут отзывы ваших клиентов. Пришлите их Кате — она добавит. '
+                f'Выдумывать отзывы Катя не будет.</p></div></div>')
     if v == "masonry":
         tones = ("", "acc", "", "a2", "", "", "acc", "a2")
         figs = "".join(f'<figure class="card rm {tones[i % len(tones)]}"><blockquote>«{one(x.get("text")).strip("«»")}»</blockquote>'
@@ -285,7 +285,7 @@ def lead_form(b, c):
     pg = slug_of(c.pages[c.page_i], c.page_i) if c.pages else "index"
     pub = str((c.site.get("published") or {}).get("url") or "")
     if c.mode == "export" and re.match(r"^https://", pub):
-        # 15.11: сайт архивом на своём хостинге — форма там не отправит (заявки принимает dewiar.pro): кнопка ведёт к форме
+        # 15.11: сайт архивом на своём хостинге — форма там не отправит (заявки принимает katya3.local): кнопка ведёт к форме
         # опубликованной копии, заявка всё так же приходит в «Клиенты»
         href = pub.rstrip("/") + "/" + ("" if pg == "index" else pg + ".html") + "#lead"
         return (f'<div class="form"><a class="btn" href="{E(href)}" target="_blank" rel="noopener">{one(b.get("button") or "Оставить заявку")}</a>'

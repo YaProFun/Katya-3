@@ -8,9 +8,9 @@
 цвета обложки. Ядро: длина трека и trackid из MPRIS, перемотка и громкость — своему плееру или чужому."""
 import json, os, re, sys, tempfile, urllib.parse as up
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-SHOT = os.environ.get("DEWIAR_SHOT")
+SHOT = os.environ.get("KATYA3_SHOT")
 fails = []
 
 
@@ -26,7 +26,7 @@ m = SM.parse_meta("(<{'mpris:trackid': <objectpath '/org/mpris/MediaPlayer2/Trac
                   "'xesam:title': <'Your Eyes'>}>,)", "(<'Playing'>,)")
 ok(m["dur"] == 214.0 and m["track"] == "/org/mpris/MediaPlayer2/Track/7", f"MPRIS: длина и trackid для перемотки {m}")
 ok(SM.parse_meta("(<{'xesam:title': <'A'>}>,)")["dur"] == 0, "длины нет — полосы хода не будет")
-os.environ["DEWIAR_DRY_TOOLS"] = tempfile.mktemp()
+os.environ["KATYA3_DRY_TOOLS"] = tempfile.mktemp()
 import engine_mymusic as EM  # noqa: E402
 
 

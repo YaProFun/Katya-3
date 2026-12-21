@@ -80,16 +80,16 @@ function memArr() {
 /* Правило человека (1.1.85, как core/memrules): в общую память S.memory (а не свою память персонажа — как на компьютере, правило
    для всех), с меткой программы «Правило: …». Только так запись становится правилом: метку из записей модели снимает tool remember. */
 function ruleAdd(rule) {
-  const f = window.DewiarMemRules ? DewiarMemRules.mark(rule) : ""; if (!f) return false;
+  const f = window.Katya3MemRules ? Katya3MemRules.mark(rule) : ""; if (!f) return false;
   const m = S.memory || (S.memory = []); if (m.includes(f)) return false;
   m.push(f); if (m.length > 300) m.splice(0, m.length - 300); saveS(); syncSoon(); return true;
 }
 function rulesNow() {
-  if (!window.DewiarMemRules) return [];
+  if (!window.Katya3MemRules) return [];
   const all = (S.memory || []).concat(memArr() === S.memory ? [] : memArr());
-  return all.filter(f => DewiarMemRules.isRule(f));
+  return all.filter(f => Katya3MemRules.isRule(f));
 }
-function memAdd(f) { try { if (window.DewiarMemDates) f = window.DewiarMemDates.absolute(f); } catch (e) { } const m = memArr(); if (m.includes(f)) return false; m.push(f); if (m.length > 300) m.splice(0, m.length - 300); saveS(); syncSoon(); return true; }
+function memAdd(f) { try { if (window.Katya3MemDates) f = window.Katya3MemDates.absolute(f); } catch (e) { } const m = memArr(); if (m.includes(f)) return false; m.push(f); if (m.length > 300) m.splice(0, m.length - 300); saveS(); syncSoon(); return true; }
 const pmemId = (name, t) => "m" + sha1hex(String(name).trim().toLowerCase()).slice(0, 8) + "-" + (t ? factId(t) : "");
 function memPick(text, limit = 8) {
   const mem = memArr();
@@ -140,9 +140,9 @@ function turnContext(text) {
   }
   if (otherLang(text)) t += " " + window.t("talk.lang.other");   // на третьем языке — ответ на нём же (1.1.46)
   else if (isEnglish(text)) t += " " + window.t("talk.lang.en");   // спросили по-английски — ответ по-английски (второй язык)
-  try { const pc = payContext(text); if (pc) t += " " + pc; } catch (e) { }   // №891: «Платежи» с компьютера — Лира на телефоне знает
+  try { const pc = payContext(text); if (pc) t += " " + pc; } catch (e) { }   // №891: «Платежи» с компьютера — Катя на телефоне знает
   let mp = []; try { mp = memPick(text); } catch (e) { }
-  try { const rl = window.DewiarMemRules ? DewiarMemRules.line(rulesNow()) : ""; if (rl) t += " " + rl; } catch (e) { }   // 1.1.85: правила человека — к каждому вопросу
+  try { const rl = window.Katya3MemRules ? Katya3MemRules.line(rulesNow()) : ""; if (rl) t += " " + rl; } catch (e) { }   // 1.1.85: правила человека — к каждому вопросу
   return (rp ? rp.trim() + "\n\n" : "") + t + (n ? " " + n : "")
     + (mp.length ? "\n\nИз памяти о пользователе (подобрано к этому вопросу — используй, если к месту):\n- " + mp.join("\n- ") : "");
 }
@@ -166,7 +166,7 @@ function putProfile(msgs, text) {
 const NEW_CONV_RX = /^(?:давай(?:те)?\s+)?(?:начн(?:ем|и)|начать)\s+(?:новый\s+разговор|разговор\s+заново|сначала|заново|с\s+чистого\s+листа)$|^(?:забудь|сотри|очисти)\s+(?:наш\s+|этот\s+|весь\s+)?разговор$|^новый\s+разговор$|^новая\s+тема$/;
 
 /* ---------- персонажи и облик ---------- */
-const PERSONAS = window.DEWIAR_PERSONAS || [{ id: "lira", name: "Лира", style: "strings", color: "#9BD4FF", character: "Ты — Лира, голосовой помощник Dewiar.", focus: "", gender: "female", role: "Главная помощница", aliases: ["лира"] }];
+const PERSONAS = window.KATYA3_PERSONAS || [{ id: "katya", name: "Катя", style: "strings", color: "#9BD4FF", character: "Ты — Катя, голосовой помощник YaPro Katya_3 Осмысление.", focus: "", gender: "female", role: "Главная помощница", aliases: ["катя"] }];
 /* Свои персонажи на телефоне (19.10: «на телефоне нет функции создать персонажа», «хочу этот аватар»): имя, кто (он/она),
    роль, характер, облик из галереи, цвет. Хранятся в pref my_personas и стоят в PERSONAS после встроенных — дальше всё
    как у встроенных: имя зовёт, характер — в подсказке модели, облик — портретом. id «u…» — свои, встроенные не трогаем. */
@@ -187,25 +187,25 @@ function myPersonaFull(x) {
     role: role || (fem ? "Своя помощница" : "Свой помощник"),
     // характер с компьютера уже целиком («Ты — …») — как есть; свой короткий — с именем и ролью впереди
     character: (/^\s*Ты\s/.test(x.about || "") ? String(x.about).trim() : `Ты — ${x.name}${role ? ", " + role : ""}. ` + (String(x.about || "").trim() || (fem ? "Тёплая, внимательная и живая собеседница." : "Спокойный, внимательный и живой собеседник.")))
-      + " Ты — персонаж Dewiar: помогаешь делом (напоминания, заметки, звонки, поиск) и говоришь своим голосом и характером.",
+      + " Ты — персонаж YaPro Katya_3 Осмысление: помогаешь делом (напоминания, заметки, звонки, поиск) и говоришь своим голосом и характером.",
   });
 }
 function myPersonasApply() {
   for (let i = PERSONAS.length - 1; i >= 0; i--) if (PERSONAS[i].custom) PERSONAS.splice(i, 1);
   for (const x of myPersonas()) PERSONAS.push(myPersonaFull(x));
 }
-/* Готовые персонажи (идея №56, 03.11: «на компьютере Фемида, Доктор, Джарвис… — а на телефоне только Лира, Патрик и свой»):
-   те же шаблоны и специалисты, что в студии → «Персонажи» → «Готовые» (window.DEWIAR_GALLERY — personas.js, его собирает
+/* Готовые персонажи (идея №56, 03.11: «на компьютере Фемида, Доктор, Джарвис… — а на телефоне только Катя, Катерина и свой»):
+   те же шаблоны и специалисты, что в студии → «Персонажи» → «Готовые» (window.KATYA3_GALLERY — personas.js, его собирает
    android/tools/personas_json.py из core/personas.py). «Выбрать» — персонаж встаёт в команду и сразу отвечает; «Убрать» —
    уходит. Список id — в pref gal_personas, только на этом телефоне: как и на компьютере, готовых синхронизация не переносит
    (у каждого устройства свой набор). Пакетов знаний компьютера здесь нет — специализация словами в подсказке (focus). */
-const PGALLERY = window.DEWIAR_GALLERY || [];
+const PGALLERY = window.KATYA3_GALLERY || [];
 function galIds() { try { const l = JSON.parse(prefGet("gal_personas") || "[]"); return Array.isArray(l) ? l.filter(id => PGALLERY.some(g => g.id === id)) : []; } catch (e) { return []; } }
 function galNoFace() { try { const l = JSON.parse(prefGet("gal_noface") || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
 function galApply() {
   for (let i = PERSONAS.length - 1; i >= 0; i--) if (PERSONAS[i].gallery) PERSONAS.splice(i, 1);
   const at = PERSONAS.findIndex(p => p.custom);
-  // лица — только у Лиры и Патрика (1.0.55): Эва, Ника, Оскар, выбранные с этой версии, — абстракция (gal_noface);
+  // лица — только у Кати и Катерины (1.0.55): Эва, Ника, Оскар, выбранные с этой версии, — абстракция (gal_noface);
   // выбранные раньше остаются с лицом — привычный помощник не меняет облик без спроса
   const nf = galNoFace();
   const add = galIds().map(id => Object.assign({ main: false, skills: [], focus: "" }, PGALLERY.find(g => g.id === id), { gallery: true },
@@ -226,9 +226,9 @@ function galRemove(id) {
 }
 galApply();
 myPersonasApply();
-// с 0.4.27 встроенных двое — Лира и Патрик; выбранный прежде Агент, Джарвис, Эва или Кодер — теперь Лира
+// с 0.4.27 встроенных двое — Катя и Катерина; выбранный прежде Агент, Джарвис, Эва или Кодер — теперь Катя
 if (!PERSONAS.some(p => p.id === S.persona)) { S.persona = PERSONAS[0].id; try { prefSet("settings", JSON.stringify(S)); } catch (e) { } }
-const personaBase = () => (kidsOn() && window.DEWIAR_KIDS_PERSONA) || PERSONAS.find(p => p.id === S.persona) || PERSONAS[0];   // детский режим — Совёнок Уго
+const personaBase = () => (kidsOn() && window.KATYA3_KIDS_PERSONA) || PERSONAS.find(p => p.id === S.persona) || PERSONAS[0];   // детский режим — Совёнок Уго
 /* Образы (1.0.55, как на компьютере): тот же персонаж — другие причёска и наряд. Выбор — S.looks {id: {look, auto}};
    живое лицо и портрет — live/<live>-<образ>.webp; «Сама — по времени» — lookAuto (то же правило, что core/personas.py). */
 function lookShuffle(n, seed) {      // как core/personas._shuffle — один порядок на компьютере и телефоне
@@ -264,11 +264,26 @@ function setLook(look, auto) {
   const p = personaBase(); if (!(p.looks || []).length) return false;
   const pr = Object.assign({}, (S.looks || {})[p.id] || {});
   if (look === "next") { const ids = [""].concat(p.looks.map(x => x.id)); look = ids[(ids.indexOf(lookOf(p)) + 1) % ids.length]; auto = false; }
+  else if (look === "random") { const ids = p.looks.map(x => x.id), pool = ids.filter(x => x !== lookOf(p)); look = pool[Math.floor(Math.random() * pool.length)] || ids[0]; auto = false; }
   if (look !== undefined && look !== null) { pr.look = look; if (auto === undefined) pr.auto = false; }
   if (auto !== undefined) pr.auto = !!auto;
   S.looks = Object.assign({}, S.looks || {}, { [p.id]: pr }); saveS(); applyPersona();
   return true;
 }
+/* Катина косметичка: на первой установке Катя получает случайный образ — с самого начала она разная на каждом устройстве.
+   Выбор сохраняется в S.looks и держится, пока человек сам не сменит его кружком, «Случайно», «Обычная» или «Сама». */
+function ensureKatyaLook() {
+  try {
+    const p = PERSONAS.find(x => x.id === "katya");
+    if (!p || !(p.looks || []).length) return;
+    const all = S.looks || {};
+    if (Object.prototype.hasOwnProperty.call(all, "katya")) return;
+    const ids = p.looks.map(x => x.id);
+    S.looks = Object.assign({}, all, { katya: { look: ids[Math.floor(Math.random() * ids.length)], auto: false, generated: true } });
+    saveS();
+  } catch (e) { }
+}
+ensureKatyaLook();
 const lookName = (p, id) => id ? ((p.looks || []).find(x => x.id === id) || {}).name || "" : "Обычная";
 const hex2rgb = (h) => { const n = parseInt(h.replace("#", ""), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 let orb = null;
@@ -280,7 +295,7 @@ function applyPersona() {
   $("#who-img").src = p.avatar || miniOrb(p);
   const style = p.avatar && p.style !== "aura" ? "photo" : p.style;
   // портрет сдержанно (белый край вместо цветного кольца), голос — лучами, как на компьютере; тема — «Настройки» → «Оформление»
-  if (!orb) { orb = new DewiarEntity($("#orb"), { style, color: p.color, image: p.avatar || null, plate: true, live: p.live || "", soft: !!p.kids }); orb.set({ audible: false }); applyLook(true); liteApply(); tiltSync(); }
+  if (!orb) { orb = new Katya3Entity($("#orb"), { style, color: p.color, image: p.avatar || null, plate: true, live: p.live || "", soft: !!p.kids }); orb.set({ audible: false }); applyLook(true); liteApply(); tiltSync(); }
   else orb.configure({ style, color: p.color, image: p.avatar || null, live: p.live || "", soft: !!p.kids });
   orb.set({ state: state === "idle" ? "idle" : state });
   faceFor(p);
@@ -288,7 +303,7 @@ function applyPersona() {
 /* Наклон телефона — портрет «смотрит» на человека (просьба 14.10, параллакс без камеры). Датчик ориентации
    (deviceorientation, без разрешений): важна перемена наклона, а не поза — «как держит» подстраивается за пару секунд,
    и портрет возвращается к центру. Диск чуть поворачивается к человеку (CSS, до 7°), лицо сдвигается в глубину, живое
-   лицо переводит на него глаза (DewiarEntity.look). Выключено: «Оформление» → «Портрет следит за наклоном», «уменьшить
+   лицо переводит на него глаза (Katya3Entity.look). Выключено: «Оформление» → «Портрет следит за наклоном», «уменьшить
    движение» в системе, экран не виден (приложение свёрнуто) и альбомный экран — датчик не слушаем вовсе.
    По умолчанию выключено (отзыв 14.10: «быстро надоедает — под флагом, по умолчанию выключен»). */
 const TILT = { on: false, b0: null, g0: null, t: 0, x: 0, y: 0, raf: 0 };
@@ -370,9 +385,9 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 function faceFor(p) {
   if (!D.setFace) return;
   const c = document.createElement("canvas"); c.width = c.height = 192;
-  // №980 (23.11): «Лира — основной персонаж, а напоминания приходят от Патрика». Faces.save делает отданный облик текущим
+  // №980 (23.11): «Катя — основной персонаж, а напоминания приходят от Катерины». Faces.save делает отданный облик текущим
   // (по нему подписаны напоминания без «кто ставил» — с компьютера, из синхронизации), а фото грузится не сразу: облик
-  // Патрика, дорисованный после возврата к Лире, становился «текущим». Отдаём облик, только если персонаж всё ещё тот же
+  // Катерины, дорисованный после возврата к Кате, становился «текущим». Отдаём облик, только если персонаж всё ещё тот же
   const x = c.getContext("2d"), done = () => { if (personaBase().id !== p.id) return; try { D.setFace(p.id, p.name, p.color || "#8A9BFF", c.toDataURL("image/png").split(",")[1]); } catch (e) {} };
   x.save(); x.beginPath(); x.arc(96, 96, 96, 0, 7); x.clip();
   const g = x.createRadialGradient(80, 70, 10, 96, 96, 96);
@@ -399,10 +414,10 @@ function miniOrb(p) {          // значок персонажа без фот�
    портрета (S.voice_fx). calm — по умолчанию: фон в фирменных цветах, белый край портрета; graphite — почти чёрный;
    neon — как раньше: свечение и цвет персонажа. */
 // skins.js — общий с виджетом: все темы, и светлые (body.light — тёмный текст), и неоморфизм (body.neu — app.css)
-const PHONE_SKINS = (window.DEWIAR_SKINS || []).slice();
+const PHONE_SKINS = (window.KATYA3_SKINS || []).slice();
 const SKINS = PHONE_SKINS.length ? PHONE_SKINS.map(x => x.id) : ["brand"];
-const lookSkin = () => { let id = S.skin_auto === true && window.dewiarSkinAuto ? dewiarSkinAuto() : S.skin;   // «Тема — каждый день новая» (29.11)
-  id = (window.DEWIAR_SKIN_GONE || {})[id] || id;                         // 1.1.50: убранная тема — ближайшая из оставшихся
+const lookSkin = () => { let id = S.skin_auto === true && window.katya3SkinAuto ? katya3SkinAuto() : S.skin;   // «Тема — каждый день новая» (29.11)
+  id = (window.KATYA3_SKIN_GONE || {})[id] || id;                         // 1.1.50: убранная тема — ближайшая из оставшихся
   return SKINS.includes(id) ? id : SKINS.includes("neusky") ? "neusky" : SKINS[0]; };   // 20.10: по умолчанию — «Небесный»
 // 28.10: звонки — пять, выбрал владелец (звуки Android Open Source Project, Apache 2.0); фирменный — «Пульс».
 // Прежние (Струна, Чаша, Колодец…) убраны: у кого были выбраны — звенит «Пульс» (Sounds.current).
@@ -415,7 +430,7 @@ let lookBar = "";
 const lookFx = () => (["bars", "pulse", "wave"].includes(S.voice_fx) ? S.voice_fx : "bars");
 function applyLook(fromPersona) {
   SKINS.forEach(k => document.body.classList.toggle("skin-" + k, k === lookSkin()));
-  const sk = window.dewiarSkin ? dewiarSkin(lookSkin()) : {};
+  const sk = window.katya3Skin ? katya3Skin(lookSkin()) : {};
   document.body.classList.toggle("light", !!sk.light);
   document.body.classList.toggle("neu", !!sk.neu);
   document.body.classList.toggle("vivid", !!sk.vivid);
@@ -423,7 +438,7 @@ function applyLook(fromPersona) {
   // строка состояния и панель жестов — в цвет темы: светлым темам — светлые полосы и тёмные значки
   const bar = sk.neu ? getComputedStyle(document.body).getPropertyValue("--glass").trim() : (LOOK_BAR[sk.id] || "#0B0B10");
   try { if (D.bars && bar !== lookBar) { D.bars(/^#[0-9a-f]{6}$/i.test(bar) ? bar : "#0B0B10", !!sk.light); lookBar = bar; } } catch (e) { }
-  if (orb) { orb.tone = (window.dewiarSkin && dewiarSkin(lookSkin()).tone) || "mono"; orb.fx = lookFx(); }
+  if (orb) { orb.tone = (window.katya3Skin && katya3Skin(lookSkin()).tone) || "mono"; orb.fx = lookFx(); }
   if (!fromPersona) try { applyPersona(); } catch (e) { }       // свечение персонажа зависит от темы
 }
 
@@ -458,19 +473,19 @@ function setState(s) {
   triesCheck($("#stage").classList.contains("quiet"));                              // слушает или думает — примеры прячутся
   const m = $("#mic"); m.classList.toggle("on", s === "listening"); m.classList.toggle("busy", s === "thinking" || s === "speaking");
   const hm = $("#hmic"); if (hm) { hm.classList.toggle("on", s === "listening"); hm.classList.toggle("busy", s === "thinking" || s === "speaking"); }
-  D.keepScreen(s !== "idle" || !!(window.DewiarCall && DewiarCall.active()));     // идёт звонок «Близким» — экран не гаснет
+  D.keepScreen(s !== "idle" || !!(window.Katya3Call && Katya3Call.active()));     // идёт звонок «Близким» — экран не гаснет
   const duck = radio.on() && s !== "idle";        // пока слушаю и отвечаю — радио тише
   if (duck !== radioDucked) { radioDucked = duck; D.radioDuck(duck); }
   if (s === "idle") radio.resumeAfterTalk();
 }
 let radioDucked = false;
-/* «Лира показывает» (1.0.95, ui/assets/holo.js — тот же файл, что в виджете компьютера): объясняю или рассказываю —
+/* «Катя показывает» (1.0.95, ui/assets/holo.js — тот же файл, что в виджете компьютера): объясняю или рассказываю —
    портрет раскрывается в круглое окно с образом из частиц (Сатурн, кит, лиса в лесу, дождь), потом снова лицо.
    Без лишнего запроса к модели; в лёгком режиме, без WebGL и на слабом телефоне — не показываем. «Ещё → Оформление →
    Лёгкий режим» — переключатель «Образы из частиц». */
 let holoP = null, holoHost = null;
 function holoPlacePhone(host) {
-  // экран кончается на середине строки «Говорю · Стоп» — она лежит на его крае капсулой, как «Лира · Стоп» в виджете
+  // экран кончается на середине строки «Говорю · Стоп» — она лежит на его крае капсулой, как «Катя · Стоп» в виджете
   const sb = $("#statebar").getBoundingClientRect(), h = Math.max(160, Math.round(sb.top + sb.height / 2));
   const o = $("#orbwrap").getBoundingClientRect(), cx = o.left + o.width / 2, full = cx * 2 >= innerWidth - 4;
   // планшет лёжа: портрет в левой колонке, ответ справа — экран только над левой колонкой
@@ -585,8 +600,8 @@ function frameAnswer(t) {      // ответ готов: длинный — с �
   // ответ с картинкой: «Скачать» сохраняет картинку, а не текст ответа (07.12: «нажал — „Сохранено: …md“, а картинки в
   // скачанных нет»)
   const media = (turnMedia || []).filter(x => x && (x.full || x.src)).slice(0, 4);
-  b.innerHTML = `<div class="ans">${mdAnswer(t)}${turnMedia && window.DewiarRich ? DewiarRich.gallery(turnMedia) : ""}</div><div class="acts"><button data-a="copy">${ICON_COPY}Копировать</button><button data-a="note">${ICON_NOTE}В заметки</button><button data-a="save">${ICON_SAVE}${media.length ? (media.length > 1 ? "Скачать картинки" : "Скачать картинку") : "Скачать"}</button></div>`;
-  if (window.DewiarRich) DewiarRich.diagrams(b.querySelector(".ans"));   // ```mermaid — схемой
+  b.innerHTML = `<div class="ans">${mdAnswer(t)}${turnMedia && window.Katya3Rich ? Katya3Rich.gallery(turnMedia) : ""}</div><div class="acts"><button data-a="copy">${ICON_COPY}Копировать</button><button data-a="note">${ICON_NOTE}В заметки</button><button data-a="save">${ICON_SAVE}${media.length ? (media.length > 1 ? "Скачать картинки" : "Скачать картинку") : "Скачать"}</button></div>`;
+  if (window.Katya3Rich) Katya3Rich.diagrams(b.querySelector(".ans"));   // ```mermaid — схемой
   wirePics(b);
   b.querySelector('[data-a="copy"]').onclick = () => ansAct("copy", t);
   b.querySelector('[data-a="note"]').onclick = () => ansAct("note", t);
@@ -602,7 +617,7 @@ function ansAct(a, t) {
   if (a === "copy") return copyText(t).then(ok => toast(ok ? "Скопировано" : "Не получилось скопировать"));
   if (a === "note") {
     const n = notes();
-    if (n.some(x => x.text === t)) return toast(`Уже в заметках: «${title}»`, 2600);     // нажали второй раз — не дублируем
+    if (n.some(x => x.text === t)) return toast(`Уже в заметках: «${title}»`, 2600);     // нажали второй раз — не дубКатюем
     n.push({ id: uid("n"), title, text: t, time: Date.now() }); saveNotes(n); return toast(`В заметках: «${title}»`, 2800);
   }
   if (a === "save") {

@@ -2,14 +2,14 @@
 
 Поддельная Jira (свой сервер, токен Bearer) на localhost: 130 задач с историей статусов —
 - загрузка постранично (по 50) и с курсором: не уложились в бюджет — следующий вызов продолжает, задачи не теряются и не
-  дублируются; повторная загрузка тянет только изменённое (updated >= прошлый раз − запас);
+  дубКатюются; повторная загрузка тянет только изменённое (updated >= прошлый раз − запас);
 - «кто сделал» — исполнитель в момент закрытия, а не нынешний и не автор задачи; вехи «взято в работу» и «закрыто»
   по категориям статусов из самой Jira (названия русские);
 - одно действие помощницы jira: overview / people / person (имя по-русски → латиница из Jira) / stuck / changes / mine /
   find / issue;
 - токен — настройка secret: не попадает в текст навыка и в поручения дел (модель его не видит), поле со звёздочками;
 - плохой токен — понятная ошибка, а не трассировка;
-- страница плагина: сводка, график, люди, застрявшее — без ошибок, с фальшивым мостом dewiar."""
+- страница плагина: сводка, график, люди, застрявшее — без ошибок, с фальшивым мостом katya3."""
 import json
 import re
 import os
@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 PLUG = ROOT / "data/plugins/jira"
 fails = []
 
@@ -161,7 +161,7 @@ BASE = f"http://127.0.0.1:{srv.server_port}"
 
 class Mcp:
     def __init__(self, data, settings):
-        env = dict(os.environ, DEWIAR_PLUGIN_DATA=str(data), DEWIAR_PLUGIN_SETTINGS=json.dumps(settings), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
+        env = dict(os.environ, KATYA3_PLUGIN_DATA=str(data), KATYA3_PLUGIN_SETTINGS=json.dumps(settings), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
         env.pop("HTTPS_PROXY", None); env.pop("HTTP_PROXY", None); env.pop("https_proxy", None); env.pop("http_proxy", None)
         self.p = subprocess.Popen([sys.executable, str(PLUG / "server.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, text=True)
         self.n = 0
@@ -189,7 +189,7 @@ SET = {"url": BASE + "/browse/AI-1", "token": TOKEN, "projects": "AI"}
 # ---------- инструменты ----------
 m = Mcp(tmp / "a", SET)
 tools = m.rpc("tools/list")["tools"]
-vis = [t["name"] for t in tools if not (t.get("_meta") or {}).get("dewiar/page")]
+vis = [t["name"] for t in tools if not (t.get("_meta") or {}).get("katya3/page")]
 ok(vis == ["jira"], f"помощнице видно одно действие jira (подсказка не раздувается): {vis}")
 ok(all((t.get("annotations") or {}).get("readOnlyHint") for t in tools), "все действия — только чтение (без «Выполнить?»)")
 r, e = m.call("jira_check")
@@ -198,8 +198,8 @@ ok(SEEN["auth"] == {f"Bearer {TOKEN}"}, "личный токен — загол�
 
 # ---------- загрузка ----------
 import importlib.util  # noqa: E402
-os.environ["DEWIAR_PLUGIN_DATA"] = str(tmp / "a")
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(SET)
+os.environ["KATYA3_PLUGIN_DATA"] = str(tmp / "a")
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps(SET)
 spec = importlib.util.spec_from_file_location("jira_server", PLUG / "server.py")
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 os.environ.update(NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
@@ -268,23 +268,23 @@ ok(isinstance(ch["done"], list) and "new_bugs" in ch, "за сутки: закр
 m.close()
 
 # ---------- доски ----------
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="https://x/secure/RapidBoard.jspa?rapidView=25&projectKey=AI; NSHIELD"))
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="https://x/secure/RapidBoard.jspa?rapidView=25&projectKey=AI; NSHIELD"))
 cfg = S.settings()
 ok(cfg["boards"] == [25] and cfg["projects"] == ["NSHIELD"], f"ссылка на доску и ключ проекта вперемешку: {cfg}")
 sc = S.scope(cfg)
 ok(sc == 'project in ("NSHIELD") OR (project = AI AND labels = asr)', f"доска — её фильтр из Jira, без сортировки доски: {sc}")
 # владелец 26.11: «вторую доску через запятую вставил — не видит»: две ссылки через запятую, хвосты &selectedIssue / &quickFilter
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="https://j.x/secure/RapidBoard.jspa?rapidView=25&projectKey=AI&selectedIssue=AI-311,"
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="https://j.x/secure/RapidBoard.jspa?rapidView=25&projectKey=AI&selectedIssue=AI-311,"
                                                    "https://j.x/secure/RapidBoard.jspa?rapidView=31&projectKey=NSHIELD&quickFilter=7\nWEB"))
 cfg2 = S.settings()
 ok(cfg2["boards"] == [25, 31] and cfg2["projects"] == ["WEB"], f"две доски через запятую и проект строкой ниже — все три: {cfg2}")
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="99"))
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps(dict(SET, projects="99"))
 try:
     S.scope(S.settings()); e = ""
 except S.JiraError as x:
     e = str(x)
 ok("доска 99 не открылась" in e and "нет к ней доступа" in e, f"нет доступа к доске — так и сказано: {e}")
-os.environ["DEWIAR_PLUGIN_SETTINGS"] = json.dumps(SET)
+os.environ["KATYA3_PLUGIN_SETTINGS"] = json.dumps(SET)
 
 # ---------- плохой токен ----------
 m2 = Mcp(tmp / "b", dict(SET, token="wrong"))
@@ -336,7 +336,7 @@ ok(cl["token"] == "abcdef", "токен сохраняется без пробе
 js = (ROOT / "ui/studio/plugins.js").read_text(encoding="utf-8")
 ok('s.type === "secret"' in js and 'type="password"' in js, "в карточке плагина токен — поле со звёздочками")
 
-# ---------- события для «Пульта» (26.11: «Лира при перемещении задачи в новый статус — оповещать? кто что добавил, закрыл») ----------
+# ---------- события для «Пульта» (26.11: «Катя при перемещении задачи в новый статус — оповещать? кто что добавил, закрыл») ----------
 _d = S.load()
 _d.pop("watch_at", None)
 S.save(_d)
@@ -365,7 +365,7 @@ ok(S.watch()["events"] == [], "и не повторяется")
 _d = S.load(); _d.pop("watch_sent", None); _d["watch_at"] = int(time.time()) - 30; S.save(_d)
 ok(S.watch()["events"] == [], "учёт прежней версии (без списка отданного) — без лавины за 6 часов")
 tl = [t["name"] for t in S.TOOLS]
-ok("jira_watch" in tl and next(t for t in S.TOOLS if t["name"] == "jira_watch")["_meta"] == {"dewiar/page": True}, "jira_watch модели не виден")
+ok("jira_watch" in tl and next(t for t in S.TOOLS if t["name"] == "jira_watch")["_meta"] == {"katya3/page": True}, "jira_watch модели не виден")
 
 # ---------- страница ----------
 page = S.page({"days": 30})
@@ -404,7 +404,7 @@ page["graph"] = RICH
 page["overview"]["projects"] = ["AI", "NSHIELD"]
 page["overview"]["by_project"] = [{"project": "AI", "done": 31, "created": 20, "in_progress": 7}, {"project": "NSHIELD", "done": 12, "created": 9, "in_progress": 4}]
 from playwright.sync_api import sync_playwright  # noqa: E402
-BRIDGE = """window.calls = []; window.PAGE = %s; window.dewiar = {
+BRIDGE = """window.calls = []; window.PAGE = %s; window.katya3 = {
   run: async (t, a) => { calls.push([t, a]); if (t === 'jira_page') return { ok: true, data: Object.assign({}, PAGE, a && a.person ? { person: PERSON } : {}) };
     if (t === 'jira_task') return { ok: true, data: TASK };
     if (t === 'jira_sync') return { ok: true, data: { done: true, loaded: 0, issues: 130, total: 0 } }; return { ok: true, data: {} }; },
@@ -499,7 +499,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     ok(pg.is_visible("#person") and "Maria" in pg.inner_text("#person"), "щелчок по человеку — что закрыл и что в работе")
     pg.click("#p-ask")
-    ok(any(c[0] == "ask" and "Jira" in c[1] for c in pg.evaluate("calls")), "«Спросить Лиру про …» — фраза в чат")
+    ok(any(c[0] == "ask" and "Jira" in c[1] for c in pg.evaluate("calls")), "«Спросить Катю про …» — фраза в чат")
     pg.screenshot(path="/tmp/claude-0/jira_people.png", full_page=True)
     pgd = b.new_page(viewport={"width": 1180, "height": 900})
     pgd.on("pageerror", lambda e: errs.append(str(e)))

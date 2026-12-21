@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-DEWIAR VOICES — живые голоса персонажей на своей видеокарте (Qwen3-TTS, Apache-2.0).
+KATYA3 VOICES — живые голоса персонажей на своей видеокарте (Qwen3-TTS, Apache-2.0).
 
-Одна служба на сервере, как распознавание GigaAM (dewiar-asr): модель держится в памяти, запросы идут по одному
+Одна служба на сервере, как распознавание GigaAM (katya3-asr): модель держится в памяти, запросы идут по одному
 на видеокарту, а длинный ответ звучит по фразам — первая фраза начинает играть, пока считаются следующие.
 
 Два движка:
@@ -14,11 +14,11 @@ DEWIAR VOICES — живые голоса персонажей на своей �
 
 Откуда берутся голоса:
   • встроенные дикторы Qwen (serena, vivian, ono_anna, sohee — женские; aiden, ryan, dylan, eric, uncle_fu — мужские).
-    Ими персонажи Dewiar говорят с первого дня, без настройки;
+    Ими персонажи YaPro Katya_3 Осмысление говорят с первого дня, без настройки;
   • свой голос по образцу: 5–30 секунд чистой речи и её текст — голос повторяется по образцу (модель Base);
   • голос по описанию: «тёплый женский голос, лет тридцать, с лёгкой улыбкой» — модель VoiceDesign один раз говорит
     пробную фразу, понравившийся вариант сохраняется как образец, и дальше голос звучит одинаково.
-Кому какой голос — в voices.json: personas (персонаж Dewiar → голос) сильнее aliases (имя от приложения → голос).
+Кому какой голос — в voices.json: personas (персонаж YaPro Katya_3 Осмысление → голос) сильнее aliases (имя от приложения → голос).
 Всё это настраивается в панели («Голоса»), руками править файл не нужно.
 
 API (только стандартная библиотека; стандарт OpenAI там, где он есть):
@@ -183,7 +183,7 @@ def resolve(voice: str = "", persona: str = "", gender: str = "", lang: str = "R
     """Какой голос звучит: персонаж → псевдоним → свой голос → встроенный → голос по умолчанию для пола.
     Встроенные выключены (TTS_BUILTIN=0) — вместо них голос по умолчанию для пола, если он свой, или любой свой того же пола.
     Речь не по-русски — сначала свой английский голос персонажа (personas_en, 14.11: владелец — «дать англоязычным
-    пользователям нормальные голоса для Лиры и Патрика»: русский образец по-английски звучит с акцентом)."""
+    пользователям нормальные голоса для Кати и Катерины»: русский образец по-английски звучит с акцентом)."""
     c = cfg_load()
     p = (persona or "").strip().lower()
     en = c["personas_en"].get(p) or c["personas_en"].get((voice or "").strip().lower()) if lang != "Russian" else ""
@@ -255,10 +255,10 @@ def plain(text: str) -> str:
 
 
 # Ударения, в которых RUAccent ошибается (владелец 29.10, урок «Совет ИИ»: «Па́трик, а не Патри́к; пото́м, а не по́том»).
-# Слово с любым окончанием (Патрика, Патрику…) — ударение на месте основы; регистр первой буквы сохраняется. Свои слова —
+# Слово с любым окончанием (Катерины, Катерине…) — ударение на месте основы; регистр первой буквы сохраняется. Свои слова —
 # файлом stress.json рядом со службой (или TTS_STRESS_FILE): {"слово": "сл+ово"} — без перезапуска кода, после «Обновить службу».
-STRESS_FIX = [("патрик", "п+атрик", r"(?:а|у|ом|е|и|ов|ам|ами|ах)?"), ("потом", "пот+ом", ""), ("девиар", "деви+ар", ""),
-              ("дэвиар", "дэви+ар", ""), ("dewiar", "деви+ар", "")]
+STRESS_FIX = [("катерина", "п+атрик", r"(?:а|у|ом|е|и|ов|ам|ами|ах)?"), ("потом", "пот+ом", ""), ("девиар", "деви+ар", ""),
+              ("дэвиар", "дэви+ар", ""), ("katya3", "деви+ар", "")]
 
 
 def _stress_rules():
@@ -296,7 +296,7 @@ def ref_tail(text: str) -> str:
 
 
 def stress_marks(text: str) -> str:
-    """Знак ударения после гласной (Дэвиа́р — так пишет Dewiar для серверных голосов) → «+» перед ней, как у ESpeech."""
+    """Знак ударения после гласной (Дэвиа́р — так пишет YaPro Katya_3 Осмысление для серверных голосов) → «+» перед ней, как у ESpeech."""
     return re.sub(r"([%s])\u0301" % VOWELS, r"+\1", text)
 
 
@@ -372,7 +372,7 @@ def trim(a: np.ndarray, sr: int = OUT_SR) -> np.ndarray:
     on = np.where(rms > max(0.006, rms.max() * 0.02))[0]
     if on.size == 0:
         return a[:0]
-    # начало — тоже по тихому порогу и с запасом 80 мс: тихое первое слово («Что у нас с Ивановым» — Патрик «съедал»
+    # начало — тоже по тихому порогу и с запасом 80 мс: тихое первое слово («Что у нас с Ивановым» — Катерина «съедал»
     # «Что», отзыв зрителей уроков 29.10) не срезается; громкость уровня фразы считаем по громкой части (on)
     head = np.where(rms > max(0.003, rms.max() * 0.008))[0]
     s = max(0, (min(on[0], head[0] if head.size else on[0]) - 8) * fr)
@@ -574,7 +574,7 @@ class Engine:
         return m
 
     def relieve(self, keep=""):
-        """Видеопамяти не хватило посреди озвучки (06.12, кабинет: «Голоса Dewiar не работают с 22:46 — CUDA out of memory»,
+        """Видеопамяти не хватило посреди озвучки (06.12, кабинет: «Голоса YaPro Katya_3 Осмысление не работают с 22:46 — CUDA out of memory»,
         карта общая с векторизацией и реранкером): выгрузить остальные модели голосов и отдать кэш PyTorch — и ещё раз."""
         for r in [r for r in list(self.models) if r != keep]:
             self.unload(r)
@@ -797,7 +797,7 @@ def synth_iter(text, spec, speed=1.0, lang="Russian"):
         spec = dict(spec, engine="qwen")
         text = text.replace("+", "")
     if lang != "Russian":                            # владелец 14.11: по-английски имя звучит верно только как «Deviar»
-        text = re.sub(r"(?i)dewiar", lambda m: "Deviar" if m.group(0)[0].isupper() else "deviar", text)
+        text = re.sub(r"(?i)katya3", lambda m: "Deviar" if m.group(0)[0].isupper() else "deviar", text)
     parts = split_text(text)
     groups = [parts[:1]] + [parts[k:k + BATCH] for k in range(1, len(parts), BATCH)] if parts else []
     if role_for(spec) == "espeech" and len(parts) > 1:
@@ -1045,7 +1045,7 @@ def parse_multipart(ctype: str, body: bytes):
 
 
 class H(BaseHTTPRequestHandler):
-    server_version = "dewiar-voices/1"
+    server_version = "katya3-voices/1"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):
@@ -1105,8 +1105,8 @@ class H(BaseHTTPRequestHandler):
         if u.path in ("/v1/audio/voices", "/v1/voices"):
             return self._json(200, voices_public())
         if u.path in ("/v1/models", "/models"):
-            return self._json(200, {"object": "list", "data": [{"id": "qwen3-tts", "object": "model", "owned_by": "dewiar"},
-                                                               {"id": "tts-1", "object": "model", "owned_by": "dewiar"}]})
+            return self._json(200, {"object": "list", "data": [{"id": "qwen3-tts", "object": "model", "owned_by": "katya3"},
+                                                               {"id": "tts-1", "object": "model", "owned_by": "katya3"}]})
         m = re.match(r"^/v1/voices/([a-z0-9_-]+)/sample$", u.path)
         if m:
             if not self._key_ok(ADMIN_KEY):

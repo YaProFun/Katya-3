@@ -1,16 +1,16 @@
 """28.10, пользователь: «Сказал: найди у меня в заметках рецепты блюд и покажи их в браузере красиво оформленными. Найти
 нашла, но потом создала кучу питоновских скриптов, и вроде создала HTML-разметку, но не в файле, а в самом чате, и начала
 зачитывать его структуру со всеми тегами». Теперь: инструмент show_page (файл в «Страницы» + браузер), подсказка модели,
-когда просят страницу; HTML в ответе — Лира сама сохраняет страницей и открывает; теги и CSS вслух не читаются."""
+когда просят страницу; HTML в ответе — Катя сама сохраняет страницей и открывает; теги и CSS вслух не читаются."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json
 import os
 import sys
 import tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_DRY_RUN=str(tmp / "launch.log"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_DRY_RUN=str(tmp / "launch.log"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -88,7 +88,7 @@ ok(doc.startswith("<!DOCTYPE html>") and doc.endswith("</html>"), "HTML-доку
 ok(Q.page_html_in("```html\n<html><body>a</body></html>\n```").startswith("<html>"), "и в блоке ```html")
 ok(Q.page_html_in("Обычный ответ без страницы, a < b.") == "", "обычный ответ — не страница")
 eng = srctext.text(ROOT, "core/engine_answer.py")
-ok('self.toolbox.run("show_page"' in eng and "page_html_in(step_text)" in eng, "HTML в ответе — Лира сама сохраняет страницей и открывает")
+ok('self.toolbox.run("show_page"' in eng and "page_html_in(step_text)" in eng, "HTML в ответе — Катя сама сохраняет страницей и открывает")
 
 
 # голос: ни тегов, ни CSS

@@ -2,7 +2,7 @@
 и молчал: строку перекодировали в UTF-8, а шапка говорила encoding="windows-1251", и парсер падал на заглавной «И»."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import insight as I  # noqa: E402
 fails = []

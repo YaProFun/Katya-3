@@ -1,4 +1,4 @@
-"""Музыка голосом: свой список радиостанций (radio.json на сайте Dewiar — его правит администратор) и разбор фраз
+"""Музыка голосом: свой список радиостанций (radio.json на сайте YaPro Katya_3 Осмысление — его правит администратор) и разбор фраз
 «включи музыку», «поставь джаз», «что-нибудь спокойное», «дальше», «выключи музыку» — без языковой модели.
 
 Список (Catalog): сразу — копия на диске или встроенный data/radio.json, а свежий с сайта (адрес из настроек, иначе
@@ -14,8 +14,8 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.music")
-DEFAULT_URL = "https://dewiar.pro/dwrapp/radio.json"
+log = logging.getLogger("katya3.music")
+DEFAULT_URL = "https://katya3.local/dwrapp/radio.json"
 REFRESH = 6 * 3600
 
 # Как люди называют настроение и жанр (начало слова) → слова из тегов станций в radio.json
@@ -100,7 +100,7 @@ def genre_tag(query):
 
 
 def _lead(text):
-    """«Лира, включи музыку», «Будь добра, пауза», «включи, пожалуйста, джаз» — обращение и вежливость снимает общий слой
+    """«Катя, включи музыку», «Будь добра, пауза», «включи, пожалуйста, джаз» — обращение и вежливость снимает общий слой
     core/lead.py (1.1.97, набор «Музыки»: с ними понималось 9 % — всё уходило модели); телефон — так же (leadparse.js)."""
     return __import__("lead").strip(text or "")
 
@@ -130,7 +130,7 @@ def _stem(w):
 
 
 class Catalog:
-    """Список станций Dewiar: url_fn() — адрес из настроек (пусто — DEFAULT_URL), cache_path — копия с сайта,
+    """Список станций YaPro Katya_3 Осмысление: url_fn() — адрес из настроек (пусто — DEFAULT_URL), cache_path — копия с сайта,
     bundled_path — встроенный список. Потокобезопасен; обновление с сайта — в фоновом потоке."""
 
     def __init__(self, url_fn, cache_path, bundled_path, custom_fn=None):

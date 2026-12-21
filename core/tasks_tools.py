@@ -381,7 +381,7 @@ class ToolsMixin:
                     v = guard.check_command(cmd, cwd=str(c.work))
                     if v["level"] == "block":
                         t.journal(f"🛡 Защита не дала: {cmd} — {v['reason']}")
-                        return f"Защита Dewiar запретила эту команду: {v['reason']}. Найди другой путь."
+                        return f"Защита YaPro Katya_3 Осмысление запретила эту команду: {v['reason']}. Найди другой путь."
                     warn = guard.describe_warn(v) + " " if v["level"] == "warn" else ""
                     if warn or not self.host.code_auto_run():
                         okd, why = self._permit(t, "code_run" + (":" + cmd if warn else ""), f"Задача «{t.title}»: {warn}выполнить в проекте «{cmd}»?")
@@ -413,7 +413,7 @@ class ToolsMixin:
         blocked, force, warn_q = self.host.toolbox.guard(name, args)
         if blocked:
             t.journal(f"🛡 Защита не дала: {name} — {blocked}")
-            return f"Защита Dewiar запретила это: {blocked}. Так делать нельзя — найди другой путь или спроси пользователя."
+            return f"Защита YaPro Katya_3 Осмысление запретила это: {blocked}. Так делать нельзя — найди другой путь или спроси пользователя."
         if need or force:
             okd, why = self._permit(t, name, f"Задача «{t.title}»: {warn_q or self.host.toolbox.describe(name, args)}")
             if not okd:
@@ -435,7 +435,7 @@ class ToolsMixin:
             return f"Ошибка: {e}"
 
     def _check_deleted(self, t, args, out):
-        """Проверка кодом после шага (Лира 2, глубокая дорожка): delete_files сказал «в корзине» — смотрим сами, что этих
+        """Проверка кодом после шага (Катя 2, глубокая дорожка): delete_files сказал «в корзине» — смотрим сами, что этих
         путей больше нет; остались — так и пишем модели (и в журнал), а не верим словам. Удаляли найденные file_dupes
         лишние копии — в задаче счёт: сколько удалено, сколько осталось (t.data["dupes"]["removed"])."""
         from pathlib import Path as _P

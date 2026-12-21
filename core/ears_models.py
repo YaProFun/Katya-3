@@ -18,7 +18,7 @@ class ModelsMixin:
         if self.vosk_model is None:
             if not self.names_off:            # слух ещё запускается — соберём, когда будет модель
                 return
-            # модели имён нет (не скачалась): быстрого слуха нет, имена — только в распознанной фразе («Патрик, …»)
+            # модели имён нет (не скачалась): быстрого слуха нет, имена — только в распознанной фразе («Катерина, …»)
             from listen import NoSpotter
             self.spotter = NoSpotter()
             self.asr_names = sorted(self.personas.wake_map(only=only))
@@ -55,7 +55,7 @@ class ModelsMixin:
         self._names_note()
 
     def _all_aliases(self, kids):
-        """Имена всех персонажей — для явной речи (удержание кнопки): «Патрик, …» переключает и тогда, когда слух по имени —
+        """Имена всех персонажей — для явной речи (удержание кнопки): «Катерина, …» переключает и тогда, когда слух по имени —
         только на активного (19.11: ложные срабатывания). Детский режим — только друг ребёнка."""
         if kids and kids.on():
             self.held_aliases = dict(self.aliases)
@@ -142,7 +142,7 @@ class ModelsMixin:
         prof = self.s.active_llm()
         self.status.update(stt=self.stt.name, stt_ready=getattr(self.stt, "ready", True),
                            tts={"piper": "Piper", "vosk": "Vosk TTS" + ("" if self.vosk_tts.ready else " (загружается, пока Piper)"),
-                                "remote": "Голос Dewiar" if (tt.get("remote") or {}).get("cloud") else "Удалённый голос", "elevenlabs": "ElevenLabs", "espeak": "Голос Windows" if os.name == "nt" else "Голос Mac" if sys.platform == "darwin" else "eSpeak", "off": "Выключен"}.get(tt["engine"], tt["engine"]),
+                                "remote": "Голос YaPro Katya_3 Осмысление" if (tt.get("remote") or {}).get("cloud") else "Удалённый голос", "elevenlabs": "ElevenLabs", "espeak": "Голос Windows" if os.name == "nt" else "Голос Mac" if sys.platform == "darwin" else "eSpeak", "off": "Выключен"}.get(tt["engine"], tt["engine"]),
                            llm=(prof or {}).get("name", ""))
         self.emit("status", status=self.status)
 
@@ -151,8 +151,8 @@ class ModelsMixin:
         low_priority()
         self._names_note()
         if self.s.get("tts", "engine") == "vosk":
-            # №1334 (05.12, Windows): Hugging Face обрывался, GigaAM пытался скачаться 17 минут — и всё это время Лира
-            # говорила аварийным голосом, хотя её голос Vosk лежит на сайте Dewiar. Голос — первым (он грузится в своём
+            # №1334 (05.12, Windows): Hugging Face обрывался, GigaAM пытался скачаться 17 минут — и всё это время Катя
+            # говорила аварийным голосом, хотя её голос Vosk лежит на сайте YaPro Katya_3 Осмысление. Голос — первым (он грузится в своём
             # потоке), точное распознавание — следом; до него слушает запасная модель или сервер
             self.ensure_vosk_tts()
         text_only = bool(self.s.get("ui", "text_mode"))         # №876: микрофона нет — распознавание не нужно, запуск быстрее
@@ -172,7 +172,7 @@ class ModelsMixin:
             if not ok:
                 self._names_note()
                 try:
-                    if self._stt_temp_server():                # №513: временно — сервер Dewiar, выбор человека помним
+                    if self._stt_temp_server():                # №513: временно — сервер YaPro Katya_3 Осмысление, выбор человека помним
                         self.note("")
                 except Exception:  # noqa: BLE001
                     log.exception("распознавание: временная замена")
@@ -187,7 +187,7 @@ class ModelsMixin:
         if "библиотеки" in err:
             import pydeps
             return (f"Точное распознавание речи (GigaAM) не запустилось: {err}. Пока слушаю запасной моделью — она ошибается "
-                    f"чаще. Починить: {pydeps.fix_hint()}. Или распознавание через облако: студия → «Слух» → «Dewiar Облако».")
+                    f"чаще. Починить: {pydeps.fix_hint()}. Или распознавание через облако: студия → «Слух» → «Legasy Brain 🧠».")
         return f"GigaAM не загрузился: {err}. Работаю на Vosk."
 
     # ---------- модели на этом компьютере: что скачано и кнопка «Скачать» (студия «Слух» и «Голос») ----------
@@ -305,7 +305,7 @@ class ModelsMixin:
         return {"started": True}
 
     def _mirror(self, key):
-        """Модель на своём сайте (dewiar.pro/dwrapp): {"url", "sha256", …} или None."""
+        """Модель на своём сайте (katya3.local/dwrapp): {"url", "sha256", …} или None."""
         try:
             return self.updater.model(key) if self.updater else None
         except Exception as e:  # noqa: BLE001
@@ -343,7 +343,7 @@ class ModelsMixin:
             except Exception as e:  # noqa: BLE001
                 err = str(e)
                 if isinstance(e, ImportError):
-                    err = "не установлена библиотека vosk-tts — выполните в терминале: sudo /opt/dewiar/dewiar-env"
+                    err = "не установлена библиотека vosk-tts — выполните в терминале: sudo /opt/katya3/katya3-env"
                 self.vosk_tts.error = err
                 n = self._vosk_fails = getattr(self, "_vosk_fails", 0) + 1
                 wait = VOSK_RETRY_MIN * 60 * min(2 ** (n - 1), 12)      # 30 мин, час, 2, 4, 6 часов
@@ -380,7 +380,7 @@ class ModelsMixin:
             self._piper_retry_at = time.monotonic() + 30 * 60
             if self.s.get("tts", "engine") == "vosk" and (self.vosk_tts.ready or getattr(self, "_vosk_loading", False)):
                 # №1334: основной голос — Vosk, а Piper только запасной: «говорю аварийным голосом» было неправдой и
-                # висело в окне, хотя Лира уже говорила своим голосом
+                # висело в окне, хотя Катя уже говорила своим голосом
                 self.note("" if self.vosk_tts.ready else "Загружаю голос персонажа — пока говорю голосом системы")
             else:
                 self.note("Голос не скачался — пока говорю голосом системы; попробую снова через полчаса")

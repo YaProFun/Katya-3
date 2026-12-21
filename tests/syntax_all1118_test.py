@@ -5,7 +5,7 @@ js_scan), встроенные <script> страниц, CSS, YAML, TOML, XML/SVG
 файлах — 0 ложных, на 228 сломанных — найдено 227."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import syntaxcheck as S  # noqa: E402
 import textedit as TE  # noqa: E402

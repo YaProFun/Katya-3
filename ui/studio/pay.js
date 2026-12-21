@@ -69,9 +69,9 @@ function pyMoWire() {
    плитками (значок с кольцом доли, сумма, процент, сколько покупок); нажали плитку — ниже только её траты.
    Категории — как их показывает ядро (money.show_category: «Еда» со столовой — «Кафе и рестораны», остальное — «Продукты»). */
 const SP = { per: "month", off: 0, cat: "", data: null, scope: "me", fam: false };
-const SP_ORDER = DewiarSpend.ORDER, spIcon = DewiarSpend.icon, spHue = DewiarSpend.hue;
-const spIso = DewiarSpend.iso, spRange = DewiarSpend.range;
-const spTitle = (per, off, a, b) => off === 0 && per === "month" ? PY_MONF[a.getMonth()] : DewiarSpend.title(per, off, a, b);
+const SP_ORDER = Katya3Spend.ORDER, spIcon = Katya3Spend.icon, spHue = Katya3Spend.hue;
+const spIso = Katya3Spend.iso, spRange = Katya3Spend.range;
+const spTitle = (per, off, a, b) => off === 0 && per === "month" ? PY_MONF[a.getMonth()] : Katya3Spend.title(per, off, a, b);
 /* «Я · Семья» (1.1.52, владелец 07.12: «если добавится супруга — органично, продуманно и чётко»): переключатель — только
    когда в семье кто-то есть; «Семья» — траты всех из ядра (family.entries: свои из «Денег», близких — присланные, в валюте
    человека по курсу), у каждой — кто; под итогом — кто сколько, лимит месяца — там же */
@@ -129,7 +129,7 @@ function spPeople(d, tot) {
 // по дням (владелец 08.12: «много записей… может пагинацию или по дням, скроллю — аж подтормаживает»): заголовок дня с суммой,
 // в строке — время и категория; сразу — неделя дней с тратами, «Ещё N дней» дописывает следующие, не перестраивая страницу
 function spOps(list) {
-  const S_ = DewiarSpend, ops = (SP.cat ? list.filter(x => (x.cat || x.category || "Другое") === SP.cat) : list).slice().sort(S_.newest);   // новые сверху (1.1.54)
+  const S_ = Katya3Spend, ops = (SP.cat ? list.filter(x => (x.cat || x.category || "Другое") === SP.cat) : list).slice().sort(S_.newest);   // новые сверху (1.1.54)
   if (!ops.length) return "";
   const key = [SP.per, SP.off, SP.cat, SP.scope].join("|");
   if (SP.dkey !== key) { SP.dkey = key; SP.ndays = S_.DAYS_PAGE; }
@@ -141,20 +141,20 @@ function spOps(list) {
 function spDays(days, cur) {
   return days.map(g => `<div class="sp-dg"><h4 tabindex="-1"><b>${escH(g.title)}</b><small>${escH(g.sub)}</small><em>−${pyCash(Math.round(g.sum * 100) / 100, cur)}</em></h4>
     <ul>${g.items.map(x => `<li><span class="sp-oi" style="--c: var(--ser-${spHue(x.cat || x.category)})">${spIcon(x.cat || x.category)}${SP.scope === "fam" ? `<i class="sp-who${x.who ? "" : " me"}" title="${escH(x.name || "")}">${escH((x.name || "Я").slice(0, 1))}</i>` : ""}</span>
-      <span><b>${escH(x.note || x.cat || x.category || "Трата")}</b><small>${[DewiarSpend.clock(x), x.note ? escH(x.cat || x.category || "") : ""].filter(Boolean).join(" · ")}</small></span>
+      <span><b>${escH(x.note || x.cat || x.category || "Трата")}</b><small>${[Katya3Spend.clock(x), x.note ? escH(x.cat || x.category || "") : ""].filter(Boolean).join(" · ")}</small></span>
       <em>−${pyCash(x.amount, x.currency)}${x.in_base != null ? `<small>≈ ${pyCash(x.in_base, cur)}</small>` : ""}</em></li>`).join("")}</ul></div>`).join("");
 }
 function spMore(days) {
-  const left = days.length - SP.ndays, n = Math.min(left, DewiarSpend.DAYS_PAGE);
+  const left = days.length - SP.ndays, n = Math.min(left, Katya3Spend.DAYS_PAGE);
   return left > 0 ? `<button type="button" class="sp-more" id="sp-more">Ещё ${n} ${spPlural(n, "день", "дня", "дней")}</button>` : "";
 }
 function spMoreWire() {
   const b = $("#sp-more"); if (!b) return;
   b.onclick = () => {
     if (!SP.data) return pySpend($("#py-body"));        // траты поменялись (голосом, с телефона) — список заново
-    const d = SP.data, ops = (SP.cat ? d.list.filter(x => (x.cat || x.category || "Другое") === SP.cat) : d.list).slice().sort(DewiarSpend.newest);
-    const days = DewiarSpend.days(ops, pyAmt), from = SP.ndays;
-    SP.ndays += DewiarSpend.DAYS_PAGE;
+    const d = SP.data, ops = (SP.cat ? d.list.filter(x => (x.cat || x.category || "Другое") === SP.cat) : d.list).slice().sort(Katya3Spend.newest);
+    const days = Katya3Spend.days(ops, pyAmt), from = SP.ndays;
+    SP.ndays += Katya3Spend.DAYS_PAGE;
     b.insertAdjacentHTML("beforebegin", spDays(days.slice(from, SP.ndays), d.cur));
     const nb = document.createElement("div"); nb.innerHTML = spMore(days); b.replaceWith(...nb.childNodes);
     // фокус — на кнопке, а когда дней больше нет — на первом дописанном дне (не теряется на body)
@@ -173,12 +173,12 @@ async function pySpend(box) {
       `<button type="button" role="tab" data-scope="${k}" class="${SP.scope === k ? "on" : ""}" aria-selected="${SP.scope === k}">${t}</button>`).join("")}</div>`
       : `<button type="button" class="sp-famadd" id="sp-famadd" title="Общий бюджет: пригласить супругу или супруга, детей — траты всех в одном месте">+ Семья</button>`}<div class="seg sp-per" role="tablist" aria-label="Период">${[["day", "День"], ["week", "Неделя"], ["month", "Месяц"]].map(([k, t]) =>
       `<button type="button" role="tab" data-per="${k}" class="${SP.per === k ? "on" : ""}" aria-selected="${SP.per === k}">${t}</button>`).join("")}</div></div>
-      <div class="sp-nav"><button type="button" class="ib" id="sp-prev" aria-label="Раньше">‹</button><span class="sp-when"><b>${spTitle(SP.per, SP.off, d.a, d.b)}</b>${(() => { const u = DewiarSpend.sub(SP.per, SP.off, d.a, d.b); return u !== spTitle(SP.per, SP.off, d.a, d.b) ? `<small>${u}</small>` : ""; })()}</span>
+      <div class="sp-nav"><button type="button" class="ib" id="sp-prev" aria-label="Раньше">‹</button><span class="sp-when"><b>${spTitle(SP.per, SP.off, d.a, d.b)}</b>${(() => { const u = Katya3Spend.sub(SP.per, SP.off, d.a, d.b); return u !== spTitle(SP.per, SP.off, d.a, d.b) ? `<small>${u}</small>` : ""; })()}</span>
       <button type="button" class="ib" id="sp-next" aria-label="Позже" ${SP.off >= 0 ? "disabled" : ""}>›</button></div></div>
     <div class="sp-hero"><div><small>${SP.scope === "fam" ? "Потратили вместе" : "Потрачено"}</small><b>${pyCash(Math.round(tot * 100) / 100, d.cur)}</b>${cmp}</div>${spBars(d)}</div>
     ${SP.scope === "fam" ? spPeople(d, tot) : ""}
     ${cats.length ? `<div class="sp-tiles">${cats.map(c => spTile(c, tot, SP.cat === c.name)).join("")}</div>`
-      : `<p class="sp-none">${SP.off === 0 ? "Трат пока нет" : "Трат не было"} — скажите Лире «купил продукты за 25» или запишите здесь.</p>`}
+      : `<p class="sp-none">${SP.off === 0 ? "Трат пока нет" : "Трат не было"} — скажите Кате «купил продукты за 25» или запишите здесь.</p>`}
     ${spOps(d.list)}
     <form class="py-mo-add" id="py-mo-add" autocomplete="off"><input id="py-mo-amt" inputmode="decimal" placeholder="сумма" aria-label="Сумма траты">
       <input id="py-mo-cat" list="py-mo-catl" placeholder="категория" aria-label="Категория"><datalist id="py-mo-catl">${SP_ORDER.map(c => `<option value="${escH(c)}">`).join("")}</datalist>
@@ -205,11 +205,11 @@ async function pyRender() {
   if (PY.tab === "spend") return pySpend(box);
   if (!PY.ov.bills.length) {
     box.innerHTML = `<div class="py-empty"><div class="py-empty-ic">🧾</div><h3>Здесь будут ваши обязательные платежи</h3>
-      <p>Газ, свет, вода, интернет, кредит — у каждого реквизиты, срок и история оплат с показаниями. Лира напомнит накануне срока,
+      <p>Газ, свет, вода, интернет, кредит — у каждого реквизиты, срок и история оплат с показаниями. Катя напомнит накануне срока,
       а через год покажет, сколько ушло на каждый.</p>
       <div class="py-empty-row"><button class="btn primary" id="py-first">Добавить первый платёж</button>
       <button class="btn" id="py-imp2">Перенести из органайзера</button></div>
-      <p class="hint">Голосом: «Лира, добавь платёж: газ, до 25-го» — и потом «оплатил газ 47,84, показания 28135».</p></div>`;
+      <p class="hint">Голосом: «Катя, добавь платёж: газ, до 25-го» — и потом «оплатил газ 47,84, показания 28135».</p></div>`;
     $("#py-first").onclick = () => pyBillForm(null); $("#py-imp2").onclick = pyImport;
     if (window.fmBillsMount) fmBillsMount(box);   // своих платежей нет, а общие с семьёй — есть
     return;
@@ -591,17 +591,17 @@ function pyImport() {
     <p class="hint">Вставьте всё, что вели раньше: разделы по платежам, строки «25.01.26 - 27214 (477 куб = 101.87)», реквизиты, телефоны.
       Я разложу это по платежам и месяцам — вы проверите и перенесёте. Ничего не сохранится, пока не нажмёте «Перенести».</p>
     <textarea id="pi-text" rows="10" placeholder="Вставьте текст сюда (Ctrl+V)"></textarea>
-    <div class="py-mact"><button class="btn" id="pi-no">Отмена</button><button class="btn" id="pi-ai" title="Для неровных записей — разберёт модель (дольше)">Разобрать с Лирой</button><button class="btn primary" id="pi-go">Разобрать</button></div>
+    <div class="py-mact"><button class="btn" id="pi-no">Отмена</button><button class="btn" id="pi-ai" title="Для неровных записей — разберёт модель (дольше)">Разобрать с Катей</button><button class="btn primary" id="pi-go">Разобрать</button></div>
     <div id="pi-prev"></div>`);
   o.querySelector(".py-mbox").classList.add("wide");
   o.querySelector("#pi-text").focus();
   o.querySelector("#pi-no").onclick = close;
   const run = async (ai) => {
     const t = o.querySelector("#pi-text").value.trim(); if (!t) return toast("Сначала вставьте текст");
-    const pv = o.querySelector("#pi-prev"); pv.innerHTML = `<p class="hint">${ai ? "Лира читает записи…" : "Разбираю…"}</p>`;
+    const pv = o.querySelector("#pi-prev"); pv.innerHTML = `<p class="hint">${ai ? "Катя читает записи…" : "Разбираю…"}</p>`;
     let r; try { r = await core.call(ai ? "pay_import_ai" : "pay_import_parse", { text: t }); } catch (e) { pv.innerHTML = `<p class="hint">${escH(e.message)}</p>`; return; }
     const items = r.items || [];
-    if (!items.length) { pv.innerHTML = '<p class="hint">Не нашла ни одной строки с датой — попробуйте «Разобрать с Лирой».</p>'; return; }
+    if (!items.length) { pv.innerHTML = '<p class="hint">Не нашла ни одной строки с датой — попробуйте «Разобрать с Катей».</p>'; return; }
     pv.innerHTML = `<h3>Что получилось — проверьте названия</h3><div class="pi-list">${items.map((it, i) => `<div class="pi-it" data-i="${i}">
         <label class="chk"><input type="checkbox" class="pi-on" checked></label><input class="pi-name" value="${escH(it.name)}" maxlength="40">
         <select class="pi-kind">${Object.entries(PY.ov.kinds).map(([k, v]) => `<option value="${k}" ${it.kind === k ? "selected" : ""}>${v.title}</option>`).join("")}</select>

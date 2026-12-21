@@ -6,10 +6,10 @@
 import datetime as dt
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ JS = r"""
 global.window = {}; require(process.argv[1]);
 const set = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
 const [y, m, d] = set.today.split('-').map(Number), t = new Date(y, m - 1, d);
-const out = set.cases.map(([s]) => window.DewiarMemDates.absolute(s, t));
+const out = set.cases.map(([s]) => window.Katya3MemDates.absolute(s, t));
 console.log(JSON.stringify(out));
 """
 r = subprocess.run(["node", "-e", JS, str(ROOT / "android/assets/www/memdates.js"), str(ROOT / "data/mem_dates.json")],
@@ -52,7 +52,7 @@ py = [[memdates.absolute(p, d) for p in PH] for d in days]
 JS2 = r"""
 global.window = {}; require(process.argv[1]);
 const days = JSON.parse(process.argv[2]), ph = JSON.parse(process.argv[3]);
-console.log(JSON.stringify(days.map(s => { const [y, m, d] = s.split('-').map(Number); const t = new Date(y, m - 1, d); return ph.map(p => window.DewiarMemDates.absolute(p, t)); })));
+console.log(JSON.stringify(days.map(s => { const [y, m, d] = s.split('-').map(Number); const t = new Date(y, m - 1, d); return ph.map(p => window.Katya3MemDates.absolute(p, t)); })));
 """
 r = subprocess.run(["node", "-e", JS2, str(ROOT / "android/assets/www/memdates.js"), json.dumps([d.isoformat() for d in days]),
                     json.dumps(PH, ensure_ascii=False)], capture_output=True, text=True, timeout=60)
@@ -73,9 +73,9 @@ ok("Послезавтра приедет брат" in txt, "факт из си�
 src = (ROOT / "core/sync_apply.py").read_text(encoding="utf-8") + (ROOT / "core/sync_snap.py").read_text(encoding="utf-8")
 ok(len(re.findall(r"remember\([^)]*dates=False", src)) >= 2, "синхронизация пишет факты без пересчёта дат")
 
-# телефон: memAdd пропускает факт через DewiarMemDates; файл подключён в index.html
+# телефон: memAdd пропускает факт через Katya3MemDates; файл подключён в index.html
 app = (ROOT / "android/www-src/app/05-talk.js").read_text(encoding="utf-8")
-ok(re.search(r"function memAdd\(f\)[^\n]*DewiarMemDates\.absolute", app) is not None, "телефон: memAdd ставит даты")
+ok(re.search(r"function memAdd\(f\)[^\n]*Katya3MemDates\.absolute", app) is not None, "телефон: memAdd ставит даты")
 ok('<script src="memdates.js"></script>' in (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8"), "memdates.js подключён")
 
 if fails:

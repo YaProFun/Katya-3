@@ -1,5 +1,5 @@
 """Одна дверь для модулей и предохранитель (1.0 «Надёжность», владелец 15.11: «ядро + плагины… не осьминог, который
-бесконечно ломается»; «напоминания и заметки — неотъемлемая часть Лиры, не плагины»).
+бесконечно ломается»; «напоминания и заметки — неотъемлемая часть Кати, не плагины»).
 
 1. Модули описаны один раз — core/modules.py: инструменты, переключатель «Возможностей», что нужно для работы и подсказка.
    Toolbox.policy и Toolbox._needs спрашивают дверь, а не держат по ветке на каждую службу. Поведение то же (при переделке
@@ -11,7 +11,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

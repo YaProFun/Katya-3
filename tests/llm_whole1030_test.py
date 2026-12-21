@@ -1,9 +1,9 @@
 """«Сервер вернул ответ без текста» (пакет 30.10: своя модель у стороннего сервиса — qwen3.8-omni-flash, 27 раз, 14
 компьютеров). Сервис в потоке присылал пустоту (finish stop, ни текста, ни вызова), и после повтора программа сдавалась.
-Облако Dewiar такие ответы спасает, переспрашивая «целиком», без потока; теперь и программа так делает последней попыткой."""
+Облако YaPro Katya_3 Осмысление такие ответы спасает, переспрашивая «целиком», без потока; теперь и программа так делает последней попыткой."""
 import http.server, json, os, socket, sys, threading
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -17,7 +17,7 @@ def fetch_image(url, timeout=20.0, limit=25 * 1024 * 1024):
     if not re.match(r"^https?://[^/\s]+", u, re.I):
         raise SiteError("нужна ссылка на картинку (https://…)")
     try:
-        with httpx.stream("GET", u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 Dewiar"}) as r:
+        with httpx.stream("GET", u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3 Осмысление"}) as r:
             r.raise_for_status()
             if not r.headers.get("content-type", "").lower().startswith("image/"):
                 raise SiteError("по ссылке не картинка")
@@ -66,7 +66,7 @@ def ref_outline(url, timeout=12.0, media=None):
     if not re.match(r"^https?://[^/\s]+\.[^/\s]+", u):
         raise SiteError("это не похоже на адрес сайта")
     try:
-        r = httpx.get(u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 Dewiar"})
+        r = httpx.get(u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3 Осмысление"})
         r.raise_for_status()
     except httpx.HTTPError as e:
         raise SiteError(f"сайт-образец не открылся: {e}") from e
@@ -93,7 +93,7 @@ URL_RX = re.compile(r"https?://[^\s\"'<>]+", re.I)
 
 
 def code_to_video(s):
-    """15.11 (люди: «отдал Лире код видео — он просто показан на сайте текстом»): код встраивания (<iframe>, <video>) в
+    """15.11 (люди: «отдал Кате код видео — он просто показан на сайте текстом»): код встраивания (<iframe>, <video>) в
     текстовых полях не показываем никогда. Ролик из него (YouTube, Rutube, VK, .mp4) — разделом «Видео»: текстовый раздел, где
     был только код, сам становится «Видео»; иначе «Видео» встаёт сразу после него. -> сколько роликов нашлось."""
     found = 0
@@ -135,7 +135,7 @@ TAKE_MEDIA_RX = re.compile(r"(?:фото|картин|изображ|снимк|
                            r"(?:с\s+(?:мо(?:его|ей)\s+)?(?:сайт|страниц|образц)\w*|оттуда)[^.!?]{0,60}(?:фото|картин|изображ|снимк|видео|ролик)", re.I)
 
 
-REACH_SAY = ("Сайт сохранён на dewiar.pro. Адрес {url} заработает, когда сервер сайтов будет настроен — администратор об этом знает; "
+REACH_SAY = ("Сайт сохранён на katya3.local. Адрес {url} заработает, когда сервер сайтов будет настроен — администратор об этом знает; "
              "я проверю сам и скажу, когда откроется.")
 
 
@@ -157,13 +157,13 @@ def reach(url, timeout=8.0):
     return {"ok": not why, "why": why, "at": int(time.time())}
 import sites_render as R
 
-log = logging.getLogger("dewiar.sites")
+log = logging.getLogger("katya3.sites")
 FONTS_DIR = Path(__file__).resolve().parent.parent / "ui" / "assets" / "fonts"
 HISTORY_MAX = 60
 NAME_RX = re.compile(r"^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$")
-RESERVED = {"www", "api", "admin", "mail", "dwrapp", "app", "cloud", "pro", "dewiar", "support", "help", "static", "cdn", "ftp",
+RESERVED = {"www", "api", "admin", "mail", "dwrapp", "app", "cloud", "pro", "katya3", "support", "help", "static", "cdn", "ftp",
             "smtp", "imap", "pop", "ns1", "ns2", "dashboard", "login", "account", "billing", "pay", "test", "dev", "stage", "blog",
-            "shop", "news", "status", "docs", "id", "auth", "oauth", "voice", "voices", "web", "lira", "academy", "abuse", "security"}
+            "shop", "news", "status", "docs", "id", "auth", "oauth", "voice", "voices", "web", "katya", "academy", "abuse", "security"}
 # «text» и «a» — длинные: «Вопросы и ответы» и текстовый блок люди используют и под статьи (отчёт 823: ответ обрезался на
 # 2000 знаках — «на сайте только 38 строк»)
 TEXT_MAX = {"title": 200, "text": 12000, "note": 200, "button": 60, "button2": 60, "nav": 40, "caption": 200, "price": 60, "q": 300,
@@ -198,7 +198,7 @@ def name_problem(name):
     if "--" in n:
         return "два дефиса подряд нельзя"
     if n in RESERVED:
-        return "это имя занято под службы Dewiar — выберите другое"
+        return "это имя занято под службы YaPro Katya_3 Осмысление — выберите другое"
     return ""
 
 
@@ -492,7 +492,7 @@ def site_brief(site, full=True):
 
 
 def chat_knowledge(site):
-    """05.11 (владелец: «как на наш созданный сайт вставить виджет Лиры?»): «Чат для сайта» включают прямо из «Сайтов» —
+    """05.11 (владелец: «как на наш созданный сайт вставить виджет Кати?»): «Чат для сайта» включают прямо из «Сайтов» —
     и если знаний у консультанта ещё нет, он узнаёт дело с сайта: название, о чём, контакты, услуги и цены, расписание,
     вопросы и ответы. Только то, что написано на сайте (заглушки людей и скрытые разделы — нет). -> {title, brief, greeting, kb}"""
     name = str(site.get("name") or "").strip()
@@ -551,13 +551,13 @@ def _json_in(text):
     return None
 
 
-EDIT_SYSTEM = ("Ты — веб-дизайнер в программе Dewiar. Сайт хранится данными (не HTML), ты меняешь его операциями. Человек просит "
+EDIT_SYSTEM = ("Ты — веб-дизайнер в программе YaPro Katya_3 Осмысление. Сайт хранится данными (не HTML), ты меняешь его операциями. Человек просит "
                "изменение одной фразой — верни ТОЛЬКО JSON: {\"ops\": [...], \"say\": \"что сделала, одной фразой\"}. Тексты пиши "
                "по-русски, живо и по делу, без канцелярита. НЕ выдумывай отзывы, людей, награды, цифры и цены, которых не дал человек; "
                "нужен раздел отзывов, а отзывов нет — добавь блок reviews без карточек. Меняй только то, о чём просят. "
                "«Добавь ссылку / кнопку на <адрес>» — кнопка на самой странице (add_block links с variant buttons или кнопка "
                "button/button_to в нужном разделе), а не пункт меню; в меню — только когда просят «в меню».\n\n")
-FILL_SYSTEM = ("Ты — копирайтер и веб-дизайнер в программе Dewiar. Есть шаблон сайта с текстами-заготовками; человек описал своё дело. "
+FILL_SYSTEM = ("Ты — копирайтер и веб-дизайнер в программе YaPro Katya_3 Осмысление. Есть шаблон сайта с текстами-заготовками; человек описал своё дело. "
                "Перепиши тексты под его дело: название, слоган, заголовки, описания, услуги, меню, вопросы. Используй ТОЛЬКО факты "
                "человека; чего он не сказал — пиши в общем виде, без конкретных цифр. Цены — только названные человеком, остальные "
                "оставь пустыми (\"\"). НЕ выдумывай отзывы, имена людей, награды, годы, количества клиентов. "

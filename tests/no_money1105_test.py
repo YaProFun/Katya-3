@@ -1,12 +1,12 @@
 """Сбой из пакета 04.11 (27 раз, 8 компьютеров, 0.82.0): «Модель (openai): на ключе нет оплаченного пакета или закончились
 деньги — пополните баланс у сервиса». У какого сервиса, где пополнить, а если не хочется — что тогда? И каждый вопрос
 уходил дважды: второй раз «без действий» — с тем же пустым счётом.
-Теперь: название сервиса и страница пополнения по адресу, выход без своего ключа — «Dewiar Облако» в «Мозге»; повтора
+Теперь: название сервиса и страница пополнения по адресу, выход без своего ключа — «YaPro Katya_3 Осмысление Облако» в «Мозге»; повтора
 без действий нет; дела по расписанию по-прежнему не повторяют (ошибка постоянная)."""
 import srctext  # noqa: E402 — текст модуля с частями (чистое ядро)
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -37,10 +37,10 @@ cases = [("https://openrouter.ai/api/v1", 402, {"error": {"message": "Insufficie
           "on account. Please, add some money to balance to proceed: https://vsegpt.ru/User/Money"}}, "VseGPT: https://vsegpt.ru/User/Money")]
 for url, code, body, want in cases:
     t = llm._humanize(resp(code, body, url), url)
-    ok(want in t and "«Мозге» выберите «Dewiar Облако»" in t and llm.NO_MONEY_TEXT[:40] in t, f"{url}: {t[:150]}")
+    ok(want in t and "«Мозге» выберите «YaPro Katya_3 Осмысление Облако»" in t and llm.NO_MONEY_TEXT[:40] in t, f"{url}: {t[:150]}")
 z = llm._humanize(resp(429, {"error": {"code": "1113", "message": "Insufficient balance or no resource package. Please recharge."}},
                        "https://api.z.ai/api/paas/v4"), "https://api.z.ai/api/paas/v4")
-ok("Z.ai" in z and "coding/paas/v4" in z and "Dewiar Облако" in z, f"Z.ai — как раньше и с выходом: {z[:120]}")
+ok("Z.ai" in z and "coding/paas/v4" in z and "YaPro Katya_3 Осмысление Облако" in z, f"Z.ai — как раньше и с выходом: {z[:120]}")
 ok(llm.topup_page("http://127.0.0.1:1234/v1") == ("127.0.0.1", ""), "незнакомый адрес — без выдуманной ссылки")
 
 import engine_answer as EA  # noqa: E402
@@ -55,6 +55,6 @@ ok("BAD_KEY_TEXT[:30] in text" in mus and llm.BAD_KEY_TEXT == "сервер от
 # пакет 10.12: облачная модель через свою Ollama — «Add usage credits or subscribe and save… ollama.com/plans» по-английски на экране
 t = llm._humanize(resp(402, {"error": {"message": "Add usage credits or subscribe and save up to 66%: https://ollama.com/plans (ref: x)"}},
                        "http://127.0.0.1:11434/v1"), "http://127.0.0.1:11434/v1")
-ok("закончились деньги" in t and "Ollama" in t and "https://ollama.com/plans" in t and "Dewiar Облако" in t, f"Ollama без кредитов — по-русски и куда идти: {t}")
+ok("закончились деньги" in t and "Ollama" in t and "https://ollama.com/plans" in t and "YaPro Katya_3 Осмысление Облако" in t, f"Ollama без кредитов — по-русски и куда идти: {t}")
 print("ALL OK" if not fails else f"FAILED: {len(fails)}")
 sys.exit(1 if fails else 0)

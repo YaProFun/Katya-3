@@ -5,8 +5,8 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
 sys.path.insert(0, str(ROOT / "core"))
 import workspace  # noqa: E402
 fails = []
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     pg.click(f'#nt-list .nt-row[data-p="{BUY}"]'); pg.wait_for_timeout(500)
     r = pg.evaluate("() => [document.querySelector('.nt-h').textContent, document.querySelectorAll('.nt-body li.task').length, document.querySelectorAll('.nt-pics figure').length, [...document.querySelectorAll('.nt-f')].map(x => x.textContent.trim()), document.querySelector('.nt-body').textContent.includes('Вложения')]")
     ok(r == ["Покупки", 1, 1, ["список.pdf"], False], f"чтение: название, дела списком, фото плиткой, файл, ссылки в тексте не видны: {r}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-notes.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-notes.png"))
     pg.click("#nt-edit"); pg.wait_for_timeout(300)
     pg.fill("#nt-text", "молоко, хлеб, сыр"); pg.wait_for_timeout(1100)
     saved = pg.evaluate("(b) => _files[b]", BUY)
@@ -91,7 +91,7 @@ with sync_playwright() as p:
     ok(any(c[0] == "ws_new_note" for c in pg.evaluate("_calls")) and pg.evaluate("!!document.querySelector('#nt-title')"), "«Новая заметка» — сразу на правку")
     # 25.10, владелец: «в заметках диаграммы сырые и нет цветовых схем… сырой маркдаун»
     pg.evaluate("""() => { S = S || {}; S.ui = Object.assign({}, S.ui, { pad_colors: 'sea' }); NT.edit = false;
-      _files['Заметки/Блокнот/Идея.md'] = '# Идея\\n\\n**Ответы для GitHub** — по одному.\\n\\n> Спасибо за описание\\n\\n```mermaid\\nflowchart TD\\n  A[Запрос] --> B[Ответ]\\n```\\n\\nСсылка: https://dewiar.pro/help';
+      _files['Заметки/Блокнот/Идея.md'] = '# Идея\\n\\n**Ответы для GitHub** — по одному.\\n\\n> Спасибо за описание\\n\\n```mermaid\\nflowchart TD\\n  A[Запрос] --> B[Ответ]\\n```\\n\\nСсылка: https://katya3.local/help';
       return ntOpen('Заметки/Блокнот/Идея.md'); }""")
     pg.wait_for_timeout(2500)
     r = pg.evaluate("""() => { const b = document.querySelector('.nt-body'); return { cs: b.dataset.cs, raw: /\\*\\*|```|^> /m.test(b.innerText),

@@ -19,70 +19,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "Hi! This is Lira's Academy, lesson twenty — “Artist”.",
-   "tts": "Hi! This is Lira's Academy, lesson twenty — Artist."
+   "who": "katya",
+   "sub": "Hi! This is Katya's Academy, lesson twenty — “Artist”.",
+   "tts": "Hi! This is Katya's Academy, lesson twenty — Artist."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "A card for mom, a picture for a post, a badge for a club — and no artist at hand.",
    "tts": "A card for mom, a picture for a post, a badge for a club — and no artist at hand."
   },
   {
    "id": "s3a",
    "scene": "ask",
-   "who": "lira",
+   "who": "katya",
    "sub": "Say: “Draw a birthday card for mom.” I'll draw it myself — without third-party services.",
    "tts": "Say: Draw a birthday card for mom. I'll draw it myself — without third-party services."
   },
   {
    "id": "s4a",
    "scene": "draw",
-   "who": "lira",
+   "who": "katya",
    "sub": "The card opens in the browser: “Save PNG” — and you can send it in a messenger or print it.",
    "tts": "The card opens in the browser: Save PNG — and you can send it in a messenger or print it."
   },
   {
    "id": "s5a",
    "scene": "fix",
-   "who": "lira",
+   "who": "katya",
    "sub": "Want to change something — say it in words: “Add balloons and confetti.” I'll add them.",
    "tts": "Want to change something — say it in words: Add balloons and confetti. I'll add them."
   },
   {
    "id": "s6a",
    "scene": "anim",
-   "who": "lira",
+   "who": "katya",
    "sub": "I can do animation too: “Snow over a city at night.” Tap “Record video” — and the clip is ready.",
    "tts": "I can do animation too: Snow over a city at night. Tap Record video — and the clip is ready."
   },
   {
    "id": "s7a",
    "scene": "gallery",
-   "who": "lira",
+   "who": "katya",
    "sub": "All works are in the “Gallery”, in the “Drawings” folder.",
    "tts": "All works are in the Gallery, in the Drawings folder."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "Turn on “Artist” in the studio, in “Plugins” — or right on the home screen, in the “Try a plugin” card.",
    "tts": "Turn on Artist in the studio, in Plugins — or right on the home screen, in the Try a plugin card."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

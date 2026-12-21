@@ -1,10 +1,10 @@
-"""Владелец 12.11: «прислал docx — замени фамилии или даты — Лира должна справляться легко и чётко, правки точечно, как
+"""Владелец 12.11: «прислал docx — замени фамилии или даты — Катя должна справляться легко и чётко, правки точечно, как
 у тебя: документ не переписывается и не портится». core/docedit.py: замена по тексту абзаца, даже если Word разбил слово
 на куски с разным оформлением; оформление, таблицы, колонтитулы — как были; оригинал не трогается — «(исправлено)»
 рядом; чего нет — сказано. Инструменты doc_find и doc_replace."""
 import os, sys, tempfile, zipfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -126,7 +126,7 @@ r1 = tools.t_doc_replace({"path": str(src), "replacements": [{"find": "Иван�
 r2 = tools.t_doc_replace({"path": str(src), "replacements": [{"find": "Иванов", "replace": "Сидоров"}]}, ctx)
 ok("договор (исправлено 2).docx" in r2 or "договор (исправлено 3).docx" in r2, f"повторная правка — в новый файл, прошлая цела: {r2[:100]}")
 import workspace as _W  # noqa: E402
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 ws = _W.Workspace(None)
 (ws.ensure() / "Входящие").mkdir(exist_ok=True)
 (ws.ensure() / "Входящие" / "test.docx").write_bytes(src.read_bytes())

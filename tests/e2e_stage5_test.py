@@ -2,18 +2,18 @@
 import asyncio, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 PORT, LLM_PORT = 8795, 8127
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({"stt": {"engine": "vosk"}, "tts": {"engine": "espeak"},
                                                    "audio": {"sounds": False, "follow_up_seconds": 0}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1")
 sil = tmp / "sil.wav"; subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "90", "-sample_fmt", "s16", str(sil)])
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM_PORT)])
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(sil), "--null-audio"], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
-IMPORT = {"dewiar": 1, "name": "Файл от администратора",
+IMPORT = {"katya3": 1, "name": "Файл от администратора",
           "llm": {"active": "srv", "profiles": {"srv": {"name": "Сервер компании", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "api_key": "sk-secret"}}},
           "mcp": {"servers": {"notes": {"type": "stdio", "command": sys.executable, "args": [str(TESTS / "mcp_test_server.py")]}}}}
 events, R = [], {}

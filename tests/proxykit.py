@@ -1,5 +1,5 @@
-"""Стенд для проверок прокси: свой «dewiar.pro» по HTTPS (сертификат от тестового центра), SOCKS5 с логином anna/s3cret,
-HTTP-прокси с CONNECT. Прокси «видят» интернет так: dewiar.pro, cdn.dewiar.pro, my.site.test → наш сайт; остальное — как есть.
+"""Стенд для проверок прокси: свой «katya3.local» по HTTPS (сертификат от тестового центра), SOCKS5 с логином anna/s3cret,
+HTTP-прокси с CONNECT. Прокси «видят» интернет так: katya3.local, cdn.katya3.local, my.site.test → наш сайт; остальное — как есть.
     kit = start(tmp)  → kit.TLS, kit.PLAIN, kit.SP, kit.HP, kit.DEAD, kit.SEEN, kit.CA (путь к корневому сертификату)"""
 import json, os, select, socket, ssl, struct, subprocess, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,22 +8,22 @@ from types import SimpleNamespace
 
 
 def start(tmp):
-    # --- сертификаты: свой центр и «dewiar.pro» ---
+    # --- сертификаты: свой центр и «katya3.local» ---
     sh = lambda *a: subprocess.run(a, cwd=tmp, check=True, capture_output=True)
     # расширения — как у настоящих центров: Python 3.13 проверяет сертификаты строго (VERIFY_X509_STRICT) и без keyUsage
     # у центра и authorityKeyIdentifier у сайта отвергает их («CA cert does not include key usage extension»)
-    sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "ca.key", "-out", "ca.pem", "-days", "2", "-subj", "/CN=Dewiar Test CA",
+    sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "ca.key", "-out", "ca.pem", "-days", "2", "-subj", "/CN=YaPro Katya_3 Осмысление Test CA",
        "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign", "-addext", "subjectKeyIdentifier=hash")
-    (tmp / "ext.cnf").write_text("subjectAltName=DNS:dewiar.pro,DNS:*.dewiar.pro,DNS:my.site.test\nbasicConstraints=CA:FALSE\n"
+    (tmp / "ext.cnf").write_text("subjectAltName=DNS:katya3.local,DNS:*.katya3.local,DNS:my.site.test\nbasicConstraints=CA:FALSE\n"
                                  "keyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n"
                                  "subjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid,issuer\n")
-    sh("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "site.key", "-out", "site.csr", "-subj", "/CN=dewiar.pro")
+    sh("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "site.key", "-out", "site.csr", "-subj", "/CN=katya3.local")
     sh("openssl", "x509", "-req", "-in", "site.csr", "-CA", "ca.pem", "-CAkey", "ca.key", "-CAcreateserial", "-out", "site.pem", "-days", "2", "-extfile", "ext.cnf")
     SEEN = {"site": [], "socks": 0, "http": 0}
 
 
     class Site(BaseHTTPRequestHandler):
-        """Сайт Dewiar: обновления и вход для приложения."""
+        """Сайт YaPro Katya_3 Осмысление: обновления и вход для приложения."""
         def log_message(self, *a): pass
 
         def _out(self, code, obj):
@@ -34,7 +34,7 @@ def start(tmp):
         def do_GET(self):
             SEEN["site"].append(self.headers.get("Host", "") + self.path)
             if self.path.startswith("/dwrapp/latest.json"):
-                return self._out(200, {"name": "Dewiar", "version": "0.0.1", "deb": "x.deb", "sha256": "0" * 64, "size": 1, "notes": "", "mirrors": {}})
+                return self._out(200, {"name": "YaPro Katya_3 Осмысление", "version": "0.0.1", "deb": "x.deb", "sha256": "0" * 64, "size": 1, "notes": "", "mirrors": {}})
             if self.path.startswith("/dwrapp/login.php"):
                 ok_ = self.headers.get("Authorization") == "Bearer tok-123"
                 return self._out(200 if ok_ else 401, {"ok": ok_, "user": {"login": "anna"}, "rag_url": "/synapbase/api_rag", "services": {}})
@@ -66,8 +66,8 @@ def start(tmp):
 
 
     def target(host, port):
-        """Прокси «видит» интернет: адреса Dewiar → наш сайт; остальное — как есть (127.0.0.1)."""
-        if host in ("dewiar.pro", "cdn.dewiar.pro", "my.site.test"):
+        """Прокси «видит» интернет: адреса YaPro Katya_3 Осмысление → наш сайт; остальное — как есть (127.0.0.1)."""
+        if host in ("katya3.local", "cdn.katya3.local", "my.site.test"):
             return ("127.0.0.1", TLS if port == 443 else PLAIN)
         return (host, port)
 

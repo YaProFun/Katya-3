@@ -1,6 +1,6 @@
 # Consumer personal AI assistants & AI companions, 2025–2026: leaders, failures, lessons (as of 20 Nov 2026)
 
-Notes for the Dewiar/"Лира" strategy. Every number has its date and source. "Third-party estimate" = not company-reported. Many secondary "statistics" sites (whizi, fatjoe, roborhythms, pocketanimus, presenc) are aggregators: I use them only where they cite a primary document, and say so.
+Notes for the YaPro Katya_3 Осмысление/"Катя" strategy. Every number has its date and source. "Third-party estimate" = not company-reported. Many secondary "statistics" sites (whizi, fatjoe, roborhythms, pocketanimus, presenc) are aggregators: I use them only where they cite a primary document, and say so.
 
 ## 1. Current scale and economics of the leaders and notable players
 
@@ -120,7 +120,7 @@ What moved the needle in 2025–2026 were *capability shocks shareable as artifa
 - Abrupt persona change destroys trust: Replika removed erotic roleplay in Feb 2023 after Italy's order; a Harvard Business School working paper (25-018) on 3,072 vs 9,721 Reddit posts documented "identity discontinuity" grief; partial reversal for pre-Feb-2023 accounts on 24 Mar 2023 — [AICompanionPick, citing HBS/Vice](https://aicompanionpick.com/replika-user-base-2026). Same pattern at Character.AI: retirement of 9 legacy models (8 May 2026), metered swipes and full-screen ads (Feb–Apr 2026), petitions for old models; Grok companions removal triggered petitions/grief — [RoboRhythms](https://www.roborhythms.com/what-happened-to-character-ai/); [RoboRhythms](https://www.roborhythms.com/grok-companions-discontinued/)
 
 ### Inferences
-- For Dewiar: characters with faces/voices are an acquisition hook, not a business model; they must be attached to a recurring job (day, reminders, family) to retain and to justify cost. Voice measurably lifts retention but also cost (Grok cut voice to 30–60 min/day).
+- For YaPro Katya_3 Осмысление: characters with faces/voices are an acquisition hook, not a business model; they must be attached to a recurring job (day, reminders, family) to retain and to justify cost. Voice measurably lifts retention but also cost (Grok cut voice to 30–60 min/day).
 - "Persona continuity" is a product promise: never silently change a character's voice/personality/model; versioning and opt-in upgrades are a differentiator against cloud companions that change under users.
 - New features inside an existing chat rarely get discovered — ship fewer things, make each one visible in daily flow (consistent with the owner's "subtract, don't add" rule).
 
@@ -147,7 +147,7 @@ Three killers recur: (1) inference cost that scales with engagement while revenu
 - Open-source local agents: security debt (155K exposed instances; prompt-injected skills) — [FatJoe](https://fatjoe.com/blog/openclaw-ai-stats/)
 
 ### Inferences
-- Dewiar's on-device/local architecture is structurally protective against the #1 killer (inference cost scaling with time spent) — *if* heavy voice/chat time can run on the user's hardware or the user's own key; cloud-subsidized unlimited voice with characters is exactly the Character.AI/Grok trap.
+- YaPro Katya_3 Осмысление's on-device/local architecture is structurally protective against the #1 killer (inference cost scaling with time spent) — *if* heavy voice/chat time can run on the user's hardware or the user's own key; cloud-subsidized unlimited voice with characters is exactly the Character.AI/Grok trap.
 - Child and elder modes are a liability magnet: minors + emotional characters = the precise fact pattern of the Character.AI suits and SB 243. Family features should be framed as parent-controlled utility (reminders, safety, help), never as open-ended emotional companionship for minors; age assurance and crisis protocols are table stakes in US/EU.
 - Plugin/skill ecosystems for local agents need curation/signing (OpenClaw's 36% injected skills is the counter-example).
 
@@ -174,9 +174,9 @@ Three killers recur: (1) inference cost that scales with engagement while revenu
 - Research caveat for companion design: MIT Media Lab + OpenAI (981 participants) — heavier daily use correlated with more loneliness and dependence — [Pocket Animus](https://pocketanimus.com/insights/ai-companion-statistics/)
 
 ### Inferences
-- Incumbent weak spots that match Dewiar: (a) privacy without ads — the only big-brand counter-position is Apple (Apple-only) and Claude (cloud); a cross-platform Windows/Linux/Android local-first assistant has no direct big competitor; (b) any-model including local — incumbents are locked to own models; OpenClaw proves demand but is developer-grade and insecure, leaving a "safe OpenClaw for normal people/families" gap; (c) household/family multi-user — only Alexa addresses it, and only in the US with Echo hardware; (d) persona continuity — cloud companions keep breaking it.
+- Incumbent weak spots that match YaPro Katya_3 Осмысление: (a) privacy without ads — the only big-brand counter-position is Apple (Apple-only) and Claude (cloud); a cross-platform Windows/Linux/Android local-first assistant has no direct big competitor; (b) any-model including local — incumbents are locked to own models; OpenClaw proves demand but is developer-grade and insecure, leaving a "safe OpenClaw for normal people/families" gap; (c) household/family multi-user — only Alexa addresses it, and only in the US with Echo hardware; (d) persona continuity — cloud companions keep breaking it.
 - The "do things" race at the desktop is now crowded by Anthropic/OpenAI/Perplexity/Microsoft; competing on agent power is a losing position for a tiny team; competing on trust + family + simple daily routines is not crowded.
-- The fastest-growing "assistant" surfaces live where people already are (WhatsApp/Telegram for OpenClaw, kitchen speaker for Alexa, the phone OS for Siri). A Telegram/WhatsApp channel for Лира is likely higher-leverage than new in-app sections.
+- The fastest-growing "assistant" surfaces live where people already are (WhatsApp/Telegram for OpenClaw, kitchen speaker for Alexa, the phone OS for Siri). A Telegram/WhatsApp channel for Катя is likely higher-leverage than new in-app sections.
 
 ### Gaps
 - No quantified data on how many consumers choose an assistant for privacy reasons (surveys not found in this pass).
@@ -200,7 +200,7 @@ The market is "winner-take-most" with little multi-homing among payers (only 9�
 - Consumer→enterprise drift: Gamma, ElevenLabs, Cursor became majority-enterprise within ~18 months — [TechCrunch, 9 Oct 2026](https://techcrunch.com/2026/10/09/a16zs-olivia-moore-on-the-state-of-consumer-ai/)
 
 ### Inferences
-- Because payers rarely hold two AI subscriptions, Dewiar should not position as "another AI subscription" next to ChatGPT; it should position as the layer that *uses* the model the user already has (bring-your-own key/subscription, local models) — complementary, not substitutive. This also explains the "any model" value prop.
+- Because payers rarely hold two AI subscriptions, YaPro Katya_3 Осмысление should not position as "another AI subscription" next to ChatGPT; it should position as the layer that *uses* the model the user already has (bring-your-own key/subscription, local models) — complementary, not substitutive. This also explains the "any model" value prop.
 - High trial conversion but fast annual churn in AI apps argues for annual/family plans and for value that accumulates locally (memory, notes, family network) — switching cost from accumulated personal data, not from model quality.
 - Power-user concentration suggests a cheap/free mass tier plus a small "business" tier (websites for small business, agent tasks) where spend concentrates, rather than a single mid-price plan.
 - Companion-category math (top 10% take 89%; leader bankrupt at 12M MAU) means "character companion" alone is not a fundable/sustainable category for a tiny team; characters should be the face of a utility assistant.

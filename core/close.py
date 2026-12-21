@@ -1,6 +1,6 @@
-"""«Близкие»: переписка между помощниками разных людей через облако Dewiar — со сквозным шифрованием.
+"""«Близкие»: переписка между помощниками разных людей через Legasy Brain 🧠 — со сквозным шифрованием.
 
-«Лира, напиши Андрею, что я задержусь» — у Андрея его помощник покажет сообщение и скажет вслух: «Сообщение от Михаила…».
+«Катя, напиши Андрею, что я задержусь» — у Андрея его помощник покажет сообщение и скажет вслух: «Сообщение от Михаила…».
 Близкими становятся по приглашению: ссылка (…/download.php?close=ТОКЕН) или QR с ней; принять — accept(ссылка).
 Устройство хранит свою пару ключей X25519 (закрытый — зашифрован ключом этого компьютера, crypt.device_key) и шлёт
 серверу только открытый (/close/hello). Сообщение шифруется для всех устройств получателя и для других своих
@@ -28,7 +28,7 @@ import httpx
 import closecrypto as CC
 from settings import CONFIG_DIR, STATE_DIR
 
-log = logging.getLogger("dewiar.close")
+log = logging.getLogger("katya3.close")
 HIST_MAX = 300
 FILE_MAX = 10 * 1024 * 1024
 NATT_WAIT = 7 * 86400                 # вложения заметки с телефона ждут саму заметку (синхронизацию) не дольше недели
@@ -47,7 +47,7 @@ def _mark_text(m, mk):
     sid = _int((m or {}).get("sid"))
     if not m.get("out") or not sid or not isinstance(mk, (list, tuple)) or len(mk) != 2:
         return ""
-    return " [прочитано]" if _int(mk[1]) >= sid else " [доставлено, ещё не прочитано]" if _int(mk[0]) >= sid else " [ещё не доставлено — его Dewiar не забирал почту]"
+    return " [прочитано]" if _int(mk[1]) >= sid else " [доставлено, ещё не прочитано]" if _int(mk[0]) >= sid else " [ещё не доставлено — его YaPro Katya_3 Осмысление не забирал почту]"
 
 
 def _int(v):
@@ -99,7 +99,7 @@ class CloseError(Exception):
 
 
 def token_of(link):
-    """Ссылка-приглашение в любом виде (…download.php?close=…, dewiar://close?t=…, сам токен) -> токен."""
+    """Ссылка-приглашение в любом виде (…download.php?close=…, katya3://close?t=…, сам токен) -> токен."""
     s = (link or "").strip()
     if "://" in s or "?" in s:
         q = parse_qs(urlparse(s).query)
@@ -272,8 +272,8 @@ class Close:
     def _req(self, method, path, body=None, raw=None, params=None, timeout=20):
         token, link, url = self.host.credentials()
         if not token:
-            raise CloseError("«Близкие» работают через Dewiar: войдите аккаунтом dewiar.pro или подключите ключ Dewiar.")
-        h = {"Authorization": "Bearer " + token, "User-Agent": "Dewiar-PC/" + _ver()}
+            raise CloseError("«Близкие» работают через YaPro Katya_3 Осмысление: войдите аккаунтом katya3.local или подключите ключ YaPro Katya_3 Осмысление.")
+        h = {"Authorization": "Bearer " + token, "User-Agent": "YaPro Katya_3 Осмысление-PC/" + _ver()}
         params = dict(params or {}, p=path)              # httpx заменяет запрос в адресе целиком — p кладём сюда же
         if link and link != token:
             h["X-Sync-Link"] = link
@@ -286,7 +286,7 @@ class Close:
             else:
                 r = httpx.post(url, json=body or {}, headers=h, params=params, timeout=timeout)
         except httpx.HTTPError as e:
-            raise CloseError("нет связи с Dewiar — проверьте интернет") from e
+            raise CloseError("нет связи с YaPro Katya_3 Осмысление — проверьте интернет") from e
         if r.status_code >= 400:
             try:
                 msg = r.json()["error"]["message"]
@@ -441,7 +441,7 @@ class Close:
     # ---------- карточка «Я» (0.45): фото, имя, о себе — для «Близких» и (если разрешено) «Встреч» ----------
     def set_card(self, name=None, about=None, face=None, face_meet=None):
         """Сохранить карточку на сайте. face: base64 / data URI (студия сама сжимает до 256×256 JPEG), "" — убрать фото.
-        Фото хранится на dewiar.pro как аватар в мессенджере: видят близкие и — если face_meet — люди рядом во «Встречах»."""
+        Фото хранится на katya3.local как аватар в мессенджере: видят близкие и — если face_meet — люди рядом во «Встречах»."""
         body = {}
         if name is not None:
             name = str(name).strip()[:40]
@@ -770,7 +770,7 @@ class Close:
         return out
 
     def gsend(self, gid, text="", files=None, remind_at=None):
-        """Письмо в группу: один конверт на все устройства участников (и мои). remind_at (datetime) — «Лира в группе»:
+        """Письмо в группу: один конверт на все устройства участников (и мои). remind_at (datetime) — «Катя в группе»:
         напоминание у каждого участника (и у меня) в этот срок."""
         if not self.st.get("me") or time.time() - float(self.st.get("hello_at") or 0) > 600:
             self.hello()
@@ -778,7 +778,7 @@ class Close:
         if not g:
             raise CloseError("Такой группы больше нет.")
         if not any(m.get("devs") for m in g.get("members") or []):
-            raise CloseError(f"В «{g['name']}» ещё никто не открывал Dewiar — сообщение не дойдёт.")
+            raise CloseError(f"В «{g['name']}» ещё никто не открывал YaPro Katya_3 Осмысление — сообщение не дойдёт.")
         priv, _ = self._keys()
         fl = [self._upload(None, Path(p), gid=gid) for p in files or []]
         body = {"t": (text or "").strip(), "ts": int(time.time() * 1000), "mid": uuid.uuid4().hex[:16],
@@ -856,7 +856,7 @@ class Close:
             self.hello()
             p = self.person(p["pid"])
         if not p.get("devs"):
-            raise CloseError(f"У {p['name']} Dewiar ещё не открывался после приглашения — сообщение дойдёт, когда откроет.")
+            raise CloseError(f"У {p['name']} YaPro Katya_3 Осмысление ещё не открывался после приглашения — сообщение дойдёт, когда откроет.")
         fl = []
         for path in files or []:
             fl.append(self._upload(p, Path(path)))
@@ -902,7 +902,7 @@ class Close:
         e = str(e or "")[:8]
         priv, _ = self._keys()
         if not p.get("devs"):
-            raise CloseError(f"У {p['name']} Dewiar ещё не открывался — реакция не дойдёт.")
+            raise CloseError(f"У {p['name']} YaPro Katya_3 Осмысление ещё не открывался — реакция не дойдёт.")
         was = ((next((x for x in self.st["hist"].get(p["pid"]) or [] if x.get("mid") == mid), None) or {}).get("rx") or {}).get("me", "")
         if not self._react(p["pid"], mid, "me", e):
             raise CloseError("такого сообщения нет")
@@ -1134,7 +1134,7 @@ class Close:
                 "from": it.get("peer", ""), "who": str(it.get("name") or body.get("name") or "")[:40], "sid": _int(it.get("id"))}
         rem = body.get("rem") if isinstance(body.get("rem"), dict) else None
         if rem and not item["out"] and not any(x.get("mid") == item["mid"] for x in self.st["hist"].get(gid) or []):
-            item["rem"] = {"at": _int(rem.get("at")), "rid": self._remind(g, rem, item["who"])}   # «Лира в группе»: напомнит и здесь
+            item["rem"] = {"at": _int(rem.get("at")), "rid": self._remind(g, rem, item["who"])}   # «Катя в группе»: напомнит и здесь
         if not self._add(gid, item) or item["out"]:
             return 0
         name = f"{(item['who'] or 'Кто-то').split()[0]} в «{g.get('name') or 'группе'}»"
@@ -1168,7 +1168,7 @@ class Close:
 
     def _tell_batch(self):
         """Владелец 01.12, 21:01: «мне написали в Близкие, и оно начало пересказывать написанное» — компьютер включили
-        вечером, из ящика пришли 12 сообщений Арса за утро (уже прочитанных и отвеченных на телефоне), и Лира читала их
+        вечером, из ящика пришли 12 сообщений Арса за утро (уже прочитанных и отвеченных на телефоне), и Катя читала их
         вслух одно за другим, а между ними слушала — и приняла хвост собственного пересказа за вопрос. Теперь:
         отвеченные с другого устройства (после них в переписке есть ваш ответ) — прочитаны: не вслух и не в «новых»;
         свежие (до 15 минут) — вслух, как раньше, если их одно-два; пачка или старые — одной фразой: от кого и сколько."""
@@ -1280,7 +1280,7 @@ class Close:
         return self.st["work"]
 
     def work_invite(self, mid, team="", who="", boss="", renew=False, seat=False):
-        """Код и ссылка для сотрудника mid (печать Dewiar — та же ссылка). seat — руководитель компании: тем же входом
+        """Код и ссылка для сотрудника mid (печать YaPro Katya_3 Осмысление — та же ссылка). seat — руководитель компании: тем же входом
         сотрудник получит и место в ней (одно приглашение, 18.11). -> {token, link, app, expires}."""
         self._keys()
         if not self.st.get("me") or time.time() - float(self.st.get("hello_at") or 0) > 600:
@@ -1314,7 +1314,7 @@ class Close:
         if not p:
             raise CloseError("связь по работе кончилась")
         if not p.get("devs"):
-            raise CloseError("сотрудник ещё не открывал Dewiar после входа — поручение дойдёт позже")
+            raise CloseError("сотрудник ещё не открывал YaPro Katya_3 Осмысление после входа — поручение дойдёт позже")
         if not self.st.get("me") or time.time() - float(self.st.get("hello_at") or 0) > 600:
             self.hello()
         body = dict(body, ts=int(time.time() * 1000), mid=uuid.uuid4().hex[:16])
@@ -1337,7 +1337,7 @@ class Close:
                     token = ""
                 if token:
                     # раз в час: новые близкие и «зовут в Близкие»; и сразу при запуске (№843: телефон по «Взять мозги» не
-                    # находил компьютер, пока тот не представился — «запустите Dewiar на нём» теперь действительно помогает)
+                    # находил компьютер, пока тот не представился — «запустите YaPro Katya_3 Осмысление на нём» теперь действительно помогает)
                     if time.time() - float(self.st.get("hello_at") or 0) > 3600 or not getattr(self, "_hello_boot", False):
                         self._hello_boot = True                  # одна попытка при запуске; не вышло — как раньше, раз в час
                         self.hello()
@@ -1356,7 +1356,7 @@ class Close:
             except Exception as e:  # noqa: BLE001
                 from crypt import CryptError
                 if isinstance(e, CryptError):            # ключ не открылся и новый не завёлся (диск, права) — понятно и без лавины
-                    self.error = "не открылся ключ шифрования этого компьютера — переписка на паузе; перезапустите Dewiar"
+                    self.error = "не открылся ключ шифрования этого компьютера — переписка на паузе; перезапустите YaPro Katya_3 Осмысление"
                     self._fail_n = 0
                     if time.time() - getattr(self, "_crypt_logged", 0) > 3600:
                         self._crypt_logged = time.time()
@@ -1401,7 +1401,7 @@ class Close:
         """Позвонить близкому: открыть страницу звонка в браузере (она сама звонит). -> {call, name}."""
         p = self.person(who)
         if not p.get("devs"):
-            raise CloseError(f"У {p['name']} Dewiar ещё не открывался — позвонить пока нельзя.")
+            raise CloseError(f"У {p['name']} YaPro Katya_3 Осмысление ещё не открывался — позвонить пока нельзя.")
         cid = uuid.uuid4().hex[:12]
         c = self.calls[cid] = {"call": cid, "role": "caller", "pid": p["pid"], "name": p["name"], "video": bool(video), "offer": "", "at": time.time(), "fast": True}
         self.soon.set()
@@ -1472,26 +1472,26 @@ class Close:
 
     # ---------- для помощницы ----------
     def prompt(self, lean=False):
-        """Кому можно написать через Dewiar — в подсказку. lean (вычитание, 1.1.83: крупное «Близкие» включено) — только имена:
+        """Кому можно написать через YaPro Katya_3 Осмысление — в подсказку. lean (вычитание, 1.1.83: крупное «Близкие» включено) — только имена:
         как писать, читать и звонить, формы имени, группы — в описании самого действия (data/skills.json)."""
         with self._lock:
             names = [p["name"] for p in self.st["people"]]
         if not names:
             return ""
         if lean:
-            return ("\n\nБЛИЗКИЕ (через Dewiar — действием close): " + ", ".join(names)
-                    + ". Им — всегда через Dewiar, в первую очередь; другим людям — как обычно, мессенджерами.")
-        return ("\n\nБЛИЗКИЕ (переписка с их помощниками Dewiar, сообщения шифруются): " + ", ".join(names)
-                + ". «Напиши/передай/скажи Андрею…» кому-то из них — инструмент close_send (дойдёт в его Dewiar, он услышит вслух); "
+            return ("\n\nБЛИЗКИЕ (через YaPro Katya_3 Осмысление — действием close): " + ", ".join(names)
+                    + ". Им — всегда через YaPro Katya_3 Осмысление, в первую очередь; другим людям — как обычно, мессенджерами.")
+        return ("\n\nБЛИЗКИЕ (переписка с их помощниками YaPro Katya_3 Осмысление, сообщения шифруются): " + ", ".join(names)
+                + ". «Напиши/передай/скажи Андрею…» кому-то из них — инструмент close_send (дойдёт в его YaPro Katya_3 Осмысление, он услышит вслух); "
                   "«что мне писали», «что ответила мама» — close_read; «позвони маме» — close_call (откроется окно звонка; «по видео» — video true). Имя может быть в любой форме "
-                  "(«Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — люди из этого списка ВСЕГДА через Dewiar, в первую очередь. "
+                  "(«Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — люди из этого списка ВСЕГДА через YaPro Katya_3 Осмысление, в первую очередь. "
                   "Другим людям (не из этого списка) — как обычно, мессенджерами.")
 
     def recent(self, who="", n=8):
         with self._lock:
             people = list(self.st["people"])
         g = who and (self.group_of(who) or (None if match_name(who, people) else self.group_match(who)))
-        if g:                                           # «что ответили в группе Семья?» — «кто что берёт?» Лира собирает ответы
+        if g:                                           # «что ответили в группе Семья?» — «кто что берёт?» Катя собирает ответы
             n = max(n, 20)
             lines = [f"{time.strftime('%d.%m %H:%M', time.localtime(m.get('ts', 0) / 1000))} {'вы' if m.get('out') else (m.get('who') or 'кто-то')}: "
                      f"{m.get('t') or ''}" + (f" [файлы: {', '.join(x.get('name', '') for x in m.get('f') or [])}]" if m.get("f") else "")

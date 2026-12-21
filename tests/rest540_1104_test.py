@@ -1,15 +1,15 @@
-"""№540 (04.11, ПК 0.82.1): «Хорошо, что Лира всегда под рукой. Но иногда хочется поработать без неё — предусмотрите полное
+"""№540 (04.11, ПК 0.82.1): «Хорошо, что Катя всегда под рукой. Но иногда хочется поработать без неё — предусмотрите полное
 отключение на время». Было: «выключить микрофон» (имя не слушает, но напоминания, итоги задач и «Близкие» говорили вслух) и
 «Спрячься» (в трее, но слушает). Стало «Отдых» (core/engine_rest.py): кнопка в углу виджета, пункт в трее и фраза
-«Лира, отдохни час» — не слушает и не говорит сама, напоминания и фразы копятся; конец — по времени, кнопкой «Вернуть»,
+«Катя, отдохни час» — не слушает и не говорит сама, напоминания и фразы копятся; конец — по времени, кнопкой «Вернуть»,
 нажатием на лицо или написанным вопросом: «Я снова с вами» и накопленное, напоминание — окном, одним звонком.
 Перезапуск программы отдых не прерывает."""
 import srctext  # noqa: E402 — текст модуля с частями (чистое ядро)
 import json, os, re, sys, tempfile, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_WORKSPACE=str(tmp / "ws"))
 (tmp / "st").mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
@@ -24,12 +24,12 @@ def ok(c, m):
 import engine_rest as R  # noqa: E402
 
 # ---------- фраза ----------
-for t, want in [("Лира, отдохни час.", 60), ("Отдохни", 60), ("не мешай полчаса", 30), ("Дай мне поработать", 60),
+for t, want in [("Катя, отдохни час.", 60), ("Отдохни", 60), ("не мешай полчаса", 30), ("Дай мне поработать", 60),
                 ("помолчи 20 минут", 20), ("сделай перерыв на два часа", 120), ("не беспокой меня минут 40", 40),
-                ("Лира, отдохни полтора часа", 90), ("Джарвис, не слушай меня час", 60), ("отключись на час", 60),
+                ("Катя, отдохни полтора часа", 90), ("Джарвис, не слушай меня час", 60), ("отключись на час", 60),
                 ("оставь меня в покое", 60)]:
     ok(R.rest_phrase(t) == want, f"«{t}» → отдых {want} мин ({R.rest_phrase(t)})")
-for t in ["помолчи", "отключись", "стоп", "Лира, отдохни от новостей", "не мешай мне спать", "расскажи, как отдохнуть на море",
+for t in ["помолчи", "отключись", "стоп", "Катя, отдохни от новостей", "не мешай мне спать", "расскажи, как отдохнуть на море",
           "напомни через час отдохнуть"]:
     ok(R.rest_phrase(t) is None, f"«{t}» — не отдых (помолчи/отключись без времени — как раньше)")
 ok(R.rest_phrase("отдохни 30 часов") == R.REST_MAX, "больше 12 часов — 12 часов")
@@ -112,9 +112,9 @@ ok(e3.muted, "микрофон был выключен ещё до отдыха 
 
 # голосом
 e4 = E()
-ok(e4._rest_voice("Лира, отдохни полчаса") and e4.resting() and "полчаса" in e4.quick[0] and "до " in e4.quick[0],
-   f"«Лира, отдохни полчаса» — сказала и отдыхает: {e4.quick[:1]}")
-ok(not E()._rest_voice("Лира, какая погода?"), "обычный вопрос — не отдых")
+ok(e4._rest_voice("Катя, отдохни полчаса") and e4.resting() and "полчаса" in e4.quick[0] and "до " in e4.quick[0],
+   f"«Катя, отдохни полчаса» — сказала и отдыхает: {e4.quick[:1]}")
+ok(not E()._rest_voice("Катя, какая погода?"), "обычный вопрос — не отдых")
 e4._rest_gen += 1
 
 # время вышло — сама
@@ -153,8 +153,8 @@ CORE = r"""(() => { window.calls = []; const ready = () => { if (!window.core) r
     if (c === "rest_toggle") return { on: true, until: 1, until_text: "15:40", held: 0 };
     if (c === "rest_end") return { on: false, until: 0, until_text: "", held: 0 };
     return {}; };
-  setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "lira",
-    personas: [{ id: "lira", name: "Лира" }], reminders: [], state: "idle", rest: { on: false } }); }, 150); }; ready(); })();"""
+  setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "katya",
+    personas: [{ id: "katya", name: "Катя" }], reminders: [], state: "idle", rest: { on: false } }); }, 150); }; ready(); })();"""
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -181,16 +181,16 @@ with sync_playwright() as p:
         ok(c != "rgb(169, 216, 255)", f"светлая тема — тёмный текст метки ({c})")
     b.close()
 ok(not errs, f"без ошибок страницы: {errs[:2]}")
-# ---------- настоящее ядро: «Лира, отдохни час» в чат, состояние в hello, нажатие на лицо — вернулась ----------
+# ---------- настоящее ядро: «Катя, отдохни час» в чат, состояние в hello, нажатие на лицо — вернулась ----------
 import asyncio, socket, subprocess  # noqa: E402
 import websockets  # noqa: E402
 s_ = socket.socket(); s_.bind(("127.0.0.1", 0)); PORT = s_.getsockname()[1]; s_.close()
 ct = Path(tempfile.mkdtemp()); (ct / "cfg").mkdir()
-(ct / "cfg/settings.json").write_text(json.dumps({"persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+(ct / "cfg/settings.json").write_text(json.dumps({"persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
                                                    "ui": {"intro": "done"}, "report": {"pulse": False}, "team": {"route": False}}), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(ct / "cfg"), DEWIAR_STATE_DIR=str(ct / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(ct / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
-env.pop("DEWIAR_WORKSPACE", None)
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(ct / "cfg"), KATYA3_STATE_DIR=str(ct / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(ct / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
+env.pop("KATYA3_WORKSPACE", None)
 EV, R = [], {}
 
 
@@ -230,7 +230,7 @@ async def session():
                 await asyncio.sleep(0.05)
         await asyncio.sleep(1.0)
         R["h0"] = (R.get("hello") or {}).get("rest")
-        await call("say", text="Лира, отдохни час")
+        await call("say", text="Катя, отдохни час")
         await asyncio.sleep(1.5)
         R["st"] = (await call("rest_state"))["data"]
         R["ans"] = [e["text"] for e in EV if e["type"] == "answer" and e.get("done")]
@@ -247,7 +247,7 @@ async def session():
             core.kill()
 asyncio.run(asyncio.wait_for(session(), 120))
 ok(R.get("h0") == {"on": False, "until": 0, "until_text": "", "held": 0}, f"ядро: в hello — состояние отдыха: {R.get('h0')}")
-ok(R.get("st", {}).get("on") and any("отдыхаю час" in a for a in R.get("ans", [])), f"ядро: «Лира, отдохни час» — без модели, отдыхает: {R.get('ans')}")
+ok(R.get("st", {}).get("on") and any("отдыхаю час" in a for a in R.get("ans", [])), f"ядро: «Катя, отдохни час» — без модели, отдыхает: {R.get('ans')}")
 ok(any(e.get("on") for e in R.get("muted", [])), "ядро: микрофон выключен")
 ok(R.get("ptt") == "listening" and not R.get("st2", {}).get("on") and not R.get("file2"), f"ядро: нажали на лицо — вернулась и слушает ({R.get('ptt')})")
 print("ALL OK" if not fails else f"FAILS: {len(fails)}")

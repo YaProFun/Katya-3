@@ -1,12 +1,12 @@
 """Схема ответа (владелец 06.12: «сложные вопросы — там, где нужно пояснять логику, рисовать схемами… на Пульте при пошаговых
-объяснениях… когда Пульт закрыт — на самой Лире вместо фото в момент объяснений… и на телефоне»). Схему находит программа
+объяснениях… когда Пульт закрыт — на самой Кате вместо фото в момент объяснений… и на телефоне»). Схему находит программа
 (ui/assets/ansmap.js): блок ```mermaid — как есть, шаги «1. 2. 3.» — поток, пункты «Термин — пояснение» — карта; обычный
 ответ — без схемы. Пульт открыт — схема целиком на сцене (уходит с новым вопросом и по «×»), без обводок; в карточке
 виджета и телефона шаги — узлами с линией прямо в ответе (владелец: «не обязательно в круге… более наглядно»), лицо говорит."""
 import json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 SHOTS = os.environ.get("PULT_SHOTS")
 
@@ -70,7 +70,7 @@ with sync_playwright() as p:
     # ---------- виджет ----------
     HCORE = r"""(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
       core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; try { core.ws.close(); } catch (e) {} } core.connected = true;
-      core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "lira", personas: [{ id: "lira", name: "Лира" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
+      core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neon" }, llm: { active: "m" }, features: {} }, status: {}, persona: "katya", personas: [{ id: "katya", name: "Катя" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
     LOOK = """() => ({ circle: document.getElementById('orb').classList.contains('mapping'), li: document.querySelectorAll('#bot .am-steps li').length,
       num: document.querySelectorAll('#bot .am-steps li > i')[2]?.innerText || '', term: (document.querySelector('#bot .am-steps b') || {}).innerText || '',
       text: document.getElementById('bot').innerText, paused: !!entity.paused })"""

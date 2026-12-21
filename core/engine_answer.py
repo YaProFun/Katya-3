@@ -1,4 +1,4 @@
-"""Движок Dewiar — ответ: ask() (быстрые пути без модели, передача специалисту), ход разговора с моделью
+"""Движок YaPro Katya_3 Осмысление — ответ: ask() (быстрые пути без модели, передача специалисту), ход разговора с моделью
 (_run_turn: поток событий модели → фразы → озвучка, вызовы инструментов, запасные пути при ошибках), история
 и системная подсказка, «Проверить всё», отчёты разработчику, связь с фоновыми задачами (TaskManager.host).
 Часть класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
@@ -142,7 +142,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             return
         if via:
             quiet = False
-        # №1474: вставленная переписка и мои же слова — без быстрых путей (не завести дело из текста Лиры); решает модель
+        # №1474: вставленная переписка и мои же слова — без быстрых путей (не завести дело из текста Кати); решает модель
         fast = not raw and not pasted_input(text, getattr(self, "history", None))
         if not raw and not fast:
             log.info("📋 Похоже на вставленную переписку или мои слова — без быстрых путей, отвечает модель")
@@ -168,7 +168,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             # стенд 17.12: «Сколько сейчас свободной памяти?» (ответила модель с действием) → «что такое оперативная память?» →
             # «А сейчас?» — модель отвечала время. Короткое «а сейчас? / а теперь? / ещё раз» — тот же вопрос о живом
             # состоянии, что задавали недавно (в нём «сейчас», «свободно», «осталось»…): спрашиваем его заново
-            # Лира сама спросила («когда напомнить?») — «сейчас» это ответ, а не повтор
+            # Катя сама спросила («когда напомнить?») — «сейчас» это ответ, а не повтор
             last_a = next((str(m.get("content") or "") for m in reversed(self.history or []) if m.get("role") == "assistant"), "")
             # ревью 1.1.98: только вопрос (не «я сейчас на работе») и только из двух последних реплик человека, за 10 минут
             live = None if last_a.rstrip().endswith("?") else next((m["content"] for m in [x for x in (self.history or [])
@@ -218,7 +218,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         if fast and not quiet and not images and "\n\nВложения:" not in text and self._bug_cmd(text, via):
             return                                       # «сообщи об ошибке: …» — жалоба разработчику (core/health.py)
         if fast and not quiet and not images and not K and getattr(self, "course", None) is not None:
-            try:                                         # курс «Неделя с Лирой»: сказали фразу урока — шаг засчитан. №1188 (30.11):
+            try:                                         # курс «Неделя с Катей»: сказали фразу урока — шаг засчитан. №1188 (30.11):
                 self.course.heard(text)                  # до быстрых путей — «Давай поиграем» открывала игры (_window_cmd),
             except Exception:  # noqa: BLE001           # и возвращалась раньше, шаг урока так и не засчитывался
                 log.debug("курс", exc_info=True)
@@ -228,7 +228,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             self._say_quick("Открываю суфлёр. На встрече я молчу и подсказываю на экране.", text)
             return
         if fast and not quiet and not via and not images and not K and self._rest_voice(text):
-            return                                       # «Лира, отдохни час» — не слушает и не говорит (engine_rest.py, №540)
+            return                                       # «Катя, отдохни час» — не слушает и не говорит (engine_rest.py, №540)
         if fast and not quiet and not via and not images and getattr(self, "resting", lambda: False)():
             self.rest_end("вопрос")                      # написали сами во время отдыха — вернулась
         if fast and not quiet and not via and not images and self._game_voice(text):
@@ -412,7 +412,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             xray_turned(turn.xr)
             turn.via = via
             # набрали текстом (виджет, «Чат» студии) — после ответа не слушаем фон: человек пишет, а голоса рядом —
-            # не ему (владелец 20.11: после набранного вопроса Лира ответила на разговор в комнате)
+            # не ему (владелец 20.11: после набранного вопроса Катя ответила на разговор в комнате)
             turn.typed = time.monotonic() - getattr(self, "_typed_t", 0.0) < 2
             self._typed_t = 0.0
             turn.via_job = bool((via or {}).get("job"))  # дело по расписанию: в окна — только итог (_run_job решает, говорить ли)
@@ -433,7 +433,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             # обед»): приветствие «С возвращением» и утренняя сводка — тоже без привычек. Данные их уже фильтровали, но модель
             # узнавала привычку из «Скоро» (не фильтровалось) или из своих догадок; теперь назвала — фраза не звучит и ответ
             # переделывается, как в итоге дня (quality.habit_said) — гарантия в программе, а не просьба в поручении
-            if raw and (str(shown or "").startswith("👋") or "[Утро с Лирой]" in text):
+            if raw and (str(shown or "").startswith("👋") or "[Утро с Катей]" in text):
                 turn.no_habits = True
             turn.habit = None
             if turn.no_habits and hasattr(self, "_habit_pred"):
@@ -573,7 +573,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         self.announce(f"Вопрос по задаче «{task.title}»: {question}")
 
     def find_persona(self, name):
-        """«Лиру», «Патрика», «эва» → id персонажа или None. Сравниваем имя, слова вызова, другие написания и id
+        """«Катю», «Катерины», «эва» → id персонажа или None. Сравниваем имя, слова вызова, другие написания и id
         без последней буквы (грубо отбрасываем падежное окончание); точное совпадение важнее."""
         return self._match_persona(name, self.personas.all())
 
@@ -609,20 +609,20 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         -> (prof, msgs, specs, system, ask0, ctx, econ_main, pmsg, slim_text)."""
         try:
             if not prof and (self.account.logged_in() or self.s.get("cloud", "key")):
-                try:                                   # модели нет, а вход dewiar.pro (или ключ) есть — подключаем модели Dewiar сами
+                try:                                   # модели нет, а вход katya3.local (или ключ) есть — подключаем модели YaPro Katya_3 Осмысление сами
                     self._cloud_use()
                     prof = self.persona_llm()
                 except Exception as e:  # noqa: BLE001
-                    log.info("🧠 Модели Dewiar сами не подключились: %s", e)
+                    log.info("🧠 Модели YaPro Katya_3 Осмысление сами не подключились: %s", e)
             if not prof:                               # 29.10 (пакет: 28% компьютеров так и не подключили мозг и молчат)
                 threading.Thread(target=self.auto_join, args=("вопрос без мозга",), daemon=True).start()   # подключится — дальше полный
                 prof = self._trial_llm()               # а этот ответ — сразу, пробным разговором сайта, без настройки
             if not prof:
                 raise LLMError("я пока не подключён к языковой модели — откройте настройки, раздел «Мозг»"
-                               + (": войдите в аккаунт dewiar.pro — модели Dewiar подключатся сами" if not self.account.logged_in() else ""))
+                               + (": войдите в аккаунт katya3.local — модели YaPro Katya_3 Осмысление подключатся сами" if not self.account.logged_in() else ""))
             msgs = self._messages(text, images, prof)
             if prof.get("cloud") and prof.get("net") and not images and not self._net_closed() and self._net_rules_ok():
-                prof = dict(prof, _net_turn=True)       # «Сеть Лиры»: заголовок — только к основному ходу разговора (llm._headers)
+                prof = dict(prof, _net_turn=True)       # «Сеть Кати»: заголовок — только к основному ходу разговора (llm._headers)
             if prof.get("cloud") and not images and not getattr(turn, "typed", False) and not getattr(turn, "raw", False) and not getattr(turn, "via", None):
                 # сказано голосом (владелец 20.11, скорость голоса): облако отдаёт простой вопрос лёгкому мозгу целиком —
                 # первое слово ~0,5 с вместо ~7 с у главного; сложное и поручения решает сайт (lite_simple) — как раньше
@@ -695,7 +695,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             # «включено для всех» (отчёт №959, 22.11); выключает только явное False
             if specs and tl_ is not False and not getattr(turn, "via_job", False) and not getattr(turn, "raw", False) \
                     and not images:
-                # «Чистый разговор» (владелец 21.11: «через Лиру — как у 4B»): просто беседа — характер, разговор и главное, без
+                # «Чистый разговор» (владелец 21.11: «через Катю — как у 4B»): просто беседа — характер, разговор и главное, без
                 # правил действий и почти без самих действий; понадобилось дело — модель попросит (more_tools, core/talk_lean.py)
                 import modules as _mods
                 import talk_lean
@@ -806,7 +806,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             if getattr(turn, "img_edit", False) and "photo" not in {x.get("name") for x in specs or []}:
                 # «что я умею здесь» — по настоящему: рисовать сейчас нечем — так и сказать, а не писать скрипт
                 ctx.append("Если просят нарисовать или изменить саму картинку: рисовать и править картинки сейчас нечем — генератор "
-                           "картинок Dewiar недоступен (нужен вход в аккаунт dewiar.pro и заряд). Тогда скажи это прямо одной-двумя "
+                           "картинок YaPro Katya_3 Осмысление недоступен (нужен вход в аккаунт katya3.local и заряд). Тогда скажи это прямо одной-двумя "
                            "фразами; не пиши скриптов и не создавай плагинов. О другом по картинке — отвечай как обычно.")
             if getattr(turn, "expert_state", ""):
                 ctx.append(turn.expert_state)          # эксперт: настоящее состояние направления (domains.state_line)
@@ -819,7 +819,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                 log.info("🧠 Из памяти к вопросу: %s", ", ".join(mpages))
                 ctx.append("Из памяти о пользователе (подобрано к этому вопросу из «Обо мне» — используй, если к месту, "
                            "не пересказывай всё):\n" + mlines)
-            try:                                         # «Пульт Лиры» (16.11): что подняла к вопросу — светится в окне заметок
+            try:                                         # «Пульт Кати» (16.11): что подняла к вопросу — светится в окне заметок
                 self.emit("recall", q=shown_q(text), notes=re.findall(r"^\[([^\]]+)\]", recalled or "", re.M)[:6], memory=list(mpages or [])[:4])
             except Exception:  # noqa: BLE001
                 pass
@@ -944,7 +944,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         t.start()
 
     def _act_cue_fire(self, turn, name, sentences):
-        """Действие идёт, а Лира ещё ничего не сказала: одна короткая фраза о том, что она делает. Молчим, если ход
+        """Действие идёт, а Катя ещё ничего не сказала: одна короткая фраза о том, что она делает. Молчим, если ход
         кончился или отменён, модель уже начала отвечать, вопрос не голосом (мессенджер, дело по расписанию) или
         «Отвечать текстом»."""
         from act_cue import cue_text
@@ -1127,7 +1127,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                                  and getattr(turn, "blank_nudged", False))
                     fb = self._cloud_fallback(prof, e) if step == 0 and not turn.full and not turn.cancel.is_set() else None
                     if not fb and step == 0 and not turn.full and not turn.cancel.is_set():
-                        fb = self._own_fallback(prof, e)    # своя модель выключена — мозг Dewiar (если человек согласился)
+                        fb = self._own_fallback(prof, e)    # своя модель выключена — мозг YaPro Katya_3 Осмысление (если человек согласился)
                     kbt = getattr(turn, "kb_text", "")
                     if quiet:
                         log.warning("Модель замолчала после действий (%s) — попрошу ответить по сделанному", e)
@@ -1174,7 +1174,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                                 self._tools_slow[slow_key] = time.monotonic()
                                 self.note("Модель на этом компьютере не успевает отвечать с действиями — 20 минут отвечаю без "
                                           "них, так быстрее. Действия (музыка, программы, напоминания) — с моделью полегче "
-                                          "или облаком Dewiar (студия → «Мозг»).")
+                                          "или облаком YaPro Katya_3 Осмысление (студия → «Мозг»).")
                             from llm import CTX_TEXT, _ctx_cut, ctx_full
                             if ctx_full(e) or CTX_TEXT in str(e):  # окно контекста мало (LM Studio 4096): короче и без функций
                                 msgs = _ctx_cut(msgs)
@@ -1210,7 +1210,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                         from health import why_kind
                         # «не видит картинок» запоминаем только по отказу самой модели (400/422 или непонятная ошибка):
                         # не дождались (№885), занято/429, нет связи, ключ, заряд, 5xx — временное, а не «слепая» на 15 минут
-                        # (№1150, 28.11: после одного 429 Лира четверть часа не видела картинок)
+                        # (№1150, 28.11: после одного 429 Катя четверть часа не видела картинок)
                         if why_kind(e) in ("rejected", "other"):
                             self._blind.add(blind_key)
                         msgs = _drop_images(msgs)
@@ -1314,7 +1314,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                 from llm import last_served, served_label
                 sv_ = served_label(last_served())
                 if sv_ and sv_ not in turn.__dict__.setdefault("brains", []):
-                    turn.brains.append(sv_)                  # кто ответил на этом шаге на самом деле (облако Dewiar)
+                    turn.brains.append(sv_)                  # кто ответил на этом шаге на самом деле (Legasy Brain 🧠)
                     log.info("🧠 Ответил %s", sv_)
                     xr_m = (xray_current() or {}).get("model")
                     if isinstance(xr_m, dict):
@@ -1363,7 +1363,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                 called_n |= __import__("domains").call_names(calls) | called   # «Дела»(op=add) — это и set_reminder для проверок «не вызвала»
                 from llm import last_net
                 if last_net():
-                    turn.net = True                     # ответ этого шага дал узел «Сети Лиры» — пометка в истории
+                    turn.net = True                     # ответ этого шага дал узел «Сети Кати» — пометка в истории
                 if not calls and not turn.cancel.is_set() and specs and step < 5:
                     # «сейчас посмотрю и расскажу» — и ни одного действия; или просили презентацию, а задача не запущена
                     want_task = deliver and "start_task" not in called and not step_text.strip().endswith("?") and nudged < 2
@@ -1374,7 +1374,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                     if (faked or promised) and last_net() and not getattr(turn, "net_redo", False):
                         # рецензия 04.11, третья: ответ узла сети — не FAKE_NUDGE главному мозгу с текстом узла, а тот же
                         # вопрос главному мозгу заново, без текста узла и без заголовка сети
-                        log.warning("🌐 Ответ узла Сети Лиры похож на вызов текстом или обещание — спрашиваю главный мозг заново")
+                        log.warning("🌐 Ответ узла Сети Кати похож на вызов текстом или обещание — спрашиваю главный мозг заново")
                         turn.net_redo, turn.net = True, False
                         retract(drop=True)
                         prof = dict(prof, _net_turn=False)
@@ -1521,8 +1521,8 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                         and (len(turn.full.strip()) < 160 or _norm_answer(ask0) in prev_asked):
                     # экзамен 0.84.1: «расскажи о себе» дважды — длинный ответ слово в слово; длинный повтор ловим, когда и
                     # вопрос повторён (человек спрашивает снова — прошлый ответ его не устроил)
-                    # отзыв 17.10 (съёмка): на «расскажи о себе», «подробнее», «что ты умеешь» Лира раз за разом отвечала
-                    # «Я Лира.» — модель копировала свои прошлые реплики из разговора. Повтор — просим ответить по существу
+                    # отзыв 17.10 (съёмка): на «расскажи о себе», «подробнее», «что ты умеешь» Катя раз за разом отвечала
+                    # «Я Катя.» — модель копировала свои прошлые реплики из разговора. Повтор — просим ответить по существу
                     repeat_checked = True
                     log.info("✋ Ответ слово в слово как недавний («%s») — прошу ответить по существу", turn.full.strip()[:40])
                     fix = (f"Ты слово в слово повторил(а) свой прошлый ответ «{turn.full.strip()[:80]}». Человек спрашивает снова — "
@@ -1712,7 +1712,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                        for c, r in zip(calls, results)):
                     specs = []                          # задача запущена — делает она; в разговоре только сказать, что взялся
                     log.info("🧵 Задача запущена — в разговоре дальше без действий")
-                # 02.12 «Лира тормознутая»: простое действие сделано — итог говорит программа по его настоящему результату,
+                # 02.12 «Катя тормознутая»: простое действие сделано — итог говорит программа по его настоящему результату,
                 # без второго круга модели (ответ с действием — 15,3 с против 5,6 с без него). Переключатель llm.fast_confirm
                 if step == 0 and not turn.cancel.is_set() and self.s.get("llm", "fast_confirm") is not False and not getattr(turn, "raw", False):
                     fc = self._fast_confirm(ask0, [_dom_lower(c, self.s.get) for c in calls], results, step_text)
@@ -1775,7 +1775,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                     sentences.put(turn.full)
             if nudged and not called and not turn.cancel.is_set() and (looks_like_promise(step_text or turn.full, text)
                                                                        or fake_call(step_text or turn.full, names0)):
-                # №463 (ПК 0.76): «Лира говорит, что сейчас всё сделает, и больше ничего не происходит. Ни статуса, ни ответа» —
+                # №463 (ПК 0.76): «Катя говорит, что сейчас всё сделает, и больше ничего не происходит. Ни статуса, ни ответа» —
                 # просили сделать, а она так и не взялась: человек не должен ждать впустую — говорим прямо
                 from quality import FAKE_GIVEUP, PROMISE_GIVEUP
                 log.warning("✋ Модель так и не взялась за дело после просьб — говорю об этом прямо")
@@ -1979,7 +1979,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         В конце: ответ в мессенджер (turn.via["done"]), история, «продолжение разговора», возврат к главному
         персонажу после специалиста и передача слова, если её попросил инструмент. Отменённый ход в историю не идёт."""
         prof = self.persona_llm()
-        nc = getattr(self, "_next_cloud", None)        # «Ответить через Dewiar» (commands_brain ask_cloud) — этот вопрос облаку
+        nc = getattr(self, "_next_cloud", None)        # «Ответить через YaPro Katya_3 Осмысление» (commands_brain ask_cloud) — этот вопрос облаку
         if nc and time.monotonic() - nc["t"] < 30 and nc["text"] == text:
             self._next_cloud = None
             from cloud import PROFILE_ID
@@ -2009,11 +2009,11 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             msg = f"{e}." if self._cloud_said(prof, e) else f"Не получилось: {e}."   # облако объясняет само
             from cloud import is_cloud, key_gone
             if is_cloud(prof) and key_gone(e) and self._cloud_key_gone():
-                msg = "Ключ Dewiar удалён на сайте — теперь думаю по аккаунту dewiar.pro. Повторите, пожалуйста, вопрос."
+                msg = "Ключ YaPro Katya_3 Осмысление удалён на сайте — теперь думаю по аккаунту katya3.local. Повторите, пожалуйста, вопрос."
             turn.error = msg
             from health import why_kind
             if getattr(turn, "greet", False) and why_kind(e) in ("connect", "timeout"):
-                # 15.11 (владелец: после сна вместо «С возвращением» — «не могу подключиться к dewiar.pro»): приветствие
+                # 15.11 (владелец: после сна вместо «С возвращением» — «не могу подключиться к katya3.local»): приветствие
                 # человек не просил — сеть ещё не поднялась, значит, просто молчим; спросит сам — ответим или скажем почему
                 log.info("👋 приветствие не вышло — сеть ещё не готова (%s): молчу", e)
                 turn.full, turn.error = "", ""
@@ -2056,7 +2056,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         self._turn_finish(turn, text, images)
 
     def _turn_cut(self, turn, text, images=()):
-        """№1180 (29.11): «Лира не улавливает суть просьб… должно подразумеваться, что просьба имеет отношение к
+        """№1180 (29.11): «Катя не улавливает суть просьб… должно подразумеваться, что просьба имеет отношение к
         предыдущему действию?» — «Сделай картинку…», ответ ещё шёл, человек написал «покажи» — новый вопрос остановил
         ход, а остановленный ход в историю не попадал: «покажи» ушло модели без картинки и без вопроса про неё (история —
         31 токен), и она заговорила о папках. Теперь сказанное и сделанное до остановки остаётся в разговоре с пометкой
@@ -2100,7 +2100,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             if not turn.via:
                 self._pause_ok()                           # голосом и без обрыва — добавка к паузе понемногу тает
         follow = 0.0 if turn.via or time.monotonic() < self._echo_until else float(self.s.get("audio", "follow_up_seconds") or 0)
-        # владелец 02.12, 20:25: «если Лира спрашивает — она должна слушать ответ, а не отключаться, иначе это выглядит как
+        # владелец 02.12, 20:25: «если Катя спрашивает — она должна слушать ответ, а не отключаться, иначе это выглядит как
         # издевательство». Ответ с вопросом — ждём не меньше 8 с, даже если «сколько ждать» выставлено меньше
         asked_back = bool(re.search(r"\?(?:\s|$)", turn.full or "")) and not turn.via and time.monotonic() >= self._echo_until
         if asked_back:

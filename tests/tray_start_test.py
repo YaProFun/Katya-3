@@ -1,4 +1,4 @@
-"""Запуск и трей (тестировщик на Windows, 14.10: «Лиру свернули в трей, перезагрузили компьютер без автозапуска,
+"""Запуск и трей (тестировщик на Windows, 14.10: «Катю свернули в трей, перезагрузили компьютер без автозапуска,
 запустили сами — открылась свёрнутой»). Убранный в трей виджет остаётся в трее только при автозапуске (флаг
 --autostart в Run реестра Windows и /etc/xdg/autostart, перезапуск после обновления) или в первые 3 минуты после
 включения (старые установки без флага); запустил сам — виджет на экране."""
@@ -30,7 +30,7 @@ ok(up is None or up > 0, f"время работы системы читаетс
 src = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 ok(src.count("start_in_tray(uis, args)") == 2 and 'uis.get("hud_tray") and not args.settings' not in src, "Linux и Windows — одно правило")
 ok(src.count('"--autostart"') >= 3, "перезапуск после обновления — как автозапуск (убранный в трей остаётся в трее)")
-ok('"${APPPY}" --autostart' in (ROOT / "packaging/windows/dewiar.nsi").read_text(encoding="utf-8"), "Windows: автозапуск с флагом")
-ok("Exec=/usr/bin/dewiar --autostart" in (ROOT / "packaging/desktop/dewiar-autostart.desktop").read_text(encoding="utf-8"), "Linux: автозапуск с флагом")
+ok('"${APPPY}" --autostart' in (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8"), "Windows: автозапуск с флагом")
+ok("Exec=/usr/bin/katya3 --autostart" in (ROOT / "packaging/desktop/katya3-autostart.desktop").read_text(encoding="utf-8"), "Linux: автозапуск с флагом")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

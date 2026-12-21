@@ -5,8 +5,8 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 fails = []
 
 
@@ -50,7 +50,7 @@ try:
         b = p.chromium.launch(); errs = []
         pg = b.new_page(viewport={"width": 400, "height": 860}); pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("https://**.api.radio-browser.info/**", catalog); pg.route("https://x.test/**", icon)
-        pg.route("https://dewiar.pro/**", lambda r: r.abort())
+        pg.route("https://katya3.local/**", lambda r: r.abort())
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
         pg.evaluate("() => { document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); S.radio_fav = []; saveS(); prefSet('radio_logos', ''); }")
         pg.evaluate("() => openApps()"); pg.wait_for_timeout(400)
@@ -104,7 +104,7 @@ try:
         MODE["down"] = True
         pg.fill("#rp-q", "Минск"); pg.press("#rp-q", "Enter"); pg.wait_for_timeout(1500)
         ok("Каталог радиостанций сейчас не отвечает" in pg.inner_text("#radio-body"), "каталог молчит — понятно")
-        # название станции над Лирой — открывает «Радио»
+        # название станции над Катей — открывает «Радио»
         pg.evaluate("() => closeSheets()"); pg.wait_for_timeout(300)
         pg.click("#rchip > b"); pg.wait_for_timeout(500)
         ok(pg.is_visible("#sh-radio"), "нажать название станции — открывается «Радио»")

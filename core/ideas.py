@@ -1,5 +1,5 @@
-"""«Идеи Лиры» в программе (0.59): что сделать дальше — решаем вместе. Студия и виджет ходят сюда, отсюда — на сайт
-(cloud.php ?p=/ideas…). Голос — с устройства: X-Dewiar-Dev — номер этого компьютера в синхронизации (сайт хранит только
+"""«Идеи Кати» в программе (0.59): что сделать дальше — решаем вместе. Студия и виджет ходят сюда, отсюда — на сайт
+(cloud.php ?p=/ideas…). Голос — с устройства: X-YaPro Katya_3 Осмысление-Dev — номер этого компьютера в синхронизации (сайт хранит только
 отпечаток). Стоп-кран «Ничего не уходит в интернет» — не ходим."""
 import httpx
 
@@ -13,14 +13,14 @@ class IdeasError(Exception):
 def call(url, dev, path, params=None, body=None, timeout=15):
     import egress
     if egress.local_only():
-        raise IdeasError("включён режим «Ничего не уходит в интернет» — идеи живут на сайте Dewiar")
+        raise IdeasError("включён режим «Ничего не уходит в интернет» — идеи живут на сайте YaPro Katya_3 Осмысление")
     p = {"p": path, **{k: v for k, v in (params or {}).items() if v not in (None, "")}}
-    h = {"X-Dewiar-Dev": dev}
+    h = {"X-YaPro Katya_3 Осмысление-Dev": dev}
     try:
         r = (httpx.post(base_of(url), params=p, json=body or {}, headers=h, timeout=timeout) if body is not None
              else httpx.get(base_of(url), params=p, headers=h, timeout=timeout))
     except httpx.HTTPError as e:
-        raise IdeasError(f"сайт Dewiar не ответил: {e}") from e
+        raise IdeasError(f"сайт YaPro Katya_3 Осмысление не ответил: {e}") from e
     try:
         d = r.json()
     except ValueError:
@@ -54,10 +54,10 @@ def suggest(eng, title, text=""):
         if not x.get("voted"):
             x = dict(x, **call(url, dev, "/ideas/vote", body={"id": x["id"], "on": True}))
         return (f"Похожая идея уже есть: «{x['title']}» — голос за неё отдан (теперь голосов: {x.get('votes')}). Скажи коротко: "
-                "такую уже предлагали, проголосовала — чем больше голосов, тем раньше её сделают; все идеи — в «Идеях Лиры».")
+                "такую уже предлагали, проголосовала — чем больше голосов, тем раньше её сделают; все идеи — в «Идеях Кати».")
     d = call(url, dev, "/ideas/new", body={"title": title, "text": str(text or "")[:2000], "who": eng.s.get("user_name") or "", "app": "pc"})
     return (f"Идея «{d['item']['title']}» отправлена разработчику — она на рассмотрении. Скажи коротко, что предложила; когда её "
-            "возьмут в план, за неё смогут голосовать все — видно в «Идеях Лиры».")
+            "возьмут в план, за неё смогут голосовать все — видно в «Идеях Кати».")
 
 
 def command(eng, cmd, a):

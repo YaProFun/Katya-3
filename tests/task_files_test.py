@@ -9,7 +9,7 @@
   сети — ещё одна попытка; ошибки — «что случилось — как исправить»."""
 import os
 
-os.environ["DEWIAR_TASK_TOOL_RETRY_SEC"] = "0.2"
+os.environ["KATYA3_TASK_TOOL_RETRY_SEC"] = "0.2"
 from task_mock import TMP, Host, Mock, done, ok, wait_for  # noqa: E402
 import codework  # noqa: E402
 import tasks as TK  # noqa: E402

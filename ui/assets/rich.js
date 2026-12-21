@@ -9,7 +9,7 @@
    запасной — Wikimedia Commons). Миниатюра не загрузилась — убирается. */
 (function () {
   const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^/]*$/, "") : ""; } catch (e) { return ""; } })();
-  const SRC = window.DEWIAR_MERMAID_SRC || BASE + "vendor/mermaid.min.js";
+  const SRC = window.KATYA3_MERMAID_SRC || BASE + "vendor/mermaid.min.js";
   const KW = /^\s*(?:%%[^\n]*\n\s*)*(?:graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|xychart-beta|block-beta|sankey-beta|requirementDiagram|C4Context)\b/;
   const cache = new Map();
   let loading = null, n = 0, theme = "";
@@ -148,7 +148,7 @@
     stageOpen(svg, W, H, { dark: darkAt(fig.parentNode || document.body), label: "Схема крупно" });
   }
   /* Картинка на весь экран — тот же просмотр, что у схем (владелец 08.12: «в Личке сделанное изображение не увеличивается
-     в полный просмотр кликом»). Одно место для всех картинок студии: чат, «Близкие», группы, нарисованное Лирой.
+     в полный просмотр кликом»). Одно место для всех картинок студии: чат, «Близкие», группы, нарисованное Катей.
      opts: {title, open: () => …, save: () => …} — «В папке» (открыть файл в программе компьютера) и «Скачать» (12.12,
      владелец про Пульт: «хотел просмотреть в полный экран — никак, скачать — тоже никак»), только если переданы. */
   function picture(src, opts) {
@@ -246,7 +246,7 @@
   function gallery(items, opts) {
     const list = (items || []).filter(x => x && x.src).slice(0, (opts && opts.max) || 6);
     if (!list.length) return "";
-    // своя картинка (Лира нарисовала — «Фото», 1.1.49: «на созданное нажимаю — ничего не происходит»): у неё путь в папке
+    // своя картинка (Катя нарисовала — «Фото», 1.1.49: «на созданное нажимаю — ничего не происходит»): у неё путь в папке
     // ассистента — открывается, как приложенная (data-path → ws_open); ссылка на data: браузер в новой вкладке не открывает
     return `<div class="dw-gallery">${list.map(x => `<a class="dw-pic" ${x.path ? `data-path="${esc(x.path)}" role="button" tabindex="0"` : `href="${esc(x.page || x.full || x.src)}" target="_blank" rel="noopener"`} data-full="${esc(x.full || x.src)}" data-src="${esc(x.src)}" title="${esc(x.title || "")}${x.author ? " — " + esc(x.author) : siteOf(x) ? " — " + esc(siteOf(x)) : ""}">`
       + `<img src="${esc(x.src)}" alt="${esc(x.title || "картинка")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${esc(x.title || "")}</span></a>`).join("")}`
@@ -297,5 +297,5 @@ pre[data-mmd="bad"]{border-left:3px solid rgba(255,143,166,.7)}
 .dw-credit{grid-column:1/-1;font-size:11px;opacity:.6}`;
   (document.head || document.documentElement).appendChild(css);
 
-  window.DewiarRich = { diagrams, gallery, isDiagram, KW, picture };
+  window.Katya3Rich = { diagrams, gallery, isDiagram, KW, picture };
 })();

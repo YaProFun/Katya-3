@@ -15,7 +15,7 @@ import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-os.environ["DEWIAR_TASK_BROWSER"] = "0"
+os.environ["KATYA3_TASK_BROWSER"] = "0"
 from task_mock import Host, Mock, done, ok, wait_for  # noqa: E402
 import tasks as TK  # noqa: E402
 import tasks_base as TKB  # noqa: E402 — подменяемые имена задач живут здесь (чистое ядро 1.0.10)
@@ -227,7 +227,7 @@ del host.s
 # ---------- 7. страница с ошибкой скрипта (браузер) ----------
 import exam_big  # noqa: E402
 if exam_big.browser_ok():
-    os.environ["DEWIAR_TASK_BROWSER"] = "1"
+    os.environ["KATYA3_TASK_BROWSER"] = "1"
     G = "Страница"
     bad = "<!doctype html><html><head><meta name=viewport content='width=device-width'></head><body><h1>Калькулятор</h1><script>calc_missing()</script></body></html>"
     t = run(G, "Калькулятор: outputs/calc.html", [("write_file", {"path": "outputs/calc.html", "content": bad}), ("show", {"path": "outputs/calc.html"}),
@@ -237,7 +237,7 @@ if exam_big.browser_ok():
     r3 = after(G, 3)
     ok("СТРАНИЦА С ОШИБКАМИ" in r3 and "calc_missing" in r3, f"ошибка скрипта в браузере — возврат: {r3[:120]}")
     ok(t.status == "done" and "[в браузере] Калькулятор" in "\n".join(SEEN.get(G, [])), f"починили — принято; проверяющий видит страницу, как в браузере ({t.status})")
-    os.environ["DEWIAR_TASK_BROWSER"] = "0"
+    os.environ["KATYA3_TASK_BROWSER"] = "0"
 else:
     print("◐ браузера нет (Playwright и Chromium) — проверка страниц в браузере пропущена")
 # ---------- 8. рецензия 0.84: опору нельзя сделать самой ----------
@@ -359,7 +359,7 @@ ok(Q.parse_verdict('Пример: {"verdict": "ok"}. Мой ответ: {"verdic
    and Q.parse_verdict('{"verdict": "revise"}')[0] == "revise" and Q.parse_verdict("ок, всё хорошо")[0] == "unclear",
    "проверяющий: последний объект с verdict; «revise» без подробностей — тоже revise")
 if exam_big.browser_ok():
-    os.environ["DEWIAR_TASK_BROWSER"] = "1"
+    os.environ["KATYA3_TASK_BROWSER"] = "1"
     d = TK.Path(tempfile.mkdtemp())
     (d / "font.html").write_text("<!doctype html><html><head><link rel=stylesheet href='http://10.255.255.1/css'></head><body><h1>Привет</h1></body></html>", encoding="utf-8")
     (d / "cdn.html").write_text("<!doctype html><html><head><script src='https://cdn.example.com/chart.js'></script></head><body><h1>x</h1>"
@@ -370,6 +370,6 @@ if exam_big.browser_ok():
     ok(_t.time() - t0 < 15 and not hc[str(d / "font.html")]["errors"] and hc[str(d / "cdn.html")]["soft"]
        and "10.255.255.1" in hc[str(d / "font.html")]["external"][0],
        f"HTML: сеть страницам не даётся — шрифт не вешает проверку, ошибка из-за CDN — замечание, а не брак ({_t.time() - t0:.1f} с)")
-    os.environ["DEWIAR_TASK_BROWSER"] = "0"
+    os.environ["KATYA3_TASK_BROWSER"] = "0"
 host.stopping.set()
 done()

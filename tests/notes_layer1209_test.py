@@ -1,12 +1,12 @@
 """Один слой «Заметок» (1.1.62; план 08.12 «один слой умений ПК ↔ телефон» — после «Денег» 1.1.53 и «Дел» 1.1.54). Было:
 телефон знал «запиши в заметки …», списки и папки своими выражениями, компьютер — «запиши …», «запомни …» и не знал папок;
 одна фраза на них давала разное («запиши в папку Работа: …» — на компьютере заметка «В папку Работа: …»; «запиши, что код
-домофона 45К» — заметка «Что код домофона…»; «Лира, запиши в заметки…» — на компьютере мимо). Теперь разбор один:
-core/capture.py parse() и android/assets/www/noteparse.js (DewiarNotes.parse); общий набор — data/notes_phrases.json.
+домофона 45К» — заметка «Что код домофона…»; «Катя, запиши в заметки…» — на компьютере мимо). Теперь разбор один:
+core/capture.py parse() и android/assets/www/noteparse.js (Katya3Notes.parse); общий набор — data/notes_phrases.json.
 Обе стороны дают ровно ожидаемое; телефон подключает noteparse.js, а быстрые записи и списки идут через него."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import capture as C  # noqa: E402
 fails = []
@@ -50,7 +50,7 @@ ok(not bad_js, f"телефон: все {n} фраз набора разобра
 idx = (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8")
 ok('<script src="noteparse.js"></script>' in idx and idx.index("noteparse.js") < idx.index('<script src="app.js">'), "телефон подключает общий разбор до app.js")
 src = (ROOT / "android/www-src/app/13-notes.js").read_text(encoding="utf-8")
-ok("DewiarNotes.parse(" in src and "const NOTE_RX" not in src and "LIST_DEL" not in src,
+ok("Katya3Notes.parse(" in src and "const NOTE_RX" not in src and "LIST_DEL" not in src,
    "быстрые заметки и списки на телефоне — через общий разбор (своих выражений нет)")
 # ревью 1.1.62: папка — та же, что уже есть («в папку работу» → «Работа»), как на телефоне (folderName)
 import types  # noqa: E402

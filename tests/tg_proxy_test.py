@@ -5,14 +5,14 @@ import json, os, select, socket, struct, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import StreamRequestHandler, ThreadingTCPServer
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 for k in [k for k in os.environ if k.lower().endswith("_proxy")]:
     os.environ.pop(k)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
-TOKEN = "123456789:AAHfakeTokenForDewiarTests_abcdefghijk"
+TOKEN = "123456789:AAHfakeTokenForKatya3Tests_abcdefghijk"
 SEEN = {"tg": 0, "socks": 0, "http": 0}
 
 

@@ -409,7 +409,7 @@ class ContextMixin:
                                     "без текста"))
 
     def _cycles(self):
-        """Сколько кругов по max_steps задача идёт сама: DEWIAR_TASK_CYCLES, настройка tasks.cycles или 15."""
+        """Сколько кругов по max_steps задача идёт сама: KATYA3_TASK_CYCLES, настройка tasks.cycles или 15."""
         if CYCLES:
             return CYCLES
         try:

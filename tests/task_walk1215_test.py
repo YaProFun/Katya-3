@@ -6,7 +6,7 @@
 - пока обходит — подаёт признаки жизни: долгий обход — не «шаг завис»."""
 import os
 
-os.environ["DEWIAR_TASK_TOOL_RETRY_SEC"] = "0.2"
+os.environ["KATYA3_TASK_TOOL_RETRY_SEC"] = "0.2"
 from task_mock import TMP, Host, Mock, done, ok  # noqa: E402
 import tasks as TK  # noqa: E402
 

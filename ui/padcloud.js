@@ -1,4 +1,4 @@
-/* «Облако Лиры» — маленькая вкладка-флешка рядом с «Пультом» в блокноте у виджета (владелец 17.11: «не в Пульте, а
+/* «Облако Кати» — маленькая вкладка-флешка рядом с «Пультом» в блокноте у виджета (владелец 17.11: «не в Пульте, а
    рядом вкладка маленькая с иконкой флешки… закидывать, читать, скачивать»). Это окно в то же облако, что «Мои файлы»
    в студии (core/drive.py: drive_status, drive_open, knowledge_add; событие "drive"), — своего хранилища у вкладки нет.
    Нажали на флешку — вместо листа: шкала места, «бросьте файл сюда», все файлы плитками; нажали на плитку — открылся. */
@@ -13,28 +13,28 @@
 
   const tab = document.createElement("button");
   tab.id = "cl-tab"; tab.className = "tab cl"; tab.type = "button"; tab.setAttribute("role", "tab"); tab.setAttribute("aria-selected", "false");
-  tab.title = "Облако Лиры — ваши файлы на всех устройствах"; tab.setAttribute("aria-label", "Облако Лиры");
+  tab.title = "Облако Кати — ваши файлы на всех устройствах"; tab.setAttribute("aria-label", "Облако Кати");
   // облачко со стрелкой — тем же тонким штрихом, что и остальные значки блокнота (владелец 17.11 выбрал «вариант B с
-  // облачком»: цветная флешка выглядела «не органично»); открыта — цвета Лиры
+  // облачком»: цветная флешка выглядела «не органично»); открыта — цвета Кати
   tab.innerHTML = '<svg class="cl-usb" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.6a4.5 4.5 0 0 0 0 8.9z"/>'
     + '<path d="M12 16v-5m-2.2 2.1L12 10.9l2.2 2.2"/></svg>';
   const pt = el("#pt-tab");
   el("#top").insertBefore(tab, pt ? pt.nextSibling : el("#tabs"));
 
   const box = document.createElement("section");
-  box.id = "cloud"; box.setAttribute("aria-label", "Облако Лиры");
+  box.id = "cloud"; box.setAttribute("aria-label", "Облако Кати");
   box.innerHTML = `
     <div class="cl-hd"><span class="cl-ico" aria-hidden="true"><svg class="cl-ring" viewBox="0 0 56 56"><defs><linearGradient id="cl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset=".55" stop-color="#8b8cf7"/><stop offset="1" stop-color="#c58cf7"/></linearGradient></defs>
         <circle class="cl-rt" cx="28" cy="28" r="25"/><circle class="cl-rf" id="cl-ring" cx="28" cy="28" r="25" stroke="url(#cl-g)"/></svg>
         <svg class="cl-cloud" viewBox="0 0 48 48"><path d="M14.5 37h20a8.5 8.5 0 0 0 1.3-16.9A11.5 11.5 0 0 0 13.6 18 9.5 9.5 0 0 0 14.5 37z" fill="url(#cl-g)"/><path d="M24 31v-9m-4 3.6 4-4 4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div class="cl-tt"><b>Облако Лиры</b><small id="cl-sub">ваши файлы — на всех ваших устройствах</small></div>
+      <div class="cl-tt"><b>Облако Кати</b><small id="cl-sub">ваши файлы — на всех ваших устройствах</small></div>
       <span class="cl-used" id="cl-used"><b id="cl-used-n"></b><small id="cl-used-q"></small></span></div>
     <div class="cl-off" id="cl-off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
       <p id="cl-off-t"></p><button type="button" class="cl-btn" id="cl-on">Включить</button></div>
     <label class="cl-drop" id="cl-drop" tabindex="0"><input type="file" id="cl-file" multiple hidden accept=".pdf,.docx,.odt,.xlsx,.pptx,.txt,.md,.csv,.html,.jpg,.jpeg,.png,.webp,.zip,.7z,.rar,.tar,.gz,.tgz">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V6m-4 4 4-4 4 4M5 15v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-2"/></svg>
       <b id="cl-say">Перетащите файл сюда</b><small>или нажмите, чтобы выбрать, или Ctrl+V · PDF, Word, Excel, PowerPoint, текст, картинки, архивы до 25 МБ</small>
-      <em class="cl-why">Инструкция, договор, фото — откроются на всех ваших устройствах, а Лира ответит по ним</em></label>
+      <em class="cl-why">Инструкция, договор, фото — откроются на всех ваших устройствах, а Катя ответит по ним</em></label>
     <div class="cl-grid" id="cl-grid"></div>
     <button type="button" class="cl-more" id="cl-more">Всё облако — в студии</button>`;
   (el("#pult") || el("#play")).after(box);
@@ -44,7 +44,7 @@
     // выключено — короткая строка с одной кнопкой, а поле приёма остаётся (владелец 17.11: «когда пусто — понятный блок
     // загрузки нажатием или перетаскиванием»): файл ляжет здесь и уйдёт в облако, как только его включат
     el("#cl-off").hidden = !st.why; box.classList.toggle("off", !!st.why);
-    if (st.why && !CL.kept) el("#cl-off-t").textContent = st.why === "e2e" ? "Облако выключено — файлы пока только на этом компьютере. Шифруются на ваших устройствах, сервер их не прочтёт." : "Облаку нужен мозг Dewiar или вход аккаунтом.";
+    if (st.why && !CL.kept) el("#cl-off-t").textContent = st.why === "e2e" ? "Облако выключено — файлы пока только на этом компьютере. Шифруются на ваших устройствах, сервер их не прочтёт." : "Облаку нужен мозг YaPro Katya_3 Осмысление или вход аккаунтом.";
     el("#cl-on").textContent = st.why === "e2e" ? "Включить" : "Открыть студию";
     // ещё не сверились с облаком (открыли сразу после запуска) — не «пусто»: запомненные файлы и «сверяю с облаком…»,
     // а если их нет — три мерцающие плитки (владелец 18.11: «секунд 10 ничего, переживал, что файлы потерялись»)
@@ -54,7 +54,7 @@
     el("#cl-sub").textContent = checking ? "сверяю с облаком…" : "ваши файлы — на всех ваших устройствах";
     const q = st.quota || 0, u = st.used || 0;
     // место — кольцом вокруг облачка (владелец 17.11: «серую длинную полосу — симпатичнее, живее»): занятое светится
-    // цветами Лиры, а число — крупно справа, как в ролике урока
+    // цветами Кати, а число — крупно справа, как в ролике урока
     el("#cl-used").hidden = !q || (!CL.st || st.checking) && !u; el("#cl-used-n").textContent = mb(u); el("#cl-used-q").textContent = q ? "из " + mb(q) : "";
     const C = 2 * Math.PI * 25, pct = q ? Math.min(1, u / q) : 0, ring = el("#cl-ring");
     ring.style.strokeDasharray = `${C}`; ring.style.strokeDashoffset = `${C * (1 - (pct && Math.max(pct, 0.03)))}`;
@@ -152,7 +152,7 @@
     tab.classList.remove("on"); tab.setAttribute("aria-selected", "false");
   }
   window.cloudLeave = leave;
-  window.cloudOpen = enter;                       // Пульт открылся сам (Лира думает) — после возвращает сюда
+  window.cloudOpen = enter;                       // Пульт открылся сам (Катя думает) — после возвращает сюда
   // файл, брошенный на окно, отдало само окно (Linux: GTK видит адреса file://, а страница — не всегда; ui/app.py
   // _drop_hook): страница его уже приняла — ничего; облако открыто или файл бросили на облачко — кладём по путям
   window.dwNativeDrop = (paths) => {

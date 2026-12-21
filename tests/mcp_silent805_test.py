@@ -1,4 +1,4 @@
-"""Пакет 17.11, №805: «настраивал MCP-сервер программы pen.dev — Лира подключалась, управлять не удавалось, и она
+"""Пакет 17.11, №805: «настраивал MCP-сервер программы pen.dev — Катя подключалась, управлять не удавалось, и она
 молчала, пока я не спрашивал». Ответ MCP-инструмента считался «действием»: на тишину модели выходило «Готово.» (или
 ничего). Теперь результат программы — то, о чём надо рассказать: модель просят ответить по нему словами.
 Живое ядро, модель-заглушка, настоящий MCP-сервер (tests/mcp_test_server.py)."""
@@ -6,9 +6,9 @@ import asyncio, json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -63,13 +63,13 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False},
     "mcp": {"servers": {"pen": {"type": "stdio", "command": sys.executable, "args": [str(TESTS / "mcp_test_server.py")]}}},
     "llm": {"active": "m", "tools_probe_v": 2, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 OUT = {}
 
 

@@ -1,13 +1,13 @@
-"""21.10, Ubuntu: «в Лире в первый раз открылся наш блокнот, потом сколько ни нажимаю — не открывается, после скрытия».
+"""21.10, Ubuntu: «в Кате в первый раз открылся наш блокнот, потом сколько ни нажимаю — не открывается, после скрытия».
 Виджет прятали в трей вместе с блокнотом (pad_hide → win.hide() pywebview), а при следующем открытии win.show() pywebview
 окно не возвращал: кнопка подсвечивалась, листа не было. Теперь на Linux блокнот прячется и показывается одним путём —
 через GTK (show_all, поверх, на место), как при первом открытии.
 
-Живая проверка (если есть Xvfb, mutter и python3.12 с GTK): открыть блокнот → спрятать виджет в трей → «Лира, покажись» →
+Живая проверка (если есть Xvfb, mutter и python3.12 с GTK): открыть блокнот → спрятать виджет в трей → «Катя, покажись» →
 кнопка блокнота: окно блокнота видно; закрыть и открыть ещё раз — снова видно."""
 import os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -49,8 +49,8 @@ asyncio.run(m())
     os.close(wfd)
     disp = ":" + os.read(rfd, 16).decode().strip()
     os.close(rfd)
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(T / "cfg"), DEWIAR_STATE_DIR=str(T / "st"), DEWIAR_WORKSPACE_DIR=str(T / "ws"),
-               DEWIAR_PORT=PORT, HOME=str(T), DISPLAY=disp)
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(T / "cfg"), KATYA3_STATE_DIR=str(T / "st"), KATYA3_WORKSPACE_DIR=str(T / "ws"),
+               KATYA3_PORT=PORT, HOME=str(T), DISPLAY=disp)
     core = subprocess.Popen([sys.executable, str(ROOT / "core/main.py"), "--null-audio", "--wav", str(ROOT / "tests/silence90.wav")],
                             env=env, stdout=open(T / "core.log", "w"), stderr=subprocess.STDOUT, cwd=str(ROOT))
     vis = "xdotool search --onlyvisible --name 'блокнот' >/dev/null 2>&1 && echo ДА || echo НЕТ"
@@ -59,14 +59,14 @@ asyncio.run(m())
       sleep 3
       /usr/bin/python3.12 ui/app.py > {T}/ui.log 2>&1 & UP=$!
       sleep 14
-      W=$(xdotool search --onlyvisible --name '^Dewiar$' | head -1)
+      W=$(xdotool search --onlyvisible --name '^YaPro Katya_3 Осмысление$' | head -1)
       eval $(xdotool getwindowgeometry --shell $W)
       PX=$((X + WIDTH - 51)); PY=$((Y + 23))
       xdotool mousemove $PX $PY; sleep 0.6; xdotool click 1; sleep 4
       echo "1:$({vis})"
       xdotool mousemove $((PX + 28)) $PY; sleep 0.6; xdotool click 1; sleep 3
       echo "2:$({vis})"
-      python3 {T}/ws.py {T}/cfg/token say '{{"text": "Лира, покажись"}}' {PORT}; sleep 5
+      python3 {T}/ws.py {T}/cfg/token say '{{"text": "Катя, покажись"}}' {PORT}; sleep 5
       echo "3:$({vis})"
       xdotool mousemove $PX $PY; sleep 0.6; xdotool click 1; sleep 3
       echo "4:$({vis})"

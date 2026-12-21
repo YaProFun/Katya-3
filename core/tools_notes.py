@@ -93,7 +93,7 @@ img{max-width:100%;border-radius:14px}a{color:var(--acc)}footer{color:var(--mut)
 
 
 def page_html(title, html):
-    """Готовая страница: полный HTML — как есть; кусок (секции, списки) — в оформление Dewiar с заголовком."""
+    """Готовая страница: полный HTML — как есть; кусок (секции, списки) — в оформление YaPro Katya_3 Осмысление с заголовком."""
     import html as _h
     body = str(html or "").strip()
     body = re.sub(r"^```(?:html)?\s*|\s*```$", "", body)
@@ -102,7 +102,7 @@ def page_html(title, html):
     t = _h.escape(title)
     return (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{t}</title><style>{PAGE_CSS}</style></head><body><main><h1>{t}</h1>{body}"
-            f"<footer>Собрала Лира · Dewiar · {datetime.now().strftime('%d.%m.%Y')}</footer></main></body></html>")
+            f"<footer>Собрала Катя · YaPro Katya_3 Осмысление · {datetime.now().strftime('%d.%m.%Y')}</footer></main></body></html>")
 
 
 def md_html(text):
@@ -204,20 +204,20 @@ def t_show_page(a, ctx):
     f.write_text(page_html(title, html), encoding="utf-8")
     if ctx.get("server") and not (base.DRY or base.EXAM_LAUNCH):
         # сервер без окна (main.py --server): открыть некому — честно отдаём файл, а не «открыла в браузере»
-        return (f"Страница «{title}» готова и сохранена файлом «Страницы/{f.name}» в папке Dewiar; браузера здесь нет (Dewiar "
+        return (f"Страница «{title}» готова и сохранена файлом «Страницы/{f.name}» в папке YaPro Katya_3 Осмысление; браузера здесь нет (YaPro Katya_3 Осмысление "
                 "работает на сервере без экрана), поэтому открыть её некому. Скажи одной фразой, что страница сохранена и где "
                 "файл; не говори, что открыла. HTML в ответе не повторяй.")
     base.launch_browser(f)                 # в браузере, а не в программе, которой отдан .html (26.11: редактор кода)
-    return (f"Страница «{title}» открыта в браузере (файл — «Страницы/{f.name}» в папке Dewiar). Скажи одной фразой, что "
+    return (f"Страница «{title}» открыта в браузере (файл — «Страницы/{f.name}» в папке YaPro Katya_3 Осмысление). Скажи одной фразой, что "
             "открыла. HTML в ответе не повторяй.")
 
 
 def t_debate(a, ctx):
-    """«Пусть модели поспорят: …» (0.62, debate.py): две модели отвечают и возражают друг другу — итог подводит Лира."""
+    """«Пусть модели поспорят: …» (0.62, debate.py): две модели отвечают и возражают друг другу — итог подводит Катя."""
     import debate as DB
     s = ctx.get("settings")
     if s is None:
-        raise ToolError("спор моделей — в программе Dewiar")
+        raise ToolError("спор моделей — в программе YaPro Katya_3 Осмысление")
     try:
         a_, b_ = DB.pick_pair(s)
         return DB.context(DB.run(a.get("question") or "", a_, b_))
@@ -227,10 +227,10 @@ def t_debate(a, ctx):
 
 def t_council(a, ctx):
     """«Собери совет: …», «посоветуйся с командой» (0.67, council.py): персонажи обсуждают вопрос в студии («Совет ИИ» —
-    открывается сама). Ждать минуту-две молча нельзя: отвечаем сразу, итог Лира скажет сама, когда совет закончит."""
+    открывается сама). Ждать минуту-две молча нельзя: отвечаем сразу, итог Катя скажет сама, когда совет закончит."""
     eng = ctx.get("engine")
     if eng is None or not hasattr(eng, "council"):
-        raise ToolError("«Совет ИИ» — в программе Dewiar на компьютере")
+        raise ToolError("«Совет ИИ» — в программе YaPro Katya_3 Осмысление на компьютере")
     from council import CouncilError
     try:
         r = eng.council.start(a.get("question") or "", None, announce=True)
@@ -243,11 +243,11 @@ def t_council(a, ctx):
 
 
 def t_make_podcast(a, ctx):
-    """«Лира, сделай подкаст по этому файлу / ссылке / теме» (0.87, podcast.py): выпуск готовится в фоне несколько минут —
-    отвечаем сразу, о готовности Лира скажет сама; выпуск — в студии «Подкасты» (открывается)."""
+    """«Катя, сделай подкаст по этому файлу / ссылке / теме» (0.87, podcast.py): выпуск готовится в фоне несколько минут —
+    отвечаем сразу, о готовности Катя скажет сама; выпуск — в студии «Подкасты» (открывается)."""
     eng = ctx.get("engine")
     if eng is None or not hasattr(eng, "podcasts"):
-        raise ToolError("подкасты — в программе Dewiar на компьютере")
+        raise ToolError("подкасты — в программе YaPro Katya_3 Осмысление на компьютере")
     from podcast import PodcastError, STYLES
     files = a.get("files") or []
     if isinstance(files, str):
@@ -264,7 +264,7 @@ def t_make_podcast(a, ctx):
     if base.EXAM_LAUNCH:                                   # экзамен: вызов записан, выпуск не делается (облако не тратится)
         base.launch(["make_podcast", json.dumps({"topic": str(a.get("topic") or "")[:200], "urls": urls[:5], "files": files[:10],
                                             "minutes": mins, "style": style}, ensure_ascii=False)])
-        return (f"Подкаст начат: ведут Лира и Патрик, около {mins} минут, подача — {STYLES[style].lower()}. Готовится в фоне — "
+        return (f"Подкаст начат: ведут Катя и Катерина, около {mins} минут, подача — {STYLES[style].lower()}. Готовится в фоне — "
                 f"ход виден в студии «Подкасты»; когда будет готов, скажу сама. Скажи об этом одной-двумя фразами.")
     try:
         r = eng.podcasts.start({"topic": str(a.get("topic") or "")[:3000], "urls": [str(u) for u in urls][:5], "paths": [str(f) for f in files][:10]},
@@ -284,7 +284,7 @@ def t_writing_today(a, ctx):
     """«Сколько я написал сегодня?» (0.68, writing.py): прирост слов в своих текстах из папок «Документов»."""
     w = ctx.get("writing")
     if w is None:
-        raise ToolError("«Пишу» — в программе Dewiar на компьютере")
+        raise ToolError("«Пишу» — в программе YaPro Katya_3 Осмысление на компьютере")
     return w.text()
 
 
@@ -292,7 +292,7 @@ def t_month_summary(a, ctx):
     """«Как прошёл мой месяц?», «итоги октября» (0.61, month.py): данные месяца — модели, рассказать тепло."""
     eng = ctx.get("engine")
     if eng is None:
-        raise ToolError("итоги месяца — в программе Dewiar")
+        raise ToolError("итоги месяца — в программе YaPro Katya_3 Осмысление")
     import month as M
     ym = str(a.get("month") or "").strip()
     if ym in ("", "this", "текущий", "этот"):
@@ -312,7 +312,7 @@ def t_suggest_idea(a, ctx):
     """«Предложи идею разработчику» (0.61): через ядро (ideas.suggest) — похожая есть: голос за неё; нет — новая."""
     eng = ctx.get("engine")
     if eng is None:
-        raise ToolError("идеи — только в программе Dewiar")
+        raise ToolError("идеи — только в программе YaPro Katya_3 Осмысление")
     try:                                        # идеи №360/361: «совет агентов» ушёл разработчику идеей — только по просьбе
         said = str((ctx.get("turn_text") or (lambda: ""))() or "")
     except Exception:  # noqa: BLE001
@@ -347,7 +347,7 @@ def t_save_note(a, ctx):
         from outcome import Done as _D
         return _D(f"Такая заметка уже есть: {rel} — вторую не завожу. Скажи коротко, что она уже записана.", cap="notes", op="exists",
                   say=f"Такая заметка уже есть: «{Path(rel).stem}».")
-    return Done(f"Записал в папку Dewiar: {rel}", **_note_out("new", rel))
+    return Done(f"Записал в папку YaPro Katya_3 Осмысление: {rel}", **_note_out("new", rel))
 
 
 def _note_out(op, rel, size=None, top=False):
@@ -365,7 +365,7 @@ def _note_out(op, rel, size=None, top=False):
 
 def t_update_note(a, ctx):
     """№516/№517: дописать в существующую заметку (по пути из find_notes или по названию). Ответ однозначный: записано,
-    куда и сколько — модель не должна гадать, получилось ли (Лира говорила «не смогла сохранить», а заметка уже была)."""
+    куда и сколько — модель не должна гадать, получилось ли (Катя говорила «не смогла сохранить», а заметка уже была)."""
     mode = "top" if str(a.get("where") or "").lower() in ("top", "начало", "вверх", "сверху") else "append"
     rel, n, size = _ws_call(lambda: _ws(ctx).update_note(a.get("note") or a.get("title") or a.get("path") or "", a.get("text", ""), mode))
     title = Path(rel).stem
@@ -415,7 +415,7 @@ NOTES_GENERIC = re.compile(r"^(?:заметк\w*|все|всё|мои|мой|м�
 
 
 def _latest_notes(ctx, lead=""):
-    """Последние заметки — когда просят «покажи заметки» или по словам ничего нет (иначе Лира отвечала «заметок нет»)."""
+    """Последние заметки — когда просят «покажи заметки» или по словам ничего нет (иначе Катя отвечала «заметок нет»)."""
     try:
         lst = _ws(ctx).notes()
     except Exception:  # noqa: BLE001

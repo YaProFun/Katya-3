@@ -12,7 +12,7 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, sys, types
 from datetime import date, datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ items = [{"id": "v", "text": "Виклик с командой", "kind": "remind
          {"id": "b", "text": "Бэкап файлов и органайзер", "kind": "reminder", "repeat": {"kind": "weekly", "days": [4], "time": "16:30"}},
          {"id": "off", "text": "Выключить компьютер", "kind": "reminder", "repeat": {"kind": "weekly", "days": [0, 1, 2, 3], "time": "17:50"}},
          {"id": "w", "text": "Итоги недели: что я сделал за неделю…", "kind": "job", "preset": "week", "repeat": {"kind": "weekly", "days": [4], "time": "16:00"}},
-         {"id": "gui", "text": "Удалить графическую оболочку с сервера Лиры", "kind": "reminder", "at": "2026-11-22T20:05"}]
+         {"id": "gui", "text": "Удалить графическую оболочку с сервера Кати", "kind": "reminder", "at": "2026-11-22T20:05"}]
 e = types.SimpleNamespace(reminders=types.SimpleNamespace(items=items))
 for n in ("_habits", "_routine_note", "_week_job"):
     setattr(e, n, types.MethodType(getattr(EM.MusicMixin, n), e) if n != "_week_job" else EM.MusicMixin._week_job)

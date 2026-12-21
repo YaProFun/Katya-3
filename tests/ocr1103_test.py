@@ -7,10 +7,10 @@
 Настоящего распознавания в окружении не нужно: движки подставные. Живая проверка — если rapidocr или tesseract стоят."""
 import base64, io, json, os, sys, tempfile, threading, time, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -280,7 +280,7 @@ pydeps.ensure = real_ensure
 
 # ---------- голосом: «вырежи кусок экрана» ----------
 from engine_base import window_phrase  # noqa: E402
-for ph in ("Лира, вырежи кусок экрана", "скопируй текст с экрана", "распознай текст на экране", "вырежи часть экрана пожалуйста"):
+for ph in ("Катя, вырежи кусок экрана", "скопируй текст с экрана", "распознай текст на экране", "вырежи часть экрана пожалуйста"):
     ok(window_phrase(ph) == "snip", f"«{ph}» — окно выделения без модели")
 for ph in ("вырежи этот абзац", "скопируй текст", "сделай скриншот", "давай поиграем"):
     ok(window_phrase(ph) != "snip", f"«{ph}» — не вырезание")
@@ -290,7 +290,7 @@ from engine_commands import CommandsMixin  # noqa: E402
 from pad import Pad  # noqa: E402
 screen = text_png(("Привет из окна",), (1600, 900))
 fake_screen = tmp / "screen.png"; screen.save(fake_screen)
-os.environ["DEWIAR_FAKE_SCREEN"] = str(fake_screen)
+os.environ["KATYA3_FAKE_SCREEN"] = str(fake_screen)
 events = []
 
 
@@ -335,7 +335,7 @@ time.sleep(0.9)
 tab = (ws.ensure() / "Заметки/Блокнот" / f"{eng.pad.tabs()['active']}.md").read_text(encoding="utf-8")
 ok("![Вырезано" in tab and ev.get("text", "#") in tab, f"блокнот не открылся — ядро само дописало картинку и текст во вкладку: {tab[-80:]!r}")
 ok(any(e["type"] == "pad_changed" for e in events) and eng.notes, "открытый лист перечитает вкладку; в виджете — заметка")
-# блокнот вставил сам — ядро не дублирует
+# блокнот вставил сам — ядро не дубКатюет
 events.clear()
 shot = eng._snip_cmd("snip_shot", {})
 eng._snip_cmd("snip_done", {"id": shot["id"], "rect": [0, 0, 300, 100]})
@@ -360,7 +360,7 @@ for _ in range(50):
 ev = next((e for e in events if e["type"] == "snip" and e["state"] == "text"), {})
 ok(ev.get("error") and ev.get("install") is True, f"нечем распознать — ошибка и кнопка «Поставить»: {ev.get('error', '')[:60]}")
 time.sleep(0.8)
-del os.environ["DEWIAR_FAKE_SCREEN"]
+del os.environ["KATYA3_FAKE_SCREEN"]
 
 # ---------- страницы: кнопка в блокноте, окно выделения ----------
 src_pad = (ROOT / "ui/pad.html").read_text(encoding="utf-8")
@@ -405,7 +405,7 @@ if sync_playwright:
         pg.add_init_script(f"window.PNG = {json.dumps(png)};"); pg.add_init_script(CORE)
         pg.goto((ROOT / "ui/pad.html").as_uri() + "?skin=brand&cfg=" + urllib.parse.quote(json.dumps({"side": "left", "gap": 14, "clips": []})))
         pg.wait_for_timeout(1300)
-        ok(pg.is_visible("#b-snip"), "кнопка ✂ видна на панели блокнота (окно Dewiar)")
+        ok(pg.is_visible("#b-snip"), "кнопка ✂ видна на панели блокнота (окно YaPro Katya_3 Осмысление)")
         pg.click("#b-snip"); pg.wait_for_timeout(200)
         ok(any(c[0] == "snip_open" and c[1] == "pad" for c in pg.evaluate("apiCalls")), "кнопка открывает окно выделения")
         pg.evaluate("""core.emit("snip", {id: "s1", tab: "Главное", state: "image", line: "![Вырезано](Вложения/Вырезано%201.png)"})""")
@@ -424,7 +424,7 @@ if sync_playwright:
         ok(acks == ["image", "text"], f"блокнот сказал ядру, что вставил: {acks}")
         pg.evaluate("""core.emit("snip", {id: "s1", tab: "Главное", state: "text", line: "![Вырезано](Вложения/Вырезано%201.png)", text: "Абзац"})""")
         pg.wait_for_timeout(200)
-        ok(pg.evaluate("document.querySelectorAll('#ed img').length") == 1 and pg.inner_html("#ed").count("Абзац") == 1, "повтор события не дублирует")
+        ok(pg.evaluate("document.querySelectorAll('#ed img').length") == 1 and pg.inner_html("#ed").count("Абзац") == 1, "повтор события не дубКатюет")
         pg.evaluate("""core.emit("snip", {id: "s2", tab: "Главное", state: "text", line: "![В](Вложения/В2.png)", error: "нечем", install: true})""")
         pg.wait_for_timeout(300)
         ok(pg.is_visible("#toast-b") and "распознать текст нечем" in pg.inner_text("#toast-t"), "нечем распознать — тост с кнопкой «Поставить»")

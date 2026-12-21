@@ -3,7 +3,7 @@
 в системной рамке macOS; на Linux своя рамка остаётся, на Windows — как была (системная)."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 src = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 body = src[src.index("    def open_settings(self, page=\"\", query=\"\"):"):]
 body = body[:body.index("\n    def ", 10)]

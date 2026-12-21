@@ -58,7 +58,7 @@ def parse_ddg(page):
 
 
 # Отчёт 839 (17.11): «поиск при первом же обращении — „поисковик просит капчу“» — DuckDuckGo отказал из сети человека,
-# а запасной путь через сервер Dewiar ищет там же и получил то же (ответ 202). Теперь запасные поисковики по очереди:
+# а запасной путь через сервер YaPro Katya_3 Осмысление ищет там же и получил то же (ответ 202). Теперь запасные поисковики по очереди:
 # облегчённый DuckDuckGo, Bing, Mojeek; попросивший капчу полчаса не трогаем. Адреса — переменными (для проверок).
 CAPTCHA_RX = re.compile(r"anomaly|captcha|unusual traffic|are you a robot|challenge-form|cf-chl|подтвердите, что вы", re.I)
 _ENGINE_REST = {}                    # поисковик -> до какого времени не трогаем (попросил капчу или отказал)
@@ -126,19 +126,19 @@ def parse_mojeek(page):
 def _engines(q):
     """(имя, функция() -> выдача) по очереди; каждая бросает httpx.HTTPError, если не вышло (сеть, капча, пусто)."""
     def ddg():
-        r = httpx.post(os.environ.get("DEWIAR_DDG_HTML") or "https://html.duckduckgo.com/html/", data={"q": q, "kl": "ru-ru"},
+        r = httpx.post(os.environ.get("KATYA3_DDG_HTML") or "https://html.duckduckgo.com/html/", data={"q": q, "kl": "ru-ru"},
                        headers=UA, timeout=10, follow_redirects=True)
         return r, parse_ddg
     def lite():
-        r = httpx.get(os.environ.get("DEWIAR_DDG_LITE") or "https://lite.duckduckgo.com/lite/", params={"q": q, "kl": "ru-ru"},
+        r = httpx.get(os.environ.get("KATYA3_DDG_LITE") or "https://lite.duckduckgo.com/lite/", params={"q": q, "kl": "ru-ru"},
                       headers=UA, timeout=10, follow_redirects=True)
         return r, parse_ddg_lite
     def bing():
-        r = httpx.get(os.environ.get("DEWIAR_BING") or "https://www.bing.com/search", params={"q": q, "setlang": "ru", "cc": "RU"},
+        r = httpx.get(os.environ.get("KATYA3_BING") or "https://www.bing.com/search", params={"q": q, "setlang": "ru", "cc": "RU"},
                       headers=UA, timeout=10, follow_redirects=True)
         return r, parse_bing
     def mojeek():
-        r = httpx.get(os.environ.get("DEWIAR_MOJEEK") or "https://www.mojeek.com/search", params={"q": q}, headers=UA, timeout=10,
+        r = httpx.get(os.environ.get("KATYA3_MOJEEK") or "https://www.mojeek.com/search", params={"q": q}, headers=UA, timeout=10,
                       follow_redirects=True)
         return r, parse_mojeek
     return [("DuckDuckGo", ddg), ("DuckDuckGo Lite", lite), ("Bing", bing), ("Mojeek", mojeek)]
@@ -195,9 +195,9 @@ def t_web_search(a, ctx):
     q = (a.get("query") or "").strip()
     if not q:
         raise ToolError("пустой запрос")
-    # DEWIAR_SEARCH_URL — свой поиск (SearXNG JSON) поверх настроек: проверки и экзамен с локальным «интернетом» (docs/HARNESS.md)
-    searx = os.environ.get("DEWIAR_SEARCH_URL") or ctx["settings"].get("tools", "search_url") or ""
-    via = ctx.get("dewiar_web")                                     # запасной путь: поиск через сервер Dewiar
+    # KATYA3_SEARCH_URL — свой поиск (SearXNG JSON) поверх настроек: проверки и экзамен с локальным «интернетом» (docs/HARNESS.md)
+    searx = os.environ.get("KATYA3_SEARCH_URL") or ctx["settings"].get("tools", "search_url") or ""
+    via = ctx.get("katya3_web")                                     # запасной путь: поиск через сервер YaPro Katya_3 Осмысление
     try:
         if searx:                                                   # свой SearXNG (JSON)
             res = searx_results(searx, q)
@@ -205,21 +205,21 @@ def t_web_search(a, ctx):
             res, who = search_engines(q)                           # DuckDuckGo, запасные — по очереди (отчёт 839)
             if who != "DuckDuckGo":
                 log.info("Поиск: нашёл %s", who)
-            if not res and via:                                    # пусто у всех — ещё сервер Dewiar (№493)
+            if not res and via:                                    # пусто у всех — ещё сервер YaPro Katya_3 Осмысление (№493)
                 try:
                     res = via("search", q) or []
-                    log.info("Поиск: у поисковиков пусто — через сервер Dewiar: %d", len(res))
+                    log.info("Поиск: у поисковиков пусто — через сервер YaPro Katya_3 Осмысление: %d", len(res))
                 except Exception as e2:  # noqa: BLE001
-                    log.info("Поиск через сервер Dewiar не удался: %s", e2)
+                    log.info("Поиск через сервер YaPro Katya_3 Осмысление не удался: %s", e2)
     except httpx.HTTPError as e:
-        # поисковик бывает недоступен из сети пользователя (провайдер рвёт соединение, капча) — ищем через сервер Dewiar
+        # поисковик бывает недоступен из сети пользователя (провайдер рвёт соединение, капча) — ищем через сервер YaPro Katya_3 Осмысление
         res = None
         if via:
             try:
                 res = via("search", q)
-                log.info("Поиск через сервер Dewiar (напрямую: %s)", e)
+                log.info("Поиск через сервер YaPro Katya_3 Осмысление (напрямую: %s)", e)
             except Exception as e2:  # noqa: BLE001
-                log.info("Поиск через сервер Dewiar не удался: %s", e2)
+                log.info("Поиск через сервер YaPro Katya_3 Осмысление не удался: %s", e2)
         if res is None:
             raise ToolError(f"поиск недоступен: {e}") from e
     return search_text(res)
@@ -242,7 +242,7 @@ def t_show_images(a, ctx):
     items, err, first = [], None, []
     for qq in tries:
         try:
-            items = IM.search(qq, n, searx_url=ctx["settings"].get("tools", "search_url") or "", via=ctx.get("dewiar_web"))
+            items = IM.search(qq, n, searx_url=ctx["settings"].get("tools", "search_url") or "", via=ctx.get("katya3_web"))
         except httpx.HTTPError as e:
             err = e
             continue
@@ -353,13 +353,13 @@ def t_weather(a, ctx):
     city = str(a.get("city") or "").strip()
     days = max(1, min(7, int(float(a.get("days") or 3))))
     src = ""
-    if not city:                         # идея №142: город не назван — из «Утра с Лирой», потом из памяти («живу в Балашове»)
+    if not city:                         # идея №142: город не назван — из «Утра с Катей», потом из памяти («живу в Балашове»)
         city, src = home_city((ctx or {}).get("engine") if isinstance(ctx, dict) else None)
     if not city:
         raise ToolError("спроси, в каком городе")
     import weatherq as W
     eng = (ctx or {}).get("engine") if isinstance(ctx, dict) else None
-    via = (ctx or {}).get("dewiar_web") if isinstance(ctx, dict) else None
+    via = (ctx or {}).get("katya3_web") if isinstance(ctx, dict) else None
     # один слой с быстрой погодой (weatherq, 15.12): выбранный город — по координатам, тёзки — в своей стране, «сейчас» сверено
     # со вторым сервисом (MET Norway); было — свой поиск «первый результат», и город мог оказаться не тем
     try:
@@ -368,10 +368,10 @@ def t_weather(a, ctx):
             return f"Город «{city}» не нашёлся — уточни название."
         f = W.forecast(p, via, days=days)
     except W.WeatherError as e:
-        # без подробностей о запасном пути (№412: «у меня локальная модель — при чём тут Dewiar?»)
+        # без подробностей о запасном пути (№412: «у меня локальная модель — при чём тут YaPro Katya_3 Осмысление?»)
         log.info("Погода: прогноз не получить: %s", e)
         raise ToolError("прогноз сейчас не получить — сервис погоды не отвечает (проверь интернет); так и скажи одной "
-                        "фразой, цифры не придумывай, про Dewiar и аккаунты не говори") from None
+                        "фразой, цифры не придумывай, про YaPro Katya_3 Осмысление и аккаунты не говори") from None
     name = p["name"] + (f" ({p['admin1']})" if p.get("many") and p.get("admin1") and p["admin1"] != p["name"] else "")
     if f.get("alt") is not None:
         lo_, hi_ = sorted((f["now"], f["alt"]))
@@ -389,16 +389,16 @@ def t_weather(a, ctx):
     note = ""
     if src == "memory":
         note = (f"\n[Город не назван — взят из памяти о человеке: {p.get('name', city)}. Назови его в ответе; нужен другой — пусть "
-                "скажет какой. Сделать его городом для погоды по умолчанию — «Главная» студии → «Утро с Лирой» → «Запомнить город».]")
+                "скажет какой. Сделать его городом для погоды по умолчанию — «Главная» студии → «Утро с Катей» → «Запомнить город».]")
     elif src:
-        note = f"\n[Город не назван — взят город человека из «Утра с Лирой»: {p.get('name', city)}. Назови его в ответе.]"
+        note = f"\n[Город не назван — взят город человека из «Утра с Катей»: {p.get('name', city)}. Назови его в ответе.]"
     return "\n".join(out) + "\n[Прогноз Open-Meteo" + (", сверено с MET Norway" if f.get("alt") is not None else "") + \
         ". Называй только эти числа.]" + note
 
 
 def home_city(eng):
     """Город человека, когда его не назвали (идея №142, 05.11: «если не указано место — брать моё местоположение из Памяти;
-    то же для „Дачи и огорода“»): город «Утра с Лирой» (morning.city) → память («живу в Балашове», «мой город — Гродно»,
+    то же для „Дачи и огорода“»): город «Утра с Катей» (morning.city) → память («живу в Балашове», «мой город — Гродно»,
     «я из Минска» — как сказано, в падеже: геокодер weatherq ищет по основам). -> (город, "settings" | "memory" | "")."""
     if eng is None:
         return "", ""
@@ -513,7 +513,7 @@ def pdf_url_text(data):
             pass
     if not "".join(pages).strip():
         return ("PDF открылся, но текста в нём нет — это скан (картинки страниц). Ничего не пересказывай и не выдумывай: "
-                "скажи человеку, что это скан, и предложи прислать файл — Лира распознает текст.")
+                "скажи человеку, что это скан, и предложи прислать файл — Катя распознает текст.")
     return "\n".join(f"=== стр. {i} ===\n{x.strip()}" for i, x in enumerate(pages, 1))
 
 
@@ -561,16 +561,16 @@ def t_read_webpage(a, ctx):
         r = httpx.get(url, headers=UA, timeout=15, follow_redirects=True)
         r.raise_for_status()
     except httpx.HTTPError as e:
-        via = ctx.get("dewiar_web")
+        via = ctx.get("katya3_web")
         blocked = not isinstance(e, httpx.HTTPStatusError) or e.response.status_code in (403, 451)
         if via and blocked:                                         # сайт не открывается из этой сети (или 403/451 по
-                                                                    # стране) — через сервер Dewiar
+                                                                    # стране) — через сервер YaPro Katya_3 Осмысление
             try:
                 text = via("fetch", url)
-                log.info("Страница через сервер Dewiar (напрямую: %s)", e)
+                log.info("Страница через сервер YaPro Katya_3 Осмысление (напрямую: %s)", e)
                 return page_excerpt(text, find, question)
             except Exception as e2:  # noqa: BLE001
-                log.info("Страница через сервер Dewiar не открылась: %s", e2)
+                log.info("Страница через сервер YaPro Katya_3 Осмысление не открылась: %s", e2)
         raise ToolError(f"страница не открылась: {e}") from e
     if "pdf" in r.headers.get("content-type", "").lower() or r.content[:5] == b"%PDF-":
         return page_excerpt(pdf_url_text(r.content), find, question)      # №296: инструкция, договор по ссылке

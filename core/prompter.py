@@ -400,7 +400,7 @@ class Prompter:
         import os
         from audio_io import LoopbackCapture
         from listen import SileroVAD
-        cap = LoopbackCapture(wav_path=os.environ.get("DEWIAR_PROMPTER_WAV") or None)
+        cap = LoopbackCapture(wav_path=os.environ.get("KATYA3_PROMPTER_WAV") or None)
         try:
             self.status = "слушаю: " + cap.open()
         except Exception as e:  # noqa: BLE001
@@ -416,7 +416,7 @@ class Prompter:
             while not self._stop.is_set():
                 frame = cap.read()
                 if not frame:
-                    if os.environ.get("DEWIAR_PROMPTER_WAV"):
+                    if os.environ.get("KATYA3_PROMPTER_WAV"):
                         break
                     time.sleep(0.2)
                     continue
@@ -746,7 +746,7 @@ class Prompter:
             log.info("🎬 Итог встречи не получился: %s", e)
         started = datetime.fromtimestamp(m.get("started") or time.time())
         mins = max(1, round(((lines[-1]["t"] if lines else 60)) / 60))
-        body = (f"# {m.get('title', 'Встреча')}\n\n*{started:%d.%m.%Y %H:%M} · {mins} мин · суфлёр Dewiar*\n\n"
+        body = (f"# {m.get('title', 'Встреча')}\n\n*{started:%d.%m.%Y %H:%M} · {mins} мин · суфлёр YaPro Katya_3 Осмысление*\n\n"
                 + (f"**Цель:** {m['goal']}\n\n" if m.get("goal") else "")
                 + (text or "_Итог не получился — модель не ответила._")
                 + ("\n\n## Материалы\n" + "\n".join(f"- {f['name']}" for f in self.files) if self.files else "")

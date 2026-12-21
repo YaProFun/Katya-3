@@ -220,7 +220,7 @@ class Hidden(unittest.TestCase):
 
     def test_latin_digits(self):
         # «й» в транслите пишут по-разному (y, j, i) — любой из привычных вариантов верен
-        self.assertIn(slugify("Dewiar 2 — лучший"), {"dewiar-2-luchshiy", "dewiar-2-luchshij", "dewiar-2-luchshii"})
+        self.assertIn(slugify("YaPro Katya_3 Осмысление 2 — лучший"), {"katya3-2-luchshiy", "katya3-2-luchshij", "katya3-2-luchshii"})
 
 
 if __name__ == "__main__":
@@ -382,8 +382,8 @@ def make_repo(kind, where):
         p.write_text(text, encoding="utf-8")
     if not shutil.which("git"):                          # на сервере может не быть git — задача работает и с копией папки
         return d
-    env = dict(os.environ, GIT_AUTHOR_NAME="exam", GIT_AUTHOR_EMAIL="exam@dewiar", GIT_COMMITTER_NAME="exam",
-               GIT_COMMITTER_EMAIL="exam@dewiar")
+    env = dict(os.environ, GIT_AUTHOR_NAME="exam", GIT_AUTHOR_EMAIL="exam@katya3", GIT_COMMITTER_NAME="exam",
+               GIT_COMMITTER_EMAIL="exam@katya3")
     for cmd in (["git", "init", "-q"], ["git", "add", "-A"], ["git", "-c", "commit.gpgsign=false", "commit", "-qm", "start"]):
         subprocess.run(cmd, cwd=d, env=env, check=True, capture_output=True)
     return d

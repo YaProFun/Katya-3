@@ -1,12 +1,12 @@
 """№717 (14.11): «смотрю видео на YouTube — он включается, записывает часть голосового от видео, я его останавливаю — он
-опять включается». По журналу: «Имя посреди долгого звука (10,7 с)… (16,5 с)» — «агент», «Оскар», «Патрик» звучали в ролике.
+опять включается». По журналу: «Имя посреди долгого звука (10,7 с)… (16,5 с)» — «агент», «Оскар», «Катерина» звучали в ролике.
 Теперь имя посреди сплошной речи дольше 6 с, когда есть точная модель, — не отклик сразу, а проверка (имя должно звучать
 обращением в начале фразы). Короче 6 с или без точной модели — как раньше: слушаю с имени."""
 import collections, os, queue, sys, threading, time
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -18,70 +18,70 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson ten — “Email by voice”.",
    "tts": "Hi! This is AI Academy, lesson ten — Email by voice."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "A hundred emails. Where, among the newsletters, is the one that really matters?",
    "tts": "A hundred emails. Where, among the newsletters, is the one that really matters?"
   },
   {
    "id": "s3a",
    "scene": "new",
-   "who": "lira",
+   "who": "katya",
    "sub": "Ask: “What's new in my mail?” — I'll briefly tell you who wrote and what about.",
    "tts": "Ask: What's new in my mail? — I'll briefly tell you who wrote and what about."
   },
   {
    "id": "s4a",
    "scene": "read",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Read the email from Olga” — I'll read it or retell the main points.",
    "tts": "Read the email from Olga — I'll read it or retell the main points."
   },
   {
    "id": "s5a",
    "scene": "reply",
-   "who": "lira",
+   "who": "katya",
    "sub": "“Reply: agreed, Thursday at ten” — I'll write the email.",
    "tts": "Reply: agreed, Thursday at ten — I'll write the email."
   },
   {
    "id": "s5b",
    "scene": "reply",
-   "who": "lira",
+   "who": "katya",
    "sub": "I'll show it to you — and send it only after your “yes”.",
    "tts": "I'll show it to you — and send it only after your yes."
   },
   {
    "id": "s6a",
    "scene": "boxes",
-   "who": "lira",
+   "who": "katya",
    "sub": "Work and personal mailboxes — ask about all at once or one at a time.",
    "tts": "Work and personal mailboxes — ask about all at once or one at a time."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "To connect — in the studio: “Connection” → “Mail”. Gmail, Outlook, Yandex and others.",
    "tts": "To connect — in the studio: Connection, Mail. Gmail, Outlook, Yandex and others."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

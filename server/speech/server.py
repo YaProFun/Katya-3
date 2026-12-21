@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Dewiar Speech — распознавание речи GigaAM и русские голоса Vosk TTS с API как у OpenAI для своего сервера (FastAPI).
+"""YaPro Katya_3 Осмысление Speech — распознавание речи GigaAM и русские голоса Vosk TTS с API как у OpenAI для своего сервера (FastAPI).
 
-Ставится server/install-server.sh как служба dewiar-speech, настройки — /etc/dewiar-server.env. Это не server/stt:
+Ставится server/install-server.sh как служба katya3-speech, настройки — /etc/katya3-server.env. Это не server/stt:
 там вход по токену сайта, здесь — один общий ключ.
 
     POST /v1/audio/transcriptions   (multipart: file, model, language, response_format) — language=en: английская модель
-                                    (DEWIAR_SPEECH_MODEL_EN, Parakeet), иначе GigaAM; model не влияет
+                                    (KATYA3_SPEECH_MODEL_EN, Parakeet), иначе GigaAM; model не влияет
     POST /v1/audio/speech           (JSON: input, voice, speed, response_format wav|mp3|opus|pcm) — голос Vosk TTS на CPU:
-                                    голоса персонажей Dewiar (serena, aiden…) — разные дикторы модели по полу; «vosk:N» — диктор N
+                                    голоса персонажей YaPro Katya_3 Осмысление (serena, aiden…) — разные дикторы модели по полу; «vosk:N» — диктор N
     GET  /v1/models
     GET  /health                    (без ключа)
-    GET  /.well-known/dewiar.json   описание сервера для клиентов (файл DEWIAR_MANIFEST от install-server.sh)
+    GET  /.well-known/katya3.json   описание сервера для клиентов (файл KATYA3_MANIFEST от install-server.sh)
 
 Работает на GPU (onnxruntime-gpu), если он есть, иначе на CPU. Модель грузится в фоне при запуске.
-Окружение: DEWIAR_SPEECH_KEY — ключ доступа (пусто = без ключа, только для доверенной сети);
-DEWIAR_SPEECH_MODEL; DEWIAR_SPEECH_TTS — модель голосов (vosk-model-tts-ru-0.9-multi; «0» — без голоса);
-DEWIAR_SPEECH_TTS_DIR — куда её скачать; DEWIAR_SPEECH_FAKE — тесты без моделей. Нужен ffmpeg для всего, кроме WAV
+Окружение: KATYA3_SPEECH_KEY — ключ доступа (пусто = без ключа, только для доверенной сети);
+KATYA3_SPEECH_MODEL; KATYA3_SPEECH_TTS — модель голосов (vosk-model-tts-ru-0.9-multi; «0» — без голоса);
+KATYA3_SPEECH_TTS_DIR — куда её скачать; KATYA3_SPEECH_FAKE — тесты без моделей. Нужен ffmpeg для всего, кроме WAV
 16 кГц mono, и для ответа голосом в mp3/opus (без ffmpeg — WAV).
 """
 
@@ -32,17 +32,17 @@ import numpy as np
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.responses import JSONResponse, PlainTextResponse, Response
 
-MODEL = os.environ.get("DEWIAR_SPEECH_MODEL", "gigaam-v3-e2e-rnnt")
+MODEL = os.environ.get("KATYA3_SPEECH_MODEL", "gigaam-v3-e2e-rnnt")
 # 0.96: английская речь (language=en) — своя модель: GigaAM слышит только русский. Parakeet TDT v2 (NVIDIA, CC-BY-4.0) —
 # та же библиотека onnx-asr; грузится при первой английской фразе. «0» — без неё (английское — тоже GigaAM)
-MODEL_EN = os.environ.get("DEWIAR_SPEECH_MODEL_EN", "nemo-parakeet-tdt-0.6b-v2")
+MODEL_EN = os.environ.get("KATYA3_SPEECH_MODEL_EN", "nemo-parakeet-tdt-0.6b-v2")
 MODEL_EN = "" if MODEL_EN in ("0", "off") else MODEL_EN
-KEY = os.environ.get("DEWIAR_SPEECH_KEY", "")
+KEY = os.environ.get("KATYA3_SPEECH_KEY", "")
 CHUNK_S = 22                         # GigaAM рассчитан на фразы до ~25 с — длинное режем
-log = logging.getLogger("dewiar.speech")
+log = logging.getLogger("katya3.speech")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-app = FastAPI(title="Dewiar Speech")
+app = FastAPI(title="YaPro Katya_3 Осмысление Speech")
 _model, _lock, _model_err = None, threading.Lock(), ""
 _extra = {}                                   # другие модели (английская) по имени
 
@@ -63,7 +63,7 @@ def model(name=None):
 
 def _load(name):
     global _model_err
-    if os.environ.get("DEWIAR_SPEECH_FAKE"):          # для тестов без скачивания модели
+    if os.environ.get("KATYA3_SPEECH_FAKE"):          # для тестов без скачивания модели
         class Fake:
             def recognize(self, a, sample_rate=16000):
                 return f"тест {len(a) / sample_rate:.1f} секунды" if name == MODEL else f"test {len(a) / sample_rate:.1f} seconds"
@@ -109,13 +109,13 @@ def auth(authorization: str = Header(default="")):
         raise HTTPException(401, "неверный ключ")
 
 
-MANIFEST = os.environ.get("DEWIAR_MANIFEST", "/etc/dewiar-server/dewiar.json")
+MANIFEST = os.environ.get("KATYA3_MANIFEST", "/etc/katya3-server/katya3.json")
 
 
-@app.get("/.well-known/dewiar.json")
-@app.get("/dewiar.json")
+@app.get("/.well-known/katya3.json")
+@app.get("/katya3.json")
 def manifest():
-    """Описание сервера для клиентов Dewiar: ввёл адрес — всё настроилось.
+    """Описание сервера для клиентов YaPro Katya_3 Осмысление: ввёл адрес — всё настроилось.
     Секретов тут нет: ключ пользователь вводит сам, в файле — заглушка ${KEY}."""
     try:
         with open(MANIFEST, encoding="utf-8") as f:
@@ -134,11 +134,11 @@ def health():
 
 @app.get("/v1/models", dependencies=[Depends(auth)])
 def models():
-    data = [{"id": MODEL, "object": "model", "owned_by": "dewiar"}]
+    data = [{"id": MODEL, "object": "model", "owned_by": "katya3"}]
     if MODEL_EN:
-        data.append({"id": MODEL_EN, "object": "model", "owned_by": "dewiar", "language": "en"})
+        data.append({"id": MODEL_EN, "object": "model", "owned_by": "katya3", "language": "en"})
     if TTS_ON:
-        data.append({"id": "vosk-tts", "object": "model", "owned_by": "dewiar", "type": "tts"})
+        data.append({"id": "vosk-tts", "object": "model", "owned_by": "katya3", "type": "tts"})
     return {"object": "list", "data": data}
 
 
@@ -179,14 +179,14 @@ def _recognize(raw, name=None):
     return " ".join(str(p).strip() for p in parts if str(p).strip()), len(audio) / 16000
 
 
-# ---------- голос: Vosk TTS (Alpha Cephei, Apache 2.0) — та же модель, что у Dewiar на компьютере (core/tts.py) ----------
+# ---------- голос: Vosk TTS (Alpha Cephei, Apache 2.0) — та же модель, что у YaPro Katya_3 Осмысление на компьютере (core/tts.py) ----------
 
-TTS_MODEL = os.environ.get("DEWIAR_SPEECH_TTS", "vosk-model-tts-ru-0.9-multi")
+TTS_MODEL = os.environ.get("KATYA3_SPEECH_TTS", "vosk-model-tts-ru-0.9-multi")
 TTS_ON = TTS_MODEL not in ("", "0", "off")
-TTS_DIR = os.environ.get("DEWIAR_SPEECH_TTS_DIR") or os.path.join(os.environ.get("HF_HOME") or os.path.expanduser("~"), "vosk-tts")
-TTS_URLS = ["https://dewiar.pro/dwrapp/models/{name}.zip", "https://alphacephei.com/vosk/models/{name}.zip"]
+TTS_DIR = os.environ.get("KATYA3_SPEECH_TTS_DIR") or os.path.join(os.environ.get("HF_HOME") or os.path.expanduser("~"), "vosk-tts")
+TTS_URLS = ["https://katya3.local/dwrapp/models/{name}.zip", "https://alphacephei.com/vosk/models/{name}.zip"]
 TTS_RATE = 22050
-# Голоса персонажей Dewiar названы по Qwen3-TTS (core/personas.py, voice.remote). Здесь — дикторы модели 0.9-multi:
+# Голоса персонажей YaPro Katya_3 Осмысление названы по Qwen3-TTS (core/personas.py, voice.remote). Здесь — дикторы модели 0.9-multi:
 # 0–2 женские, 3–4 мужские; разным персонажам одного пола — по возможности разные дикторы.
 VOICES = {"serena": 0, "vivian": 1, "ono_anna": 2, "sohee": 2, "dylan": 3, "ryan": 4, "eric": 3, "aiden": 4, "uncle_fu": 3,
           "alloy": 0, "nova": 1, "shimmer": 2, "echo": 3, "onyx": 4, "fable": 3}
@@ -194,7 +194,7 @@ _tts, _tts_lock, _tts_err = None, threading.Lock(), ""
 
 
 def _tts_download(dst):
-    """Скачать и распаковать модель голосов (~0,2 ГБ) — один раз, сначала с dewiar.pro, затем с alphacephei.com."""
+    """Скачать и распаковать модель голосов (~0,2 ГБ) — один раз, сначала с katya3.local, затем с alphacephei.com."""
     import urllib.request
     import zipfile
     os.makedirs(TTS_DIR, exist_ok=True)
@@ -229,7 +229,7 @@ def tts():
     global _tts, _tts_err
     with _tts_lock:
         if _tts is None:
-            if os.environ.get("DEWIAR_SPEECH_FAKE"):
+            if os.environ.get("KATYA3_SPEECH_FAKE"):
                 class Fake:                                  # тон 220/330 Гц длиной по тексту — для проверок
                     def synth_audio(self, text, speaker_id=0, speech_rate=None):
                         n = int(TTS_RATE * min(10.0, 0.06 * len(text) / (speech_rate or 1.0)))
@@ -248,7 +248,7 @@ def tts():
 
 
 def _speech_norm(text):
-    """Числа словами, латиница русскими буквами — speechnorm.py от Dewiar (install-server.sh кладёт его рядом)."""
+    """Числа словами, латиница русскими буквами — speechnorm.py от YaPro Katya_3 Осмысление (install-server.sh кладёт его рядом)."""
     try:
         from speechnorm import speech_norm
         return speech_norm(text) or text
@@ -312,7 +312,7 @@ def _encode(pcm, fmt):
 @app.post("/v1/audio/speech", dependencies=[Depends(auth)])
 async def speech(body: dict):
     if not TTS_ON:
-        raise HTTPException(404, "голос на этом сервере выключен (DEWIAR_SPEECH_TTS=0)")
+        raise HTTPException(404, "голос на этом сервере выключен (KATYA3_SPEECH_TTS=0)")
     text = str(body.get("input") or "").strip()
     if not text:
         raise HTTPException(400, "нужно поле input — текст для озвучки")

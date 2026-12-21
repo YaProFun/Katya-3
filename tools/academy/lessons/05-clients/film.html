@@ -5,7 +5,7 @@
 /* Урок 5 · Работа с клиентами. Светлый неоморфизм серии. Главная вещь урока — карточка клиента собирается из сказанной фразы:
    слова «Иванов», «Ромашка», «200 коробок до пятницы» перелетают из голоса в поля карточки. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383; --late: #e0566e;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383; --late: #e0566e;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,7 +82,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 5 · Работа с клиентами</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 5 · Работа с клиентами</span></div></div>
 
   <div class="layer" id="L-title"><div id="ppl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div>
     <div id="t-title"><h1>Клиенты</h1><p>Договорённости, звонки и деньги — ничего не забыто</p></div></div>
@@ -122,10 +122,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
       <div class="opt"><div>Клиенты — личная CRM<small>карточки, следующий шаг, сделки и кто должен</small></div><span class="tg" id="tg"><i></i></span></div>
       <div class="opt"><div>Поручения сотрудникам<small>урок 4</small></div><span class="tg on"><i></i></span></div></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Рассылка»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Рассылка»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -140,14 +140,14 @@ const LN = Object.fromEntries(TL.lines.map(l => [l.id, l]));
 const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 const POS = {
-  title:   { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  problem: { lira: [380, 470, 300, 0], patrik: [380, 470, 320, 1] },
-  card:    { lira: [330, 470, 300, 1], patrik: [380, 470, 320, 0] },
-  ask:     { lira: [330, 330, 240, 1], patrik: [330, 760, 220, 1] },
-  deals:   { lira: [330, 470, 280, 1], patrik: [330, 760, 220, 0] },
-  paid:    { lira: [330, 330, 240, 1], patrik: [330, 760, 220, 1] },
-  how:     { lira: [380, 470, 320, 1], patrik: [330, 760, 220, 0] },
-  end:     { lira: [960, 330, 300, 1], patrik: [330, 760, 220, 0] },
+  title:   { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  problem: { katya: [380, 470, 300, 0], katerina: [380, 470, 320, 1] },
+  card:    { katya: [330, 470, 300, 1], katerina: [380, 470, 320, 0] },
+  ask:     { katya: [330, 330, 240, 1], katerina: [330, 760, 220, 1] },
+  deals:   { katya: [330, 470, 280, 1], katerina: [330, 760, 220, 0] },
+  paid:    { katya: [330, 330, 240, 1], katerina: [330, 760, 220, 1] },
+  how:     { katya: [380, 470, 320, 1], katerina: [330, 760, 220, 0] },
+  end:     { katya: [960, 330, 300, 1], katerina: [330, 760, 220, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
@@ -156,8 +156,8 @@ function seatPos(who, T) {
   return cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
 function vis(el, k, dy = 0, sc = 1) { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${lerp(sc, 1, k)})`; el.style.visibility = k > 0.001 ? "visible" : "hidden"; }
@@ -209,7 +209,7 @@ window.render = function (T, f) {
   vis($("#studio"), out((T - at("s8a") + 0.1) / 0.6), 40, .97);
   $("#tg").classList.toggle("on", T > at("s8a") + 2.0);
   layer("L-end", T, s("end").start + 0.2, TL.total + 5);
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -221,7 +221,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

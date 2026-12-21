@@ -2,7 +2,7 @@
 «$token = "eyJ…"», попал в журнал целиком и уехал в отчёт). Обычные строки — без изменений."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from engine_base import redact, mask_tokens  # noqa: E402
 import engine_answer  # noqa: E402

@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,7 +25,7 @@ shutil.copytree(ROOT / "ui/assets/arcade", www / "arcade", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 errs = []
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 400, "height": 820}, timezone_id="Europe/Minsk")
     pg = ctx.new_page(); pg.on("pageerror", lambda x: errs.append(str(x)))
@@ -59,7 +59,7 @@ with sync_playwright() as p:
     if SHOT: pg.screenshot(path=str(Path(SHOT) / "phone-remind-list556.png"))
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()
-src = (ROOT / "android/src/pro/dewiar/app/AlarmReceiver.java").read_text(encoding="utf-8")
+src = (ROOT / "android/src/pro/katya3/app/AlarmReceiver.java").read_text(encoding="utf-8")
 ok("BigTextStyle" in src, "в уведомлении длинный текст разворачивается целиком (BigTextStyle)")
 print("ИТОГ:", "всё прошло" if not fails else f"{len(fails)} ошибок")
 sys.exit(1 if fails else 0)

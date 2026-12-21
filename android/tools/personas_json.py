@@ -1,8 +1,8 @@
-"""Персонажи из настольного Dewiar → personas.js для телефона: та же команда, те же характеры и облики.
+"""Персонажи из настольного YaPro Katya_3 Осмысление → personas.js для телефона: та же команда, те же характеры и облики.
 
 Источник — core/personas.py (BUILTIN, VOICE_RULES) и core/gender.py (женские формы глаголов, правило рода для модели),
 аватары — data/avatars/<id>.webp|png|jpg (встраиваются как data:-адреса). Печатает JavaScript в stdout:
-window.DEWIAR_PERSONAS, DEWIAR_VOICE_RULES, DEWIAR_FEM, DEWIAR_GENDER_RULES — их читает app.js.
+window.KATYA3_PERSONAS, KATYA3_VOICE_RULES, KATYA3_FEM, KATYA3_GENDER_RULES — их читает app.js.
 Запускают tools/build_apk.sh и тесты tests/android_*: python3 personas_json.py [корень репозитория] > personas.js.
 Новое поле персонажа, нужное телефону, добавляй и сюда."""
 import base64
@@ -30,7 +30,7 @@ for pid, p in P.BUILTIN.items():
                 # образы (1.0.55): живые слои и портрет — файлы live/<live>-<id>.webp в самом приложении (не data:-адреса)
                 "looks": [{"id": x["id"], "name": x["name"], "when": x.get("when") or []} for x in P.LOOKS.get(p.get("live") or "", [])
                           if (root / "ui" / "assets" / "live" / f"{p.get('live')}-{x['id']}.webp").exists()]})
-print("window.DEWIAR_PERSONAS = " + json.dumps(out, ensure_ascii=False) + ";")
+print("window.KATYA3_PERSONAS = " + json.dumps(out, ensure_ascii=False) + ";")
 
 # «Готовые персонажи» (идея №56, 03.11): шаблоны (Агент, Джарвис, Эва, Кодер) и специалисты галереи (Фемида, Доктор,
 # Профессор…) — те же, что на компьютере в «Персонажи» → «Готовые». Телефон добавляет их одной кнопкой (app.js galPersonas).
@@ -74,21 +74,25 @@ for kind, src in (("template", P.TEMPLATES), ("gallery", P.GALLERY)):
                     "aliases": p.get("aliases") or p.get("wake") or [p["name"].lower()], "kind": kind,
                     "voice_remote": (p.get("voice") or {}).get("remote", ""), "avatar": avatar_of(pid), "live": p.get("live", ""),
                     "noface": pid in P.NO_FACE})          # 1.0.55: новым — абстракция (app.js galNoFace), прежним — лицо
-print("window.DEWIAR_GALLERY = " + json.dumps(gal, ensure_ascii=False) + ";")
-# детский режим (телефон, 28.10): Совёнок Уго из галереи — друг ребёнка
-k = P.GALLERY["ugo"]
-kav = ""
-for ext, mime in ((".webp", "image/webp"), (".png", "image/png"), (".jpg", "image/jpeg")):
-    f = root / "data" / "avatars" / f"ugo{ext}"
-    if f.exists():
-        kav = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
-        break
-print("window.DEWIAR_KIDS_PERSONA = " + json.dumps({"id": "ugo", "name": k["name"], "gender": k.get("gender", "male"), "style": k.get("style", "aura"),
+print("window.KATYA3_GALLERY = " + json.dumps(gal, ensure_ascii=False) + ";")
+# детский режим (телефон, 28.10): Совёнок Уго из галереи — друг ребёнка (если персонаж скрыт, отдаём безопасную заглушку)
+k = (P.GALLERY.get("ugo") or P.HIDDEN_GALLERY.get("ugo") or {})
+if k:
+    kav = ""
+    for ext, mime in ((".webp", "image/webp"), (".png", "image/png"), (".jpg", "image/jpeg")):
+        f = root / "data" / "avatars" / f"ugo{ext}"
+        if f.exists():
+            kav = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+            break
+    kids = {"id": "ugo", "name": k.get("name","Уго"), "gender": k.get("gender", "male"), "style": k.get("style", "aura"),
       "color": k.get("color", "#8A6BD8"), "role": k.get("role", ""), "tagline": k.get("tagline", ""), "skills": k.get("skills", []),
       "character": k.get("character", ""), "focus": k.get("focus", ""), "aliases": k.get("aliases") or k.get("wake") or [],
-      "voice_remote": (k.get("voice") or {}).get("remote", ""), "avatar": kav, "kids": True}, ensure_ascii=False) + ";")
-print("window.DEWIAR_VOICE_RULES = " + json.dumps(P.VOICE_RULES, ensure_ascii=False) + ";")
-print("window.DEWIAR_TALK_RULES = " + json.dumps(P.TALK_RULES, ensure_ascii=False) + ";")
+      "voice_remote": (k.get("voice") or {}).get("remote", ""), "avatar": kav, "kids": True}
+else:
+    kids = None
+print("window.KATYA3_KIDS_PERSONA = " + json.dumps(kids, ensure_ascii=False) + ";")
+print("window.KATYA3_VOICE_RULES = " + json.dumps(P.VOICE_RULES, ensure_ascii=False) + ";")
+print("window.KATYA3_TALK_RULES = " + json.dumps(P.TALK_RULES, ensure_ascii=False) + ";")
 import gender as G  # noqa: E402
-print("window.DEWIAR_FEM = " + json.dumps(G._FORMS, ensure_ascii=False) + ";")            # «включил» → «включила»
-print("window.DEWIAR_GENDER_RULES = " + json.dumps({g: G.prompt_rule(g) for g in ("female", "male")}, ensure_ascii=False) + ";")
+print("window.KATYA3_FEM = " + json.dumps(G._FORMS, ensure_ascii=False) + ";")            # «включил» → «включила»
+print("window.KATYA3_GENDER_RULES = " + json.dumps({g: G.prompt_rule(g) for g in ("female", "male")}, ensure_ascii=False) + ";")

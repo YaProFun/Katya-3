@@ -6,11 +6,11 @@
   у ряда — через окно со стиранием из буфера; ссылка — во внешнем браузере; «Изменить» → текст, «Отмена» — назад к
   чтению без правок, «Сохранить» — снова чтение;
 - телефон: «Показать» у страницы — тот же вид, секреты точками.
-DEWIAR_SHOTS=<папка> — снимки vault-read.png, vault-read-dark.png, vault-read-phone.png."""
+KATYA3_SHOTS=<папка> — снимки vault-read.png, vault-read-dark.png, vault-read-phone.png."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -41,12 +41,12 @@ TEXT = f"""# Серверы
     "fp": "ABCD-1234-EF56-AB78"
 }}"""
 SECRETS = ["Kx9!vQ2#mZ", "4711", API, SK]
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 
 # ---------- разбор ----------
 js = f"""const SP = require({json.dumps(str(ROOT / "ui/assets/secretpage.js"))});
 const r = SP.render({json.dumps(TEXT)});
-const names = ["dewiar-lira-net-key-589C9457323BDF0C.json", "/var/www/dwr/abc123def456ghi789", "gitlab.ntechnology.dev", "10.0.0.5:1666",
+const names = ["katya3-katya-net-key-589C9457323BDF0C.json", "/var/www/dwr/abc123def456ghi789", "gitlab.ntechnology.dev", "10.0.0.5:1666",
   "Kx9vQ2mZ8pL3nR7tW1yBq", "gh" + "p_Z8xY2wV4uT6sR8qP0oN1mL3kJ5iH7gF9eD"];
 console.log(JSON.stringify({{ html: r.html, secrets: r.secrets, look: names.map(SP.looksSecret) }}));"""
 R = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
@@ -128,7 +128,7 @@ with sync_playwright() as p:
     ph.click("#sf-show"); ph.wait_for_timeout(150)
     t = ph.inner_text("#sf-pv")
     ok(ph.locator("#sf-pv .sp-kv").count() == 7 and "Серверы" in t and all(s not in t for s in SECRETS), "телефон: «Показать» — страница как документ, секреты точками")
-    ph.evaluate("window._copies = []; Dewiar.copy = (x) => { window._copies.push(x); return true; }; 0")
+    ph.evaluate("window._copies = []; YaPro Katya_3 Осмысление.copy = (x) => { window._copies.push(x); return true; }; 0")
     ph.click("#sf-pv .sp-kv:has-text('Код домофона') .sp-ib"); ph.wait_for_timeout(100)
     ok(ph.evaluate("window._copies[0]") == "4711", "телефон: «Скопировать» у ряда")
     ok(ph.evaluate("document.documentElement.scrollWidth <= innerWidth"), "телефон: без прокрутки вбок")

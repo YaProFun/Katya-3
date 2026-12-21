@@ -1,5 +1,5 @@
-/* Студия Dewiar, основа: общее состояние, сохранение настроек и переключение разделов.
-   S — снимок настроек из ядра (приходит в "hello" и событии "settings" — см. dewiar.js), personas/active/entities — личности.
+/* Студия YaPro Katya_3 Осмысление, основа: общее состояние, сохранение настроек и переключение разделов.
+   S — снимок настроек из ядра (приходит в "hello" и событии "settings" — см. katya3.js), personas/active/entities — личности.
    save(patch) шлёт core.call("settings_save", { patch }): ядро сливает частичный patch с настройками и возвращает их целиком.
    Клик по разделу слева подгружает его данные функциями из других файлов студии.
    ui/settings.html подключает файлы студии по порядку, и все они делят одну глобальную область: этот файл идёт первым,
@@ -93,7 +93,7 @@ window.addEventListener("unhandledrejection", (e) => { const r = e.reason; if (!
 // незагрузившийся файл (№747) ловит assets/boot.js — первый скрипт окна, раньше всех файлов
 /* №530 (04.11, «раздел „Мозг“ после обновления пустой»): человек правил файлы программы сам, после обновления часть файлов
    студии не сошлась — скрипт упал ещё до подключения к ядру, и студия молча показывала пустые поля и «нет связи с ядром»,
-   хотя ядро работало. Теперь связь отмечается отсюда (первый файл студии), а если основной файл студии (studio/dewiar.js)
+   хотя ядро работало. Теперь связь отмечается отсюда (первый файл студии), а если основной файл студии (studio/katya3.js)
    не дошёл до конца — вверху честная плашка: какой файл с ошибкой и что делать (переустановить поверх), а ошибки — в журнал ядра. */
 function studioBroken() {
   if (window.__studioReady || document.getElementById("studio-broken")) return;
@@ -104,7 +104,7 @@ function studioBroken() {
     + "padding:12px 16px;border-radius:14px;background:#3a1f24;color:#ffe3e6;box-shadow:0 12px 34px -10px rgba(0,0,0,.6);font:13.5px/1.45 Manrope,'Segoe UI',sans-serif";
   b.innerHTML = `<b style="display:block;margin-bottom:4px">Студия загрузилась не целиком${file ? ` — ошибка в файле «${escH(file)}»` : ""}</b>`
     + "Ядро работает, но часть страницы не открылась. Так бывает, когда файлы программы изменены вручную или повреждены. "
-    + "Переустановите Dewiar поверх — установщиком с dewiar.pro: настройки, заметки и память сохранятся."
+    + "Переустановите YaPro Katya_3 Осмысление поверх — установщиком с katya3.pro: настройки, заметки и память сохранятся."
     + (errs.length ? `<small style="display:block;margin-top:6px;opacity:.7;word-break:break-word">${escH(errs[0])}</small>` : "");
   document.body.appendChild(b);
   if (window.core && core.connected) core.call("js_errors", { errors: ["студия не загрузилась целиком", ...errs] }).catch(() => {});
@@ -117,9 +117,9 @@ setTimeout(function studioNoCore() {
   const b = document.createElement("div"); b.id = "studio-nocore"; b.setAttribute("role", "alert");
   b.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;max-width:min(720px,calc(100vw - 32px));"
     + "padding:12px 16px;border-radius:14px;background:#2b2440;color:#efe8ff;box-shadow:0 12px 34px -10px rgba(0,0,0,.6);font:13.5px/1.45 Manrope,'Segoe UI',sans-serif";
-  b.innerHTML = "<b style=\"display:block;margin-bottom:4px\">Студия не связалась с Лирой</b>"
+  b.innerHTML = "<b style=\"display:block;margin-bottom:4px\">Студия не связалась с Катей</b>"
     + "Поэтому разделы пустые и кнопки не работают. Закройте студию и откройте снова из меню виджета; не поможет — "
-    + "перезапустите Dewiar (значок у часов → «Выйти из Dewiar», затем запустите снова). Настройки и заметки не пропадут.";
+    + "перезапустите YaPro Katya_3 Осмысление (значок у часов → «Выйти из YaPro Katya_3 Осмысление», затем запустите снова). Настройки и заметки не пропадут.";
   document.body.appendChild(b);
 }, 12000);
 if (window.core) core.on("hello", () => {
@@ -140,10 +140,10 @@ document.addEventListener("drop", (e) => {
   if (fs.length && document.querySelector("#p-chat.cur") && typeof chatAddFiles === "function") chatAddFiles(fs);
   else if (fs.length && typeof toast === "function") toast("Сюда файл не принять — перетащите его в «Чат» или в поле с пунктиром", 3500);
 });
-let S = null, personas = [], active = "lira", entities = [];
+let S = null, personas = [], active = "katya", entities = [];
 // логотип в меню виден всегда — в покой (~6 кадров/с) уже через 4 с тишины, а не через 20 (03.11: на слабом компьютере
 // живой логотип один занимал до половины времени страницы)
-const brand = new DewiarEntity($("#brand"), { style: "nexus", color: "#8A9BFF", ring: false, restAfter: 4000 });
+const brand = new Katya3Entity($("#brand"), { style: "nexus", color: "#8A9BFF", ring: false, restAfter: 4000 });
 const COLORS = ["#FFB547", "#3DF5C8", "#4FC3FF", "#9BD4FF", "#B78CFF", "#FF7AB6", "#FF6B5A", "#9BE15D", "#F5E663", "#7C8CFF", "#E6EEFF", "#16181D"];   // чёрный (владелец 22.11) — диск облика у него светлый (entities.js dark)
 const STYLE_NAMES = { nexus: "Нейросфера", aura: "Сфера", holobrain: "Голограмма мозга", lattice: "Кристалл", orbital: "Орбиты", tactical: "Радар", rings: "Кольца", strings: "Струны", particles: "Частицы" };
 
@@ -151,10 +151,10 @@ const STYLE_NAMES = { nexus: "Нейросфера", aura: "Сфера", holobra
    «В папке» — открыть файл программой компьютера, как раньше. thumb — пока грузится оригинал или если он не дался. */
 function picOpen(path, title, thumb) {
   const inFolder = path ? () => core.call("ws_open", { path }).catch(e => toast(e.message)) : null;
-  if (!window.DewiarRich || !DewiarRich.picture) { if (inFolder) inFolder(); return; }
-  if (!path) { if (thumb) DewiarRich.picture(thumb, { title }); return; }
-  core.call("ws_image", { path }).then(r => DewiarRich.picture(r.data, { title: title || r.name, open: inFolder, fallback: thumb }))
-    .catch(() => thumb ? DewiarRich.picture(thumb, { title, open: inFolder }) : inFolder());
+  if (!window.Katya3Rich || !Katya3Rich.picture) { if (inFolder) inFolder(); return; }
+  if (!path) { if (thumb) Katya3Rich.picture(thumb, { title }); return; }
+  core.call("ws_image", { path }).then(r => Katya3Rich.picture(r.data, { title: title || r.name, open: inFolder, fallback: thumb }))
+    .catch(() => thumb ? Katya3Rich.picture(thumb, { title, open: inFolder }) : inFolder());
 }
 function toast(t, ms) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), ms || 1800); }
 const get = (path) => path.split(".").reduce((o, k) => (o || {})[k], S);
@@ -166,13 +166,13 @@ function save(patch, quiet) {
 }
 
 /* «Безопасность» → «Ваши данные»: общий текст assets/privacy.js (тот же — на телефоне и у самой помощницы) */
-if (window.DEWIAR_PRIVACY && $("#priv-box")) {
+if (window.KATYA3_PRIVACY && $("#priv-box")) {
   const e = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  $("#priv-box").innerHTML = ($("#priv-box").closest("details") ? "" : `<h3 style="font-size:15px;margin-bottom:8px">${e(DEWIAR_PRIVACY.title)}</h3>`)
-    + DEWIAR_PRIVACY.items.map(([t, x]) => `<p class="hint" style="margin:0 0 6px"><b style="color:var(--ink);font-weight:600">${e(t)}.</b> ${e(x)}</p>`).join("");
+  $("#priv-box").innerHTML = ($("#priv-box").closest("details") ? "" : `<h3 style="font-size:15px;margin-bottom:8px">${e(KATYA3_PRIVACY.title)}</h3>`)
+    + KATYA3_PRIVACY.items.map(([t, x]) => `<p class="hint" style="margin:0 0 6px"><b style="color:var(--ink);font-weight:600">${e(t)}.</b> ${e(x)}</p>`).join("");
 }
 
-/* ---------- Лёгкая студия (03.11, группа: «программа становится перегруженной… полная оболочка Dewiar подтормаживает») ----------
+/* ---------- Лёгкая студия (03.11, группа: «программа становится перегруженной… полная оболочка YaPro Katya_3 Осмысление подтормаживает») ----------
    Раздел строит тяжёлое — данные из ядра, карточки, облики — при первом открытии, а не при запуске:
    secLazy(p, fn) — fn один раз, когда раздел p впервые открыт и связь с ядром уже есть (иначе — сразу после hello);
    secSeen(p) — открывался ли раздел; secOn(p) — виден сейчас (открыт, и окно не свёрнуто).
@@ -226,7 +226,7 @@ function studioLite() {
   if (!S) return;
   const on = liteOn();
   document.documentElement.classList.toggle("st-lite", on);
-  if (window.DewiarEntity) DewiarEntity.lite = on;
+  if (window.Katya3Entity) Katya3Entity.lite = on;
   try { localStorage.setItem("studio_lite", on ? "1" : "0"); } catch (e) { }
   if (typeof liteRender === "function") liteRender();
 }
@@ -236,7 +236,7 @@ function liteAuto(why) {
   try { localStorage.setItem("studio_lite_auto", why); } catch (e) { }
   studioLite();
 }
-/* слабое железо: по браузеру — сразу; по оценке ядра (device.level) — из dewiar.js, когда пришло */
+/* слабое железо: по браузеру — сразу; по оценке ядра (device.level) — из katya3.js, когда пришло */
 (() => {
   const n = navigator.hardwareConcurrency || 0, m = navigator.deviceMemory || 0;
   if ((n && n <= 2) || (m && m <= 2)) liteAuto(n && n <= 2 ? `${n} ${n === 1 ? "ядро" : "ядра"} процессора` : `${m} ГБ памяти`);
@@ -279,8 +279,8 @@ addEventListener("wheel", liteScrollProbe, { passive: true, capture: true });
 /* навигация */
 /* Вкладки вместо пунктов меню. «Душа» (дневник, душа, конституция, «Обо мне») была одним пунктом с вкладками; 19.11
    (владелец: «самые не популярные разделы… убрать лишнее, но элегантно, чтобы и было, но не мелькало») так же собраны:
-   «Память и душа», «Обучение» (неделя с Лирой, видеоуроки, вопрос — ответ, что я умею), «Платежи» + «Семья»,
-   «Dewiar.pro» + «Рефералы». Каждая страница остаётся своей <section>, сверху — полоска вкладок; вкладку открывает
+   «Память и душа», «Обучение» (неделя с Катей, видеоуроки, вопрос — ответ, что я умею), «Платежи» + «Семья»,
+   «YaPro Katya_3 Осмысление.pro» + «Рефералы». Каждая страница остаётся своей <section>, сверху — полоска вкладок; вкладку открывает
    скрытая кнопка nav (.sub) с тем же data-p, а первый пункт группы слева возвращает на последнюю открытую вкладку
    (tab_<первый>). Скрытый на «Главной» или выключенный раздел — скрыт и во вкладках (navTabsSync).
    Вычитание (28.11, владелец: «спрятать чуть глубже — рефералы, что я умею, душа, обо мне… чтобы при желании найти, но
@@ -288,9 +288,9 @@ addEventListener("wheel", liteScrollProbe, { passive: true, capture: true });
    Находятся и поиском (find.js). */
 const NAV_TABS = [
   [["memory", "nav.memory", "Память"], ["diary", "nav.diary.tab", "Дневник"], ["soul", "nav.soul", "Душа", 1], ["const", "nav.const", "Конституция"], ["me", "nav.me", "Обо мне", 1]],
-  [["course", "nav.course", "Неделя с Лирой"], ["lessons", "nav.lessons", "Видеоуроки"], ["qa", "nav.qa", "Вопрос — ответ"], ["tricks", "nav.tricks", "Что я умею", 1]],
+  [["course", "nav.course", "Неделя с Катей"], ["lessons", "nav.lessons", "Видеоуроки"], ["qa", "nav.qa", "Вопрос — ответ"], ["tricks", "nav.tricks", "Что я умею", 1]],
   [["pay", "nav.pay", "Платежи"], ["family", "nav.family", "Семья"]],
-  [["dw", "nav.dw", "Dewiar.pro"], ["ref", "nav.ref", "Рефералы", 1]]];
+  [["dw", "nav.dw", "Katya3.pro"], ["ref", "nav.ref", "Рефералы", 1]]];
 const navTabGroup = (p) => NAV_TABS.find(g => g.some(t => t[0] === p));
 const lsGet = (k, d) => { try { return LS.get(k, d); } catch (e) { return d; } };   // LS объявлен позже, в memory.js
 function navGo(p) { const b = $(`nav button[data-p="${p}"]`); if (!b) return; b._direct = true; b.click(); b._direct = false; }
@@ -381,7 +381,7 @@ $$("nav button[data-p]").forEach(b => b.onclick = () => {
   if (b.dataset.p === "podcast" && window.loadPodcasts) loadPodcasts();    // «Подкасты» (studio/podcast.js)
   if (b.dataset.p === "pbot" && window.loadPbot) loadPbot();                // «Бот персонажа» (studio/pbot.js)
   if (b.dataset.p === "qa" && window.loadQA) loadQA();
-  if (b.dataset.p === "course" && window.loadCourse) loadCourse();       // «Неделя с Лирой» — курс (studio/course.js)                   // «Вопрос — ответ» — руководство (studio/qa.js)
+  if (b.dataset.p === "course" && window.loadCourse) loadCourse();       // «Неделя с Катей» — курс (studio/course.js)                   // «Вопрос — ответ» — руководство (studio/qa.js)
   if (b.dataset.p === "home" && window.loadHome) loadHome();   // «Главная» — и до настроек (S): карточки «Сегодня» свежие при каждом входе
   if (!S) return;                                    // данные подгрузятся после связи с ядром
   if (b.dataset.p === "sound") loadDevices();
@@ -389,7 +389,7 @@ $$("nav button[data-p]").forEach(b => b.onclick = () => {
   if (b.dataset.p === "skills") { loadPlugins(); core.call("skills").then(renderSkills).catch(() => {}); core.call("mcp_status").then(renderMcp).catch(() => {});
     if (S.skills && S.skills.catalog_url) { $("#cat-url").value = S.skills.catalog_url; openCatalog(); } }
   if (b.dataset.p === "me") loadMe();
-  if (b.dataset.p === "docs") loadDocs();             // «Документы» — папки, по которым Лира ищет (studio/links.js)
+  if (b.dataset.p === "docs") loadDocs();             // «Документы» — папки, по которым Катя ищет (studio/links.js)
   if (b.dataset.p === "tricks") loadTricks();       // «Что я умею» — data/tricks.json через ядро
   if (b.dataset.p === "memory") { loadNotes(); loadMemory(!!mNet); setTimeout(mPanes, 0); }   // обновление раз в 30 с — memory.js (secPoll)
   if (b.dataset.p === "voice") core.call("voices_warm").catch(() => {});

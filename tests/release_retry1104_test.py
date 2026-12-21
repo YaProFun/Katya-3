@@ -6,7 +6,7 @@
 import os, shutil, stat, subprocess, sys, tempfile
 from pathlib import Path
 import yaml
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -62,7 +62,7 @@ def go(tag, rel, fail=0):
     shutil.copy(ROOT / "tools/release_refresh.py", tmp / "tools/release_refresh.py")
     r = subprocess.run(["bash", "-e", "-c", run], cwd=tmp, capture_output=True, text=True, timeout=120,
                        env=dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", LOG=str(tmp / "log"), STATE=str(st),
-                                GITHUB_SHA="abc123", CUR=CUR, GITHUB_REPOSITORY="dwr-git/dewiar-app", GH_TOKEN="x"))
+                                GITHUB_SHA="abc123", CUR=CUR, GITHUB_REPOSITORY="dwr-git/katya3-app", GH_TOKEN="x"))
     log = (tmp / "log").read_text() if (tmp / "log").exists() else ""
     res = (r.returncode, r.stdout + r.stderr, log, (st / f"rel-v{CUR}").exists(), log.count(f"release create v{CUR}"), (st / "rel-v0.28.3").exists())
     shutil.rmtree(tmp, ignore_errors=True)

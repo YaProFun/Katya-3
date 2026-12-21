@@ -1,37 +1,37 @@
 #!/usr/bin/env python3
-"""Выложить Dewiar на свой сайт: новая версия и все модели — клиенты берут их оттуда сами.
+"""Выложить YaPro Katya_3 Осмысление на свой сайт: новая версия и все модели — клиенты берут их оттуда сами.
 
     # первый раз: скачать на сервер все модели (≈0,7 ГБ) и выложить пакет
-    python3 publish_update.py dewiar-assistant_X.Y.Z_all.deb /var/www/dewiar.pro/dwrapp --models
+    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --models
 
     # дальше — только новые версии
-    python3 publish_update.py dewiar-assistant_X.Y.Z_all.deb /var/www/dewiar.pro/dwrapp --notes "Что нового"
+    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --notes "Что нового"
 
     # установщик Windows — так же (можно вместе с .deb одной командой)
-    python3 publish_update.py Dewiar-Setup-X.Y.Z.exe dewiar-assistant_X.Y.Z_all.deb .
+    python3 publish_update.py YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe katya3-assistant_X.Y.Z_all.deb .
 
-    # приложение для Android — так же (Dewiar-X.Y.Z.apk); --notes к нему не меняет «что нового» на компьютере;
-    # рядом можно сборку с «руками» (Dewiar-X.Y.Z-hands.apk → постоянная ссылка …/dwrapp/Dewiar-hands.apk)
-    python3 publish_update.py Dewiar-X.Y.Z.apk Dewiar-X.Y.Z-hands.apk .
+    # приложение для Android — так же (YaPro Katya_3 Осмысление-X.Y.Z.apk); --notes к нему не меняет «что нового» на компьютере;
+    # рядом можно сборку с «руками» (YaPro Katya_3 Осмысление-X.Y.Z-hands.apk → постоянная ссылка …/dwrapp/YaPro Katya_3 Осмысление-hands.apk)
+    python3 publish_update.py YaPro Katya_3 Осмысление-X.Y.Z.apk YaPro Katya_3 Осмысление-X.Y.Z-hands.apk .
 
     # уже находитесь в папке сайта и пакет лежит здесь же — папку можно не указывать
-    python3 publish_update.py dewiar-assistant_X.Y.Z_all.deb
+    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb
 
     # только обновить модели, без пакета
-    python3 publish_update.py /var/www/dewiar.pro/dwrapp --models
+    python3 publish_update.py /var/www/katya3.local/dwrapp --models
 
 Версия .deb берётся из пакета (dpkg-deb, иначе из имени файла), .exe и .apk — из имени файла.
 
-Что получается в папке (сайт отдаёт её как https://dewiar.pro/dwrapp/):
+Что получается в папке (сайт отдаёт её как https://katya3.local/dwrapp/):
     latest.json                         версия, sha256 пакета, что нового, список моделей;
                                         разделы "windows" и "android" — для установщика и телефона;
                                         "github" — запасной адрес того же файла (только если sha256 на GitHub тот же)
-    dewiar-assistant_X.Y.Z_all.deb      пакеты, установщики, .apk (старые не удаляются — можно откатиться)
-    Dewiar.apk                          копия последнего .apk — постоянная ссылка для телефона
+    katya3-assistant_X.Y.Z_all.deb      пакеты, установщики, .apk (старые не удаляются — можно откатиться)
+    YaPro Katya_3 Осмысление.apk                          копия последнего .apk — постоянная ссылка для телефона
     models/                             распознавание имён (Vosk), GigaAM, голоса Vosk TTS и Piper
 
 Нужен только Python 3 (стандартная библиотека) и интернет на сервере — модели скачиваются с исходных сайтов
-(alphacephei.com, huggingface.co; другие адреса — DEWIAR_SRC_ALPHACEPHEI, DEWIAR_SRC_HF) один раз и дальше
+(alphacephei.com, huggingface.co; другие адреса — KATYA3_SRC_ALPHACEPHEI, KATYA3_SRC_HF) один раз и дальше
 раздаются вашим пользователям с вашего сервера. Модель, которую скачать не удалось, клиенты берут с исходного сайта.
 Секретов здесь нет: в папке только публичные файлы. Не кладите в неё .env и ничего служебного.
 """
@@ -49,8 +49,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-ALPHA = os.environ.get("DEWIAR_SRC_ALPHACEPHEI", "https://alphacephei.com/vosk/models").rstrip("/")
-HF = os.environ.get("DEWIAR_SRC_HF", "https://huggingface.co").rstrip("/")
+ALPHA = os.environ.get("KATYA3_SRC_ALPHACEPHEI", "https://alphacephei.com/vosk/models").rstrip("/")
+HF = os.environ.get("KATYA3_SRC_HF", "https://huggingface.co").rstrip("/")
 
 VOSK_SMALL = "vosk-model-small-ru-0.22"
 VOSK_SMALL_SHA = "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4"
@@ -87,7 +87,7 @@ def fetch(url, dst, expect_sha=None):
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(dst.name + ".part")
     say(f"  ↓ {url}")
-    req = urllib.request.Request(url, headers={"User-Agent": "dewiar-publish"})
+    req = urllib.request.Request(url, headers={"User-Agent": "katya3-publish"})
     with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
         shutil.copyfileobj(r, f, 1 << 20)
     if expect_sha and sha256(tmp) != expect_sha:
@@ -97,7 +97,7 @@ def fetch(url, dst, expect_sha=None):
     return dst
 
 
-GH_REPO = os.environ.get("DEWIAR_GH_REPO") or "dwr-git/dewiar-app"
+GH_REPO = os.environ.get("KATYA3_GH_REPO") or "dwr-git/katya3-app"
 GH_API = (os.environ.get("DWR_GH_API") or "https://api.github.com").rstrip("/")
 _gh_rel = {}
 
@@ -109,7 +109,7 @@ def gh_mirror(name, ver, sha):
     if ver not in _gh_rel:
         try:
             req = urllib.request.Request(f"{GH_API}/repos/{GH_REPO}/releases/tags/v{ver}",
-                                         headers={"User-Agent": "dewiar-publish", "Accept": "application/vnd.github+json"})
+                                         headers={"User-Agent": "katya3-publish", "Accept": "application/vnd.github+json"})
             with urllib.request.urlopen(req, timeout=8) as r:
                 _gh_rel[ver] = json.load(r)
         except Exception as e:  # noqa: BLE001
@@ -127,7 +127,7 @@ def gh_mirror(name, ver, sha):
 
 
 def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "dewiar-publish"})
+    req = urllib.request.Request(url, headers={"User-Agent": "katya3-publish"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -230,14 +230,14 @@ def main():
     a = ap.parse_args()
     exes = [Path(p) for p in a.paths if p.lower().endswith(".exe")]
     allapk = [Path(p) for p in a.paths if p.lower().endswith(".apk")]
-    hands = [p for p in allapk if p.stem.endswith("-hands")]           # Dewiar-X.Y.Z-hands.apk — сборка с «руками»
+    hands = [p for p in allapk if p.stem.endswith("-hands")]           # YaPro Katya_3 Осмысление-X.Y.Z-hands.apk — сборка с «руками»
     apks = [p for p in allapk if p not in hands]
     debs = [Path(p) for p in a.paths if p.endswith(".deb")]
     rest = [Path(p) for p in a.paths if not p.endswith(".deb") and not p.lower().endswith((".exe", ".apk"))]
     if len(debs) > 1 or len(exes) > 1 or len(apks) > 1 or len(hands) > 1 or (hands and not apks) or len(rest) > 1 \
             or not (debs or exes or apks or rest):
         sys.exit("укажите пакет и папку сайта, например:\n"
-                 "  python3 publish_update.py dewiar-assistant_0.11.2_all.deb . --models")
+                 "  python3 publish_update.py katya3-assistant_0.11.2_all.deb . --models")
     target = rest[0] if rest else (debs or exes or apks)[0].resolve().parent   # папку не указали — та, где лежит пакет
     say(f"Папка сайта: {target.resolve()}")
     target.mkdir(parents=True, exist_ok=True)
@@ -249,7 +249,7 @@ def main():
             data = json.loads((target / "latest.json").read_text(encoding="utf-8"))
         except ValueError:
             data = {}
-    data["name"] = "Dewiar"
+    data["name"] = "YaPro Katya_3 Осмысление"
     if debs:
         deb = debs[0]
         if not deb.is_file():
@@ -288,8 +288,8 @@ def main():
             sys.exit(f"нет файла {exe}")
         m = re.search(r"(\d+(?:\.\d+)+)", exe.name)
         if not m:
-            sys.exit("не понял версию из имени установщика (ожидается Dewiar-Setup-X.Y.Z.exe)")
-        onl = exe.with_name(f"Dewiar-Setup-{m.group(1)}-online.exe")
+            sys.exit("не понял версию из имени установщика (ожидается YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe)")
+        onl = exe.with_name(f"YaPro Katya_3 Осмысление-Setup-{m.group(1)}-online.exe")
         if not exe.name.endswith("-online.exe"):
             # обновление из программы — компактным: полный (~155 МБ) тихо не вставал (отчёты 19.10) — как upd_publish в cloud.php
             if onl.is_file():
@@ -312,10 +312,10 @@ def main():
             sys.exit(f"нет файла {apk}")
         m = re.search(r"(\d+(?:\.\d+)+)", apk.name)
         if not m:
-            sys.exit("не понял версию из имени (ожидается Dewiar-X.Y.Z.apk)")
+            sys.exit("не понял версию из имени (ожидается YaPro Katya_3 Осмысление-X.Y.Z.apk)")
         if apk.resolve() != (target / apk.name).resolve():
             shutil.copy2(apk, target / apk.name)
-        shutil.copy2(target / apk.name, target / "Dewiar.apk")       # постоянная ссылка: …/dwrapp/Dewiar.apk — всегда последняя
+        shutil.copy2(target / apk.name, target / "Katya3.apk")       # постоянная ссылка: …/dwrapp/YaPro Katya_3 Осмысление.apk — всегда последняя
         data["android"] = {"version": m.group(1), "date": dt.date.today().isoformat(), "apk": apk.name,
                            "sha256": sha256(apk), "size": apk.stat().st_size, "notes": a.notes or ""}
         say(f"Android: {apk.name} ({apk.stat().st_size / 1e6:.1f} МБ) — ссылка для телефона: …/dwrapp/{apk.name}")
@@ -323,13 +323,13 @@ def main():
             hk = hands[0]
             if hk.resolve() != (target / hk.name).resolve():
                 shutil.copy2(hk, target / hk.name)
-            shutil.copy2(target / hk.name, target / "Dewiar-hands.apk")   # постоянная ссылка на версию с «руками»
+            shutil.copy2(target / hk.name, target / "YaPro Katya_3 Осмысление-hands.apk")   # постоянная ссылка на версию с «руками»
             data["android"].update(hands_apk=hk.name, hands_sha256=sha256(hk), hands_size=hk.stat().st_size)
-            say(f"Android с «руками»: {hk.name} — постоянная ссылка …/dwrapp/Dewiar-hands.apk")
+            say(f"Android с «руками»: {hk.name} — постоянная ссылка …/dwrapp/YaPro Katya_3 Осмысление-hands.apk")
     tmp = target / "latest.json.part"
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(target / "latest.json")
-    say(f"Опубликовано → {target}/latest.json" + (f" (Dewiar {data['version']})" if data.get("version") else ""))
+    say(f"Опубликовано → {target}/latest.json" + (f" (YaPro Katya_3 Осмысление {data['version']})" if data.get("version") else ""))
     if data.get("models"):
         say("Модели на сайте: " + ", ".join(sorted(data["models"])))
     say("Клиенты увидят обновление при следующей проверке (запуск программы или раз в 6 часов) и скачают его")

@@ -79,7 +79,7 @@ class VerifyMixin:
         from urllib.parse import urljoin
         cur = str(url)
         try:
-            with httpx.Client(follow_redirects=False, timeout=15, headers={"User-Agent": "Mozilla/5.0 (Dewiar)"}) as c:
+            with httpx.Client(follow_redirects=False, timeout=15, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление)"}) as c:
                 for _ in range(6):
                     why = self._url_inner(t, cur)
                     if why:
@@ -419,7 +419,7 @@ class VerifyMixin:
     def _eyes(self, t, hc, q):
         """Снимки готовых страниц (html_check, экран телефона) — модели со зрением: видно ли пустоту, наложения, обрезанное,
         заглушки (HARNESS 8, владелец 12.11: «у тебя сила и в том, что ты смотришь скриншоты результата — было бы здорово,
-        если бы и Лира так умела»). Один раз на задачу; модель не видит картинок — молча пропускаем (и запоминаем).
+        если бы и Катя так умела»). Один раз на задачу; модель не видит картинок — молча пропускаем (и запоминаем).
         -> текст для задачи (поправить) или None."""
         if t.data.get("look_done") or not hc:
             return None
@@ -554,7 +554,7 @@ class VerifyMixin:
         act = t.data.get("loop_act") or ""
         why = {"loop": "застрял: много раз повторил одно и то же действие" + (f" ({act})" if act else "") + " с тем же результатом",
                "idle": "модель перестала выполнять действия — несколько раз подряд отвечала только текстом",
-               "badcall": "модель пишет действия в виде, который Dewiar не смог разобрать",
+               "badcall": "модель пишет действия в виде, который YaPro Katya_3 Осмысление не смог разобрать",
                "budget": "часть задачи дошла до своего предела шагов (это предел длины работы, не деньги — баланс тут ни при чём)"}.get(
             t.data.get("force_why") or "", "задача повторяла одно и то же или перестала действовать")
         did = {}

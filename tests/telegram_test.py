@@ -1,17 +1,17 @@
 """Telegram: подключение бота, код владельца, чужие не проходят, вопрос текстом/голосом/файлом, подтверждение кнопками,
-файл из папки ассистента, напоминание и уведомление приходят в Telegram. Telegram — поддельный (DEWIAR_TG_API)."""
+файл из папки ассистента, напоминание и уведомление приходят в Telegram. Telegram — поддельный (KATYA3_TG_API)."""
 import asyncio, json, os, re, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
-A = Path(os.environ.get("DEWIAR_TEST_AUDIO", "/tmp/dewiar-test-audio"))
+A = Path(os.environ.get("KATYA3_TEST_AUDIO", "/tmp/katya3-test-audio"))
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 import websockets  # noqa: E402
 PORT, LLM_PORT, TG_PORT = 8806, 8136, 8977
-TOKEN = "123456789:AAHfakeTokenForDewiarTests_abcdefghijk"
+TOKEN = "123456789:AAHfakeTokenForKatya3Tests_abcdefghijk"
 OWNER, STRANGER = 501, 777
 
 # ---------- поддельный Telegram ----------
@@ -63,7 +63,7 @@ class H(BaseHTTPRequestHandler):
         params = json.loads(raw or b"{}") if "json" in ctype else {"_multipart": True, "_size": len(raw),
                                                                      "_names": re.findall(rb'filename="([^"]+)"', raw)}
         if meth == "getMe":
-            return self.out(200, {"ok": True, "result": {"id": 1, "is_bot": True, "first_name": "Девиар", "username": "dewiar_test_bot"}})
+            return self.out(200, {"ok": True, "result": {"id": 1, "is_bot": True, "first_name": "Девиар", "username": "katya3_test_bot"}})
         if meth == "getUpdates":
             off = params.get("offset", 0)
             end = time.time() + min(2, params.get("timeout", 0))
@@ -87,10 +87,10 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 # ---------- ядро ----------
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "espeak"}, "audio": {"sounds": False, "follow_up_seconds": 6},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "espeak"}, "audio": {"sounds": False, "follow_up_seconds": 6},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_TG_API=f"http://127.0.0.1:{TG_PORT}")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_TG_API=f"http://127.0.0.1:{TG_PORT}")
 sil = TESTS / "silence90.wav"
 if not sil.exists():
     import wave
@@ -214,7 +214,7 @@ try:
 finally:
     core.terminate(); mock.terminate(); core.wait(); mock.wait(); srv.shutdown()
 ok(not R.get("bad", {}).get("ok"), "не токен — понятная ошибка, ничего не сохранено")
-ok(R["conn"].get("bot") == "dewiar_test_bot" and re.fullmatch(r"\d{6}", R["conn"].get("code", "")) and not R["conn"].get("paired"),
+ok(R["conn"].get("bot") == "katya3_test_bot" and re.fullmatch(r"\d{6}", R["conn"].get("code", "")) and not R["conn"].get("paired"),
    "бот подключён, студия показывает код владельца")
 ok(R.get("ask_code"), "до привязки бот просит код")
 ok(R.get("paired") and R["pub"].get("paired") and R["pub"].get("owner") == "Анна" and not R["pub"].get("code"), "код из студии — и бот ваш")

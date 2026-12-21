@@ -41,7 +41,7 @@ $("#who").onclick = () => {
   if ($("#p-new")) $("#p-new").onclick = () => personaEditor("");
   $$("#plist .pi").forEach(b => {
     const p = PERSONAS.find(x => x.id === b.dataset.id);
-    const e = new DewiarEntity($("canvas", b), { style: p.avatar && p.style !== "aura" ? "photo" : p.style, color: p.color, image: p.avatar || null, plate: true, ring: false });
+    const e = new Katya3Entity($("canvas", b), { style: p.avatar && p.style !== "aura" ? "photo" : p.style, color: p.color, image: p.avatar || null, plate: true, ring: false });
     e.set({ state: "idle" }); pEnts.push(e);
     b.onclick = () => { S.persona = p.id; saveS(); applyPersona(); closeSheets(); showYou(""); showBot(`Теперь отвечает ${p.name}.`); say(`Привет! Это ${p.name}.`); };
   });
@@ -75,20 +75,24 @@ function galWire() {
     galRemove(id); toast(`«${g ? g.name : id}» больше не в команде`); $("#who").onclick();
   });
 }
-/* образы (1.0.55): у Лиры и Патрика — кружки образов и «Сама — по времени дня»; голосом — «смени образ» (11-commands) */
+/* образы (1.0.55): у Кати и Катерины — кружки образов и «Сама — по времени дня»; голосом — «смени образ» (11-commands) */
 function renderLookPanel() {
   const box = $("#plook"); if (!box) return;
   const p = personaBase(), cur = lookOf(p), auto = lookIsAuto(p);
   if (!(p.looks || []).length || kidsOn()) { box.innerHTML = ""; return; }
   // кружки — один кадр и размер у всех (live/thumbs, tools/live_looks.py), обычный облик тоже
   const all = [{ id: "", name: "Обычная", img: `live/thumbs/${p.live}.webp` }].concat(p.looks.map(x => ({ id: x.id, name: x.name, img: `live/thumbs/${p.live}-${x.id}.webp` })));
-  box.innerHTML = `<div class="card plook"><b>Образ ${esc(p.name === "Лира" ? "Лиры" : p.name === "Патрик" ? "Патрика" : p.name)}</b>`
+  box.innerHTML = `<div class="card plook"><b>Катина косметичка · образ ${esc(p.name === "Катя" ? "Кати" : p.name === "Катерина" ? "Катерины" : p.name)}</b>`
     + `<div class="plg">${all.map(x => `<button class="${x.id === cur ? "on" : ""}" data-l="${esc(x.id)}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.name)}</span></button>`).join("")}</div>`
+    + `<div class="row2" style="margin:10px 0 0"><button class="btn" id="plook-rand" type="button">Случайно</button><button class="btn ghost" id="plook-reset" type="button">Обычная</button></div>`
     + `<div class="sw" style="margin:12px 0 0"><div>Сама — по времени дня<small>Каждый час — новый образ, ночью — домашний</small></div>`
     + `<label class="tg"><input type="checkbox" id="plook-auto" ${auto ? "checked" : ""}><i></i></label></div>`
     + `<div class="sw" style="margin:10px 0 0"><div>Тема — каждый день новая<small>Днём — любая, вечером — тёмная</small></div>`
     + `<label class="tg"><input type="checkbox" id="pskin-auto" ${S.skin_auto === true ? "checked" : ""}><i></i></label></div></div>`;
   $$("#plook .plg button").forEach(b => b.onclick = () => { setLook(b.dataset.l); renderLookPanel(); });
+  const plookRand = $("#plook-rand"), plookReset = $("#plook-reset");
+  if (plookRand) plookRand.onclick = () => { setLook("random"); renderLookPanel(); };
+  if (plookReset) plookReset.onclick = () => { setLook(""); renderLookPanel(); };
   $("#plook-auto").onchange = (e) => { setLook(undefined, e.target.checked); renderLookPanel(); };
   $("#pskin-auto").onchange = (e) => { S.skin_auto = e.target.checked; saveS(); applyLook(); };   // 29.11, по умолчанию выкл.
 }
@@ -116,10 +120,10 @@ const histOpen = () => !!$("#sh-hist.on");
 function histRender() {
   const h = history.slice(-40), list = $("#hlist");
   list.innerHTML = h.length ? h.map((m, i) => `<div class="msg ${m.role === "user" ? "u" : "a"}">${m.role === "user" ? `<div translate="no">${esc(m.content)}</div>`
-      : `<div class="ans" translate="no">${mdAnswer(m.content)}${m.img && window.DewiarRich ? DewiarRich.gallery(m.img) : ""}</div>`}${m.role !== "user" ? `<small class="mrow">${m.who ? esc((PERSONAS.find(p => p.id === m.who) || {}).name || "") : ""}${speechText(String(m.content || "")) ? `<button class="mlisten" data-li="${i}" aria-label="Прослушать ответ">${LISTEN_IC}<span>Прослушать</span></button>` : ""}${String(m.content || "").trim() ? `<span class="macts"><button data-ma="copy" data-li="${i}" aria-label="Скопировать ответ" title="Скопировать">${ICON_COPY}</button><button data-ma="note" data-li="${i}" aria-label="В заметки" title="В заметки">${ICON_NOTE}</button><button data-ma="save" data-li="${i}" aria-label="Скачать ответ файлом" title="Скачать (.md)">${ICON_SAVE}</button></span>` : ""}</small>` : ""}</div>`).join("")
+      : `<div class="ans" translate="no">${mdAnswer(m.content)}${m.img && window.Katya3Rich ? Katya3Rich.gallery(m.img) : ""}</div>`}${m.role !== "user" ? `<small class="mrow">${m.who ? esc((PERSONAS.find(p => p.id === m.who) || {}).name || "") : ""}${speechText(String(m.content || "")) ? `<button class="mlisten" data-li="${i}" aria-label="Прослушать ответ">${LISTEN_IC}<span>Прослушать</span></button>` : ""}${String(m.content || "").trim() ? `<span class="macts"><button data-ma="copy" data-li="${i}" aria-label="Скопировать ответ" title="Скопировать">${ICON_COPY}</button><button data-ma="note" data-li="${i}" aria-label="В заметки" title="В заметки">${ICON_NOTE}</button><button data-ma="save" data-li="${i}" aria-label="Скачать ответ файлом" title="Скачать (.md)">${ICON_SAVE}</button></span>` : ""}</small>` : ""}</div>`).join("")
     : `<div class="empty">Разговор пуст. Напишите внизу или нажмите микрофон.</div>`;
   list.insertAdjacentHTML("beforeend", `<div id="hlive"></div>`);
-  if (window.DewiarRich) DewiarRich.diagrams(list);
+  if (window.Katya3Rich) Katya3Rich.diagrams(list);
   wirePics(list);
   $$("#hlist .mlisten").forEach(b => b.onclick = () => listenToggle(b, String((h[+b.dataset.li] || {}).content || "")));
   $$("#hlist [data-ma]").forEach(b => b.onclick = () => ansAct(b.dataset.ma, String((h[+b.dataset.li] || {}).content || "")));   // №127
@@ -318,7 +322,7 @@ async function docOpen(id) {
 function docCard(e) {
   return `<div class="it note doc" data-doc="${esc(e.id)}"><div class="bd"><b class="ntt">${esc(e.name)}</b><div class="ntm"><span class="ntd">${esc(ntWhen(e.mtime * 1000) || "")}</span><span class="ntf">${esc(String(e.path).split("/").slice(0, -1).join("/") || "Мои файлы")}</span><span class="ntf">${docSize(e.size)}</span></div></div></div>`;
 }
-/* «Облако Лиры» на телефоне (1.0.23 · 0.9.53; владелец 17.11: «сетевая флешка — закидываешь, и открывается с любого
+/* «Облако Кати» на телефоне (1.0.23 · 0.9.53; владелец 17.11: «сетевая флешка — закидываешь, и открывается с любого
    устройства»). Те же файлы, что в «Моих файлах» компьютеров (core/drive.py, сервер cloud/drive.php): список, открыть сам
    файл (скачать, расшифровать, открыть приложением телефона), добавить с телефона, убрать отовсюду. Шифр — ключ
    синхронизации (e2eKey, 14-sync.js), как у заметок; без него облако просит включить шифрование. Http приложения —
@@ -338,7 +342,7 @@ const DRV_K = { pdf: "PDF", doc: "DOC", sheet: "XLS", slides: "PPT", image: "IMG
 function drvHdr(c, more) { const h = Object.assign({ Authorization: "Bearer " + c.token }, more || {}); if (c.link && c.link !== c.token) h["X-Sync-Link"] = c.link;
   h["X-Drive-Dev"] = (syncSt() || {}).device || ""; return h; }
 async function drvReq(method, path, opts) {
-  const c = syncCred(); if (!c) throw new Error("нужен ключ Dewiar или вход");
+  const c = syncCred(); if (!c) throw new Error("нужен ключ YaPro Katya_3 Осмысление или вход");
   const r = await http(method, c.base + "?p=" + path, Object.assign({ timeout: 60000 }, opts, { headers: drvHdr(c, (opts || {}).headers) }));
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { d = {}; }
   if (r.status >= 400) throw new Error((d.error && d.error.message) || "облако ответило " + r.status);
@@ -372,7 +376,7 @@ async function drvOpen(id) {
   } catch (e) { toast("Облако: " + e.message, 4500); }
   DRV.busy = ""; drvBar();
 }
-/* Файл -> «Облако Лиры» шифром (ключ синхронизации). -> id. И для «распечатай» (идея №492): печать с телефона — файл
+/* Файл -> «Облако Кати» шифром (ключ синхронизации). -> id. И для «распечатай» (идея №492): печать с телефона — файл
    уходит сюда, а компьютер забирает его, печатает и убирает из облака. */
 async function drvPut(file, k) {
   const data = new Uint8Array(await file.arrayBuffer());
@@ -410,10 +414,10 @@ const drvMB = (b) => b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1)
 function drvHtml() {
   const st = DRV.st;
   if (!st) return `<div class="drv"><p class="hint">Открываю облако…</p></div>`;
-  if (st.why) return `<div class="drv off"><b>Облако Лиры</b><p class="hint">${st.why === "e2e" ? "Облако хранит файлы зашифрованными — ключ есть только у ваших устройств. Включите шифрование, и файлы с компьютера будут здесь."
-    : "Облаку нужен ключ Dewiar или вход аккаунтом."}</p>${st.why === "e2e" ? `<button class="btn p" id="drv-on">Включить шифрование</button>` : ""}</div>`;
+  if (st.why) return `<div class="drv off"><b>Облако Кати</b><p class="hint">${st.why === "e2e" ? "Облако хранит файлы зашифрованными — ключ есть только у ваших устройств. Включите шифрование, и файлы с компьютера будут здесь."
+    : "Облаку нужен ключ YaPro Katya_3 Осмысление или вход аккаунтом."}</p>${st.why === "e2e" ? `<button class="btn p" id="drv-on">Включить шифрование</button>` : ""}</div>`;
   const used = st.used || 0, quota = st.quota || 200 * 1048576, pct = Math.min(100, Math.round(used / quota * 100));
-  return `<div class="drv"><div class="drv-top"><span class="drv-ico" aria-hidden="true">☁️</span><div><b>Облако Лиры</b><small>${drvMB(used)} из ${drvMB(quota)} · на всех устройствах</small></div></div>`
+  return `<div class="drv"><div class="drv-top"><span class="drv-ico" aria-hidden="true">☁️</span><div><b>Облако Кати</b><small>${drvMB(used)} из ${drvMB(quota)} · на всех устройствах</small></div></div>`
     + `<div class="drv-bar"><i style="width:${pct}%"></i></div>`
     + `<label class="btn w drv-add"><input type="file" id="drv-file" multiple hidden accept=".pdf,.docx,.odt,.xlsx,.pptx,.txt,.md,.csv,.html,.jpg,.jpeg,.png,.webp,.zip,.7z,.rar,.tar,.gz,.tgz,.ogg,.m4a,.mp3,.aac,.opus,.amr">Добавить файл</label>`
     + `<p class="hint drv-busy" id="drv-busy"${DRV.busy ? "" : " hidden"}>${esc(DRV.busy)}</p>`
@@ -445,9 +449,9 @@ function jobShort(j) {
   if (t.length > 80) t = t.slice(0, 80).replace(/\s+\S*$/, "").replace(/[\s,;:—–-]+$/, "") + "…";
   return t || "Дело по расписанию";
 }
-/* ---------- «Платежи» с компьютера на телефоне (№891, 19.11: «на телефоне раздела платежей нет, и Лира о них не знает») ----------
+/* ---------- «Платежи» с компьютера на телефоне (№891, 19.11: «на телефоне раздела платежей нет, и Катя о них не знает») ----------
    Счета (bill) и оплаты (pay) приходят синхронизацией и только читаются: ведёт их компьютер (core/payments.py). Здесь — во
-   вкладке «Деньги» блоком «Платежи» (нового раздела нет) и справкой Лире, когда спрашивают про оплаты. Срок и статус — как
+   вкладке «Деньги» блоком «Платежи» (нового раздела нет) и справкой Кате, когда спрашивают про оплаты. Срок и статус — как
    payments.status на компьютере: оплачено в этом периоде / просрочено / скоро (до 3 дней) / ждёт. */
 function payStore() { try { const x = JSON.parse(prefGet("pays") || "{}"); return { bills: x.bills || {}, pays: x.pays || {} }; } catch (e) { return { bills: {}, pays: {} }; } }
 function payApply(kind, id, d, del) {
@@ -485,7 +489,7 @@ function payHtml() {
   return `<div class="bugh">Платежи · ${left ? "не оплачено " + left : "всё оплачено"}</div>` + rows.map(r => `<div class="it pay ${r.status}"><div class="tm" aria-hidden="true">${esc(r.b.icon || "🧾")}</div><div class="bd"><b>${esc(r.b.name)}</b><small>${esc(payDueText(r))}${r.b.amount && r.status !== "paid" ? " · обычно " + esc(String(r.b.amount)) : ""}</small></div>${r.status === "paid" ? `<span class="pok" aria-label="Оплачено">✓</span>` : ""}</div>`).join("")
     + `<p class="hint" style="margin:6px 4px 10px">Платежи ведутся на компьютере: студия → «Платежи». Здесь видно, что оплачено и какие сроки.</p>`;
 }
-/* справка Лире: спросили про оплаты — что и когда платить (с компьютера) */
+/* справка Кате: спросили про оплаты — что и когда платить (с компьютера) */
 const PAY_ASK = /платеж|платёж|оплат|заплатил|коммунал|квартплат|кредит|рассроч|сч[её]т(?:а|ов)? за|сроки? оплат|что (?:надо |нужно )?(?:платить|оплатить)|газ|свет за|интернет за|подписк/i;
 function payContext(text) {
   if (!PAY_ASK.test(String(text || ""))) return "";
@@ -513,7 +517,7 @@ function renderDay() {
       + (jobs.length ? `<div class="bugh">По расписанию — делает компьютер</div>` + jobs.map(j => { const d = new Date(j.at);
           return `<div class="it job"><div class="tm">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="bd"><b>${esc(jobShort(j))}</b><small>${esc(j.repeat || whenText(d))}</small></div></div>`; }).join("")
         + `<p class="hint" style="margin:6px 4px 0">Изменить или выключить — на компьютере: студия → «Напоминания».</p>` : "")
-      + (remHealth() ? remHealthBrief() : D.exactAlarms() ? "" : `<div class="card"><b>Будильники могут опаздывать</b><p class="hint">Разрешите точное время: «Будильники и напоминания».</p><button class="btn p" onclick="Dewiar.openSettings('alarms')">Разрешить</button></div>`);
+      + (remHealth() ? remHealthBrief() : D.exactAlarms() ? "" : `<div class="card"><b>Будильники могут опаздывать</b><p class="hint">Разрешите точное время: «Будильники и напоминания».</p><button class="btn p" onclick="Katya3.openSettings('alarms')">Разрешить</button></div>`);
     $$("[data-id]", box).forEach(b => b.onclick = (e) => { e.stopPropagation(); D.alarmCancel(b.dataset.id); syncSoon(); renderDay(); });
     $$("[data-note]", box).forEach(b => b.onclick = (e) => { e.stopPropagation(); openNoteSoon(b.dataset.note); });
     $$("[data-edit]", box).forEach(r => r.onclick = (e) => { if (!e.target.closest("button, img")) remEdit(r.dataset.edit); });   // нажали — править руками
@@ -527,7 +531,7 @@ function renderDay() {
     const n = ntFolder === DOC_F ? [] : notes().filter(x => !ntFolder || String(x.folder || "").trim() === ntFolder).sort((a, b) => (+b.time || 0) - (+a.time || 0));   // новые сверху — и с компьютера тоже
     const chips = folds.length ? `<div class="ntfolds" role="tablist" aria-label="Папки">${["", ...folds].map(f => `<button role="tab" data-f="${esc(f)}" class="${f === ntFolder ? "on" : ""}${f === DOC_F ? " docf" : ""}" aria-selected="${f === ntFolder}">${f === DOC_F ? "Мои файлы" : f ? esc(f) : "Все"}</button>`).join("")}</div>` : "";
     box.innerHTML = `<button class="btn p ntnew" id="nt-new">Новая заметка</button>` + chips + (ntFolder === DOC_F
-      ? drvHtml() + `<p class="hint ntdoc">${docN(docs.length)} с компьютера — спросите: «что в договоре про сроки?», Лира найдёт и без компьютера.</p><div class="ntlist">` + docs.map(docCard).join("") + `</div>`
+      ? drvHtml() + `<p class="hint ntdoc">${docN(docs.length)} с компьютера — спросите: «что в договоре про сроки?», Катя найдёт и без компьютера.</p><div class="ntlist">` + docs.map(docCard).join("") + `</div>`
       : n.length ? `<div class="ntlist">` + n.map(ntCard).join("") + `</div>`
       : `<div class="empty">Заметок нет.<br>Скажите: «запиши в заметки: купить хлеб и молоко» — или нажмите «Новая заметка».</div>`);
     $("#nt-new").onclick = () => openNote("");
@@ -552,9 +556,9 @@ function renderDay() {
    Доходы — строкой под итогом; платежи с компьютера — ниже, как были. */
 const SPP = { per: "month", off: 0, cat: "", nd: 0, key: "" };
 /* по дням, как в студии (владелец 08.12: «много записей… чтобы по дням»): заголовок дня с суммой, в строке — время и
-   категория; сразу — неделя дней с тратами, «Ещё N дней» — следующие (DewiarSpend.days / DAYS_PAGE — общие) */
+   категория; сразу — неделя дней с тратами, «Ещё N дней» — следующие (Katya3Spend.days / DAYS_PAGE — общие) */
 function sppDays(days, m2) {
-  const S_ = window.DewiarSpend, key = [SPP.per, SPP.off, SPP.cat].join("|");
+  const S_ = window.Katya3Spend, key = [SPP.per, SPP.off, SPP.cat].join("|");
   if (SPP.key !== key) { SPP.key = key; SPP.nd = S_.DAYS_PAGE; }
   const left = days.length - SPP.nd, n = Math.min(left, S_.DAYS_PAGE);
   return days.slice(0, SPP.nd).map(g => `<div class="spp-dh"><b>${esc(trL(g.title))}</b><small>${esc(trL(g.sub))}</small>${g.sum ? `<i>−${m2(g.sum)}</i>` : ""}</div>`
@@ -565,7 +569,7 @@ function sppDays(days, m2) {
     + (left > 0 ? `<button class="spp-more" id="spp-more">${esc(trL(`Ещё ${n} ${S_.plural(n, "день", "дня", "дней")}`))}</button>` : "");
 }
 function spendPhone(box) {
-  const S_ = window.DewiarSpend; if (!S_) { box.innerHTML = '<div class="empty">Траты не открылись — обновите приложение.</div>'; return; }
+  const S_ = window.Katya3Spend; if (!S_) { box.innerHTML = '<div class="empty">Траты не открылись — обновите приложение.</div>'; return; }
   const [a, b] = S_.range(SPP.per, SPP.off), [pa, pb] = S_.range(SPP.per, SPP.off - 1), A = S_.iso(a), B = S_.iso(b), PA = S_.iso(pa), PB = S_.iso(pb);
   const all = money(), inP = (x, f, t) => String(x.date || "") >= f && String(x.date || "") <= t;
   const mine = all.filter(x => x.currency === CUR || !x.currency);
@@ -614,7 +618,7 @@ function spendPhone(box) {
   $("#spp-next").onclick = () => { if (SPP.off < 0) { SPP.off++; renderDay(); } };
   $$(".sp-tile", box).forEach(x => x.onclick = () => { SPP.cat = SPP.cat === x.dataset.cat ? "" : x.dataset.cat; renderDay(); });
   const al = $("#spp-all"); if (al) al.onclick = () => { SPP.cat = ""; renderDay(); };
-  const mo = $("#spp-more"); if (mo) mo.onclick = () => { SPP.nd += window.DewiarSpend.DAYS_PAGE; renderDay(); };
+  const mo = $("#spp-more"); if (mo) mo.onclick = () => { SPP.nd += window.Katya3Spend.DAYS_PAGE; renderDay(); };
   $$(".x", box).forEach(b_ => b_.onclick = () => { saveMoney(money().filter(x => x.id !== b_.dataset.id)); try { famDelSpend(b_.dataset.id); } catch (e) { } renderDay(); });
 }
 
@@ -819,7 +823,7 @@ const DONE_EXPLICIT = [
   /^(?:отметь(?:те)?|отмечай|поставь(?:те)?\s+(?:галочку|отметку))(?:\s+(?:мне|пожалуйста))?(?:\s*,?\s*что\s+)?(?:\s+(?:как|что)?\s*(?:сделанн[а-я]*|выполненн[а-я]*|исполненн[а-я]*|готов[а-я]*|сделано|выполнено))?\s*[:,—-]?\s*(?:что\s+)?(.+)$/,
   /^(?:готово|сделано|выполнено|галочка)\s*[,:—-]?\s+(.+)$/,
   /^(.+?)\s*[—:-]?\s+(?:готово|сделано|выполнено)$/,
-  // экзамен 0.9.18: «Лира, я позвонила Игорю и сделала тренировку. Отметь как исполненное» — просьба отметить в конце
+  // экзамен 0.9.18: «Катя, я позвонила Игорю и сделала тренировку. Отметь как исполненное» — просьба отметить в конце
   /^(.+?)\s*[.,;!—-]?\s+(?:отметь(?:те)?|отмечай|засчитай)(?:\s+(?:мне|пожалуйста|это|их|всё|все|оба|обе))*(?:\s+(?:как|что)?\s*(?:сделанн[а-я]*|выполненн[а-я]*|исполненн[а-я]*|готов[а-я]*|сделано|выполнено))?$/];
 const DONE_IMPLICIT = new RegExp("^(?:(?:ну|так|всё|все|итак|кстати)\\s*,?\\s+)?(?:я\\s+)?(?:уже\\s+|только\\s+что\\s+|сегодня\\s+)?(" + DONE_PAST + "(?:\\s.+)?)$");
 const DONE_NOT = /(?:^|[^а-я])(?:не|вчера|завтра|хочу|хотел[аи]?|надо|нужно|буду|будем|собираюсь|планирую|может|если|забыл[аи]?|напомни|когда|зачем|почему|сколько|отмени|сними|убери|удали(?:те)?|удалить)(?![а-я])/;
@@ -855,17 +859,17 @@ function doneQuick(text) {
   if ($("#sh-day.on") && dayTab === "rem") renderDay();
   return { say: doneSpeak(r) };
 }
-/* «Освободи место», «почисти телефон», «сколько места занимает Dewiar» (18.10) — без модели и без подсказки ей: чистить
+/* «Освободи место», «почисти телефон», «сколько места занимает YaPro Katya_3 Осмысление» (18.10) — без модели и без подсказки ей: чистить
    чужие приложения Android никому не даёт (с Android 6), поэтому честно: свой кэш чистим сами, а для остального
    открываем системное «Хранилище» — там Android показывает, что занимает место, и сам предлагает очистку.
    «Очисти память» сюда не входит — это про память помощницы. */
-const FREE_RX = /^(?:(?:освободи|освободить|почисти|почистить|очисти|очистить|разгреби)\s+(?:мне\s+)?(?:место|телефон|хранилище|мусор|кэш|кеш)(?:\s+(?:на\s+)?телефон[еа]?)?|(?:мало|не\s+хватает|кончается|закончилось|заканчивается)\s+(?:места|память)(?:\s+(?:на\s+)?телефон[еа]?)?|сколько\s+(?:места\s+)?(?:занимает|весит)\s+(?:dewiar|девиар|приложение|ты)(?:\s+места)?)$/;
+const FREE_RX = /^(?:(?:освободи|освободить|почисти|почистить|очисти|очистить|разгреби)\s+(?:мне\s+)?(?:место|телефон|хранилище|мусор|кэш|кеш)(?:\s+(?:на\s+)?телефон[еа]?)?|(?:мало|не\s+хватает|кончается|закончилось|заканчивается)\s+(?:места|память)(?:\s+(?:на\s+)?телефон[еа]?)?|сколько\s+(?:места\s+)?(?:занимает|весит)\s+(?:katya3|девиар|приложение|ты)(?:\s+места)?)$/;
 const mbRu = (b) => b >= 1e9 ? (b / 1e9).toFixed(1).replace(".", ",") + " ГБ" : Math.max(1, Math.round(b / 1e6)) + " МБ";
 function freeSpaceQuick(t) {
   if (!FREE_RX.test(t) || !D.appSize || examOn()) return null;       // в экзамене настоящий кэш не трогаем
   let z = {}; try { z = JSON.parse(D.appSize() || "{}"); } catch (e) { }
   const asks = /^сколько/.test(t), total = (+z.cache || 0) + (+z.data || 0);
-  if (asks) return { say: `Dewiar занимает около ${mbRu(total)}: ${mbRu(+z.data || 0)} — ваши заметки, настройки и журнал, ${mbRu(+z.cache || 0)} — временные файлы. Скажите «освободи место» — почищу временные.` };
+  if (asks) return { say: `YaPro Katya_3 Осмысление занимает около ${mbRu(total)}: ${mbRu(+z.data || 0)} — ваши заметки, настройки и журнал, ${mbRu(+z.cache || 0)} — временные файлы. Скажите «освободи место» — почищу временные.` };
   const freed = D.clearOwnCache ? +D.clearOwnCache() || 0 : 0;
   setTimeout(() => D.openStorage && D.openStorage(), 2500);
   plog("info", `🧹 освободи место: свой кэш −${mbRu(freed)}, открываю «Хранилище»`);
@@ -875,7 +879,7 @@ function freeSpaceQuick(t) {
    фразы, что в студии. Нажатие — сказать фразу; фраза с «…» (дописать своё) — в поле ввода. Только то, что есть на телефоне. */
 function openTricks() { renderTricks(); setTimeout(() => openSheet("#sh-tricks"), 30); }   // после клика: иначе тот же клик закрыл бы лист
 function renderTricks() {
-  const T = window.DEWIAR_TRICKS || { groups: [] }, box = $("#tricks-body");
+  const T = window.KATYA3_TRICKS || { groups: [] }, box = $("#tricks-body");
   box.innerHTML = `<p class="hint" style="margin:0 2px 12px">Скажите или нажмите — так работает и голосом. Где «…» — допишите своё.</p>` + T.groups.map(g => {
     const it = g.items.filter(x => (x.where || []).includes("phone") && !x.key);
     return it.length ? `<div class="trg"><h3>${g.icon || ""} ${esc(g.name)}</h3><div class="card trl">${it.map(x =>
@@ -1052,7 +1056,7 @@ async function calendarAdd(a) {
   return `Записано в календарь «${r.calendar}»: ${what}${st.allDay ? "" : ". Календарь напомнит за 15 минут"}.`;
 }
 
-/* ---------- маршрут на карте (отзыв 13.10: «Лира берёт геоточку, открывает карту и предлагает короткий пешеходный маршрут
+/* ---------- маршрут на карте (отзыв 13.10: «Катя берёт геоточку, открывает карту и предлагает короткий пешеходный маршрут
    дворами»). Куда — адрес, место, координаты или ссылка на карту (Яндекс, Google, geo:, короткая — по переадресации).
    Адрес → координаты через OpenStreetMap (Nominatim); маршрут строит приложение карт от того места, где человек сейчас —
    пешком оно и ведёт кратчайшим путём, дворами. Яндекс Карты, если стоят (иначе Google). Как core/route.py. ---------- */
@@ -1078,7 +1082,7 @@ async function geocode(q) {
   q = String(q || "").trim(); if (!q) return null;
   try {
     const r = await http("GET", "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q, format: "jsonv2", limit: "1", "accept-language": "ru" }),
-      { headers: { "User-Agent": "Dewiar/1 (https://dewiar.pro)" }, timeout: 12000 });
+      { headers: { "User-Agent": "YaPro Katya_3 Осмысление/1 (https://katya3.local)" }, timeout: 12000 });
     const x = (JSON.parse(r.body || "[]") || [])[0]; if (!x) return null;
     const a = +x.lat, b = +x.lon; return geoOk(a, b) ? [a, b, String(x.display_name || q)] : null;
   } catch (e) { return null; }
@@ -1121,12 +1125,12 @@ function earlyDone(t) {
     && !/сообщ|пришлю|когда\s+(?:будет|закончу|всё)|как\s+только|в\s+фоне|займ[её]т|начал|взял|приступ|уже\s+работа|работаю|передал/.test(t);
 }
 /* ---------- «Что нового» (отзыв 13.10: «что было в обновлении — непонятно, пришлось догадываться»). После обновления — лист
-   с новым и тем, как попробовать (фраза в «» — нажмите, и Лира её услышит). Текст — data/whatsnew.json (тот же у компьютера,
+   с новым и тем, как попробовать (фраза в «» — нажмите, и Катя её услышит). Текст — data/whatsnew.json (тот же у компьютера,
    сборка кладёт его в whatsnew.js). Уже виденное — pref news_seen; новая установка листа не показывает. ---------- */
 const verCmp = (a, b) => { const x = String(a || "").split(".").map(n => parseInt(n, 10)), y = String(b || "").split(".").map(n => parseInt(n, 10));   // «0.9.38-web» — 38, а не NaN (0.96)
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 function newsList(from, to, all) {
-  return (window.DEWIAR_NEWS || []).filter(r => (!from || verCmp(r.phone, from) > 0) && verCmp(r.phone, to) <= 0)
+  return (window.KATYA3_NEWS || []).filter(r => (!from || verCmp(r.phone, from) > 0) && verCmp(r.phone, to) <= 0)
     .map(r => Object.assign({}, r, { items: (r.items || []).filter(i => (i.where || ["phone"]).includes("phone")) })).filter(r => r.items.length).slice(0, all ? 500 : 3);
 }
 function newsShow(list, all) {
@@ -1134,14 +1138,14 @@ function newsShow(list, all) {
   let v = list[0].phone;                                   // версия — та, что стоит (в её выпуске новое могло быть только у компьютера)
   try { const cur = JSON.parse(D.info() || "{}").version; if (cur && verCmp(cur, v) > 0 && /^\d+\.\d+\.\d+$/.test(cur)) v = cur; } catch (e) { }
   // идея №57 (29.10): «Что нового» по всем выпускам — с заголовком версии над пунктами
-  $("#news-body").innerHTML = `<p class="nwsub">${all ? `Все выпуски — ${list.length}, новые сверху` : `Dewiar ${esc(v)} — вот что появилось`}</p>` + list.map(r => (all ? `<h3 class="nwv">${esc(r.phone)}${r.date ? ` <small>${esc(new Date(r.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "") + r.items.map(i => {
+  $("#news-body").innerHTML = `<p class="nwsub">${all ? `Все выпуски — ${list.length}, новые сверху` : `YaPro Katya_3 Осмысление ${esc(v)} — вот что появилось`}</p>` + list.map(r => (all ? `<h3 class="nwv">${esc(r.phone)}${r.date ? ` <small>${esc(new Date(r.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "") + r.items.map(i => {
     const ph = /^«(.+)»$/.exec(String(i.try || "").trim());
     return `<div class="nwi"><i aria-hidden="true">${esc(i.icon || "✨")}</i><div><b>${esc(i.title)}</b><p>${esc(i.text)}</p>`
       + (ph ? `<button class="nwtry" data-say="${esc(ph[1])}">Попробовать: «${esc(ph[1])}»</button>` : i.try ? `<small>${esc(i.try)}</small>` : "") + `</div></div>`; }).join("")).join("")
-    + (kidsOn() ? "" : `<div class="nwidea"><span aria-hidden="true">💡</span><p>Что Лире уметь дальше? Поддержите голосом нужное или предложите своё.</p><button class="btn" id="nw-ideas">Идеи</button></div>`)
+    + (kidsOn() ? "" : `<div class="nwidea"><span aria-hidden="true">💡</span><p>Что Кате уметь дальше? Поддержите голосом нужное или предложите своё.</p><button class="btn" id="nw-ideas">Идеи</button></div>`)
     + `<button class="btn p w" id="nw-ok">Понятно</button>`;
   $("#nw-ok").onclick = () => closeSheets();
-  if ($("#nw-ideas")) $("#nw-ideas").onclick = () => { closeSheets(); setTimeout(() => openIdeas(), 200); };   // 0.61: «Что нового» → «Идеи Лиры»
+  if ($("#nw-ideas")) $("#nw-ideas").onclick = () => { closeSheets(); setTimeout(() => openIdeas(), 200); };   // 0.61: «Что нового» → «Идеи Кати»
   $$(".nwtry", $("#news-body")).forEach(b => b.onclick = () => { closeSheets(); if (state !== "idle") interrupt(true); ask(trL(b.dataset.say)); });
   openSheet("#sh-news");
   return true;
@@ -1162,7 +1166,7 @@ function newsCheck() {
 /* ---------- сделанное: мини-программы и страницы, которые ассистент сделал прямо на телефоне (make_app) ----------
    Программа сразу открывается на экране — иначе после «Готово» непонятно, где её взять; хранится в «Мой день» →
    «Сделанное» (последние 40: файлы app-<id>.html и список apps.json), её можно сохранить в «Загрузки».
-   Показ — в отдельном окне без моста Dewiar (openHtmlView → HtmlView.java): код, написанный моделью, не достаёт до ключей и телефона. */
+   Показ — в отдельном окне без моста YaPro Katya_3 Осмысление (openHtmlView → HtmlView.java): код, написанный моделью, не достаёт до ключей и телефона. */
 const apps = () => { try { return JSON.parse(fileGet("apps.json") || "[]") || []; } catch (e) { return []; } };
 function saveApp(title, html) {
   const id = uid("a");
@@ -1184,14 +1188,14 @@ function openApp(id) {
 function saveAppDl(id) {
   const ap = apps().find(x => x.id === id), html = appHtml(id);
   if (!ap || !html) return;
-  const name = (ap.title.replace(/[\\/:*?"<>|]/g, " ").trim() || "Dewiar") + ".html";
+  const name = (ap.title.replace(/[\\/:*?"<>|]/g, " ").trim() || "YaPro Katya_3 Осмысление") + ".html";
   const where = D.saveDownload ? D.saveDownload(name, "text/html", html) : "";
   toast(where ? "Сохранено: " + where + " — откроется в браузере" : "Не получилось сохранить", 3500);
 }
 
 /* ---------- файлы результатов задач: компьютер или облако кладут их в облако (?p=/files), здесь — открыть и сохранить.
    HTML (страница, презентация, программа) открывается тут же, в том же безопасном окне, что и «Сделанное»; остальное
-   сохраняется в «Загрузки/Dewiar». ---------- */
+   сохраняется в «Загрузки/YaPro Katya_3 Осмысление». ---------- */
 /* Что открывается прямо в приложении: страницы — как есть, текст и код — моноширинным текстом, картинки — картинкой;
    остальное (pptx, docx, zip…) — «В «Загрузки»» и откроется в своей программе. */
 const VIEWABLE = /\.(?:html?|md|txt|log|csv|tsv|json|ya?ml|srt|vtt|py|js|ts|css|sh|java|kt|c|cpp|h|go|rs|php|sql|xml|ini|toml|png|jpe?g|gif|webp|svg)$/i;
@@ -1217,7 +1221,7 @@ function wireFiles(root) {
   $$("[data-fs]", root).forEach(b => b.onclick = (e) => { e.stopPropagation(); taskFileSave(b.dataset.fs, b.dataset.fn); });
 }
 async function taskFileGet(id) {
-  const c = syncCred(); if (!c) throw new Error("нет входа в аккаунт или ключа Dewiar");
+  const c = syncCred(); if (!c) throw new Error("нет входа в аккаунт или ключа YaPro Katya_3 Осмысление");
   const r = await http("GET", c.base + "?p=/files&b64=1&id=" + encodeURIComponent(id), { headers: { Authorization: "Bearer " + c.token }, timeout: 60000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status >= 400 || !d.b64) throw new Error((d.error && d.error.message) || "файл не скачался (" + r.status + ")");
@@ -1238,7 +1242,7 @@ async function taskFileSave(id, name, got) {
 }
 let htmlViewSave = null;
 function openHtmlView(title, html, onSave) {
-  // на телефоне — отдельное окно без моста Dewiar (HtmlView.java): мост виден во всех фреймах, iframe sandbox не защищает;
+  // на телефоне — отдельное окно без моста YaPro Katya_3 Осмысление (HtmlView.java): мост виден во всех фреймах, iframe sandbox не защищает;
   // iframe ниже — в браузере (проверки и веб-версия): sandbox без allow-same-origin — у программы чужое происхождение, ключей сайта она не видит
   if (D.viewHtml && !D.mock) { htmlViewSave = onSave; if (D.viewHtml(String(title || ""), String(html || ""))) return; }
   let v = $("#appview");
@@ -1252,7 +1256,7 @@ function openHtmlView(title, html, onSave) {
 /* задача закончилась — карточка в разговоре: итог и файлы, чтобы не искать их по меню */
 function taskDoneCard(id) {
   const t = mind().tasks[id]; if (!t) return;
-  showCard(`<div class="appc task-done"><b>${t.status === "done" ? "✓" : "⚠"} ${esc(t.title)}</b><small>${t.status === "done" ? "задача готова" + (t.where === "cloud" ? " · сделано в облаке Dewiar" : " · сделано на компьютере") : esc(String(t.error || "не вышло").slice(0, 160))}</small>`
+  showCard(`<div class="appc task-done"><b>${t.status === "done" ? "✓" : "⚠"} ${esc(t.title)}</b><small>${t.status === "done" ? "задача готова" + (t.where === "cloud" ? " · сделано в облаке YaPro Katya_3 Осмысление" : " · сделано на компьютере") : esc(String(t.error || "не вышло").slice(0, 160))}</small>`
     + (t.result ? `<div class="tres">${mdLite(String(t.result).slice(0, 700))}</div>` : "") + taskFiles(t) + `</div>`);
   wireFiles($("#card"));
 }

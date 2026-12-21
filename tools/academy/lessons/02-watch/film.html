@@ -5,7 +5,7 @@
 /* Урок 2 · Дозор. Тот же светлый неоморфизм, что в уроке 1 (небесный фон, мягкие тени вместо рамок); главная вещь урока —
    глаз дозора из студии (ui/settings.html, «Дозор»): он открывается, поглядывает и моргает зелёным, когда дождался. */
 :root { --bg: #dbe5f1; --nd: #b8c5d6; --nl: #f7fbff; --ink: #24324a; --mut: rgba(36,50,74,.66); --accent: #4560ea;
-  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --lira: #5aa9e6; --patrik: #e59a1f; --ok: #2fb383;
+  --brand: linear-gradient(135deg, #6a8dff 0%, #4f6cf0 100%); --katya: #5aa9e6; --katerina: #e59a1f; --ok: #2fb383;
   --raise: 14px 14px 32px var(--nd), -14px -14px 32px var(--nl); --raise-s: 6px 6px 14px var(--nd), -6px -6px 14px var(--nl);
   --press: inset 4px 4px 9px var(--nd), inset -4px -4px 9px var(--nl); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,7 +89,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 .note b { display: block; font-size: 22px; font-weight: 800; } .note span { display: block; font-size: 24px; font-weight: 600; margin-top: 4px; line-height: 1.3; }
 .note small { display: block; font-size: 18px; color: var(--mut); font-weight: 700; margin-top: 6px; }
 #cup { position: absolute; left: 930px; top: 250px; width: 130px; height: 130px; }
-#cup svg { width: 100%; height: 100%; fill: none; stroke: var(--patrik); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#cup svg { width: 100%; height: 100%; fill: none; stroke: var(--katerina); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
 #studio { position: absolute; left: 760px; top: 220px; width: 1000px; height: 470px; border-radius: 32px; overflow: hidden; display: grid; grid-template-columns: 280px 1fr;
   background: var(--bg); color: var(--ink); box-shadow: var(--raise); }
@@ -119,10 +119,10 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
     <radialGradient id="irisok" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9ff0cf"/><stop offset=".6" stop-color="#3fc48a"/><stop offset="1" stop-color="#23996a"/></radialGradient>
   </defs></svg>
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>Урок 2 · Дозор</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>Урок 2 · Дозор</span></div></div>
   <ol id="steps"><li><i>1</i>Сказали</li><li><i>2</i>Присматриваю</li><li><i>3</i>Готово</li></ol>
 
-  <div class="layer" id="L-title"><div class="eye" id="e-title" data-eye></div><div id="t-title"><h1>Дозор</h1><p>Лира присмотрит и скажет, когда готово</p></div></div>
+  <div class="layer" id="L-title"><div class="eye" id="e-title" data-eye></div><div id="t-title"><h1>Дозор</h1><p>Катя присмотрит и скажет, когда готово</p></div></div>
 
   <div class="layer" id="L-wait">
     <div class="dl" id="dl"><header><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><div><b>Фильм.mp4</b><small id="dl-st">скачивается…</small></div></header>
@@ -133,7 +133,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   </div>
 
   <div class="layer" id="L-ask">
-    <div id="voice"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Лира, скажи, когда скачается фильм»</span></div>
+    <div id="voice"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Катя, скажи, когда скачается фильм»</span></div>
     <div id="badge"><div class="eye" data-eye id="e-badge"></div><div><b>В дозоре</b><small>Фильм.mp4 · смотрю раз в 5 минут</small></div></div>
   </div>
 
@@ -148,7 +148,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
       <div class="bar" id="dl2-bar"><i></i></div></div>
     <div id="cup"><svg viewBox="0 0 64 64"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 30h4a6 6 0 0 1 0 12h-5"/><path id="st1" d="M22 18c-2-3 2-5 0-9"/><path id="st2" d="M32 18c-2-3 2-5 0-9"/></svg></div>
     <div id="phone"><div class="scr"><div class="time">19:42</div><div class="date">пятница, 30 октября</div>
-      <div class="note" id="note"><div class="eye ok" data-eye id="e-note"></div><div><b>Дозор · Лира</b><span>Готово: фильм скачался</span><small>только что</small></div></div></div></div>
+      <div class="note" id="note"><div class="eye ok" data-eye id="e-note"></div><div><b>Дозор · Катя</b><span>Готово: фильм скачался</span><small>только что</small></div></div></div></div>
   </div>
 
   <div class="layer" id="L-how">
@@ -158,12 +158,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
         <div class="wrow"><div class="eye" data-eye id="e-r2"></div><div><b>Страница · «Одобрено»</b><small>смотрю раз в 15 мин · ещё 2 ч</small></div><em>Снять</em></div>
         <h4>Недавно</h4>
         <div class="wrow"><div class="eye ok" data-eye id="e-r3"></div><div><b>Папка · Загрузки · Фильм.mp4</b><small>дождалась в 19:42</small></div><em class="ok">Готово</em></div></main></div>
-    <div id="voice2"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Лира, сними дозор»</span></div>
+    <div id="voice2"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>«Катя, сними дозор»</span></div>
   </div>
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Заявки с сайта»</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">Следующий урок — «Заявки с сайта»</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\/script>');</script>
@@ -179,27 +179,27 @@ const SC = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const at = (id) => LN[id].start, end = (id) => LN[id].start + LN[id].dur;
 // где облики: [x центра, y центра, размер, видимость]
 const POS = {
-  title: { lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] },
-  wait:  { lira: [380, 470, 320, 1], patrik: [1660, 760, 200, 0] },
-  ask:   { lira: [380, 470, 340, 1], patrik: [1700, 800, 200, 0] },
-  kinds: { lira: [960, 210, 190, 1], patrik: [1700, 800, 200, 0] },
-  done:  { lira: [380, 300, 230, 1], patrik: [800, 300, 210, 0] },
-  how:   { lira: [380, 470, 330, 1], patrik: [1700, 800, 200, 0] },
-  end:   { lira: [960, 330, 300, 1], patrik: [1700, 800, 200, 0] },
+  title: { katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] },
+  wait:  { katya: [380, 470, 320, 1], katerina: [1660, 760, 200, 0] },
+  ask:   { katya: [380, 470, 340, 1], katerina: [1700, 800, 200, 0] },
+  kinds: { katya: [960, 210, 190, 1], katerina: [1700, 800, 200, 0] },
+  done:  { katya: [380, 300, 230, 1], katerina: [800, 300, 210, 0] },
+  how:   { katya: [380, 470, 330, 1], katerina: [1700, 800, 200, 0] },
+  end:   { katya: [960, 330, 300, 1], katerina: [1700, 800, 200, 0] },
 };
 const ORDER = TL.scenes.map(s => s.id);
 function sceneAt(T) { let i = 0; ORDER.forEach((id, k) => { if (T >= SC[id].start) i = k; }); return i; }
 function seatPos(who, T) {
   const i = sceneAt(T), cur = POS[ORDER[i]][who], prev = i ? POS[ORDER[i - 1]][who] : cur;
   const p = cur.map((v, j) => lerp(prev[j], v, ease((T - SC[ORDER[i]].start) / 1.1)));
-  // Патрик заглядывает на свою реплику: в «ожидании» — снизу справа, в «готово» — с чашкой
-  if (ORDER[i] === "wait" && who === "patrik") p[3] = out((T - at("s2b") + 0.6) / 0.6) * (1 - out((T - SC.ask.start + 0.2) / 0.5));
-  if (ORDER[i] === "done" && who === "patrik") { const k = out((T - at("s5a") + 0.6) / 0.6) * (1 - out((T - at("s5b") + 0.2) / 0.5)); p[3] = k; }
+  // Катерина заглядывает на свою реплику: в «ожидании» — снизу справа, в «готово» — с чашкой
+  if (ORDER[i] === "wait" && who === "katerina") p[3] = out((T - at("s2b") + 0.6) / 0.6) * (1 - out((T - SC.ask.start + 0.2) / 0.5));
+  if (ORDER[i] === "done" && who === "katerina") { const k = out((T - at("s5a") + 0.6) / 0.6) * (1 - out((T - at("s5b") + 0.2) / 0.5)); p[3] = k; }
   return p;
 }
 const ENT = {};
-for (const [who, color] of [["lira", "#9BD4FF"], ["patrik", "#FFB547"]]) {
-  ENT[who] = new DewiarEntity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
+for (const [who, color] of [["katya", "#9BD4FF"], ["katerina", "#FFB547"]]) {
+  ENT[who] = new Katya3Entity($("#e-" + who), { style: "photo", color, image: `../../../../data/avatars/${who}.webp`, live: who, ring: false, plate: false, tone: "neu", voiceLevels: true, fx: "wave" });
   ENT[who].set({ state: "idle" });
 }
 // глаза: веко открывается (open 0..1), зрачок смотрит (look -1..1)
@@ -264,7 +264,7 @@ window.render = function (T, f) {
   const ph = T < s("kinds").start ? 0 : T < fin ? 1 : 2, done = T > end("s5b");
   [...$("#steps").children].forEach((li, i) => { li.className = done || i < ph ? "past" : i === ph ? "on" : ""; li.querySelector("i").textContent = done || i < ph ? "✓" : i + 1; });
   // облики
-  for (const who of ["lira", "patrik"]) {
+  for (const who of ["katya", "katerina"]) {
     const [x, y, size, o] = seatPos(who, T), el = $("#s-" + who);
     el.style.opacity = o; el.style.visibility = o > 0.01 ? "visible" : "hidden";
     const orb = el.querySelector(".orb"); orb.style.width = orb.style.height = size + "px";
@@ -276,7 +276,7 @@ window.render = function (T, f) {
   }
   const cur = TL.lines.find(l => T >= l.start - 0.12 && T <= l.start + l.dur + 0.35);
   const sub = $("#sub");
-  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "patrik" ? "<b>Патрик:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
+  if (cur) { sub.style.opacity = 1; sub.innerHTML = (cur.who === "katerina" ? "<b>Катерина:</b> " : "") + cur.sub; } else sub.style.opacity = 0;
 };
 window.__ready = true;
 </script>

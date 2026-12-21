@@ -1,26 +1,26 @@
 """Подключение одним адресом, импорт и экспорт настроек.
 
-Файл-описание (манифест) Dewiar — JSON:
+Файл-описание (манифест) YaPro Katya_3 Осмысление — JSON:
 {
-  "dewiar": 1,
-  "name": "Dewiar Cloud",                          # как показать пользователю
-  "url": "https://dewiar.ru/.well-known/dewiar.json",  # откуда обновлять (подставляется сам)
+  "katya3": 1,
+  "name": "YaPro Katya_3 Осмысление Cloud",                          # как показать пользователю
+  "url": "https://katya3.ru/.well-known/katya3.json",  # откуда обновлять (подставляется сам)
   "key": {"required": true, "hint": "Код из личного кабинета"},   # необязательно
-  "llm": {"active": "dewiar", "profiles": {"dewiar": {"name": "...", "kind": "openai",
-          "base_url": "https://dewiar.ru/v1", "api_key": "${KEY}", "model": ""}}},
+  "llm": {"active": "katya3", "profiles": {"katya3": {"name": "...", "kind": "openai",
+          "base_url": "https://katya3.ru/v1", "api_key": "${KEY}", "model": ""}}},
   "stt": {"engine": "remote", "remote": {"base_url": "...", "api_key": "${KEY}"}},
   "tts": {"engine": "remote", "remote": {"base_url": "...", "model": "...", "sample_rate": 24000}},
-  "skills": [{"name": "morning", "url": "https://dewiar.ru/skills/morning.zip"}],
+  "skills": [{"name": "morning", "url": "https://katya3.ru/skills/morning.zip"}],
   "mcp": {"servers": {"files": {"type": "http", "url": "https://..."}}},
-  "persona": "lira", "audio": {...}, "tools": {...}
+  "persona": "katya", "audio": {...}, "tools": {...}
 }
 ${KEY} заменяется кодом доступа пользователя.
 
 Откуда берётся:
-  • адрес сервера → https://<адрес>/.well-known/dewiar.json (или /dewiar.json);
-  • файл .dewiar (экспорт/импорт, двойной клик);
-  • ссылка dewiar://connect?server=<адрес>;
-  • /opt/dewiar/data/provision.json в пакете — применяется сам при первом запуске (is_fresh).
+  • адрес сервера → https://<адрес>/.well-known/katya3.json (или /katya3.json);
+  • файл .katya3 (экспорт/импорт, двойной клик);
+  • ссылка katya3://connect?server=<адрес>;
+  • /opt/katya3/data/provision.json в пакете — применяется сам при первом запуске (is_fresh).
 
 Порядок: fetch_manifest → preview (показать человеку, с предупреждениями) → to_patch → apply_patch.
 Безопасность: экспорт по умолчанию стирает ключи и пароли; MCP-серверы stdio и run_command из чужого манифеста
@@ -38,7 +38,7 @@ import httpx
 
 from settings import DATA_DIR, DEFAULTS
 
-log = logging.getLogger("dewiar.provision")
+log = logging.getLogger("katya3.localvision")
 
 SECTIONS = ("persona", "all_names", "user_name", "llm", "stt", "tts", "audio", "tools", "mcp")   # что переносят манифест и экспорт
 SECRET_KEYS = {"api_key", "token", "authorization", "password", "secret"}   # поля с такими именами на любой глубине — секреты
@@ -68,9 +68,9 @@ def fill_key(obj, key):
 
 
 def export_settings(snapshot, include_secrets=False, extra=None):
-    """Снимок настроек -> содержимое файла .dewiar (разделы SECTIONS + extra). Ключи и пароли — только по явной
+    """Снимок настроек -> содержимое файла .katya3 (разделы SECTIONS + extra). Ключи и пароли — только по явной
     просьбе (include_secrets): такой файл легко переслать."""
-    data ={"dewiar": 1, "name": "Мои настройки Dewiar", "exported": time.strftime("%Y-%m-%d %H:%M")}
+    data ={"katya3": 1, "name": "Мои настройки YaPro Katya_3 Осмысление", "exported": time.strftime("%Y-%m-%d %H:%M")}
     for k in SECTIONS:
         if k in snapshot:
             data[k] = copy.deepcopy(snapshot[k])
@@ -81,12 +81,12 @@ def export_settings(snapshot, include_secrets=False, extra=None):
 
 
 def normalize_address(addr):
-    """Адрес или ссылка dewiar://connect?server=… -> адрес со схемой, без «/» в конце. Без схемы: IP или localhost —
+    """Адрес или ссылка katya3://connect?server=… -> адрес со схемой, без «/» в конце. Без схемы: IP или localhost —
     http:// (свой сервер в локальной сети), доменное имя — https://."""
     addr = addr.strip()
     if not addr:
         raise ProvisionError("укажите адрес сервера")
-    if addr.startswith("dewiar://"):
+    if addr.startswith("katya3://"):
         m = re.search(r"[?&]server=([^&]+)", addr)
         if not m:
             raise ProvisionError("в ссылке нет адреса сервера")
@@ -100,10 +100,10 @@ def normalize_address(addr):
 
 
 def fetch_manifest(addr, timeout=8):
-    """Адрес сервера → манифест. Адрес на .json — берётся как есть, иначе пробуем /.well-known/dewiar.json
-    и /dewiar.json. В манифест записывается url, откуда он взят, — по нему потом обновляться."""
+    """Адрес сервера → манифест. Адрес на .json — берётся как есть, иначе пробуем /.well-known/katya3.json
+    и /katya3.json. В манифест записывается url, откуда он взят, — по нему потом обновляться."""
     base = normalize_address(addr)
-    cands = [base] if base.endswith(".json") else [base + "/.well-known/dewiar.json", base + "/dewiar.json"]
+    cands = [base] if base.endswith(".json") else [base + "/.well-known/katya3.json", base + "/katya3.json"]
     last = None
     for url in cands:
         try:
@@ -116,13 +116,13 @@ def fetch_manifest(addr, timeout=8):
             last = f"{url}: HTTP {r.status_code}"
         except (httpx.HTTPError, ValueError) as e:
             last = f"{url}: {e}"
-    raise ProvisionError(f"не нашёл настройки Dewiar на {base} ({last})")
+    raise ProvisionError(f"не нашёл настройки YaPro Katya_3 Осмысление на {base} ({last})")
 
 
 def validate(data):
-    """Проверить, что это манифест Dewiar ("dewiar": 1) и разделы-словари не испорчены -> data."""
-    if not isinstance(data, dict) or data.get("dewiar") != 1:
-        raise ProvisionError("это не файл настроек Dewiar")
+    """Проверить, что это манифест YaPro Katya_3 Осмысление ("katya3": 1) и разделы-словари не испорчены -> data."""
+    if not isinstance(data, dict) or data.get("katya3") != 1:
+        raise ProvisionError("это не файл настроек YaPro Katya_3 Осмысление")
     for k in ("llm", "stt", "tts", "audio", "tools", "mcp"):
         if k in data and not isinstance(data[k], dict):
             raise ProvisionError(f"раздел «{k}» повреждён")
@@ -162,7 +162,7 @@ def preview(data, current):
     if data.get("persona"):
         lines.append(f"Персонаж по умолчанию: {data['persona']}")
     need_key = bool((data.get("key") or {}).get("required")) and "${KEY}" in json.dumps(data)
-    return {"name": data.get("name") or "Настройки Dewiar", "lines": lines, "warnings": warnings,
+    return {"name": data.get("name") or "Настройки YaPro Katya_3 Осмысление", "lines": lines, "warnings": warnings,
             "need_key": need_key, "key_hint": (data.get("key") or {}).get("hint", ""), "source": data.get("url", "")}
 
 
@@ -201,10 +201,10 @@ def apply_patch(settings, patch):
 
 
 def packaged_manifest():
-    """provision.json, вложенный в пакет, — для преднастроенных сборок (путь можно задать в DEWIAR_PROVISION)
+    """provision.json, вложенный в пакет, — для преднастроенных сборок (путь можно задать в KATYA3_PROVISION)
     -> манифест или None. Испорченный файл не мешает запуску — только запись в журнал."""
     import os
-    p = Path(os.environ["DEWIAR_PROVISION"]) if os.environ.get("DEWIAR_PROVISION") else DATA_DIR / "provision.json"
+    p = Path(os.environ["KATYA3_PROVISION"]) if os.environ.get("KATYA3_PROVISION") else DATA_DIR / "provision.json"
     if not p.exists():
         return None
     try:

@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ def ok(c, m):
 
 CORE = """(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
-  core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neusky" }, llm: { active: "m" }, features: {} }, status: {}, persona: "lira", personas: [{ id: "lira", name: "Лира" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
+  core.call = async () => ({}); setTimeout(() => { core.emit("hello", { settings: { ui: { skin: "neusky" }, llm: { active: "m" }, features: {} }, status: {}, persona: "katya", personas: [{ id: "katya", name: "Катя" }], reminders: [], state: "idle" }); }, 150); }; ready(); })();"""
 au = srctext.text(ROOT, "core/engine_audio.py")
 ok('self.emit("listen_none", sound=bool(sound)' in au, "ядро: ждало вопрос, а речи не было — событие listen_none (звук был или нет)")
 errs = []
@@ -37,7 +37,7 @@ with sync_playwright() as p:
         ok(max(h) > 6 and pg.evaluate("document.querySelector('#bubble').classList.contains('hear')"), f"[{lang}] голос — полоски поднялись и ярче: {h}")
         pg.evaluate("() => core.emit('level', { v: 0.9, src: 'voice' })"); pg.wait_for_timeout(100)
         h2 = pg.evaluate("[...document.querySelectorAll('#lvl i')].map(i => +getComputedStyle(i).height.replace('px', ''))")
-        ok(h2 == h, f"[{lang}] голос самой Лиры полоски не двигает")
+        ok(h2 == h, f"[{lang}] голос самой Кати полоски не двигает")
         pg.evaluate("() => { core.emit('state', { state: 'idle' }); core.emit('listen_none', { sound: false, peak: 120, speech: 0.2 }); }"); pg.wait_for_timeout(150)
         ok(none_txt in pg.inner_text("#say") and not pg.is_visible("#lvl"), f"[{lang}] речи не было — сказано почему: {pg.inner_text('#say')}")
         pg.evaluate("() => core.emit('listen_none', { sound: true, peak: 900, speech: 0.7 })"); pg.wait_for_timeout(100)

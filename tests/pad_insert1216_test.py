@@ -1,11 +1,11 @@
 """1.1.93, владелец (16.12, Пульт): «вставка файлов в редактор — не хватает, чтобы в меню был элемент или правой клавишей
 „вставить файл“… не понятно, куда вставляется, — должно туда, где стоит курсор»; «и вставить не только с компьютера, но и из
-уже загруженного в „Облако Лиры“». Теперь: правая кнопка и кнопка на панели — «Файл с компьютера…» и «Из «Облака Лиры»…»;
+уже загруженного в „Облако Кати“». Теперь: правая кнопка и кнопка на панели — «Файл с компьютера…» и «Из «Облака Кати»…»;
 файл встаёт туда, где был курсор (окно выбора и загрузка фокус уводят — курсор запоминаем); бросили — в точку броска.
 Из облака — копией во «Вложения» вкладки (едет с заметкой на телефон); чужие пути и слишком большие — понятный отказ."""
 import base64, json, os, re, sys, tempfile, types, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -17,9 +17,9 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
 import settings as ST  # noqa: E402
 import workspace as W  # noqa: E402
 import pad as PD  # noqa: E402
@@ -37,7 +37,7 @@ P.knowledge = types.SimpleNamespace(root=kn)                 # как knowledge.
 lst = P.cloud_list()
 names = [f["name"] for f in lst]
 ok(set(names) == {"Договор.pdf", "Схема.png", "Запись 16.12.ogg"} and {f["kind"] for f in lst} >= {"pdf", "image", "audio"},
-   f"список «Облака Лиры» — файлы, что облако берёт (без .sh): {names}")
+   f"список «Облака Кати» — файлы, что облако берёт (без .sh): {names}")
 r = P.attach_cloud("Главное", "Договор.pdf")
 ok(r["line"].startswith("📎 [Договор.pdf](Вложения/") and not r["image"] and (P.root() / "Вложения" / "Договор.pdf").read_bytes().startswith(b"%PDF"),
    f"из облака — копией во «Вложения» вкладки, плашкой: {r['line']}")
@@ -52,7 +52,7 @@ big = kn / "Большой.pdf"; big.write_bytes(b"0" * (21 * 1048576))
 try:
     P.attach_cloud("Главное", "Большой.pdf"); ok(False, "больше 20 МБ — принят")
 except PD.PadError as e:
-    ok("он и так в «Облаке Лиры»" in str(e), f"больше 20 МБ — понятно: {e}")
+    ok("он и так в «Облаке Кати»" in str(e), f"больше 20 МБ — понятно: {e}")
 # Ubuntu: брошено из файлового менеджера — только адрес; ядро берёт файл с диска
 d = tmp / "Изображения"; d.mkdir()
 (d / "1.png").write_bytes(b"\x89PNG" + b"1" * 300); (d / "classificatory.zip").write_bytes(b"PK" + b"z" * 900)
@@ -96,10 +96,10 @@ with sync_playwright() as p:
     box = pg.evaluate("(() => { const r = P2.getBoundingClientRect(); return [r.right - 5, r.top + r.height / 2]; })()")
     pg.mouse.click(box[0], box[1], button="right"); pg.wait_for_timeout(200)
     labels = pg.evaluate("[...document.querySelectorAll('#aim button span')].map(x => x.textContent)")
-    ok("Файл с компьютера…" in labels and "Из «Облака Лиры»…" in labels, f"правая кнопка: «Файл с компьютера…» и «Из «Облака Лиры»…»: {labels[:6]}")
+    ok("Файл с компьютера…" in labels and "Из «Облака Кати»…" in labels, f"правая кнопка: «Файл с компьютера…» и «Из «Облака Кати»…»: {labels[:6]}")
     pg.evaluate("() => [...document.querySelectorAll('#aim button')].find(b => b.textContent.includes('Облака')).click()"); pg.wait_for_timeout(400)
     items = pg.evaluate("[...document.querySelectorAll('#cldp .cpl button span')].map(x => x.textContent)")
-    ok(items == ["Договор.pdf", "Запись 16.12.ogg"], f"окно «Из «Облака Лиры»»: {items}")
+    ok(items == ["Договор.pdf", "Запись 16.12.ogg"], f"окно «Из «Облака Кати»»: {items}")
     pg.fill("#cldp .cpq", "запись"); pg.wait_for_timeout(100)
     ok(pg.evaluate("document.querySelectorAll('#cldp .cpl button').length") == 1, "поиск по имени")
     pg.fill("#cldp .cpq", "")
@@ -111,7 +111,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("calls.some(c => c[0] === 'pad_attach_cloud' && c[1].file === 'Договор.pdf' && c[1].name === 'Главное')"), "из облака — pad_attach_cloud во вкладку")
     # кнопка панели — то же меню
     pg.evaluate("() => document.querySelector('.tool[data-c=\"image\"]').click()"); pg.wait_for_timeout(200)
-    ok(not pg.evaluate("document.querySelector('#aim').hidden") and "Из «Облака Лиры»…" in pg.evaluate("document.querySelector('#aim').textContent"),
+    ok(not pg.evaluate("document.querySelector('#aim').hidden") and "Из «Облака Кати»…" in pg.evaluate("document.querySelector('#aim').textContent"),
        "кнопка «Картинка или файл» на панели — меню: с компьютера или из облака")
     pg.keyboard.press("Escape")
     # бросили файл в первый абзац — встал там
@@ -126,18 +126,18 @@ with sync_playwright() as p:
     pg.evaluate("""async () => { core.call = ((c0) => async (c, a) => { if (c !== 'pad_attach_path') return c0(c, a); calls.push([c, a]);
         const n = a.path.split('/').pop(); return /\\.png$/.test(n) ? { line: '![' + n + '](Вложения/' + encodeURIComponent(n) + ')', image: true } : { line: '📎 [' + n + '](Вложения/' + encodeURIComponent(n) + ')', image: false }; })(core.call);
       const p = [...document.querySelectorAll('#ed p')].find(x => x.textContent.includes('Третий')); const r = p.getBoundingClientRect();
-      const dt = new DataTransfer(); dt.setData('text/uri-list', 'file:///home/dewiar/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9/1.png\\r\\nfile:///home/dewiar/2.png\\r\\nfile:///home/dewiar/classificatory.zip\\r\\nfile:///home/dewiar/.bashrc');
+      const dt = new DataTransfer(); dt.setData('text/uri-list', 'file:///home/katya3/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9/1.png\\r\\nfile:///home/katya3/2.png\\r\\nfile:///home/katya3/classificatory.zip\\r\\nfile:///home/katya3/.bashrc');
       document.querySelector('#ed').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, clientX: r.right - 3, clientY: r.top + r.height / 2, bubbles: true, cancelable: true })); }""")
     pg.wait_for_timeout(700)
     st = pg.evaluate("""() => ({ paths: calls.filter(c => c[0] === 'pad_attach_path').map(c => c[1].path), gal: [...document.querySelectorAll('#ed p.pgal img')].length,
       chip: [...document.querySelectorAll('#ed .pfile .pf-n')].map(x => x.textContent), link: document.querySelector('#ed').innerHTML.includes('file://') })""")
-    ok(st["paths"] == ["/home/dewiar/Рабочий/1.png", "/home/dewiar/2.png", "/home/dewiar/classificatory.zip"], f"адреса file:// — путями ядру, все три (скрытый .bashrc — мимо): {st['paths']}")
+    ok(st["paths"] == ["/home/katya3/Рабочий/1.png", "/home/katya3/2.png", "/home/katya3/classificatory.zip"], f"адреса file:// — путями ядру, все три (скрытый .bashrc — мимо): {st['paths']}")
     ok(st["gal"] == 2 and "classificatory.zip" in st["chip"] and not st["link"], f"две картинки — рядом миниатюр, архив — плашкой, ссылки file:// в тексте нет: {st}")
     # страница не получила ничего — пути отдаёт окно (dwNativeDrop)
     pg.evaluate("""() => { const dt = new DataTransfer(); dt.setData('text/uri-list', 'https://example.org/x');   // WebKitGTK: адресов страница не видит
       document.querySelector('#ed').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true })); }""")
-    pg.evaluate("() => window.dwNativeDrop(['/home/dewiar/отчёт.pdf'])"); pg.wait_for_timeout(500)
-    ok(pg.evaluate("calls.some(c => c[0] === 'pad_attach_path' && c[1].path === '/home/dewiar/отчёт.pdf')"), "пути от окна (Linux) — во вкладку")
+    pg.evaluate("() => window.dwNativeDrop(['/home/katya3/отчёт.pdf'])"); pg.wait_for_timeout(500)
+    ok(pg.evaluate("calls.some(c => c[0] === 'pad_attach_path' && c[1].path === '/home/katya3/отчёт.pdf')"), "пути от окна (Linux) — во вкладку")
     ok(not errs, f"без ошибок на странице: {errs}")
     b.close()
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

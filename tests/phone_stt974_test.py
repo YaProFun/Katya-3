@@ -5,7 +5,7 @@
 браузере» — только в веб-версии (D.web)."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -14,7 +14,7 @@ def ok(c, m):
     c or fails.append(m)
 
 
-j = (ROOT / "android/src/pro/dewiar/app/Speech.java").read_text(encoding="utf-8")
+j = (ROOT / "android/src/pro/katya3/app/Speech.java").read_text(encoding="utf-8")
 ok("(code == 12 || code == 13) && !ready[0] && sw" in j and "noLangSwitch = true" in j and "if (sw) {" in j,
    "телефон: 12/13 — сразу ещё раз без выбора языка, и дальше только основной язык")
 ok("case 12: case 13:" in j, "у ошибки 12/13 — понятная причина, а не «ошибка распознавания 13»")

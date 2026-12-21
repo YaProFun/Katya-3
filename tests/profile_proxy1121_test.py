@@ -1,11 +1,11 @@
 """Владелец 21.11: «сервер стоит в стране, где запросы к модели заблокированы… если бы там же, где ставим модели, можно было
 добавить свой прокси (адрес, порт, логин, пароль)». У профиля модели — поле «Прокси»: запросы к серверу этой модели идут через
-него, всё остальное — как было (напрямую или прокси Dewiar к серверам Dewiar). Облако Dewiar и свой компьютер — мимо."""
+него, всё остальное — как было (напрямую или прокси YaPro Katya_3 Осмысление к серверам YaPro Katya_3 Осмысление). Облако YaPro Katya_3 Осмысление и свой компьютер — мимо."""
 import os, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -43,13 +43,13 @@ import engine_brain  # noqa: E402
 net.install()
 settings = {"llm": {"profiles": {
     "a": {"name": "Fable", "kind": "openai", "base_url": "http://brain.example.invalid/v1", "proxy": f"127.0.0.1:{PORT}:user:pa:ss"},
-    "b": {"name": "Dewiar", "cloud": True, "base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "proxy": "127.0.0.1:1"},
+    "b": {"name": "YaPro Katya_3 Осмысление", "cloud": True, "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "proxy": "127.0.0.1:1"},
     "c": {"name": "Дома", "base_url": "http://192.168.1.10:8000/v1", "proxy": "127.0.0.1:1"},
     "d": {"name": "Без прокси", "base_url": "https://api.other.invalid/v1"}}}}
 eng = SimpleNamespace(s=SimpleNamespace(get=lambda *k: settings.get(k[0], {}).get(k[1]) if len(k) > 1 else settings.get(k[0])))
 conf = engine_brain.BrainMixin._host_px_conf(eng)
 ok(conf == {"brain.example.invalid": f"http://user:pa%3Ass@127.0.0.1:{PORT}"},
-   f"прокси — только у своего сервиса модели (облако Dewiar и домашняя сеть — мимо), «адрес:порт:логин:пароль» понят: {conf}")
+   f"прокси — только у своего сервиса модели (облако YaPro Katya_3 Осмысление и домашняя сеть — мимо), «адрес:порт:логин:пароль» понят: {conf}")
 net.bind_hosts(lambda: conf)
 r = httpx.post("http://brain.example.invalid/v1/chat/completions", json={"x": 1}, timeout=10)
 ok(r.status_code == 200 and seen and seen[-1][0] == "http://brain.example.invalid/v1/chat/completions" and seen[-1][1].startswith("Basic "),
@@ -76,7 +76,7 @@ ok(cmd.count("net.profile_proxy(") >= 3, "проверка, список мод�
 html = (ROOT / "ui/settings.html").read_text(encoding="utf-8"); cj = (ROOT / "ui/studio/connect.js").read_text(encoding="utf-8")
 ok('id="ck-pxbox"' in html and "prof.proxy = px" in cj and 'pxFields("ck", "")' in cj, "«Облачная модель по ключу» → «Через прокси» — поля прокси сразу при подключении")
 ui = (ROOT / "ui/studio/brain.js").read_text(encoding="utf-8")
-ok("pxFields(id, p.proxy)" in ui and "p.cloud ? \"\" : `<div class=\"f px-f\">" in ui, "студия → «Мозг» → профиль: прокси — у облака Dewiar его нет")
+ok("pxFields(id, p.proxy)" in ui and "p.cloud ? \"\" : `<div class=\"f px-f\">" in ui, "студия → «Мозг» → профиль: прокси — у облака YaPro Katya_3 Осмысление его нет")
 import shutil as _sh, subprocess as _sp  # noqa: E402
 if _sh.which("node"):
     o = _sp.run(["node", str(ROOT / "tests/proxy_fields1121.js"), str(ROOT / "ui/studio/brain.js")], capture_output=True, text=True, timeout=30).stdout

@@ -1,6 +1,6 @@
-"""«Канал Лиры» (1.1.26; владелец 02.12: «нам ничто не мешает перейти на сокеты… должно быть всё эффективно»).
+"""«Канал Кати» (1.1.26; владелец 02.12: «нам ничто не мешает перейти на сокеты… должно быть всё эффективно»).
 
-Одно лёгкое соединение WebSocket компьютера со службой dewiar-relay сайта (wss://<сайт>/dwrapp/relay/chan). Сайт будит
+Одно лёгкое соединение WebSocket компьютера со службой katya3-relay сайта (wss://<сайт>/dwrapp/relay/chan). Сайт будит
 по нему, когда для компьютера что-то появилось: сообщение общему боту Telegram (тема 'tg'), задача или дело с телефона
 (тема 'sync'). Будильник без данных — «загляни»; забираем своё обычным запросом, как раньше, только сразу. Пока канал на
 связи, частые опросы не нужны: бот спрашивает сайт раз в минуту (на всякий случай), а не раз в 2–10 с.
@@ -8,7 +8,7 @@
 Темы выдаёт сайт (tg.php в ответе getUpdates, cloud.php в ответе /sync) — HMAC на его секрете; кто тему не получил, тот её
 не знает. Нет службы (свой сайт без неё, старый сервер) или соединение рвётся — опросы как раньше, повтор через 30 с … 10 мин.
 
-    ch = chan.get("https://dewiar.pro/dwrapp/cloud.php?p=")    # один канал на сайт
+    ch = chan.get("https://katya3.local/dwrapp/cloud.php?p=")    # один канал на сайт
     ch.want("tg", topic, on_wake)                               # on_wake(from) — в потоке канала, быстро
     ch.live()                                                   # на связи — можно спрашивать реже
 """
@@ -18,7 +18,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-log = logging.getLogger("dewiar.chan")
+log = logging.getLogger("katya3.chan")
 
 _CH = {}
 _LOCK = threading.Lock()
@@ -27,9 +27,9 @@ BACKOFF = (30, 60, 120, 300, 600)
 
 def relay_url(site_url):
     """Адрес канала на том же сайте: https://host/dwrapp/… -> wss://host/dwrapp/relay/chan ("" — не http(s)).
-    DEWIAR_CHAN_URL — другой адрес (проверки: ретранслятор на своём порту)."""
-    if os.environ.get("DEWIAR_CHAN_URL"):
-        return os.environ["DEWIAR_CHAN_URL"]
+    KATYA3_CHAN_URL — другой адрес (проверки: ретранслятор на своём порту)."""
+    if os.environ.get("KATYA3_CHAN_URL"):
+        return os.environ["KATYA3_CHAN_URL"]
     try:
         import net                                    # сайт переехал (where.txt) — канал на новом адресе
         u = urlsplit(net.moved_url(site_url or ""))
@@ -44,9 +44,9 @@ def relay_url(site_url):
 
 
 def get(site_url):
-    """Канал сайта (один на адрес). None — адрес не годится или канал выключен (DEWIAR_NO_CHAN — проверки)."""
+    """Канал сайта (один на адрес). None — адрес не годится или канал выключен (KATYA3_NO_CHAN — проверки)."""
     url = relay_url(site_url)
-    if not url or os.environ.get("DEWIAR_NO_CHAN"):
+    if not url or os.environ.get("KATYA3_NO_CHAN"):
         return None
     with _LOCK:
         ch = _CH.get(url)
@@ -142,7 +142,7 @@ class Channel:
             except Exception:  # noqa: BLE001
                 VERSION = "?"
             try:
-                ws = wsmini.Client(self.url, {"X-Chan": ",".join(topics), "User-Agent": "Dewiar-PC/" + VERSION + " chan"},
+                ws = wsmini.Client(self.url, {"X-Chan": ",".join(topics), "User-Agent": "YaPro Katya_3 Осмысление-PC/" + VERSION + " chan"},
                                    timeout=10, ctx=self._ctx())
                 hello = (ws.recv(15) or {}).get("hello") or {}
                 if not hello.get("ok"):
@@ -152,7 +152,7 @@ class Channel:
                 self._fail(str(e))
                 continue
             self.ws, self.ok_at, self.fails, self.why = ws, time.monotonic(), 0, ""
-            log.info("📡 Канал Лиры на связи (%s, тем: %d) — сайт будит сам, частые опросы не нужны", urlsplit(self.url).hostname, len(topics))
+            log.info("📡 Канал Кати на связи (%s, тем: %d) — сайт будит сам, частые опросы не нужны", urlsplit(self.url).hostname, len(topics))
             try:
                 while not self.stop_ev.is_set() and not self.changed.is_set():
                     m = ws.recv(30)
@@ -164,7 +164,7 @@ class Channel:
                         self._wake(str(m.get("wake") or ""), str(m.get("from") or ""))
             except wsmini.WSError as e:
                 if not self.changed.is_set() and not self.stop_ev.is_set():
-                    log.info("📡 Канал Лиры: связь прервалась (%s) — пока опросами", e)
+                    log.info("📡 Канал Кати: связь прервалась (%s) — пока опросами", e)
                     self.why = str(e)[:100]
             finally:
                 self.ws, self.ok_at = None, 0.0
@@ -179,7 +179,7 @@ class Channel:
         self.why = str(why)[:100]
         wait = BACKOFF[min(self.fails, len(BACKOFF) - 1)]
         self.fails += 1
-        (log.info if self.fails <= 2 else log.debug)("📡 Канал Лиры недоступен (%s) — опросами, снова через %d с", why, wait)
+        (log.info if self.fails <= 2 else log.debug)("📡 Канал Кати недоступен (%s) — опросами, снова через %d с", why, wait)
         self.changed.wait(wait)                              # новая тема — пробуем сразу
 
     def _wake(self, topic, frm):

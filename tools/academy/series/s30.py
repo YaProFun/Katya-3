@@ -1,19 +1,19 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS, mess, MESS_JS
-TITLE = "Урок 30 · Лира для компании"
+TITLE = "Урок 30 · Катя для компании"
 IDEA = ("Главная вещь урока — полный цикл компании в одном месте (владелец 19.11: «руководитель, посмотрев одно видео, сразу "
         "понимал бы, зачем она ему»): компания и общий баланс, сотрудник по ссылке, поручение голосом → «Беру» → «Сделано» с "
         "фото, доска; сайт и консультант на сайте и в Telegram; заявка → карточка клиента и поручение; сделки и кто должен; "
         "итог недели; каждому — помощник на каждый день. 30.11 — переснят по экрану «Компания»: всё руководителю в одном "
         "месте, кольцо «Запуск компании» (пять шагов, каждый в один клик), плитки «Поручения», «Люди», «Клиенты пишут».")
-H1 = "Лира для компании"
+H1 = "Катя для компании"
 TAG = "Сотрудники, клиенты, сайт и деньги — в одном месте"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>'
         '<path d="M3 12.5h18M10.5 12.5v1.5h3v-1.5"/></svg>')
 SCENES = ["title", "problem", "company", "people", "tasks", "site", "lead", "clients", "week", "everyone", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "tasks": TWO, "week": TWO}
 
 CO = "Электро Плюс"
@@ -36,12 +36,12 @@ WEEK = ["Поручено 24, сделано 21.", "Кто сделал: Сер�
         "Просрочено 1: Олег — «Смета для школы»."]
 STEPS = ["Компания", "Люди", "Каналы", "Знания", "Заявки"]
 PRE = [("Пригласите сотрудников", "Имя и чем занят — получите ссылку. Сотрудник открывает её на телефоне, ставить ничего не нужно."),
-       ("Откуда придут клиенты", "Чат на ваш сайт и бот в Telegram: Лира отвечает клиентам, заявки сразу становятся поручениями."),
-       ("Расскажите Лире о компании", "Цены, услуги, адрес и часы работы — по ним она отвечает клиентам и сотрудникам.")]
+       ("Откуда придут клиенты", "Чат на ваш сайт и бот в Telegram: Катя отвечает клиентам, заявки сразу становятся поручениями."),
+       ("Расскажите Кате о компании", "Цены, услуги, адрес и часы работы — по ним она отвечает клиентам и сотрудникам.")]
 LAUNCH = [("Компания", "«" + CO + "» заведена, на балансе — 120 тал.", ""),
           ("Люди", "пригласите сотрудников — одна ссылка на каждого", "Пригласить"),
-          ("Каналы", "чат для сайта и свой бот в Telegram — клиенты пишут, Лира отвечает", "Открыть"),
-          ("Знания", "цены, услуги, адрес и часы работы — по ним Лира отвечает", "Открыть"),
+          ("Каналы", "чат для сайта и свой бот в Telegram — клиенты пишут, Катя отвечает", "Открыть"),
+          ("Знания", "цены, услуги, адрес и часы работы — по ним Катя отвечает", "Открыть"),
           ("Заявки", "кому поручать заявки клиентов", "Выбрать")]
 TILES = [("Поручения", "0", "поручите голосом: «поручи Сергею…»"), ("Люди", "1", "пригласите — одна ссылка на каждого"),
          ("Клиенты пишут", "0<span>из 2</span>", "чат на сайте · бот в Telegram")]
@@ -178,7 +178,7 @@ HTML = PROBLEM + """
     <div class="st" id="stu"><nav>""" + nav() + """</nav>
       <div class="pg">
         <div class="pane" id="pCo">
-          <div id="coNew"><div class="zh"><div><h3>Лира для компании</h3><p>Поручения, клиенты, сайт и заявки — в одном месте. Четыре шага, и компания работает.</p></div></div>
+          <div id="coNew"><div class="zh"><div><h3>Катя для компании</h3><p>Поручения, клиенты, сайт и заявки — в одном месте. Четыре шага, и компания работает.</p></div></div>
             <div class="cd" style="margin-top:16px">
               <div class="zst now"><i>1</i><div><b>Назовите компанию</b><small>Вы станете руководителем. Баланс — один на всех, вы видите расход каждого.</small>
                 <div class="row2"><div class="fld ph" id="coName"></div><span class="btn pri" id="coGo">Создать</span></div></div></div>""" + "".join(
@@ -196,7 +196,7 @@ HTML = PROBLEM + """
           <div class="cd" style="margin-top:18px;max-width:560px"><div class="lbl" style="margin-top:0">Имя</div><div class="fld" id="inName"></div>
             <div class="lbl">Чем занят</div><div class="fld" id="inRole"></div>
             <div style="margin-top:16px"><span class="btn pri" id="inGo">Получить ссылку</span></div>
-            <div class="fld" id="inLink" style="margin-top:14px;color:var(--accent)">dewiar.pro/j/Kx7m-Q2</div></div></div>
+            <div class="fld" id="inLink" style="margin-top:14px;color:var(--accent)">katya3.local/j/Kx7m-Q2</div></div></div>
         <div class="pane" id="pBo"><h3>Поручения</h3><small>Компания «""" + CO + """» · доска</small>
           <div class="board">""" + "".join(
               f'<div><h6>{h}</h6>' + "".join(f'<div class="tk {cl}" data-c="{ci}"><b>{t}</b><small><span>{w}</span><i>{d}</i></small></div>' for w, t, d, cl in items) + '</div>'
@@ -207,10 +207,10 @@ HTML = PROBLEM + """
               f'<div><h6>{h}<b>{s}</b></h6>' + "".join(f'<div class="tk {(x[2] if len(x) > 2 else "")}"><b>{x[0]}</b><small><span>{x[1]}</span></small></div>' for x in items) + '</div>'
               for h, s, items in DEALS) + """</div></div>
       </div></div>
-    <div class="win" id="w1"><div class="bar"><i></i><i></i><i></i><span><b>elektroplus.dewiar.pro</b></span></div>
+    <div class="win" id="w1"><div class="bar"><i></i><i></i><i></i><span><b>elektroplus.katya3.local</b></span></div>
       <div class="site"><div class="nv"><div class="lg"><i>⚡</i>""" + CO + """</div><span>Услуги</span><span>Цены</span><span>Контакты</span></div>
         <div class="hero"><h4>Электрик на дом за 2 часа</h4><p>Проводка, розетки, щиты и освещение. Гарантия на работы — 2 года.</p><span class="bt">Вызвать мастера</span></div>
-        <div class="chatw" id="chw"><small><img src="../../../../data/avatars/lira.webp" alt="">Консультант · онлайн</small>
+        <div class="chatw" id="chw"><small><img src="../../../../data/avatars/katya.webp" alt="">Консультант · онлайн</small>
           <div class="cb me" id="cq">Сколько стоит заменить розетку?</div>
           <div class="cb" id="ca">От 25 руб. за розетку, выезд сегодня с 14 до 18. Оставите телефон — мастер перезвонит.</div>
           <div class="cb me" id="cp">+375 29 •••-••-17, Анна</div></div></div></div>
@@ -227,7 +227,7 @@ HTML = PROBLEM + """
         f'<div class="ln{" late" if i == 3 else ""}"><i>{["📋", "👷", "📨", "⚠️"][i]}</i><span>{t}</span></div>' for i, t in enumerate(WEEK)) + """</div>
     <div class="dayg" id="dayg">""" + "".join(f'<div class="toast"><i>{i}</i><div><small>{s}</small><b>{t}</b></div></div>' for i, t, s in DAY) + """</div>
     <div class="who" id="whoR"><span><i>💻</i>Руководителю</span><span><i>📱</i>Каждому сотруднику</span><span><i>🎙</i>Голосом</span></div>
-    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Лира для компании</h3><small>Студия → «Компания» → назовите компанию</small>
+    <div class="card" id="how"><div class="zh" style="justify-content:space-between"><div><h3>Катя для компании</h3><small>Студия → «Компания» → назовите компанию</small>
       <div class="lbl" style="margin-top:18px">Запуск компании — пять шагов, каждый в один клик</div></div><div class="ring lg" id="hRing"><b id="hN">0<small>из 5</small></b></div></div>
       <div class="chk" id="chk">""" + "".join(f'<span><i>✓</i>{t}</span>' for t in STEPS) + """</div>
       <div class="row"><i>📋</i>Поручения: «Беру» → «Сделано» с фото<em>доска и календарь</em></div>
@@ -236,7 +236,7 @@ HTML = PROBLEM + """
   </div>
   <div class="layer" id="L-emp"><div class="phone ph2"><div class="scr" id="emp">
     <small>Работа · """ + CO + """</small>
-    <div class="msg" id="eInv">Вас пригласили в компанию «""" + CO + """»: <u>dewiar.pro/j/Kx7m-Q2</u></div>
+    <div class="msg" id="eInv">Вас пригласили в компанию «""" + CO + """»: <u>katya3.local/j/Kx7m-Q2</u></div>
     <div class="job" id="eJob"><b>Заменить проводку у Ивановых</b><small>до пятницы · от руководителя</small>
       <div class="acts" id="eActs"><span class="btn pri" id="eTake">Беру</span><span class="btn" id="eDone">Сделано</span><span class="btn">Перенести</span></div>
       <div class="photo" id="ePh"></div><span class="st3" id="eSt">Сделано · с фото</span></div>
@@ -293,7 +293,7 @@ JS = CURSOR_JS + MESS_JS + """
   tap($("#inGo"), tIn); vis($("#inLink"), out((T - tIn - 0.4) / 0.4), 8);
   layer("L-emp", T, i0 + id_ * 0.55, E("tasks"));
   vis($("#eInv"), out((T - i0 - id_ * 0.6) / 0.4), 10);
-  // поручение: Патрик голосом → у Сергея «Беру» → «Сделано» с фото → напоминание; доска
+  // поручение: Катерина голосом → у Сергея «Беру» → «Сделано» с фото → напоминание; доска
   const t0 = S("tasks"), tTake = at("s5b") + LN.s5b.dur * 0.15, tDone = at("s5b") + LN.s5b.dur * 0.35;
   vis($("#eJob"), out((T - at("s5a") - LN.s5a.dur * 0.6) / 0.4), 14);
   tap($("#eTake"), tTake); tap($("#eDone"), tDone);

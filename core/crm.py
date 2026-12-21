@@ -1,12 +1,12 @@
-"""«CRM» — клиенты из Dewiar в свою CRM (0.69; запрос бизнеса 29.10: «связать чат с лидами в CRM — Битрикс24»).
+"""«CRM» — клиенты из YaPro Katya_3 Осмысление в свою CRM (0.69; запрос бизнеса 29.10: «связать чат с лидами в CRM — Битрикс24»).
 
-Два способа, оба — входящая ссылка, которую человек создаёт у себя сам (пароль от CRM Dewiar не нужен):
+Два способа, оба — входящая ссылка, которую человек создаёт у себя сам (пароль от CRM YaPro Katya_3 Осмысление не нужен):
   • Битрикс24 — «Разработчикам» → «Другое» → «Входящий вебхук» с правом «CRM»: ссылка вида
     https://<портал>.bitrix24.ru/rest/<номер>/<ключ>/. Клиент уходит лидом (crm.lead.add): имя, компания, телефон, почта,
-    история записей — в комментарий, источник — «Dewiar». Новые записи по тому же клиенту — комментарием в его ленту
+    история записей — в комментарий, источник — «YaPro Katya_3 Осмысление». Новые записи по тому же клиенту — комментарием в его ленту
     (crm.timeline.comment.add), не вторым лидом.
   • Свой вебхук (amoCRM через свой обработчик, Make, n8n, Zapier, своя таблица) — POST JSON
-    {event: "lead"|"update"|"test", source: "dewiar", client: {name, company, phone, email, note, tags}, notes: [...], crm_id}.
+    {event: "lead"|"update"|"test", source: "katya3", client: {name, company, phone, email, note, tags}, notes: [...], crm_id}.
 «Новых клиентов — сразу в CRM» (auto): заведённая голосом или в студии карточка уходит сама.
 
 Ссылка — это ключ к CRM: хранится только на этом компьютере (STATE_DIR/crm.json, права 600), в журналы и студию целиком не
@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-log = logging.getLogger("dewiar.crm")
+log = logging.getLogger("katya3.crm")
 BITRIX_RX = re.compile(r"^(https://[A-Za-z0-9.-]+(?::\d+)?/rest/\d+/[A-Za-z0-9_]+)(?:/.*)?$")
 KIND_NAME = {"bitrix": "Битрикс24", "webhook": "свой вебхук"}
 LOG_KIND = {"note": "", "call": "Звонок: ", "deal": "Сделка: ", "done": "✓ "}
@@ -168,11 +168,11 @@ class Crm:
         if self.st["kind"] == "bitrix":
             self._bx("crm.lead.fields", {})
         else:
-            self._post(self.st["url"], {"event": "test", "source": "dewiar", "ts": int(time.time())})
+            self._post(self.st["url"], {"event": "test", "source": "katya3", "ts": int(time.time())})
         return True
 
     # ---------- отправка ----------
-    def send(self, cid, source="Dewiar", extra=""):
+    def send(self, cid, source="YaPro Katya_3 Осмысление", extra=""):
         """Клиента — в CRM: в первый раз лидом, дальше — новые записи комментарием. -> {id, kind, new, n}."""
         if not self.connected():
             raise CrmError("CRM не подключена — студия → «Клиенты» → «CRM»")
@@ -191,12 +191,12 @@ class Crm:
                     return {"id": link["id"], "kind": "bitrix", "new": False, "n": 0}
                 etype, eid = self._bx_target(link)
                 self._bx("crm.timeline.comment.add", {"fields": {"ENTITY_ID": int(eid), "ENTITY_TYPE": etype,
-                                                                 "COMMENT": "Из Dewiar:\n" + text}})
+                                                                 "COMMENT": "Из YaPro Katya_3 Осмысление:\n" + text}})
                 rid, new = link["id"], False
             else:
                 first, last = split_name(c["name"])
                 first = first or c["name"]                    # простой режим CRM без имени лид в сделку не превратит
-                f = {"TITLE": (c.get("company") or c["name"]) + " — из Dewiar", "NAME": first, "LAST_NAME": last,
+                f = {"TITLE": (c.get("company") or c["name"]) + " — из YaPro Katya_3 Осмысление", "NAME": first, "LAST_NAME": last,
                      "COMPANY_TITLE": c.get("company") or "", "SOURCE_ID": "OTHER", "SOURCE_DESCRIPTION": source,
                      "COMMENTS": "\n\n".join(x for x in (c.get("note") or "", text) if x)}
                 if c.get("phone"):
@@ -205,7 +205,7 @@ class Crm:
                     f["EMAIL"] = [{"VALUE": c["email"], "VALUE_TYPE": "WORK"}]
                 rid, new = str(self._bx("crm.lead.add", {"fields": f, "params": {"REGISTER_SONET_EVENT": "Y"}})), True
         else:
-            body = {"event": "update" if same and link.get("id") else "lead", "source": "dewiar", "ts": int(time.time()),
+            body = {"event": "update" if same and link.get("id") else "lead", "source": "katya3", "ts": int(time.time()),
                     "crm_id": link.get("id") if same else None,
                     "client": {k: c.get(k) or ("" if k != "tags" else []) for k in ("name", "company", "phone", "email", "note", "tags")},
                     "notes": [{"at": datetime.fromtimestamp(x["ts"]).isoformat(timespec="minutes"), "kind": x.get("kind", "note"), "text": x["t"]} for x in notes],

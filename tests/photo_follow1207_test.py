@@ -1,17 +1,17 @@
 """Картинка — гарантия программы (владелец 07.12):
-— 00:4x: картинка на экране, «сделай в полный рост, а платье — зелёным» без вложения — Лира ничего не вызвала и сказала
+— 00:4x: картинка на экране, «сделай в полный рост, а платье — зелёным» без вложения — Катя ничего не вызвала и сказала
   «сделала»; потом «Поправлюсь: на самом деле это не сделано — сделала в полный рост…» (каша);
 — 00:52: «Сгенерируй фото … девушки в зелёном платье» — «Готово, фото на экране» без единого действия, и поправка
   «…не сделано — Утверждение о том, что фото готово…».
 Теперь: просьба нарисовать (или поправить только что нарисованное) + «сделала / сделаю» без photo — рисует программа;
-правка без вложения — последняя картинка Лиры; поправка «Каркаса хода» — частью фразы, без «Утверждение о том, что»."""
+правка без вложения — последняя картинка Кати; поправка «Каркаса хода» — частью фразы, без «Утверждение о том, что»."""
 import base64, io, json, os, sys, tempfile, threading, time, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.setdefault("DEWIAR_CONFIG_DIR", str(tmp / "cfg")); os.environ.setdefault("DEWIAR_STATE_DIR", str(tmp / "st"))
+os.environ.setdefault("KATYA3_CONFIG_DIR", str(tmp / "cfg")); os.environ.setdefault("KATYA3_STATE_DIR", str(tmp / "st"))
 from PIL import Image  # noqa: E402
 import tools_photo as T  # noqa: E402
 import ledger as L  # noqa: E402
@@ -73,7 +73,7 @@ ok(T.LAST.get("path", "").endswith("Рисунки/Фото/Девушка.png")
 ok(T.photo_asked(FOLLOW, ws) == "edit", "после картинки «а платье — зелёным» — переделать её")
 T.t_photo({"op": "edit", "prompt": FOLLOW}, ctx)
 ed = [b for p, b in SEEN if p.startswith("/images/edits")]
-ok(len(ed) == 1 and len(ed[0]["images"]) == 1, "правка без вложения — берётся последняя картинка Лиры")
+ok(len(ed) == 1 and len(ed[0]["images"]) == 1, "правка без вложения — берётся последняя картинка Кати")
 T.LAST.clear()
 old = time.time() - 2 * 3600
 for f in (tmp / "ws/Рисунки/Фото").glob("*.png"):

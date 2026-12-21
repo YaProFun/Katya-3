@@ -1,10 +1,10 @@
 """№1459 (12.12, Mac): «подключён по логину и паролю, а вместо талеров заряд в процентах». На компьютере остался прежний
-ключ dw-… — вход аккаунтом его не трогает (чужой подаренный ключ не отнимаем), а кнопка «Думать моделями Dewiar» под
+ключ dw-… — вход аккаунтом его не трогает (чужой подаренный ключ не отнимаем), а кнопка «Думать моделями YaPro Katya_3 Осмысление» под
 «Вы вошли в аккаунт — ключ не нужен» подключала снова тот же ключ. Теперь в «Мозге» сказано, что модели — по ключу
 (поэтому проценты), кнопка «Перейти на аккаунт» (use: "account") — ключ уступает аккаунту, баланс в талерах."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine_brain  # noqa: E402
 fails = []
@@ -46,7 +46,7 @@ def eng(key, logged=True):
 use = engine_brain.BrainMixin._cloud_use
 e = eng("dw-aaaa-bbbb-cccc-9m3s")
 use(e)
-ok(e.calls == [("key", "dw-aaaa-bbbb-cccc-9m3s")], f"обычное «Отвечать моделями Dewiar» — свой ключ, как раньше: {e.calls}")
+ok(e.calls == [("key", "dw-aaaa-bbbb-cccc-9m3s")], f"обычное «Отвечать моделями YaPro Katya_3 Осмысление» — свой ключ, как раньше: {e.calls}")
 e = eng("dw-aaaa-bbbb-cccc-9m3s")
 use(e, account=True)
 ok(e.calls == [("account", True)] and e.s.get("cloud", "key") == "", f"«Перейти на аккаунт» — ключ уступает входу, модели — по аккаунту: {e.calls}")
@@ -69,7 +69,7 @@ except Exception as x:  # noqa: BLE001
 ok("войдите" in err and e.s.get("cloud", "key"), "не вошли — ключ не трогаем, понятная ошибка")
 cb = (ROOT / "core/commands_brain.py").read_text(encoding="utf-8")
 ok('self._cloud_use(account=a.get("use") == "account")' in cb, "команда cloud_connect {use: \"account\"} — выбор аккаунта")
-js = (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8")
+js = (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 ok("Перейти на аккаунт" in js and 'cloudUse("account")' in js and "поэтому заряд в процентах" in js,
    "«Мозг»: модели по ключу — так и сказано, кнопка «Перейти на аккаунт»")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

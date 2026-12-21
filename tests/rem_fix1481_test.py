@@ -7,9 +7,9 @@
 import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -59,7 +59,7 @@ now = datetime.now()
 import acts_quick as _AQ  # noqa: E402
 d0 = _AQ._day_of_ask("завтра", now)[0]
 at18, at7 = datetime.combine(d0, datetime.min.time()).replace(hour=18), datetime.combine(d0, datetime.min.time()).replace(hour=19)
-for ph, want in (("Напомни не в 18 часов а лучше в 22", 22), ("не в 18, а в 22", 22), ("Лира, не на 18 а на 22", 22),
+for ph, want in (("Напомни не в 18 часов а лучше в 22", 22), ("не в 18, а в 22", 22), ("Катя, не на 18 а на 22", 22),
                  ("напомни про задачу не в 18 а в 22", 22), ("давай не в 18 а в 21:30", (21, 30)), ("Не в 18 часов, а в 9 вечера", 21)):
     done, at, say = run(ph, [at18])
     w = want if isinstance(want, tuple) else (want, 0)

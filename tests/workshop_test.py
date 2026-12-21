@@ -4,7 +4,7 @@ show → «Результаты», transcribe (расшифровка своим
 import json, os, shutil, subprocess, sys, tempfile, threading, http.server
 from pathlib import Path
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "core"))
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
@@ -45,8 +45,8 @@ import sandbox  # noqa: E402
 real = sandbox.real_sandbox(sandbox.mode())
 ok("сумма 4 True" in r and (t.dir / "outputs/data.json").exists() and len(h.asked) == (0 if real else 1),
    f"run_python ({sandbox.mode()}): {'в песочнице — без вопроса' if real else 'под охраной — с разрешения'}, выполнил, файл создан")
-# без песочницы (DEWIAR_SANDBOX=off) — как раньше: разрешение раз на задачу
-os.environ["DEWIAR_SANDBOX"] = "off"
+# без песочницы (KATYA3_SANDBOX=off) — как раньше: разрешение раз на задачу
+os.environ["KATYA3_SANDBOX"] = "off"
 h.asked.clear()
 t_off = tm.create("Калькулятор 2", "сделай калькулятор", start=False)
 r = tm._work(t_off, "run_python", {"code": "print('снова')"})
@@ -55,7 +55,7 @@ r = tm._work(t_off, "run_python", {"code": "print('и ещё')"})
 ok("и ещё" in r and len(h.asked) == 1, "второй запуск — без вопроса (разрешено для этой задачи)")
 t2 = tm.create("Другая", "x", start=False); h.answer = False
 ok("отказался" in tm._work(t2, "run_python", {"code": "print(1)"}), "отказ — код не запускается")
-os.environ.pop("DEWIAR_SANDBOX")
+os.environ.pop("KATYA3_SANDBOX")
 r = w("show", path="outputs/app.html", title="Калькулятор")
 ok(t.data["outputs"][0] == {**t.data["outputs"][0], "path": "outputs/app.html", "title": "Калькулятор"} and any(k == "task" for k, _ in h.events),
    "show → в «Результатах» и студия узнала")

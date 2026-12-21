@@ -38,7 +38,7 @@ final class Billing
     }
 
     public function mode(): string { return getenv('FAKE_BILLING_MODE') ?: 'enforce'; }
-    public function settings(): array { return ['topup_text' => getenv('FAKE_TOPUP_TEXT') ?: 'Пополнить — в кабинете dewiar.pro, раздел «Касса».']; }
+    public function settings(): array { return ['topup_text' => getenv('FAKE_TOPUP_TEXT') ?: 'Пополнить — в кабинете katya3.local, раздел «Касса».']; }
 
     /** Цены «Кассы»: FAKE_PRICES = {"слот": [вход, выход] в микроталерах за 1 млн токенов, "*chat": по умолчанию} */
     public function priceFor(string $modelId, string $type): array

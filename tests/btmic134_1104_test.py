@@ -1,17 +1,17 @@
 """Идея №134 (04.11): «Bluetooth-гарнитура. В студии „Звук и поведение“ выбрано „Системный по умолчанию“, но при повторном
-подключении гарнитуры Dewiar не слышит, пока не поменяешь в настройках на „другой“ микрофон, а потом обратно».
+подключении гарнитуры YaPro Katya_3 Осмысление не слышит, пока не поменяешь в настройках на „другой“ микрофон, а потом обратно».
 Причина: PortAudio помнит список устройств с запуска, а поток слуха оставался на прежнем микрофоне — Windows сделала главной
-гарнитуру, а Dewiar об этом не знал. Теперь: (1) «по умолчанию» открывается, каждый раз перечитав список устройств;
+гарнитуру, а YaPro Katya_3 Осмысление об этом не знал. Теперь: (1) «по умолчанию» открывается, каждый раз перечитав список устройств;
 (2) раз в 3 с слух сверяет, какой микрофон Windows сейчас главный и сколько их (winmm, без COM), — сменился — переоткрывает
-слух на новом (только в покое). Проверка — без Windows: DEWIAR_FAKE_DEFMIC и подменённый sounddevice."""
+слух на новом (только в покое). Проверка — без Windows: KATYA3_FAKE_DEFMIC и подменённый sounddevice."""
 import os, sys, threading, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
-os.environ["DEWIAR_AUDIO_BACKEND"] = "sounddevice"
-os.environ["DEWIAR_FAKE_DEFMIC"] = "2|Микрофон (Realtek)"
+os.environ["KATYA3_AUDIO_BACKEND"] = "sounddevice"
+os.environ["KATYA3_FAKE_DEFMIC"] = "2|Микрофон (Realtek)"
 fails = []
 
 
@@ -59,16 +59,16 @@ import engine_audio  # noqa: E402
 eng = types.SimpleNamespace(capture=cap, state="idle", hold=None)
 moved = lambda: engine_audio.AudioMixin._default_mic_moved(eng)
 ok(not moved(), "ничего не менялось — слух не трогаем")
-os.environ["DEWIAR_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"      # гарнитуру подключили — Windows сделала её главной
+os.environ["KATYA3_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"      # гарнитуру подключили — Windows сделала её главной
 eng.state = "speaking"
 ok(not moved(), "сменилось посреди ответа — ответ не обрываем, ждём покоя")
 eng.state = "idle"
 ok(moved() and cap.def_sig[1] == "Headset (Sony WH-1000XM4)", "в покое — переоткрыть слух на гарнитуре")
 ok(not moved(), "и один раз, а не каждые 3 с")
-os.environ["DEWIAR_FAKE_DEFMIC"] = "2|Микрофон (Realtek)"            # гарнитуру выключили
+os.environ["KATYA3_FAKE_DEFMIC"] = "2|Микрофон (Realtek)"            # гарнитуру выключили
 ok(moved(), "гарнитуру выключили — обратно на встроенный")
 eng.capture = cap2
-os.environ["DEWIAR_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"
+os.environ["KATYA3_FAKE_DEFMIC"] = "3|Headset (Sony WH-1000XM4)"
 ok(not moved(), "выбран конкретный микрофон — смена главного в Windows его не трогает")
 
 src = srctext.text(ROOT, "core/engine_audio.py")

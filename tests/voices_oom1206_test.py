@@ -1,10 +1,10 @@
-"""Голоса Dewiar молчали с 22:46 (06.12, кабинет: «служба ответила 500: CUDA out of memory… GPU 0 — 15,31 МиБ свободно»):
+"""Голоса YaPro Katya_3 Осмысление молчали с 22:46 (06.12, кабинет: «служба ответила 500: CUDA out of memory… GPU 0 — 15,31 МиБ свободно»):
 карта общая с векторизацией, реранкером и распознаванием, и когда место кончалось посреди озвучки, служба отвечала 500 на
 каждую фразу, пока владелец не перезапустит её. Теперь: не хватило — выгрузить остальные модели голосов, отдать кэш
 PyTorch и повторить; второй раз подряд — честная ошибка (не бесконечный круг)."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
 os.environ.update(TTS_FAKE="1", TTS_DATA=str(tmp / "data"), TTS_MAX_MODELS="2", TTS_PRELOAD="none", TTS_FAKE_OOM="1")
 sys.path.insert(0, str(ROOT / "server/voices"))

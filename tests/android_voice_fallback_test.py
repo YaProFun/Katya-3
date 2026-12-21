@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -34,7 +34,7 @@ with sync_playwright() as p:
         D.speak = (id, t) => spoken.push({ id, t });
         D.speakRemote = (id, url, key, body) => remote.push({ id, body: JSON.parse(body) });
         const was = window.toast; toast = (m) => toasts.push(m);
-        S.persona = "lira"; S.textMode = false;
+        S.persona = "katya"; S.textMode = false;
         S.tts = Object.assign({}, DEF.tts, { engine: "server", url: "http://10.0.0.5:8000/v1" });
         say("Первая фраза.");
         const r1 = remote.slice(), left1 = sayLeft;
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     }""")
     b.close()
 
-ok(R["r1"][0]["body"].get("persona") == "lira", f"запрос ушёл на свой сервер голоса с персонажем: {R['r1'][0]['body']}")
+ok(R["r1"][0]["body"].get("persona") == "katya", f"запрос ушёл на свой сервер голоса с персонажем: {R['r1'][0]['body']}")
 ok(R["fb"] and R["fb"][0]["t"] == "Первая фраза." and R["fb"][0]["id"].startswith("f"), f"не ответил — та же фраза голосом телефона: {R['fb']}")
 ok(R["left2"] == 1, f"ход ждёт, пока договорит телефон (фраз в работе: {R['left2']})")
 ok(R["afterDown"] == {"remote": 1, "spoken": 3}, f"следующие фразы сразу голосом телефона: {R['afterDown']}")

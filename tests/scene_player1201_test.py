@@ -7,9 +7,9 @@
 компьютера нормируются (тихая и громкая система — одинаково живые), разбор MPRIS, mm_np / mm_key без своего плеера."""
 import json, os, re, sys, tempfile, time, urllib.parse as up
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-SHOT = os.environ.get("DEWIAR_SHOT")
+SHOT = os.environ.get("KATYA3_SHOT")
 fails = []
 
 
@@ -51,7 +51,7 @@ class FakeCap:                                            # «звук комп�
 
 sm = SM.SysMusic(capture=FakeCap)
 if SM.MAC:
-    ok(sm.vis() is None, "Mac: звука компьютера нет — сцена ждёт плеер Лиры")
+    ok(sm.vis() is None, "Mac: звука компьютера нет — сцена ждёт плеер Кати")
 else:
     v = None
     for _ in range(60):
@@ -64,7 +64,7 @@ else:
     ok(sm._thread is None, "сцена перестала спрашивать — звук компьютера закрыт сам")
 
 # mm_np / mm_key без своего плеера — открытому плееру (t_media), с понятной ошибкой
-os.environ["DEWIAR_DRY_TOOLS"] = tempfile.mktemp()
+os.environ["KATYA3_DRY_TOOLS"] = tempfile.mktemp()
 import engine_mymusic as EM  # noqa: E402
 
 
@@ -87,7 +87,7 @@ class S_:
 e.s = S_()
 r = e.mine_command("mm_key", {"act": "next"})
 ok(r.get("said") and not r.get("own"), f"⏭ без своего плеера — открытому плееру: {r}")
-ok(json.loads(Path(os.environ["DEWIAR_DRY_TOOLS"]).read_text().splitlines()[-1])[:2] == ["media", "next"], "команда ушла плееру (медиа-клавиша / MPRIS)")
+ok(json.loads(Path(os.environ["KATYA3_DRY_TOOLS"]).read_text().splitlines()[-1])[:2] == ["media", "next"], "команда ушла плееру (медиа-клавиша / MPRIS)")
 try:
     e.mine_command("mm_key", {"act": "rm -rf"}); ok(False, "чужая кнопка отклонена")
 except ValueError:

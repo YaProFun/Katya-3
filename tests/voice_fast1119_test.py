@@ -1,11 +1,11 @@
-"""«Голос без пауз» (идея №5, 117 голосов; пакет 19.11: до первого звука 7,9 с, у облака Dewiar 8,8 с; подсказка ~19,5 тыс.
+"""«Голос без пауз» (идея №5, 117 голосов; пакет 19.11: до первого звука 7,9 с, у облака YaPro Katya_3 Осмысление 8,8 с; подсказка ~19,5 тыс.
 ток., из них описания действий 9,7 тыс.). 1.0.38: фоновые задачи, музыка и плеер, картинки/ссылки/страницы, идеи и «Пишу» —
 из ядра в группы по словам: в простом разговоре описаний действий меньше почти вдвое, а просьбы экзамена получают свои действия."""
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 import modules  # noqa: E402
 import tools  # noqa: E402

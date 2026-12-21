@@ -11,7 +11,7 @@
 import json
 import os
 
-os.environ["DEWIAR_TASK_BROWSER"] = "0"
+os.environ["KATYA3_TASK_BROWSER"] = "0"
 from task_mock import Host, Mock, done, ok, wait_for  # noqa: E402
 import quality as Q  # noqa: E402
 import tasks as TK  # noqa: E402

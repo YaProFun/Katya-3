@@ -12,7 +12,7 @@ def t_close_send(a, ctx):
     rw = str(a.get("remind_when") or "").strip()
     try:
         files = [str(Path(x).expanduser()) for x in (a.get("files") or []) if x]
-        if rw:                                       # «Лира в группе»: «напомни всем в группе Семья в субботу в 10 про дачу»
+        if rw:                                       # «Катя в группе»: «напомни всем в группе Семья в субботу в 10 про дачу»
             g = c.group_of(a.get("to") or "") or c.group_match(a.get("to") or "")
             if not g:
                 raise ToolError("напомнить всем можно только в группе своих — назови группу («в группу Семья»)")

@@ -1,6 +1,6 @@
 <?php
 /**
- * Dewiar — заплатка шлюза vLLM (gate/index.php): вызовы действий (tool_calls) в потоке.
+ * YaPro Katya_3 Осмысление — заплатка шлюза vLLM (gate/index.php): вызовы действий (tool_calls) в потоке.
  *
  * Что чинит. Шлюз в потоковом ответе /v1/chat/completions пересылал только текст (delta.content) и рассуждения,
  * а куски с delta.tool_calls выбрасывал. Модель «вызывала» действие (finish_reason tool_calls), а до сайта доходил
@@ -18,7 +18,7 @@ if ($f === '' || !is_file($f)) {
     exit(2);
 }
 $s = file_get_contents($f);
-if (strpos($s, 'DEWIAR-TOOLCALLS') !== false) {
+if (strpos($s, 'KATYA3-TOOLCALLS') !== false) {
     echo "Уже исправлено — ничего не меняю.\n";
     exit(0);
 }
@@ -26,16 +26,16 @@ $steps = [
     // 1) берём delta.tool_calls рядом с текстом
     ["                if (!empty(\$choice['finish_reason'])) { \$finish = \$choice['finish_reason']; }\n                if (\$delta === '' && \$reason === null) { return; }",
      "                if (!empty(\$choice['finish_reason'])) { \$finish = \$choice['finish_reason']; }\n"
-     . "                \$tcs = \$choice['delta']['tool_calls'] ?? null;   // DEWIAR-TOOLCALLS: вызовы действий в потоке — не выбрасывать\n"
+     . "                \$tcs = \$choice['delta']['tool_calls'] ?? null;   // KATYA3-TOOLCALLS: вызовы действий в потоке — не выбрасывать\n"
      . "                if (\$delta === '' && \$reason === null && empty(\$tcs)) { return; }"],
     // 2) пересылаем их клиенту в том же куске (OpenAI-формат)
     ["                    if (\$delta !== '')  { \$d['content'] = (string)\$delta; }\n",
      "                    if (\$delta !== '')  { \$d['content'] = (string)\$delta; }\n"
-     . "                    if (!empty(\$tcs)) { \$d['tool_calls'] = \$tcs; }   // DEWIAR-TOOLCALLS\n"],
+     . "                    if (!empty(\$tcs)) { \$d['tool_calls'] = \$tcs; }   // KATYA3-TOOLCALLS\n"],
 ];
 foreach ($steps as $i => [$a, $b]) {
     if (substr_count($s, $a) !== 1) {
-        fwrite(STDERR, 'Не нашла место ' . ($i + 1) . " в $f — версия шлюза другая. Пришлите файл разработчику Dewiar.\n");
+        fwrite(STDERR, 'Не нашла место ' . ($i + 1) . " в $f — версия шлюза другая. Пришлите файл разработчику YaPro Katya_3 Осмысление.\n");
         exit(1);
     }
     $s = str_replace($a, $b, $s);

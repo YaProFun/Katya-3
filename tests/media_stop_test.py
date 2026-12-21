@@ -1,8 +1,8 @@
 """«Пауза» одним словом, без имени: играет музыка — ставим на паузу; не играет — ничего не делаем."""
 import json, os, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
 ok = lambda c, m: print(("✅ " if c else "❌ ") + m)
 if not __import__("shutil").which("espeak-ng"):
@@ -20,12 +20,12 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-t", "2", "-i", 
 def run(playing):
     d = tmp / ("p" if playing else "n"); (d / "cfg").mkdir(parents=True)
     (d / "cfg/settings.json").write_text(json.dumps({"stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}}))
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(d / "cfg"), DEWIAR_STATE_DIR=str(d / "st"), DEWIAR_PORT="8803",
-               DEWIAR_ASSUME_AEC="1", DEWIAR_DRY_TOOLS=str(d / "dry.jsonl"))
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(d / "cfg"), KATYA3_STATE_DIR=str(d / "st"), KATYA3_PORT="8803",
+               KATYA3_ASSUME_AEC="1", KATYA3_DRY_TOOLS=str(d / "dry.jsonl"))
     if playing:
-        env["DEWIAR_FAKE_PLAYING"] = "1"
+        env["KATYA3_FAKE_PLAYING"] = "1"
     else:
-        env.pop("DEWIAR_FAKE_PLAYING", None)
+        env.pop("KATYA3_FAKE_PLAYING", None)
     core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(tmp / "scn.wav"), "--null-audio"], env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     logf = d / "st" / "logs" / "core.log"

@@ -1,12 +1,12 @@
 """Видеоуроки на Ubuntu (30.10, владелец, 0.70: «на убунте не открывается видео, только в браузере»): окну программы
 (WebKitGTK) для MP4 нужен gstreamer1.0-libav — при обновлении поверх старой версии его не ставят.
 Кодека нет — окно знает сразу (canPlayType пустой): без 8 секунд чёрного экрана — «Установить видеокодек» и «Смотреть
-в браузере»; кнопка ставит пакет через pkexec apt-get (система спросит пароль), затем «Перезапустить Dewiar».
+в браузере»; кнопка ставит пакет через pkexec apt-get (система спросит пароль), затем «Перезапустить YaPro Katya_3 Осмысление».
 На Windows и в браузере кнопки кодека нет. Ядро окна: install_codec — только этот пакет, ошибки понятным языком."""
 import json, os, re, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -25,12 +25,12 @@ sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 try:
     import app as A  # noqa: E402
     api = A.Api.__new__(A.Api)
-    os.environ["DEWIAR_CODEC_CMD"] = "true"
+    os.environ["KATYA3_CODEC_CMD"] = "true"
     ok(A.Api.install_codec(api) == {"ok": True}, "команда прошла — {ok: true}")
-    os.environ["DEWIAR_CODEC_CMD"] = "false"
+    os.environ["KATYA3_CODEC_CMD"] = "false"
     r = A.Api.install_codec(api)
     ok(r["ok"] is False and "apt не поставил" in r["error"], f"не вышло — понятная ошибка: {r}")
-    os.environ.pop("DEWIAR_CODEC_CMD")
+    os.environ.pop("KATYA3_CODEC_CMD")
 except ImportError as e:
     print(f"окно (pywebview) не импортируется здесь — пропускаю: {e}")
 
@@ -44,7 +44,7 @@ CORE = """(() => { window.calls = [];
 NOCODEC = "HTMLMediaElement.prototype.canPlayType = () => '';"
 API = """window.pywebview = { api: new Proxy({}, { get: (_, k) => k === 'install_codec' ? (() => { window.inst = (window.inst || 0) + 1; return new Promise(r => setTimeout(() => r(window.INST || { ok: true }), 300)); })
   : k === 'restart' ? ((n) => { window.restarted = n; return Promise.resolve(true); }) : () => Promise.resolve(true) }) };"""
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 LINUX = "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15"
 WINUA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 Edg/130.0"
 
@@ -70,8 +70,8 @@ with sync_playwright() as p:
     pg.click("#ls-codec"); pg.wait_for_timeout(100)
     ok("пароль" in pg.inner_text("#ls-codec") and pg.is_disabled("#ls-codec"), "ставим — «введите пароль в окне системы», кнопка ждёт")
     pg.wait_for_timeout(500)
-    ok(pg.evaluate("window.inst") == 1 and pg.inner_text("#ls-codec") == "Перезапустить Dewiar" and "установлен" in pg.inner_text("#ls-fail-why"),
-       "поставили — «Перезапустить Dewiar»")
+    ok(pg.evaluate("window.inst") == 1 and pg.inner_text("#ls-codec") == "Перезапустить YaPro Katya_3 Осмысление" and "установлен" in pg.inner_text("#ls-fail-why"),
+       "поставили — «Перезапустить YaPro Katya_3 Осмысление»")
     pg.click("#ls-codec"); pg.wait_for_timeout(200)
     ok("Видеокодек установлен" in (pg.evaluate("window.restarted") or ""), "перезапуск — с понятной заметкой")
     pg.close()

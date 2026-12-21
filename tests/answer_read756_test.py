@@ -1,8 +1,8 @@
-"""№756 (15.11): «ответ Лиры в окне виджета прячется, пока я его читаю». Пока Лира договаривает ответ вслух — карточка
+"""№756 (15.11): «ответ Кати в окне виджета прячется, пока я его читаю». Пока Катя договаривает ответ вслух — карточка
 не прячется (время на чтение — от конца речи); длинный ответ висит дольше: до минуты, ≈ 850 знаков в минуту."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

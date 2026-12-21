@@ -9,7 +9,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -19,9 +19,9 @@ def ok(c, m):
         fails.append(m)
 
 
-# ---------- Alarms.next (Java): компилируем настоящий метод с маленькой заменой org.json ----------
+# ---------- Alarms.next (Java): компиКатюем настоящий метод с маленькой заменой org.json ----------
 if shutil.which("javac") and shutil.which("java"):
-    src = (ROOT / "android/src/pro/dewiar/app/Alarms.java").read_text(encoding="utf-8")
+    src = (ROOT / "android/src/pro/katya3/app/Alarms.java").read_text(encoding="utf-8")
     meth = re.search(r"    static long next\(JSONObject x\) throws Exception \{.*?\n    \}\n", src, re.S).group(0)
     jd = Path(tempfile.mkdtemp()); (jd / "org/json").mkdir(parents=True)
     (jd / "org/json/JSONObject.java").write_text("""package org.json;
@@ -31,7 +31,7 @@ public class JSONObject { long at; String rep; public JSONObject(long a, String 
   public static void main(String[] a) throws Exception { java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Europe/Minsk"));
     long t = Long.parseLong(a[0]); for (int i = 0; i < 6; i++) { t = next(new JSONObject(t, a[1])); System.out.println(t); } } }""")
     r = subprocess.run(["javac", "-d", str(jd), str(jd / "org/json/JSONObject.java"), str(jd / "T.java")], capture_output=True, text=True)
-    ok(r.returncode == 0, f"Alarms.next компилируется: {r.stderr[:200]}")
+    ok(r.returncode == 0, f"Alarms.next компиКатюется: {r.stderr[:200]}")
 
     def jnext(start, rep):
         out = subprocess.run(["java", "-cp", str(jd), "T", str(int(start.timestamp() * 1000)), rep], capture_output=True, text=True).stdout.split()
@@ -64,7 +64,7 @@ shutil.copytree(ROOT / "ui/assets/arcade", www / "arcade", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 errs = []
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 400, "height": 820}, timezone_id="Europe/Minsk")
     pg = ctx.new_page(); pg.on("pageerror", lambda x: errs.append(str(x)))

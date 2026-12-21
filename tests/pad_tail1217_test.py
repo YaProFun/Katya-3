@@ -5,7 +5,7 @@
 картинок, файла, таблицы, схемы всегда строка для курсора, щелчок ниже последнего блока ставит курсор туда."""
 import base64, json, os, re, subprocess, sys, tempfile, urllib.parse
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -17,9 +17,9 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
-os.environ["DEWIAR_WORKSPACE_DIR"] = str(tmp / "ws")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 import settings as ST  # noqa: E402
 import workspace as W  # noqa: E402
 import pad as PD  # noqa: E402

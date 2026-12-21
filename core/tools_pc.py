@@ -24,41 +24,41 @@ def t_app_update(a, ctx):
     st = up.public()
     cur = st.get("current") or ""
     if info and not info.get("path"):
-        return (f"Есть новая версия Dewiar {info['version']} (сейчас {cur}); она скачивается — ход виден в виджете. Когда "
+        return (f"Есть новая версия YaPro Katya_3 Осмысление {info['version']} (сейчас {cur}); она скачивается — ход виден в виджете. Когда "
                 f"скачается, появится плашка «Доступна версия {info['version']} — нажмите, чтобы обновить»: обновление ставит "
                 "человек одним нажатием, разговор и настройки сохранятся. Скажи это коротко; сама не ставь.")
     if info and a.get("install") and info.get("path"):
         # №1349 (06.12): «обнови приложение» — ставим. Окон нет (WebView2, виджет не загрузился) — плашки «Доступна
-        # версия…» нет, и Dewiar 1.1.9 неделю не обновлялся: ставит интерфейс по файлу-просьбе; окна есть — виджет
+        # версия…» нет, и YaPro Katya_3 Осмысление 1.1.9 неделю не обновлялся: ставит интерфейс по файлу-просьбе; окна есть — виджет
         import updater as U
         if U.nowin(up.dir.parent):
             U.want_install(up.dir.parent, info)
         else:
             eng.emit("update_auto", version=info.get("version"), path=info.get("path"))
-        return (f"Ставлю Dewiar {info['version']} (сейчас {cur}): программа закроется и через минуту-две откроется сама, "
+        return (f"Ставлю YaPro Katya_3 Осмысление {info['version']} (сейчас {cur}): программа закроется и через минуту-две откроется сама, "
                 "разговор и настройки сохранятся. Скажи это одной фразой.")
     if info:
-        return (f"Есть новая версия Dewiar {info['version']} (сейчас {cur}); она уже скачана и проверена. В виджете — плашка "
+        return (f"Есть новая версия YaPro Katya_3 Осмысление {info['version']} (сейчас {cur}); она уже скачана и проверена. В виджете — плашка "
                 f"«Доступна версия {info['version']} — нажмите, чтобы обновить»: обновление ставит человек одним нажатием, "
                 "разговор и настройки сохранятся. Попросит «обнови» — поставь (install=true). Скажи это коротко.")
     if st.get("error"):
         return (f"Проверить обновления сейчас не получилось ({str(st['error'])[:160]}). Установлена {cur}. Скажи коротко и "
                 "предложи попробовать позже; в студии — «О программе» → «Проверить обновления».")
-    return f"Обновлений нет: установлена последняя версия Dewiar {cur}. Скажи это одной фразой."
+    return f"Обновлений нет: установлена последняя версия YaPro Katya_3 Осмысление {cur}. Скажи это одной фразой."
 
 
 def desktop_apps():
     """Все программы из меню -> [{name, ru, keywords, id, path}]. Linux — по файлам .desktop (системные, свои, snap,
-    flatpak), Windows — winsys.apps(). DEWIAR_APPS_DIR — тесты: только эта папка .desktop."""
-    if base.WIN and not os.environ.get("DEWIAR_APPS_DIR"):
+    flatpak), Windows — winsys.apps(). KATYA3_APPS_DIR — тесты: только эта папка .desktop."""
+    if base.WIN and not os.environ.get("KATYA3_APPS_DIR"):
         return base.winsys.apps()
-    if base.MAC and not os.environ.get("DEWIAR_APPS_DIR"):
+    if base.MAC and not os.environ.get("KATYA3_APPS_DIR"):
         return base.macsys.apps()
     dirs = [Path("/usr/share/applications"), Path("/usr/local/share/applications"),
             Path.home() / ".local/share/applications", Path("/var/lib/snapd/desktop/applications"),
             Path("/var/lib/flatpak/exports/share/applications"),
             Path.home() / ".local/share/flatpak/exports/share/applications"]
-    extra = os.environ.get("DEWIAR_APPS_DIR")
+    extra = os.environ.get("KATYA3_APPS_DIR")
     if extra:
         dirs = [Path(extra)]
     apps, seen = [], set()
@@ -171,7 +171,7 @@ def _known_dir(name):
     return next((c for c in cand if c and c.exists()), cand[0])
 
 
-_LAST_SAVED = {"path": "", "at": 0.0}             # что Лира только что сохранила (снимок) — «открой эту папку»
+_LAST_SAVED = {"path": "", "at": 0.0}             # что Катя только что сохранила (снимок) — «открой эту папку»
 
 
 def t_open_path(a, ctx):
@@ -208,7 +208,7 @@ def _print_target(a, ctx):
     return _file_target(a, ctx, "что распечатать? Прикрепите файл скрепкой или назовите его")
 
 
-# «этот документ», «его», «файл» — то, что только что прикрепили (17.12, вопрос человека: «Лира умеет открывать документы во
+# «этот документ», «его», «файл» — то, что только что прикрепили (17.12, вопрос человека: «Катя умеет открывать документы во
 # внешних программах? Она упорно их пересказывает» — open_path не знал ни «Входящих», ни «этого документа»)
 THIS_FILE = re.compile(r"^(?:(?:этот|это|эту|мой|мою|его|её|ее|последн\w*|прикрепл\w*|присланн\w*)\s*)*(?:документ|файл|вложение|архив|"
                        r"таблиц[уа]|презентаци[юя]|pdf|пдф)?$", re.I)
@@ -274,7 +274,7 @@ def desktop_notify(text, critical=False, env=None):
     env = env or desktop_env()
     try:
         if shutil.which("notify-send"):
-            subprocess.Popen(["notify-send", "-a", "Dewiar"] + (["-u", "critical"] if critical else []) + ["Dewiar", text],
+            subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление"] + (["-u", "critical"] if critical else []) + ["YaPro Katya_3 Осмысление", text],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
             return True
         if shutil.which("gdbus"):
@@ -282,7 +282,7 @@ def desktop_notify(text, critical=False, env=None):
             subprocess.Popen(["gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications",
                               "--object-path", "/org/freedesktop/Notifications",
                               "--method", "org.freedesktop.Notifications.Notify",
-                              "Dewiar", "0", "dewiar-assistant", "Dewiar", text, "[]", hints, "-1"],
+                              "YaPro Katya_3 Осмысление", "0", "katya3-assistant", "YaPro Katya_3 Осмысление", text, "[]", hints, "-1"],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
             return True
     except OSError as e:
@@ -403,13 +403,13 @@ def t_system(a, ctx):
     parts.append(f"диск: свободно {du.free / 1e9:.0f} из {du.total / 1e9:.0f} ГБ")
     try:                                   # кто занимает память — чтобы можно было предложить закрыть лишнее
         from device import top_memory
-        from memcap import dewiar_memory
+        from memcap import katya3_memory
         top = top_memory(4)
         if top:
             parts.append("больше всего памяти занимают: " + ", ".join(f"{k} {v} ГБ" for k, v in top))
-        own = dewiar_memory()
+        own = katya3_memory()
         if own["core"] >= 0.1:
-            parts.append(f"сам Dewiar: {own['core'] + own['ui']:.1f} ГБ (ядро {own['core']:.1f}, окна {own['ui']:.1f})")
+            parts.append(f"сам YaPro Katya_3 Осмысление: {own['core'] + own['ui']:.1f} ГБ (ядро {own['core']:.1f}, окна {own['ui']:.1f})")
     except Exception:  # noqa: BLE001
         pass
     return "; ".join(parts)
@@ -448,12 +448,12 @@ def t_run_command(a, ctx):
     import guard
     v = guard.check_command(cmd)
     if v["level"] == "block":
-        raise ToolError(f"защита Dewiar не выполнит это: {v['reason']}. Объясни пользователю, что такое действие опасно "
+        raise ToolError(f"защита YaPro Katya_3 Осмысление не выполнит это: {v['reason']}. Объясни пользователю, что такое действие опасно "
                         "для компьютера и ассистент его не делает; предложи безопасный вариант (например, удалить "
                         "конкретные файлы в корзину)")
     if PASS_IN_CMD.search(cmd):
         raise ToolError("пароль в команду не вставляю — он остался бы в истории и журналах. Выполни ту же команду с обычным "
-                        "sudo (без -S и echo): Dewiar сам покажет пользователю окно для пароля. И не проси пароль в разговоре")
+                        "sudo (без -S и echo): YaPro Katya_3 Осмысление сам покажет пользователю окно для пароля. И не проси пароль в разговоре")
     if base.DRY:
         base.launch(["bash", "-lc", cmd])
         return "выполнено (тест)"
@@ -493,8 +493,8 @@ PASS_IN_CMD = re.compile(r"(echo|printf)\s+[^|;&]*\|\s*sudo\s+(-\w*\s+)*-S\b|sud
 
 # скрипт для SUDO_ASKPASS: системное окно пароля; пароль идёт прямо в sudo, ассистент его не видит
 ASKPASS = """#!/bin/sh
-# Dewiar: окно пароля администратора для «sudo -A» (пароль идёт прямо в sudo, ассистент его не видит)
-T="Dewiar — пароль администратора"
+# YaPro Katya_3 Осмысление: окно пароля администратора для «sudo -A» (пароль идёт прямо в sudo, ассистент его не видит)
+T="YaPro Katya_3 Осмысление — пароль администратора"
 M="Ассистент выполняет команду с правами администратора. Введите пароль вашей учётной записи:"
 if command -v zenity >/dev/null 2>&1; then exec zenity --password --title="$T" 2>/dev/null; fi
 if command -v kdialog >/dev/null 2>&1; then exec kdialog --title "$T" --password "$M"; fi
@@ -667,7 +667,7 @@ def t_delete_files(a, ctx):
             except Exception:  # noqa: BLE001
                 pass
     except guard.Blocked as e:
-        raise ToolError(f"защита Dewiar: {e}. Это удалять нельзя — объясни пользователю почему") from e
+        raise ToolError(f"защита YaPro Katya_3 Осмысление: {e}. Это удалять нельзя — объясни пользователю почему") from e
     except OSError as e:
         raise ToolError(f"не получилось удалить: {e}") from e
     return "Перемещено в корзину: " + ", ".join(done) + ". Восстановить можно из корзины."

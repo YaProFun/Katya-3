@@ -105,7 +105,7 @@ async function bsCmd(cmd, a) {
   if (!st.snap) throw new Error("«Поручения» на компьютере ещё не прислали доску");
   const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const ok = await devOwnSend({ team_cmd: { id, cmd, a, ts: Date.now(), dev: st.snap.dev || "" } });   // №1503: адрес — компьютер этой доски
-  if (!ok) throw new Error("компьютер ещё не на связи — войдите в Dewiar на нём тем же аккаунтом");
+  if (!ok) throw new Error("компьютер ещё не на связи — войдите в YaPro Katya_3 Осмысление на нём тем же аккаунтом");
   st.pend.push({ id, cmd, a, ts: Date.now() }); st.pend = st.pend.slice(-30);
   bsSave(); clSchedule(); [4000, 9000, 20000].forEach(ms => setTimeout(clPoll, ms));
   plog("info", `💼 сотрудники: ${cmd} → компьютер «${st.snap.dev || "?"}»`);

@@ -4,7 +4,7 @@
 ним. Клавиатуру убрали — всё как было."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -46,7 +46,7 @@ with sync_playwright() as p:
             ok(tb and talk and talk[1] <= tb[0] + 2 and top and top[1] <= tb[0],
                f"{tag}: разговор и шапка — над полем ввода: разговор {talk}, шапка {top}, поле {tb}")
         pg.close()
-    # стоя с клавиатурой (Fold 6, отзыв под видео 02.12: «как читать, что пишет Лира, и отвечать текстом?»): облик маленький
+    # стоя с клавиатурой (Fold 6, отзыв под видео 02.12: «как читать, что пишет Катя, и отвечать текстом?»): облик маленький
     for (w, h) in ((412, 500), (390, 640)):
         pg = b.new_page(viewport={"width": w, "height": h}); pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("https://**", lambda r: r.abort())

@@ -20,7 +20,7 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.soul")
+log = logging.getLogger("katya3.soul")
 CONST_FILE = "Память/Конституция.md"
 SOUL_DIR = "Память/Душа"
 SOUL_EVERY_DAYS = 7

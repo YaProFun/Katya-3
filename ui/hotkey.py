@@ -1,16 +1,16 @@
 """Одна клавиша — «Закинуть идею» (окно capture.html): сочетание клавиш на всю систему.
 
-Linux (GNOME, Ubuntu): своё сочетание в настройках клавиатуры GNOME — «custom keybinding» с командой «dewiar --capture»
+Linux (GNOME, Ubuntu): своё сочетание в настройках клавиатуры GNOME — «custom keybinding» с командой «katya3 --capture»
 (запущенный интерфейс получает сигнал-файл и открывает окно). Это настройка самого GNOME: работает и на Wayland, и без
 нашего окна в фокусе, а снять её можно и там (Настройки → Клавиатура → Свои сочетания). Свою запись узнаём по пути
-…/custom-keybindings/dewiar-capture/ и трогаем только её. Другие рабочие столы — сочетание назначают сами (команду
+…/custom-keybindings/katya3-capture/ и трогаем только её. Другие рабочие столы — сочетание назначают сами (команду
 показывает студия). Windows — RegisterHotKey окна значка в трее (winshell.Tray.hotkey).
 
 Сочетание пишется по-человечески: «Ctrl+Alt+N»; to_gnome / to_win переводят его.
 
-Идея №154 (0.86): второе сочетание — «Позвать Лиру» (по умолчанию Ctrl+Alt+Space): нажали — слушает (как нажатие на лицо),
+Идея №154 (0.86): второе сочетание — «Позвать Катю» (по умолчанию Ctrl+Alt+Space): нажали — слушает (как нажатие на лицо),
 нажали ещё раз — перестала; или, если выбрано, — включить/выключить микрофон. kind="mic": своя запись GNOME
-…/custom-keybindings/dewiar-mic/ с командой «… --mic», на Windows — второй RegisterHotKey того же окна значка."""
+…/custom-keybindings/katya3-mic/ с командой «… --mic», на Windows — второй RegisterHotKey того же окна значка."""
 import ast
 import os
 import re
@@ -24,10 +24,10 @@ DEFAULT = "Ctrl+Alt+N"
 DEFAULT_MIC = "Ctrl+Alt+Space"
 GN_SCHEMA = "org.gnome.settings-daemon.plugins.media-keys"
 GN_ONE = "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding"
-GN_PATH = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/dewiar-capture/"
-NAME = "Dewiar — закинуть идею"
+GN_PATH = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/katya3-capture/"
+NAME = "YaPro Katya_3 Осмысление — закинуть идею"
 KINDS = {"capture": (GN_PATH, NAME, "--capture"),
-         "mic": ("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/dewiar-mic/", "Dewiar — позвать Лиру", "--mic")}
+         "mic": ("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/katya3-mic/", "YaPro Katya_3 Осмысление — позвать Катю", "--mic")}
 _MODS = {"ctrl": ("<Control>", 0x2), "control": ("<Control>", 0x2), "alt": ("<Alt>", 0x1), "shift": ("<Shift>", 0x4),
          "super": ("<Super>", 0x8), "win": ("<Super>", 0x8)}
 _KEYS = {"space": ("space", 0x20), "пробел": ("space", 0x20), "enter": ("Return", 0x0D)}
@@ -66,8 +66,8 @@ def to_win(combo):
 
 
 def command(root, kind="capture"):
-    """Команда для сочетания: тот же Python и ui/app.py, что у работающей программы (установленная — /opt/dewiar/venv…),
-    без /usr/bin/dewiar: тот сперва донастраивает службу — лишние полсекунды до окна."""
+    """Команда для сочетания: тот же Python и ui/app.py, что у работающей программы (установленная — /opt/katya3/venv…),
+    без /usr/bin/katya3: тот сперва донастраивает службу — лишние полсекунды до окна."""
     return f"{shlex.quote(sys.executable)} {shlex.quote(str(Path(root) / 'ui' / 'app.py'))} {KINDS[kind][2]}"
 
 

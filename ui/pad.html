@@ -3,7 +3,7 @@
 <head>
 <base href="pad.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>Dewiar — блокнот</title>
+<title>YaPro Katya_3 Осмысление — блокнот</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/skins.css">
 <style>
@@ -111,7 +111,7 @@
   .ag-t b { font-size: 15px; font-weight: 700; color: var(--ink); }
   .ag-t em { font-style: normal; font-size: 12.5px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ag-t small { font-size: 11.5px; color: var(--faint); }
-  #shelf .ag-sec { margin: 8px 6px -2px; font-size: 12px; font-weight: 700; letter-spacing: .01em; color: var(--faint); }   /* группы: головоломки, слова, против Лиры, аркады */
+  #shelf .ag-sec { margin: 8px 6px -2px; font-size: 12px; font-weight: 700; letter-spacing: .01em; color: var(--faint); }   /* группы: головоломки, слова, против Кати, аркады */
   #shelf .tip { margin: 2px 4px 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
   #game { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: var(--paper); }
   body.full #clips { display: none; } body.full #wrap { border-radius: 0 !important; margin: 0 !important; }   /* игра на весь экран — без креплений и скруглений */
@@ -127,7 +127,7 @@
   #aim { position: fixed; z-index: 20; min-width: 236px; max-width: 290px; padding: 6px; border-radius: 14px; background: var(--paper);
          box-shadow: 0 16px 40px -12px rgba(0,0,0,.55), inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 1px; }
   #aim[hidden] { display: none; }
-  /* «Из «Облака Лиры»» (1.1.93): выбор файла — как меню, с поиском */
+  /* «Из «Облака Кати»» (1.1.93): выбор файла — как меню, с поиском */
   #cldp { position: fixed; z-index: 21; width: 330px; max-width: calc(100vw - 16px); padding: 10px; border-radius: 16px; background: var(--paper);
     box-shadow: 0 14px 40px rgba(0,0,0,.32); display: flex; flex-direction: column; gap: 8px; }
   #cldp[hidden] { display: none; }
@@ -364,7 +364,7 @@
        строка слева, ровно под ↶ ↷; признак .wrapped ставит pad.js toolsWrap() */
     #tools.wrapped #sz { margin-left: 0; flex-basis: 100%; margin-top: 3px; }
   }
-  /* потянуть за пустое место наверху — едет весь Dewiar: виджет и блокнот вместе (как за виджет) */
+  /* потянуть за пустое место наверху — едет весь YaPro Katya_3 Осмысление: виджет и блокнот вместе (как за виджет) */
   #top, #tools { cursor: default; }
   body.moving, body.moving * { cursor: grabbing !important; user-select: none; }
 
@@ -405,7 +405,7 @@
   #ask.on { display: flex; } #ask b { flex: 1; font-weight: 600; }
   #ask button { padding: 6px 12px; border-radius: 9px; background: var(--chip); font-weight: 700; }
   #ask button.danger { background: #FF6B8A; color: #fff; }
-  /* «Пульт Лиры» (1.0.6, ui/padpult.js; макеты владельца 15.11): первая вкладка — чем Лира занята прямо сейчас.
+  /* «Пульт Кати» (1.0.6, ui/padpult.js; макеты владельца 15.11): первая вкладка — чем Катя занята прямо сейчас.
      Обводок нет: цвет, тень, свечение, прозрачность. Движется только настоящее: дышит то, что идёт сейчас; тишина — тихо. */
   body { --pu-close: #ff8fc8; --pu-plugbg: rgba(242,179,107,.14); --pu-plug: #f2b36b; --pu-think: #9aa6ff; --pu-mem: #45c7bd; --pu-radar: #c49bff; --pu-lead: #5fd08f; --pu-err: #ef7a6a;
          --pu-card: rgba(255,255,255,.045); --pu-lift: 0 10px 26px rgba(0,0,0,.28); --pu-glow: rgba(154,166,255,.30);
@@ -522,7 +522,7 @@
   .pu-empty { position: absolute; left: 22px; right: 22px; top: 50%; transform: translateY(-50%); text-align: center; color: var(--muted); font-size: 13px; line-height: 1.55; }
   .pu-cards { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; max-height: 40%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--chip2) transparent; padding: 2px; }
   #pult.thinking .pu-cards, #pult.thinking .pu-lead { display: none; }
-  /* Лира 2: карта идущей задачи — тёмный экран с платой вместо циферблата (padpult.js taskMap) */
+  /* Катя 2: карта идущей задачи — тёмный экран с платой вместо циферблата (padpult.js taskMap) */
   /* цвета карты — по теме: тёмная — ночной экран, светлая — светлая «плата» в тон блокнота (владелец 06.12: «не чёрным пятном») */
   body { --tm-bg1: #16204a; --tm-bg2: #0a1030; --tm-bg3: #050817; --tm-sig: #5ff3ff; --tm-dim: #3a4a8a; --tm-cur: #ffb547; --tm-done: #45f0c2;
          --tm-err: #ff6b6b; --tm-hole: #0b1233; --tm-check: #04131a; --tm-hot: #ffffff; --tm-ink: #e8ecff; --tm-title: #ffffff; --tm-muted: #8f9bd6;
@@ -552,7 +552,7 @@
   .tm-go { flex: none; border: 0; border-radius: 10px; padding: 6px 10px; background: var(--tm-barline); color: var(--tm-sig); font: 700 11.5px "Manrope", sans-serif; cursor: pointer; }
   .tm-go:hover { filter: brightness(1.08); } .tm-go:focus-visible { outline: 2px solid var(--tm-sig); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .tm-k i { animation: none; } }
-  /* Лира 2: идущая задача на Пульте — план с отметками и полоса хода */
+  /* Катя 2: идущая задача на Пульте — план с отметками и полоса хода */
   .pu-task { flex: none; display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 18px; background: var(--pu-card); box-shadow: var(--pu-lift); max-height: 46%; overflow-y: auto; scrollbar-width: thin; }
   .pu-task .pu-k { color: var(--pu-think); }
   .pu-task > b { font-size: 14px; line-height: 1.35; }
@@ -613,7 +613,7 @@
   .pu-ri { font-size: 13px; line-height: 1.4; }
   button.pu-ri { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   button.pu-ri:hover { text-decoration: underline; } button.pu-ri:focus-visible { outline: 2px solid var(--pu-radar); outline-offset: 2px; border-radius: 4px; }
-  /* «Облако Лиры» — вкладка-флешка рядом с «Пультом» (ui/padcloud.js) */
+  /* «Облако Кати» — вкладка-флешка рядом с «Пультом» (ui/padcloud.js) */
   /* вплотную к «Пульту» — одна пара «режимов» блокнота; при обычной ширине (440) два листа по-прежнему влезают без «⌄» */
   .tab.cl { width: 27px; padding: 6px 0; justify-content: center; margin-left: -2px; } .tab.pt[hidden] + .tab.cl { margin-left: 0; } .tab.cl .cl-usb { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
   .tab.cl:hover .cl-usb { transform: translateY(-1.5px); } .tab.cl.on { color: var(--pu-think); }
@@ -794,7 +794,7 @@
   <div id="ask" role="alertdialog"><b id="ask-t"></b><button id="ask-no">Нет</button><button class="danger" id="ask-yes">Удалить</button></div>
 </div>
 <script src="assets/skins.js"></script>
-<script src="assets/dewiar.js"></script>
+<script src="assets/katya3.js"></script>
 <script src="assets/dialog.js"></script>
 <script src="assets/ctxmenu.js"></script>
 <script src="assets/padmd.js"></script>

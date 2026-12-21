@@ -5,7 +5,7 @@
 группа по more_tools — подсказка собирается заново, с её правилами."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import answer_prompt as A  # noqa: E402
 fails = []
@@ -66,7 +66,7 @@ sysp = "ХАРАКТЕР" + old_r + "НАВЫКИ"
 e._rule_names = {"web_search", "calc", "play_radio"}
 new_r = e._tool_rules()
 ok(sysp.replace(old_r, new_r, 1) == "ХАРАКТЕР" + new_r + "НАВЫКИ" and "МУЗЫКА" in new_r and "МУЗЫКА" not in old_r, "пришла группа — правила заменены на месте, остальное цело")
-ok('"rules_with_tools": "auto"' in (ROOT / "core/settings.py").read_text(encoding="utf-8"), "по умолчанию — auto (облако Dewiar, стенд 08.12)")
+ok('"rules_with_tools": "auto"' in (ROOT / "core/settings.py").read_text(encoding="utf-8"), "по умолчанию — auto (облако YaPro Katya_3 Осмысление, стенд 08.12)")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 print("ALL OK" if not fails else "")
 sys.exit(1 if fails else 0)

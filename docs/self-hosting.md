@@ -1,7 +1,7 @@
-# Dewiar на своём сервере и сайте
+# YaPro Katya_3 Осмысление на своём сервере и сайте
 
 Для владельца сайта и администратора: как выпускать обновления, раздавать модели и готовые настройки, поднять
-сервер речи и держать Dewiar включённым круглосуточно. Сайт dewiar.pro (облако, вход, боты Telegram и MAX) в эту
+сервер речи и держать YaPro Katya_3 Осмысление включённым круглосуточно. Сайт katya3.local (облако, вход, боты Telegram и MAX) в эту
 копию не входит.
 
 ## Выпуск версии одной командой
@@ -14,25 +14,25 @@ android/tools/build_apk.sh                       # приложение Android 
 
 Клиенты видят новую версию сами («Доступна версия…»), текст «Что нового» берётся из `RELEASE_NOTES.md`.
 
-## Ассистент круглосуточно: `dewiar-server`
+## Ассистент круглосуточно: `katya3-server`
 
 Тот же пакет на сервере (Ubuntu/Debian, без экрана и звука) берёт большие задачи с телефона, отвечает в Telegram,
 ведёт напоминания и календари, даже когда домашний компьютер выключен. Для телефона это ещё один компьютер в
 вашем аккаунте.
 
 ```bash
-sudo apt install ./dewiar-assistant_X.Y.Z_all.deb
-sudo dewiar-server setup      # логин dewiar.pro, адрес и имя модели (пусто — модели Dewiar по аккаунту)
-sudo dewiar-server status     # log — журнал, restart | stop | remove
+sudo apt install ./katya3-assistant_X.Y.Z_all.deb
+sudo katya3-server setup      # логин katya3.local, адрес и имя модели (пусто — модели YaPro Katya_3 Осмысление по аккаунту)
+sudo katya3-server status     # log — журнал, restart | stop | remove
 ```
 
-Служба `dewiar-server.service` работает от пользователя `dewiar-assistant`, данные — в `/var/lib/dewiar-assistant`.
+Служба `katya3-server.service` работает от пользователя `katya3-assistant`, данные — в `/var/lib/katya3-assistant`.
 Пароль никуда не записывается — только токен входа. Есть Ollama или vLLM рядом — укажите его адрес
 (`http://127.0.0.1:11434/v1`), и задачи будут думать своей моделью.
 
 ## Обновления и модели со своего сайта
 
-Раз в 6 часов (и через минуту после запуска) ассистент проверяет адрес `https://dewiar.pro/dwrapp/latest.json`.
+Раз в 6 часов (и через минуту после запуска) ассистент проверяет адрес `https://katya3.local/dwrapp/latest.json`.
 Если там новая версия, он скачивает пакет, сверяет контрольную сумму и показывает кнопку «Установить» в виджете и в
 студии («О программе»). GNOME спросит пароль, и ассистент перезапустится уже новым. Терминал не нужен.
 
@@ -43,23 +43,23 @@ sudo dewiar-server status     # log — журнал, restart | stop | remove
 **Как выложить на сервер.** Первый раз выполните команду, она скачает на сервер все модели (≈0,7 ГБ) и положит пакет:
 
 ```bash
-python3 tools/publish_update.py dewiar-assistant_X.Y.Z_all.deb /var/www/dewiar.pro/dwrapp --models
+python3 tools/publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --models
 ```
 
 Для каждой следующей версии достаточно так:
 
 ```bash
-python3 tools/publish_update.py dewiar-assistant_X.Y.Z_all.deb /var/www/dewiar.pro/dwrapp --notes "Что нового"
+python3 tools/publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --notes "Что нового"
 ```
 
-Путь к папке укажите свой. Главное — чтобы сайт отдавал её как `https://dewiar.pro/dwrapp/`. Нужен только Python 3,
+Путь к папке укажите свой. Главное — чтобы сайт отдавал её как `https://katya3.local/dwrapp/`. Нужен только Python 3,
 установка библиотек не требуется. В папке появятся `latest.json`, пакеты (старые остаются, на них можно откатиться) и `models/`.
 
 Папка публичная, поэтому в ней только пакеты и модели. `.env`, базы данных и всё служебное держите вне её. Для nginx
 полезно запретить скрытые файлы:
 
 ```nginx
-location /dwrapp/ { alias /var/www/dewiar.pro/dwrapp/; location ~ /\. { deny all; } }
+location /dwrapp/ { alias /var/www/katya3.local/dwrapp/; location ~ /\. { deny all; } }
 ```
 
 Другой адрес можно указать в студии: «О программе» → «Адрес обновлений».
@@ -68,23 +68,23 @@ location /dwrapp/ { alias /var/www/dewiar.pro/dwrapp/; location ~ /\. { deny all
 
 Три способа, от простого к «ноль кликов»:
 
-1. **Файл.** Настройте Dewiar у себя → «Подключение» → «Экспортировать» (ключи по умолчанию не
-   попадают в файл). Отправьте файл `.dewiar` — у пользователя он откроется двойным щелчком.
-2. **Адрес сервера.** `server/install-server.sh` сам создаёт `/etc/dewiar-server/dewiar.json`
-   и отдаёт его по адресу `http://сервер:8090/.well-known/dewiar.json`. Пользователь вводит
+1. **Файл.** Настройте YaPro Katya_3 Осмысление у себя → «Подключение» → «Экспортировать» (ключи по умолчанию не
+   попадают в файл). Отправьте файл `.katya3` — у пользователя он откроется двойным щелчком.
+2. **Адрес сервера.** `server/install-server.sh` сам создаёт `/etc/katya3-server/katya3.json`
+   и отдаёт его по адресу `http://сервер:8090/.well-known/katya3.json`. Пользователь вводит
    `сервер:8090` и код доступа — всё. Если перенесёте файл на свой домен
-   (`https://dewiar.ru/.well-known/dewiar.json`), достаточно ввести `dewiar.ru`.
-   Кнопка для сайта: `<a href="dewiar://connect?server=dewiar.ru">Подключить Dewiar</a>`.
+   (`https://katya3.ru/.well-known/katya3.json`), достаточно ввести `katya3.ru`.
+   Кнопка для сайта: `<a href="katya3://connect?server=katya3.ru">Подключить YaPro Katya_3 Осмысление</a>`.
    Клиенты при каждом запуске тихо обновляют с этого адреса модель, распознавание, голос и навыки.
    Программы MCP и разрешения так не меняются — для них нужно согласие пользователя.
-3. **Свой пакет.** Положите свой `provision.json` (пример — `server/dewiar.example.json`) и соберите:
+3. **Свой пакет.** Положите свой `provision.json` (пример — `server/katya3.example.json`) и соберите:
    `PROVISION=provision.json tools/build_deb.sh dist`. У всех, кто поставит такой пакет, всё
    настроено с первого запуска.
 
 В описании можно попросить код доступа: `"key": {"required": true, "hint": "…"}`, а в адресах
 и ключах написать `${KEY}` — туда подставится код, который введёт пользователь.
 
-## Сервер речи и моделей: Dewiar Server
+## Сервер речи и моделей: YaPro Katya_3 Осмысление Server
 
 Папка `server/` ставится на машину с GPU (там же, где vLLM):
 

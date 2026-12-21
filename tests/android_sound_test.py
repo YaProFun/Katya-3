@@ -4,7 +4,7 @@ Java проверяется по исходникам (сборка — android/
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -14,7 +14,7 @@ def ok(c, m):
         fails.append(m)
 
 
-SRC = ROOT / "android/src/pro/dewiar/app"
+SRC = ROOT / "android/src/pro/katya3/app"
 raw = ROOT / "android/res/raw"
 # 28.10: пять звонков, выбрал владелец (звуки Android Open Source Project, Apache 2.0 — NOTICE); фирменный — «Пульс»
 names = ["signature", "noon", "night", "wave", "sparks"]

@@ -6,7 +6,7 @@
 import datetime as dt, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     ok(re.search(r"Потрачено 6 ", r["hero"]) and "+3" in r["hero"] and "и ещё 25 USD" in r["hero"], f"«Потрачено» — только своя валюта; доходы; доллары одной суммой: {r['hero']!r}")
     ok(r["day"].startswith("−6"), f"сумма дня — траты в своей валюте: {r['day']!r}")
     ok("4 записи" in r["k"], f"записей — все: {r['k']!r}")
-    ph.screenshot(path=str(Path(os.environ.get("DEWIAR_SHOTS", tempfile.gettempdir())) / "money_list1431.png"))
+    ph.screenshot(path=str(Path(os.environ.get("KATYA3_SHOTS", tempfile.gettempdir())) / "money_list1431.png"))
     n0 = ph.evaluate("money().length")
     ph.evaluate("() => [...document.querySelectorAll('.spp-it')].find(x => x.classList.contains('inc')).querySelector('.x').click()"); ph.wait_for_timeout(200)
     ok(ph.evaluate("money().length") == n0 - 1 and not ph.evaluate("money().some(x => x.id === 'i1')"), "доход удаляется из списка, как трата")

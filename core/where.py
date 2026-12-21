@@ -1,15 +1,15 @@
-"""«Где сейчас Лира» — запасной адрес сайта (владелец 03.12: «где-то лежит текстовый файлик, и мы в нём просто меняем
-домен на другой»; подпись — тем же ключом, что Android: «можно тем же ключом?»). Если dewiar.pro пропадёт совсем
+"""«Где сейчас Катя» — запасной адрес сайта (владелец 03.12: «где-то лежит текстовый файлик, и мы в нём просто меняем
+домен на другой»; подпись — тем же ключом, что Android: «можно тем же ключом?»). Если katya3.local пропадёт совсем
 (отобрали, не продлился, заблокирован навсегда), программы прочитают новый адрес из открытого репозитория на GitHub.
 
-Файл where.txt (корень dwr-git/dewiar-app, исходник — where.txt этого репозитория, подписывает tools/where_sign.py):
+Файл where.txt (корень dwr-git/katya3-app, исходник — where.txt этого репозитория, подписывает tools/where_sign.py):
 
-    Dewiar · где сейчас Лира
-    host=dewiar.pro
+    YaPro Katya_3 Осмысление · где сейчас Катя
+    host=katya3.local
     since=2026-12-03
     sig=<base64 RSA-SHA256 (PKCS#1 v1.5) по строкам выше, каждая с переводом строки>
 
-Подпись проверяется открытой частью ключа подписи Android (RSA 3072, сертификат CN=Dewiar — тот же, что в каждом APK);
+Подпись проверяется открытой частью ключа подписи Android (RSA 3072, сертификат CN=YaPro Katya_3 Осмысление — тот же, что в каждом APK);
 не сошлась — файл не значит ничего, поэтому подменить адрес чужим нельзя. Закрытый ключ — только у владельца.
 Здесь — только разбор и проверка (без сети и без сторонних библиотек: проверка RSA — одно возведение в степень)."""
 import base64
@@ -17,11 +17,11 @@ import hashlib
 import hmac
 import re
 
-BASE = "dewiar.pro"
-URLS = ("https://raw.githubusercontent.com/dwr-git/dewiar-app/main/where.txt",
-        "https://github.com/dwr-git/dewiar-app/raw/main/where.txt")
-HEAD = "Dewiar · где сейчас Лира"
-# открытая часть ключа подписи Android (keytool -exportcert -alias dewiar; e = 65537)
+BASE = "katya3.local"
+URLS = ("https://raw.githubusercontent.com/dwr-git/katya3-app/main/where.txt",
+        "https://github.com/dwr-git/katya3-app/raw/main/where.txt")
+HEAD = "YaPro Katya_3 Осмысление · где сейчас Катя"
+# открытая часть ключа подписи Android (keytool -exportcert -alias katya3; e = 65537)
 PUB_E = 65537
 PUB_N = int(
     "ac94e79404bb576c931c6118110a72abbf8ef19f0c13063799c6ec8de5847c85f9165e0e21f95f2b0d48f3de67b2d9f4"
@@ -77,7 +77,7 @@ import json  # noqa: E402
 import logging  # noqa: E402
 import time  # noqa: E402
 
-log = logging.getLogger("dewiar.where")
+log = logging.getLogger("katya3.where")
 EVERY = 24 * 3600                          # проверять раз в сутки; не вышло (нет GitHub) — через час
 RETRY = 3600
 
@@ -102,7 +102,7 @@ def fetch(get=None, timeout=12.0):
 
 class Watch:
     """Хранит последний проверенный адрес (state/where.json) и раз в сутки сверяет его с GitHub. Новый адрес —
-    сразу в сеть (net.set_moved): все запросы к dewiar.pro идут туда; вернули dewiar.pro — обратно."""
+    сразу в сеть (net.set_moved): все запросы к katya3.local идут туда; вернули katya3.local — обратно."""
 
     def __init__(self, state_dir, apply, get=None):
         self.path, self.apply, self.get = state_dir / "where.json", apply, get
@@ -123,7 +123,7 @@ class Watch:
         if d.get("since", "") < self.cur.get("since", ""):  # старее того, что уже знаем (кэш GitHub) — не откатываемся
             return True
         if d.get("host") != self.cur.get("host"):
-            log.warning("Сайт Лиры теперь: %s (с %s) — по подписанному where.txt", d["host"], d["since"])
+            log.warning("Сайт Кати теперь: %s (с %s) — по подписанному where.txt", d["host"], d["since"])
             self.apply(d["host"])
         self.cur = dict(d, at=int(time.time()))
         try:

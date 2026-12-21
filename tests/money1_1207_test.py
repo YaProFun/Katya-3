@@ -4,10 +4,10 @@ llm.money1 (по умолчанию выключено — сначала сте
 исправление (money_fix) остаётся отдельным — с подтверждением человека; быстрое подтверждение понимает и «Деньги»."""
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st")
+os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg"); os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 import tools_money as TM  # noqa: E402
 import fast_confirm as F  # noqa: E402
 from money import Money  # noqa: E402

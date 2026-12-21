@@ -1,7 +1,7 @@
 """№519 (04.11, телефон 0.9.18, «Раньше сама обновлялась, сейчас нет»; на «обновись» модель ответила «Я не могу обновить
 саму себя»). «Обновись», «проверь обновления», «есть новая версия?» — делом и без модели: есть новее — «Есть новая версия
 X — обновляю» и открывается обновление; нет — «У вас последняя версия». Обычные фразы со словом «обнови» сюда не попадают.
-№528 (04.11, владелец, снимок): на «обновись» Лира ответила моделью «Я не могу обновить себя самостоятельно — я уже работаю
+№528 (04.11, владелец, снимок): на «обновись» Катя ответила моделью «Я не могу обновить себя самостоятельно — я уже работаю
 на актуальной версии». Фраза была сказана в 09:25 на 0.9.20 (журнал: «что нового: 0.9.18 → 0.9.20» в 08:38, 0.9.21 — только
 в 16:47) — быстрого ответа тогда ещё не было. Теперь фраз больше («обновись до последней», «обнови себя», «проверь, есть ли
 новая версия», «у тебя последняя версия?», «какая у тебя версия»), а что мимо — у модели действие app_update, правило в
@@ -9,7 +9,7 @@ X — обновляю» и открывается обновление; нет 
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,19 +32,19 @@ errs = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 844})
     pg.on("pageerror", lambda x: errs.append(str(x)))
-    pg.route("https://dewiar.pro/dwrapp/latest.json", lambda r: r.fulfill(status=200, body=json.dumps({"android": {"version": LATEST["v"], "apk": "Dewiar.apk", "sha256": "x"}}),
+    pg.route("https://katya3.local/dwrapp/latest.json", lambda r: r.fulfill(status=200, body=json.dumps({"android": {"version": LATEST["v"], "apk": "Katya3.apk", "sha256": "x"}}),
                                                                       headers={"Access-Control-Allow-Origin": "*", "Content-Type": "application/json"}))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
     pg.evaluate("() => { const i = D.info; D.info = () => JSON.stringify(Object.assign(JSON.parse(i ? i() || '{}' : '{}'), { version: '0.9.18' })); window.updChecked = 0; const c = checkUpdate; checkUpdate = (m) => { updChecked++; return c(m); }; window.updGets = 0; D.updateGet = () => { updGets++; }; }")
     # рецензия 0.82: «проверь обновления», «есть новая версия?» — сказать и показать, но не скачивать
-    for q in ("Лира, проверь обновления", "есть новая версия?", "обновление есть?"):
+    for q in ("Катя, проверь обновления", "есть новая версия?", "обновление есть?"):
         r = pg.evaluate("async (q) => (await quick(q)) || null", q)
         pg.wait_for_timeout(900)
         ok(r and "0.9.99" in r["say"] and "обновись" in r["say"] and "обновляю" not in r["say"] and pg.evaluate("updGets") == 0,
            f"«{q}» при новой версии — «Скажите „обновись“», без скачивания: {r and r['say']}")
     ok(pg.evaluate("updChecked") >= 1 and pg.evaluate("!!document.querySelector('#upd-go')"), "«О приложении» открыто, кнопка «Обновить» — для человека")
     pg.evaluate("() => { const s = document.querySelector('#sh-set'); if (s) s.classList.remove('on'); }")
-    for q in ("Обновись", "Лира, обнови приложение", "установи обновление"):
+    for q in ("Обновись", "Катя, обнови приложение", "установи обновление"):
         pg.evaluate("window.updGets = 0")
         r = pg.evaluate("async (q) => (await quick(q)) || null", q)
         ok(r and "0.9.99" in r["say"] and "обновляю" in r["say"], f"«{q}» при новой версии — делом, без модели: {r}")
@@ -58,14 +58,14 @@ with sync_playwright() as p:
        f"детский режим: «Обновление ставит взрослый», без скачивания и PIN: {r and r['say']}")
     pg.evaluate("() => { S.kids.on = false; }")
     LATEST["v"] = "0.9.18"
-    r = pg.evaluate("async () => (await quick('Лира, проверь обновления')) || null")
+    r = pg.evaluate("async () => (await quick('Катя, проверь обновления')) || null")
     ok(r and "последняя версия" in r["say"] and "0.9.18" in r["say"], f"«проверь обновления» без новой — «У вас последняя версия»: {r}")
     for q in ("есть новая версия?", "обнови приложение"):
         r = pg.evaluate("async (q) => (await quick(q)) || null", q)
         ok(r and "последняя версия" in r["say"], f"«{q}» — тоже: {r and r['say']}")
     # №528: больше фраз — и всё без модели
     LATEST["v"] = "0.9.99"
-    for q in ("Лира, обновись до последней версии", "обнови себя", "обновись, пожалуйста", "поставь новую версию", "давай обновимся"):
+    for q in ("Катя, обновись до последней версии", "обнови себя", "обновись, пожалуйста", "поставь новую версию", "давай обновимся"):
         pg.evaluate("window.updGets = 0")
         r = pg.evaluate("async (q) => (await quick(q)) || null", q)
         pg.wait_for_timeout(900)

@@ -5,7 +5,7 @@
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -23,7 +23,7 @@ css = (ROOT / "ui/prompter.html").read_text(encoding="utf-8")
 m = re.search(r"PROMPTER_BAR, PROMPTER_BTNS = (\d+), (\d+)", app)
 ok(m and int(m.group(1)) >= 14 + 32 + 10 and "header { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px 20px;" in css,
    "зона перетаскивания совпадает с заголовком суфлёра (14 + кнопка 32 + 10)")
-TXT = "Перевод по реквизитам: IBAN BY00TEST0000000000000000\nДонат: https://donate.example/dewiar_test.\n<b>не тег</b>"
+TXT = "Перевод по реквизитам: IBAN BY00TEST0000000000000000\nДонат: https://donate.example/katya3_test.\n<b>не тег</b>"
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     pg = b.new_page(viewport={"width": 1500, "height": 950}); pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     r = pg.evaluate("""() => { const el = $('#cc-topup'); const a = el.querySelector('a[data-ext]'); a.click();
       return [getComputedStyle(el).userSelect, a.textContent, window._opened, el.querySelectorAll('b').length, el.textContent.includes('<b>не тег</b>')]; }""")
-    ok(r == ["text", "https://donate.example/dewiar_test", "https://donate.example/dewiar_test", 0, True],
+    ok(r == ["text", "https://donate.example/katya3_test", "https://donate.example/katya3_test", 0, True],
        f"как пополнить: выделяется, ссылка (без точки в конце) открывается в браузере, чужой HTML — просто текст: {r}")
     r = pg.evaluate("""() => { const t = [...document.querySelectorAll('#wz .wtile')], cs = getComputedStyle(t[1]);
       const rows = new Set(t.map(x => Math.round(x.getBoundingClientRect().top))), wz = $('#wz').getBoundingClientRect(), last = t[t.length - 1].getBoundingClientRect();

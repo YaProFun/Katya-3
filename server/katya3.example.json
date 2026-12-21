@@ -1,0 +1,4 @@
+{"katya3": 1, "name": "YaPro Katya_3 Осмысление Cloud", "url": "https://katya3.example/.well-known/katya3.json",
+ "llm": {"active": "cloud", "profiles": {"cloud": {"name": "YaPro Katya_3 Осмысление Cloud", "kind": "openai", "base_url": "https://katya3.example/v1", "model": "qwen3"}}},
+ "stt": {"engine": "remote", "remote": {"base_url": "https://katya3.example/stt/v1"}},
+ "persona": "katya"}

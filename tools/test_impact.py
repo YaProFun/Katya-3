@@ -1,9 +1,9 @@
 """Выбор проверок по изменению (15.11, владелец: «выпуски стали очень долгими… неужели нет подходов, которые сделали бы
-Лиру гипер развиваемой»). Полный набор — ~750 проверок и час; изменение обычно трогает несколько файлов, и нужны только
+Катю гипер развиваемой»). Полный набор — ~750 проверок и час; изменение обычно трогает несколько файлов, и нужны только
 проверки, которые эти файлы читают, — плюс «дымовые» (запуск, разговор, голос, «Мой день»).
 
 Карта «проверка → файлы» (tests/impact.json) строится из двух источников:
-  1. запись прогона: DEWIAR_TRACE_DIR=<папка> bash tests/run_quick.sh — каждый процесс Python каждой проверки (и ядро,
+  1. запись прогона: KATYA3_TRACE_DIR=<папка> bash tests/run_quick.sh — каждый процесс Python каждой проверки (и ядро,
      которое она запускает) пишет, какие файлы проекта открыл и какие модули импортировал (tests/trace/sitecustomize.py);
   2. текст самой проверки: пути файлов проекта, которые в нём названы (страницы в браузере, node-скрипты, чтение
      исходников), а страница студии или виджета тянет за собой всю свою папку.
@@ -155,7 +155,7 @@ def changed(base):
     return sorted(out)
 
 
-VERSION_FILES = ("core/version.py", "packaging/dewiar-setup", "packaging/DEBIAN/control", "android/src/pro/dewiar/app/BuildInfo.java")
+VERSION_FILES = ("core/version.py", "packaging/katya3-setup", "packaging/DEBIAN/control", "android/src/pro/katya3/app/BuildInfo.java")
 VERSION_LINE = re.compile(r'^(?:VERSION\s*=\s*"[\d.]+"|Version:\s*[\d.]+|public static final (?:String VERSION\s*=\s*"[\d.]+"|int CODE\s*=\s*\d+);)\s*$')
 
 
@@ -808,10 +808,10 @@ def text_pick(f, base, deps, have):
 
 
 PARSER_TOPICS = {
-    "android/assets/www/moneyparse.js": r"moneyparse|DewiarMoney|corpus_money|трат|расход|потратил|чек\b|money",
-    "android/assets/www/whenparse.js": r"whenparse|DewiarWhen|corpus_dela|напомн|будильник|таймер|перенес",
-    "android/assets/www/noteparse.js": r"noteparse|DewiarNote|corpus_notes|заметк|список|списк",
-    "android/assets/www/leadparse.js": r"leadparse|DewiarLead|corpus_|лира,|обращени",
+    "android/assets/www/moneyparse.js": r"moneyparse|Katya3Money|corpus_money|трат|расход|потратил|чек\b|money",
+    "android/assets/www/whenparse.js": r"whenparse|Katya3When|corpus_dela|напомн|будильник|таймер|перенес",
+    "android/assets/www/noteparse.js": r"noteparse|Katya3Note|corpus_notes|заметк|список|списк",
+    "android/assets/www/leadparse.js": r"leadparse|Katya3Lead|corpus_|катя,|обращени",
 }
 BY_UNIT = {}       # проверка -> изменённые функции, которые она покрывает (только выбранные «по функциям»)
 MUST = set()       # выбранные по другим причинам (читают исходник, называют константу, ключ, по файлу) — их не прореживаем
@@ -1000,7 +1000,7 @@ def pick(base=None, verbose=True):
 
 def fast(res, why):
     """Быстрый круг перед выпуском (владелец 12.12: «последние дни я в основном жду»): из выбранных — без тяжёлых (шли в
-    полном прогоне дольше DEWIAR_FAST_SEC, по умолчанию 25 с: браузер, ядро целиком). Тяжёлые — в полном прогоне после
+    полном прогоне дольше KATYA3_FAST_SEC, по умолчанию 25 с: браузер, ядро целиком). Тяжёлые — в полном прогоне после
     выпуска, в фоне. Дымовые и новые (времени ещё нет) — всегда. ALL — весь набор без тяжёлых."""
     try:
         secs = json.loads(MAP.read_text(encoding="utf-8")).get("secs") or {}
@@ -1008,7 +1008,7 @@ def fast(res, why):
         secs = {}
     if not secs:
         return res, why + ["быстрого круга нет: в карте нет времени проверок (нужен полный прогон с записью)"]
-    lim = int(os.environ.get("DEWIAR_FAST_SEC") or 25)
+    lim = int(os.environ.get("KATYA3_FAST_SEC") or 25)
     pool = sorted(runner_tests()) if res == "ALL" else list(res)
     keep = [t for t in pool if t in SMOKE or secs.get(t, 0) < lim]
     late = len(pool) - len(keep)
@@ -1017,11 +1017,11 @@ def fast(res, why):
 
 def cover(res, why):
     """Быстрый круг, прореживание (владелец 18.12: «выпуски по 3 часа… нужно по нескольку в день»): изменённую функцию ядра
-    (engine_answer, tools) покрывают сотни проверок — гонять все не нужно. Каждой изменённой функции — до DEWIAR_COVER самых
+    (engine_answer, tools) покрывают сотни проверок — гонять все не нужно. Каждой изменённой функции — до KATYA3_COVER самых
     быстрых проверок, что её задевают (по умолчанию 15); выбранное по другим причинам, дымовые и новые — целиком. Замер на
     выпуске 1.2.0: 663 проверки (~45 мин) → 185 (~13 мин), и все настоящие провалы того дня (спрячься, беседа, плагины, слова,
     фото) попали бы в круг. Остальное — полный прогон после выпуска, в фоне."""
-    k = int(os.environ.get("DEWIAR_COVER") or 15)
+    k = int(os.environ.get("KATYA3_COVER") or 15)
     if res == "ALL" or k <= 0 or not BY_UNIT:
         return res, why
     try:
@@ -1050,7 +1050,7 @@ def main(argv):
         return 0
     if len(argv) >= 2 and argv[1] == "pick":
         res, why = pick(argv[2] if len(argv) > 2 else None)
-        if os.environ.get("DEWIAR_FAST"):
+        if os.environ.get("KATYA3_FAST"):
             res, why = cover(res, why)
             res, why = fast(res, why)
         for w in why:

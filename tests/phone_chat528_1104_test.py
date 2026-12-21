@@ -8,7 +8,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 fails = []
 
@@ -28,9 +28,9 @@ shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 HIST = [{"role": "user", "content": "обновись"},
-        {"role": "assistant", "content": "Есть новая версия 0.9.22 — обновляю. Всё ваше сохранится.", "who": "lira"},
-        {"role": "user", "content": "стоп"}, {"role": "assistant", "content": "Хорошо.", "who": "lira"},
-        {"role": "assistant", "content": "Привет, Миша! С возвращением — день уже в самом разгаре. За окном пасмурно и +4, так что куртка не помешает.", "who": "lira"}]
+        {"role": "assistant", "content": "Есть новая версия 0.9.22 — обновляю. Всё ваше сохранится.", "who": "katya"},
+        {"role": "user", "content": "стоп"}, {"role": "assistant", "content": "Хорошо.", "who": "katya"},
+        {"role": "assistant", "content": "Привет, Миша! С возвращением — день уже в самом разгаре. За окном пасмурно и +4, так что куртка не помешает.", "who": "katya"}]
 with sync_playwright() as p:
     b = p.chromium.launch()
     for skin in ("neusky", "graphite"):
@@ -70,7 +70,7 @@ with sync_playwright() as p:
             window.ask = async (t) => { window._asked.push(t); busy = true; showYou(t); showBot('', 'wait');
               await new Promise(r => window._release = r);
               showBot('Есть версия 0.9.22. Скажите «обновись» — обновлю.');
-              history.push({ role: 'user', content: t }, { role: 'assistant', content: 'Есть версия 0.9.22. Скажите «обновись» — обновлю.', who: 'lira', t: Date.now() }); saveH(); busy = false; }; }""")
+              history.push({ role: 'user', content: t }, { role: 'assistant', content: 'Есть версия 0.9.22. Скажите «обновись» — обновлю.', who: 'katya', t: Date.now() }); saveH(); busy = false; }; }""")
         pg.fill("#htyped", "Проверь, есть ли новая версия"); pg.wait_for_timeout(100)
         ok(not pg.evaluate("document.querySelector('#hsend').disabled"), f"{skin}: набрали — «Отправить» активна")
         pg.click("#hsend"); pg.wait_for_timeout(250)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
         ok(done["open"] and any("Проверь, есть ли новая версия" in m for m in done["msgs"]) and any("Есть версия 0.9.22" in m for m in done["msgs"])
            and not done["live"], f"{skin}: ответ пришёл — в ленте из истории, без дубля: {done['msgs'][-2:]}")
         # длинная лента — поле на месте, последний ответ над ним
-        pg.evaluate("""() => { for (let i = 0; i < 14; i++) history.push({ role: 'user', content: 'Вопрос ' + i }, { role: 'assistant', content: 'Ответ номер ' + i + '. ' + 'Текст ответа. '.repeat(6), who: 'lira' }); saveH(); }""")
+        pg.evaluate("""() => { for (let i = 0; i < 14; i++) history.push({ role: 'user', content: 'Вопрос ' + i }, { role: 'assistant', content: 'Ответ номер ' + i + '. ' + 'Текст ответа. '.repeat(6), who: 'katya' }); saveH(); }""")
         pg.wait_for_timeout(300)
         lg = pg.evaluate("""() => { const sh = document.querySelector('#sh-hist'), c = document.querySelector('#hcomp').getBoundingClientRect(), last = [...document.querySelectorAll('#hlist > .msg')].pop().getBoundingClientRect();
             return { scroll: sh.scrollHeight > sh.clientHeight, cb: c.bottom, sb: sh.getBoundingClientRect().bottom, lastB: last.bottom, ct: c.top }; }""")

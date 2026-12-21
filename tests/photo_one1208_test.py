@@ -15,7 +15,7 @@ import base64, io, json, os, sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -34,7 +34,7 @@ mock = """window.CALLS = []; window.DL = []; const A = %s, B = %s, C = %s; let k
 window.HIST = [{ path: "Рисунки/Фото/Горы.png", name: "Горы", thumb: A, w: 1536, h: 864, prompt: "горы" },
   { path: "Рисунки/Фото/Шапка.png", name: "Шапка", thumb: C, w: 2560, h: 1440, banner: { fmt: "yt_banner", title: "Готовим", sub: "", font: "bright", place: "center", bg: "Рисунки/Фото/Фоны/a.png", prompt: "кухня" } }];
 const FMT = [{ id: "yt_banner", name: "Шапка YouTube", w: 2560, h: 1440, hint: "", safe: [0.2, 0.3, 0.8, 0.7] }, { id: "avatar", name: "Аватар", w: 800, h: 800, hint: "", safe: [0, 0, 1, 1] }];
-window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
+window.katya3 = { run: async (tool, a) => { CALLS.push([tool, a]);
   if (tool === "photo_status") return { ok: true, data: { gen: true, edit: true, left: 9 } };
   if (tool === "photo_history") return { ok: true, data: { items: HIST.map(x => Object.assign({}, x)) } };
   if (tool === "photo_get") { const h = HIST.find(x => x.path === a.path) || {}; return { ok: true, data: Object.assign({}, h, { src: h.thumb || A }) }; }
@@ -50,7 +50,7 @@ window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
   return { ok: false, error: "нет" }; }, download: async (d, n) => { DL.push(n); return "/home/me/" + n; },
   open: async () => true, ask: async () => true, plugin: { id: "photo" } };""" % (json.dumps(A), json.dumps(B), json.dumps(C))
 ui = (ROOT / "data/plugins/photo/ui.html").read_text(encoding="utf-8")
-shots = os.environ.get("DEWIAR_SHOTS")
+shots = os.environ.get("KATYA3_SHOTS")
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1280, "height": 980})
     pg.on("pageerror", lambda e: errs.append(str(e)))

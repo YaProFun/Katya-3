@@ -10,10 +10,10 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, subprocess, sys, tempfile, types
 from pathlib import Path
 from unittest import mock
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -27,7 +27,7 @@ import tools  # noqa: E402
 fake = types.SimpleNamespace(shell=lambda *a, **k: (_ for _ in ()).throw(subprocess.TimeoutExpired("powershell", 30)))
 import tools_base  # noqa: E402 — флаги и winsys — в основе действий (1.0.8)
 with mock.patch.object(tools_base, "WIN", True), mock.patch.object(tools_base, "winsys", fake, create=True), \
-        mock.patch.dict(os.environ, {"DEWIAR_DRY_TOOLS": ""}):
+        mock.patch.dict(os.environ, {"KATYA3_DRY_TOOLS": ""}):
     try:
         r = tools.t_run_command({"command": "Get-ChildItem Z:\\ -Recurse"}, {})
     except subprocess.TimeoutExpired:
@@ -65,7 +65,7 @@ with mock.patch.object(settings.sys if hasattr(settings, "sys") else sys, "platf
 
 import llm, httpx  # noqa: E402,E401
 ok(llm.NO_MONEY_RX.search("You have no credits remaining. Add credits") is not None, "«no credits remaining» — нет денег")
-t = llm._humanize(httpx.RemoteProtocolError("Server disconnected without sending a response."), "https://dewiar.pro/x")
+t = llm._humanize(httpx.RemoteProtocolError("Server disconnected without sending a response."), "https://katya3.local/x")
 ok("оборвал связь" in t and "Server" not in t, f"разрыв — по-русски: {t!r}")
 class R:  # ответ 400 с ошибкой шаблона LM Studio
     status_code = 400; text = '{"error":"Error rendering prompt with jinja template: No user query found in messages."}'
@@ -92,7 +92,7 @@ out = "".join(t.feed(txt[i:i + 5]) for i in range(0, len(txt), 5)) + t.tail()
 ok(out == "Сейчас узнаю." and t.calls() == [{"name": "weather", "args": {"city": "Москва", "days": 1}}], f"DSML на компьютере: {out!r} {t.calls()}")
 t = llm.ToolTagStripper()
 ok(t.feed("Вот знак <｜ и текст.") + t.tail() == "Вот знак <｜ и текст.", "похожий на DSML текст — не теряется")
-# №301/№304: open-meteo не открылся — погода через сервер Dewiar, а не «прогноз не получить»
+# №301/№304: open-meteo не открылся — погода через сервер YaPro Katya_3 Осмысление, а не «прогноз не получить»
 import json as _j  # noqa: E402
 def via(kind, url):
     if "geocoding" in url:
@@ -101,10 +101,10 @@ def via(kind, url):
                      "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": [], "precipitation_probability_max": []}})
 with mock.patch.object(tools.httpx, "get", side_effect=httpx.ConnectError("timeout")):
     try:
-        w = tools.t_weather({"city": "Москва", "days": 1}, {"dewiar_web": via})
+        w = tools.t_weather({"city": "Москва", "days": 1}, {"katya3_web": via})
     except Exception as e:  # noqa: BLE001
         w = "ИСКЛЮЧЕНИЕ " + str(e)
-ok(str(w).startswith("Москва: сейчас 7°"), f"погода через сервер Dewiar: {str(w)[:60]!r}")
+ok(str(w).startswith("Москва: сейчас 7°"), f"погода через сервер YaPro Katya_3 Осмысление: {str(w)[:60]!r}")
 # №323: голос Windows (SAPI) — в отдельном процессе, сбой COM не роняет ядро
 import tts, base64 as _b  # noqa: E402,E401
 compile(tts.SAPI_PY, "sapi", "exec")

@@ -1,11 +1,11 @@
 """Перевод письма на «Главной» (владелец 15.11: «когда открываю письмо на главной, иногда хочется перевести на русский»).
 Письмо не на языке программы — в полосе над ним «Перевести на русский» (в английской программе — «Translate to
-English» для писем не на английском); перевод — Лирой тем же мозгом (pad_ai, act translate), по мере перевода;
+English» для писем не на английском); перевод — Катей тем же мозгом (pad_ai, act translate), по мере перевода;
 «Показать оригинал» — обратно; другое письмо — перевод прежнего не тянется. Письмо на языке программы — кнопки нет."""
 import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -50,17 +50,17 @@ with sync_playwright() as p:
     pg.click("#hmm-tr")
     pg.wait_for_timeout(200)
     c = [x for x in pg.evaluate("calls") if x[0] == "pad_ai"]
-    ok(c and c[0][1]["act"] == "translate" and c[0][1]["lang"] == "ru" and "6,000 AI credits" in c[0][1]["text"], f"перевод — Лирой (pad_ai translate → ru): {c[:1]}")
+    ok(c and c[0][1]["act"] == "translate" and c[0][1]["lang"] == "ru" and "6,000 AI credits" in c[0][1]["text"], f"перевод — Катей (pad_ai translate → ru): {c[:1]}")
     rid = pg.evaluate("HMM.tr.id")
     pg.evaluate("(id) => core.emit('pad_ai', { id, text: 'Не сбавляйте темп', done: false })", rid)
     pg.wait_for_timeout(150)
-    ok("Лира переводит" in pg.inner_text("#hmm-body") and "Не сбавляйте темп" in pg.inner_text("#hmm-body"), "перевод появляется по мере перевода")
+    ok("Катя переводит" in pg.inner_text("#hmm-body") and "Не сбавляйте темп" in pg.inner_text("#hmm-body"), "перевод появляется по мере перевода")
     pg.evaluate("(id) => core.emit('pad_ai', { id: 'другой', text: 'ЧУЖОЕ', done: true })", rid)
     pg.evaluate("(id) => core.emit('pad_ai', { id, text: 'Не сбавляйте темп: 6000 ИИ-кредитов в месяц.', done: true })", rid)
     pg.wait_for_timeout(150)
     body = pg.inner_text("#hmm-body")
-    ok("Перевод Лиры" in body and "6000 ИИ-кредитов" in body and "ЧУЖОЕ" not in body and "Показать оригинал" in pg.inner_text("#hmm-tr"),
-       "готово — «Перевод Лиры», чужие ответы блокнота не путаются")
+    ok("Перевод Кати" in body and "6000 ИИ-кредитов" in body and "ЧУЖОЕ" not in body and "Показать оригинал" in pg.inner_text("#hmm-tr"),
+       "готово — «Перевод Кати», чужие ответы блокнота не путаются")
     pg.click("#hmm-tr")
     pg.wait_for_timeout(150)
     ok("6,000 AI credits" in pg.inner_text("#hmm-body") and "Перевести на русский" in pg.inner_text("#hmm-tr"), "«Показать оригинал» — снова письмо")

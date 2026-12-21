@@ -1,13 +1,13 @@
-"""Студия, «Поручения» → «Приложение Dewiar» (0.55, режим «Сотрудник»; владелец: «рассчитывать только на мессенджеры не
+"""Студия, «Поручения» → «Приложение YaPro Katya_3 Осмысление» (0.55, режим «Сотрудник»; владелец: «рассчитывать только на мессенджеры не
 стоит»). Без способов — первым предложено приложение: бот не нужен, «Включить» → team_connect {ch: app}. Включено — у
-сотрудника «Печать для приложения» (team_app_invite) → окно с печатью Dewiar и ссылкой; в карточке — маленькая печать
-и ссылка; вошедшему — «в приложении Dewiar» и «Новый код» (renew, с вопросом); ушедшему — «ушла из приложения»;
-в «Как это работает» — строка «Приложение Dewiar · включено» с «Выключить». Данные — настоящий Team.public()."""
+сотрудника «Печать для приложения» (team_app_invite) → окно с печатью YaPro Katya_3 Осмысление и ссылкой; в карточке — маленькая печать
+и ссылка; вошедшему — «в приложении YaPro Katya_3 Осмысление» и «Новый код» (renew, с вопросом); ушедшему — «ушла из приложения»;
+в «Как это работает» — строка «Приложение YaPro Katya_3 Осмысление · включено» с «Выключить». Данные — настоящий Team.public()."""
 import json, os, sys, tempfile, time, types
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.setdefault("DEWIAR_HOME", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.setdefault("KATYA3_HOME", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ team.st["company"] = "Ромашка"
 exp = int(time.time()) + 13 * 86400
 team.st["members"] = {
     "m1": {"id": "m1", "name": "Анна Ким", "role": "продажи", "tg": {"id": "p1", "chat": "p1", "ch": "app"}},
-    "m2": {"id": "m2", "name": "Иван Петров", "role": "склад", "app_inv": {"link": "https://dewiar.pro/dwrapp/download.php?work=AbC123", "token": "AbC123", "expires": exp}},
+    "m2": {"id": "m2", "name": "Иван Петров", "role": "склад", "app_inv": {"link": "https://katya3.local/dwrapp/download.php?work=AbC123", "token": "AbC123", "expires": exp}},
     "m3": {"id": "m3", "name": "Ольга Сидорова", "role": "", "left": time.time()},
     "m4": {"id": "m4", "name": "Пётр Орлов", "role": ""},
 }
@@ -41,7 +41,7 @@ ok(on["connected"] and mm["m1"]["chk"] == "app" and mm["m2"]["app"]["link"].ends
 inv = json.loads(json.dumps(on))
 for m in inv["members"]:
     if m["id"] == "m4":
-        m["app"] = {"link": "https://dewiar.pro/dwrapp/download.php?work=ZzZ999", "expires": exp}
+        m["app"] = {"link": "https://katya3.local/dwrapp/download.php?work=ZzZ999", "expires": exp}
 
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
@@ -63,8 +63,8 @@ with sync_playwright() as p:
       !document.querySelector('#tm-steps-app').hidden, document.querySelector('#tm-steps-tg').hidden,
       getComputedStyle(document.querySelector('#tm-conn-bot')).display, getComputedStyle(document.querySelector('#tm-conn-app')).display,
       getComputedStyle(document.querySelector('#tm-steps-tg')).display, getComputedStyle(document.querySelector('#tm-tabs')).display]""")
-    ok(r == [True, "app", True, True, "none", "flex", "none", "none"], f"настройка: первым — «Приложение Dewiar», без токена, кнопка «Включить»: {r}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-team-app-setup.png"))
+    ok(r == [True, "app", True, True, "none", "flex", "none", "none"], f"настройка: первым — «Приложение YaPro Katya_3 Осмысление», без токена, кнопка «Включить»: {r}")
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-team-app-setup.png"))
     pg.click("#tm-chs button[data-ch=tg]")
     r = pg.evaluate("() => [document.querySelector('#tm-steps-app').hidden, !document.querySelector('#tm-steps-tg').hidden, getComputedStyle(document.querySelector('#tm-conn-bot')).display, document.querySelector('#tm-note-app').hidden]")
     ok(r == [True, True, "flex", True], f"вкладка Telegram — шаги и токен, как раньше: {r}")
@@ -73,8 +73,8 @@ with sync_playwright() as p:
        "«Включить» → team_connect {ch: app}, сразу «Сотрудники»")
     rows = pg.evaluate("() => [...document.querySelectorAll('#tm-people > li')].map(li => [li.querySelector('b').textContent, (li.querySelector('.tm-chip') || {}).textContent, [...li.querySelectorAll('.tm-pacts button')].map(x => x.textContent), !!li.querySelector('.tm-seal svg')])")
     by = {x[0]: x for x in rows}
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-team-app-people.png"))
-    ok(by["Анна Ким"][1] == "в приложении Dewiar" and "Новый код" in by["Анна Ким"][2], f"вошла в приложении — «в приложении Dewiar», «Новый код»: {by['Анна Ким']}")
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-team-app-people.png"))
+    ok(by["Анна Ким"][1] == "в приложении YaPro Katya_3 Осмысление" and "Новый код" in by["Анна Ким"][2], f"вошла в приложении — «в приложении YaPro Katya_3 Осмысление», «Новый код»: {by['Анна Ким']}")
     ok(by["Иван Петров"][1] == "ждём входа" and by["Иван Петров"][3], f"приглашён — маленькая печать и ссылка в карточке: {by['Иван Петров']}")
     ok(by["Ольга Сидорова"][1] == "ушла из приложения" and "Печать для приложения" in by["Ольга Сидорова"][2], f"ушла — видно, можно пригласить снова: {by['Ольга Сидорова']}")
     ok(by["Пётр Орлов"][1] == "ещё не приглашён" and "Печать для приложения" in by["Пётр Орлов"][2] and not any("Новая ссылка" in x for x in by["Пётр Орлов"][2]),
@@ -82,8 +82,8 @@ with sync_playwright() as p:
     pg.locator("#tm-people li", has_text="Пётр Орлов").locator("[data-app]").click(); pg.wait_for_timeout(600)
     r = pg.evaluate("() => [document.querySelector('#tm-sealdlg').open, document.querySelector('#tm-sealdlg h3').textContent, !!document.querySelector('#tm-sealdlg .tm-sealbox svg'), document.querySelector('#tm-sealdlg .tm-sealbox').classList.contains('seal'), document.querySelector('#tm-sealdlg .tm-sealnote').textContent]")
     ok(["team_app_invite", {"id": "m4", "renew": False}] in pg.evaluate("_calls") and r[0] and r[1] == "Пётр Орлов", f"«Печать для приложения» → окно с печатью: {r[:4]}")
-    ok(r[2] and r[3] and "наведёт камеру" in r[4] and "13 дней" in r[4], f"печать Dewiar, подсказка и срок: {r[4]}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-team-app-seal.png"))
+    ok(r[2] and r[3] and "наведёт камеру" in r[4] and "13 дней" in r[4], f"печать YaPro Katya_3 Осмысление, подсказка и срок: {r[4]}")
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-team-app-seal.png"))
     pg.click("#tm-sealdlg [data-qr]"); pg.wait_for_timeout(200)
     ok(pg.evaluate("() => !document.querySelector('#tm-sealdlg .tm-sealbox').classList.contains('seal') && !!document.querySelector('#tm-sealdlg .tm-sealbox svg')"), "«Показать обычный QR»")
     pg.click("#tm-sealdlg [data-x]"); pg.wait_for_timeout(200)
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     pg.click("#tm-sealdlg [data-x]")
     pg.click("#tm-tabs button[data-t=how]"); pg.wait_for_timeout(300)
     bt = pg.inner_text("#tm-bots")
-    ok("Приложение Dewiar" in bt and "включено, без бота" in bt and "@" not in bt.split("\n")[0] and pg.locator("#tm-bots [data-off=app]").count() == 1, f"«Как это работает»: {bt!r}")
+    ok("Приложение YaPro Katya_3 Осмысление" in bt and "включено, без бота" in bt and "@" not in bt.split("\n")[0] and pg.locator("#tm-bots [data-off=app]").count() == 1, f"«Как это работает»: {bt!r}")
     pg.click("#tm-bots [data-off=app]"); pg.wait_for_timeout(400)
     ok(["team_forget", {"ch": "app"}] in pg.evaluate("_calls"), "«Выключить» → team_forget {ch: app}")
     b.close()

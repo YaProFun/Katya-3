@@ -4,9 +4,9 @@
 import os
 import sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("DEWIAR_NO_WHERE", "1")
+os.environ.setdefault("KATYA3_NO_WHERE", "1")
 fails = []
 
 
@@ -54,7 +54,7 @@ def run(asked, job=True):
         return "дошло до запуска: " + type(x).__name__
 
 
-brief = "Сегодня 03.12.2026, четверг…\n\n[Утро с Лирой] Составь по этим данным короткую утреннюю сводку…"
+brief = "Сегодня 03.12.2026, четверг…\n\n[Утро с Катей] Составь по этим данным короткую утреннюю сводку…"
 r = run(brief)
 ok(r.startswith("Не запущено"), "утренняя сводка: фоновую задачу не запускает — " + r[:60])
 r = run("[Дело по расписанию] Поручение пользователя: «Собери дайджест по темам: ИИ, игры — 7 новостей». Выполни его сам…")

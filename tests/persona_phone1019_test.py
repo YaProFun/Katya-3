@@ -4,7 +4,7 @@
 после перезапуска на месте; карандаш — правка; занятое имя — нельзя; «Удалить» — обратно к встроенной."""
 import io, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -23,7 +23,7 @@ for x in ("entities.js", "speechnorm.js", "skins.css", "skins.js"):
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 im = Image.new("RGB", (600, 900), (40, 30, 30)); d = ImageDraw.Draw(im); d.ellipse((200, 150, 400, 380), fill=(230, 190, 170))
 photo = tmp / "photo.jpg"; im.save(photo, quality=90)
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 with sync_playwright() as p:
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     pg.click("#p-new"); pg.wait_for_timeout(300)
     pg.set_input_files("#pe-file", str(photo)); pg.wait_for_timeout(600)
     ok("data:image/jpeg" in (pg.get_attribute("#pe-img img", "src") or ""), "облик из галереи — квадрат JPEG в редакторе")
-    pg.fill("#pe-name", "Лира"); pg.click("#pe-save"); pg.wait_for_timeout(200)
+    pg.fill("#pe-name", "Катя"); pg.click("#pe-save"); pg.wait_for_timeout(200)
     ok("занято" in pg.inner_text("#pe-res"), f"имя встроенного персонажа занять нельзя: {pg.inner_text('#pe-res')}")
     pg.fill("#pe-name", "Меган"); pg.fill("#pe-role", "подруга"); pg.fill("#pe-about", "Весёлая, отвечает коротко, любит шутить.")
     pg.click("#pe-g button[data-g='female']")
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); }")
     pg.click("#who"); pg.wait_for_timeout(300); pg.click(".pedit"); pg.wait_for_timeout(300); pg.click("#pe-del"); pg.wait_for_timeout(400)
     r3 = pg.evaluate("() => ({ id: S.persona, n: PERSONAS.filter(p => p.custom).length })")
-    ok(r3["n"] == 0 and r3["id"] == "lira", f"«Удалить» — персонажа нет, отвечает Лира: {r3}")
+    ok(r3["n"] == 0 and r3["id"] == "katya", f"«Удалить» — персонажа нет, отвечает Катя: {r3}")
     ok(not errs, f"без ошибок: {errs[:2]}")
     b.close()
 shutil.rmtree(tmp, ignore_errors=True)

@@ -1,10 +1,10 @@
 """Владелец 02.12 (сводка «Экрана» сервера: сотни адресов, у каждого 15–20 запросов POST /dwrapp/tg.php в минуту,
-программой python-httpx — «не зацикливается ли Лира, не взламывают ли?»). Это не взлом и не петля: каждый компьютер с
-общим ботом Dewiar спрашивал PHP-шлюз раз в 2 с круглые сутки (шлюз не умеет держать запрос). Теперь: переписка идёт —
-раз в 2 с; тихо 2 минуты — раз в 5 с; 10 минут — раз в 10 с; и запросы подписаны как программа Dewiar, а не «бот»."""
+программой python-httpx — «не зацикливается ли Катя, не взламывают ли?»). Это не взлом и не петля: каждый компьютер с
+общим ботом YaPro Katya_3 Осмысление спрашивал PHP-шлюз раз в 2 с круглые сутки (шлюз не умеет держать запрос). Теперь: переписка идёт —
+раз в 2 с; тихо 2 минуты — раз в 5 с; 10 минут — раз в 10 с; и запросы подписаны как программа YaPro Katya_3 Осмысление, а не «бот»."""
 import os, sys, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import telegram as T  # noqa: E402
 fails = []
@@ -16,7 +16,7 @@ def ok(c, m):
         fails.append(m)
 
 
-b = types.SimpleNamespace(_chan_live=lambda: False)   # без «Канала Лиры» (1.1.26) — как раньше
+b = types.SimpleNamespace(_chan_live=lambda: False)   # без «Канала Кати» (1.1.26) — как раньше
 cls = next(v for v in vars(T).values() if isinstance(v, type) and hasattr(v, "_idle_wait"))
 w = lambda ago: (setattr(b, "_busy_at", time.monotonic() - ago), cls._idle_wait(b))[1]  # noqa: E731
 ok([w(5), w(119), w(130), w(599), w(700), w(86400)] == [2.0, 2.0, 5.0, 5.0, 10.0, 10.0], "переписка — раз в 2 с, тихо 2 мин — 5 с, 10 мин — 10 с")
@@ -30,6 +30,6 @@ ok("self._wake.wait(self._idle_wait())" in poll and "self._busy_at = time.monoto
 o = cls.__new__(cls); o.data = {"token": "x", "api": T.SHARED_URL}
 o.shared = lambda: True
 h = cls._hdr(o)
-ok(h.get("User-Agent", "").startswith("Dewiar-PC/") and "telegram" in h["User-Agent"], f"запросы к шлюзу подписаны: {h.get('User-Agent')}")
+ok(h.get("User-Agent", "").startswith("YaPro Katya_3 Осмысление-PC/") and "telegram" in h["User-Agent"], f"запросы к шлюзу подписаны: {h.get('User-Agent')}")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов: {len(fails)}")
 sys.exit(1 if fails else 0)

@@ -1,4 +1,4 @@
-"""События плагинов на «Пульте» (26.11, владелец про «Jira команды»: «события Лира может показывать в своём Пульте и если
+"""События плагинов на «Пульте» (26.11, владелец про «Jira команды»: «события Катя может показывать в своём Пульте и если
 что-то важное, даже произносить… кто в какой доске что добавил, закрыл»).
 - плагин объявляет "watch": {"tool", "every"} — ядро само, без модели, зовёт это действие раз в every минут;
 - новые события — на круг «Пульта» с именем плагина, повтор того же события — нет; важные — вслух, только если в
@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -83,7 +83,7 @@ Watch(P(False, "Не показывать"), call, push=lambda *a: cards.append(
 ok(not cards, "«Не показывать» — без карточки (на «Пульте» — по-прежнему)")
 cards.clear()
 Watch(P(True), call, announce=said2.append, push=lambda *a: cards.append(a)).tick(T0)
-ok(said2 and not cards, "сказала о важном вслух — карточку не дублирует")
+ok(said2 and not cards, "сказала о важном вслух — карточку не дубКатюет")
 
 
 def boom(pid, tool, args):
@@ -107,7 +107,7 @@ ph = (ROOT / "ui/pad.html").read_text(encoding="utf-8")
 ok(".pu-ev .e.plugin .dot { fill: var(--pu-plug); }" in ph and ph.count("--pu-plug:") == 2, "свой цвет точки — в тёмной и светлой теме")
 ok("PU.plug = {" in pj and 'lb.classList.toggle("plug", !!plug)' in pj and "PU.plug && Date.now() - PU.plug.seen < 3600e3" in pj,
    "«Пульт»: свежее событие — карточкой сверху и строкой над листом, пока не посмотрели (час)")
-dj = (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8")
+dj = (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 ok("/^plg:[\\w-]+$/.test(String(p" in dj and ("#plg:" in dj or "#(?:plg|close" in dj), "студия открывает «plg:jira» — и открытая, и новым окном")
 import json as _j  # noqa: E402
 ok(_j.loads((ROOT / "data/i18n/ru.json").read_text(encoding="utf-8")).get("hud.push.open.plg") == "Открыть плагин", "кнопка карточки — «Открыть плагин»")

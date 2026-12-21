@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -15,7 +15,7 @@ def ok(c, m):
         fails.append(m)
 
 
-java = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+java = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok('"bluetooth".equals(what)) acts = new String[]{"android.settings.BLUETOOTH_SETTINGS"}' in java, "Android: bluetooth → экран Bluetooth")
 ok('"wifi".equals(what)) acts = new String[]{"android.settings.panel.action.WIFI"' in java, "wifi — шторка Wi‑Fi (с запасным экраном)")
 exam = (ROOT / "android/assets/www/exam.js").read_text(encoding="utf-8")

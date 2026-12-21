@@ -5,7 +5,7 @@ TAG = "Готовые умения — включаете только нужн�
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M9 3h6v4a2 2 0 1 0 4 0h2v6h-4a2 2 0 1 0 0 4h4v4H3V9h4a2 2 0 1 0 0-4H3V3z"/></svg>'
 SCENES = ["title", "problem", "catalog", "install", "use", "jobs", "remove", "how", "end"]
-POS = {"problem": "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"}
+POS = {"problem": "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"}
 PLG = [("🌱", "Дача и огород", "заморозки, посадки, полив", "#3fb37f"), ("🥗", "Кухня", "рецепт из того, что есть", "#e88a3c"),
        ("🧳", "Путешествие", "погода, деньги, вещи", "#4a8be8"), ("📈", "Курсы и цены", "валюты и оповещения", "#8a63e0"),
        ("🇬🇧", "Учитель английского", "слова и разговоры", "#d9566b"), ("📰", "Дайджест", "новости по интересам", "#3a9fb0"),
@@ -65,7 +65,7 @@ HTML = """
       <div class="t"><span>Пн +4°</span><span>Вт +2°</span><span>Ср +1°</span><span class="cold">Чт −2°</span><span>Пт +3°</span></div></div>
     <div id="job"><small>ДЕЛА ПО РАСПИСАНИЮ · ДАЧА И ОГОРОД</small>
       <div class="row">🌡 Каждый вечер в 19:00 — проверить прогноз<span class="tg" id="tg"><i></i></span></div></div>
-    <div id="push"><small>ЛИРА · 19:00</small><div class="tm">−2°</div><p>Ночью заморозок. Укройте томаты и огурцы.</p></div>
+    <div id="push"><small>КАТЯ · 19:00</small><div class="tm">−2°</div><p>Ночью заморозок. Укройте томаты и огурцы.</p></div>
     <div id="rm"><div class="it">🌱 Дача и огород<em id="rmb">Удалить</em></div><div class="it">🥗 Кухня<em>Удалить</em></div>
       <div class="core">ОСТАЁТСЯ КАК БЫЛО<br><span>💬 Разговор</span><span>⏰ Напоминания</span><span>📝 Заметки</span><span>📅 Календарь</span></div></div>
     <div id="studio"><h3>Плагины</h3><small>Что умеет каждый — и что ему сказать</small>

@@ -4,9 +4,9 @@
 «что сделать»); не ушло ни одного — «не ушла», часть — «ушла не всем»."""
 import os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 fails = []
 
 
@@ -82,7 +82,7 @@ ok(starts({"ok": False, "smtp": True, "imap": False}), "закрыто толь�
 ok(starts(None) and starts({"ok": True, "smtp": True, "imap": True}), "проверки не было или прошла — рассылка идёт")
 # «Письмо себе» ушло — отправка работает: «вход не прошёл» снят
 b = box({"ok": False, "smtp": False, "imap": True, "auth": True})
-b.send("", "Dewiar: проверка почты", "проверка")
+b.send("", "YaPro Katya_3 Осмысление: проверка почты", "проверка")
 ok(b.data["check"]["smtp"] is True and b.data["check"]["ok"] is True and not b.data["check"]["auth"],
    f"письмо ушло — проверка ящика обновлена, рассылку больше не держит: {b.data['check']}")
 js = (ROOT / "ui/studio/mailing.js").read_text(encoding="utf-8")

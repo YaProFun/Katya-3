@@ -1,14 +1,14 @@
 # =============================================================================
-#  DEWIAR STT — распознавание речи GigaAM на видеокарте для приложений Dewiar.
-#  Положить в /var/www/dwr рядом с остальными compose-файлами, папку server/stt — в /var/www/dwr/src/dewiar-stt.
+#  KATYA3 STT — распознавание речи GigaAM на видеокарте для приложений YaPro Katya_3 Осмысление.
+#  Положить в /var/www/dwr рядом с остальными compose-файлами, папку server/stt — в /var/www/dwr/src/katya3-stt.
 #  В .env дописать файл в COMPOSE_FILE:  ...:docker-compose.stt.yml
-#  Запуск:  docker compose up -d --build dewiar-stt
+#  Запуск:  docker compose up -d --build katya3-stt
 # =============================================================================
 services:
-  dewiar-stt:
-    build: ./src/dewiar-stt
-    image: dwr/dewiar-stt:latest
-    container_name: dewiar-stt
+  katya3-stt:
+    build: ./src/katya3-stt
+    image: dwr/katya3-stt:latest
+    container_name: katya3-stt
     restart: always
     environment:
       STT_MODEL: gigaam-v3-e2e-rnnt
@@ -21,7 +21,7 @@ services:
       # TTS_UPSTREAM_KEY: ключ TTS-сервера, если он есть
       # TTS_MODEL: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice     # какую модель просить у TTS-сервера
     volumes:
-      - ./storage/dewiar-stt:/models          # модель скачивается один раз (~250 МБ)
+      - ./storage/katya3-stt:/models          # модель скачивается один раз (~250 МБ)
     expose:
       - "8020"
     deploy:

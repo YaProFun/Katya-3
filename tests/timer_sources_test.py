@@ -10,9 +10,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from websockets.sync.client import connect
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 SHOT = os.environ.get("TS_SHOT")
@@ -103,13 +103,13 @@ base = f"http://127.0.0.1:{UP}/v1"
 cfg = tmp / "cfg"; cfg.mkdir()
 docs2 = tmp / "Работа"; docs2.mkdir()
 (docs2 / "Аренда офиса.txt").write_text("Договор аренды офиса. Арендная плата вносится до пятого числа каждого месяца.", encoding="utf-8")
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False},
     "ui": {"intro": "done", "news_seen": "99.0.0", "welcome": "done"}, "welcome": {"on": False}, "report": {"pulse": False}, "team": {"route": False},
     "llm": {"active": "m", "tools_probe_v": 2, "tools_modes": {f"{base}|m": "native"}, "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}))
 DRY = tmp / "dry.jsonl"
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(P), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws2"), DEWIAR_DRY_TOOLS=str(DRY), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
-env.pop("DEWIAR_WORKSPACE", None)
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(P), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws2"), KATYA3_DRY_TOOLS=str(DRY), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
+env.pop("KATYA3_WORKSPACE", None)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 
@@ -223,7 +223,7 @@ try:
         ok(c.answer(m).get("text") == "Таймер отменён." and not pg.evaluate("document.getElementById('tmr').classList.contains('on')"), "«отмени таймер» — отсчёт исчез")
         # 16.10: «сколько времени» — модель ответила «14:17» в 15:57 (повторила своё прошлое время из разговора); теперь — по часам
         from datetime import datetime as _dt
-        m = len(c.ev); c.call("say", {"text": "Лира, сколько времени?"}); a1 = c.answer(m).get("text", "")
+        m = len(c.ev); c.call("say", {"text": "Катя, сколько времени?"}); a1 = c.answer(m).get("text", "")
         m = len(c.ev); c.call("say", {"text": "Какое сегодня число?"}); a2 = c.answer(m).get("text", "")
         ok(a1 in (f"Сейчас {_dt.now():%H:%M}.", f"Сейчас {(_dt.now() - __import__('datetime').timedelta(minutes=1)):%H:%M}.")
            and a2.startswith("Сегодня ") and str(_dt.now().day) in a2, f"«сколько времени?» и «какое число?» — по часам, без модели: {a1!r} {a2!r}")
@@ -262,8 +262,8 @@ finally:
     except subprocess.TimeoutExpired:
         core.kill()
     srv.shutdown()
-src = (ROOT / "android/src/pro/dewiar/app/TimerNote.java").read_text(encoding="utf-8")
-ok("setChronometerCountDown" in src and "TimerNote.show" in (ROOT / "android/src/pro/dewiar/app/Alarms.java").read_text(encoding="utf-8"),
+src = (ROOT / "android/src/pro/katya3/app/TimerNote.java").read_text(encoding="utf-8")
+ok("setChronometerCountDown" in src and "TimerNote.show" in (ROOT / "android/src/pro/katya3/app/Alarms.java").read_text(encoding="utf-8"),
    "Android: идущий таймер — тикающий отсчёт в шторке")
 shutil.rmtree(tmp, ignore_errors=True)
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

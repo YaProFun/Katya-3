@@ -8,7 +8,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -34,7 +34,7 @@ SETUP = r"""(skin) => {
   const t = Date.now();
   saveNotes([
     { id: 'n1', title: 'Посмотреть фото', folder: 'Напоминания', time: t, att: [{ id: 'p1', name: 'скрин.png', type: 'image', size: 10 }],
-      text: 'Напоминание — 4 ноября в 10:00.\n\n«Лира, напомни завтра в 10 посмотреть эти скрины»' },
+      text: 'Напоминание — 4 ноября в 10:00.\n\n«Катя, напомни завтра в 10 посмотреть эти скрины»' },
     { id: 'n2', title: 'Покупки на неделю', folder: 'Дом', time: t - 1e5, att: [{ id: 'p2', name: 'список.jpg', type: 'image', size: 10 }],
       text: 'Что купить\n\n## Продукты\n\n- **молоко** 2 л\n- хлеб\n•\n-\n- яйца\n- [ ] сыр\n\n## Хозяйство\n\n* порошок' },
     { id: 'n3', title: 'Без фото', time: t - 2e5, text: 'Плед или **сертификат в спа**. Спросить у Оли.' },

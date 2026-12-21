@@ -1,4 +1,4 @@
-"""Распознавание речи GigaAM на видеокарте — для приложений Dewiar (и всего, что понимает API OpenAI).
+"""Распознавание речи GigaAM на видеокарте — для приложений YaPro Katya_3 Осмысление (и всего, что понимает API OpenAI).
 
     POST /v1/audio/transcriptions   (multipart: file=<wav/mp3/ogg…>, response_format)  → {"text": "…", "duration": с}
                                     language=en — английская модель (STT_MODEL_EN, Parakeet), иначе GigaAM; model не влияет
@@ -30,7 +30,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import numpy as np
 
-log = logging.getLogger("dewiar-stt")
+log = logging.getLogger("katya3-stt")
 MODEL = os.environ.get("STT_MODEL", "gigaam-v3-e2e-rnnt")
 # 0.96: английская речь (language=en) — Parakeet TDT v2 (NVIDIA, CC-BY-4.0, та же onnx-asr), грузится при первой
 # английской фразе; «0» — без неё
@@ -40,7 +40,7 @@ LOGIN_URL = os.environ.get("STT_LOGIN_URL", "http://app/dwrapp/login.php")     #
 STATIC_KEY = os.environ.get("STT_KEY", "")
 MAX_BYTES = int(os.environ.get("STT_MAX_MB", "25")) * 1024 * 1024
 FAKE = os.environ.get("STT_FAKE")             # тесты: вместо модели — длина звука в секундах
-TTS_UPSTREAM = os.environ.get("TTS_UPSTREAM", "").rstrip("/")   # например http://dewiar-tts:8091/v1
+TTS_UPSTREAM = os.environ.get("TTS_UPSTREAM", "").rstrip("/")   # например http://katya3-tts:8091/v1
 TTS_UPSTREAM_KEY = os.environ.get("TTS_UPSTREAM_KEY", "")
 TTS_MODEL = os.environ.get("TTS_MODEL", "")                     # подставить свою модель (приложение шлёт «tts-1»)
 
@@ -119,7 +119,7 @@ def allowed(auth):
         return True
     try:
         import urllib.request
-        req = urllib.request.Request(LOGIN_URL, headers={"Authorization": "Bearer " + tok, "X-App-Id": "dewiar-stt"})
+        req = urllib.request.Request(LOGIN_URL, headers={"Authorization": "Bearer " + tok, "X-App-Id": "katya3-stt"})
         with urllib.request.urlopen(req, timeout=8) as r:
             ok = r.status == 200 and json.loads(r.read().decode()).get("ok")
     except Exception:  # noqa: BLE001 — 401 или сайт недоступен
@@ -130,7 +130,7 @@ def allowed(auth):
 
 
 class H(BaseHTTPRequestHandler):
-    server_version = "dewiar-stt/1"
+    server_version = "katya3-stt/1"
 
     def log_message(self, fmt, *a):
         log.info("%s %s", self.address_string(), fmt % a)

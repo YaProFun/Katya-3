@@ -1,10 +1,10 @@
-"""Идея №466 (30.11: «Лира не знает об обновлениях… описание „новая тема каждый день“ слишком коротко; спрашиваю у Лиры — она
+"""Идея №466 (30.11: «Катя не знает об обновлениях… описание „новая тема каждый день“ слишком коротко; спрашиваю у Кати — она
 тоже не знает»). «Что нового в обновлении?», «что изменилось в версии 1.1.12?», «что за опция „тема каждый день“?» —
-Лира отвечает по тому же «Что нового» (data/whatsnew.json), что видит человек: в подсказку модели (guide.hint) и в
+Катя отвечает по тому же «Что нового» (data/whatsnew.json), что видит человек: в подсказку модели (guide.hint) и в
 руководство (app_help). «Что нового в мире?» — не про приложение, без этого."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import guide  # noqa: E402
 fails = []
@@ -34,7 +34,7 @@ _far = next((r for r in wn[40:] if r.get("date", "") >= _since and r.get("items"
 if _far:
     h2 = guide.news(f"что изменилось в версии {_far['pc']}")
     ok(_far["items"][0]["title"] in h2, f"выпуск месячной давности (дальше 40 от верха) — находится: {_far['pc']}")
-ok(guide.hint("Лира, что нового в мире?") == "" and guide.hint("что нового у Маши?") == "", "«что нового в мире» — не про приложение")
+ok(guide.hint("Катя, что нового в мире?") == "" and guide.hint("что нового у Маши?") == "", "«что нового в мире» — не про приложение")
 a = guide.answer("что нового в обновлении")
 ok("ЧТО НОВОГО" in a and top["items"][0]["title"] in a, "app_help — и руководство, и «Что нового»")
 ok("что нового в обновлении" in (ROOT / "core/tools.py").read_text(encoding="utf-8"), "описание app_help — и про новое в версиях")

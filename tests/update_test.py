@@ -2,17 +2,17 @@
 import functools, json, os, subprocess, sys, tempfile, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SRC = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 from updater import Updater, vtuple  # noqa: E402
 
 def ok(c, m): print(("✅ " if c else "❌ ") + m)
 
 site = tmp / "www" / "dwr"
-deb = tmp / "dewiar-assistant_99.1.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(5000))
+deb = tmp / "katya3-assistant_99.1.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(5000))
 model = tmp / "vosk-model-tts-ru-0.9-multi.zip"; model.write_bytes(b"PK")
 r = subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), str(deb), str(site), "--notes", "**Новое:** голоса", "--model", str(model)],
                    capture_output=True, text=True)

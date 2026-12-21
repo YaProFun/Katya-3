@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,15 +29,15 @@ try:
         pg = b.new_page(viewport={"width": 1100, "height": 900}); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(700)
-        pg.evaluate("""() => { S = { persona: 'lira', llm: { profiles: {}, active: '' }, ui: {} }; window._said = [];
+        pg.evaluate("""() => { S = { persona: 'katya', llm: { profiles: {}, active: '' }, ui: {} }; window._said = [];
             core.call = (cmd, a) => { if (cmd === 'say') window._said.push(a.text); return Promise.resolve(null); }; wlcOpen(); }""")
         pg.wait_for_timeout(300)
         qs = pg.evaluate("() => [...document.querySelectorAll('#wlc .tq')].map(b => b.dataset.q)")
-        ok(len(qs) == 3 and any(q.startswith("Лира, ") for q in qs), f"в «Первых шагах» (0.99 — одно окно) — три вопроса, один с именем персонажа: {qs}")
+        ok(len(qs) == 3 and any(q.startswith("Катя, ") for q in qs), f"в «Первых шагах» (0.99 — одно окно) — три вопроса, один с именем персонажа: {qs}")
         ok(pg.evaluate("() => !document.querySelector('#wlc-brain').hidden") and pg.evaluate("window._said") == [],
            "мозг ещё не выбран — вместо вопросов карточка «Подключить», ничего не уходит")
         free = pg.inner_text("#wlc-brain")
-        ok("Ollama" in free and "облако Dewiar" in free and "Бесплатно" in free, "коротко, что бесплатно: облако Dewiar по входу или своя модель")
+        ok("Ollama" in free and "облако YaPro Katya_3 Осмысление" in free and "Бесплатно" in free, "коротко, что бесплатно: облако YaPro Katya_3 Осмысление по входу или своя модель")
         pg.evaluate("() => { wlcBrainOk = true; wlcBrain(); }")
         pg.click("#wlc .tq >> nth=1"); pg.wait_for_timeout(200)
         ok(pg.evaluate("window._said") == [qs[1]], f"мозг работает — нажатие отправляет вопрос ассистенту: {pg.evaluate('window._said')}")

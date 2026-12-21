@@ -1,13 +1,13 @@
-"""№586 (телефон 0.9.26, 06.11): «ни один персонаж не вернулся из режима „чат-бот“ в режим исполнителя». По журналу Лира
+"""№586 (телефон 0.9.26, 06.11): «ни один персонаж не вернулся из режима „чат-бот“ в режим исполнителя». По журналу Катя
 вызывала действия (поиск, start_task), но «возьми в задачу…» — «передана компьютеру, он уже берётся», а в «Задачах» пусто
-(запись задачи приходит, только когда компьютер её взял), и так трижды — человек решил, что Лира только говорит. Теперь
+(запись задачи приходит, только когда компьютер её взял), и так трижды — человек решил, что Катя только говорит. Теперь
 отправленная задача видна сразу («ждёт, когда компьютер возьмёт»); не взята за 10 минут — честно (компьютер выключен или
-Dewiar не запущен) и два выхода: «Сделать в облаке» (только облаку) и «Убрать»; пришла запись задачи — строка уходит.
+YaPro Katya_3 Осмысление не запущен) и два выхода: «Сделать в облаке» (только облаку) и «Убрать»; пришла запись задачи — строка уходит.
 Модели — без «он уже берётся», пока компьютер не взял."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -47,10 +47,10 @@ with sync_playwright() as p:
     pg.evaluate("() => document.getElementById('tkbox').remove()")
     t = pg.evaluate(box)
     ok("ждёт, когда компьютер возьмёт" not in t and pg.evaluate("qGet('tasksent').length") == 0, f"компьютер взял — строка ожидания ушла, задача — в списке: {t[:160]!r}")
-    if os.environ.get("DEWIAR_SHOTS"):
+    if os.environ.get("KATYA3_SHOTS"):
         pg.evaluate("""() => { qSet('tasksent', [{ id: 'q3', title: 'Отчёт по продажам', goal: 'x', ts: 1, sent: Date.now() - 11 * 60000 }]);
             const d = document.getElementById('tkbox'); d.innerHTML = tasksHtml(); d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:var(--bg,#111);padding:16px;overflow:auto'; }""")
-        pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "phone-tasksent586.png"))
+        pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "phone-tasksent586.png"))
     b.close()
 src = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("он уже берётся" not in src.split('case "start_task"')[1][:900], "модели — без «он уже берётся», пока компьютер не взял")

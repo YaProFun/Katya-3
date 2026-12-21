@@ -1,6 +1,6 @@
 /* Живые облики персонажей: каждая «сущность» рисует свой стиль на canvas, реагируя на состояние
    (idle/listening/thinking/speaking/muted/offline) и громкость 0…1 (микрофон или собственный голос).
-   new DewiarEntity(canvas, {style, color, image, ring, plate}) → .set({state, level}), .configure(...), .destroy();
+   new Katya3Entity(canvas, {style, color, image, ring, plate}) → .set({state, level}), .configure(...), .destroy();
    снаружи можно выставить .paused (не рисовать), .vinyl = название станции (в покое — пластинка),
    .calm (реже кадры: созвон, мало памяти), .lite (лёгкий режим телефона: ~20 кадров/с), .still (в покое — неподвижный кадр, для страниц со многими обликами),
    .bold/.thick (плотнее линии — для иконки приложения).
@@ -34,12 +34,12 @@
   // lv — громкость, k — яркость состояния}, e — сама сущность (состояние и кэш стиля в e._…).
   // Начало координат — центр canvas.
 
-  // Знак Dewiar из живой нейросети: кольцо с прорезью, собранное из нейронов;
+  // Знак YaPro Katya_3 Осмысление из живой нейросети: кольцо с прорезью, собранное из нейронов;
   // по связям бегут импульсы, срабатывание иногда цепочкой зажигает соседей,
   // вокруг плавают свободные нейроны и подключаются, оказавшись рядом.
   // rng — повторяемый генератор по зерну: сеть у знака всегда одна и та же.
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  const BM = { OUT: 0.62, IN: 0.31, SLOT: 0.078 };   // пропорции фавикона Dewiar: внутренний квадрат вдвое меньше внешнего
+  const BM = { OUT: 0.62, IN: 0.31, SLOT: 0.078 };   // пропорции фавикона YaPro Katya_3 Осмысление: внутренний квадрат вдвое меньше внешнего
   function inMark(x, y, pad = 0) {
     const ax = Math.abs(x), ay = Math.abs(y);
     if (ax > BM.OUT - pad || ay > BM.OUT - pad) return false;
@@ -153,7 +153,7 @@
     });
   }
 
-  // Мозг со связями по мотивам фирменной картинки Dewiar: контур мозга, поверх него сеть нейронов;
+  // Мозг со связями по мотивам фирменной картинки YaPro Katya_3 Осмысление: контур мозга, поверх него сеть нейронов;
   // по связям бегут импульсы, узлы вспыхивают, вокруг дрейфуют свободные нейроны и подключаются,
   // оказавшись рядом. Голос усиливает импульсы и свечение. В выборе студии (STYLE_NAMES) его нет, как и brandmark.
   const BRAIN = (() => {
@@ -692,7 +692,7 @@
     }
   }
 
-  function orbital(g, e) {                       // Патрик: ядро и орбиты
+  function orbital(g, e) {                       // Катерина: ядро и орбиты
     const { ctx, r, c, t, lv, k } = g;
     const core = r * (0.2 + lv * 0.1 + Math.sin(t * 2) * 0.01);
     const grd = ctx.createRadialGradient(0, 0, 0, 0, 0, core * 2.4);
@@ -773,7 +773,7 @@
     }
   }
 
-  function strings(g, e) {                         // Лира: поющие струны
+  function strings(g, e) {                         // Катя: поющие струны
     const { ctx, r, c, t, lv, k } = g;
     ctx.strokeStyle = rgba(c, 0.55 * k); ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(0, 0, r * 0.9, 0, TAU); ctx.stroke();
@@ -837,31 +837,32 @@
   const LIVE_GEO = { eyes: [[141.1, 153.4], [205.2, 153.4]], iris: 14.4, mouth: [136.8, 180, 89.3, 69.1], crop: [0, 0, 360], moveX: 2.9, moveY: 1.45 };
   // свои цвета глаз (левый, правый на портрете), если общий iris.png не подходит; сейчас у всех — обычные глаза
   const LIVE_EYES = {};
-  // Свой набор слоёв и геометрия (Патрик — tools/live_face.py): рот и улыбка <имя>-mouth-0..3 / <имя>-smile, маска
+  // Свой набор слоёв и геометрия (Катерина — tools/live_face.py): рот и улыбка <имя>-mouth-0..3 / <имя>-smile, маска
   // разреза глаз <имя>-eyes.png (зрачок рисуется только внутри неё — веки его прикрывают), цвет радужки, координаты.
   const LIVE_CONF = {
-    // образы Лиры и Патрика (tools/live_looks.py): глаза и губы — свои, с картинки образа
-    "lira-braid": {"own": true, "soft": true, "iris": ["lira-braid-iris-l.png", "lira-braid-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-hair": {"own": true, "soft": true, "iris": ["lira-hair-iris-l.png", "lira-hair-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-kolos": {"own": true, "soft": true, "iris": ["lira-kolos-iris-l.png", "lira-kolos-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-home": {"own": true, "soft": true, "iris": ["lira-home-iris-l.png", "lira-home-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-silk": {"own": true, "soft": true, "iris": ["lira-silk-iris-l.png", "lira-silk-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-bob": {"own": true, "soft": true, "iris": ["lira-bob-iris-l.png", "lira-bob-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-bangs": {"own": true, "soft": true, "iris": ["lira-bangs-iris-l.png", "lira-bangs-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-curls": {"own": true, "soft": true, "iris": ["lira-curls-iris-l.png", "lira-curls-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-buns": {"own": true, "soft": true, "iris": ["lira-buns-iris-l.png", "lira-buns-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-street": {"own": true, "soft": true, "iris": ["lira-street-iris-l.png", "lira-street-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-tails": {"own": true, "soft": true, "iris": ["lira-tails-iris-l.png", "lira-tails-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-ties": {"own": true, "soft": true, "iris": ["lira-ties-iris-l.png", "lira-ties-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "lira-cyber": {"own": true, "soft": true, "iris": ["lira-cyber-iris-l.png", "lira-cyber-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-suit": {"own": true, "soft": true, "iris": ["patrik-suit-iris-l.png", "patrik-suit-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-home": {"own": true, "soft": true, "iris": ["patrik-home-iris-l.png", "patrik-home-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-silver": {"own": true, "soft": true, "iris": ["patrik-silver-iris-l.png", "patrik-silver-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-coat": {"own": true, "soft": true, "iris": ["patrik-coat-iris-l.png", "patrik-coat-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-beard": {"own": true, "soft": true, "iris": ["patrik-beard-iris-l.png", "patrik-beard-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
-    "patrik-shirt": {"own": true, "soft": true, "iris": ["patrik-shirt-iris-l.png", "patrik-shirt-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    // образы Кати и Катерины (tools/live_looks.py): глаза и губы — свои, с картинки образа
+    "katya-braid": {"own": true, "soft": true, "iris": ["katya-braid-iris-l.png", "katya-braid-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-hair": {"own": true, "soft": true, "iris": ["katya-hair-iris-l.png", "katya-hair-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-kolos": {"own": true, "soft": true, "iris": ["katya-kolos-iris-l.png", "katya-kolos-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-home": {"own": true, "soft": true, "iris": ["katya-home-iris-l.png", "katya-home-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-silk": {"own": true, "soft": true, "iris": ["katya-silk-iris-l.png", "katya-silk-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-bob": {"own": true, "soft": true, "iris": ["katya-bob-iris-l.png", "katya-bob-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-bangs": {"own": true, "soft": true, "iris": ["katya-bangs-iris-l.png", "katya-bangs-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-curls": {"own": true, "soft": true, "iris": ["katya-curls-iris-l.png", "katya-curls-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-buns": {"own": true, "soft": true, "iris": ["katya-buns-iris-l.png", "katya-buns-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-street": {"own": true, "soft": true, "iris": ["katya-street-iris-l.png", "katya-street-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-tails": {"own": true, "soft": true, "iris": ["katya-tails-iris-l.png", "katya-tails-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-ties": {"own": true, "soft": true, "iris": ["katya-ties-iris-l.png", "katya-ties-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya-cyber": {"own": true, "soft": true, "iris": ["katya-cyber-iris-l.png", "katya-cyber-iris-r.png"], "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 16.0, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-suit": {"own": true, "soft": true, "iris": ["katerina-suit-iris-l.png", "katerina-suit-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katya": {"soft": true, "geo": {"eyes": [[139.5, 154.6], [204.6, 155.2]], "iris": 14.8, "mouth": [147.0, 206.0, 66.0, 44.0], "smile": [116.0, 188.0, 128.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-home": {"own": true, "soft": true, "iris": ["katerina-home-iris-l.png", "katerina-home-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-silver": {"own": true, "soft": true, "iris": ["katerina-silver-iris-l.png", "katerina-silver-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-coat": {"own": true, "soft": true, "iris": ["katerina-coat-iris-l.png", "katerina-coat-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-beard": {"own": true, "soft": true, "iris": ["katerina-beard-iris-l.png", "katerina-beard-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
+    "katerina-shirt": {"own": true, "soft": true, "iris": ["katerina-shirt-iris-l.png", "katerina-shirt-iris-r.png"], "geo": {"eyes": [[139.3, 141.4], [205.0, 141.8]], "iris": 15.0, "mouth": [143.0, 201.0, 74.0, 44.0], "smile": [110.0, 182.0, 140.0, 82.0], "moveX": 2.2, "moveY": 0.9}},
     // радужка — настоящая, вырезанная с портрета (iris: файлы), в покое лицо в точности как на фото; ходит чуть-чуть
-    patrik: { own: true, mask: true, iris: ["patrik-iris-l.png", "patrik-iris-r.png"],
+    katerina: { own: true, mask: true, iris: ["katerina-iris-l.png", "katerina-iris-r.png"],
               geo: { eyes: [[140.8, 142.9], [206.5, 143.3]], iris: 12.0, mouth: [143.0, 201.0, 74.0, 44.0], moveX: 1.8, moveY: 0.5 } },
   };
   function irisOf(col) {                          // зрачок нужного цвета: чёрный центр, цветная радужка, блик
@@ -899,9 +900,9 @@
     // зритель известен (look) — смотрит на него: говорит и слушает — прямо на него, в покое — на него с редкими взглядами в сторону
     const vx = e._lx * L.geo.moveX * 0.45 * e.lookGain, vy = e._ly * L.geo.moveY * 0.45 * e.lookGain;   // _lx плавно уходит к 0
     // тон ответа (19.11, эмоции): радость, шутка, удивление — улыбка после фразы; сочувствие и серьёзное — без случайных улыбок
-    const TN = (typeof window !== "undefined" && window.DEWIAR_TONE) || null, tnFresh = !!TN && Date.now() - TN.at < 30000;
+    const TN = (typeof window !== "undefined" && window.KATYA3_TONE) || null, tnFresh = !!TN && Date.now() - TN.at < 30000;
     const tnWarm = tnFresh && /^(joy|playful|surprise)$/.test(TN.tone), tnSoft = tnFresh && /^(sympathy|calm)$/.test(TN.tone);
-    // образы с настоящей улыбкой (geo.smile — кадр с улыбкой) улыбаются втрое реже базовой Лиры: улыбка у них сильнее и
+    // образы с настоящей улыбкой (geo.smile — кадр с улыбкой) улыбаются втрое реже базовой Кати: улыбка у них сильнее и
     // заметнее (владелец 22.11: «улыбается слишком часто… раза в 3 реже»); базовая — как была
     // 07.12: обычная улыбка образа стала тёплой (мягче) — улыбается чуть чаще (1/2 вместо 1/3), а широкая («как раньше») —
     // изредка, каждая пятая-седьмая: без улыбки, тёплая, изредка широкая — лицо живее («ощущение динамики»)
@@ -928,7 +929,7 @@
     let want = A.mTarget;
     if (e.lipsync) {
       // мультфильмы ИИ Академии (opts.lipsync): форма рта — по громкости этого кадра, без задержки (владелец 29.10: «рот
-      // у Лиры иногда не попадает»): тихо — закрыт, негромко — приоткрыт (2), громко — открыт (1/3 попеременно)
+      // у Кати иногда не попадает»): тихо — закрыт, негромко — приоткрыт (2), громко — открыт (1/3 попеременно)
       const lv = speaking ? e.target : 0, cls = lv < 0.05 ? 0 : lv < 0.2 ? 2 : 1;
       if (cls !== A.lsCls || now > A.nextMouth) { A.lsCls = cls; want = cls === 1 ? (A.mTarget === 1 ? 3 : 1) : cls; A.nextMouth = now + 110; }
     } else if (voiced) { if (now > A.nextMouth) { want = Math.random() < 0.12 ? 0 : 1 + Math.floor(Math.random() * 3); A.nextMouth = now + 90 + Math.random() * 60; } }
@@ -940,20 +941,20 @@
     if (A.smileTill && now > A.smileTill) A.smileTill = 0;
     const talking = A.mTarget !== 0 || (A.mPrev !== 0 && A.mBlend < 1);
     // образы (L.soft): улыбка из сдвига губ выходила гримасой (владелец 21.11: «если не так симпатично, как у оригинальной
-    // Лиры, — лучше вообще без улыбки»); теперь — настоящая, из кадра с улыбкой (geo.smile — рамка низа лица); нет кадра — нет улыбки
+    // Кати, — лучше вообще без улыбки»); теперь — настоящая, из кадра с улыбкой (geo.smile — рамка низа лица); нет кадра — нет улыбки
     const smileGoal = (!L.soft || L.geo.smile) && !talking && A.smileTill && (e.state === "idle" || e.state === "listening") ? 1 : 0;
     // владелец 22.11: «в момент смены на улыбку виден промежуточный вариант — и нижние губы, и верхние». У образов улыбка —
-    // другой кадр низа лица, и наплыв двух ртов виден; смена — за ~0,15 с, почти мгновенно. Базовая Лира — как была (там
+    // другой кадр низа лица, и наплыв двух ртов виден; смена — за ~0,15 с, почти мгновенно. Базовая Катя — как была (там
     // улыбка — сдвиг губ, наплыв не виден)
     // владелец 22.11, вечер: «начинает улыбаться плавно и красиво… а потом резко улыбка исчезает — плохо». Появляется
-    // быстро (без двух ртов разом), гаснет плавно, как у базовой Лиры
+    // быстро (без двух ртов разом), гаснет плавно, как у базовой Кати
     const up = smileGoal > A.smile;
     A.smile += (smileGoal - A.smile) * Math.min(1, dt * (L.geo && L.geo.smile ? (up ? 14 : 2.5) : 3));
     if (L.geo && L.geo.smile && up && smileGoal - A.smile < 0.04) A.smile = smileGoal;
 
     const neu = e.tone === "neu";
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
-    const G = L.geo, [cx0, cy0, cs] = G.crop;             // портрет целиком: видно причёску (хвостики Лиры), лицо не огромное
+    const G = L.geo, [cx0, cy0, cs] = G.crop;             // портрет целиком: видно причёску (хвостики Кати), лицо не огромное
     // к зрителю — лёгкий сдвиг без увеличения: портрет целиком, кадр крупнее исходного (отзыв 14.10: «лицо стало крупнее,
     // еле вмещается в круге»); за краем кадра — тёмная подложка, при сдвиге в 3 % её не видно
     const gk = e.lookGain, z = 1, ox = e._lx * R * 0.03 * gk, oy = e._ly * R * 0.025 * gk;
@@ -1085,7 +1086,7 @@
     ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, TAU); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
   }
 
-  /* «Лучи»: голос отзывается полосками вокруг портрета (как в первых версиях Dewiar). Уровня звука один, поэтому
+  /* «Лучи»: голос отзывается полосками вокруг портрета (как в первых версиях YaPro Katya_3 Осмысление). Уровня звука один, поэтому
      «спектр» складывается из медленных волн по кругу, а каждая полоска плавно догоняет свою длину. Слушает — короткие
      и тихие (откликаются на ваш голос), говорит — длинные. Один путь и одно свечение на кадр — дёшево. */
   function voiceBars(g, e) {
@@ -1346,7 +1347,7 @@
           this._io.observe(canvas);
         }
       } catch (e) { this._io = null; }
-      /* владелец 07.12 (студия → «Оформление»: «кружок с Лирой всё ещё вытянут непропорционально»): неподвижный образец
+      /* владелец 07.12 (студия → «Оформление»: «кружок с Катей всё ещё вытянут непропорционально»): неподвижный образец
          рисовался раз — при одном размере холста, а раскладка карточек потом менялась (шрифты, сетка, масштаб текста),
          и старый кадр растягивался. Холст поменял размер — будим: кадр перерисуется под новый размер */
       try {
@@ -1417,7 +1418,7 @@
       if (this.still && this.state === "idle" && now > this._stillAt) {
         // 12.11: замирать, только если ПОСЛЕДНИЙ нарисованный кадр уже был с фото (оно могло догрузиться между кадрами —
         // тогда кадр замирал пустым, а _stillReady уже говорил «готово»: второй портрет оставался пустым кругом)
-        // владелец 01.12 (студия → «Оформление»: «голова Лиры вытянутая по вертикали»): кадр замирал на холсте ещё
+        // владелец 01.12 (студия → «Оформление»: «голова Кати вытянутая по вертикали»): кадр замирал на холсте ещё
         // стандартного размера 300×150 — образец растягивался в квадрат. Замираем, только если холст уже своего размера
         const c0 = this.canvas, d0 = window.devicePixelRatio || 1, b0 = box(c0);
         const sized = b0[0] > 0 && c0.width === Math.round(b0[0] * d0) && c0.height === Math.round(b0[1] * d0);
@@ -1507,7 +1508,7 @@
   /* размер холста — по раскладке (clientWidth/Height), НЕ по getBoundingClientRect: тот учитывает transform, а на телефоне
      облик покачивается и «дышит» (scale/translate) — холст каждый кадр получал размер покачнувшегося прямоугольника, и
      круг вытягивался вверх, а покачивание пропало (владелец 07.12, 14:48, телефон 1.0.28: «кружок то круглый, то
-     растягивается вверх… раньше Лира чуть покачивалась»). Овал в «Оформлении» чинил класс lk-face (1.1.50), не это */
+     растягивается вверх… раньше Катя чуть покачивалась»). Овал в «Оформлении» чинил класс lk-face (1.1.50), не это */
   function box(cv) {
     return [cv.clientWidth, cv.clientHeight];
   }
@@ -1516,6 +1517,6 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) LIVE.forEach(e => e._wake()); });
   Entity.lite = false;                    // студия: «Облегчённый вид» (ui/studio/core.js studioLite) — реже кадры у всех обликов
 
-  window.DewiarEntity = Entity;
-  window.DewiarStyles = Object.keys(STYLES);
+  window.Katya3Entity = Entity;
+  window.Katya3Styles = Object.keys(STYLES);
 })();

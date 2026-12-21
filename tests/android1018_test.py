@@ -1,14 +1,14 @@
 """Телефон, просьбы 18.10 (ранний пользователь: «последние дни подтормаживает телефон»; «скачивая новые версии, в
-Загрузках много этих версий»; «чтобы Лира умела чистить мусор»):
+Загрузках много этих версий»; «чтобы Катя умела чистить мусор»):
 - лёгкий режим: сам на слабом телефоне (≤ 3 ГБ, «маломощный» по Android), при экономии батареи и медленных кадрах;
   вручную — «всегда»/«никогда». Портрет неподвижен в покое, ~20 кадров/с в разговоре, наклон не следим, синхронизация
   реже, «Близкие» без постоянной связи (проверка раз в 15 минут);
 - обновление внутри приложения: качает само в свою папку (sha256), открывает установщик, файл потом удаляет; старые
   apk из «Загрузок» — кнопкой «Открыть Загрузки»;
-- «освободи место» — без модели: свой кэш, размер Dewiar и системное «Хранилище»; «очисти память» — не сюда."""
+- «освободи место» — без модели: свой кэш, размер YaPro Katya_3 Осмысление и системное «Хранилище»; «очисти память» — не сюда."""
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -21,12 +21,12 @@ def ok(c, m):
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
 ok("android.permission.REQUEST_INSTALL_PACKAGES" in man and re.search(r'\.UpdateProvider"[^>]*exported="false"[^>]*grantUriPermissions="true"', man),
    "манифест: разрешение ставить обновления, файл — установщику только по выданному разрешению")
-upd = (ROOT / "android/src/pro/dewiar/app/Update.java").read_text(encoding="utf-8")
+upd = (ROOT / "android/src/pro/katya3/app/Update.java").read_text(encoding="utf-8")
 ok("SHA-256" in upd and "getCacheDir()" in upd and "FLAG_GRANT_READ_URI_PERMISSION" in upd and "versionCode <= cur.versionCode" in upd,
    "Update.java: в свою папку, проверка sha256, установщику с разрешением, после установки файл удаляется")
-main = (ROOT / "android/src/pro/dewiar/app/MainActivity.java").read_text(encoding="utf-8")
+main = (ROOT / "android/src/pro/katya3/app/MainActivity.java").read_text(encoding="utf-8")
 ok("Update.cleanup(app)" in main, "при запуске: обновление уже стоит — файл удаляем")
-br = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
 ok(all(f"public {t} {n}(" in br for t, n in (("String", "deviceClass"), ("void", "updateGet"), ("String", "updateInstall"),
                                                ("boolean", "openDownloads"), ("String", "appSize"), ("long", "clearOwnCache"), ("boolean", "openStorage"))),
    "мост: сила телефона, обновление, «Загрузки», размер и кэш, «Хранилище»")
@@ -70,7 +70,7 @@ with sync_playwright() as p:
        f"«Ещё»: «Лёгкий режим» — сам/всегда/никогда и почему сейчас включён: {r}")
     # ---------- обновление ----------
     r = pg.evaluate("""async () => { const out = {}; let box = document.getElementById("upd-res"); if (!box) { box = document.createElement("div"); box.id = "upd-res"; document.body.appendChild(box); }
-      window.http = async () => ({ body: JSON.stringify({ android: { version: "9.9.9", apk: "Dewiar-9.9.9.apk", sha256: "ab12" } }) });
+      window.http = async () => ({ body: JSON.stringify({ android: { version: "9.9.9", apk: "YaPro Katya_3 Осмысление-9.9.9.apk", sha256: "ab12" } }) });
       await checkUpdate(true); out.offer = box.textContent; out.btn = !!document.getElementById("upd-go");
       document.getElementById("upd-go").click(); await new Promise(r => setTimeout(r, 300));
       out.got = window._upd; out.inst = window._updInst || 0; out.after = box.textContent;
@@ -79,21 +79,21 @@ with sync_playwright() as p:
       window.http = async () => ({ body: JSON.stringify({ android: { version: "0.0.1", apk: "x.apk" } }) });
       await checkUpdate(true); out.latest = box.textContent; document.getElementById("upd-dl").click(); out.dls = window._dls || 0;
       return out; }""")
-    ok("Есть Dewiar 9.9.9" in r["offer"] and r["btn"] and r["got"] and r["got"][0].endswith("/Dewiar-9.9.9.apk") and r["got"][1] == "ab12"
-       and r["inst"] == 1 and "Открылась установка" in r["after"], f"«Обновить» — Dewiar сам качает (с sha256) и открывает установку: {r}")
-    ok("Разрешите Dewiar устанавливать" in r["perm"] and r["inst2"] == 2 and "Открылась установка" in r["after2"],
+    ok("Есть YaPro Katya_3 Осмысление 9.9.9" in r["offer"] and r["btn"] and r["got"] and r["got"][0].endswith("/YaPro Katya_3 Осмысление-9.9.9.apk") and r["got"][1] == "ab12"
+       and r["inst"] == 1 and "Открылась установка" in r["after"], f"«Обновить» — YaPro Katya_3 Осмысление сам качает (с sha256) и открывает установку: {r}")
+    ok("Разрешите YaPro Katya_3 Осмысление устанавливать" in r["perm"] and r["inst2"] == 2 and "Открылась установка" in r["after2"],
        "нужно разрешение — объясняем; вернулись из настроек — установка начинается сама")
     ok("последняя версия" in r["latest"] and "Открыть Загрузки" in r["latest"] and r["dls"] == 1, "старые apk из «Загрузок» — кнопкой «Открыть Загрузки»")
     # ---------- «освободи место» ----------
     r = pg.evaluate("""async () => { const out = {};
       out.free = (await quick("Освободи место на телефоне")).say; out.cleared = window._cleared || 0;
       await new Promise(r => setTimeout(r, 2700)); out.storage = window._storage || 0;
-      out.size = (await quick("Сколько места занимает Dewiar?".replace("?", ""))).say;
+      out.size = (await quick("Сколько места занимает YaPro Katya_3 Осмысление?".replace("?", ""))).say;
       out.mem = freeSpaceQuick("очисти память"); out.forget = freeSpaceQuick("очисти историю");
       return out; }""")
     ok("освободилось 47 МБ" in r["free"] and "Хранилище" in r["free"] and r["cleared"] == 1 and r["storage"] == 1,
        f"«освободи место» — свой кэш почищен, открыто «Хранилище», честно про чужие приложения: {r['free']}")
-    ok("60 МБ" in r["size"] and r["mem"] is None and r["forget"] is None, f"«сколько места занимает Dewiar» — размер; «очисти память» — не сюда: {r['size']}")
+    ok("60 МБ" in r["size"] and r["mem"] is None and r["forget"] is None, f"«сколько места занимает YaPro Katya_3 Осмысление» — размер; «очисти память» — не сюда: {r['size']}")
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()
 shutil.rmtree(www.parent, ignore_errors=True)                # не оставлять копии страниц в /tmp

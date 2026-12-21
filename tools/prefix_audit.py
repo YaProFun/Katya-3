@@ -4,7 +4,7 @@ vLLM (APC), llama.cpp, LM Studio, Ollama и Claude переиспользуют 
 байт то же. У Qwen шаблон чата кладёт описания инструментов ПОСЛЕ системной подсказки, в тот же блок:
     <|im_start|>system\\n{подсказка}\\n\\n# Tools … <tools>{инструменты}</tools><|im_end|>\\n<|im_start|>user …
 — значит, любая мелочь, что меняется в подсказке (время, память, счётчик дел, путь к папке), ломает кэш и всех
-инструментов после неё: на облаке Dewiar это ~16 тыс. токенов prefill на каждый вопрос.
+инструментов после неё: на облаке YaPro Katya_3 Осмысление это ~16 тыс. токенов prefill на каждый вопрос.
 
 Скрипт поднимает настоящее ядро (с заглушкой модели, которая пишет запросы целиком) для двух разных людей, задаёт
 вопросы разного рода (привет, стихи, совет фильма, схема, грубость, даты, «запомни…», «я купил хлеб»), между ними
@@ -121,15 +121,15 @@ def _run_core(name, ws_extra=None, questions=QUESTIONS, settings_extra=None, fil
     for rel, txt in (files or {}).items():
         (ws / rel).parent.mkdir(parents=True, exist_ok=True)
         (ws / rel).write_text(txt, encoding="utf-8")
-    st = {"persona": "lira", "user_name": name, "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
+    st = {"persona": "katya", "user_name": name, "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
           "audio": {"sounds": False, "follow_up_seconds": 0}, "ui": {"welcome": "done", "intro": "done"},
           "llm": {"active": "m", "tools_modes": {}, "profiles": {"m": {"name": "mock", "kind": "openai",
                                                                      "base_url": f"http://127.0.0.1:{llm}/v1", "model": "chat"}}}}
     for k, v in (settings_extra or {}).items():
         st.setdefault(k, {}).update(v) if isinstance(v, dict) else st.__setitem__(k, v)
     (tmp / "cfg/settings.json").write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
-    env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(port),
-               DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(ws), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+    env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(port),
+               KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(ws), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
     core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"],
                             env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
     import websockets

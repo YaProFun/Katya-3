@@ -1,14 +1,14 @@
 """№600 (07.11, Ubuntu, свой сервер распознавания и озвучки, голоса «kseniya»/«aidar»): «распознавание работает, а озвучка
 делает крайне низкий голос — будто pitch передали 0,5; вручную тот же запрос звучит идеально». Сервер отдавал сырой
-PCM 48 кГц, а Dewiar играл его как 24 кГц (настройка по умолчанию) — вдвое медленнее и на октаву ниже. Теперь:
+PCM 48 кГц, а YaPro Katya_3 Осмысление играл его как 24 кГц (настройка по умолчанию) — вдвое медленнее и на октаву ниже. Теперь:
 — частота из заголовков ответа («audio/pcm; rate=48000», X-Sample-Rate);
 — нет её — свой сервер один раз спрашиваем тот же текст в WAV и берём частоту из заголовка WAV (дальше — без вопроса);
 — сервер не умеет PCM (400 «Only 'wav' and 'mp3' are supported» — было в том же журнале) или прислал mp3 — сами WAV;
-— служба голосов Dewiar и частота, заданная в настройке вручную, — как раньше, без лишних запросов."""
+— служба голосов YaPro Katya_3 Осмысление и частота, заданная в настройке вручную, — как раньше, без лишних запросов."""
 import io, json, os, sys, threading, wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -81,7 +81,7 @@ rates, data = say({}, voice="xenia")
 ok(rates == {16000} and data == PCM, f"прислал mp3 вместо PCM — не играем его как шум, а просим WAV: {rates}")
 MODE.update(m="silero", rate=48000); REQ.clear()
 rates, _ = say({"from_account": True, "cloud": True}, voice="serena")
-ok(rates == {24000} and len(REQ) == 1, "служба голосов Dewiar — как раньше, без проверки")
+ok(rates == {24000} and len(REQ) == 1, "служба голосов YaPro Katya_3 Осмысление — как раньше, без проверки")
 REQ.clear(); rates, _ = say({"sample_rate": 32000}, voice="eugene")
 ok(rates == {32000} and len(REQ) == 1, "частота задана в настройке вручную — верим ей")
 ok(tts._rate_from_headers({"content-type": "audio/L16; rate=16000; channels=1"}) == 16000 and

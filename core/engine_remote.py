@@ -1,4 +1,4 @@
-"""Движок Dewiar: Telegram и MAX (в том числе обмен с сервером, который отвечает, пока компьютер выключен),
+"""Движок YaPro Katya_3 Осмысление: Telegram и MAX (в том числе обмен с сервером, который отвечает, пока компьютер выключен),
 уведомления и речь — озвучка ответа (_speak_worker), выбор голоса, перебивание.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Связи: telegram.py (бот и обмен с сервером), server/dwrapp/tg.php (поля _tg_sync_payload и ответа tg_sync —
@@ -8,10 +8,10 @@ from engine_base import *  # noqa: F401,F403 — общие импорты и п
 
 
 def _fullscreen():
-    """True — на весь экран игра, фильм или презентация (liranode.SYS.fullscreen; не узнать — False)."""
+    """True — на весь экран игра, фильм или презентация (katyanode.SYS.fullscreen; не узнать — False)."""
     try:
-        import liranode
-        return bool(liranode.SYS.fullscreen())
+        import katyanode
+        return bool(katyanode.SYS.fullscreen())
     except Exception:  # noqa: BLE001
         return False
 
@@ -72,7 +72,7 @@ class RemoteMixin:
         cloud = self.s.get("cloud", "url") or ""
         if not cloud and acc_on:
             svc = (self.account.data.get("services") or {}).get("cloud") or "/dwrapp/cloud.php"
-            cloud = svc if svc.startswith("http") else (self.account.data.get("server") or "https://dewiar.pro").rstrip("/") + "/" + svc.lstrip("/")
+            cloud = svc if svc.startswith("http") else (self.account.data.get("server") or "https://katya3.local").rstrip("/") + "/" + svc.lstrip("/")
         prof = self.s.active_llm() or {}
         model = prof.get("model", "") if (prof.get("cloud") or "cloud.php" in str(prof.get("base_url", ""))) else ""
         p = self.personas.get(self.s.get("persona")) or {}
@@ -102,7 +102,7 @@ class RemoteMixin:
     def tg_sync(self):
         """Обмен с сервером: отдать напоминания и ключ, забрать сделанное без компьютера. -> сколько пришло.
         Входящие применяются по порядку n и подтверждаются ack; то, что сервер уже положил в синхронизацию
-        устройств (synced), не дублируем — оно придёт через sync.py. fired — напоминания, уже присланные сервером."""
+        устройств (synced), не дубКатюем — оно придёт через sync.py. fired — напоминания, уже присланные сервером."""
         tg = self.telegram
         if not tg.can_sync():
             return 0
@@ -340,7 +340,7 @@ class RemoteMixin:
         if getattr(self, "server", False) or getattr(getattr(self, "prompter", None), "on", False):
             # сервер: сказать некому; идёт встреча с суфлёром — вслух нельзя: текстом в окна, телефон и Telegram
             self.emit("answer", text=text, done=True)
-            self.push("Dewiar", text)
+            self.push("YaPro Katya_3 Осмысление", text)
             return
         def run():
             for _ in range(120):
@@ -538,9 +538,9 @@ class RemoteMixin:
         """Звук компьютера выключен или на нуле -> True: синтез (и сервер голосов) не тратим впустую (идея 15.10).
         Linux — PulseAudio/PipeWire (pactl), раз в 5 с. Windows — громкость и «выключено» системного вывода (Core Audio)
         в отдельном процессе раз в 15 с, в фоне: ответ не ждёт проверки, а ошибка или падение COM не трогают ядро.
-        Не узнали — False (говорим как обычно). DEWIAR_FAKE_OUTPUT_MUTED=1 — для проверок."""
-        if os.environ.get("DEWIAR_FAKE_OUTPUT_MUTED"):
-            return os.environ["DEWIAR_FAKE_OUTPUT_MUTED"] == "1"
+        Не узнали — False (говорим как обычно). KATYA3_FAKE_OUTPUT_MUTED=1 — для проверок."""
+        if os.environ.get("KATYA3_FAKE_OUTPUT_MUTED"):
+            return os.environ["KATYA3_FAKE_OUTPUT_MUTED"] == "1"
         if os.name == "nt":
             return self._win_muted()
         now = time.monotonic()
@@ -655,7 +655,7 @@ class RemoteMixin:
                             tn = _tone.tone_of(text, mood) if self.s.get("tts", "tone") is not False else None
                             v_t, sp_t = voice, speed
                             if tn:
-                                v_t = dict(voice, _tone=tn)          # голос Dewiar — манера на фразу (RemoteTTS)
+                                v_t = dict(voice, _tone=tn)          # голос YaPro Katya_3 Осмысление — манера на фразу (RemoteTTS)
                                 sp_t = speed * _tone.speed_of(tn)    # и чуть темп — всем голосам (свои голоса-образцы
                                                                      # на сервере манеру не понимают, темп — да)
                                 if tn != getattr(turn, "_tone_said", None):
@@ -703,7 +703,7 @@ class RemoteMixin:
             except Exception as e:  # noqa: BLE001 — сбой самого потока (не движка): ответ договорим тем, что успели
                 log.warning("Синтез речи прервался: %s", e, exc_info=True)
             finally:
-                # фраза уже в очереди звука — закрыть её: иначе звук ждал бы её куски вечно и Лира «говорила» без конца
+                # фраза уже в очереди звука — закрыть её: иначе звук ждал бы её куски вечно и Катя «говорила» без конца
                 # (fixes_0121: сбой в потоке синтеза вешал весь голос до перезапуска)
                 if chunks is not None:
                     chunks.put(None)

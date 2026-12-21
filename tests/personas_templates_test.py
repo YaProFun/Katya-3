@@ -1,10 +1,10 @@
-"""Персонажи с 0.36: встроенных двое — Лира и Патрик (оба с живым лицом); Агент, Джарвис, Эва и Кодер — готовые шаблоны.
+"""Персонажи с 0.36: встроенных двое — Катя и Катерина (оба с живым лицом); Агент, Джарвис, Эва и Кодер — готовые шаблоны.
 Кто пользовался шаблонным (выбран, учил имя) — тот остаётся своим под тем же id, с живым лицом и ролью из шаблона;
-неиспользованные — только в «Готовых»; добавить из «Готовых» — одной кнопкой; неизвестный выбранный — Лира."""
+неиспользованные — только в «Готовых»; добавить из «Готовых» — одной кнопкой; неизвестный выбранный — Катя."""
 import json, os, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-d = tempfile.mkdtemp(); os.environ.update(DEWIAR_CONFIG_DIR=d + "/cfg", DEWIAR_STATE_DIR=d + "/st")
+d = tempfile.mkdtemp(); os.environ.update(KATYA3_CONFIG_DIR=d + "/cfg", KATYA3_STATE_DIR=d + "/st")
 sys.path.insert(0, str(ROOT / "core"))
 from settings import PERSONAS_DIR, SETTINGS_PATH  # noqa: E402
 fails = []
@@ -22,14 +22,14 @@ SETTINGS_PATH.write_text(json.dumps({"persona": "eva"}), encoding="utf-8")
 import personas as P  # noqa: E402
 ps = P.Personas()
 ids = [p["id"] for p in ps.all()]
-ok(ids[:2] == ["lira", "patrik"] and set(ids) == {"lira", "patrik", "eva", "jarvis"}, f"Лира и Патрик + те, кем пользовались (Эва выбрана, Джарвис учил имя): {ids}")
-ok(ps.get("patrik").get("live") == "patrik" and ps.get("lira").get("live") == "lira", "у Лиры и Патрика — живые лица")
+ok(ids[:2] == ["katya", "katerina"] and set(ids) == {"katya", "katerina", "eva", "jarvis"}, f"Катя и Катерина + те, кем пользовались (Эва выбрана, Джарвис учил имя): {ids}")
+ok(ps.get("katerina").get("live") == "katerina" and ps.get("katya").get("live") == "katya", "у Кати и Катерины — живые лица")
 e = ps.get("eva")
 ok(e["name"] == "Эва" and e.get("live") == "eva" and e.get("route") and not e.get("builtin"), "Эва осталась своей: имя, живое лицо, роль — из шаблона")
 ok("джарвиз" in ps.get("jarvis")["aliases"], "у Джарвиса — выученное произношение")
-ok(ps.get("dewiar")["id"] == "lira", "неизвестный (не перенесённый) — Лира")
+ok(ps.get("katya3")["id"] == "katya", "неизвестный (не перенесённый) — Катя")
 g = {x["id"]: x for x in ps.gallery()}
-ok(g["dewiar"]["template"] and not g["dewiar"]["installed"] and g["eva"]["installed"], "в «Готовых»: Агент — добавить, Эва — уже в команде")
+ok(g["katya3"]["template"] and not g["katya3"]["installed"] and g["eva"]["installed"], "в «Готовых»: Агент — добавить, Эва — уже в команде")
 ok(ps.gallery_add("agent") == "agent" and ps.get("agent")["name"] == "Кодер" and ps.get("agent").get("route"), "Кодер добавлен из «Готовых» — с ролью")
 pid = ps.save(dict(ps.get("eva"), color="#00ff00"))
 ok(ps.get(pid).get("live") == "eva" and ps.get(pid)["color"] == "#00ff00", "свой цвет Эве — живое лицо не потерялось")
@@ -38,7 +38,7 @@ ok("eva" not in {p["id"] for p in ps.all()}, "своего из шаблона �
 P.Personas()                                                     # второй запуск — перенос не повторяется
 ok("eva" not in {p["id"] for p in P.Personas().all()}, "перенос — один раз: убранная Эва не возвращается")
 js = (ROOT / "ui/assets/entities.js").read_text(encoding="utf-8")
-ok("patrik:" in js and all((ROOT / f"ui/assets/live/{f}").exists() for f in
-   ["patrik.webp", "patrik-eyes.png", "patrik-smile.webp", "patrik-iris-l.png", "patrik-iris-r.png"] + [f"patrik-mouth-{i}.webp" for i in range(4)]), "слои живого лица Патрика на месте")
+ok("katerina:" in js and all((ROOT / f"ui/assets/live/{f}").exists() for f in
+   ["katerina.webp", "katerina-eyes.png", "katerina-smile.webp", "katerina-iris-l.png", "katerina-iris-r.png"] + [f"katerina-mouth-{i}.webp" for i in range(4)]), "слои живого лица Катерины на месте")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

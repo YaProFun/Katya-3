@@ -1,4 +1,4 @@
-"""Суфлёр (core/prompter.py): настоящее ядро; собеседник — WAV вместо звука компьютера (DEWIAR_PROMPTER_WAV, голос
+"""Суфлёр (core/prompter.py): настоящее ядро; собеседник — WAV вместо звука компьютера (KATYA3_PROMPTER_WAV, голос
 espeak-ng), распознавание — Vosk, модель — своя заглушка. Материал встречи (прайс) → шпаргалка; собеседник спросил
 «сколько стоит» → подсказка потоком, с цифрой из прайса и источником; «Подсказать» по кнопке; пока суфлёр включён,
 ассистент молчит; «Закончить» → итог файлом в «Встречи». Плюс разбор поводов (wants_hint) и шпаргалки (parse_sheet)."""
@@ -6,9 +6,9 @@ import asyncio, base64, json, os, socket, subprocess, sys, tempfile, threading, 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -89,11 +89,11 @@ them = sil(6) + say("Добрый день", "a.wav") + sil(2.5) + say("Скол
 w = wave.open(str(tmp / "them.wav"), "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(them); w.close()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "llm": {"active": "m", "tools_probe_v": 2, "tools_modes": {f"{base}|m": "native"},
                                         "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_PROMPTER_WAV=str(tmp / "them.wav"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_PROMPTER_WAV=str(tmp / "them.wav"))
 R = {}
 
 
@@ -140,7 +140,7 @@ async def session():
             if "Запуск: слух готов" in (tmp / "core.log").read_text(encoding="utf-8", errors="replace"):
                 break
             await asyncio.sleep(0.2)
-        price = "Прайс Dewiar для компаний.\nВнедрение на 30 мест — 4800 талеров, срок две недели.\nГодовой договор — скидка 10%."
+        price = "Прайс YaPro Katya_3 Осмысление для компаний.\nВнедрение на 30 мест — 4800 талеров, срок две недели.\nГодовой договор — скидка 10%."
         R["bad_file"] = await call("prompter_file", name="фото.jpg", data=base64.b64encode(b"x").decode())
         R["file"] = await call("prompter_file", name="прайс.txt", data="data:text/plain;base64," + base64.b64encode(price.encode()).decode())
         R["start"] = await call("prompter_start", title="Переговоры с «Альфа»", goal="Продать внедрение на 30 мест", mode="auto")
@@ -152,7 +152,7 @@ async def session():
         R["manual"] = await call("prompter_hint")
         R["manual_done"] = await wait(lambda e: e["type"] == "prompter" and e.get("kind") == "hint" and e["hint"].get("done") and e["hint"].get("why") == "button", 20)
         m = len(events)
-        await call("say", text="Лира, какая погода?")                # набранное в окне — ассистент по-прежнему отвечает
+        await call("say", text="Катя, какая погода?")                # набранное в окне — ассистент по-прежнему отвечает
         R["state"] = (await call("prompter_state")).get("data")
         R["voice_live"] = await call("prompter_start", title="Вживую", place="live")   # голос не запомнен — очная не начинается
         await call("prompter_stop", summary=True)
@@ -184,7 +184,7 @@ inst = [e for e in R["partial"] if e["hint"].get("instant")]
 ok(bool(inst) and "4800" in inst[0]["hint"]["text"], "пока модель пишет — сразу ответ из шпаргалки")
 ok(R["manual"].get("ok") and R["manual_done"], "«Подсказать» по кнопке")
 ok(any("суфлёр" in s for s, u in SEEN) and any("МАТЕРИАЛЫ" in u and "4800" in u for s, u in SEEN), "модели — материалы встречи")
-ok("Имя «лира» услышано" not in log and "🎬 Собеседник" in log or "🎬 Собеседник" in log, "собеседник в журнале суфлёра")
+ok("Имя «катя» услышано" not in log and "🎬 Собеседник" in log or "🎬 Собеседник" in log, "собеседник в журнале суфлёра")
 ok("голос" in (R["voice_live"].get("error") or "") and (R["state"] or {}).get("voice", {}).get("has") is False,
    f"очная встреча без запомненного голоса не начинается: {R['voice_live'].get('error')}")
 s = R["summary"][-1] if R["summary"] else {}

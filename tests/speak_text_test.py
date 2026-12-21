@@ -2,7 +2,7 @@
 сокращения «в т.ч.», «т.е.» — словами. «км/ч», «и/или», «6/10» и имена сайтов остаются. Компьютер и телефон — одинаково."""
 import os, subprocess, sys, json
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from llm import speakable  # noqa: E402
 fails = []
@@ -21,13 +21,13 @@ CASES = {
     "Сохранила в report.pdf и /home/user/Документы/план.docx.": "Сохранила в report.",
     "Подробнее: https://weather.rambler.ru/v-minske/ — там всё.": "Подробнее: там всё.",
     "Т.е. завтра дождь, т.к. циклон.": "то есть завтра дождь, так как циклон.",
-    "Сайт dewiar.pro работает.": "Сайт dewiar работает.",          # 20.11: сайт вслух — его именем
+    "Сайт katya3.local работает.": "Сайт katya3 работает.",          # 20.11: сайт вслух — его именем
 }
 bad = {k: speakable(k) for k, v in CASES.items() if speakable(k) != v}
 ok(not bad, "компьютер: ссылки, пути и сокращения" + (f": {bad}" if bad else ""))
 src = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 a, b = src.index("const FILE_EXT"), src.index("function speechText")
-# с ui/assets/speechnorm.js, как в приложении (№561: speechText — через DewiarSpeech.clean)
+# с ui/assets/speechnorm.js, как в приложении (№561: speechText — через Katya3Speech.clean)
 js = "global.window = {};\n" + (ROOT / "ui/assets/speechnorm.js").read_text(encoding="utf-8") + "\n" + src[a:src.index("\n}\n", b) + 3] + "\nconst EMOJI=/[\\u2600-\\u27BF]/g;\nconsole.log(JSON.stringify(" + json.dumps(list(CASES)) + ".map(speechText)));"
 r = subprocess.run(["node", "-e", js], capture_output=True, text=True)
 got = json.loads(r.stdout or "[]")

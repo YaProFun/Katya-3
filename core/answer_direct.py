@@ -209,7 +209,7 @@ class DirectMixin:
     MEDIA_STOP_LONE_S = 1.6           # «стоп» командой — короткая фраза с тишиной вокруг, а не слово посреди разговора
 
     def _media_stop_heard(self, word, now, in_speech):
-        """Быстрый слух (Vosk) услышал одно слово-стоп без имени, пока Лира ждёт. Своё радио — на паузу сразу, как
+        """Быстрый слух (Vosk) услышал одно слово-стоп без имени, пока Катя ждёт. Своё радио — на паузу сразу, как
         раньше. Чужую музыку (плеер в другой программе) — только если и точная проверка согласна: 20.11 (владелец:
         «ложное "стой"… всегда ставит музыку на паузу… пару раз за рабочий день») Vosk с грамматикой из одних команд
         натягивал на «стой» обрывок разговора рядом. Решаем по самой фразе — когда она закончится (_media_stop_utt)."""
@@ -292,7 +292,7 @@ class DirectMixin:
             return False
         who = (m.group("who") or "").lower()
         if who and not m.group("sep") and who not in ("говори", "говорите", "можно", "пожалуйста", "читай", "разговаривай"):
-            names = set()                                # «Лира медленнее» — да; «машина быстрее» — не просьба о темпе
+            names = set()                                # «Катя медленнее» — да; «машина быстрее» — не просьба о темпе
             try:
                 for p in self.personas.all():
                     names |= {str(x).lower() for x in [p.get("name")] + list(p.get("aliases") or p.get("wake") or [])}
@@ -448,7 +448,7 @@ class DirectMixin:
         return True
 
     def _direct_call(self, text):
-        """«Позови Лиру», «дай слово Эве», «переключись на Кодера, …» — сразу, без языковой модели."""
+        """«Позови Катю», «дай слово Эве», «переключись на Кодера, …» — сразу, без языковой модели."""
         m = CALL_RX.match(text)
         if not m:
             return False
@@ -459,7 +459,7 @@ class DirectMixin:
         log.info("👥 %s → %s (без модели)", prev, self.personas.get(pid)["name"])
         last = next((m for m in reversed(self.history) if m.get("role") == "assistant"), None)
         if last is not None and last.get("who") == self.s.get("persona"):
-            last["handoff"] = pid                     # «позови Лиру» — человек сам передаёт слово: ей — разговор справкой
+            last["handoff"] = pid                     # «позови Катю» — человек сам передаёт слово: ей — разговор справкой
         self.emit("heard", text=text)
         with self._turn_lock:
             self._cancel_locked()
@@ -479,7 +479,7 @@ class DirectMixin:
         pid = self.find_persona(name)
         added = ""
         if not pid:
-            # №715 (14.11: «попросила подключить Гастона — Лира пишет, что не понимает, о ком речь»): готовый персонаж,
+            # №715 (14.11: «попросила подключить Гастона — Катя пишет, что не понимает, о ком речь»): готовый персонаж,
             # которого ещё нет в команде, — добавить в команду и позвать
             try:
                 gal = [g for g in self.personas.gallery() if not g.get("installed")]
@@ -517,7 +517,7 @@ class DirectMixin:
         if not prev:
             return
         if hasattr(self, "day_miss"):
-            self.day_miss("correction", said, prev)         # «Ум Лиры», шаг 3 — замер: человек поправил
+            self.day_miss("correction", said, prev)         # «Ум Кати», шаг 3 — замер: человек поправил
 
         def run():
             from llm import stream_chat
@@ -534,7 +534,7 @@ class DirectMixin:
         threading.Thread(target=run, name="learn", daemon=True).start()
 
 
-# «Лира, смени образ», «надень локоны», «образ „Шёлк“», «выбирай образ сама», «верни обычный образ» (1.0.55)
+# «Катя, смени образ», «надень локоны», «образ „Шёлк“», «выбирай образ сама», «верни обычный образ» (1.0.55)
 # 21.11 (владелец: «Смени облик» — ответ «не могу сменить собственный облик», позвала персонажа): говорят не только «образ»
 LOOK_W = r"(?:образ\w*|облик\w*|внешност\w*|наряд\w*|прич[её]ск\w*)"
 LOOK_RX = re.compile(r"(?i)^(?:[а-яё]+,?\s+)?(?:(?P<next>(?:(?:смени|поменяй|измени|другой|другую|новый|новую|следующий|следующую)\s+"
@@ -547,8 +547,9 @@ LOOK_RX = re.compile(r"(?i)^(?:[а-яё]+,?\s+)?(?:(?P<next>(?:(?:смени|п�
 
 class LookMixin:
     def set_look(self, pid, look=None, auto=None):
-        """Образ персонажа: look — id или "" (обычный), "next" — следующий по кругу; auto — «Сама — по времени дня».
+        """Образ персонажа: look — id или "" (обычный), "next"/"random" — следующий/случайный; auto — «Сама — по времени дня».
         Хранится в настройках (looks: {pid: {look, auto}}), персонажи заново — окнам. -> public-персонаж или None."""
+        import random as _random
         p = self.personas.get(pid)
         cur = next((x for x in self.personas.public() if x["id"] == p["id"]), None)
         if not cur or not cur.get("looks"):
@@ -558,6 +559,10 @@ class LookMixin:
         ids = [x["id"] for x in cur["looks"]]
         if look == "next":
             look = ids[(ids.index(cur.get("look") or "") + 1) % len(ids)]
+            auto = False
+        elif look == "random":
+            pool = [x for x in ids if x and x != (cur.get("look") or "")]
+            look = _random.choice(pool or [x for x in ids if x] or ids)
             auto = False
         if look is not None and look in ids:
             pref["look"] = look

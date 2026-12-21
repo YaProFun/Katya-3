@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YaPro Katya_3 Осмысление — студия
+Comment=Персонажи, модели, голос и микрофон
+Exec=/usr/bin/katya3 --settings
+Icon=katya3
+Terminal=false
+Categories=Utility;Settings;
+StartupWMClass=YaPro Katya_3 Осмысление

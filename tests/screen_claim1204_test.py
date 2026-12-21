@@ -1,4 +1,4 @@
-"""№1307 (04.12, Дмитрий: «заходи в Мой день → Сделанное»): Лира рассказывала «Открываю „Напоминания и заметки“… Смотрю
+"""№1307 (04.12, Дмитрий: «заходи в Мой день → Сделанное»): Катя рассказывала «Открываю „Напоминания и заметки“… Смотрю
 экран… Нажимаю на него», а за ход вызвала только list_reminders — экран не менялся. Просили пройти по экранам, а ответ
 говорит «нажимаю / захожу / смотрю экран» без phone_nav, phone_tap, phone_screen — просим сделать; и после просьбы нет —
 честно: «ничего на экране не нажимала»."""
@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

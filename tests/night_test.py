@@ -4,9 +4,9 @@
 import datetime as dt, json, os, sys, tempfile, threading, time, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 (tmp / "st").mkdir()
 sys.path.insert(0, str(ROOT / "core"))
 import night as N  # noqa: E402
@@ -99,8 +99,8 @@ h2.incidents = lambda since: [{"ts": time.time() - 30, "kind": "task", "text": "
 h2.s = types.SimpleNamespace(get=lambda *k: cfg.get(k), active_llm=lambda: None)
 sent2.clear(); nw2.data = {}; nw2.run()
 ok(not sent2, "задача застряла или не хватило окна модели — это модель, отчёт не уходит (№204, №210)")
-# №235 (24.10): «Заряд Dewiar Облака закончился» и у дела по расписанию — настройки человека; подпись сбоя без переносов
-charge = "Заряд Dewiar Облака закончился. После перевода средств, прикрепите скриншот или фото оплаты.\n\nПополнить можно через донат:\nhttps://donate.example/x"
+# №235 (24.10): «Заряд YaPro Katya_3 Осмысление Облака закончился» и у дела по расписанию — настройки человека; подпись сбоя без переносов
+charge = "Заряд YaPro Katya_3 Осмысление Облака закончился. После перевода средств, прикрепите скриншот или фото оплаты.\n\nПополнить можно через донат:\nhttps://donate.example/x"
 h2.incidents = lambda since: [{"ts": time.time() - 30, "kind": "error", "text": "Модель (openai): " + charge}] * 4 + \
     [{"ts": time.time() - 30, "kind": "job", "text": "Дело по расписанию: " + charge}] * 2
 h2.reminders = types.SimpleNamespace(items=[{"kind": "job", "last_ok": False, "text": "Утренняя сводка", "last_error": charge}])

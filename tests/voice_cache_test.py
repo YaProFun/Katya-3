@@ -5,7 +5,7 @@
   скачивание; запомненный файл после проигрыша не удаляется."""
 import http.server, os, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -35,10 +35,10 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{srv.server_address[1]}/v1/audio/speech"
 tmp = Path(tempfile.mkdtemp())
-(tmp / "src/pro/dewiar/app").mkdir(parents=True)
+(tmp / "src/pro/katya3/app").mkdir(parents=True)
 for f in ("VoiceCache.java", "NetProxy.java"):
-    shutil.copy(SRC / "android/src/pro/dewiar/app" / f, tmp / "src/pro/dewiar/app" / f)
-(tmp / "src/pro/dewiar/app/T.java").write_text("""package pro.dewiar.app;
+    shutil.copy(SRC / "android/src/pro/katya3/app" / f, tmp / "src/pro/katya3/app" / f)
+(tmp / "src/pro/katya3/app/T.java").write_text("""package pro.yapro.katya3;
 import java.io.File;
 public class T {
   public static void main(String[] a) throws Exception {
@@ -58,10 +58,10 @@ public class T {
   }
 }
 """, encoding="utf-8")
-c = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", str(tmp / "cls"), *map(str, (tmp / "src/pro/dewiar/app").glob("*.java"))], capture_output=True, text=True)
+c = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", str(tmp / "cls"), *map(str, (tmp / "src/pro/katya3/app").glob("*.java"))], capture_output=True, text=True)
 clean = lambda t: "\n".join(x for x in t.splitlines() if "JAVA_TOOL_OPTIONS" not in x and "Note:" not in x)[-300:]
 ok(c.returncode == 0, f"VoiceCache собирается обычной Java {clean(c.stderr)}")
-r = subprocess.run(["java", "-cp", str(tmp / "cls"), "pro.dewiar.app.T", str(tmp / "cache"), URL], capture_output=True, text=True, timeout=120)
+r = subprocess.run(["java", "-cp", str(tmp / "cls"), "pro.yapro.katya3.T", str(tmp / "cache"), URL], capture_output=True, text=True, timeout=120)
 out = dict(ln.split(" ", 1) for ln in r.stdout.splitlines() if " " in ln)
 ok(out.get("short", "").startswith("true true") and sum(1 for _, b in hits[:3] if "serena" in b) == 1,
    f"короткая фраза: второй раз — из памяти, без запроса к серверу: {out.get('short')} {clean(r.stderr)}")
@@ -70,10 +70,10 @@ ok(out.get("long") == "false say-s4.audio say-s5.audio" and sum(1 for _, b in hi
 ok(hits[0][0] == "Bearer dw-k", "ключ — в заголовке Authorization")
 ok(out.get("lru") == "200", f"запомненных не больше 200: {out.get('lru')}")
 srv.shutdown()
-tts = (SRC / "android/src/pro/dewiar/app/Tts.java").read_text(encoding="utf-8")
+tts = (SRC / "android/src/pro/katya3/app/Tts.java").read_text(encoding="utf-8")
 ok("newFixedThreadPool(2)" in tts and "VoiceCache.get(" in tts and "x.cancel(true)" in tts and "if (temp)" in tts and "got.get()" in tts,
    "Tts: скачивание наперёд (две фразы), очередь проигрыша, stop() отменяет, запомненное не удаляется")
-src_vc = (SRC / "android/src/pro/dewiar/app/VoiceCache.java").read_text(encoding="utf-8")
+src_vc = (SRC / "android/src/pro/katya3/app/VoiceCache.java").read_text(encoding="utf-8")
 ok("long slot = System.currentTimeMillis() / SLOT_MS;" in src_vc and 'body + "\\n" + slot' in src_vc and "SLOT_MS = 12L * 3600 * 1000" in src_vc,
    "запомненная фраза живёт не дольше полудня — новый голос персонажа на сервере слышен и в коротких фразах (владелец 11.11)")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

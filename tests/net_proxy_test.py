@@ -1,14 +1,14 @@
-"""Прокси для серверов Dewiar — на случай, когда провайдер блокирует dewiar.pro.
-Свой «dewiar.pro» по HTTPS (сертификат от тестового центра — как настоящий), SOCKS5 с логином и HTTP-прокси с CONNECT.
-Через прокси идут только адреса Dewiar (dewiar.pro, поддомены, свой сайт), всё остальное — напрямую.
+"""Прокси для серверов YaPro Katya_3 Осмысление — на случай, когда провайдер блокирует katya3.local.
+Свой «katya3.local» по HTTPS (сертификат от тестового центра — как настоящий), SOCKS5 с логином и HTTP-прокси с CONNECT.
+Через прокси идут только адреса YaPro Katya_3 Осмысление (katya3.local, поддомены, свой сайт), всё остальное — напрямую.
 Сквозная проверка с ядром: без прокси вход не проходит и подсказывает, где прокси; ссылка t.me/socks сохраняется,
-пароль прокси в ответах скрыт; нерабочий прокси не сохраняется; вход по https://dewiar.pro и обновления — через прокси."""
+пароль прокси в ответах скрыт; нерабочий прокси не сохраняется; вход по https://katya3.local и обновления — через прокси."""
 import asyncio, json, os, select, socket, ssl, struct, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import StreamRequestHandler, ThreadingTCPServer
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 for k in [k for k in os.environ if k.lower().endswith("_proxy")]:
     os.environ.pop(k)
@@ -21,7 +21,7 @@ K = proxykit.start(tmp)
 os.environ["SSL_CERT_FILE"] = K.CA                                   # «системные» корневые сертификаты теста
 SEEN, TLS, PLAIN, SP, HP, DEAD = K.SEEN, K.TLS, K.PLAIN, K.SP, K.HP, K.DEAD
 SOCKS = f"socks5://anna:s3cret@127.0.0.1:{SP}"
-URL = "https://dewiar.pro/dwrapp/latest.json"
+URL = "https://katya3.local/dwrapp/latest.json"
 
 # ---------------- модуль net в этом процессе ----------------
 sys.path.insert(0, str(ROOT / "core"))
@@ -44,9 +44,9 @@ d = get(URL)
 ok(len(SEEN["site"]) == n0 and SEEN["socks"] == 0, f"без прокси — напрямую (наш «сайт» за прокси не тронут): {d[0] or d[1]}")
 net.configure(SOCKS)
 d = get(URL)
-ok(d[0] == 200 and '"0.0.1"' in d[1] and SEEN["socks"] == 1, f"https://dewiar.pro через SOCKS5 с логином: {d[0]}")
-d = get("https://cdn.dewiar.pro/dwrapp/latest.json")
-ok(d[0] == 200 and SEEN["socks"] == 2, "поддомен dewiar.pro — тоже через прокси")
+ok(d[0] == 200 and '"0.0.1"' in d[1] and SEEN["socks"] == 1, f"https://katya3.local через SOCKS5 с логином: {d[0]}")
+d = get("https://cdn.katya3.local/dwrapp/latest.json")
+ok(d[0] == 200 and SEEN["socks"] == 2, "поддомен katya3.local — тоже через прокси")
 with httpx.stream("GET", URL, timeout=6) as r:                       # как скачивают обновления и модели
     body = b"".join(r.iter_bytes())
 ok(b"0.0.1" in body and SEEN["socks"] == 3, "скачивание потоком (обновления, модели) — через прокси")
@@ -61,7 +61,7 @@ ok(d[0] == 200 and SEEN["socks"] == s0 + 1, "свой сайт (аккаунт/�
 net.configure(f"http://127.0.0.1:{HP}")
 d = get(URL)
 ok(d[0] == 200 and SEEN["http"] == 1, "HTTP-прокси (CONNECT) для https")
-d = get("http://dewiar.pro/dwrapp/latest.json")
+d = get("http://katya3.local/dwrapp/latest.json")
 ok(d[0] == 200 and SEEN["http"] == 2, "HTTP-прокси для http")
 net.configure("")
 c = net.check(URL, SOCKS)
@@ -78,15 +78,15 @@ for t in ("tg://proxy?server=1.2.3.4&port=443&secret=ee00", "ftp://x:21", "socks
         pass
 ok(not bad and net.normalize_proxy("10.0.0.5:3128") == "http://10.0.0.5:3128"
    and net.normalize_proxy(f"https://t.me/socks?server=127.0.0.1&port={SP}&user=anna&pass=s3cret") == SOCKS, "разбор адреса прокси")
-# прокси «не с первого раза»: отвечает «502 Bad Gateway», пока не повторишь — Dewiar повторяет запрос сам
+# прокси «не с первого раза»: отвечает «502 Bad Gateway», пока не повторишь — YaPro Katya_3 Осмысление повторяет запрос сам
 net.configure(f"http://127.0.0.1:{K.HPF}")
 f0 = SEEN.get("http_502", 0)
 d = get(URL)
-ok(d[0] == 200 and SEEN.get("http_502", 0) - f0 == 2, f"прокси отвечает «502 Bad Gateway» дважды — Dewiar сам повторяет, третий раз проходит: {d[0] or d[1]}")
+ok(d[0] == 200 and SEEN.get("http_502", 0) - f0 == 2, f"прокси отвечает «502 Bad Gateway» дважды — YaPro Katya_3 Осмысление сам повторяет, третий раз проходит: {d[0] or d[1]}")
 with httpx.stream("GET", URL, timeout=6) as r:
     body = b"".join(r.iter_bytes())
 ok(b"0.0.1" in body, "и скачивание обновлений через такой прокси")
-r_ = httpx.post("https://dewiar.pro/dwrapp/login.php", json={"login": "anna", "password": "pw"}, timeout=6)
+r_ = httpx.post("https://katya3.local/dwrapp/login.php", json={"login": "anna", "password": "pw"}, timeout=6)
 ok(r_.status_code == 200 and r_.json().get("token") == "tok-123", "и вход (POST) — до сервера запрос не дошёл, повтор безопасен")
 c = net.check(URL, f"http://127.0.0.1:{K.HPF}", timeout=4)
 ok(c["proxy"][0], f"«Проверить» с таким прокси — работает с первого нажатия: {c['advice']}")
@@ -107,8 +107,8 @@ port = (lambda s: (s.bind(("127.0.0.1", 0)), s.getsockname()[1], s.close())[1])(
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({"ui": {"welcome": "done"}, "stt": {"engine": "vosk"}, "tts": {"engine": "off"},
                                                     "updates": {"auto_check": False}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(port), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", SSL_CERT_FILE=str(tmp / "ca.pem"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(port), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", SSL_CERT_FILE=str(tmp / "ca.pem"))
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 R = {}
@@ -153,15 +153,15 @@ try:
 finally:
     core.terminate(); core.wait(10)
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
-ok(R["net0"]["on"] is False and "dewiar.pro" in R["net0"]["hosts"], f"по умолчанию — напрямую: {R['net0']}")
+ok(R["net0"]["on"] is False and "katya3.local" in R["net0"]["hosts"], f"по умолчанию — напрямую: {R['net0']}")
 ok(not R["check0"]["check"]["direct"][0] and "укажите прокси" in R["check0"]["check"]["advice"], "«Проверить всё»: сайт не открывается → совет про прокси")
-ok(not R["login0"]["ok"] and "«Сеть»" in R["login0"]["error"] and "«Dewiar.pro»" in R["login0"]["error"], f"вход без прокси — понятно, где прокси: {R['login0'].get('error', '')[-90:]}")
+ok(not R["login0"]["ok"] and "«Сеть»" in R["login0"]["error"] and "«YaPro Katya_3 Осмысление.pro»" in R["login0"]["error"], f"вход без прокси — понятно, где прокси: {R['login0'].get('error', '')[-90:]}")
 ok(not R["bad"]["ok"] and "не сохраняю" in R["bad"]["error"], f"нерабочий прокси не сохраняется: {R['bad'].get('error')}")
 ok(not R["mt"]["ok"] and "MTProto" in R["mt"]["error"], "MTProto-прокси — понятный отказ")
 st = R["set"]
 ok(st["ok"] and st["data"]["on"] and st["data"]["proxy"] == f"socks5://anna:•••@127.0.0.1:{SP}" and st["data"]["check"]["proxy"][0],
    f"ссылка t.me/socks сохранена, проверена, пароль скрыт: {st.get('data', {}).get('proxy')}")
-ok(R["login1"]["ok"] and R["login1"]["data"].get("logged_in"), f"вход на https://dewiar.pro — через прокси: {R['login1'].get('error') or 'вошли'}")
+ok(R["login1"]["ok"] and R["login1"]["data"].get("logged_in"), f"вход на https://katya3.local — через прокси: {R['login1'].get('error') or 'вошли'}")
 ok(not R["upd"].get("error") and R["via"] >= 2, f"проверка обновлений — тоже через прокси (соединений через прокси: {R['via']}): {R['upd'].get('error') or 'ок'}")
 ok(R["keep"]["ok"] and R["cfg_keep"] == SOCKS, "«Сохранить» со скрытым паролем не портит сохранённый прокси")
 ok(R["off"]["on"] is False and json.loads((tmp / "cfg/settings.json").read_text())["net"]["proxy"] == "", "прокси выключается пустым полем")

@@ -18,91 +18,91 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
+   "who": "katya",
    "sub": "Hi! This is “AI Academy”, lesson four — “Assignments for your team”.",
    "tts": "Hi! This is AI Academy, lesson four — Assignments for your team."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "You assign something in a chat — and forget. Done or not? Who knows.",
    "tts": "You assign something in a chat — and forget. Done or not? Who knows."
   },
   {
    "id": "s3a",
    "scene": "assign",
-   "who": "lira",
+   "who": "katya",
    "sub": "Tell me: “Assign Olga to update the price list by Friday.”",
    "tts": "Tell me: Assign Olga to update the price list by Friday."
   },
   {
    "id": "s3b",
    "scene": "assign",
-   "who": "lira",
-   "sub": "Olga gets the assignment — in Telegram, MAX or the Dewiar app.",
+   "who": "katya",
+   "sub": "Olga gets the assignment — in Telegram, MAX or the YaPro Katya_3 Осмысление app.",
    "tts": "Olga gets the assignment — in Telegram, MAX or the Deviar app."
   },
   {
    "id": "s4a",
    "scene": "work",
-   "who": "lira",
+   "who": "katya",
    "sub": "Olga taps “I'll take it”. Done — “Done”, with a photo.",
    "tts": "Olga taps I'll take it. Done — Done, with a photo."
   },
   {
    "id": "s4b",
    "scene": "work",
-   "who": "lira",
+   "who": "katya",
    "sub": "Can't make it — “Postpone”, with a reason.",
    "tts": "Can't make it — Postpone, with a reason."
   },
   {
    "id": "s5a",
    "scene": "board",
-   "who": "lira",
+   "who": "katya",
    "sub": "And you get a board: who took what, what's done, who's past the deadline.",
    "tts": "And you get a board: who took what, what's done, who's past the deadline."
   },
   {
    "id": "s5b",
    "scene": "board",
-   "who": "patrik",
+   "who": "katerina",
    "sub": "Accepted.",
    "tts": "Accepted."
   },
   {
    "id": "s5c",
    "scene": "board",
-   "who": "lira",
+   "who": "katya",
    "sub": "Or send it back with a remark — Olga sees it right away.",
    "tts": "Or send it back with a remark — Olga sees it right away."
   },
   {
    "id": "s6a",
    "scene": "repeat",
-   "who": "lira",
+   "who": "katya",
    "sub": "A report every Monday? I'll assign it myself. And in the evening — a day summary.",
    "tts": "A report every Monday? I'll assign it myself. And in the evening — a day summary."
   },
   {
    "id": "s7a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "To turn it on — in the studio: “Work” → “Assignments”.",
    "tts": "To turn it on — in the studio: Work, Assignments."
   },
   {
    "id": "s8a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s8b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

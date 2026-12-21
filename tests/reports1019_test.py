@@ -5,21 +5,21 @@
    «почему только OpenRouter, OpenAI и Anthropic». Теперь — свои id, DeepSeek и «Другой — по адресу» (адрес без /v1 —
    допишем сами). Телефон — тоже «Другой — по адресу».
 2. «Засыпает на половине фразы» (жалоба №83): после ответа длинный вопрос без имени принимался за разговор людей рядом —
-   даже «…давай расскажи мне…» и «Я так и начал. Лира, расскажи…». Теперь просьба ко мне и имя внутри — вопрос.
+   даже «…давай расскажи мне…» и «Я так и начал. Катя, расскажи…». Теперь просьба ко мне и имя внутри — вопрос.
 3. Жалоба голосом оборвалась на паузе (№90: «передай разработчику приложения что» ушло как есть) — переспросить и дописать.
 4. «Как пройти регистрацию? Только окно входа» (№88–89 и комментарии): студия больше не шлёт «зарегистрироваться на
-   dewiar.pro» — там вход для тех, кому выдали аккаунт; ведёт в «Подключить бесплатно».
-5. Телефон: «Рефералы» — «Пригласить» налезала на код (№91); «Управлять приложениями» — Dewiar серый в «Специальных
-   возможностях» на Android 13+ (№87): шаги и кнопка «Страница Dewiar».
-6. Журналы: нет папки «Документы» (342 сбоя за сутки) — запасная ~/Dewiar; сетевое хранилище Obsidian пропало — реже и
+   katya3.local» — там вход для тех, кому выдали аккаунт; ведёт в «Подключить бесплатно».
+5. Телефон: «Рефералы» — «Пригласить» налезала на код (№91); «Управлять приложениями» — YaPro Katya_3 Осмысление серый в «Специальных
+   возможностях» на Android 13+ (№87): шаги и кнопка «Страница YaPro Katya_3 Осмысление».
+6. Журналы: нет папки «Документы» (342 сбоя за сутки) — запасная ~/YaPro Katya_3 Осмысление; сетевое хранилище Obsidian пропало — реже и
    без потока ошибок; «модели не хватило контекста» (LM Studio) — повтор с короткой историей и понятный совет;
    проверка порта окном — не «сбой» в журнале.
 7. Windows: «оба окна просто чёрные» — пустое окно узнаём по снимку (blank_image) и включаем простую отрисовку."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import collections, http.server, json, logging, os, shutil, socket, subprocess, sys, tempfile, threading, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 TMP = Path(tempfile.mkdtemp())
@@ -37,9 +37,9 @@ def free():
 
 # ---------- 2. длинная фраза в «продолжении разговора» ----------
 from engine_base import name_inside, to_me  # noqa: E402
-AL = {"lira": ["лира"], "patrik": ["патрик"], "eva": ["эва"]}
-ok(name_inside("Я так и начал. Лира, расскажи мне что-нибудь о трендах", AL) == "lira" and name_inside("спроси у Лиры про погоду", AL) == "lira"
-   and name_inside("Позови Патрика, пусть посмотрит", AL) == "patrik", "имя внутри фразы: во втором предложении и в падеже")
+AL = {"katya": ["катя"], "katerina": ["катерина"], "eva": ["эва"]}
+ok(name_inside("Я так и начал. Катя, расскажи мне что-нибудь о трендах", AL) == "katya" and name_inside("спроси у Кати про погоду", AL) == "katya"
+   and name_inside("Позови Катерины, пусть посмотрит", AL) == "katerina", "имя внутри фразы: во втором предложении и в падеже")
 ok(name_inside("лирика — это жанр, а мы пошли в кино", AL) is None and name_inside("для мира это важно", AL) is None,
    "«лирика», «для мира» — не имя")
 ok(to_me("Хорошо, давай расскажи мне, что можно создать сейчас из приложений") and not to_me(
@@ -92,23 +92,23 @@ ok(quality.remind_claim("Понял, моя королева. Исправляю
    and not quality.remind_claim("Напомню, что у тебя встреча в 12") and not quality.remind_claim("Напомню тебе в 9", ["set_reminder"]),
    "«напомню тебе в понедельник в 9» без set_reminder — проверка; «напомню, что…» и поставленное — нет")
 
-ok(quality.appt_ask("Патрик Запиши встречу с Ирой лечитской на следующую неделю на вторник Ориентировочно на 12:00 и Напомни мне за день")
+ok(quality.appt_ask("Катерина Запиши встречу с Ирой лечитской на следующую неделю на вторник Ориентировочно на 12:00 и Напомни мне за день")
    and quality.appt_ask("Завтра в 13:00 у меня массаж.") and quality.appt_ask("Запиши на двадцать второе число 12:00 дня к Юле на массаж")
    and not quality.appt_ask("запиши в заметки: завтра купить хлеб") and not quality.appt_ask("Запиши идею: приложение для танцев"),
    "дело со временем («запиши встречу на вторник в 12», «завтра в 13 массаж») — в «Дела», а заметка — по слову «заметки» (отчёт №94)")
 import engine_tools  # noqa: E402
 et = types.SimpleNamespace(toolbox=types.SimpleNamespace(policy=lambda n: (True, False), title=lambda n: n))
-r_ = engine_tools.ToolsMixin._use_tool(et, types.SimpleNamespace(asked="Патрик запиши встречу с Ирой на вторник в 12 и напомни за день"),
+r_ = engine_tools.ToolsMixin._use_tool(et, types.SimpleNamespace(asked="Катерина запиши встречу с Ирой на вторник в 12 и напомни за день"),
                                        {"name": "save_note", "args": {"title": "Встреча", "text": "Понял, моя королева…"}}, None) \
     if hasattr(engine_tools, "ToolsMixin") else ""
 ok("set_reminder" in str(r_), f"компьютер: save_note на встречу со временем — «поставь напоминанием»: {str(r_)[:80]}")
 
 et2 = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k, **kw: False if k == ("net", "web_via") else None))
 try:
-    engine_tools.ToolsMixin._dewiar_web(et2, "search", "x"); wv = ""
+    engine_tools.ToolsMixin._katya3_web(et2, "search", "x"); wv = ""
 except RuntimeError as e:
     wv = str(e)
-ok("выключен" in wv, f"компьютер: запасной путь через сервер Dewiar выключается настройкой net.web_via: {wv}")
+ok("выключен" in wv, f"компьютер: запасной путь через сервер YaPro Katya_3 Осмысление выключается настройкой net.web_via: {wv}")
 
 import net as _net  # noqa: E402
 ok(_net.lan_url("http://127.0.0.1:1234/v1", "192.168.1.5") == ("http://192.168.1.5:1234/v1", True)
@@ -121,8 +121,8 @@ ok("_net.lan_url(" in src and "Serve on Local" in src, "phone_config: адрес
 bad = TMP / "file.txt"; bad.write_text("x")
 code = ("import os,sys; sys.path.insert(0, sys.argv[1]); import workspace; print(workspace.Workspace(None).root)")
 out = subprocess.run([PY, "-c", code, str(ROOT / "core")], capture_output=True, text=True,
-                     env=dict(os.environ, DEWIAR_WORKSPACE_DIR=str(bad / "Документы" / "Dewiar"), DEWIAR_WORKSPACE_FALLBACK=str(TMP / "home-Dewiar"))).stdout.strip()
-ok(out == str(TMP / "home-Dewiar") and (TMP / "home-Dewiar").is_dir(), f"«Документы» недоступны — рабочая папка ~/Dewiar, а не сбой на каждом шаге: {out}")
+                     env=dict(os.environ, KATYA3_WORKSPACE_DIR=str(bad / "Документы" / "YaPro Katya_3 Осмысление"), KATYA3_WORKSPACE_FALLBACK=str(TMP / "home-YaPro Katya_3 Осмысление"))).stdout.strip()
+ok(out == str(TMP / "home-YaPro Katya_3 Осмысление") and (TMP / "home-YaPro Katya_3 Осмысление").is_dir(), f"«Документы» недоступны — рабочая папка ~/YaPro Katya_3 Осмысление, а не сбой на каждом шаге: {out}")
 
 import obsidian  # noqa: E402
 waits, recs = [], []
@@ -221,15 +221,15 @@ html = (ROOT / "ui/settings.html").read_text(encoding="utf-8")
 ids = re.findall(r'\bid="([^"$]+)"', html)
 dup = sorted({i for i in ids if ids.count(i) > 1})
 ok(not dup, f"в студии нет повторяющихся id (из-за cl-go не работала кнопка «Подключить»): {dup}")
-ok("арегистрируйтесь на" not in html + (ROOT / "ui/studio/dewiar.js").read_text(encoding="utf-8") + (ROOT / "ui/assets/help.js").read_text(encoding="utf-8"),
-   "студия не отправляет «зарегистрироваться на dewiar.pro» (там нет регистрации)")
+ok("арегистрируйтесь на" not in html + (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8") + (ROOT / "ui/assets/help.js").read_text(encoding="utf-8"),
+   "студия не отправляет «зарегистрироваться на katya3.local» (там нет регистрации)")
 ctmp = TMP / "c"; (ctmp / "cfg").mkdir(parents=True)
 PORT, MOCK = free(), free()
 (ctmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{MOCK}/v1", "disable_thinking": True}}},
+    "persona": "katya", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{MOCK}/v1", "disable_thinking": True}}},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(ctmp / "cfg"), DEWIAR_STATE_DIR=str(ctmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(ctmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(ctmp / "cfg"), KATYA3_STATE_DIR=str(ctmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(ctmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(ROOT / "tests/mock_llm.py"), str(MOCK)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(ROOT / "tests/silence90.wav"), "--null-audio"], env=env,
                         stdout=open(ctmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -300,8 +300,8 @@ try:
         ok(prof.get("base_url") == f"http://127.0.0.1:{MOCK}/v1" and prof.get("model") == "mock-qwen" and prof.get("api_key") == "sk-test"
            and "Готово" in pg.inner_text("#w-done"), f"«Подключить» работает: свой адрес без /v1 → /v1, модель из списка, проверка: "
                                                      f"{prof.get('base_url')} {prof.get('model')} | {pg.inner_text('#ck-res')} {pg.inner_text('#w-done')[:80]}")
-        # «Подключить бесплатно» из «Dewiar.pro»
-        pg.evaluate("() => document.querySelector('nav button[data-p=\"dewiar\"]') && document.querySelector('nav button[data-p=\"dewiar\"]').click()")
+        # «Подключить бесплатно» из «YaPro Katya_3 Осмысление.pro»
+        pg.evaluate("() => document.querySelector('nav button[data-p=\"katya3\"]') && document.querySelector('nav button[data-p=\"katya3\"]').click()")
         pg.wait_for_timeout(400)
         pg.evaluate("() => document.querySelector('[data-free]').click()"); pg.wait_for_timeout(600)
         cur = pg.evaluate("() => (document.querySelector('nav button.cur') || {}).dataset.p")
@@ -343,9 +343,9 @@ try:
           let opened = ""; D.openSettings = (w) => { opened = w; return true; }; wireHands(); document.querySelector('#hands-app').click();
           return { h, opened, off: HANDS_OFF }; }""")
         ok("Разрешить ограниченные настройки" in hc["h"] and hc["opened"] == "app" and "ограниченные настройки" in hc["off"],
-           f"«Управлять приложениями» на Android 13+: шаг про серый Dewiar и кнопка «Страница Dewiar»: {hc['opened']}")
+           f"«Управлять приложениями» на Android 13+: шаг про серый YaPro Katya_3 Осмысление и кнопка «Страница YaPro Katya_3 Осмысление»: {hc['opened']}")
         rem = pg.evaluate("""async () => {
-          Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
+          Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
           S.onboarded = true; window.resolveModel = async () => "chat";
           const NL = String.fromCharCode(10, 10), set = [];
           const realSet = D.alarmSet; D.alarmSet = (j) => { set.push(JSON.parse(j).title); return realSet ? realSet(j) : j; };
@@ -378,12 +378,12 @@ try:
           const r2 = await runTool("take_photo", { camera: "back" });
           return { r1: typeof r1 === "string" ? r1 : r1.text, shot }; }""")
         ok(ph["r1"].startswith("Снимок не сделан") and ph["shot"] == 1, f"телефон: камера только по просьбе (№92): {ph}")
-        an = pg.evaluate("""async () => { turnAsk = "Патрик Запиши встречу с Ирой лечитской на следующую неделю на вторник на 12:00 и напомни мне за день";
+        an = pg.evaluate("""async () => { turnAsk = "Катерина Запиши встречу с Ирой лечитской на следующую неделю на вторник на 12:00 и напомни мне за день";
           const before = notes().length; const r = await runTool("save_note", { title: "Понял, моя королева", text: "Понял, моя королева. Исправляю…" });
           return { r, added: notes().length - before }; }""")
         ok("set_reminder" in an["r"] and an["added"] == 0, f"телефон: встреча со временем — не заметка, а напоминание (№94): {an}")
-        wv = pg.evaluate("""async () => { S.net.web_via = false; let e = ""; try { await dewiarWeb("search", "x"); } catch (x) { e = x.message; } S.net.web_via = true; return e; }""")
-        ok("выключен" in wv, f"телефон: запасной путь через сервер Dewiar выключается (письмо 19.10): {wv}")
+        wv = pg.evaluate("""async () => { S.net.web_via = false; let e = ""; try { await katya3Web("search", "x"); } catch (x) { e = x.message; } S.net.web_via = true; return e; }""")
+        ok("выключен" in wv, f"телефон: запасной путь через сервер YaPro Katya_3 Осмысление выключается (письмо 19.10): {wv}")
         lh = pg.evaluate("""async () => { const m = D.mock; D.mock = false; let e = ""; try { await probeServer("127.0.0.1:1234"); } catch (x) { e = x.message; } D.mock = m; return e; }""")
         ok("сам телефон" in lh, f"телефон: адрес 127.0.0.1 — объясняет, что это сам телефон, и как найти адрес компьютера: {lh[:90]}")
         pv = pg.evaluate("() => Object.keys(CLOUD)")

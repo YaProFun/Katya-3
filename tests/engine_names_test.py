@@ -4,7 +4,7 @@ self._thanks сломал ответ на «спасибо» и список ж�
 не совпадает с именем метода Engine или примеси, и два метода с одним именем в разных примесях — тоже ошибка."""
 import ast, os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 

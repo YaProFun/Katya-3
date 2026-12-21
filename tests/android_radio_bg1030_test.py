@@ -5,7 +5,7 @@
 засыпает, пока играет. Java проверяется по исходникам и собранному манифесту (сборка — android/tools/build_apk.sh)."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -15,7 +15,7 @@ def ok(c, m):
         fails.append(m)
 
 
-A = ROOT / "android/src/pro/dewiar/app"
+A = ROOT / "android/src/pro/katya3/app"
 man = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
 svc = (A / "RadioService.java").read_text(encoding="utf-8")
 radio = (A / "Radio.java").read_text(encoding="utf-8")

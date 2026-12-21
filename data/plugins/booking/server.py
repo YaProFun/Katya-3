@@ -1,19 +1,19 @@
 """Плагин «Запись к мастеру» — MCP-сервер (stdio). Второй набор для бизнеса (владелец 30.11: «подумать, в какие ещё виды
-бизнесов мы можем внедрять Лиру уже сегодня»): салоны и барбершопы, маникюр, массаж, репетиторы и тренеры, частные врачи,
+бизнесов мы можем внедрять Катю уже сегодня»): салоны и барбершопы, маникюр, массаж, репетиторы и тренеры, частные врачи,
 автосервисы — везде услуги с ценой и длительностью, мастера, расписание и напоминания.
 
-Запись живёт на сервере dewiar.pro (server/dwrapp/cloud/booking.php): клиент записывается в 23:40, когда компьютер
+Запись живёт на сервере katya3.local (server/dwrapp/cloud/booking.php): клиент записывается в 23:40, когда компьютер
 владельца выключен. Здесь — то, что видит и делает владелец:
 
-  • book_page     — всё для страницы плагина: настройки (черновик — DEWIAR_PLUGIN_DATA/place.json) и расписание с сервера;
+  • book_page     — всё для страницы плагина: настройки (черновик — KATYA3_PLUGIN_DATA/place.json) и расписание с сервера;
   • book_save     — сохранить место, услуги, мастеров и часы и опубликовать — /booking/save;
   • book_services — разобрать прайс из текста или файла (PDF, Word, фото) в услуги с ценой и длительностью;
   • book_visit    — запись: пришёл / не пришёл / подтвердить / отменить;
   • book_block    — закрыть время: выходной мастера, перерыв, запись, принятая по телефону («Анна завтра не работает»);
   • book_tg / book_staff — бот места и мастера в нём;
-  • book_day      — для Лиры голосом: «кто сегодня записан?», «что у Анны завтра?».
+  • book_day      — для Кати голосом: «кто сегодня записан?», «что у Анны завтра?».
 
-Вход в облако — DEWIAR_CLOUD_URL и DEWIAR_CLOUD_KEY (core/mcp.py даёт их только встроенным плагинам из CLOUD_PLUGINS)."""
+Вход в облако — KATYA3_CLOUD_URL и KATYA3_CLOUD_KEY (core/mcp.py даёт их только встроенным плагинам из CLOUD_PLUGINS)."""
 
 import base64
 import datetime as dt
@@ -25,7 +25,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or Path.home() / ".dewiar-booking")
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or Path.home() / ".katya3-booking")
 DATA.mkdir(parents=True, exist_ok=True)
 DRAFT = DATA / "place.json"
 LAST = DATA / "day.json"
@@ -66,16 +66,16 @@ def draft():
 # ---------------- облако ----------------
 
 def cloud(path, body=None, timeout=30):
-    """Запрос к облаку Dewiar от имени владельца -> dict; ошибка облака — BookError словами. Путь — общий с ядром
+    """Запрос к облаку YaPro Katya_3 Осмысление от имени владельца -> dict; ошибка облака — BookError словами. Путь — общий с ядром
     (core/sitecall.py: дома — напрямую, как ядро; №1377)."""
     import sitecall
     if not sitecall.ready():
-        raise BookError("нужен вход в облако Dewiar — студия → «Мозг» → «Dewiar Облако» (аккаунт dewiar.pro или ключ). "
+        raise BookError("нужен вход в облако YaPro Katya_3 Осмысление — студия → «Мозг» → «YaPro Katya_3 Осмысление Облако» (аккаунт katya3.local или ключ). "
                         "Запись живёт на сервере: клиент записывается, даже когда компьютер выключен")
     try:
         return sitecall.call(path, body, timeout)
     except sitecall.SiteError as e:
-        raise BookError(str(e) if e.code else "нет связи с облаком Dewiar — проверьте интернет") from e
+        raise BookError(str(e) if e.code else "нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет") from e
 
 
 def ask_model(system, user, max_tokens=5000):
@@ -206,7 +206,7 @@ def page():
             save(LAST, v)
     except BookError as e:
         err = str(e)
-    return {"draft": d, "place": v, "error": err, "cloud": bool(os.environ.get("DEWIAR_CLOUD_URL") and os.environ.get("DEWIAR_CLOUD_KEY")),
+    return {"draft": d, "place": v, "error": err, "cloud": bool(os.environ.get("KATYA3_CLOUD_URL") and os.environ.get("KATYA3_CLOUD_KEY")),
             "qrlib": "qrlib" in QR_CACHE}
 
 
@@ -263,7 +263,7 @@ def master_id(d, name):
 
 
 def day(when="", master=""):
-    """Для Лиры голосом: записи на день — время, клиент, услуга, мастер, состояние."""
+    """Для Кати голосом: записи на день — время, клиент, услуга, мастер, состояние."""
     d = draft()
     try:
         v = cloud("/booking/get", {})
@@ -311,7 +311,7 @@ def block(when="", master="", start="", end="", label=""):
 
 def _t(name, desc, props=None, req=None, title="", page=False, ro=True):
     return {"name": name, "description": desc, "annotations": {"readOnlyHint": ro, "title": title or name},
-            **({"_meta": {"dewiar/page": True}} if page else {}),
+            **({"_meta": {"katya3/page": True}} if page else {}),
             "inputSchema": {"type": "object", "properties": props or {}, **({"required": req} if req else {})}}
 
 
@@ -368,7 +368,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-booking", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-booking", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

@@ -1,13 +1,13 @@
-"""Съёмка 17.10: на «Расскажи о себе, что ты умеешь» Лира раз за разом отвечала «Я Лира.» — модель (Qwen 27B) копировала
+"""Съёмка 17.10: на «Расскажи о себе, что ты умеешь» Катя раз за разом отвечала «Я Катя.» — модель (Qwen 27B) копировала
 свой прошлый ответ из разговора. Теперь ответ слово в слово как недавний (короткий, без действий) — ядро просит модель
-ответить по существу, и человек получает нормальный ответ. Первый раз «Я Лира.» не трогаем — повтора ещё нет.
-Ядро — настоящее, модель — tests/mock_llm.py (на этот вопрос отвечает «Я Лира.», на просьбу не повторяться — по существу)."""
+ответить по существу, и человек получает нормальный ответ. Первый раз «Я Катя.» не трогаем — повтора ещё нет.
+Ядро — настоящее, модель — tests/mock_llm.py (на этот вопрос отвечает «Я Катя.», на просьбу не повторяться — по существу)."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import asyncio, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 TESTS = Path(__file__).resolve().parent
 fails = []
 
@@ -25,10 +25,10 @@ def free():
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 PORT, LLM = free(), free()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "disable_thinking": True}}},
+    "persona": "katya", "llm": {"active": "t", "profiles": {"t": {"name": "Mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "disable_thinking": True}}},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False, "follow_up_seconds": 0}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(tmp / "ws"))
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(tmp / "ws"))
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
@@ -72,16 +72,16 @@ finally:
     mock.terminate()
 ans = [e.get("text", "") for e in events if e.get("type") == "answer" and e.get("done")]
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
-ok(len(ans) >= 2 and ans[0].strip() == "Я Лира.", f"первый раз короткий ответ не трогаем: {ans[:1]}")
+ok(len(ans) >= 2 and ans[0].strip() == "Я Катя.", f"первый раз короткий ответ не трогаем: {ans[:1]}")
 ok(len(ans) >= 2 and "напоминания" in ans[1] and "прошу ответить по существу" in log,
    f"второй раз то же самое — модель просят ответить по существу, человек получает нормальный ответ: {ans[1:2]}")
 # «Звоню Людмиле.» без звонка (съёмка 17.10: раз сработало, потом только слова) — просим сделать
 sys.path.insert(0, str(ROOT / "core"))
 import quality as Q  # noqa: E402
 c = {a: bool(Q.action_claim("Позвони Людмиле по видео", a)) for a in
-     ("Звоню Людмиле.", "Звоню Людмиле по видео.", "Набираю маму.", "Отправила сообщение.", "Не звоню.", "Звонить ли Людмиле?", "Я Лира.")}
+     ("Звоню Людмиле.", "Звоню Людмиле по видео.", "Набираю маму.", "Отправила сообщение.", "Не звоню.", "Звонить ли Людмиле?", "Я Катя.")}
 ok(c == {"Звоню Людмиле.": True, "Звоню Людмиле по видео.": True, "Набираю маму.": True, "Отправила сообщение.": True,
-         "Не звоню.": False, "Звонить ли Людмиле?": False, "Я Лира.": False} and not Q.action_claim("x", "Звоню Людмиле.", {"close_call"}),
+         "Не звоню.": False, "Звонить ли Людмиле?": False, "Я Катя.": False} and not Q.action_claim("x", "Звоню Людмиле.", {"close_call"}),
    f"«звоню / набираю / отправила» без вызова — просим сделать; с вызовом, отрицание или вопрос — нет: {c}")
 # «Позвони Людмиле по видео» — человеку из «Близких» звоним сразу, без модели
 import types  # noqa: E402
@@ -102,7 +102,7 @@ class FakeClose:
 
 said = []
 e = types.SimpleNamespace(emit=lambda *a, **k: None, close=FakeClose(), _say_quick=lambda msg, text, via=None, **k: said.append(msg))
-r = [ET.ToolsMixin._call_cmd(e, q) for q in ("Позвони Людмиле Исаевой по видеосвязи.", "Лира, позвони Людмиле.", "Набери маме",
+r = [ET.ToolsMixin._call_cmd(e, q) for q in ("Позвони Людмиле Исаевой по видеосвязи.", "Катя, позвони Людмиле.", "Набери маме",
                                                 "Позвони в такси", "Позвони Людмиле и скажи, что я задержусь на час, пожалуйста")]
 ok(r == [True, True, True, False, False] and e.close.calls == [("p1", True), ("p1", False), ("p2", False)]
    and said[:2] == ["Звоню Людмиле Исаевой по видео.", "Звоню Людмиле."],
@@ -114,12 +114,12 @@ FakeClose.send = lambda self, pid, msg: sent.append((pid, msg))
 e2 = types.SimpleNamespace(emit=lambda *a, **k: None, close=FakeClose(), _say_quick=lambda msg, text, via=None, **k: said2.append(msg), _SEND_RX=ET.ToolsMixin._SEND_RX)
 e2._send_loose = lambda t: ET.ToolsMixin._send_loose(e2, t)
 qs = ["Отправь Людмиле сообщение: «Привет, как твои дела?»", "Напиши Андрею: «Привет. Как твои дела?»",
-      "Отправь сообщение Лёхе. Лёха, привет! Как твои дела?", "Лира, напиши маме, что я задержусь",
+      "Отправь сообщение Лёхе. Лёха, привет! Как твои дела?", "Катя, напиши маме, что я задержусь",
       "Напиши письмо Андрею о встрече", "Напиши Андрею в телеграм: привет", "Напиши стих про осень"]
 r = [ET.ToolsMixin._send_cmd(e2, q) for q in qs]
 ok(r == [True, True, True, True, False, False, False]
    and sent == [("p1", "Привет, как твои дела?"), ("p3", "Привет. Как твои дела?"), ("p4", "Лёха, привет! Как твои дела?"), ("p2", "Я задержусь")]
-   and said2[0] == "Отправил Людмиле.",                         # в роде персонажа — engine._g («Отправила» у Лиры)
+   and said2[0] == "Отправил Людмиле.",                         # в роде персонажа — engine._g («Отправила» у Кати)
    f"сообщение близкому — сразу, без модели; письмо, Telegram, стих — модели: {r}, {sent}")
 # как пишет распознавание речи (экзамен «как в жизни», 18.10): без двоеточия, имя впереди
 sent.clear()
@@ -135,7 +135,7 @@ TT.launch = lambda cmd, **k: opened.append(cmd[-1])
 said3 = []
 e3 = types.SimpleNamespace(emit=lambda *a, **k: None, _say_quick=lambda msg, text, via=None, **k: said3.append((msg, k.get("acts"))))
 r = [ET.ToolsMixin._youtube_cmd(e3, q) for q in ("Включи смешное видео на YouTube.", "найди мне на YouTube какое-нибудь смешное видео.",
-                                                  "Лира, включи на ютубе лекцию про космос", "Включи музыку", "Открой YouTube")]
+                                                  "Катя, включи на ютубе лекцию про космос", "Включи музыку", "Открой YouTube")]
 ok(r == [True, True, True, False, False] and len(opened) == 3 and all("youtube.com" in u for u in opened)
    and all(a == ["play_youtube"] for _, a in said3),
    f"«включи смешное видео на YouTube» — ролик открывается сразу, без модели; в истории помечено действие: {r}, {said3[:1]}")
@@ -159,8 +159,8 @@ ok(bc == ["/usr/bin/google-chrome-stable", "--new-window", "https://www.youtube.
    f"ролик и сайты — в новом окне браузера (Chrome/Firefox), прочие — как раньше: {bc}, {bc2}")
 # в истории за словами видно действие — модель не копирует «Включаю.» без вызова
 import engine_answer as EA  # noqa: E402
-w = EA.team_window([{"role": "user", "content": "включи видео"}, {"role": "assistant", "content": "Включаю.", "who": "lira", "acts": ["play_youtube"]}],
-                   "lira", lambda x: x)
+w = EA.team_window([{"role": "user", "content": "включи видео"}, {"role": "assistant", "content": "Включаю.", "who": "katya", "acts": ["play_youtube"]}],
+                   "katya", lambda x: x)
 ok("выполнено инструментами: play_youtube" in w[-1]["content"] and "СЛОВА НЕ ДЕЙСТВУЮТ" in srctext.text(ROOT, "core/engine_answer.py"),
    "в истории для модели ответ помечен выполненным действием; в подсказке — «слова не действуют, вызывай снова»")
 from llm import CodeFilter  # noqa: E402
@@ -176,6 +176,6 @@ src_ea = srctext.text(ROOT, "core/engine_answer.py")
 blk = src_ea[src_ea.index("and not repeat_checked"):][:400]
 ok('not getattr(turn, "raw", False)' in blk and 'not getattr(turn, "greet", False)' in blk, "повтор не ловим в приветствии и делах по расписанию")
 if fails:
-    print("\n".join(l for l in log.splitlines() if "dewiar" in l)[-3000:])
+    print("\n".join(l for l in log.splitlines() if "katya3" in l)[-3000:])
 print("\nИТОГ:", "всё прошло" if not fails else f"не прошло {len(fails)}")
 sys.exit(1 if fails else 0)

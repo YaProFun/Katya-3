@@ -5,9 +5,9 @@
 import base64, io, json, os, socket, stat, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "ui"))
 fails = []
@@ -73,10 +73,10 @@ ok(r3[0] and H.GN_PATH not in d[f"{H.GN_SCHEMA}|custom-keybindings"] and "custom
 from websockets.sync.client import connect  # noqa: E402
 P = free()
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "dewiar", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"}, "welcome": {"on": False}}))
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya3", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"}, "welcome": {"on": False}}))
 WS = tmp / "ws"
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(P), DEWIAR_ASSUME_AEC="1", DEWIAR_WORKSPACE_DIR=str(WS))
-env.pop("DEWIAR_WORKSPACE", None)
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(P), KATYA3_ASSUME_AEC="1", KATYA3_WORKSPACE_DIR=str(WS))
+env.pop("KATYA3_WORKSPACE", None)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

@@ -4,7 +4,7 @@
   • "preview" — для студии: одна страница целиком (CSS внутри), картинки и шрифты (из ui/assets/fonts) — data:, у блоков
     data-b — щелчок по блоку в предпросмотре выбирает его в редакторе; маленький скрипт предпросмотра (только в студии);
     заглушки (todo, пустая галерея) видны пунктиром.
-  • "publish" — файлы для dewiar.pro: страницы *.html, style.css, fonts/*.woff2, img/*; ни одного <script> (кроме
+  • "publish" — файлы для katya3.local: страницы *.html, style.css, fonts/*.woff2, img/*; ни одного <script> (кроме
     application/ld+json — данные для поисковиков), форма заявки — POST /__lead (ловушка-поле для ботов), в подвале —
     «Пожаловаться» (/__report). Заглушки людей (todo) и пустые галереи не публикуются.
   • "export" — то же, что publish, для просмотра с диска (форма никуда не отправляет).
@@ -68,7 +68,7 @@ def footer(site, c):
     report = '<a href="/__report">Пожаловаться на сайт</a>' if c.mode == "publish" else '<a href="#">Пожаловаться на сайт</a>'
     return (f'<footer class="ftr"><div class="w"><div>{logo_html(site, href=c.page_file(0))}'
             f'</div><nav aria-label="Разделы">{links}</nav><div>{contact_list(c, ("phone", "email", "address", "telegram"))}</div>{legal_html(site, c)}'
-            f'<div class="bot"><span>© {year} {one(site.get("name"))}</span><span>{report}<a href="https://dewiar.pro" rel="noopener">Сайт сделан в Dewiar</a></span></div></div></footer>')
+            f'<div class="bot"><span>© {year} {one(site.get("name"))}</span><span>{report}<a href="https://katya3.local" rel="noopener">Сайт сделан в YaPro Katya_3 Осмысление</a></span></div></div></footer>')
 
 
 def doc_text(text):

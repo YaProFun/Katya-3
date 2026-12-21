@@ -5,7 +5,7 @@
 (без конца ответа) — по-прежнему ошибка, а не «целый» ответ. Модели по голому IP ждём, как своей (600 с, не 180)."""
 import json, os, socket, sys, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

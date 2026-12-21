@@ -3,7 +3,7 @@
 libpulse0 есть в любой Ubuntu (на ней работает и PulseAudio, и PipeWire), поэтому лишних пакетов из apt не нужно.
   • SimpleStream — запись/воспроизведение (libpulse-simple);
   • control() и обёртки — устройства, модули, громкость (pulsectl — чистый Python над libpulse).
-Используется из audio_io.py. Устройства с именами dewiar_* — наши (эхоподавление, AEC_SOURCE/AEC_SINK в audio_io.py),
+Используется из audio_io.py. Устройства с именами katya3_* — наши (эхоподавление, AEC_SOURCE/AEC_SINK в audio_io.py),
 в списках для выбора их не показываем.
 """
 
@@ -11,7 +11,7 @@ import ctypes
 import ctypes.util
 import logging
 
-log = logging.getLogger("dewiar.pulse")
+log = logging.getLogger("katya3.pulse")
 
 PA_SAMPLE_S16LE = 3
 PA_STREAM_PLAYBACK, PA_STREAM_RECORD = 1, 2
@@ -70,14 +70,14 @@ class SimpleStream:
     """Один поток PCM s16le mono. record=True — запись с источника, иначе воспроизведение. device "" — по умолчанию.
     Вызовы блокирующие: read() ждёт, пока наберётся n байт, write() — пока есть место в буфере."""
 
-    def __init__(self, rate, record, device="", name="Dewiar", latency_ms=40, channels=1):
+    def __init__(self, rate, record, device="", name="YaPro Katya_3 Осмысление", latency_ms=40, channels=1):
         lib = _simple()
         spec = _Spec(PA_SAMPLE_S16LE, rate, channels)     # 2 — стерео: музыка и радио (№374), голос — моно
         bytes_ = int(rate * 2 * channels * latency_ms / 1000)
         # запись: отдаём кусками по latency; вывод: буфер 2×latency, старт через 20 мс (короткие сигналы не ждут)
         attr = _Attr(_NO, _NO, _NO, _NO, bytes_) if record else _Attr(_NO, bytes_ * 2, int(rate * 2 * channels * 0.02), _NO, _NO)
         err = ctypes.c_int(0)
-        self.s = lib.pa_simple_new(None, b"Dewiar", PA_STREAM_RECORD if record else PA_STREAM_PLAYBACK,
+        self.s = lib.pa_simple_new(None, b"YaProKatya3", PA_STREAM_RECORD if record else PA_STREAM_PLAYBACK,
                                    device.encode() if device else None, name.encode(), ctypes.byref(spec), None,
                                    ctypes.byref(attr), ctypes.byref(err))
         if not self.s:
@@ -119,17 +119,17 @@ class SimpleStream:
 
 def control():
     import pulsectl
-    return pulsectl.Pulse("dewiar")
+    return pulsectl.Pulse("katya3")
 
 
 def list_devices():
     out = []
     with control() as p:
         for s in p.source_list():
-            if not s.name.endswith(".monitor") and not s.name.startswith("dewiar_"):
+            if not s.name.endswith(".monitor") and not s.name.startswith("katya3_"):
                 out.append({"name": s.name, "description": s.description, "kind": "source"})
         for s in p.sink_list():
-            if not s.name.startswith("dewiar_"):
+            if not s.name.startswith("katya3_"):
                 out.append({"name": s.name, "description": s.description, "kind": "sink"})
     return out
 

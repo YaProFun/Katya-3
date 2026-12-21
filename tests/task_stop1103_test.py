@@ -1,6 +1,6 @@
 """№448, №460 (ПК 0.76.0, два человека, DeepSeek напрямую): фоновая задача вставала почти сразу — «работа остановлена:
 задача повторяла одно и то же или перестала действовать». Причины, которые проверяем:
-— DeepSeek писал вызовы текстом в виде, который Dewiar не узнавал: «<｜DSML calls｜>…» (у №448 «｜» и перед «>») и
+— DeepSeek писал вызовы текстом в виде, который YaPro Katya_3 Осмысление не узнавал: «<｜DSML calls｜>…» (у №448 «｜» и перед «>») и
   «<tool_calls><invoke name="…"><parameter name="…">» без «DSML» (у №460) — три таких ответа, и задача «перестала действовать»;
 — после пары действий модель писала отчёт текстом вместо finish — и задача сразу вставала: теперь второй шанс;
 — «второй раз прошу — не выполняет»: перезапуск оставлял метку finished, и задача снова вставала после первого действия;
@@ -8,10 +8,10 @@
 import json, os, re, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(tmp / "ws"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"),
-                  DEWIAR_REFLECT_EVERY="0")
+os.environ.update(KATYA3_WORKSPACE=str(tmp / "ws"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"),
+                  KATYA3_REFLECT_EVERY="0")
 sys.path.insert(0, str(ROOT / "core"))
 import llm  # noqa: E402
 fails = []
@@ -139,7 +139,7 @@ class Host:
         self.toolbox.run = lambda name, args: (f"Результаты поиска: {args.get('query')} — 1. Ноутбук, 34 990 ₽"
                                                if name == "web_search" else "Готово.")
         self.said = []
-    def persona_name(self): return "Лира"
+    def persona_name(self): return "Катя"
     def memory(self): return ""
     def llm_profile(self): return {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{srv.server_port}/v1", "model": "m"}
     def max_steps(self): return 30

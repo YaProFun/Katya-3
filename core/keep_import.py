@@ -14,7 +14,7 @@ import re
 import zipfile
 from pathlib import Path
 
-log = logging.getLogger("dewiar.keep")
+log = logging.getLogger("katya3.keep")
 FOLDER = "Заметки/Google Keep"
 COLORS = {"RED", "ORANGE", "YELLOW", "GREEN", "TEAL", "BLUE", "CERULEAN", "DARK_BLUE", "PURPLE", "PINK", "BROWN", "GRAY", "GREY"}
 

@@ -1,5 +1,5 @@
 """№507 (ПК 0.79, 03.11): человек сделал плагин «Луна» (MCP-действие moon_next_phases) и в описании написал «ВСЕГДА
-ВЫЗЫВАЙ MCP-ИНСТРУМЕНТ». На «Когда ближайшее полнолуние?» Лира ответила по памяти и неверно («5 ноября»); только на
+ВЫЗЫВАЙ MCP-ИНСТРУМЕНТ». На «Когда ближайшее полнолуние?» Катя ответила по памяти и неверно («5 ноября»); только на
 «С расчётами когда…» вызвала плагин и ответила верно («24 ноября»). Причина: у своего плагина нет поля words, а имя
 «Луна» не совпадало ни с «луны», ни с «полнолуние» — просьба к плагину не узнавалась, подсказки не было.
 Теперь:
@@ -12,11 +12,11 @@ import asyncio, json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import websockets
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -143,15 +143,15 @@ srv = ThreadingHTTPServer(("127.0.0.1", UP), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done"},
     "report": {"pulse": False}, "team": {"route": False},
     "plugins": {"on": {"moon": {"at": 1, "values": {}, "jobs": {}}}},
     "mcp": {"servers": {"moon-moon": {"type": "stdio", "command": "{python}", "args": ["{plugin_dir}/server.py"], "env": {},
                                       "plugin": "moon", "enabled": True}}},
     "llm": {"active": "m", "tools_probe_v": 5, "tools_modes": {f"{base}|m": "native"},
             "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}, ensure_ascii=False), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st2"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st2"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 R, EV = {}, []
 
 

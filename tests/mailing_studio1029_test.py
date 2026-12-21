@@ -5,7 +5,7 @@
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -30,7 +30,7 @@ FAKE_CORE = """(() => {
             body: a.body.replace("{имя}", "Анна") + (a.kind === "ads" ? "\\n\\n—\\nНе хотите больше — ответьте «Отписаться»." : "") } : undefined }; }
       if (c === "mailing_draft") return { id: "c2", total: 3 };
       if (c === "mailing_start") return { id: a.id, status: "sending" };
-      if (c === "team_get") return { connected: true, bots: [{ ch: "app", connected: true }], members: [{ id: "m1", name: "Ольга", role: "бухгалтерия", color: "#8B8CF7", joined: true, chk: "app", ch: "Dewiar", email: "" }], tasks: [], features: {} };
+      if (c === "team_get") return { connected: true, bots: [{ ch: "app", connected: true }], members: [{ id: "m1", name: "Ольга", role: "бухгалтерия", color: "#8B8CF7", joined: true, chk: "app", ch: "YaPro Katya_3 Осмысление", email: "" }], tasks: [], features: {} };
       return {}; };
     setTimeout(() => core.emit("hello", {}), 200); };
   ready(); })();"""
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     ok(st.locator("#p-mailing").is_visible() and st.inner_text("#mg-src button.on").startswith("Клиентам"), "из «Клиентов» — сразу рассылка клиентам")
     # сотрудник: почта
     st.evaluate("document.querySelector('nav button[data-p=\"team\"]').click()"); st.wait_for_timeout(400)
-    st.evaluate("() => { TM = { connected: true, bots: [{ ch: 'app', connected: true }], members: [{ id: 'm1', name: 'Ольга', role: 'бухгалтерия', color: '#8B8CF7', joined: true, chk: 'app', ch: 'Dewiar', email: '' }], tasks: [] }; tmPeople(); }")
+    st.evaluate("() => { TM = { connected: true, bots: [{ ch: 'app', connected: true }], members: [{ id: 'm1', name: 'Ольга', role: 'бухгалтерия', color: '#8B8CF7', joined: true, chk: 'app', ch: 'YaPro Katya_3 Осмысление', email: '' }], tasks: [] }; tmPeople(); }")
     mb = st.locator("#tm-people [data-mail]")
     ok(mb.count() == 1 and mb.inner_text() == "+ Почта", "у сотрудника — «+ Почта»")
     mb.evaluate("e => e.click()"); st.wait_for_timeout(200)

@@ -1,5 +1,5 @@
 """№557 (ПК 0.84.0, 05.11, снимок): «На главной большой текст уезжает за границы панели. И ещё: я не нашёл „жучка“ на
-главной :)». В «Утре с Лирой» строка дела «19:00 — Посмотри прогноз погоды (weather) для города «Балашов» на 2 дня. Если
+главной :)». В «Утре с Катей» строка дела «19:00 — Посмотри прогноз погоды (weather) для города «Балашов» на 2 дня. Если
 ночью до 0° …» шла одной строкой далеко за край панели, тот же текст заливал синюю карточку «Дальше сегодня» на восемь строк;
 у заголовка «Доброе утро, Роман» не было «жучка» и «лампочки» (их стирал hmRender, переписывая заголовок целиком).
 №558 (05.11): «чтобы в левой колонке с командами был именно тот порядок, который я настроил под себя» — меню слева
@@ -9,8 +9,8 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS") or ""
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS") or ""
 fails = []
 
 
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1200)
     # как на снимке человека: четыре карточки «Сегодня» — у «Дальше сегодня» узкая колонка
     pg.evaluate("""() => { HM.data.py = { bills: [{ name: 'Платёж родителям', icon: '🧾', now: { s: 'soon', due: '2026-11-07' } }] };
-      HM.ac = { at: Date.now(), d: { items: [{ id: 'l1', n: 1, title: 'Дозор', sec: 68, about: 'Лира присмотрит и скажет, когда готово' }] } };
+      HM.ac = { at: Date.now(), d: { items: [{ id: 'l1', n: 1, title: 'Дозор', sec: 68, about: 'Катя присмотрит и скажет, когда готово' }] } };
       S.ui = Object.assign({}, S.ui, { lessons_seen: {} }); hmRender(); }""")
     pg.wait_for_timeout(300)
 
@@ -113,8 +113,8 @@ with sync_playwright() as p:
     pg.evaluate("(o) => hmSave(o)", order); pg.wait_for_timeout(300)
     got = navs("Для себя")
     ok(got == ["music", "vault", "chat", "notes", "reminders", "calendar", "pay", "docs"], f"перетащили значки — «Для себя» в том же порядке сразу: {got}")
-    ok(navs("Лира делает сама")[:2] == ["council", "tasks"], f"и в других группах — внутри своей группы: {navs('Лира делает сама')}")
-    ok(pg.evaluate("() => [...document.querySelectorAll('nav .ng')].map(x => x.textContent.trim()).slice(0, 2)") == ["Для себя", "Лира делает сама"],
+    ok(navs("Катя делает сама")[:2] == ["council", "tasks"], f"и в других группах — внутри своей группы: {navs('Катя делает сама')}")
+    ok(pg.evaluate("() => [...document.querySelectorAll('nav .ng')].map(x => x.textContent.trim()).slice(0, 2)") == ["Для себя", "Катя делает сама"],
        "группы и их заголовки — на месте")
     pg.evaluate("plpCatalog()"); pg.wait_for_timeout(300)
     ok(pg.evaluate("[...document.querySelectorAll('#nav-plugins .nav-plg')].map(x => x.dataset.plg)") == ["kitchen", "dacha"], "плагины в меню — тоже по главной")

@@ -2,7 +2,7 @@
 по среднему времени на пункт плана, только когда пунктов сделано хотя бы два (иначе оценка врёт)."""
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 JS = r"""
 const src = require('fs').readFileSync(process.argv[1], 'utf8');
 const a = src.indexOf('function tDur'), b = src.indexOf('let tOpenedFor');

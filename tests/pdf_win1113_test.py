@@ -4,7 +4,7 @@
 «×», «¢», значки шрифтов роняли разбор: модель не видела файлов. Теперь — байтами в UTF-8, мимо кодировки консоли."""
 import os, stat, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

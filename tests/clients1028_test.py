@@ -1,4 +1,4 @@
-"""«Клиенты» — личная CRM (28.10, владелец: «Лира как личная CRM… изящно, включаемо-отключаемо, чтобы не напугать обычных
+"""«Клиенты» — личная CRM (28.10, владелец: «Катя как личная CRM… изящно, включаемо-отключаемо, чтобы не напугать обычных
 пользователей»). Ядро clients.py: карточка заводится сама из фразы, поиск в падежах и по компании, записи в историю,
 следующий шаг — напоминанием (переставили — прежнее снято), «сделано», кто ждёт. Инструменты модели — только когда
 «Клиенты» включены. Студия: раздел скрыт, пока выключено; список, карточка, запись, следующий шаг, поиск."""
@@ -6,8 +6,8 @@ import os, sys, tempfile, types
 from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ.setdefault("DEWIAR_HOME", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ.setdefault("KATYA3_HOME", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -127,14 +127,14 @@ with sync_playwright() as p:
     pg.wait_for_timeout(700)
     r = pg.evaluate("() => [[...document.querySelectorAll('#cr-list .cr-row b')].map(x => x.textContent), !!document.querySelector('#cr-list .cr-row.late em'), document.querySelector('#cr-name').value, document.querySelector('#cr-comp').value, document.querySelectorAll('.cr-h').length, !!document.querySelector('.cr-next.late')]")
     ok(r[0][0] == "Иванов" and r[1] and r[2] == "Иванов" and r[3] == "Ромашка" and r[4] == len(CARD["log"]), f"список (кто ждёт — сверху, с меткой) и карточка: {r}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-clients.png"))
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-clients.png"))
     pg.click(".cr-kinds button[data-k=deal]"); pg.fill("#cr-atext", "Подписали договор на 4 500 руб."); pg.click("#cr-aform button[type=submit]"); pg.wait_for_timeout(400)
     ok(["client_note", {"id": CARD["id"], "text": "Подписали договор на 4 500 руб.", "kind": "deal"}] in pg.evaluate("_calls")
        and pg.evaluate("document.querySelectorAll('.cr-h.deal').length") >= 1, "«Записать» — сделка в историю")
     pg.fill("#cr-q", "альфа"); pg.wait_for_timeout(600)
     ok(pg.evaluate("() => [...document.querySelectorAll('#cr-list .cr-row b')].map(x => x.textContent)") == ["Петров"], "поиск на лету")
     pg.fill("#cr-q", ""); pg.wait_for_timeout(500)
-    # идея №175 (11.11): «Следующий шаг» — поле «что сделать» с подписью и рабочая «Поставить» (не только через Лиру)
+    # идея №175 (11.11): «Следующий шаг» — поле «что сделать» с подписью и рабочая «Поставить» (не только через Катю)
     pg.evaluate("() => [...document.querySelectorAll('#cr-list .cr-row')].find(x => x.textContent.includes('Петрова')).click()"); pg.wait_for_timeout(500)
     ok(pg.is_visible("#cr-nwhat") and "Что сделать" in pg.inner_text("#cr-nform") and pg.get_attribute("#cr-nwhat", "type") == "text",
        "№175: у пустого шага — подписанное поле «Что сделать» (type=text — стили поля во всех темах)")

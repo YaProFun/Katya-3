@@ -12,7 +12,7 @@
 (core/plugins.py: не попадает ни в текст навыка, ни в поручения дел).
 
 Помощнице видно ОДНО действие — jira (what: overview / people / person / stuck / changes / mine / find / issue), чтобы не
-раздувать подсказку; странице — jira_page, jira_sync, jira_check (dewiar/page)."""
+раздувать подсказку; странице — jira_page, jira_sync, jira_check (katya3/page)."""
 import base64
 import json
 import os
@@ -26,7 +26,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or Path.home() / ".dewiar-jira")
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or Path.home() / ".katya3-jira")
 STORE = DATA / "jira.json"
 FIELDS = "summary,status,assignee,reporter,issuetype,project,priority,created,updated,resolutiondate,duedate"
 STORE_V = 2                   # 1.0.81: отсутствия (поля дат) — прежний учёт перезагружается целиком один раз
@@ -41,7 +41,7 @@ DAY = 86400
 # ---------- настройки и хранилище ----------
 def settings():
     try:
-        s = json.loads(os.environ.get("DEWIAR_PLUGIN_SETTINGS") or "{}")
+        s = json.loads(os.environ.get("KATYA3_PLUGIN_SETTINGS") or "{}")
     except ValueError:
         s = {}
     url = str(s.get("url") or "").strip().rstrip("/")
@@ -107,7 +107,7 @@ def get(cfg, path, query=None, timeout=40):
     url = cfg["url"] + path + ("?" + urllib.parse.urlencode(query) if query else "")
     tok = cfg["token"]
     auth = "Basic " + base64.b64encode(tok.encode()).decode() if ":" in tok else "Bearer " + tok   # облако: почта:токен
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "Authorization": auth, "User-Agent": "Dewiar-Jira/1.0"})
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "Authorization": auth, "User-Agent": "YaPro Katya_3 Осмысление-Jira/1.0"})
     err = ""
     for attempt in range(3):
         try:
@@ -809,7 +809,7 @@ def busy(d, project=""):
 
 
 def watch():
-    """События для «Пульта» (26.11, владелец: «Лира при активном событии — перемещении задачи в новый статус — оповещать?
+    """События для «Пульта» (26.11, владелец: «Катя при активном событии — перемещении задачи в новый статус — оповещать?
     Кто в какой доске что добавил, закрыл»). Ядро зовёт само раз в 5 минут, без модели (владелец 26.11: «события произошли, а я и не знаю»; «можно раз в 5 минут»): дообновить учёт и отдать, что
     случилось с прошлого раза — новые задачи, переходы по статусам, закрытия. Важное — закрыта задача или заведена ошибка.
     Первый раз — только отметка (историю не вываливаем); долгий перерыв (компьютер спал) — не больше 6 часов назад; новое — то,
@@ -898,15 +898,15 @@ TOOLS = [
          "q": {"type": "string", "description": "имя человека, слова или номер задачи"},
          "days": {"type": "integer", "description": "за сколько дней (по умолчанию 30; для person — 7)"},
          "project": {"type": "string", "description": "ключ проекта, пусто — все"}}, "required": ["what"]}},
-    {"name": "jira_page", "annotations": dict(RO, title="Страница"), "_meta": {"dewiar/page": True},
+    {"name": "jira_page", "annotations": dict(RO, title="Страница"), "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {"days": {"type": "integer"}, "project": {"type": "string"}, "person": {"type": "string"}}}},
-    {"name": "jira_sync", "annotations": dict(RO, title="Загрузить из Jira"), "_meta": {"dewiar/page": True},
+    {"name": "jira_sync", "annotations": dict(RO, title="Загрузить из Jira"), "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {"full": {"type": "boolean"}}}},
-    {"name": "jira_task", "annotations": dict(RO, title="Задача"), "_meta": {"dewiar/page": True},
+    {"name": "jira_task", "annotations": dict(RO, title="Задача"), "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {"key": {"type": "string"}}, "required": ["key"]}},
-    {"name": "jira_watch", "annotations": dict(RO, title="События для «Пульта»"), "_meta": {"dewiar/page": True},
+    {"name": "jira_watch", "annotations": dict(RO, title="События для «Пульта»"), "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {}}},
-    {"name": "jira_check", "annotations": dict(RO, title="Проверить связь"), "_meta": {"dewiar/page": True},
+    {"name": "jira_check", "annotations": dict(RO, title="Проверить связь"), "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {}}},
 ]
 
@@ -936,7 +936,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-jira", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-jira", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

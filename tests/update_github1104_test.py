@@ -12,9 +12,9 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import hashlib, json, os, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 for k in [k for k in os.environ if "proxy" in k.lower()]:
     os.environ.pop(k)
 sys.path.insert(0, str(ROOT / "core"))
@@ -33,7 +33,7 @@ def ok(c, m):
 DATA = os.urandom(300_000)
 SHA = hashlib.sha256(DATA).hexdigest()
 OTHER = os.urandom(300_000)
-NAME = "dewiar-assistant_99.2.0_all.deb"
+NAME = "katya3-assistant_99.2.0_all.deb"
 MODE = {"site": "ok", "gh": "ok"}          # ok | slow | silent | 503 | cut | other
 HITS = []                                  # (кто, Range)
 
@@ -215,7 +215,7 @@ ok(u.public()["downloading"] is None, "скачалось — хода боль�
 
 # 10. publish_update.py: "github" — только если на GitHub тот же файл
 gh = tmp / "ghapi"
-(gh / "repos/dwr-git/dewiar-app/releases/tags").mkdir(parents=True)
+(gh / "repos/dwr-git/katya3-app/releases/tags").mkdir(parents=True)
 deb = tmp / NAME
 deb.write_bytes(DATA)
 
@@ -256,7 +256,7 @@ CORE = r"""
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
     core.call = async (c, a) => { calls.push([c, a]);
-      if (c === "update_check") return { current: "0.82.1", available: null, error: "", downloading: { version: "0.82.2", pct: 0, from: "dewiar.pro", manual: true } };
+      if (c === "update_check") return { current: "0.82.1", available: null, error: "", downloading: { version: "0.82.2", pct: 0, from: "katya3.local", manual: true } };
       return {}; };
     setTimeout(() => core.emit("hello", { version: "0.82.1" }), 200); };
   ready(); })();
@@ -268,7 +268,7 @@ with sync_playwright() as p:
     pg.add_init_script(FAKE); pg.add_init_script(CORE)
     pg.goto((ROOT / "ui/hud.html").as_uri()); pg.wait_for_timeout(1500)
     pg.hover("#card"); pg.click("#b-upd"); pg.wait_for_timeout(300)
-    ok("Скачиваю 0.82.2 — 0 % (с dewiar.pro)" in pg.inner_text("#upd"), f"сразу после проверки — «Скачиваю…», а не «Проверяю» минутами: {pg.inner_text('#upd')!r}")
+    ok("Скачиваю 0.82.2 — 0 % (с katya3.local)" in pg.inner_text("#upd"), f"сразу после проверки — «Скачиваю…», а не «Проверяю» минутами: {pg.inner_text('#upd')!r}")
     pg.evaluate("core.emit('update', { update: { current: '0.82.1', available: null, downloading: { version: '0.82.2', pct: 45, from: 'GitHub', manual: true } } })")
     pg.wait_for_timeout(200)
     ok(pg.inner_text("#upd").strip() == "Скачиваю 0.82.2 — 45 % (с GitHub)", f"ход: {pg.inner_text('#upd')!r}")
@@ -279,7 +279,7 @@ with sync_playwright() as p:
     ok(inst and inst[0][1] == "/tmp/z.deb", f"скачалось по нажатию значка — ставится, как раньше: {inst}")
     # фоновое скачивание (не по нажатию) виджет не показывает — только плашку, когда готово
     pg.reload(); pg.wait_for_timeout(1200)
-    pg.evaluate("core.emit('update', { update: { current: '0.82.1', available: null, downloading: { version: '0.82.3', pct: 30, from: 'dewiar.pro', manual: false } } })")
+    pg.evaluate("core.emit('update', { update: { current: '0.82.1', available: null, downloading: { version: '0.82.3', pct: 30, from: 'katya3.local', manual: false } } })")
     pg.wait_for_timeout(200)
     ok("Скачиваю" not in pg.inner_text("#upd") or not pg.is_visible("#upd"), "фоновое скачивание — тихо")
     ok(not errs, f"без ошибок на странице: {errs[:3]}")

@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-log = logging.getLogger("dewiar.i18n")
+log = logging.getLogger("katya3.i18n")
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "i18n"
 SOURCE = "ru"
@@ -53,9 +53,9 @@ def catalog(lang):
 
 
 def system_lang():
-    """Язык системы -> "ru" | "en" (Windows — язык интерфейса, Linux и Mac — LANG/LC_*). DEWIAR_SYS_LANG — задать явно
+    """Язык системы -> "ru" | "en" (Windows — язык интерфейса, Linux и Mac — LANG/LC_*). KATYA3_SYS_LANG — задать явно
     (проверки: LANG=ru_RU без установленной локали ломает Chromium на русских именах файлов)."""
-    forced = os.environ.get("DEWIAR_SYS_LANG", "").strip().lower()
+    forced = os.environ.get("KATYA3_SYS_LANG", "").strip().lower()
     if forced:
         return "ru" if forced[:2] in RU_LIKE else "en"
     code = ""

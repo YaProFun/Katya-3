@@ -60,15 +60,15 @@ class AlarmMixin:
     # ---------- синхронизация устройств (core/sync.py) ----------
 
     def _reminders_wake(self):
-        """Компьютер проснулся или Dewiar запустился: синхронизация есть — обменяться сейчас (опоздавшие ждут её, см.
+        """Компьютер проснулся или YaPro Katya_3 Осмысление запустился: синхронизация есть — обменяться сейчас (опоздавшие ждут её, см.
         Reminders._loop); синхронизации нет или облако выключено стоп-краном — ждать нечего, звенеть сразу (late_alarm1027:
         без синхронизации пропущенное при запуске звенело только через 90 с)."""
-        try:                                             # 13.11: пути к серверам Dewiar — заново, логин прокси — свежий
+        try:                                             # 13.11: пути к серверам YaPro Katya_3 Осмысление — заново, логин прокси — свежий
             import net
             net.wake_reset()
             self._px_auth_at = 0
             if getattr(self, "_px_stale", False):
-                threading.Timer(20, self._dewiar_proxy_fetch, kwargs={"force": True}).start()
+                threading.Timer(20, self._katya3_proxy_fetch, kwargs={"force": True}).start()
         except Exception:  # noqa: BLE001
             log.debug("wake: net", exc_info=True)
         try:
@@ -577,7 +577,7 @@ class AlarmMixin:
         return self.JOB_TITLES.get(item.get("preset") or "") or ("Утренняя сводка" if item.get("brief") else item.get("text", ""))
 
     def job_label(self, item):
-        """Имя дела по расписанию для людей — календарь, «Утро с Лирой», «Дальше сегодня», телефон (№557, 05.11: вместо
+        """Имя дела по расписанию для людей — календарь, «Утро с Катей», «Дальше сегодня», телефон (№557, 05.11: вместо
         «Дача: заморозки и полив» строкой ехало всё поручение модели «Посмотри прогноз погоды (weather) …»). Готовое —
         название карточки; своё имя дела (title) → дело плагина (его short или имя плагина) → первая фраза поручения."""
         if item.get("brief") or self.JOB_TITLES.get(item.get("preset") or ""):

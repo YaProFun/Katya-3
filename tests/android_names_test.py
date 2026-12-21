@@ -3,7 +3,7 @@
 («мам…» у «Мамедов») — не совпадение; «жене» — и «Жена», и «Женя»: тогда спрашиваем."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -16,9 +16,9 @@ def ok(c, m):
 if not shutil.which("javac"):
     print("нет JDK — пропускаю"); print("ALL OK"); sys.exit(0)
 tmp = Path(tempfile.mkdtemp())
-src = tmp / "src/pro/dewiar/app"; src.mkdir(parents=True)
-shutil.copy(ROOT / "android/src/pro/dewiar/app/Names.java", src)
-(src / "NamesMain.java").write_text("""package pro.dewiar.app;
+src = tmp / "src/pro/katya3/app"; src.mkdir(parents=True)
+shutil.copy(ROOT / "android/src/pro/katya3/app/Names.java", src)
+(src / "NamesMain.java").write_text("""package pro.yapro.katya3;
 import java.io.*;
 public class NamesMain { public static void main(String[] a) throws Exception {
   BufferedReader r = new BufferedReader(new InputStreamReader(System.in, "UTF-8"));
@@ -33,7 +33,7 @@ CONTACTS = ["Мама", "Мамедов Рустам", "Лёша Сосед", "S
 
 def best(who):
     lines = "".join(f"{who}\t{c}\n" for c in CONTACTS)
-    out = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(tmp / "cls"), "pro.dewiar.app.NamesMain"], input=lines.encode(), env=env,
+    out = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(tmp / "cls"), "pro.yapro.katya3.NamesMain"], input=lines.encode(), env=env,
                          capture_output=True).stdout.decode().split()
     sc = sorted(((int(s), c) for s, c in zip(out, CONTACTS)), reverse=True)
     good = [c for s, c in sc if s >= 43]

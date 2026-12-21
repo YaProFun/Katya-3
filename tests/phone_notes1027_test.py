@@ -6,7 +6,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -26,7 +26,7 @@ shutil.copytree(ROOT / "ui/assets/arcade", www / "arcade", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
 errs = []
-MD = "## План\n\n**Главное** — отчёт.\n\n- [ ] купить хлеб\n- [x] оплатить газ\n\n3. третье\n4. четвёртое\n\n> цитата\n\n[Сайт](https://dewiar.pro)"
+MD = "## План\n\n**Главное** — отчёт.\n\n- [ ] купить хлеб\n- [x] оплатить газ\n\n3. третье\n4. четвёртое\n\n> цитата\n\n[Сайт](https://katya3.local)"
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 400, "height": 820})
     pg.on("pageerror", lambda x: errs.append(str(x)))
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     ok(pg.get_attribute("#nt-read ol", "start") == "3", "нумерация — с нужного числа (3.), а не «1, 1, 1»")
     pg.click("#nt-read .tk >> nth=0"); pg.wait_for_timeout(200)
     ok("- [x] купить хлеб" in pg.evaluate("notes().find(x => x.id === 'n1').text"), "галочка в чтении — сохранена в тексте")
-    pg.click("#nt-read a[data-url]"); ok(pg.evaluate("_opened") == ["https://dewiar.pro"], "ссылка открывается в браузере")
+    pg.click("#nt-read a[data-url]"); ok(pg.evaluate("_opened") == ["https://katya3.local"], "ссылка открывается в браузере")
     # фото на весь экран: «Назад» закрывает просмотр, лист остаётся
     pg.click("#note-body .ntimg .ntopen"); pg.wait_for_timeout(150)
     ok(pg.is_visible("#imgview.on") and pg.is_visible("#imgview .ivx"), "фото на весь экран — с «×»")

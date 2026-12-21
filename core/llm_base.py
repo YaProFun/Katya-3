@@ -6,7 +6,7 @@ import re
 import threading
 
 
-log = logging.getLogger("dewiar.llm")
+log = logging.getLogger("katya3.llm")
 
 
 _LOCAL_HOST = re.compile(r"^(?:localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|\[?::1)|\.local$|\.lan$")
@@ -53,7 +53,7 @@ def prompt_tools_mode(p):
 
 class LLMError(Exception):
     """Ошибка с понятным человеку текстом. say — короче для голоса (без ссылок), topup — нужна кнопка «Пополнить»
-    (облако Dewiar: талеры кончились, 402 — 0.82.1); приходят из текста _humanize (HumanText)."""
+    (Legasy Brain 🧠: талеры кончились, 402 — 0.82.1); приходят из текста _humanize (HumanText)."""
 
     def __init__(self, *a):
         super().__init__(*a)

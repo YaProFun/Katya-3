@@ -2,16 +2,16 @@ import os, sys, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import KIT_CSS, KIT2_CSS, CURSOR, CURSOR_JS
 TITLE = "Урок 28 · Радар"
-IDEA = ("Главная вещь урока — двадцать вкладок новостей заменяет один экран: ссылки вставили разом — Лира читает сама, "
+IDEA = ("Главная вещь урока — двадцать вкладок новостей заменяет один экран: ссылки вставили разом — Катя читает сама, "
         "ставит каждому материалу сигнал (луч радара проходит по полю — точки загораются), утром — бриф дня, срочное — "
         "сразу на телефон, а на вопрос «почему все пишут про ИИ-агентов?» отвечает по прочитанному со ссылками.")
 H1 = "Радар"
-TAG = "Лира читает вашу тему за вас — и говорит главное первым"
+TAG = "Катя читает вашу тему за вас — и говорит главное первым"
 NEXT = "Скоро — новые уроки"
 ICON = ('<svg viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="12.5" r="4.2"/><path d="M12 12.5l6.2-5.8"/>'
         '<circle cx="15.6" cy="9.4" r="1"/><path d="M19.5 2.8v2.8M18.1 4.2h2.8"/></svg>')
 SCENES = ["title", "problem", "add", "pulse", "urgent", "ask", "how", "end"]
-TWO = "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"
+TWO = "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"
 POS = {"problem": TWO, "urgent": TWO, "ask": TWO}
 
 # поле сигналов: точки недели (день 0..7, сигнал 0..10); три сильнейших — подписаны, как в студии
@@ -56,9 +56,9 @@ def spark(vals, c):
     return f'<svg viewBox="0 0 120 36" class="sp"><polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.2"/><circle cx="{lx}" cy="{ly:.1f}" r="3.5" fill="{c}"/></svg>'
 
 
-NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Лиры", 0),
+NAV = [("g", "Главное"), ("🏠", "Главная", 0), ("✳️", "Нода Кати", 0),
        ("g", "Для себя"), ("💬", "Чат", 0), ("📅", "Календарь", 0), ("📝", "Заметки", 0),
-       ("g", "Лира делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0), ("🎙", "Подкасты", 0),
+       ("g", "Катя делает сама"), ("🧩", "Задачи", 0), ("👁", "Дозор", 0), ("🎙", "Подкасты", 0),
        ("g", "Работа"), ("🌐", "Сайты", 0), ("📡", "Радар", 1), ("🎧", "Суфлёр", 0), ("✈️", "Бот в Telegram", 0)]
 
 
@@ -167,10 +167,10 @@ HTML = """
         <div class="pane" id="pA"><div class="two" style="margin-top:0;grid-template-columns:1fr 1.25fr">
             <div class="cd"><div class="bm">Бриф собран в 7:00 · по 47 материалам</div><div class="bh">""" + BRIEF + """</div>
               <ul class="bp">""" + "".join(f"<li>{p}</li>" for p in PTS) + """</ul></div>
-            <div class="cd"><h4>Спросите Лиру о теме</h4><div class="bm">Ответ — по прочитанному Радаром, со ссылками на материалы.</div>
+            <div class="cd"><h4>Спросите Катю о теме</h4><div class="bm">Ответ — по прочитанному Радаром, со ссылками на материалы.</div>
               <div class="aq"><div class="in ph" id="aq">Например: что важного за неделю?</div><div class="go" id="ago">→</div></div>
               <div class="sg"><span>Что главное за неделю?</span><span>Почему растёт «ии-агенты»?</span><span>Что сделать первым?</span></div>
-              <div class="an" id="an"><b id="anq">""" + Q + """</b><div class="dots" id="adots"><i></i><i></i><i></i>Лира читает материалы…</div>
+              <div class="an" id="an"><b id="anq">""" + Q + """</b><div class="dots" id="adots"><i></i><i></i><i></i>Катя читает материалы…</div>
                 <p id="ant"></p><ol id="anr">""" + "".join(f"<li>{x}</li>" for x in REFS) + """</ol></div></div></div></div>
       </div></div>
     <div class="toast" id="hot"><i>⚡</i><div><small>РАДАР · СРОЧНО · СИГНАЛ 9,4</small><b>Утечка исходников PHP: в сеть попали ключи сборки</b></div></div>
@@ -182,7 +182,7 @@ HTML = """
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr lock">
     <div class="tm">7:42</div><div class="dd">четверг, 12 ноября</div>
-    <div class="pn" id="pn"><small><img src="../../../../data/avatars/lira.webp" alt="">DEWIAR · РАДАР · сейчас</small><b>⚡ Срочно: утечка исходников PHP</b>
+    <div class="pn" id="pn"><small><img src="../../../../data/avatars/katya.webp" alt="">KATYA3 · РАДАР · сейчас</small><b>⚡ Срочно: утечка исходников PHP</b>
       <span>В сеть попали ключи сборки. Проверьте зависимости и обновите PHP сегодня.</span></div></div></div></div>
   """ + CURSOR + """
 """
@@ -192,7 +192,7 @@ JS = CURSOR_JS + """
   const tap = (el, t0) => { const k = (T - t0) / 0.6; const on = k > 0 && k < 1;
     el.style.setProperty("--ta", on ? (1 - k).toFixed(3) : 0); el.style.setProperty("--ts", on ? (1 + k * 0.2).toFixed(3) : 1);
     el.style.transform = k > 0 && k < 0.22 ? "scale(.95)" : ""; };
-  // студия: «Источники» → «Пульс»; срочное — на телефоне; потом «Спросите Лиру о теме»
+  // студия: «Источники» → «Пульс»; срочное — на телефоне; потом «Спросите Катю о теме»
   const a0 = at("s3a"), ad = LN.s3a.dur, tType = a0 + 0.4, tTyped = a0 + ad * 0.62, tAdd = a0 + ad * 0.78;
   const stuOn = Math.min(out((T - at("s2b") - 0.4) / 0.5), 1 - out((T - s("urgent").start + 0.4) / 0.4)) + (T > s("ask").start ? out((T - s("ask").start - 0.2) / 0.5) * (1 - out((T - s("how").start + 0.4) / 0.4)) : 0);
   vis($("#stu"), clamp(stuOn), 24, .97);

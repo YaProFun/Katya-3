@@ -1,12 +1,12 @@
-"""№1299 (03.12, «Это фиаско»): на телефоне «что у меня в радаре?», «посмотри в компьютере в радаре» — Лира рассказывала
+"""№1299 (03.12, «Это фиаско»): на телефоне «что у меня в радаре?», «посмотри в компьютере в радаре» — Катя рассказывала
 про «Близкие» → «Рядом» (радар близких) и говорила, что из «Радара» к ней ничего не приходит. Бриф дня Радара и главное
-теперь приходят телефону (mind:radarhl) — в подсказку Лиры, с пометкой, что это «Радар» компьютера, а не «Рядом»."""
+теперь приходят телефону (mind:radarhl) — в подсказку Кати, с пометкой, что это «Радар» компьютера, а не «Рядом»."""
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -32,7 +32,7 @@ e = js.index("\n}\n", i) + 3
 ru = json.loads((ROOT / "data/i18n/ru.json").read_text(encoding="utf-8"))
 node = ("const RU = " + json.dumps({k: ru[k] for k in ("mind.radar", "mind.radar_head")}, ensure_ascii=False) + ";\n"
         "global.window = { t: (k, p) => RU[k].replace(/\\{(\\w+)\\}/g, (_, n) => p[n]) };\n"
-        "const persona = () => ({ name: 'Лира' }); const mindBody = (t) => String(t || '');\n"
+        "const persona = () => ({ name: 'Катя' }); const mindBody = (t) => String(t || '');\n"
         "const mind = () => ({ souls: {}, insights: null, radarhl: { day: new Date().toISOString().slice(0, 10), headline: 'ИИ дешевеет',"
         " items: [{ title: 'Цены на модели упали', why: 'вдвое за месяц' }] } });\n" + js[i:e] + "\nconsole.log(mindPrompt());")
 out = subprocess.run(["node", "-e", node], capture_output=True, text=True)

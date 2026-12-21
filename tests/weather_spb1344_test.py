@@ -6,7 +6,7 @@
 сразу настоящие числа, а не модель."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -21,7 +21,7 @@ import weatherq as W  # noqa: E402
 
 P = W.parse
 ok(P("Лилит, какая погода сегодня?") == {"city": "", "day": 0, "pre": False}, "«Лилит, какая погода сегодня?» — сразу погода, без модели")
-ok(P("Патрик, какая погода в Минске завтра?") == {"city": "Минске", "day": 1, "pre": True}, "обращение по имени и город с днём")
+ok(P("Катерина, какая погода в Минске завтра?") == {"city": "Минске", "day": 1, "pre": True}, "обращение по имени и город с днём")
 ok(P("Какая сегодня погода? Какая сегодня погода?") == {"city": "", "day": 0, "pre": False}, "сдвоенная распознаванием фраза — один вопрос")
 ok(P("Доброе утро, Лилит, какая погода в Петербурге?")["city"] == "Петербурге", "приветствие, имя и город")
 ok(P("Лилит, включи песню погода в доме") is None, "песня — не погода и с обращением")

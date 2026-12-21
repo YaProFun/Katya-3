@@ -1,4 +1,4 @@
-"""Лира 2, глубокая дорожка на телефоне (владелец 06.12: «на мобильном… пиксельная анимация вместо фото Лиры в кружочке,
+"""Катя 2, глубокая дорожка на телефоне (владелец 06.12: «на мобильном… пиксельная анимация вместо фото Кати в кружочке,
 там можно нечто подобное показывать, где это уместно… главное, не поломать ничего»; «чёрная обводка — не нравится…
 кружок тенью — значительно более красивый»). Большая задача идёт на компьютере — в кружке вместо лица орбита задачи
 (25-taskorb.js): шаги плана узлами, «3 из 5», что сейчас, таймер. Только в покое; заговорили — сразу лицо; задача кончилась
@@ -6,7 +6,7 @@
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -52,7 +52,7 @@ with sync_playwright() as p:
     pg.evaluate(SET, ["running", 0, TODOS]); pg.wait_for_timeout(1300)
     r = pg.evaluate(LOOK)
     ok(r["on"] and "3 из 5" in r["text"] and "Сравнить по байтам" in r["text"] and "Почистить Загрузки" in r["text"] and ":" in r["text"],
-       f"идёт задача, Лира в покое — орбита: «3 из 5», текущий шаг, таймер: {r['text'][:90]!r}")
+       f"идёт задача, Катя в покое — орбита: «3 из 5», текущий шаг, таймер: {r['text'][:90]!r}")
     ok(r["nodes"] == 5 and r["cur"] == 1, f"шаги плана — узлами, текущий выделен: {r['nodes']} {r['cur']}")
     ok(r["paused"] and r["pe"] == "none", "лицо спрятано — не рисуется; нажатие проходит к кружку (говорить, как всегда)")
     pg.evaluate("setState('listening')"); pg.wait_for_timeout(1200)

@@ -1,4 +1,4 @@
-"""Студия → «Чат» (просьба 14.10: «на компьютере не понятно, где наша с Лирой переписка — на телефоне есть; вместо значка
+"""Студия → «Чат» (просьба 14.10: «на компьютере не понятно, где наша с Катей переписка — на телефоне есть; вместо значка
 памяти — чат, и чтобы можно было писать»). Настоящее ядро и модель-заглушка:
 — вопрос, заданный как угодно (здесь — командой say, как из виджета), и ответ попадают в ленту (core/chatlog.py, событие chat);
 — в студии: написал в поле и Enter — свой пузырь справа, ответ персонажа слева с его именем; разделитель «Сегодня»;
@@ -10,9 +10,9 @@ import json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -49,11 +49,11 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
 base = f"http://127.0.0.1:{UP}/v1"
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done", "welcome": "done", "news_seen": "99.0.0"},
+    "persona": "katya", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"intro": "done", "welcome": "done", "news_seen": "99.0.0"},
     "report": {"pulse": False}, "team": {"route": False}, "tools": {"enabled_all": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": base, "model": "m"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 
 
 def start_core():
@@ -77,15 +77,15 @@ try:
         pg.goto(url); pg.wait_for_timeout(2500)
         ok(pg.evaluate("() => document.getElementById('p-chat').classList.contains('cur')") and pg.is_visible("#ch-empty"),
            "студия открылась на «Чате» (адрес #chat); переписки нет — подсказка")
-        pg.fill("#ch-text", "Как дела у Лиры?"); pg.press("#ch-text", "Enter")
+        pg.fill("#ch-text", "Как дела у Кати?"); pg.press("#ch-text", "Enter")
         pg.wait_for_selector(".cl-m:not(.out) >> text=Отвечаю", timeout=20000); pg.wait_for_timeout(600)
         R = pg.evaluate("""() => ({ msgs: [...document.querySelectorAll('#ch-msgs .cl-m')].map(m => [m.classList.contains('out'), m.querySelector('.tx').textContent.trim()]),
                                     who: [...document.querySelectorAll('#ch-msgs .ch-who')].map(x => x.textContent.trim()),
                                     day: [...document.querySelectorAll('#ch-msgs .ch-day')].map(x => x.textContent.trim()),
                                     live: !!document.querySelector('.ch-live'), field: document.getElementById('ch-text').value })""")
-        ok(R["msgs"][:1] == [[True, "Как дела у Лиры?"]] and R["msgs"][-1][0] is False and "Отвечаю на «Как дела у Лиры?»" in R["msgs"][-1][1],
+        ok(R["msgs"][:1] == [[True, "Как дела у Кати?"]] and R["msgs"][-1][0] is False and "Отвечаю на «Как дела у Кати?»" in R["msgs"][-1][1],
            f"написал — свой пузырь справа, ответ слева: {R['msgs']}")
-        ok(R["who"] == ["Лира"] and R["day"] == ["Сегодня"] and not R["live"] and R["field"] == "", f"имя персонажа над ответом, «Сегодня», поле очищено: {R}")
+        ok(R["who"] == ["Катя"] and R["day"] == ["Сегодня"] and not R["live"] and R["field"] == "", f"имя персонажа над ответом, «Сегодня», поле очищено: {R}")
         # вопрос из виджета (команда say) тоже в ленте
         pg.evaluate("() => core.call('say', { text: 'Второй вопрос' })"); pg.wait_for_timeout(3500)
         n2 = pg.evaluate("() => document.querySelectorAll('#ch-msgs .cl-m').length")
@@ -114,10 +114,10 @@ try:
         b.close()
     core.terminate(); core.wait(10)
     lines = (tmp / "st/chat.jsonl").read_text(encoding="utf-8").splitlines()
-    ok(len(lines) == 8 and json.loads(lines[1])["who"] == "lira" and [a["name"] for a in json.loads(lines[4]).get("att", [])] == ["фото.jpg", "заметка.txt"],
+    ok(len(lines) == 8 and json.loads(lines[1])["who"] == "katya" and [a["name"] for a in json.loads(lines[4]).get("att", [])] == ["фото.jpg", "заметка.txt"],
        f"лента на диске (state/chat.jsonl): {len(lines)} реплик, у ответа — персонаж, у вопроса — вложения")
     # много старых реплик: подгрузка «раньше»
-    old = [json.dumps({"id": f"o{i:04d}", "ts": time.time() - 86400 * 3 + i, "role": "user" if i % 2 == 0 else "assistant", "text": f"старое {i}", "who": None if i % 2 == 0 else "patrik"}, ensure_ascii=False)
+    old = [json.dumps({"id": f"o{i:04d}", "ts": time.time() - 86400 * 3 + i, "role": "user" if i % 2 == 0 else "assistant", "text": f"старое {i}", "who": None if i % 2 == 0 else "katerina"}, ensure_ascii=False)
            for i in range(150)]
     (tmp / "st/chat.jsonl").write_text("\n".join(old + lines) + "\n", encoding="utf-8")
     core = start_core()
@@ -126,13 +126,13 @@ try:
         pg.on("pageerror", lambda x: errs.append(str(x)))
         pg.goto(url); pg.wait_for_timeout(2500)
         n = pg.evaluate("() => document.querySelectorAll('#ch-msgs .cl-m').length")
-        ok(n == 80 and pg.is_visible("#ch-older") and "Как дела у Лиры?" in pg.inner_text("#ch-msgs") and pg.evaluate("() => !!document.querySelector('#ch-msgs .ch-img img')"),
+        ok(n == 80 and pg.is_visible("#ch-older") and "Как дела у Кати?" in pg.inner_text("#ch-msgs") and pg.evaluate("() => !!document.querySelector('#ch-msgs .ch-img img')"),
            f"после перезапуска — последние 80 реплик и «Показать раньше»: {n}")
         pg.click("#ch-older"); pg.wait_for_timeout(600)
         n = pg.evaluate("() => document.querySelectorAll('#ch-msgs .cl-m').length")
         days = pg.evaluate("() => [...document.querySelectorAll('#ch-msgs .ch-day')].map(x => x.textContent.trim())")
-        ok(n == 158 and not pg.is_visible("#ch-older") and len(days) == 2 and days[1] == "Сегодня" and "Патрик" in pg.inner_text("#ch-msgs"),
-           f"«Показать раньше» — вся лента, разделитель дня, имя Патрика: {n} {days}")
+        ok(n == 158 and not pg.is_visible("#ch-older") and len(days) == 2 and days[1] == "Сегодня" and "Катерина" in pg.inner_text("#ch-msgs"),
+           f"«Показать раньше» — вся лента, разделитель дня, имя Катерины: {n} {days}")
         pg.click("#ch-th"); pg.wait_for_timeout(200)          # 0.86: «Очистить» — в окне «Беседы»
         pg.click("#ch-clear"); pg.wait_for_timeout(300)
         ok(pg.locator(".dwq").count() == 1 and pg.inner_text(".dwq .yes") == "Очистить" and "danger" in pg.get_attribute(".dwq .yes", "class"), "своё окно вопроса: «Очистить» красным, без адреса страницы")

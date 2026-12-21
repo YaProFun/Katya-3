@@ -9,10 +9,10 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import collections, json, os, sys, tempfile, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -68,9 +68,9 @@ def stub(follow_s=15):
     e._said, e.state, e._spoke_until = collections.deque(maxlen=40), "listening", 0.0
     e.pending_confirm, e.task_answer_until = None, 0.0
     e.tasks = SimpleNamespace(waiting=lambda: None)
-    e.aliases = {"lira": ["лира"]}
-    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"лира": "lira"})
-    conf = {"persona": "lira", ("audio", "follow_up_seconds"): follow_s}
+    e.aliases = {"katya": ["катя"]}
+    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"катя": "katya"})
+    conf = {"persona": "katya", ("audio", "follow_up_seconds"): follow_s}
     e.s = SimpleNamespace(get=lambda *k, default=None: conf.get(k[0] if len(k) == 1 else k, default))
     e.follow_up_until = time.monotonic() + 5
     e._wake_phrase = ""

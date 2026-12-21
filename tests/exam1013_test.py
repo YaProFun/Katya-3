@@ -5,8 +5,8 @@
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-_d = tempfile.mkdtemp(); os.environ.update(DEWIAR_CONFIG_DIR=_d + "/cfg", DEWIAR_STATE_DIR=_d + "/st")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+_d = tempfile.mkdtemp(); os.environ.update(KATYA3_CONFIG_DIR=_d + "/cfg", KATYA3_STATE_DIR=_d + "/st")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -41,11 +41,11 @@ with sync_playwright() as p:
     # отчёт №50: вошёл логином и паролем, а на экране всё ещё «Подключить бесплатно»
     pg.evaluate("() => { localStorage.clear(); }"); pg.reload(); pg.wait_for_timeout(900)
     first = pg.evaluate("!!document.querySelector('#card .start')")
-    pg.evaluate("""() => { S.account = { server: "https://dewiar.pro", login: "@superLeha", token: "t0k", user: {} };
-        Object.assign(S.llm, { base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", cloud: true, account: true }); saveS(); }""")
+    pg.evaluate("""() => { S.account = { server: "https://katya3.local", login: "@superLeha", token: "t0k", user: {} };
+        Object.assign(S.llm, { base_url: "https://katya3.local/dwrapp/cloud.php?p=", cloud: true, account: true }); saveS(); }""")
     pg.wait_for_timeout(200)
     g = pg.evaluate("[!!document.querySelector('#card .start'), document.querySelector('#bot').textContent]")
-    ok(first and not g[0] and "Готово, всё подключено — аккаунт @superLeha" in g[1], f"вошли аккаунтом — «Подключить бесплатно» уходит, Лира говорит, что готова: {first} {g}")
+    ok(first and not g[0] and "Готово, всё подключено — аккаунт @superLeha" in g[1], f"вошли аккаунтом — «Подключить бесплатно» уходит, Катя говорит, что готова: {first} {g}")
     # отзыв 13.10: «открой Gmail и создай письмо» — «Открыла и создала», а ни приложения, ни письма
     c = pg.evaluate("""() => [claimedAction("Открыла Gmail и создала новое письмо.", new Set(), "открой gmail и создай письмо"),
         claimedAction("Открыла Gmail.", new Set(["open_app"]), "открой gmail"), claimedAction("Написала письмо маме.", new Set(["phone_type"]), "")].map(x => x && x.tool)""")

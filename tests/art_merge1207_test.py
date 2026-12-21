@@ -1,5 +1,5 @@
 """«Рисунки» — одно место (1.1.50; владелец 07.12: «плагин генерации изображений очень круто работает… разместить в
-„Лира делает сама“… там есть „Рисунки“, может как-то объединить?» и «не вижу вопросика и лампочки, у нас же в каждом
+„Катя делает сама“… там есть „Рисунки“, может как-то объединить?» и «не вижу вопросика и лампочки, у нас же в каждом
 разделе есть объяснение как работает и идеи»):
 — стоит «Фото» — кнопка «Рисунки» открывает его страницу: «Создать» и «Все рисунки», в меню подсвечены «Рисунки»;
   в группе «Плагины» отдельного «Фото» нет; заголовок — «Рисунки»;
@@ -8,7 +8,7 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ def ok(c, m):
 
 man = json.loads((ROOT / "data/plugins/photo/plugin.json").read_text(encoding="utf-8"))
 PLUGS = [dict(id="photo", name=man["name"], icon=man["icon"], color=man["color"], installed=True, tagline=man["tagline"]),
-         dict(id="artist", name="Художник", icon="🎨", color="#FF7AB6", installed=True, tagline="Лира рисует сама"),
+         dict(id="artist", name="Художник", icon="🎨", color="#FF7AB6", installed=True, tagline="Катя рисует сама"),
          dict(id="kitchen", name="Кухня", icon="🍳", color="#5b8def", installed=True, tagline="Рецепты")]
 
 
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     ok("холодильнике" in st.inner_text("#help-body") and "курицы" in st.inner_text("#help-body"), "«?» плагина — его описание и фразы")
     st.click("#help-x")
     st.click("#plp-head h1 .hb-idea"); st.wait_for_timeout(300)
-    ok(st.evaluate("document.querySelector('#p-ideas').classList.contains('cur')"), "лампочка — к «Идеям Лиры»")
+    ok(st.evaluate("document.querySelector('#p-ideas').classList.contains('cur')"), "лампочка — к «Идеям Кати»")
     # 1.1.52, владелец (Windows): «открыл Рисунки — пустой раздел, почему нет редактора» — «Фото» не стоял. Встроенный «Фото»
     # есть — «Рисунки» ставят его по нажатию и открывают кабинет; не ставится (нет в программе) — прежняя галерея
     st.evaluate("S.plugins = { on: { artist: true } }; artNav(); window.__inst = []; const c0 = core.call.bind(core); core.call = async (c, a) => { if (c === 'plugin_install') { __inst.push(a.id); throw new Error('нет'); } return c0(c, a); };")

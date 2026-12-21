@@ -7,7 +7,7 @@
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -42,10 +42,10 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
     q = {"role": "user", "content": "Как дела"}
-    ok(boot(pg, [q, {"role": "assistant", "content": OLD, "who": "lira", "t": now - 4 * 3600e3}]) == "",
+    ok(boot(pg, [q, {"role": "assistant", "content": OLD, "who": "katya", "t": now - 4 * 3600e3}]) == "",
        "ответ четырёхчасовой давности при запуске не показывается")
-    ok(boot(pg, [q, {"role": "assistant", "content": OLD, "who": "lira"}]) == "", "старый ответ без времени (из прежних версий) — тоже нет")
-    ok(boot(pg, [q, {"role": "assistant", "content": "Всё хорошо, спасибо!", "who": "lira", "t": now - 5 * 60e3}]) == "Всё хорошо, спасибо!",
+    ok(boot(pg, [q, {"role": "assistant", "content": OLD, "who": "katya"}]) == "", "старый ответ без времени (из прежних версий) — тоже нет")
+    ok(boot(pg, [q, {"role": "assistant", "content": "Всё хорошо, спасибо!", "who": "katya", "t": now - 5 * 60e3}]) == "Всё хорошо, спасибо!",
        "свежий ответ (5 минут) — на месте, как раньше")
     ok(pg.evaluate("() => history.some(m => m.content === 'Всё хорошо, спасибо!')"), "история разговора не тронута")
     # темы

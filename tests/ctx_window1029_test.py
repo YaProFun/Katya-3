@@ -4,12 +4,12 @@
   max_model_len); не узнать — None;
 - всё влезает — без изменений; не влезает — по ступеням: без старой истории → без действий → самая короткая подсказка;
   заметка с советом — один раз;
-- облако и Dewiar не трогаем (окно у них большое и не наше)."""
+- облако и YaPro Katya_3 Осмысление не трогаем (окно у них большое и не наше)."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, threading, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -61,11 +61,11 @@ ok(llm.context_window({"base_url": "http://127.0.0.1:9/v1"}) is None, "серв�
 
 import engine_answer as EA  # noqa: E402
 notes = []
-SYS_FULL = "Ты Лира. " + "Правила действий и навыки. " * 900          # ≈ 24 тыс. знаков ≈ 8 тыс. токенов
-SYS_NO = "Ты Лира. Память о пользователе. " * 120                     # ≈ 4 тыс. знаков
-SYS_LEAN = "Ты Лира. Короткие правила. " * 150                      # ≈ 3,5 тыс. знаков
+SYS_FULL = "Ты Катя. " + "Правила действий и навыки. " * 900          # ≈ 24 тыс. знаков ≈ 8 тыс. токенов
+SYS_NO = "Ты Катя. Память о пользователе. " * 120                     # ≈ 4 тыс. знаков
+SYS_LEAN = "Ты Катя. Короткие правила. " * 150                      # ≈ 3,5 тыс. знаков
 e = types.SimpleNamespace(_system=lambda with_tools=False, lean=None, personal=True: (SYS_LEAN if lean else SYS_FULL) if with_tools else SYS_NO,
-                          _system_min=lambda: "Ты Лира.", note=notes.append)
+                          _system_min=lambda: "Ты Катя.", note=notes.append)
 CORE = ["weather", "set_reminder", "calc", "web_search"]
 specs = [{"name": CORE[i] if i < len(CORE) else f"tool{i}", "description": "Делает что-то полезное " * 8,
           "parameters": {"type": "object", "properties": {}}} for i in range(60)]
@@ -99,7 +99,7 @@ ok(sp3 == [] and s3.startswith(SYS_NO) and "маленькое окно" in s3 a
 
 llm._ctx_cache.clear(); KIND.update(n=900)
 s4, sp4, m4 = fit(P, SYS_FULL, specs, hist)
-ok(s4 == "Ты Лира." and sp4 == [] and len(notes) == 1, "совсем крошечное — самая короткая подсказка; заметка второй раз не повторяется")
+ok(s4 == "Ты Катя." and sp4 == [] and len(notes) == 1, "совсем крошечное — самая короткая подсказка; заметка второй раз не повторяется")
 
 # рецензия 04.11 («Голос без пауз»): личное — справкой в сообщениях (llm.put_profile). Окно 4096, память, душа и содержание
 # разговора длинные: на самой короткой ступени справка тоже уходит (имя — в _system_min), иначе снова «не хватило окна»
@@ -109,7 +109,7 @@ hp = llm.put_profile(hist, BIG)
 llm._ctx_cache.clear(); KIND.update(k="lmstudio", n=4096)
 s6, sp6, m6 = EA.AnswerMixin._fit_window(e, P, SYS_FULL, specs, hp, personal=False)
 need6 = llm.est_tokens(s6) + llm.est_tokens("\n".join(str(m["content"]) for m in m6)) + 1024
-ok(s6 == "Ты Лира." and not llm.take_profile(m6) and need6 <= 4096 and m6[-1]["content"].endswith("Какая погода?"),
+ok(s6 == "Ты Катя." and not llm.take_profile(m6) and need6 <= 4096 and m6[-1]["content"].endswith("Какая погода?"),
    f"окно 4096, длинная личная справка — самая короткая ступень без неё: {need6} токенов из 4096")
 llm._ctx_cache.clear(); KIND.update(n=15000)
 s7, sp7, m7 = EA.AnswerMixin._fit_window(e, P, SYS_FULL, specs, hp, personal=False)
@@ -122,7 +122,7 @@ ok(llm.take_profile(sa) == "Имя: Миша." and sc[0]["content"].count("(Да
 src6 = srctext.text(ROOT, "core/engine_answer.py")
 ok("system, msgs = self._system_min(), drop_profile(msgs[-1:])" in src6, "запасной путь «и без действий не влезло» — тоже без личной справки")
 
-for prof, why in (({"base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "cloud": True}, "облако Dewiar"),
+for prof, why in (({"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True}, "облако YaPro Katya_3 Осмысление"),
                   ({"base_url": "https://api.openai.com/v1", "model": "gpt-4.1"}, "чужой облачный сервис")):
     s5, sp5, m5 = fit(prof, SYS_FULL, specs, hist)
     ok(s5 == SYS_FULL and sp5 == specs and m5 == hist, f"{why} — не трогаем")

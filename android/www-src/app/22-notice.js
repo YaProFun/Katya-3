@@ -42,7 +42,7 @@ function welcomePrompt(p) {
     + `\n\n[Пользователь открыл приложение — первый раз за день, не было ${p.gone}] Поздоровайся первым (в своём роде), по имени, если знаешь, и коротко скажи главное на сегодня из этих данных: погода (если есть), напоминания, что ждёт от сотрудников и клиентов, важные письма от людей, одна интересная новость из Радара (если есть). Не всё подряд — самое нужное; дела, которые он и так видит, не пересказывай целиком. 2–4 коротких предложения, живо и тепло, без списков, без вопросов в конце, без инструментов.`;
   return p.facts.join("\n") + `\n\n[Пользователь вернулся в приложение, не было ${p.gone}] Коротко поприветствуй и скажи главное из этого — 1–2 коротких предложения, живо, без списков и без вопросов в конце, без инструментов.`;
 }
-/* «Интересное в мире» (14.11, владелец: «интересное и необычное в мире — от Лиры кратко услышать с возможностью перейти…
+/* «Интересное в мире» (14.11, владелец: «интересное и необычное в мире — от Кати кратко услышать с возможностью перейти…
    у всех разные вкусы»). Сервер раз в ~12 часов собирает ОДИН общий выпуск (core/world.py: до 14 любопытных материалов
    по темам, без политики, войн и катастроф; ?p=/world — без входа). Вкус — только здесь: веса тем S.world.t (выбранные
    темы и «👍 Интересно» / «👎 Не моё» под карточкой) плюс намёки из памяти («люблю космос»); из выпуска — одна лучшая
@@ -90,7 +90,7 @@ function worldFeel(topic, d) {
 }
 async function worldNewsTool(topic) {
   const items = await worldLoad(), wt = worldWeights(), seen = new Set(worldTaste().seen);
-  if (!items.length) return "Подборки «Интересное в мире» пока нет — нет связи с dewiar.pro или выпуск ещё не собран.";
+  if (!items.length) return "Подборки «Интересное в мире» пока нет — нет связи с katya3.local или выпуск ещё не собран.";
   const list = items.filter(x => (!topic || x.topic === topic) && (+wt[x.topic] || 0) > -2)
     .sort((a, b) => (+b.score + 1.5 * (+wt[b.topic] || 0) - (seen.has(b.id) ? 3 : 0)) - (+a.score + 1.5 * (+wt[a.topic] || 0) - (seen.has(a.id) ? 3 : 0))).slice(0, 4);
   if (!list.length) return "По этой теме в сегодняшней подборке ничего нет.";
@@ -99,7 +99,7 @@ async function worldNewsTool(topic) {
   return "Интересное в мире сегодня (под ответом — карточка «Читать» к первой):\n" + list.map((x, i) => `${i + 1}. [${worldName(x.topic)}] ${x.title} — ${x.text} (${x.source})`).join("\n")
     + "\nРасскажи коротко 1–2 самых интересных своими словами, без ссылок вслух.";
 }
-/* «Утро с Лирой» (0.57, core/morning.py): компьютер присылает своё утро (конверт own {morning}) — погода по городу из
+/* «Утро с Катей» (0.57, core/morning.py): компьютер присылает своё утро (конверт own {morning}) — погода по городу из
    его настроек, сотрудники, клиенты, почта. Сводка дня здесь берёт из него то, чего на телефоне нет; доска сотрудников —
    свежее из boss.js; погоду, если утра с компьютера нет, — сама по тому же городу (не дольше 5 секунд). */
 function mornTake(m) {
@@ -126,7 +126,7 @@ async function mornFacts() {
     if ((m.clients.today || []).length) out.push(`Клиенты сегодня${from}: ` + m.clients.today.map(x => `${x.time} ${x.name} — ${x.what}`.trim()).join("; ") + ".");
     if ((m.clients.owed || []).length) out.push(`Должны, срок оплаты прошёл${from}: ` + m.clients.owed.map(x => `${x.name} — ${x.what}`).join("; ") + ".");
   }
-  // владелец 14.11: «интересное… от Лиры кратко услышать с возможностью перейти»: Радар с компьютера — одна новость и карточка «Читать»
+  // владелец 14.11: «интересное… от Кати кратко услышать с возможностью перейти»: Радар с компьютера — одна новость и карточка «Читать»
   const rd = fresh && m.radar && (m.radar.items || []).filter(x => x && x.title);
   if (rd && rd.length) {
     out.push(`Радар — своя лента новостей по теме${from}: ` + rd.map(x => `«${x.title}» — ${x.why || ""}`.trim()).join("; ") + ". Если есть место — одной фразой самое интересное отсюда (ссылка будет на карточке).");
@@ -191,7 +191,7 @@ addEventListener("pagehide", welcomeSeen);
 setInterval(() => { if (!appAway()) welcomeSeen(); }, 60000);     // пока открыто — «последний раз видели» свежее
 
 /* 1.0.29: согласие одной строкой — в первой карточке, где человек и так нажимает «Подключить» (Политика и Условия на сайте) */
-const legalLine = () => `<p class="legal">Пользуясь Dewiar, вы принимаете <a href="${siteUrl("dwrapp/terms")}">Условия</a> и <a href="${siteUrl("dwrapp/privacy")}">Политику конфиденциальности</a>.</p>`;
+const legalLine = () => `<p class="legal">Пользуясь YaPro Katya_3 Осмысление, вы принимаете <a href="${siteUrl("dwrapp/terms")}">Условия</a> и <a href="${siteUrl("dwrapp/privacy")}">Политику конфиденциальности</a>.</p>`;
 (function boot() {
   applyPersona(); setState("idle"); quietCheck();
   const last = history.filter(m => m.role === "assistant").slice(-1)[0];
@@ -200,17 +200,17 @@ const legalLine = () => `<p class="legal">Пользуясь Dewiar, вы при
     showBot(gfix(`Привет! Я ${persona().name}. Давайте поговорим прямо сейчас — без входа и установки. Нажмите на меня и говорите или напишите.`)); fsMark("greet", "web");
     showCard(`<div class="start" data-first="1"><button class="btn w" onclick="startLogin()">Войти — подробные ответы и дела</button>${legalLine()}</div>`);
   } else if (!S.llm.base_url && !loggedIn() && autoOk() && !(S.join && !S.join.auto) && trialOn()) {
-    // 0.69, первый запуск: говорим сразу (пробный разговор), бесплатный мозг Dewiar подключается сам — без анкеты
+    // 0.69, первый запуск: говорим сразу (пробный разговор), бесплатный мозг YaPro Katya_3 Осмысление подключается сам — без анкеты
     greet(gfix(`Привет! Я ${persona().name}. Спросите о чём угодно — нажмите на вопрос ниже или на меня и говорите. На старте — подарок.`)); fsMark("greet", "auto");
     showCard(`<div class="start" data-first="1"><button class="btn w" onclick="openSettings('brain')">Своя модель или код с компьютера</button>${legalLine()}</div>`);
     setTimeout(() => autoJoin("первый запуск").then(ok => { fsMark(ok ? "brain" : "brain_no"); if (ok) showCard(""); }), 1200);
   } else if (!S.llm.base_url && !loggedIn()) {
-    // первый запуск: одна понятная кнопка (отзыв: «не понимаю, как ей мозг включить») — бесплатная проба Dewiar;
+    // первый запуск: одна понятная кнопка (отзыв: «не понимаю, как ей мозг включить») — бесплатная проба YaPro Katya_3 Осмысление;
     // своя модель, ключ сервиса и код с другого устройства — второй кнопкой
     if (S.join) { showBot(gfix(`Привет! Я ${persona().name}. Заявка отправлена — как только её одобрят, я подключусь сама и скажу. Обычно это быстро.`)); setTimeout(() => joinPoll(false).catch(() => {}), 2500); }
     else { showBot(gfix(`Привет! Я ${persona().name}. Чтобы мы могли поговорить, меня нужно один раз подключить — без регистрации, на старте подарок. Это займёт минуту.`)); fsMark("greet", "join"); }
     showCard(S.join ? `<div class="row2"><button class="btn p" onclick="joinPoll(true).then(d => d && !d.key && toast((d && d.text) || 'Пока ждёт проверки')).catch(e => toast(e.message))" style="flex:1">Проверить</button><button class="btn" onclick="openBrain()" style="flex:1">Другие способы</button></div>`
-      : `<div class="start" data-first="1"><button class="btn p w" onclick="openBrain('join')">Подключить мозг Dewiar</button><button class="btn w" onclick="openSettings('devices')">Dewiar уже есть на компьютере — ввести код</button><button class="btn w ghost" onclick="openBrain()">Свой ключ или своя модель</button>${legalLine()}</div>`); }
+      : `<div class="start" data-first="1"><button class="btn p w" onclick="openBrain('join')">Подключить мозг YaPro Katya_3 Осмысление</button><button class="btn w" onclick="openSettings('devices')">YaPro Katya_3 Осмысление уже есть на компьютере — ввести код</button><button class="btn w ghost" onclick="openBrain()">Свой ключ или своя модель</button>${legalLine()}</div>`); }
   // последний ответ — только свежий (до 20 минут): старый («С возвращением. В 15:00 встреча…» с утра) после каждого
   // запуска и обновления выглядел как новое сообщение (отчёты №52, №53). Он в истории разговора — там его и видно.
   else if (last && last.t && Date.now() - last.t < 20 * 60e3) showBot(last.content.slice(0, 400));
@@ -240,4 +240,4 @@ const legalLine = () => `<p class="legal">Пользуясь Dewiar, вы при
   // радио одно на приложение и переживает пересоздание экрана (Radio.java) — подхватываем, что сейчас играет
   try { const r = JSON.parse(D.radioState() || "{}"); if (r.state) N.ev({ type: "radio", state: r.state, name: r.name || "", error: r.error || "" }); } catch (e) { }
 })();
-window.DEWIAR_STARTED = true;                      // веб-версия: страница ожила (иначе index.html скажет человеку и сайту — tools/build_web.sh)
+window.KATYA3_STARTED = true;                      // веб-версия: страница ожила (иначе index.html скажет человеку и сайту — tools/build_web.sh)

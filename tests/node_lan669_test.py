@@ -4,9 +4,9 @@
 проверка видеокарты — «у сервера в сети», и пауза не ждёт свою видеокарту и процессор."""
 import os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -17,7 +17,7 @@ def ok(c, m):
         fails.append(m)
 
 
-import liranode as N  # noqa: E402
+import katyanode as N  # noqa: E402
 import llm  # noqa: E402
 
 LAN = ["http://192.168.2.44:11434/v1", "http://10.0.0.5:8000/v1", "http://172.20.1.2:1234/v1"]

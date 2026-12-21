@@ -4,9 +4,9 @@
 в студии («Ставить обновления самой»); Linux (пароль pkexec) — только по нажатию."""
 import os, sys, tempfile, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -31,7 +31,7 @@ class S:
         return self.v if (sec, key) == ("updates", "auto_install") else None
 
 
-a = {"version": "0.90.0", "path": "/x/Dewiar-Setup-0.90.0.exe"}
+a = {"version": "0.90.0", "path": "/x/YaPro Katya_3 Осмысление-Setup-0.90.0.exe"}
 I = U.AUTO_IDLE
 ok(U.auto_due(S(), a, I + 1, win=True), "Windows, скачано, вас нет 10 минут, разговора нет — ставим")
 ok(not U.auto_due(S(), a, I + 1, win=False), "Linux — нет (система спросит пароль)")
@@ -39,7 +39,7 @@ ok(not U.auto_due(S(False), a, I + 1, win=True), "выключено в студ
 ok(not U.auto_due(S(), a, I - 5, win=True) and not U.auto_due(S(), a, None, win=True), "вы за компьютером (или не знаем) — нет")
 ok(not U.auto_due(S(), {"version": "0.90.0"}, I + 1, win=True) and not U.auto_due(S(), None, I + 1, win=True), "ещё не скачано — нет")
 ok(not U.auto_due(S(), a, I + 1, "speaking", win=True) and not U.auto_due(S(), a, I + 1, busy=True, win=True),
-   "Лира говорит, идёт разговор, звенит будильник или созвон — нет")
+   "Катя говорит, идёт разговор, звенит будильник или созвон — нет")
 ok(not U.auto_due(S(), a, I + 1, tasks_running=True, win=True) and U.auto_due(S(), a, 3 * I, tasks_running=True, win=True),
    "идёт фоновая задача — ждём втрое дольше")
 
@@ -58,7 +58,7 @@ eng._auto_upd_t = 0
 ok(not tick(eng, I + 5) and len(ev) == 1, "та же версия — второй раз не шлём")
 eng._auto_upd_t, eng._auto_upd_ver = 0, ""
 eng.state = "thinking"
-ok(not tick(eng, I + 5), "Лира думает — не шлём")
+ok(not tick(eng, I + 5), "Катя думает — не шлём")
 U.WIN = U_WIN
 
 hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")

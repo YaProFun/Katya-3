@@ -1,4 +1,4 @@
-/* Студия Dewiar, раздел «Душа»: вкладки «Дневник», «Душа» и «Конституция» (полоска вкладок — в core.js); в конце —
+/* Студия YaPro Katya_3 Осмысление, раздел «Душа»: вкладки «Дневник», «Душа» и «Конституция» (полоска вкладок — в core.js); в конце —
    кнопки над деревом «Папки» и переход к разделу по #имени в адресе.
    Команды ядра: diary_list, diary_write_now, soul_get/save/update, const_get/save/reset, ws_open, ws_set_path;
    события diary и soul перерисовывают открытую вкладку. Тексты — Markdown-файлы (core/diary.py, core/workspace.py,
@@ -42,7 +42,7 @@ function renderDiaryDay(day) {
       return `<div class="dentry edit${s.night ? " night" : ""}"><div class="dt">${s.night ? "🌙 Ночная запись" : escH(s.head || "Запись")} — правка</div>`
         + (t !== null ? `<input type="text" id="dent-title" maxlength="80" placeholder="Название" value="${escH(t)}">` : "")
         + `<textarea id="dent-text">${escH(s.body.trim())}</textarea><div class="actions"><button class="btn primary" id="dent-save">Сохранить</button>`
-        + `<button class="btn" id="dent-cancel">Отмена</button>${s.night ? `<small class="hint">«**На завтра:**» и строки «- …» под ним — выводы, которые Лира держит в голове.</small>` : ""}</div></div>`;
+        + `<button class="btn" id="dent-cancel">Отмена</button>${s.night ? `<small class="hint">«**На завтра:**» и строки «- …» под ним — выводы, которые Катя держит в голове.</small>` : ""}</div></div>`;
     }
     if (s.night) {
       const t = s.head.match(/«(.+?)»\s*(.*)$/), [main, tom] = s.body.split(/\n\*\*На завтра:\*\*\n/);
@@ -75,7 +75,7 @@ function renderDiaryDay(day) {
 async function loadDiary(focus) {
   const name = curName();
   // дневник один на всю команду: днём пишет тот, кто говорил, ночью — тот, кто был с вами (подпись — у каждой записи);
-  // раньше здесь стояло имя текущего персонажа, и записи Лиры выглядели записями Патрика (16.10)
+  // раньше здесь стояло имя текущего персонажа, и записи Кати выглядели записями Катерины (16.10)
   $("#d-lead").textContent = "Общий дневник ваших помощников: что было, что узнали о вас, о чём думали. Днём — короткие мысли " +
     "после разговоров, ночью — запись о прожитом дне и выводы на завтра. У каждой записи — кто её написал.";
   try {
@@ -177,8 +177,8 @@ core.on("diary", e => { if ($("#p-diary").classList.contains("cur")) loadDiary(e
 /* ---------- «Папка»: кнопки над деревом ---------- */
 $("#f-open").onclick = () => core.call("ws_open", {}).catch(e => toast(e.message));
 $("#f-reload").onclick = loadFolder;
-/* «Перенести…» (№538, 04.11: «поставил Dewiar на диск F, а база — в „Документах“ на C»): выбрать папку — ядро всё копирует
-   (сверяет), переключается на новую; старая остаётся, пока человек сам её не удалит. Выбрали корень диска — внутри него «Dewiar». */
+/* «Перенести…» (№538, 04.11: «поставил YaPro Katya_3 Осмысление на диск F, а база — в „Документах“ на C»): выбрать папку — ядро всё копирует
+   (сверяет), переключается на новую; старая остаётся, пока человек сам её не удалит. Выбрали корень диска — внутри него «YaPro Katya_3 Осмысление». */
 $("#f-move").onclick = async () => {
   const a = window.api && api();
   let p = "";

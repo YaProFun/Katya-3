@@ -1,16 +1,16 @@
-/* Dewiar.app/Contents/MacOS/Dewiar — пускач приложения для Mac (собирает tools/build_mac.sh: clang -framework Cocoa).
+/* YaPro Katya_3 Осмысление.app/Contents/MacOS/YaPro Katya_3 Осмысление — пускач приложения для Mac (собирает tools/build_mac.sh: clang -framework Cocoa).
 
    Запускает интерфейс ui/app.py своим Python из Contents/Resources/python отдельным процессом и живёт, пока живёт он.
    Почему не exec: macOS спрашивает разрешение на микрофон и запись экрана от имени «ответственного» процесса — это сам
    пускач (Mach-O из Contents/MacOS, его Info.plist с NSMicrophoneUsageDescription). Python, интерфейс и ядро — его
-   потомки, поэтому окно разрешения говорит «Dewiar», а не «python3». У пускача LSUIElement — своего значка в Доке у него
-   нет; значок и окна — у интерфейса (процесс называется «Dewiar»: копия python3 под этим именем, см. build_mac.sh).
+   потомки, поэтому окно разрешения говорит «YaPro Katya_3 Осмысление», а не «python3». У пускача LSUIElement — своего значка в Доке у него
+   нет; значок и окна — у интерфейса (процесс называется «YaPro Katya_3 Осмысление»: копия python3 под этим именем, см. build_mac.sh).
 
-   Пускач — маленькое приложение Cocoa, чтобы слышать macOS: Dewiar открыли ещё раз (Launchpad, Finder, Spotlight) —
-   «покажись»; ссылка dewiar://… или файл .dewiar — «открой». Это он пишет строкой в ~/Library/Caches/Dewiar/
+   Пускач — маленькое приложение Cocoa, чтобы слышать macOS: YaPro Katya_3 Осмысление открыли ещё раз (Launchpad, Finder, Spotlight) —
+   «покажись»; ссылка katya3://… или файл .katya3 — «открой». Это он пишет строкой в ~/Library/Caches/YaPro Katya_3 Осмысление/
    launcher.signal, интерфейс читает (ui/macui.py, main_mac). Выход из системы — завершает интерфейс.
 
-   Внутри приложения ничего не пишется (подпись бы сломалась): кэш байт-кода — в ~/Library/Caches/Dewiar/pycache. */
+   Внутри приложения ничего не пишется (подпись бы сломалась): кэш байт-кода — в ~/Library/Caches/YaPro Katya_3 Осмысление/pycache. */
 #import <Cocoa/Cocoa.h>
 #include <mach-o/dyld.h>
 #include <signal.h>
@@ -26,7 +26,7 @@ static void forward(int sig) {
 }
 
 static void poke(NSString *line) {
-    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/Dewiar"];
+    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3 Осмысление"];
     [[NSFileManager defaultManager] createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
     NSString *f = [dir stringByAppendingPathComponent:@"launcher.signal"];
     NSString *old = [NSString stringWithContentsOfFile:f encoding:NSUTF8StringEncoding error:nil] ?: @"";
@@ -34,24 +34,24 @@ static void poke(NSString *line) {
     [text writeToFile:f atomically:YES encoding:NSUTF8StringEncoding error:nil];
 }
 
-@interface DewiarLauncher : NSObject <NSApplicationDelegate>
+@interface Katya3Launcher : NSObject <NSApplicationDelegate>
 @end
 
-@implementation DewiarLauncher
+@implementation Katya3Launcher
 - (void)applicationDidFinishLaunching:(NSNotification *)note {
     NSString *contents = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Contents"];
-    NSString *py = [contents stringByAppendingPathComponent:@"Resources/python/bin/Dewiar"];
+    NSString *py = [contents stringByAppendingPathComponent:@"Resources/python/bin/YaPro Katya_3 Осмысление"];
     if (![[NSFileManager defaultManager] isExecutableFileAtPath:py])      /* копии нет — обычный python3 */
         py = [contents stringByAppendingPathComponent:@"Resources/python/bin/python3"];
     NSString *app = [contents stringByAppendingPathComponent:@"Resources/app/ui/app.py"];
 
-    NSString *cache = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/Dewiar/pycache"];
+    NSString *cache = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3 Осмысление/pycache"];
     setenv("PYTHONPYCACHEPREFIX", cache.fileSystemRepresentation, 1);
     unsetenv("PYTHONHOME");                 /* чужой Python человека не должен подменить наш */
     unsetenv("PYTHONPATH");
     unsetenv("PYTHONSTARTUP");
     setenv("PYTHONNOUSERSITE", "1", 1);
-    setenv("DEWIAR_APP_BUNDLE", [[NSBundle mainBundle] bundlePath].fileSystemRepresentation, 1);
+    setenv("KATYA3_APP_BUNDLE", [[NSBundle mainBundle] bundlePath].fileSystemRepresentation, 1);
     if (!getenv("LANG")) setenv("LANG", "ru_RU.UTF-8", 1);   /* из Finder LANG не приходит */
 
     NSMutableArray<NSString *> *args = [NSMutableArray arrayWithObjects:py, @"-X", @"utf8", app, nil];
@@ -65,9 +65,9 @@ static void poke(NSString *line) {
     int rc = posix_spawn(&child, argv[0], NULL, NULL, argv, environ);
     if (rc != 0) {
         NSAlert *a = [NSAlert new];
-        a.messageText = @"Dewiar не запустился";
-        a.informativeText = [NSString stringWithFormat:@"Не запустился Python внутри приложения (%s). Скачайте Dewiar "
-                             "с dewiar.pro заново и перетащите в «Программы».", strerror(rc)];
+        a.messageText = @"YaPro Katya_3 Осмысление не запустился";
+        a.informativeText = [NSString stringWithFormat:@"Не запустился Python внутри приложения (%s). Скачайте YaPro Katya_3 Осмысление "
+                             "с katya3.pro заново и перетащите в «Программы».", strerror(rc)];
         [a runModal];
         exit(1);
     }
@@ -86,7 +86,7 @@ static void poke(NSString *line) {
     return NO;
 }
 
-/* dewiar://connect?… или файл настроек .dewiar */
+/* katya3://connect?… или файл настроек .katya3 */
 - (void)application:(NSApplication *)application openURLs:(NSArray<NSURL *> *)urls {
     for (NSURL *u in urls) poke([@"open " stringByAppendingString:(u.isFileURL ? u.path : u.absoluteString)]);
 }
@@ -103,7 +103,7 @@ int main(int argc, const char **argv) {
         signal(SIGINT, forward);
         signal(SIGHUP, forward);
         NSApplication *app = [NSApplication sharedApplication];
-        DewiarLauncher *d = [DewiarLauncher new];
+        Katya3Launcher *d = [Katya3Launcher new];
         app.delegate = d;
         [app run];
     }

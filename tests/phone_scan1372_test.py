@@ -5,7 +5,7 @@
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -22,7 +22,7 @@ for x in ("entities.js", "rich.js"):
 shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
                                                 capture_output=True, text=True, check=True).stdout, encoding="utf-8")
-PH = ["Лира, включи сканер QR-кодов", "Лира, открой сканер штрих-кодов", "открой сканер штрих-кода", "Открой сканер штрихкодов",
+PH = ["Катя, включи сканер QR-кодов", "Катя, открой сканер штрих-кодов", "открой сканер штрих-кода", "Открой сканер штрихкодов",
       "открой сканер", "отсканируй код", "запусти мне сканер кодов"]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 400, "height": 820})

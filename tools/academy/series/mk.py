@@ -3,10 +3,10 @@ import sys, runpy
 D = __file__.rsplit("/", 1)[0] + "/"
 R = lambda n: open(D + n, encoding="utf-8").read()
 sp = runpy.run_path(sys.argv[1])
-POS = {"title": "{ lira: [700, 320, 330, 1], patrik: [1500, 420, 240, 0] }",
-       "problem": "{ lira: [330, 470, 280, 0], patrik: [330, 470, 300, 1] }",
-       "end": "{ lira: [960, 330, 300, 1], patrik: [330, 470, 300, 0] }"}
-DEF = "{ lira: [330, 470, 280, 1], patrik: [330, 470, 300, 0] }"
+POS = {"title": "{ katya: [700, 320, 330, 1], katerina: [1500, 420, 240, 0] }",
+       "problem": "{ katya: [330, 470, 280, 0], katerina: [330, 470, 300, 1] }",
+       "end": "{ katya: [960, 330, 300, 1], katerina: [330, 470, 300, 0] }"}
+DEF = "{ katya: [330, 470, 280, 1], katerina: [330, 470, 300, 0] }"
 pos = ",\n".join(f"  {s}: {sp.get('POS', {}).get(s) or POS.get(s) or DEF}" for s in sp["SCENES"])
 html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
@@ -17,14 +17,14 @@ html = f"""<!doctype html>
 {R('css_tail')}</style></head>
 <body><div id="film">
   <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div>
-  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Лиры</b><span>{sp['TITLE']}</span></div></div>
+  <div id="brand"><img src="../../../../ui/assets/logo.png" alt=""><div><b>ИИ Академия Кати</b><span>{sp['TITLE']}</span></div></div>
   <div class="layer" id="L-title"><div id="plane">{sp['ICON']}</div>
     <div id="t-title"><h1>{sp['H1']}</h1><p>{sp['TAG']}</p></div></div>
 {sp['HTML']}
-  <div class="layer" id="L-end"><div id="end"><h1>dewiar.pro</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">{sp['NEXT']}</span></div></div>
+  <div class="layer" id="L-end"><div id="end"><h1>katya3.local</h1><p>Бесплатно · Windows, Linux, Android и браузер</p><span class="next">{sp['NEXT']}</span></div></div>
 
-  <div class="seat" id="s-lira" style="--c:var(--lira)"><div class="orb"><canvas id="e-lira" width="600" height="600"></canvas></div><b>Лира</b></div>
-  <div class="seat" id="s-patrik" style="--c:var(--patrik)"><div class="orb"><canvas id="e-patrik" width="600" height="600"></canvas></div><b>Патрик</b></div>
+  <div class="seat" id="s-katya" style="--c:var(--katya)"><div class="orb"><canvas id="e-katya" width="600" height="600"></canvas></div><b>Катя</b></div>
+  <div class="seat" id="s-katerina" style="--c:var(--katerina)"><div class="orb"><canvas id="e-katerina" width="600" height="600"></canvas></div><b>Катерина</b></div>
   <div id="sub"></div>
 </div>
 <script>document.write('<script src="' + (new URLSearchParams(location.search).get("tl") || "out/timeline.js") + '"><\\/script>');</script>

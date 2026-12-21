@@ -1,12 +1,12 @@
-"""Идея №170 (09.11): «на телефоне — переключать треки в проигрывателе». Радио над Лирой: ⏮ «предыдущая» (та, что играла до
+"""Идея №170 (09.11): «на телефоне — переключать треки в проигрывателе». Радио над Катей: ⏮ «предыдущая» (та, что играла до
 этой) и ⏭ «следующая», голосом — «назад», «предыдущая станция», модели — radio_control prev. Плеер другого приложения
 (Яндекс Музыка, Spotify): «следующий трек», «предыдущая песня», «пауза» — медиа-клавишей, когда наше радио молчит и
 в телефоне играет музыка (или прямо сказали «трек»); модели — media_control. В браузере (веб-версия) — только радио."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 fails = []
 
 
@@ -42,7 +42,7 @@ try:
         r = pg.evaluate("async () => { const r = await radio.prev(); return r.station && r.station.name; }")
         ok(r == names[0], f"ещё раз — ещё на одну назад: {r}")
         pg.wait_for_timeout(200)
-        ok(pg.is_visible("#r-prev") and pg.is_visible("#r-next") and pg.is_visible("#r-pp"), "у радио над Лирой — ⏮ ⏯ ⏭")
+        ok(pg.is_visible("#r-prev") and pg.is_visible("#r-next") and pg.is_visible("#r-pp"), "у радио над Катей — ⏮ ⏯ ⏭")
         cur = pg.evaluate("radio.state().name")
         pg.click("#r-next"); pg.wait_for_timeout(400)
         after = pg.evaluate("radio.state().name")
@@ -76,7 +76,7 @@ try:
         ok(not errs, f"без ошибок: {errs[:2]}")
         b.close()
     wb = (ROOT / "android/web/webbridge.js").read_text(encoding="utf-8")
-    jv = (ROOT / "android/src/pro/dewiar/app/Bridge.java").read_text(encoding="utf-8")
+    jv = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
     ok("mediaKey:" in wb and "musicActive:" in wb and "public String mediaKey" in jv and "public boolean musicActive" in jv,
        "мост: mediaKey и musicActive — и в Java, и в браузере")
 finally:

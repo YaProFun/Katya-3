@@ -1,18 +1,18 @@
 """«Базовый разговор» (владелец 02.12: «спрашивает, какую музыку, — и не слушает ответ… Алиса в базовом лучше — после
-300 выпусков»; порядок работ 02.12, 21:12: «Канал Лиры» → «Базовый разговор»). Обычные диалоги голосом — через НАСТОЯЩИЙ
+300 выпусков»; порядок работ 02.12, 21:12: «Канал Кати» → «Базовый разговор»). Обычные диалоги голосом — через НАСТОЯЩИЙ
 цикл ядра: микрофон (WAV), детектор речи (Silero) на настоящей речи (Piper), окна «ваша очередь», быстрые ответы без
 модели, состояние «слушаю / покой», радио, таймер, будильник, напоминания. Распознавание — заглушка: «слышит» ровно ту
 фразу, что проверка только что сказала (модели имён Vosk здесь нет — имя ловится по распознанной фразе, как без неё).
-Проверка говорит, когда ей нужно (DEWIAR_WAV_INBOX: фраза — файлом в папку, ядро «слышит» её в микрофоне), и ждёт, что
-сделает Лира. Упал хоть один диалог — выпуска нет.
+Проверка говорит, когда ей нужно (KATYA3_WAV_INBOX: фраза — файлом в папку, ядро «слышит» её в микрофоне), и ждёт, что
+сделает Катя. Упал хоть один диалог — выпуска нет.
 
-Каждый диалог — как у человека: позвал по имени → Лира ответила или спросила → ответ без имени (если спросила) → итог.
+Каждый диалог — как у человека: позвал по имени → Катя ответила или спросила → ответ без имени (если спросила) → итог.
 Таблица в конце — что прошло и сколько секунд от конца фразы до ответа."""
 import asyncio, http.server, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, wave
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails, rows = [], []
 
 
@@ -24,8 +24,8 @@ def ok(c, m):
 
 
 ff = shutil.which("ffmpeg")
-VOICE = next((p for p in [Path.home() / ".cache/dewiar-academy/vits-piper-ru_RU-irina-medium/ru_RU-irina-medium.onnx",
-                          Path.home() / ".cache/dewiar-academy/vits-piper-ru_RU-denis-medium/ru_RU-denis-medium.onnx"] if p.exists()), None)
+VOICE = next((p for p in [Path.home() / ".cache/katya3-academy/vits-piper-ru_RU-irina-medium/ru_RU-irina-medium.onnx",
+                          Path.home() / ".cache/katya3-academy/vits-piper-ru_RU-denis-medium/ru_RU-denis-medium.onnx"] if p.exists()), None)
 try:
     from piper import PiperVoice
 except Exception:  # noqa: BLE001
@@ -206,14 +206,14 @@ with wave.open(str(sil), "wb") as w:
 PORT = port()
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "lira", "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"welcome": "done"},
+    "persona": "katya", "tts": {"engine": "off"}, "audio": {"sounds": False}, "ui": {"welcome": "done"},
     "welcome": {"on": False}, "radio_url": f"http://127.0.0.1:{WP}/radio.json",
     "stt": {"engine": "remote", "remote": {"base_url": f"http://127.0.0.1:{STT_P}/v1", "model": "whisper-1"}},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_P}/v1", "model": "chat"}}}},
     ensure_ascii=False))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_WAV_INBOX=str(INBOX), DEWIAR_VOSK_OFF="1", DEWIAR_RADIO_API=f"http://127.0.0.1:{WP}", DEWIAR_WEATHER_API=f"http://127.0.0.1:{WP}",
-           DEWIAR_DRY_TOOLS=str(tmp / "dry.jsonl"), DEWIAR_NO_CHAN="1", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_WAV_INBOX=str(INBOX), KATYA3_VOSK_OFF="1", KATYA3_RADIO_API=f"http://127.0.0.1:{WP}", KATYA3_WEATHER_API=f"http://127.0.0.1:{WP}",
+           KATYA3_DRY_TOOLS=str(tmp / "dry.jsonl"), KATYA3_NO_CHAN="1", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(sil), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 
@@ -263,7 +263,7 @@ class Talk:
         return await self.until(lambda e: e["type"] == "state" and e.get("state") == want, limit, since)
 
     async def settle(self):
-        """Между диалогами: радио выключено, Лира в покое, окно «ваша очередь» закрыто."""
+        """Между диалогами: радио выключено, Катя в покое, окно «ваша очередь» закрыто."""
         await self.call("radio_stop")
         for _ in range(100):
             st = await self.call("status_now") if False else None
@@ -281,7 +281,7 @@ def row(name, good, secs, note=""):
 
 async def dialogs(t):
     # 1. Музыка: «какую?» — ответ без имени — играет
-    t0 = await t.say("Лира, включи музыку")
+    t0 = await t.say("Катя, включи музыку")
     a = await t.answer(t0, has="Какую музыку")
     lis = await t.state_after(t0, "listening", 10)
     t1 = await t.say("рок")
@@ -293,47 +293,47 @@ async def dialogs(t):
     row("Музыка: «какую?» → «рок» без имени → играет рок", bool(a and lis and st.get("station") == "Тест Рок"),
         (a["t"] - t0) if a else None, f"станция: {st.get('station')}")
     # 2. «Дальше» с именем — другая станция
-    t0 = await t.say("Лира, дальше")
+    t0 = await t.say("Катя, дальше")
     a = await t.answer(t0, has="Переключаю")
     await asyncio.sleep(2)
     st2 = await t.call("radio_status") or {}
-    row("Музыка: «Лира, дальше» → другая станция", bool(a and st2.get("playing") and st2.get("station") != st.get("station")),
+    row("Музыка: «Катя, дальше» → другая станция", bool(a and st2.get("playing") and st2.get("station") != st.get("station")),
         (a["t"] - t0) if a else None, f"{st.get('station')} → {st2.get('station')}")
     # 3. «Назад»
-    t0 = await t.say("Лира, назад")
+    t0 = await t.say("Катя, назад")
     a = await t.answer(t0, has="Возвращаю")
     await asyncio.sleep(2)
     st3 = await t.call("radio_status") or {}
-    row("Музыка: «Лира, назад» → прежняя станция", bool(a and st3.get("station") == st.get("station")), (a["t"] - t0) if a else None,
+    row("Музыка: «Катя, назад» → прежняя станция", bool(a and st3.get("station") == st.get("station")), (a["t"] - t0) if a else None,
         f"→ {st3.get('station')}")
     # 4. «Стоп» и «продолжи»
-    t0 = await t.say("Лира, стоп")
+    t0 = await t.say("Катя, стоп")
     await asyncio.sleep(2.5)
     p = await t.call("radio_status") or {}
-    t0 = await t.say("Лира, продолжай играть")
+    t0 = await t.say("Катя, продолжай играть")
     a = await t.answer(t0, has="Снова играет")
     await asyncio.sleep(1.5)
     r = await t.call("radio_status") or {}
     row("Музыка: «стоп» → пауза; «продолжай играть» → снова играет", bool(not p.get("playing") and p.get("paused") and a and r.get("playing")),
         (a["t"] - t0) if a else None)
     # 5. «Выключи музыку»
-    t0 = await t.say("Лира, выключи музыку")
+    t0 = await t.say("Катя, выключи музыку")
     await asyncio.sleep(2.5)
     r = await t.call("radio_status") or {}
     row("Музыка: «выключи музыку» → тишина", not r.get("playing") and not r.get("paused"), None)
     await t.settle()
 
-    # 6. Вопрос — ответ на встречный вопрос Лиры без имени
-    t0 = await t.say("Лира, как дела?")
+    # 6. Вопрос — ответ на встречный вопрос Кати без имени
+    t0 = await t.say("Катя, как дела?")
     a = await t.answer(t0, has="А у вас как")
     lis = await t.state_after(t0, "listening", 12)
     t1 = await t.say("Нормально, у меня всё хорошо")
     b = await t.answer(t1, has="Рада слышать")
-    row("Разговор: Лира спросила «а у вас?» — ответ без имени услышан", bool(a and lis and b), (b["t"] - t1) if b else None)
+    row("Разговор: Катя спросила «а у вас?» — ответ без имени услышан", bool(a and lis and b), (b["t"] - t1) if b else None)
     await t.settle()
 
-    # 7. Ответ без вопроса — Лира не держит разговор: фраза без имени после паузы не уходит модели
-    t0 = await t.say("Лира, какая столица Франции?")
+    # 7. Ответ без вопроса — Катя не держит разговор: фраза без имени после паузы не уходит модели
+    t0 = await t.say("Катя, какая столица Франции?")
     a = await t.answer(t0, has="Париж")
     await asyncio.sleep(16.5)                          # «ваша очередь» после ответа — 15 с (№514); прошло — без имени не к ней
     n = len(ASKED)
@@ -344,7 +344,7 @@ async def dialogs(t):
 
     # 8. Время — сразу, без модели
     n = len(ASKED)
-    t0 = await t.say("Лира, сколько времени?")
+    t0 = await t.say("Катя, сколько времени?")
     a = await t.answer(t0, limit=8)
     row("Время: «сколько времени?» — по часам, без модели", bool(a and re.search(r"\d", a.get("text", "")) and not any("времени" in q for q in ASKED[n:])),
         (a["t"] - t0) if a else None, (a or {}).get("text", "")[:60])
@@ -358,18 +358,18 @@ async def dialogs(t):
     await t.settle()
     # 9. Счёт
     n = len(ASKED)
-    t0 = await t.say("Лира, сколько будет семнадцать процентов от двух тысяч трёхсот пятидесяти?", "Лира, сколько будет 17% от 2350?")
+    t0 = await t.say("Катя, сколько будет семнадцать процентов от двух тысяч трёхсот пятидесяти?", "Катя, сколько будет 17% от 2350?")
     a = await t.answer(t0, limit=8)
     row("Счёт: 17 % от 2350 — точно, без модели", bool(a and "399" in a.get("text", "")), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:60])
     await t.settle()
 
     # 10. Таймер: поставить, «сколько осталось», «отмени»
-    t0 = await t.say("Лира, поставь таймер на пять минут")
+    t0 = await t.say("Катя, поставь таймер на пять минут")
     a = await t.answer(t0, limit=10)
     await asyncio.sleep(1)
-    t1 = await t.say("Лира, сколько осталось?")
+    t1 = await t.say("Катя, сколько осталось?")
     b = await t.answer(t1, limit=8, has="осталось")
-    t2 = await t.say("Лира, отмени таймер")
+    t2 = await t.say("Катя, отмени таймер")
     c = await t.answer(t2, limit=8)
     rem = await t.call("reminders") or {}
     items = (rem.get("items") if isinstance(rem, dict) else rem) or []
@@ -379,43 +379,43 @@ async def dialogs(t):
     await t.settle()
 
     # 12–15. Музыка по жанру, «нет, другую», «тише», «выключи»
-    t0 = await t.say("Лира, включи джаз")
+    t0 = await t.say("Катя, включи джаз")
     a = await t.answer(t0, has="Тест Джаз")
     await asyncio.sleep(1.5)
     j = await t.call("radio_status") or {}
     row("Музыка: «включи джаз» → джаз", bool(a and j.get("station") == "Тест Джаз"), (a["t"] - t0) if a else None)
-    t0 = await t.say("Лира, нет, другую")
+    t0 = await t.say("Катя, нет, другую")
     a = await t.answer(t0, limit=10)
     await asyncio.sleep(2)
     o = await t.call("radio_status") or {}
     row("Музыка: «нет, другую» → другая станция", bool(o.get("playing") and o.get("station") != "Тест Джаз"), (a["t"] - t0) if a else None,
         f"«{(a or {}).get('text', '')[:40]}» → {o.get('station')}")
     v0 = float((await t.call("radio_status") or {}).get("volume") or 1)
-    t0 = await t.say("Лира, тише")
+    t0 = await t.say("Катя, тише")
     a = await t.answer(t0, limit=8)
     v1 = float((await t.call("radio_status") or {}).get("volume") or 1)
     row("Музыка: «тише» → радио тише", bool(a and v1 < v0), (a["t"] - t0) if a else None, f"{round(v0 * 100)} % → {round(v1 * 100)} %")
-    t0 = await t.say("Лира, хватит музыки")
+    t0 = await t.say("Катя, хватит музыки")
     await asyncio.sleep(2.5)
     r = await t.call("radio_status") or {}
     row("Музыка: «хватит музыки» → тишина", not r.get("playing"), None)
     await t.settle()
 
     # 16–17. Будильник: поставить и отменить
-    t0 = await t.say("Лира, разбуди меня завтра в семь утра")
+    t0 = await t.say("Катя, разбуди меня завтра в семь утра")
     a = await t.answer(t0, limit=10)
     rem = await t.call("reminders") or []
     al = [x for x in rem if isinstance(x, dict) and x.get("at_hm") == "07:00"]
     row("Будильник: «разбуди завтра в семь» → стоит на 07:00", bool(a and al), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:50])
     await t.settle()
     n = len(ASKED)
-    t0 = await t.say("Лира, на сколько стоит будильник?")
+    t0 = await t.say("Катя, на сколько стоит будильник?")
     a = await t.answer(t0, limit=8)
     row("Будильник: «на сколько стоит будильник?» — «завтра в 7:00», по списку, без модели",
         bool(a and "7:00" in a.get("text", "") and ("завтра" in a.get("text", "") or (time.localtime().tm_hour < 4 and "утром" in a.get("text", ""))) and not any("будильник" in q.lower() for q in ASKED[n:])), (a["t"] - t0) if a else None,
         (a or {}).get("text", "")[:50])
     await t.settle()
-    t0 = await t.say("Лира, отмени будильник")
+    t0 = await t.say("Катя, отмени будильник")
     a = await t.answer(t0, limit=10)
     rem = await t.call("reminders") or []
     al2 = [x for x in rem if isinstance(x, dict) and x.get("at_hm") == "07:00" and not x.get("paused")]
@@ -423,14 +423,14 @@ async def dialogs(t):
     await t.settle()
 
     # 18. Напоминание
-    t0 = await t.say("Лира, напомни через десять минут позвонить маме")
+    t0 = await t.say("Катя, напомни через десять минут позвонить маме")
     a = await t.answer(t0, limit=10)
     rem = await t.call("reminders") or []
     mom = [x for x in rem if isinstance(x, dict) and "мам" in str(x.get("text") or x.get("title") or "").lower()]
     row("Напоминание: «напомни через 10 минут позвонить маме» → стоит", bool(a and mom), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:50])
     await t.settle()
     n = len(ASKED)
-    t0 = await t.say("Лира, удали напоминание позвонить маме")
+    t0 = await t.say("Катя, удали напоминание позвонить маме")
     a = await t.answer(t0, limit=10)
     rem = await t.call("reminders") or []
     mom2 = [x for x in rem if isinstance(x, dict) and "мам" in str(x.get("text") or x.get("title") or "").lower()]
@@ -440,14 +440,14 @@ async def dialogs(t):
 
     # 19. Дата
     n = len(ASKED)
-    t0 = await t.say("Лира, какое сегодня число?")
+    t0 = await t.say("Катя, какое сегодня число?")
     a = await t.answer(t0, limit=8)
     row("Дата: «какое сегодня число?» — по часам, без модели", bool(a and not any("число" in q for q in ASKED[n:]) and re.search(r"\d", a.get("text", ""))), (a["t"] - t0) if a else None,
         (a or {}).get("text", "")[:50])
     await t.settle()
 
     # 20. «Повтори»
-    t0 = await t.say("Лира, какая столица Франции?")
+    t0 = await t.say("Катя, какая столица Франции?")
     a = await t.answer(t0, has="Париж")
     n = len(ASKED)
     t1 = await t.say("Повтори")
@@ -456,7 +456,7 @@ async def dialogs(t):
     await t.settle()
 
     # 21. Имя отдельно, вопрос после паузы
-    t0 = await t.say("Лира")
+    t0 = await t.say("Катя")
     lis = await t.state_after(t0, "listening", 6)
     await asyncio.sleep(1.2)
     t1 = await t.say("Сколько времени?")
@@ -466,7 +466,7 @@ async def dialogs(t):
 
     # 22. Имя и «хватит» — уснула, модель не звали
     n = len(ASKED)
-    t0 = await t.say("Лира")
+    t0 = await t.say("Катя")
     lis = await t.state_after(t0, "listening", 6)
     await asyncio.sleep(1)
     t1 = await t.say("Хватит")
@@ -475,7 +475,7 @@ async def dialogs(t):
     await t.settle()
 
     # 23. Заметка
-    t0 = await t.say("Лира, запиши заметку купить хлеб и молоко")
+    t0 = await t.say("Катя, запиши заметку купить хлеб и молоко")
     a = await t.answer(t0, limit=10)
     notes = list((tmp / "ws").rglob("*.md"))
     found = any("хлеб" in p.read_text(encoding="utf-8", errors="replace") for p in notes)
@@ -483,9 +483,9 @@ async def dialogs(t):
     await t.settle()
 
     # 24. Таймер: добавить минуту
-    t0 = await t.say("Лира, поставь таймер на две минуты")
+    t0 = await t.say("Катя, поставь таймер на две минуты")
     a = await t.answer(t0, limit=10)
-    t1 = await t.say("Лира, добавь минуту")
+    t1 = await t.say("Катя, добавь минуту")
     b = await t.answer(t1, limit=8)
     rem = await t.call("reminders") or []
     tm = [x for x in rem if isinstance(x, dict) and x.get("kind") == "timer"]
@@ -495,24 +495,24 @@ async def dialogs(t):
         left = (datetime.fromisoformat(tm[0]["at"]) - datetime.now()).total_seconds()
     row("Таймер: «поставь на две минуты» → «добавь минуту» → около трёх минут", bool(a and b and 150 < left <= 181), (b["t"] - t1) if b else None,
         f"осталось {left:.0f} с")
-    t2 = await t.say("Лира, отмени таймер")
+    t2 = await t.say("Катя, отмени таймер")
     await t.answer(t2, limit=8)
     await t.settle()
 
     # 25. «Не начинай разговор первой» — настройка (№1282)
-    t0 = await t.say("Лира, не начинай разговор первой")
+    t0 = await t.say("Катя, не начинай разговор первой")
     a = await t.answer(t0, limit=8, has="первой больше не заговорю")
     row("«Не начинай разговор первой» — выключено настройкой, без модели", bool(a), (a["t"] - t0) if a else None)
     await t.settle()
 
     # 26. Новый разговор
-    t0 = await t.say("Лира, начнём сначала")
+    t0 = await t.say("Катя, начнём сначала")
     a = await t.answer(t0, limit=8)
     row("«Начнём сначала» — чистый лист", bool(a and "чистого листа" in a.get("text", "")), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:50])
     await t.settle()
 
     # 27. Погода — настоящие числа сразу; «а завтра?» без имени — сразу после ответа
-    t0 = await t.say("Лира, какая погода в Минске?")
+    t0 = await t.say("Катя, какая погода в Минске?")
     a = await t.answer(t0, limit=10)
     row("Погода: «какая погода в Минске?» — числа сразу", bool(a and "минус 3" in a.get("text", "")), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:60])
     t1 = await t.say("А завтра?")
@@ -521,14 +521,14 @@ async def dialogs(t):
     await t.settle()
 
     # 27б. «Нужен ли завтра зонт?» — да/нет по прогнозу, сразу (1.1.30; город — тот, что назвали)
-    t0 = await t.say("Лира, нужен ли завтра зонт?", "Лира, нужен ли завтра зонт")
+    t0 = await t.say("Катя, нужен ли завтра зонт?", "Катя, нужен ли завтра зонт")
     a = await t.answer(t0, limit=10)
     row("Погода: «нужен ли завтра зонт?» — «Зонт пригодится» по прогнозу, без модели", bool(a and a.get("text", "").startswith("Зонт пригодится")),
         (a["t"] - t0) if a else None, (a or {}).get("text", "")[:60])
     await t.settle()
 
     # 28. Уточнение: «поставь будильник» без времени — спросит и услышит ответ без имени
-    t0 = await t.say("Лира, поставь будильник")
+    t0 = await t.say("Катя, поставь будильник")
     a = await t.answer(t0, limit=10)
     lis = await t.state_after(t0, "listening", 10)
     t1 = await t.say("На семь тридцать", "На 7:30")
@@ -542,9 +542,9 @@ async def dialogs(t):
     await t.settle()
 
     # 29. «Отмени» сразу после действия
-    t0 = await t.say("Лира, поставь таймер на десять минут")
+    t0 = await t.say("Катя, поставь таймер на десять минут")
     a = await t.answer(t0, limit=10)
-    t1 = await t.say("Лира, отмени")
+    t1 = await t.say("Катя, отмени")
     b = await t.answer(t1, limit=10)
     rem = await t.call("reminders") or []
     tm = [x for x in rem if isinstance(x, dict) and x.get("kind") == "timer"]
@@ -554,7 +554,7 @@ async def dialogs(t):
     await t.settle()
 
     # 11. «Спасибо» — коротко и спит (не держит разговор)
-    t0 = await t.say("Лира, спасибо")
+    t0 = await t.say("Катя, спасибо")
     a = await t.answer(t0, limit=8)
     s = await t.state_after(t0, "idle", 8)
     row("«Спасибо» — коротко ответила и уснула", bool(a and s), (a["t"] - t0) if a else None, (a or {}).get("text", "")[:40])

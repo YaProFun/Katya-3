@@ -1,6 +1,6 @@
 /* Эмоции в голосе (19.11) — тон фразы по её словам и настроению вопроса. То же, что core/tone.py на компьютере (менять
-   вместе; проверка tone1119 сверяет обе на одних фразах). Телефон и веб-версия: голосу Dewiar — манера на фразу (instruct),
-   всем голосам — чуть темп, лицу — window.DEWIAR_TONE. */
+   вместе; проверка tone1119 сверяет обе на одних фразах). Телефон и веб-версия: голосу YaPro Katya_3 Осмысление — манера на фразу (instruct),
+   всем голосам — чуть темп, лицу — window.KATYA3_TONE. */
 (function (root) {
   const W = "(?:^|[^а-яё])";              // без «взгляда назад» — старый Safari его не знает
   const INSTRUCT = {
@@ -33,5 +33,5 @@
     if (SURP.test(s)) return "surprise";
     return null;
   }
-  root.DewiarTone = { INSTRUCT, SPEED, moodOf, toneOf, speedOf: (t) => SPEED[t] || 1 };
+  root.Katya3Tone = { INSTRUCT, SPEED, moodOf, toneOf, speedOf: (t) => SPEED[t] || 1 };
 })(typeof window !== "undefined" ? window : globalThis);

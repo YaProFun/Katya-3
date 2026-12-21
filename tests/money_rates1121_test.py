@@ -6,7 +6,7 @@ money.summary/list_view): траты в другой валюте входят �
 import os, sys, tempfile
 from datetime import date
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from money import Money  # noqa: E402
 import rates as R  # noqa: E402

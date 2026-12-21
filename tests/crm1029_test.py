@@ -1,11 +1,11 @@
 """«CRM» (0.69; запрос бизнеса 29.10: «связать с лидами в CRM — Битрикс24»). Битрикс24 — входящим вебхуком: ссылка
 проверяется (crm.lead.fields), клиент уходит лидом (crm.lead.add: имя и фамилия отдельно, телефон, почта, история — в
-комментарий, источник Dewiar), повторно — только новые записи комментарием в ленту (а если лид уже стал сделкой — в сделку),
+комментарий, источник YaPro Katya_3 Осмысление), повторно — только новые записи комментарием в ленту (а если лид уже стал сделкой — в сделку),
 не вторым лидом. Свой вебхук — POST JSON (lead/update). Плохая ссылка — понятная ошибка, ключ не сохраняется; в студию —
 без ключа; файл — права 600; http наружу — нельзя. «Новых клиентов — сразу в CRM». Инструмент client_crm."""
 import json, os, stat, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from clients import Clients  # noqa: E402
 from crm import Crm, CrmError, bitrix_base, split_name  # noqa: E402
@@ -76,12 +76,12 @@ f = body["fields"]
 ok(url.endswith("/crm.lead.add.json") and r["new"] and r["id"] == "42", f"первый раз — новым лидом: {r}")
 ok(f["NAME"] == "Пётр" and f["LAST_NAME"] == "Иванов" and f["COMPANY_TITLE"] == "ООО «Ромашка»"
    and f["PHONE"][0]["VALUE"] == "+375 29 000-00-00" and f["EMAIL"][0]["VALUE"] == "petr@romashka.by"
-   and "200 коробок" in f["COMMENTS"] and f["SOURCE_DESCRIPTION"] == "Dewiar", f"поля лида: {f}")
+   and "200 коробок" in f["COMMENTS"] and f["SOURCE_DESCRIPTION"] == "YaPro Katya_3 Осмысление", f"поля лида: {f}")
 ok(C.get(c["id"])["crm"]["id"] == "42", "в карточке — номер лида")
 
 calls.clear()
 r = R.send(c["id"])
-ok(r == {"id": "42", "kind": "bitrix", "new": False, "n": 0} and not calls, "второй раз без новых записей — ничего не шлю и лид не дублирую")
+ok(r == {"id": "42", "kind": "bitrix", "new": False, "n": 0} and not calls, "второй раз без новых записей — ничего не шлю и лид не дубКатюю")
 time.sleep(0.01)
 C.note(c["id"], "Перезвонил, согласен на скидку 5%", kind="call")
 r = R.send(c["id"])

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Сборка установщика Windows:
-#   tools/build_win.sh            → dist/Dewiar-Setup-X.Y.Z.exe          полный (~150 МБ), при установке ничего не качает
-#   tools/build_win.sh --online   → dist/Dewiar-Setup-X.Y.Z-online.exe   компактный (<30 МБ): Python и программа внутри,
+#   tools/build_win.sh            → dist/YaPro-Katya3-Setup-X.Y.Z.exe          полный (~150 МБ), при установке ничего не качает
+#   tools/build_win.sh --online   → dist/YaPro-Katya3-Setup-X.Y.Z-online.exe   компактный (<30 МБ): Python и программа внутри,
 #                                   библиотеки (~100 МБ) скачиваются с PyPI при установке по requirements-win.lock
 # Нужно: makensis (apt install nsis), uv, ImageMagick не обязателен (иконка лежит готовой).
 # Python для Windows — python-build-standalone (скачивается один раз в кэш), библиотеки — колёса win_amd64.
@@ -9,14 +9,14 @@ set -euo pipefail
 ONLINE=0; [ "${1:-}" = "--online" ] && ONLINE=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' "$ROOT/core/version.py")
-CACHE=${DEWIAR_WIN_CACHE:-$HOME/wincache}
-PYREL=${DEWIAR_WIN_PYREL:-20260929}
-PYVER=${DEWIAR_WIN_PYVER:-3.12.14}
+CACHE=${KATYA_WIN_CACHE:-$HOME/wincache}
+PYREL=${KATYA_WIN_PYREL:-20260929}
+PYVER=${KATYA_WIN_PYVER:-3.12.14}
 TAR="cpython-${PYVER}+${PYREL}-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 # Контрольная сумма архива Python — сверяется при скачивании и перед каждой сборкой (подменённый архив в кэше или по пути
 # не попадёт в установщик). Сменили PYREL/PYVER — впишите сумму нового архива из SHA256SUMS выпуска python-build-standalone.
-PYSHA=${DEWIAR_WIN_PYSHA:-f38e68f4d612ade6dd50c894fc80b14c0be0c3b5201145d6fff5f20b9323204d}
-UV=$(command -v uv || echo /opt/dewiar/bin/uv)
+PYSHA=${KATYA_WIN_PYSHA:-f38e68f4d612ade6dd50c894fc80b14c0be0c3b5201145d6fff5f20b9323204d}
+UV=$(command -v uv || echo /opt/katya3/bin/uv)
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$CACHE" "$ROOT/dist"
 
@@ -51,22 +51,22 @@ mkdir -p "$STAGE/app"
 cp -r "$ROOT/core" "$ROOT/ui" "$ROOT/data" "$ROOT/icons" "$STAGE/app/"
 find "$STAGE" -name __pycache__ -type d -prune -exec rm -rf {} +
 rm -rf "$STAGE/python/Lib/test" "$STAGE/python/Lib/idlelib" "$STAGE/python/Lib/tkinter" "$STAGE/python/tcl" 2>/dev/null || true
-cp "$ROOT/packaging/windows/dewiar.ico" "$ROOT/packaging/windows/welcome.bmp" "$ROOT/packaging/windows/header.bmp" "$STAGE/"
+cp "$ROOT/packaging/windows/katya3.ico" "$ROOT/packaging/windows/welcome.bmp" "$ROOT/packaging/windows/header.bmp" "$STAGE/"
 cp "$ROOT/requirements-win.lock" "$STAGE/app/"
 
 # №1226 / №1237: отпечаток Python с библиотеками (и колёс компактного установщика) — обновление, у которого он тот же,
-# папку python не переписывает и pip не зовёт (dewiar.nsi PythonSame); полный кладёт его сразу, компактный — после pip
+# папку python не переписывает и pip не зовёт (katya3.nsi PythonSame); полный кладёт его сразу, компактный — после pip
 PYSTAMP=$( { echo "$PYVER $PYREL $PYSHA"; cat "$ROOT/requirements-win.lock"; sha256sum "$ROOT/packaging/windows/vcruntime/"*.dll | cut -c1-64; cat "$ROOT/packaging/windows/wheels/"*.whl 2>/dev/null | sha256sum | cut -c1-64; } | sha256sum | cut -c1-24)
 if [ "$ONLINE" = 1 ]; then
   rm -f "$STAGE/app/data/"*.zip                            # модель имён программа скачает сама при первом запуске
   # на PyPI у двух крошечных библиотек нет готовых колёс (только исходники) — везём колёса с собой,
   # чтобы установка ничего не собирала (packaging/windows/wheels, сделаны `uv build --wheel`)
   cp -r "$ROOT/packaging/windows/wheels" "$STAGE/app/wheels"
-  OUT="$ROOT/dist/Dewiar-Setup-$VERSION-online.exe"
-  makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DONLINE=1 -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/dewiar.nsi"
+  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-online.exe"
+  makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DONLINE=1 -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/katya3.nsi"
 else
-  printf '%s' "$PYSTAMP" > "$STAGE/python/dewiar-python.stamp"
-  OUT="$ROOT/dist/Dewiar-Setup-$VERSION.exe"
-  makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/dewiar.nsi"
+  printf '%s' "$PYSTAMP" > "$STAGE/python/katya-python.stamp"
+  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION.exe"
+  makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/katya3.nsi"
 fi
 ls -la "$OUT"

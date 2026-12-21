@@ -1,20 +1,20 @@
 TITLE
-Lira for your company: staff, clients, website and leads in one place | Lira's AI Academy, lesson 30
+Katya for your company: staff, clients, website and leads in one place | Katya's AI Academy, lesson 30
 
 DESCRIPTION
-Can't see who's doing what, website leads get lost, clients wait for a call? In Dewiar it all comes together on one screen — “Company”: assignments to employees with photo reports, an assistant on your website and in Telegram, client cards, deals and a weekly summary. Half an hour of setup — and then your company runs itself.
+Can't see who's doing what, website leads get lost, clients wait for a call? In YaPro Katya_3 Осмысление it all comes together on one screen — “Company”: assignments to employees with photo reports, an assistant on your website and in Telegram, client cards, deals and a weekly summary. Half an hour of setup — and then your company runs itself.
 
 How it works:
 • Your company has its own section in the studio — “Company”: name it and you're the manager. One balance for everyone, you see what each person spends, and each employee can have a limit.
 • The “Company launch” ring shows what's left: Company, People, Channels, Knowledge, Requests — every step right there, one click away.
 • An employee joins with a link: they open it on their phone — nothing to install. Assignments arrive in their “Work” section.
-• Assign by voice: “Lira, tell Sergey to replace the wiring at the Ivanovs' by Friday.” The employee taps “I'll take it”, then “Done” with a photo; rescheduling needs a reason. An hour before the deadline, Lira reminds them herself.
+• Assign by voice: “Katya, tell Sergey to replace the wiring at the Ivanovs' by Friday.” The employee taps “I'll take it”, then “Done” with a photo; rescheduling needs a reason. An hour before the deadline, Katya reminds them herself.
 • The “Tasks” tile opens the board: who's doing what, what's waiting for your review, what's overdue. The same board is on the manager's phone.
 • The “Channels” step — a chat for your website and your own Telegram bot. The “Knowledge” step — prices, services, address and opening hours. The assistant answers clients day and night — on the site and in the company's Telegram bot, even when the computer is off.
 • The “Requests” step — who gets them. A client leaves a phone number — a card appears in “Clients”, and an employee gets a task: get in touch within two hours.
 • Deals from lead to payment; who owes you is shown in red.
 • Every Friday — the week in review: tasks given and done, who did how much, how many leads came in, and what's overdue.
-• And every day Lira is an assistant for everyone: reminders, mail, documents, tasks — by voice, on the computer and on the phone.
+• And every day Katya is an assistant for everyone: reminders, mail, documents, tasks — by voice, on the computer and on the phone.
 • To start: Studio → “Company” → name your company; the ring walks you through five steps.
 
 0:00 A familiar picture
@@ -28,14 +28,14 @@ How it works:
 2:15 An assistant for everyone, every day
 2:31 How to start
 
-Dewiar is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser): https://dewiar.pro
+YaPro Katya_3 Осмысление is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser): https://katya3.local
 
-All lessons — the “Lira's AI Academy” playlist.
+All lessons — the “Katya's AI Academy” playlist.
 
-#Dewiar #AI #AIforBusiness #CRM #BusinessAutomation #AIassistant #SmallBusiness
+#YaPro Katya_3 Осмысление #AI #AIforBusiness #CRM #BusinessAutomation #AIassistant #SmallBusiness
 
 TAGS (comma-separated)
-Dewiar, Lira, Lira's AI Academy, AI for business, AI assistant for teams, employee task management, assign tasks to employees, CRM for small business, website chatbot, Telegram bot for business, website leads, business automation, voice assistant, small business tools
+YaPro Katya_3 Осмысление, Katya, Katya's AI Academy, AI for business, AI assistant for teams, employee task management, assign tasks to employees, CRM for small business, website chatbot, Telegram bot for business, website leads, business automation, voice assistant, small business tools
 
 COVER
 30-company-youtube.en.jpg (1280×720)

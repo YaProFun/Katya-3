@@ -1,9 +1,9 @@
 """Ядро в режиме сервера (main.py --server): без микрофона и звука, но задачи, ответы текстом и уведомления работают —
-так Dewiar на своём сервере круглосуточно берёт задачи с телефона (packaging/dewiar-server.service)."""
+так YaPro Katya_3 Осмысление на своём сервере круглосуточно берёт задачи с телефона (packaging/katya3-server.service)."""
 import asyncio, http.server, json, os, re, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_PY") or sys.executable
 tmp = Path(tempfile.mkdtemp())
 fails = []
 def ok(c, m):
@@ -51,12 +51,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 import websockets  # noqa: E402
 (tmp / "cfg").mkdir()
 (tmp / "cfg/settings.json").write_text(json.dumps({
-    "persona": "dewiar", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "sync": {"enabled": False},
+    "persona": "katya3", "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "audio": {"sounds": False}, "sync": {"enabled": False},
     "tasks": {"self_check": False, "learn": False},
     "llm": {"active": "m", "profiles": {"m": {"name": "mock", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM_PORT}/v1", "model": "chat"}},
             "tools_modes": {f"http://127.0.0.1:{LLM_PORT}/v1|chat": "native"}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT),
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost",
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT),
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost",
            PULSE_SERVER="unix:/nonexistent")                       # звука нет вообще — как на сервере
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--server"], env=env, stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 events, R = [], {}

@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 
 from smarthome import COLOR, ON_OFF, RANGE, Home, HomeError
 
-log = logging.getLogger("dewiar.homeassistant")
+log = logging.getLogger("katya3.homeassistant")
 
 
 class HANetError(HomeError):

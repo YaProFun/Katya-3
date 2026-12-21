@@ -9,7 +9,7 @@ import tempfile
 import threading
 import time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -34,7 +34,7 @@ class S:
 
     def get(self, sec, key=None):
         if sec == "persona":
-            return "lira"
+            return "katya"
         v = self.d.get(sec, {})
         return v.get(key) if key else v
 
@@ -48,7 +48,7 @@ class S:
 
 class P:
     def get(self, pid):
-        return {"id": "lira", "name": "Лира", "gender": "female"}
+        return {"id": "katya", "name": "Катя", "gender": "female"}
 
 
 def make(llm=True, muted=False, hearing=True):
@@ -107,23 +107,23 @@ def run(eng, voice=None, wait=20):
 # 1. услышала фразу
 e = make()
 import engine_intro  # noqa: E402
-run(e, ("text", "Привет, Лира!"))
+run(e, ("text", "Привет, Катя!"))
 st = steps(e)
 ok(st[:2] == ["start", "hello"] and "mic" in st and "mic_ok" in st and "buttons" in st and "try" in st and st[-1] == "done", f"шаги: {st}")
-ok(any("Привет! Я Лира" in t for t in e.said), "представилась своим именем")
-ok(any("Слышу тебя отлично: «Привет, Лира»" in t for t in e.said), "услышала фразу и повторила её")
-ok(("heard", {"text": "Привет, Лира!"}) in e.events, "фраза показана в виджете как услышанная")
+ok(any("Привет! Я Катя" in t for t in e.said), "представилась своим именем")
+ok(any("Слышу тебя отлично: «Привет, Катя»" in t for t in e.said), "услышала фразу и повторила её")
+ok(("heard", {"text": "Привет, Катя!"}) in e.events, "фраза показана в виджете как услышанная")
 ok(not e.asked, "фраза не ушла модели")
 tr = next(k for ev, k in e.events if ev == "intro" and k.get("step") == "try")
-ok(len(tr["phrases"]) == 3 and "Лира, который час?" in tr["phrases"], f"фразы «попробуйте»: {tr['phrases']}")
+ok(len(tr["phrases"]) == 3 and "Катя, который час?" in tr["phrases"], f"фразы «попробуйте»: {tr['phrases']}")
 bt = next(k for ev, k in e.events if ev == "intro" and k.get("step") == "buttons")
 ok(bt["buttons"] == ["b-mic", "b-voice", "b-type"], "рассказ о кнопках — с подсветкой микрофона, динамика и клавиатуры")
 ok(e.s.d["ui"]["intro"] == "done" and not e._intro_running and e._intro_ear is None, "знакомство закончено и запомнено")
 
 # 1б. «первые пять минут» (0.58): имя — заодно проверка микрофона, город для погоды, утро по расписанию
 from engine_intro import intro_name, intro_city  # noqa: E402
-ok([intro_name(t) for t in ("Меня зовут Михаил", "миша", "я Ольга", "Привет, Лира!", "Галина Петровна", "раз два три")]
-   == ["Михаил", "Миша", "Ольга", "", "Галина Петровна", ""], "имя из ответа: «меня зовут…», «я…», просто имя; «привет, Лира» — не имя")
+ok([intro_name(t) for t in ("Меня зовут Михаил", "миша", "я Ольга", "Привет, Катя!", "Галина Петровна", "раз два три")]
+   == ["Михаил", "Миша", "Ольга", "", "Галина Петровна", ""], "имя из ответа: «меня зовут…», «я…», просто имя; «привет, Катя» — не имя")
 ok(intro_city("В Минске") == ("Минске", "в Минске") and intro_city("гродно") == ("Гродно", "Гродно") and intro_city("нет") == ("", ""),
    "город из ответа; «нет» — пропустить")
 import weatherq  # noqa: E402
@@ -151,7 +151,7 @@ ok(["mic", "mic_ok", "city", "city_ok", "morning", "morning_ok"] == [x for x in 
 ok(e.s.d.get("user_name") == "Михаил" and any("Очень приятно, Михаил!" in t for t in e.said), "имя запомнено, «Очень приятно, Михаил!»")
 ok(e.s.d["morning"]["city"] == "Минск" and any("Запомнила: в Минске." in t for t in e.said), "город — «Минск» для погоды, ответ — «в Минске»")
 ok(any(x["kind"] == "job" and x.get("preset") == "brief" for x in e.reminders.items) and any("завтра в восемь" in t for t in e.said),
-   "«да» — каждое утро в 8:00 голосом (то же дело, что «Утро с Лирой»)")
+   "«да» — каждое утро в 8:00 голосом (то же дело, что «Утро с Катей»)")
 ok(st[-1] == "done" and "try" in st, "и дальше — как раньше: кнопки, что попробовать")
 
 # 2. голос есть, слов нет
@@ -177,7 +177,7 @@ run(e, ("text", "раз два три"))
 br = [k for ev, k in e.events if ev == "intro" and k.get("step") == "brain"]
 ok(br and br[0].get("page") == "brain" and "try" not in steps(e) and "Claude" in br[0].get("text", "") and "подарок" in br[0].get("text", "") and "бесплатн" not in br[0].get("text", ""), "без мозга — мягкий выбор в «Мозге», фраз не предлагает")
 ok(any("я открыла" in t.lower() for t in e.said), f"женский род: {[t for t in e.said if 'открыл' in t]}")
-# 5б. 0.69: мозга нет, но мозг Dewiar подключается сам (автоподключение), а пока — пробный разговор: студию не открываем,
+# 5б. 0.69: мозга нет, но мозг YaPro Katya_3 Осмысление подключается сам (автоподключение), а пока — пробный разговор: студию не открываем,
 # говорим, что можно спрашивать сразу, и предлагаем фразы
 e = make(llm=False)
 run(e, ("text", "раз два три"))

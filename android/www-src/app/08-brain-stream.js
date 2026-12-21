@@ -14,16 +14,16 @@ function wellFormed(o) {
   if (o && typeof o === "object") { const r = {}; for (const k of Object.keys(o)) r[k] = wellFormed(o[k]); return r; }
   return o;
 }
-let NO_GZ = "";                         // адрес облака Dewiar, не принявший сжатый запрос (сайт старше 1.0.67)
+let NO_GZ = "";                         // адрес облака YaPro Katya_3 Осмысление, не принявший сжатый запрос (сайт старше 1.0.67)
 let NO_FORCE = "";                      // 1.1.88: сервер, не принявший tool_choice=required (до перезапуска, как _no_force в llm.py)
 /* «Голос без пауз», 1.0.94 (как core/llm.py _pre_pack): правила и описания действий — 90 % запроса, одинаковые от хода к
-   ходу; облаку, которое это умеет (X-Dewiar-Pre-On), — один раз (dewiar_pre_put), дальше — отпечаток (dewiar_pre) и новое.
+   ходу; облаку, которое это умеет (X-YaPro Katya_3 Осмысление-Pre-On), — один раз (katya3_pre_put), дальше — отпечаток (katya3_pre) и новое.
    Сайт забыл — 409 pre_unknown, тогда целиком. Отпечаток — не криптография: хранится под ключом этого человека. */
 let PRE_ON = "";
 const PRE_OK = new Set();
 /* 1.1.3 — «только новое» по кусочкам (как core/llm.py _pre_pack2; владелец 29.11: «давай сделаем всё, что можно»): набор
-   действий от вопроса к вопросу разный, один отпечаток на всё срабатывал у 7 запросов из 17. Сайт с X-Dewiar-Pre-On: 2
-   хранит правила и каждое действие отдельно — шлём отпечатки по порядку (dewiar_pre2) и только новые куски (dewiar_pre2_put). */
+   действий от вопроса к вопросу разный, один отпечаток на всё срабатывал у 7 запросов из 17. Сайт с X-YaPro Katya_3 Осмысление-Pre-On: 2
+   хранит правила и каждое действие отдельно — шлём отпечатки по порядку (katya3_pre2) и только новые куски (katya3_pre2_put). */
 let PRE_V2 = "";
 const PRE_PIECES = new Set();
 function preHash(str) {
@@ -56,7 +56,7 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
       // принял (ошибка о tool_choice) — до перезапуска без принуждения (NO_FORCE)
       body.tool_choice = opt.force && NO_FORCE !== llmBase() ? "required" : "auto"; }
     // «Голос без пауз»: сколько токенов в подсказке и сколько сервер взял из кэша — только там, где поле точно понимают
-    if (S.llm.no_usage !== llmBase() && (["dewiar", "local", "server"].includes(brainKind()) || /openai\.com|openrouter|deepseek\.com/.test(url))) body.stream_options = { include_usage: true };
+    if (S.llm.no_usage !== llmBase() && (["katya3", "local", "server"].includes(brainKind()) || /openai\.com|openrouter|deepseek\.com/.test(url))) body.stream_options = { include_usage: true };
   }
   body = wellFormed(body);                          // №989: без «половинок» эмодзи — иначе сервер отвечает 400
   const tAsk = Date.now(); let tFirst = 0, usage = null;
@@ -183,13 +183,13 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
       if (!hold) { emitT(held + out); held = ""; } else held += out;
     }
   };
-  let srv = "", srvModel = "";              // какой сервер облака отвечал и какая модель (21.11) (строка-комментарий «: dewiar-server …», 0.81)
-  let netHeld = "";                         // ответ узла «Сети Лиры» — придерживаем целиком, решаем в конце (NET_SUSPECT_RX)
+  let srv = "", srvModel = "";              // какой сервер облака отвечал и какая модель (21.11) (строка-комментарий «: katya3-server …», 0.81)
+  let netHeld = "";                         // ответ узла «Сети Кати» — придерживаем целиком, решаем в конце (NET_SUSPECT_RX)
   const emitT = (t) => { if (/^n\d/.test(srv)) netHeld += t; else if (onText) onText(t); };
   const line = (l) => {
     l = l.trim(); if (!l) return;
     if (!tFirst) tFirst = Date.now();
-    if (!ollama && l.startsWith(":")) { const m = /^:\s*dewiar-server\s+(\S+)(?:\s+(\S+))?/.exec(l); if (m) { srv = m[1]; srvModel = m[2] || ""; } return; }   // и «: keepalive» — поток жив
+    if (!ollama && l.startsWith(":")) { const m = /^:\s*katya3-server\s+(\S+)(?:\s+(\S+))?/.exec(l); if (m) { srv = m[1]; srvModel = m[2] || ""; } return; }   // и «: keepalive» — поток жив
     if (!ollama) { if (!l.startsWith("data:")) return; l = l.slice(5).trim(); if (l === "[DONE]") return; }
     let o; try { o = JSON.parse(l); } catch (e) { return; }
     if (o.error) throw new Error(typeof o.error === "string" ? o.error : (o.error.message || "ошибка модели"));
@@ -261,12 +261,12 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
   };
   // idle — сколько поток может молчать: программа (make_app) — целый HTML в одном вызове, и сервер модели нередко отдаёт
   // вызов целиком в конце (экзамен 0.9.18: «Сделай программу: 3D-модель атома» — 322 с и «сервер замолчал посреди ответа»)
-  const hdr = llmHeaders(); if (opt.net && netHeaderOk()) hdr["X-Dewiar-Net"] = "1";
-  if (opt.voice && S.llm.cloud) hdr["X-Dewiar-Voice"] = "1";   // сказано голосом: простой вопрос — лёгкому мозгу (сайт решает сам)
-  // 1.0.67: облаку Dewiar — тело сжатым (сжимает Net.java): запрос 60–150 КБ, а сети по пути «замирают» на больших запросах.
+  const hdr = llmHeaders(); if (opt.net && netHeaderOk()) hdr["X-YaPro Katya_3 Осмысление-Net"] = "1";
+  if (opt.voice && S.llm.cloud) hdr["X-YaPro Katya_3 Осмысление-Voice"] = "1";   // сказано голосом: простой вопрос — лёгкому мозгу (сайт решает сам)
+  // 1.0.67: облаку YaPro Katya_3 Осмысление — тело сжатым (сжимает Net.java): запрос 60–150 КБ, а сети по пути «замирают» на больших запросах.
   // Сайт старше 1.0.67 ответит 400 — этому адресу дальше как раньше (NO_GZ). Веб-версия и браузерные проверки (D.mock: fetch,
   // заголовок сжатия требует CORS-предзапроса) шлют как раньше
-  const gz = !D.web && !D.mock && !ollama && brainKind() === "dewiar" && NO_GZ !== llmBase();
+  const gz = !D.web && !D.mock && !ollama && brainKind() === "katya3" && NO_GZ !== llmBase();
   if (gz) hdr["Content-Encoding"] = "gzip";
   let wire = body, preH = "", preMode = "";
   const m0 = body.messages && body.messages[0];
@@ -274,32 +274,32 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
   if (gz && PRE_V2 === llmBase() && m0 && m0.role === "system" && typeof m0.content === "string" && S.llm.pre !== false) {
     const hs = preHash(m0.content), ts = body.tools || [], ht = ts.map(t => preHash(JSON.stringify(t))), put = {};
     [[hs, m0.content]].concat(ht.map((h, i) => [h, ts[i]])).forEach(([h, piece]) => { if (opt.preFull || !PRE_PIECES.has(llmBase() + "|" + h)) put[h] = piece; });
-    wire = Object.assign({}, body, { messages: body.messages.slice(1), dewiar_pre2: { s: hs, t: ht } }); delete wire.tools;
+    wire = Object.assign({}, body, { messages: body.messages.slice(1), katya3_pre2: { s: hs, t: ht } }); delete wire.tools;
     const n = Object.keys(put).length;
-    if (n) wire.dewiar_pre2_put = put;
+    if (n) wire.katya3_pre2_put = put;
     preList = [hs].concat(ht); preMode = !n ? "use" : n === ht.length + 1 ? "put" : "part";
   } else if (gz && PRE_ON === llmBase() && m0 && m0.role === "system" && typeof m0.content === "string" && S.llm.pre !== false) {
     preH = preHash(JSON.stringify([m0.content, body.tools || []]));
     if (PRE_OK.has(llmBase() + "|" + preH) && !opt.preFull) {
-      wire = Object.assign({}, body, { messages: body.messages.slice(1), dewiar_pre: preH }); delete wire.tools; preMode = "use";
-    } else { wire = Object.assign({}, body, { dewiar_pre_put: preH }); preMode = "put"; }
+      wire = Object.assign({}, body, { messages: body.messages.slice(1), katya3_pre: preH }); delete wire.tools; preMode = "use";
+    } else { wire = Object.assign({}, body, { katya3_pre_put: preH }); preMode = "put"; }
   }
   const r = await http("POST", url, { headers: hdr, body: wire, stream: true, timeout: 180000, signal, idle: opt.idle || 75000,
     onChunk: (chunk) => { if (err) return; buf += chunk; const parts = buf.split("\n"); buf = parts.pop(); try { parts.forEach(line); } catch (e) { err = e; } } });
   if (buf) { try { line(buf); } catch (e) { err = err || e; } }
   { const [on, ph, p2] = String(r.pre || "").split("|");
-    if (/^on/.test(on) && brainKind() === "dewiar") PRE_ON = llmBase();
-    if (on === "on2" && brainKind() === "dewiar") PRE_V2 = llmBase();       // 1.1.3: сайт хранит куски (Net.java pre)
+    if (/^on/.test(on) && brainKind() === "katya3") PRE_ON = llmBase();
+    if (on === "on2" && brainKind() === "katya3") PRE_V2 = llmBase();       // 1.1.3: сайт хранит куски (Net.java pre)
     if (preList && p2 === "ok") preList.forEach(h => PRE_PIECES.add(llmBase() + "|" + h));
     if (preH && ph === preH) PRE_OK.add(llmBase() + "|" + preH); }
   if (r.status === 409 && (preMode === "use" || preMode === "part") && /pre_unknown/.test(String(r.body || ""))) {
     if (preList) preList.forEach(h => PRE_PIECES.delete(llmBase() + "|" + h));
-    PRE_OK.delete(llmBase() + "|" + preH); plog("info", "Dewiar cloud: the site forgot the request start — sending it whole");
+    PRE_OK.delete(llmBase() + "|" + preH); plog("info", "YaPro Katya_3 Осмысление cloud: the site forgot the request start — sending it whole");
     return llmStream(messages, tools, onText, signal, Object.assign({}, opt, { preFull: true }));
   }
   if (!err) { gateEnd(); feedInner("", true); }      // остаток, придержанный на случай разрезанного тега
   if (r.status >= 400 && gz && (r.status === 400 || r.status === 415) && /bad_request|Нужен JSON|gzip/i.test(String(r.body || ""))) {
-    NO_GZ = llmBase(); plog("info", "Dewiar cloud: gzip request rejected (old site) — sending uncompressed");
+    NO_GZ = llmBase(); plog("info", "YaPro Katya_3 Осмысление cloud: gzip request rejected (old site) — sending uncompressed");
     return llmStream(messages, tools, onText, signal, opt);
   }
   if (r.status >= 400) {
@@ -309,7 +309,7 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
       throw Object.assign(new Error(`${brainName()}: Gemini недоступен из вашей страны. Включите VPN, подключите Gemini через OpenRouter или выберите другой мозг: Настройки → Мозг.`), { human: true });
     if (/insufficient (balance|quota|funds)|no resource package|exceeded your current quota/i.test(String(msg)))
       throw Object.assign(new Error(`${brainName()}: на ключе нет оплаченного пакета или закончились деньги — пополните баланс у сервиса или выберите другой мозг.`), { human: true });
-    /* Сервер модели отклонил сам запрос (400/422; через облако Dewiar или шлюз — 502 с текстом «…400…», «отклонил»).
+    /* Сервер модели отклонил сам запрос (400/422; через облако YaPro Katya_3 Осмысление или шлюз — 502 с текстом «…400…», «отклонил»).
        Обычно виноваты функции полем tools или chat_template_kwargs: «Проверить» (без них) проходит, а разговор — нет. */
     const rejected = !ollama && (r.status === 400 || r.status === 422 || (r.status >= 500 && REJECT_RX.test(String(msg))));
     // №529: «нет такой модели» — сказать словами, что поправить, а не перебирать поля запроса
@@ -347,10 +347,10 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
   if (usage && usage.prompt) { plog("info", usageLine(usage, ((tFirst || Date.now()) - tAsk) / 1000)); hCache(usage); }
   if (err) throw err;
   if (inTool && tcBuf.trim()) tcRaw.push(tcBuf);
-  const fromNet = /^n\d/.test(srv);              // ответил узел «Сети Лиры» — вызовы текстом не разбираем
+  const fromNet = /^n\d/.test(srv);              // ответил узел «Сети Кати» — вызовы текстом не разбираем
   let found = Object.values(calls).filter(c => c.name);
   if (!fromNet) tcRaw.forEach((raw, i) => { const c = parseToolCall(raw); if (c) found.push({ id: "call_t" + i, name: c.name, args: JSON.stringify(c.args) }); });
-  else if (tcRaw.length) plog("warn", `🌐 Сеть Лиры: узел ${srv} прислал вызовы текстом — не выполняю`);
+  else if (tcRaw.length) plog("warn", `🌐 Сеть Кати: узел ${srv} прислал вызовы текстом — не выполняю`);
   if (afterCall && !found.length && dropped.trim()) { text += dropped; emitT(dropped); }   // вызов так и не разобрался — текст не теряем
   if (hold) {
     const bare = found.length || fromNet ? [] : bareCalls(text, knownNames(tools), { ext: turnReadOutside(messages) });
@@ -363,7 +363,7 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
     // модели — не показываем и не озвучиваем; тот же вопрос — главному мозгу, без заголовка сети и без текста узла
     const why = tcRaw.length ? "вызовы текстом" : NET_SUSPECT_RX.test(text) ? "вызов или указание в тексте"
       : (typeof claimedAction === "function" && claimedAction(text, new Set(), lastTxt)) ? "обещание без дела" : "";
-    if (why && !(signal && signal.aborted)) { plog("warn", `🌐 Сеть Лиры: ответ узла ${srv} не показываю (${why}) — спрашиваю главный мозг`); return llmStream(messages, tools, onText, signal, Object.assign({}, opt, { net: false })); }
+    if (why && !(signal && signal.aborted)) { plog("warn", `🌐 Сеть Кати: ответ узла ${srv} не показываю (${why}) — спрашиваю главный мозг`); return llmStream(messages, tools, onText, signal, Object.assign({}, opt, { net: false })); }
     if (netHeld && onText) onText(netHeld);
   }
   // модель ушла в размышления и упёрлась в лимит, так ничего и не сказав — повторяем без размышлений, с запасом
@@ -377,9 +377,9 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
 /* История для модели — как на компьютере: реплики других персонажей приходят от «пользователя» с пометкой, две реплики
    одной роли подряд склеиваются, разговор начинается с пользователя. Иначе строгие шаблоны (Gemma, Mistral, Llama на
    vLLM/llama.cpp) отвечают 400 «roles must alternate» — например, после неудачного ответа в истории два «user» подряд. */
-/* Реплики для модели нынешнего персонажа. Разговор человека с другим персонажем (Патриком) — не его: сворачивается в одну
-   справку «пользователь говорил с коллегой Патрик, не продолжай их тему» (отзыв 13.10: обсудила задачу с Патриком,
-   переключилась на Лиру — а Лира отвечает про задачу Патрика). Реплика человека относится к тому, кто на неё ответил;
+/* Реплики для модели нынешнего персонажа. Разговор человека с другим персонажем (Катериной) — не его: сворачивается в одну
+   справку «пользователь говорил с коллегой Катерина, не продолжай их тему» (отзыв 13.10: обсудила задачу с Катериной,
+   переключилась на Катю — а Катя отвечает про задачу Катерины). Реплика человека относится к тому, кто на неё ответил;
    последняя — к нынешнему. Как team_window в core/engine_answer.py. */
 // ответ программы о сделанном (не отказ и не просьба назвать сумму) — ему пометка «уже сделано» (как answer_rules.QUICK_DONE_RX)
 const QUICK_DONE_RX = /^[^а-яёa-z0-9]*(?:хорошо,?\s+)?(?:записал[аи]?|поставил[аи]?|напомню|буду\s+напоминать|удалил[аи]?|перенес(?:ла|ли)?|отметил[аи]?|добавил[аи]?|вычеркнул[аи]?|включаю|включил[аи]?|выключил[аи]?|отменил[аи]?|сняла?|сохранил[аи]?|по\s+чеку|напоминание\s+«[^»]+»(?:\s+\([^)]*\))?\s+удалено|будильник|таймер|звоню|отправил[аи]?|открываю|готово)/i;
@@ -475,13 +475,13 @@ function turnTime(stage) {
   if (stage === "sound" && t.said) {
     t.logged = true;
     const f = (a, b) => ((b - a) / 1000).toFixed(1).replace(".", ",");
-    const via = S.tts.engine === "cloud" ? "голос Dewiar" : S.tts.engine === "server" ? "свой сервер голоса" : S.tts.engine === "eleven" ? "ElevenLabs" : "голос телефона";
+    const via = S.tts.engine === "cloud" ? "голос YaPro Katya_3 Осмысление" : S.tts.engine === "server" ? "свой сервер голоса" : S.tts.engine === "eleven" ? "ElevenLabs" : "голос телефона";
     plog("info", `⏱ до звука ${f(t.t0, Date.now())} с: модель начала отвечать за ${f(t.t0, t.word || t.said)} с, первая фраза в голос +${f(t.word || t.said, t.said)} с, синтез и доставка (${via}) +${f(t.said, Date.now())} с`);
   }
 }
 const CALC_TURN = /посчитай|подсчитай|рассчитай|вычисли|сколько\s+(?:ещё\s+|еще\s+)?(?:дней|минут|часов|недель|месяцев|лет|будет|процент)|через\s+сколько|сколько\s+осталось/i;
 /* Голос во время долгого действия (владелец 20.11, как на компьютере — core/act_cue.py): действие идёт дольше ~2,5 с,
-   а Лира ещё ничего не сказала — одна короткая фраза о том, что она делает. Только для действий, которые бывают долгими;
+   а Катя ещё ничего не сказала — одна короткая фраза о том, что она делает. Только для действий, которые бывают долгими;
    с подтверждением и говорящие сами — без фразы; текстовый режим и Telegram молчат сами (say). */
 const ACT_CUE_MS = 2500;
 const ACT_CUE = { web_search: "Ищу в интернете…", read_webpage: "Читаю страницу…", world_news: "Смотрю новости…",
@@ -555,7 +555,7 @@ function sentenceSink() {
       if (mute) return;
       if (probing) { probe += piece; decide(false); return; }
       if (piece) turnTime("word");
-      // пометка истории «[ответила программа сама…]» (chatHistory) — не слова Лиры: модель повторила — не показываем и не читаем
+      // пометка истории «[ответила программа сама…]» (chatHistory) — не слова Кати: модель повторила — не показываем и не читаем
       if (/\[ответила программа/.test(piece)) piece = piece.replace(/\s*\[ответила программа сама[^\]]*\]?/g, "");
       shown += piece; showBot(gfix(shown)); raw += piece; pending += speakable(false);    // героиня, а модель сбилась на «рад», «понял» — правим сами
       for (;;) {

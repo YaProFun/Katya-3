@@ -1,4 +1,4 @@
-"""«Образы» (30.11; владелец: «людям нравится визуализация в Лире… важно её не испортить… там, где „Пульт“, „Облачная
+"""«Образы» (30.11; владелец: «людям нравится визуализация в Кате… важно её не испортить… там, где „Пульт“, „Облачная
 флешка“… чтобы можно было включить разные сценарии с частицами»; люди: «на весь экран, как скринсейвер, когда музыка играет»).
 Вкладка блокнота: четыре сценария (Музыка, Покой, Дыхание, Угадайка), сцена живёт, только пока её видно, ⤢ — окно во весь
 экран (scene.html), Пульт сам не перебивает. Музыка — пульс от спектра ядра (mm_vis).
@@ -9,8 +9,8 @@
 import json, os, re, sys, urllib.parse as up
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-SHOT = os.environ.get("DEWIAR_SHOT")
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+SHOT = os.environ.get("KATYA3_SHOT")
 fails = []
 
 

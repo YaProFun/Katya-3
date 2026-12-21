@@ -8,7 +8,7 @@ import base64, io, json, os, sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails, errs = [], []
 
 
@@ -24,7 +24,7 @@ def pic(w, h, c):
 
 WIDE, NEW = pic(160, 90, (40, 90, 160)), pic(90, 90, (30, 160, 90))
 mock = """window.CALLS = []; const WIDE = %s, NEW = %s; let k = 0;
-window.dewiar = { run: async (tool, a) => { CALLS.push([tool, a]);
+window.katya3 = { run: async (tool, a) => { CALLS.push([tool, a]);
   if (tool === "photo_status") return { ok: true, data: { gen: true, edit: true, left: 9 } };
   if (tool === "photo_history") return { ok: true, data: { items: [{ path: "Рисунки/Фото/Девушка в горах.png", name: "Девушка в горах", thumb: WIDE, w: 1536, h: 864, prompt: "woman in mountains" }] } };
   if (tool === "photo_get") return { ok: true, data: { path: a.path, name: "Девушка в горах", src: WIDE, thumb: WIDE, w: 1536, h: 864 } };

@@ -5,7 +5,7 @@
 import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
-SRC = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+SRC = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -26,8 +26,8 @@ if m and shutil.which("node"):
     js = """const calls = []; const core = { call: (c, a) => { calls.push([c, a]); return Promise.resolve(); } }; const toast = () => {};
 """ + m.group(0) + """
 const paths = JSON.parse(process.argv[1]); paths.forEach(p => clOpenFile(p)); console.log(JSON.stringify(calls));"""
-    paths = ["C:\\Users\\Аня\\Dewiar\\Близкие\\Миша\\document_3a5b.mp4", "/home/ann/Dewiar/Близкие/Миша/фото.jpg",
-             "/Users/ann/Library/Dewiar/Близкие/Группа/отчёт.pdf", ""]
+    paths = ["C:\\Users\\Аня\\YaPro Katya_3 Осмысление\\Близкие\\Миша\\document_3a5b.mp4", "/home/ann/YaPro Katya_3 Осмысление/Близкие/Миша/фото.jpg",
+             "/Users/ann/Library/YaPro Katya_3 Осмысление/Близкие/Группа/отчёт.pdf", ""]
     r = subprocess.run(["node", "-e", js, json.dumps(paths)], capture_output=True, text=True, timeout=20)
     calls = json.loads(r.stdout or "[]")
     got = [a["path"] for c, a in calls if c == "ws_open"]

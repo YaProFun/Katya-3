@@ -1,5 +1,5 @@
 """Плагин «Тендеры» — MCP-сервер (stdio). Перенос сути TenderWatch владельца (PHP, 30.10) на Python без сторонних
-библиотек (только httpx, который есть в Dewiar):
+библиотек (только httpx, который есть в YaPro Katya_3 Осмысление):
 
   • площадки (goszakupki.by, icetrade.by и своя по шаблону адреса с {QUERY}) ищутся по запросам из настроек плагина;
   • разбор выдачи без модели: повторяющиеся строки (таблица или карточки) находятся сами, колонки — по заголовкам таблицы,
@@ -7,9 +7,9 @@
   • оценка 0–10 по основам слов: совпадение с запросом, плюс-слова, минус-слова (как score.php);
   • одно хранилище с дедупликацией: тот же тендер из двух запросов — одна запись, удалённое не возвращается.
 
-Анализ тендера, сравнение и советы делает сама Лира (у неё есть read_webpage) — здесь только поиск и учёт.
-Данные — в DEWIAR_PLUGIN_DATA, настройки — DEWIAR_PLUGIN_SETTINGS (JSON из карточки плагина).
-Для проверок: DEWIAR_TENDERS_FIXTURES — папка с сохранёнными страницами вместо сети (имя файла — id площадки)."""
+Анализ тендера, сравнение и советы делает сама Катя (у неё есть read_webpage) — здесь только поиск и учёт.
+Данные — в KATYA3_PLUGIN_DATA, настройки — KATYA3_PLUGIN_SETTINGS (JSON из карточки плагина).
+Для проверок: KATYA3_TENDERS_FIXTURES — папка с сохранёнными страницами вместо сети (имя файла — id площадки)."""
 
 import hashlib
 import html
@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote_plus, urljoin
 
-DATA = Path(os.environ.get("DEWIAR_PLUGIN_DATA") or Path.home() / ".dewiar-tenders")
+DATA = Path(os.environ.get("KATYA3_PLUGIN_DATA") or Path.home() / ".katya3-tenders")
 DATA.mkdir(parents=True, exist_ok=True)
 STORE = DATA / "store.json"
 RECIPES = DATA / "recipes.json"
@@ -46,7 +46,7 @@ def settings():
     except (OSError, ValueError, KeyError, TypeError):
         pass
     try:
-        s = json.loads(os.environ.get("DEWIAR_PLUGIN_SETTINGS") or "{}")
+        s = json.loads(os.environ.get("KATYA3_PLUGIN_SETTINGS") or "{}")
     except ValueError:
         s = {}
     out.update(s if isinstance(s, dict) else {})
@@ -459,7 +459,7 @@ def parse_page(text, src, recipe=None):
 # ---------------- сеть и хранилище ----------------
 
 def fetch(src, query):
-    fx = os.environ.get("DEWIAR_TENDERS_FIXTURES")
+    fx = os.environ.get("KATYA3_TENDERS_FIXTURES")
     if fx:
         p = Path(fx) / f"{src['id']}.html"
         return p.read_text(encoding="utf-8") if p.is_file() else ""
@@ -652,7 +652,7 @@ def scan(query=""):
                         cur["found_by"].append(x)
                 found[h] = cur
                 n_src.add(h)
-            if not os.environ.get("DEWIAR_TENDERS_FIXTURES"):
+            if not os.environ.get("KATYA3_TENDERS_FIXTURES"):
                 time.sleep(0.7)                              # вежливо: не чаще запроса в 0,7 с к площадке
         if src.get("feed") and seen_rows and not n_src and not why:
             why = f"заказов на странице: {seen_rows}, но ни одного по вашим запросам — поправьте «Что искать»"
@@ -814,10 +814,10 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"ids": {"type": "array", "items": {"type": "string"}},
                                                       "how": {"type": "string", "enum": ["seen", "delete"]}}, "required": ["ids"]}},
     {"name": "tenders_board", "description": "Тендеры, запросы и площадки — для страницы плагина в студии.",
-     "annotations": {"readOnlyHint": True, "title": "Лента"}, "_meta": {"dewiar/page": True},
+     "annotations": {"readOnlyHint": True, "title": "Лента"}, "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "tenders_set", "description": "Отметка тендеров со страницы: mark (new, watching, applied, skip), заметка, звёздочка, прочитано.",
-     "annotations": {"readOnlyHint": True, "title": "Отметить"}, "_meta": {"dewiar/page": True},
+     "annotations": {"readOnlyHint": True, "title": "Отметить"}, "_meta": {"katya3/page": True},
      "inputSchema": {"type": "object", "properties": {"ids": {"type": "array", "items": {"type": "string"}}, "mark": {"type": "string", "enum": list(STATUSES)},
                                                       "note": {"type": "string"}, "star": {"type": "boolean"}, "seen": {"type": "boolean"}}, "required": ["ids"]}},
 ]
@@ -843,7 +843,7 @@ def handle(msg):
         return None
     if m == "initialize":
         return {"jsonrpc": "2.0", "id": i, "result": {"protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
-                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "dewiar-tenders", "version": "1.0"}}}
+                                                       "capabilities": {"tools": {}}, "serverInfo": {"name": "katya3-tenders", "version": "1.0"}}}
     if m == "tools/list":
         return {"jsonrpc": "2.0", "id": i, "result": {"tools": TOOLS}}
     if m == "tools/call":

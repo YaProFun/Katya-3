@@ -5,7 +5,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 fails = []
 
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
     R = pg.evaluate("""async (CALC) => {
-        Object.assign(S.llm, { kind: "openai", base_url: "https://dewiar.pro/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
+        Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
         S.onboarded = true; S.persona = "coder"; window.resolveModel = async () => "chat";
         const NL = String.fromCharCode(10, 10), seen = [];
         const sse = (o) => "data: " + JSON.stringify(o) + NL;

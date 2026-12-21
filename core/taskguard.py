@@ -25,7 +25,7 @@ def why_pause(t, now=None, hang=600.0, hang_tool=1800.0, stall=STALL_SEC):
         mins = round((now - beat) / 60)
         what = f"инструмент «{tool}»" if tool else "модель"
         hint = ("" if tool else " Если модель своя (Ollama, LM Studio) — проверьте, что она запущена и не занята другим, "
-                "или выберите в «Мозге» облако Dewiar.")
+                "или выберите в «Мозге» Legasy Brain 🧠.")
         return (f"шаг не отвечал {mins} мин ({what}) — поставила на паузу, чтобы задача не висела молча.{hint} "
                 "Продолжить — «продолжи задачу» или кнопка в «Задачах».")
     t0 = getattr(t, "run_t0", 0.0) or 0.0

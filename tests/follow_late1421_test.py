@@ -8,10 +8,10 @@
 import collections, os, sys, tempfile, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -33,9 +33,9 @@ def stub(since=None, window=60.0):
     e._said, e.state, e._spoke_until = collections.deque(maxlen=40), "listening", 0.0
     e.pending_confirm, e.task_answer_until = None, 0.0
     e.tasks = SimpleNamespace(waiting=lambda: None)
-    e.aliases = {"lira": ["лира"]}
-    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"лира": "lira"})
-    conf = {"persona": "lira"}
+    e.aliases = {"katya": ["катя"]}
+    e.personas = SimpleNamespace(wake_map=lambda only=None, **k: {"катя": "katya"})
+    conf = {"persona": "katya"}
     e.s = SimpleNamespace(get=lambda *k, default=None: conf.get(k[0] if len(k) == 1 else k, default))
     now = time.monotonic()
     t0 = now - (since or 0.0)
@@ -110,11 +110,11 @@ for t in room[:4]:
     E.Engine.handle_text(e, t, False, True, None, dur=2.0)
     ok(asked(e), f"через {FOLLOW_FREE_S - 8:.0f} с после ответа «{t}» — как раньше, вопрос")
 e = stub(since=40)
-e._invited_until = time.monotonic() + 30          # Лира сама спросила («…?») или позвали по имени
+e._invited_until = time.monotonic() + 30          # Катя сама спросила («…?») или позвали по имени
 E.Engine.handle_text(e, room[2], False, True, None, dur=2.0)
 ok(asked(e), "ответ на её вопрос — мой даже поздно")
 e = stub(since=40)
-E.Engine.handle_text(e, "Лира, мама уже пришла", False, True, None, dur=2.0)
+E.Engine.handle_text(e, "Катя, мама уже пришла", False, True, None, dur=2.0)
 ok(asked(e), "с именем — моё")
 e = stub(since=None)                               # окно не от ответа (подтверждение, будильник, после имени)
 E.Engine.handle_text(e, room[1], False, True, None, dur=2.0)

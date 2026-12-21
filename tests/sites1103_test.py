@@ -5,7 +5,7 @@
 шаблонах, во всех вариантах блоков, во всех меню (playwright)."""
 import copy, os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import sites, sites_kit as K, sites_render as R  # noqa: E402
 fails = []
@@ -32,11 +32,11 @@ S = sites.Sites(tempfile.mkdtemp())
 all_html = {}
 for tid in K.TEMPLATE_ORDER:
     s = S.create(tid, fill=False)
-    files = S.build(s["id"], "publish", "https://test.dewiar.pro")
+    files = S.build(s["id"], "publish", "https://test.katya3.local")
     h = files["index.html"].decode()
     all_html[tid] = (s, files)
     ext = re.findall(r'(?:src|href)="(https?:[^"]+)"', re.sub(r'<a\b[^>]*>', "", h))
-    ext = [u for u in ext if not u.startswith("https://test.dewiar.pro")]
+    ext = [u for u in ext if not u.startswith("https://test.katya3.local")]
     ok(not ext and "@import" not in files["style.css"].decode() and not re.search(r"url\((?!fonts/|img/|data:)", files["style.css"].decode()),
        f"{tid}: ничего не грузится с чужих сайтов {ext[:2]}")
     ok('name="viewport" content="width=device-width, initial-scale=1"' in h and '<meta name="description"' in h and 'og:title' in h and 'lang="ru"' in h,

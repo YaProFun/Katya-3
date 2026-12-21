@@ -1,12 +1,12 @@
 """Студия → «Устройства» (0.56; письмо пользователя 28.10 — «хрен найдёшь, где эта синхронизация»): раздел в меню
-(«Связи и данные»), карта — Лира и все устройства (на связи — яркая линия), это устройство с именем и «Синхронизировать
+(«Связи и данные»), карта — Катя и все устройства (на связи — яркая линия), это устройство с именем и «Синхронизировать
 сейчас», «Подключить ещё устройство» — 6 цифр, QR и обратный отсчёт; подключилось новое — «Подключилось: …» и код
 прячется; «Ввести код» — 6 цифр (меньше — подсказка), «Своя модель осталась главной»; список с видом, версией и «на связи
 сейчас / был … назад»; «Переименовать», «Убрать». Без входа — «Показать код» приглушена, нажали — сказано, что делать."""
 import json, os, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -22,7 +22,7 @@ DEV = {"me": {"id": "pc-home", "name": "Домашний", "app": "pc", "custom"
        "devices": [{"id": "pc-home", "name": "Домашний", "app": "pc", "ver": "0.56.0", "seen": now, "me": True},
                    {"id": "phone-1", "name": "Pixel 7", "app": "phone", "ver": "0.9.0", "seen": now - 40, "me": False},
                    {"id": "pc-work", "name": "Рабочий", "app": "pc", "ver": "0.55.1", "seen": now - 7200, "me": False},
-                   {"id": "pc-cloud", "name": "Облако Dewiar", "app": "cloud", "ver": "", "seen": now - 30, "me": False}]}
+                   {"id": "pc-cloud", "name": "Облако YaPro Katya_3 Осмысление", "app": "cloud", "ver": "", "seen": now - 30, "me": False}]}
 NEW = dict(DEV, devices=DEV["devices"] + [{"id": "pc-lap", "name": "Ноутбук", "app": "pc", "ver": "0.56.0", "seen": now, "me": False}])
 NOLOG = dict(DEV, mode="", can_pair=False, sync=dict(SYNC, available=False), devices=[DEV["devices"][0]])
 with sync_playwright() as p:
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.evaluate("""([dev, nw, nolog]) => { window._calls = []; window._st = dev; window.ask = () => Promise.resolve(true); window.askText = () => Promise.resolve('Рабочий-2');
       core.call = (c, a) => { _calls.push([c, a || {}]);
         if (c === 'devices_get') return Promise.resolve(_st);
-        if (c === 'pair_new') return Promise.resolve({ ok: true, code: '482915', expires: 600, account: true, link: 'https://dewiar.pro/dwrapp/download.php?pair=482915', app: 'dewiar://pair?c=482915' });
+        if (c === 'pair_new') return Promise.resolve({ ok: true, code: '482915', expires: 600, account: true, link: 'https://katya3.local/dwrapp/download.php?pair=482915', app: 'katya3://pair?c=482915' });
         if (c === 'pair_claim') return Promise.resolve({ ok: true, account: false, brain_kept: true });
         if (c === 'device_rename') { _st = Object.assign({}, _st, { me: Object.assign({}, _st.me, { name: a.name }) }); return Promise.resolve(_st); }
         if (c === 'device_forget') { _st = Object.assign({}, _st, { devices: _st.devices.filter(d => d.id !== a.id) }); return Promise.resolve(_st); }
@@ -48,21 +48,21 @@ with sync_playwright() as p:
     pg.wait_for_timeout(700)
     rows = pg.evaluate("() => [...document.querySelectorAll('#dv-list li')].map(li => [li.querySelector('b').textContent, li.querySelector('small').textContent, li.className, !!li.querySelector('[data-forget]')])")
     ok(len(rows) == 4 and rows[0][0].startswith("Домашний") and "это устройство" in rows[0][0] and not rows[0][3], f"список: это устройство первым, без «Убрать»: {rows[0]}")
-    ok("на связи сейчас" in rows[1][1] and "Телефон · Dewiar 0.9.0" in rows[1][1] and "on" in rows[1][2], f"телефон — на связи сейчас: {rows[1][1]}")
+    ok("на связи сейчас" in rows[1][1] and "Телефон · YaPro Katya_3 Осмысление 0.9.0" in rows[1][1] and "on" in rows[1][2], f"телефон — на связи сейчас: {rows[1][1]}")
     ok("был 2 ч назад" in rows[2][1] and "on" not in rows[2][2] and rows[2][3], f"рабочий — был 2 ч назад, можно убрать: {rows[2][1]}")
-    ok(not rows[3][3] and "Облако Dewiar" in rows[3][1], "облако Dewiar — без «Убрать»")
+    ok(not rows[3][3] and "Облако YaPro Katya_3 Осмысление" in rows[3][1], "облако YaPro Katya_3 Осмысление — без «Убрать»")
     sub0 = pg.evaluate("() => [...document.querySelectorAll('#dv-map .dv-sub')].map(e => e.textContent)")
     ok("аккаунт misha" in sub0, f"под облаком — чей аккаунт, а не «был …» (отзыв 10.12: «к какой учётке подключено?»): {sub0}")
     m = pg.evaluate("() => [document.querySelectorAll('#dv-map .dv-node').length, document.querySelectorAll('#dv-map .dv-ln.on').length, document.querySelector('#dv-map .dv-orbt').textContent]")
-    ok(m[0] == 4 and m[1] == 3, f"карта: четыре устройства вокруг Лиры, на связи — три яркие линии: {m}")
+    ok(m[0] == 4 and m[1] == 3, f"карта: четыре устройства вокруг Кати, на связи — три яркие линии: {m}")
     st = pg.evaluate("() => [document.querySelector('#dv-myname').textContent, document.querySelector('#dv-sync-st').textContent, document.querySelector('#dv-via').textContent, document.querySelector('#dv-count').textContent]")
     ok(st[0] == "Домашний" and st[1].startswith("Синхронизировано в") and "по аккаунту misha" in st[2] and "на связи сейчас: 2" in st[3], f"это устройство и синхронизация: {st}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-devices.png"), full_page=True)
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-devices.png"), full_page=True)
     # подключить ещё
     pg.click("#dv-give-go"); pg.wait_for_timeout(500)
     c = pg.evaluate("() => [document.querySelector('#dv-code').hidden, document.querySelector('#dv-digits').textContent, !!document.querySelector('#dv-qr svg'), document.querySelector('#dv-left').textContent]")
     ok(c[0] is False and c[1] == "482 915" and c[2] and ("Действует ещё 9:5" in c[3] or "Действует ещё 10:00" in c[3]) and "тем же аккаунтом" in c[3], f"код: 6 цифр, QR, обратный отсчёт, вход тем же аккаунтом: {c}")
-    if os.environ.get("DEWIAR_SHOTS"): pg.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "studio-devices-code.png"), full_page=True)
+    if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-devices-code.png"), full_page=True)
     pg.evaluate("() => { _st = _nw; return dvRefresh(); }"); pg.wait_for_timeout(500)
     ok("Подключилось: Ноутбук" in pg.inner_text("#toast") and pg.evaluate("document.querySelector('#dv-code').hidden"), "подключилось новое — «Подключилось: Ноутбук», код спрятан")
     # ввести код
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     # без входа
     pg.evaluate("() => { _st = _nolog; return loadMyDevices(true); }"); pg.wait_for_timeout(400)
     ok(pg.get_attribute("#dv-ways [data-way=home]", "aria-selected") == "true" and pg.is_visible("#dv-home"),
-       "без входа в Dewiar сразу открыт способ, который работает без него, — «Дома по Wi-Fi» (0.59)")
+       "без входа в YaPro Katya_3 Осмысление сразу открыт способ, который работает без него, — «Дома по Wi-Fi» (0.59)")
     pg.click("#dv-ways [data-way=cloud]"); pg.wait_for_timeout(200)
     r = pg.evaluate("() => [document.querySelector('#dv-give-go').classList.contains('ghost'), document.querySelector('#dv-give-hint').textContent, document.querySelector('#dv-sync-st').textContent]")
     n = len(pg.evaluate("_calls"))

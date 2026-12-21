@@ -1,4 +1,4 @@
-"""№1514 (17.12, владелец, телефон): прислал фото чека с «Посмотри, пожалуйста» — Лира ответила о фото, но в расходы не
+"""№1514 (17.12, владелец, телефон): прислал фото чека с «Посмотри, пожалуйста» — Катя ответила о фото, но в расходы не
 записала; следом голосом «по этому чеку, пожалуйста, добавь в мои расходы» — «я не вижу фото чека в этом сообщении».
 Слои, которые дали сбой, и что теперь (компьютер и телефон одинаково):
 1) фото без просьбы («посмотри», «вот», без слов) — программа сначала смотрит, не чек ли это; чек — «Это чек — …, итого X.
@@ -11,7 +11,7 @@
 import json, os, shutil, subprocess, sys, tempfile, time
 from datetime import date
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import money as MM  # noqa: E402
 
@@ -25,7 +25,7 @@ def ok(c, m):
 
 
 ASK = ["у этому чеку Пожалуйста добавь в мои расходы", "по этому чеку добавь в мои расходы", "добавь этот чек в расходы",
-       "по чеку запиши в расходы", "Лира, по этому чеку, пожалуйста, добавь в мои расходы", "с фото запиши в расходы"]
+       "по чеку запиши в расходы", "Катя, по этому чеку, пожалуйста, добавь в мои расходы", "с фото запиши в расходы"]
 node = shutil.which("node")
 js = json.loads(subprocess.run([node, "-e", "global.window=globalThis;require(process.argv[3]);const M=require(process.argv[1]);"
                                 "console.log(JSON.stringify(JSON.parse(process.argv[2]).map(t=>(M.parse(t,'BYN')||{}).op)))",

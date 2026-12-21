@@ -1,15 +1,15 @@
 """«Главная»: поиск по студии и «Почта» (30.10, владелец: «Добавил почту, и теперь не могу понять, как увидеть например
-последние письма.. Лира у нас большая очень, много настроек и разделов. Может быть на „Главная“… такую поисковую форму,
+последние письма.. Катя у нас большая очень, много настроек и разделов. Может быть на „Главная“… такую поисковую форму,
 чтобы прямо моментально можно было найти любой раздел или настройку? …под слепком знаний. И может здесь показывать
 последние письма с почты красиво, если почта подключена»).
 Поиск: под «Слепком знаний»; разделы, настройки внутри разделов (переход с подсветкой), слова людей («письма», «пароль»,
-«скорость голоса»), «Вопрос — ответ»; стрелки/Enter/Esc; Ctrl+K — из любого раздела; ничего — «Спросить Лиру».
+«скорость голоса»), «Вопрос — ответ»; стрелки/Enter/Esc; Ctrl+K — из любого раздела; ничего — «Спросить Катю».
 Почта: пять писем, новые — жирно с точкой, «N новых»; нажали — письмо целиком; нет почты — карточки нет."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -20,7 +20,7 @@ def ok(c, m):
 
 
 MAIL = [{"uid": "41", "from": "Анна Петрова <anna@example.com>", "subject": "Договор на ноябрь", "date": "Fri, 30 Oct 2026 11:05:00 +0300", "snippet": "Михаил, добрый день! Прикладываю договор", "unread": True, "files": ["dogovor.pdf"]},
-        {"uid": "40", "from": "GitHub <noreply@github.com>", "subject": "[dewiar-app] New issue #30", "date": "Thu, 29 Oct 2026 18:40:00 +0300", "snippet": "Opened by someone", "unread": False, "files": []},
+        {"uid": "40", "from": "GitHub <noreply@github.com>", "subject": "[katya3-app] New issue #30", "date": "Thu, 29 Oct 2026 18:40:00 +0300", "snippet": "Opened by someone", "unread": False, "files": []},
         {"uid": "39", "from": "shop@ozon.ru", "subject": "Заказ доставлен", "date": "Mon, 26 Oct 2026 09:00:00 +0300", "snippet": "", "unread": False, "files": []}]
 GUIDE = [{"id": "home-tv-mail-calendars", "title": "Умный дом, телевизор, почта и календари", "group": "Каждый день", "where": ["pc"], "lead": "почту читает", "how": ["Почта: пароль приложения"], "say": [], "tips": []}]
 CORE = r"""
@@ -36,7 +36,7 @@ CORE = r"""
   ready(); })();
 """.replace("MAIL", json.dumps(MAIL, ensure_ascii=False)).replace("GUIDE", json.dumps(GUIDE, ensure_ascii=False)).replace("window.MAILON = true", "window.MAILON = true")
 CORE = CORE.replace(json.dumps(MAIL, ensure_ascii=False) + "ON", "MAILON")   # MAILON не подменять
-SHOT = os.environ.get("DEWIAR_SHOTS")
+SHOT = os.environ.get("KATYA3_SHOTS")
 res = lambda pg: pg.evaluate("[...document.querySelectorAll('#fd-res .fd-row b')].map(b => b.textContent)")
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
@@ -98,7 +98,7 @@ with sync_playwright() as p:
     pg.keyboard.press("Control+k"); pg.wait_for_timeout(300); pg.keyboard.type("умный дом"); pg.wait_for_timeout(400)
     ok(any(h["k"] == "qa" for h in pg.evaluate("FD.hits")) or len(pg.evaluate("FD.hits")) > 0, "«Вопрос — ответ» тоже в поиске")
     pg.fill("#fd-q", ""); pg.keyboard.type("абракадабра"); pg.wait_for_timeout(300)
-    ok(pg.is_visible("#fd-ask") and "Ничего не нашлось" in pg.inner_text("#fd-res"), "ничего — «Спросить Лиру»")
+    ok(pg.is_visible("#fd-ask") and "Ничего не нашлось" in pg.inner_text("#fd-res"), "ничего — «Спросить Катю»")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
     ok(pg.is_hidden("#fd-res") and pg.input_value("#fd-q") == "", "Esc — очищено и закрыто")
     pg.set_viewport_size({"width": 760, "height": 900}); pg.wait_for_timeout(200)

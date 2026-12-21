@@ -1,9 +1,9 @@
-"""Идея-ошибка №532 (03.12): «громкость плеера Dewiar залипает на 10%: ставлю 5% — ползунок возвращается на 10». Голосом
+"""Идея-ошибка №532 (03.12): «громкость плеера YaPro Katya_3 Осмысление залипает на 10%: ставлю 5% — ползунок возвращается на 10». Голосом
 «тише» — по-прежнему не ниже 10 % (дальше неслышно); руками ползунком — и 5 %, и 1 %: при громкой системе 10 % — громко."""
 import os
 import sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -1,12 +1,12 @@
 """«Пульт» после 1.0.7 (владелец 16.11, 17:18: «напоминание на 22 часа — ощущение, что точка должна стоять слева сверху,
 как на обычных часах»; 16:19: «в моменты, когда тихо и блок пустой, — что-то из новых трендов, Лирин пересказ»):
 - циферблат как у часов: 12 наверху, 3 справа; стрелка — «сейчас»; будущее (12 ч) — внешняя дорожка, прошлое — внутренняя;
-- тихо (за день ещё ничего) — в ленте «Сегодня» одна находка Радара с «Сутью от Лиры», нажатие — Радар."""
+- тихо (за день ещё ничего) — в ленте «Сегодня» одна находка Радара с «Сутью от Кати», нажатие — Радар."""
 import json, math, os, sys, time, urllib.parse
 from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 

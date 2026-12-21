@@ -11,7 +11,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -56,8 +56,8 @@ with sync_playwright() as p:
 
     clear()
     ok(q("поставь таймер на 5 минут") == "Таймер на 5 минут." and len(al()) == 1, "таймер поставлен")
-    r = q("Лира, отмени")
-    ok(r == "Таймер отменён." and not al(), f"«Лира, отмени» сразу после таймера — снят: {r!r} {al()}")
+    r = q("Катя, отмени")
+    ok(r == "Таймер отменён." and not al(), f"«Катя, отмени» сразу после таймера — снят: {r!r} {al()}")
     ok(q("отмени") is None, "второй раз «отмени» — уже нечего (решает модель или «стоп»)")
     q("напомни через 10 минут позвонить маме")
     pg.evaluate("lastMade.at -= 180000")
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     r = q("нет, не надо")
     ok(r == "Напоминание отменено." and not al(), f"«нет, не надо» после напоминания — снято: {r!r}")
 
-    r = q("Лира, поставь будильник")
+    r = q("Катя, поставь будильник")
     ok(r == "На какое время поставить будильник?" and not al(), f"«поставь будильник» без времени — спрашивает время: {r!r}")
     r = q("На 7:30")
     a = al()
@@ -109,15 +109,15 @@ with sync_playwright() as p:
     pg.evaluate("D.alarmSet(JSON.stringify({ id: 'a2', title: 'Будильник', kind: 'alarm', at: (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(8, 30, 0, 0); return +d; })() }))")
     r = q("выключи будильник на 8:30")
     ok([x[0] for x in al()] == ["a1"] and "снят" in (r or ""), f"два будильника — «на 8:30» снимает тот: {r!r} {al()}")
-    r = q("Лира, отмени будильник")
+    r = q("Катя, отмени будильник")
     ok(not al() and "снят" in (r or ""), f"«отмени будильник» — снят: {r!r}")
     ok(q("отмени будильник") is None, "будильников нет — решает модель")
     pg.evaluate("for (const [id, h] of [['b1', 6], ['b2', 9]]) D.alarmSet(JSON.stringify({ id, title: 'Будильник', kind: 'alarm', at: Date.now() + h * 3600e3 }))")
     r = q("удали все будильники")
     ok(not al() and r == "Сняла будильники: 2.", f"«удали все будильники» — все: {r!r}")
 
-    pg.evaluate("history.push({ role: 'user', content: 'как зовут кота Шрёдингера' }, { role: 'assistant', content: 'У кота Шрёдингера нет имени — он мысленный эксперимент.', who: 'lira' })")
-    for t in ("повтори", "Лира, повтори", "что ты сказала?", "не расслышал", "скажи ещё раз"):
+    pg.evaluate("history.push({ role: 'user', content: 'как зовут кота Шрёдингера' }, { role: 'assistant', content: 'У кота Шрёдингера нет имени — он мысленный эксперимент.', who: 'katya' })")
+    for t in ("повтори", "Катя, повтори", "что ты сказала?", "не расслышал", "скажи ещё раз"):
         r = q(t)
         ok(r == "У кота Шрёдингера нет имени — он мысленный эксперимент.", f"«{t}» — тот же ответ ещё раз, без модели: {r!r}")
     ok(q("повтори таблицу умножения") is None, "«повтори таблицу умножения» — вопрос модели")
@@ -148,7 +148,7 @@ with sync_playwright() as p:
 
     # погода: следом «а завтра?», «а в Москве?»
     r = pg.evaluate("""async () => { const seen = [];
-      window.dewiarWeb = async (k, u) => { seen.push(u); return { text: JSON.stringify(/geocoding/.test(u)
+      window.katya3Web = async (k, u) => { seen.push(u); return { text: JSON.stringify(/geocoding/.test(u)
         ? { results: [{ name: /Moskv|%D0%9C%D0%BE%D1%81|Москв/.test(decodeURIComponent(u)) ? 'Москва' : 'Минск', latitude: 53.9, longitude: 27.5 }] }
         : { current: { temperature_2m: -3, apparent_temperature: -7, weather_code: 3, wind_speed_10m: 4 },
             daily: { time: ['a', 'b', 'c'], temperature_2m_min: [-5, -8, -9], temperature_2m_max: [-1, -2, -3], weather_code: [3, 71, 3], precipitation_probability_max: [10, 60, 5] } }) }; };

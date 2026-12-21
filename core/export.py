@@ -2,7 +2,7 @@
 
 PDF из страницы (презентации, отчёта, дашборда) печатает браузер, который уже есть на компьютере, без окон
 (headless, свой временный профиль): Edge есть в каждой Windows, на Linux — Chrome / Chromium / Edge / Brave /
-Яндекс Браузер; DEWIAR_PDF_BROWSER задаёт свой. Шаблон презентаций (skills/slides/deck.html) задаёт @media print —
+Яндекс Браузер; KATYA3_PDF_BROWSER задаёт свой. Шаблон презентаций (skills/slides/deck.html) задаёт @media print —
 каждый слайд выходит отдельной страницей 16:9; презентации без таких правил их подкладывает _printable.
 Браузера нет — честно говорим и предлагаем открыть страницу и «Печать → Сохранить как PDF».
 """
@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-log = logging.getLogger("dewiar.export")
+log = logging.getLogger("katya3.export")
 WIN = os.name == "nt"
 
 
@@ -24,7 +24,7 @@ class ExportError(Exception):
 
 
 def downloads_dir():
-    """Папка «Загрузки» (создаёт, если нет): Windows — известная папка, Linux — xdg-user-dir; DEWIAR_DOWNLOADS — своя."""
+    """Папка «Загрузки» (создаёт, если нет): Windows — известная папка, Linux — xdg-user-dir; KATYA3_DOWNLOADS — своя."""
     d = None
     if WIN:
         try:
@@ -40,8 +40,8 @@ def downloads_dir():
         except (OSError, subprocess.SubprocessError):
             pass
     d = d or Path.home() / ("Downloads" if WIN or (Path.home() / "Downloads").exists() else "Загрузки")
-    if os.environ.get("DEWIAR_DOWNLOADS"):
-        d = Path(os.environ["DEWIAR_DOWNLOADS"])
+    if os.environ.get("KATYA3_DOWNLOADS"):
+        d = Path(os.environ["KATYA3_DOWNLOADS"])
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -64,8 +64,8 @@ def unique(path):
 
 def find_browser():
     """Путь к браузеру на движке Chromium (умеет --print-to-pdf) или None."""
-    if os.environ.get("DEWIAR_PDF_BROWSER"):
-        return os.environ["DEWIAR_PDF_BROWSER"]
+    if os.environ.get("KATYA3_PDF_BROWSER"):
+        return os.environ["KATYA3_PDF_BROWSER"]
     if WIN:
         roots = [os.environ.get(k, "") for k in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA")]
         rel = [r"Microsoft\Edge\Application\msedge.exe", r"Google\Chrome\Application\chrome.exe",
@@ -97,7 +97,7 @@ def find_browser():
 
 # правила печати для презентации без своих: каждый слайд (section/.slide) — страница 1280×720, служебные кнопки скрыты,
 # цвета фона печатаются
-PRINT_DECK = ("<style id=\"dewiar-print\">@media print{@page{size:1280px 720px;margin:0}html,body{height:auto!important;margin:0!important;padding:0!important;"
+PRINT_DECK = ("<style id=\"katya3-print\">@media print{@page{size:1280px 720px;margin:0}html,body{height:auto!important;margin:0!important;padding:0!important;"
               "overflow:visible!important}.slide,section.slide,.deck>section,.slides>section,body>section,main>section{display:flex!important;"
               "flex-direction:column;position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;"
               "transform:none!important;width:1280px!important;height:720px!important;min-height:0!important;overflow:hidden!important;"
@@ -277,7 +277,7 @@ def _printable(src, scripts=True, root=None):
     try:
         tmp.write_text(print_html(html, scripts), encoding="utf-8")
     except OSError:
-        tmp = Path(tempfile.mkdtemp(prefix="dewiar-print-")) / tmp.name
+        tmp = Path(tempfile.mkdtemp(prefix="katya3-print-")) / tmp.name
         tmp.write_text(print_html(html, scripts), encoding="utf-8")
     return tmp, True
 
@@ -286,7 +286,7 @@ def html_to_pdf(src, dst, timeout=90, root=None):
     """Страница → PDF браузером без окна. root — откуда странице можно брать файлы (папка задачи; по умолчанию — папка
     самой страницы). -> путь к PDF."""
     root = os.path.realpath(root or Path(src).parent)
-    if not os.environ.get("DEWIAR_PDF_BROWSER"):
+    if not os.environ.get("KATYA3_PDF_BROWSER"):
         p, temp = _printable(src, scripts=True)               # Playwright: скрипты есть, файлы — только из папки задачи
         try:
             got = _pw_pdf(p, dst, root, timeout)
@@ -367,7 +367,7 @@ def _print_jail(root, out_dir, prof, br):
     """Linux с работающим bwrap: браузер печати видит только систему (/usr, /etc без ключей сетей, /opt, шрифты), папку
     задачи (чтение), папку для PDF и свой временный профиль; сети нет совсем (--unshare-all). Четвёртая рецензия:
     страница без Playwright уводила себя на file:///…/.ssh/id_rsa — и он печатался в PDF. -> префикс команды или []."""
-    if WIN or sys.platform == "darwin" or os.environ.get("DEWIAR_PDF_JAIL") == "0":
+    if WIN or sys.platform == "darwin" or os.environ.get("KATYA3_PDF_JAIL") == "0":
         return []
     try:
         import sandbox as S
@@ -402,7 +402,7 @@ def _html_to_pdf(src, dst, timeout=90, root=None):
                           "«Печать → Сохранить как PDF»")
     src, dst = Path(src).resolve(), Path(dst)
     root = os.path.realpath(root or src.parent)
-    prof = tempfile.mkdtemp(prefix="dewiar-pdf-")              # свой профиль: не мешаем открытому браузеру человека
+    prof = tempfile.mkdtemp(prefix="katya3-pdf-")              # свой профиль: не мешаем открытому браузеру человека
     # скрипты страницы выключены CSP печатной копии (_printable scripts=False; четвёртая рецензия: location =
     # file:///…/.ssh/id_rsa печатал чужой файл). --blink-settings=scriptEnabled=false headless-печать не переносит: PDF нет.
     cmd = [br, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars",

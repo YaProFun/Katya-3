@@ -5,10 +5,10 @@
 запомнить — как раньше, только во «Входящие»."""
 import base64, os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
-os.environ["DEWIAR_WORKSPACE"] = str(tmp / "ws")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -24,7 +24,7 @@ from workspace import Workspace  # noqa: E402
 e = AD.DirectMixin.__new__(AD.DirectMixin)
 e.workspace = Workspace(None)
 e.workspace.ensure()
-root = Path(os.environ["DEWIAR_WORKSPACE"])
+root = Path(os.environ["KATYA3_WORKSPACE"])
 DOC = "Полис ОСАГО № ХХХ 0123456789\nДействует до 14.03.2027\nСтраховая: Ромашка-Страх\n"
 f = lambda name, body: {"name": name, "b64": base64.b64encode(body.encode()).decode()}  # noqa: E731
 

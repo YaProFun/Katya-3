@@ -3,7 +3,7 @@
 «занятостью» не считает (пул большой, никого не держит), имя — по-русски, а для списка писем берётся только начало письма."""
 import os, re, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

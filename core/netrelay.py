@@ -1,11 +1,11 @@
-"""Ретранслятор Сети Лиры (0.92, владелец 12.11: «чтобы держала любое количество пользовательских мощностей… основа для
-устойчивой надёжной Лиры»).
+"""Ретранслятор Сети Кати (0.92, владелец 12.11: «чтобы держала любое количество пользовательских мощностей… основа для
+устойчивой надёжной Кати»).
 
 Раньше каждая нода держала длинный опрос /net/pull прямо в PHP сайта — один обработчик PHP на ноду, поэтому на связи было
 не больше 16 нод разом. Теперь ноды держат одно лёгкое соединение WebSocket с этой службой (asyncio: тысячи соединений —
 мегабайты памяти), а сайт трогается только по делу:
 
-  нода ──WebSocket── ретранслятор ──HTTP с ключом исполнителя── cloud.php (liranet.php: /net/relay/*)
+  нода ──WebSocket── ретранслятор ──HTTP с ключом исполнителя── cloud.php (katyanet.php: /net/relay/*)
 
 • hello  — нода пришла со своим ключом (nk-…): сайт проверяет ключ, бан, место (net_max_nodes на человека) → её номера;
 • beat   — раз в BEAT с (и сразу, когда кто-то пришёл, ушёл, освободился): кто на связи и кто свободен → сайт отмечает
@@ -16,10 +16,10 @@
 Протокол задания тот же, что у опроса: job {id, port, body} → done {id, code, body}. Нода, которая не дошла сюда (нет
 маршрута в nginx, старая программа), работает по-старому — опросом PHP.
 
-Запуск — служба dewiar-relay (тот же пользователь и /etc/dewiar-runner.env, что у исполнителя; ставит её автообновление
+Запуск — служба katya3-relay (тот же пользователь и /etc/katya3-runner.env, что у исполнителя; ставит её автообновление
 сервера): python3 netrelay.py. Слушает RELAY_HOST:RELAY_PORT (служба — 0.0.0.0:8790: входной nginx может стоять на другой
 машине домашней сети); снаружи — через nginx: location /dwrapp/relay (с Upgrade).
-«Канал Лиры» (1.1.26): тот же ретранслятор будит устройства людей — путь /dwrapp/relay/chan, заголовок X-Chan: темы
+«Канал Кати» (1.1.26): тот же ретранслятор будит устройства людей — путь /dwrapp/relay/chan, заголовок X-Chan: темы
 (до 8 через запятую, по 40 знаков — HMAC сайта, cloud/chan.php). Ключ не нужен: в будильнике нет данных, только «загляни»,
 а тему знает лишь тот, кто вошёл. Сайт кладёт будильники в свой журнал; служба одним длинным опросом /chan/wait забирает
 их и шлёт {"wake": тема, "from": кто} соединениям темы. Пока никого на канале нет — сайт не спрашиваем.
@@ -43,7 +43,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wsmini  # noqa: E402
 
-VERSION = 3                # 2 — «Канал Лиры» (1.1.26), 3 — телефон длинным запросом (1.1.28)
+VERSION = 3                # 2 — «Канал Кати» (1.1.26), 3 — телефон длинным запросом (1.1.28)
 BEAT = 10                  # с между «пульсами» сайту (раньше — если кто-то пришёл, ушёл или освободился)
 PING = 25                  # с между «жив?» ноде (nginx по умолчанию рвёт молчание через 60 с)
 DEAD = 75                  # с без единого сообщения от ноды — соединение закрываем
@@ -55,13 +55,13 @@ CHAN_TOPIC = re.compile(r"[0-9a-f]{40}")
 CHAN_TOPICS = 8            # тем на одно соединение канала
 CHAN_PER_IP = 64           # соединений канала с одного адреса (за одним роутером — семья, офис)
 # сколько устройств держать на канале: каждое — ещё два соединения у входного nginx (worker_connections часто 768–1024 на
-# процесс); сверх предела устройство просто опрашивает, как раньше. Поднять — RELAY_CHAN_MAX в /etc/dewiar-runner.env
+# процесс); сверх предела устройство просто опрашивает, как раньше. Поднять — RELAY_CHAN_MAX в /etc/katya3-runner.env
 # (вместе с worker_connections nginx), 0 — канал выключен
 CHAN_MAX = int(os.environ.get("RELAY_CHAN_MAX", "600"))
 HOLD = 50                  # с — сколько держать длинный запрос телефона (nginx: proxy_read_timeout у /dwrapp/relay — час)
 SEQ_KEEP = 50000           # тем с номером последнего будильника помним не больше (старые забываем первыми)
 LISTEN_AFTER = 300         # с — столько ещё слушать сайт после последнего запроса телефона (между запросами — доли секунды)
-log = logging.getLogger("dewiar.relay")
+log = logging.getLogger("katya3.relay")
 
 
 class Site:
@@ -146,7 +146,7 @@ class Relay:
         self.ws_ok = 0              # сколько нод пришло по WebSocket с начала работы (маршрут nginx жив)
         self.tries = {}             # адрес -> времена неудачных входов (больше HELLO_MAX в минуту — отказ, сайт не дёргаем)
         self.server = None
-        self.chans = set()          # «Канал Лиры»: соединения устройств
+        self.chans = set()          # «Канал Кати»: соединения устройств
         self.by_topic = {}          # тема -> {соединения}
         self.chan_woke = 0          # сколько будильников разослано с начала работы
         self.chan_full = 0          # сколько раз не пустили: канал полон (предел CHAN_MAX)
@@ -251,7 +251,7 @@ class Relay:
             self.changed.set()
 
     async def chan_ws(self, reader, writer, h, peer):
-        """«Канал Лиры»: устройство ждёт будильники своих тем."""
+        """«Канал Кати»: устройство ждёт будильники своих тем."""
         key = h.get("sec-websocket-key", "")
         topics = list(dict.fromkeys(t for t in re.split(r"[,\s]+", h.get("x-chan", "")) if CHAN_TOPIC.fullmatch(t)))[:CHAN_TOPICS]
         if not key or not topics:
@@ -542,10 +542,10 @@ class Relay:
 
 def main():
     logging.basicConfig(level=logging.DEBUG if os.environ.get("RELAY_DEBUG") else logging.INFO, format="%(asctime)s %(message)s")
-    url = os.environ.get("DEWIAR_CLOUD_URL") or ""
-    key = os.environ.get("DEWIAR_RUNNER_KEY") or ""
+    url = os.environ.get("KATYA3_CLOUD_URL") or ""
+    key = os.environ.get("KATYA3_RUNNER_KEY") or ""
     if not url or len(key) < 24:
-        sys.exit("нужны DEWIAR_CLOUD_URL и DEWIAR_RUNNER_KEY (/etc/dewiar-runner.env)")
+        sys.exit("нужны KATYA3_CLOUD_URL и KATYA3_RUNNER_KEY (/etc/katya3-runner.env)")
     r = Relay(url, key, os.environ.get("RELAY_HOST", "127.0.0.1"), int(os.environ.get("RELAY_PORT", "8790")))
     try:
         asyncio.run(r.run())

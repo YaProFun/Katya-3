@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -109,7 +109,7 @@ ok('name="pd_need" value="1"' in h, "серверу — как раньше: б�
 
 # ---------- №1105 ----------
 js = (ROOT / "android/www-src/app/06-ears-voice.js").read_text(encoding="utf-8")
-ok(js.count("слушать будет сервер Dewiar, а ваша модель останется") == 2, "подсказка про вход: своя модель останется")
+ok(js.count("слушать будет сервер YaPro Katya_3 Осмысление, а ваша модель останется") == 2, "подсказка про вход: своя модель останется")
 
 # ---------- №1110: рамка вокруг ползунка громкости после щелчка ----------
 from playwright.sync_api import sync_playwright  # noqa: E402

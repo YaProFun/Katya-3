@@ -1,5 +1,5 @@
-"""После сна — «Connection refused» к dewiar.pro три минуты (владелец 15.11, Ubuntu: «ушёл в сон, после включения — не могу
-подключиться к dewiar.pro, а в браузере открывается… прошло 3 минуты и заработало»). Сайт стоит дома; «дома — напрямую»
+"""После сна — «Connection refused» к katya3.local три минуты (владелец 15.11, Ubuntu: «ушёл в сон, после включения — не могу
+подключиться к katya3.local, а в браузере открывается… прошло 3 минуты и заработало»). Сайт стоит дома; «дома — напрямую»
 проверили, пока сеть после сна ещё не поднялась, и 3 минуты (LAN_BAD_SEC) не пробовали, а по имени изнутри дома роутер не
 пускает (нет «петли») — отказ. Теперь: 1) после сна домашний адрес проверяется заново при первом же запросе;
 2) по имени отказали сразу («refused») — домашний адрес проверяется тут же, и запрос идёт туда; 3) приветствие «С
@@ -7,7 +7,7 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -21,7 +21,7 @@ def ok(c, m):
 import httpx  # noqa: E402
 import net  # noqa: E402
 
-PUB, LAN = "https://dewiar-home.example/dwrapp/", "http://192.168.1.46:9099/dwrapp/"
+PUB, LAN = "https://katya3-home.example/dwrapp/", "http://192.168.1.46:9099/dwrapp/"
 net.lan_seen = True                                   # домашний компьютер владельца (бывал дома у сервера)
 net.set_lan(PUB, LAN, "lid-1")
 net._lan["ok_until"], net._lan["bad_until"] = 0.0, time.time() + 170      # проверили при сне — «не дома» ещё 3 минуты

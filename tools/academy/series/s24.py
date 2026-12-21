@@ -8,7 +8,7 @@ TAG = "Один бот — отвечает то устройство, что н
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="m9 13 8-6"/></svg>'
 SCENES = ["title", "problem", "account", "who", "reserve", "how", "end"]
-POS = {"problem": "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"}
+POS = {"problem": "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"}
 CSS = KIT_CSS + KIT2_CSS + """
 #plane svg { stroke: var(--tg); }
 .phone .scr.tgc { padding: 0; background: #dfe8ef; position: relative; }
@@ -64,19 +64,19 @@ HTML = """
       <div class="row" id="w1"><i>🖥</i>Рабочий компьютер · вчера<em>в запасе</em></div>
       <div class="row" id="w2"><i>📱</i>Телефон<em>в запасе</em></div>
       <div class="line" id="wl">Отвечает: <b>Ноутбук (этот компьютер)</b> · запасные: Рабочий, Телефон</div></div>
-    <div class="say" id="q1">«Лира, напомни завтра позвонить маме»</div>
+    <div class="say" id="q1">«Катя, напомни завтра позвонить маме»</div>
     <div id="one">✉️ Одно сообщение <em>→</em> один ответ <em>· без дублей</em></div>
     <div id="steps">
       <div class="stp" id="st0"><small>Компьютер включён</small><div class="ic"><span>💻</span><span class="off">🖥</span></div><b>Отвечает ноутбук</b><p>С ним вы говорили последним</p></div>
       <div class="stp" id="st1"><small>Компьютеры выключены</small><div class="ic"><span class="off">💻</span><span>📱</span></div><b>Отвечает телефон</b><p>«Отвечать с телефона» включено само</p></div>
-      <div class="stp" id="st2"><small>Никого на связи</small><div class="ic"><span class="off">📱</span><span>☁️</span></div><b>Отвечает сервер Dewiar</b><p>«Компьютер и телефон сейчас не на связи — отвечаю сам»</p></div></div>
+      <div class="stp" id="st2"><small>Никого на связи</small><div class="ic"><span class="off">📱</span><span>☁️</span></div><b>Отвечает сервер YaPro Katya_3 Осмысление</b><p>«Компьютер и телефон сейчас не на связи — отвечаю сам»</p></div></div>
     <div class="card" id="studio"><div class="hd"><i>✈️</i><div><h3>Telegram</h3><small>Студия → «Подключение» → «Telegram — ассистент в телефоне»</small></div></div>
       <div class="who">Отвечает: Ноутбук (этот компьютер) · запасные: Рабочий, Телефон</div>
       <div class="row"><i>🌙</i>Отвечать, когда компьютер выключен<span class="tgl on"><i></i></span></div>
       <div class="row"><i>🎙</i>На голосовые — отвечать и голосом<span class="tgl on"><i></i></span></div></div>
   </div>
   <div class="layer" id="L-phone"><div class="phone"><div class="scr tgc">
-    <div class="tgh"><img src="../../../../data/avatars/lira.webp" alt=""><div><b>Лира</b><small id="tgs">в сети</small></div></div>
+    <div class="tgh"><img src="../../../../data/avatars/katya.webp" alt=""><div><b>Катя</b><small id="tgs">в сети</small></div></div>
     <div class="tgm"><div class="bub me" id="m1">Что у меня завтра?</div><div class="typing" id="ty"><i></i><i></i><i></i></div>
       <div class="bub" id="m2">Завтра:<br>🦷 10:00 — стоматолог<br>📞 15:00 — созвон с Анной<small>ответил телефон · ноутбук выключен</small></div></div></div></div></div>
 """

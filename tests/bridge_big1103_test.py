@@ -4,7 +4,7 @@
 Теперь предел больше, а всё сверх MSG_MAX получает отказ словами, связь остаётся и следующий вопрос уходит."""
 import json, os, socket, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -4,7 +4,7 @@ file:///…/settings.html?token=…» — некрасиво и показыва
 Esc и щелчок мимо — нет; поле ввода — своё же (askText)."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     pg.screenshot(path="/tmp/claude-0/dialog-light.png")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(250)
     ok(pg.evaluate("r1") is False and pg.locator(".dwq").count() == 0, "Esc — нет, окно ушло")
-    pg.evaluate("void (window.r2 = ask('Выйти из аккаунта dewiar.pro?'))"); pg.wait_for_timeout(250)
+    pg.evaluate("void (window.r2 = ask('Выйти из аккаунта katya3.local?'))"); pg.wait_for_timeout(250)
     ok(pg.inner_text(".dwq .yes") == "Выйти" and "danger" not in pg.get_attribute(".dwq .yes", "class"), "«Выйти» — не красная")
     pg.keyboard.press("Enter"); pg.wait_for_timeout(250)
     ok(pg.evaluate("r2") is True, "Enter — да")

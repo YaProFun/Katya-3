@@ -1,12 +1,12 @@
-"""Голос на Ubuntu (владелец 29.11): «говорю „Лира“ — слышу звук, что она слышит… второго звука, что уже не слушает, нет»;
-«„Лира как дела“ — звук срабатывает, а в ответ ничего». Причина: короткое «Лира» кончилось раньше, чем быстрый слух выдал
+"""Голос на Ubuntu (владелец 29.11): «говорю „Катя“ — слышу звук, что она слышит… второго звука, что уже не слушает, нет»;
+«„Катя как дела“ — звук срабатывает, а в ответ ничего». Причина: короткое «Катя» кончилось раньше, чем быстрый слух выдал
 имя, и сверку он назначал СЛЕДУЮЩЕЙ фразе (utt_id + 1). Имя подтверждала прошлая фраза, а ожидание оставалось — следующая
 («как дела») шла на сверку имени, имени в ней нет → вопрос пропадал с «отбоем»; молчали — не звучало ничего.
 Теперь: сверяем фразу с именем, подтвердилось — следующая фраза вопрос; не подтвердилось или сверять нечего 8 с — «отбой»."""
 import collections, os, queue, sys, threading, time
 from pathlib import Path
 from types import SimpleNamespace
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import engine as E  # noqa: E402
 fails = []
@@ -42,26 +42,26 @@ def make(texts):
     e.wake_checker = lambda: checker
     e.current_stt = lambda: checker
     e.barge_done, e.meeting, e.status = {}, [], {"aec": False}
-    e.aliases = {"lira": ["лира"]}
-    e.personas = SimpleNamespace(wake_map=lambda kids=False: {"лира": "lira"})
-    e.s = SimpleNamespace(get=lambda *k, default=None: {("persona",): "lira"}.get(k, default))
+    e.aliases = {"katya": ["катя"]}
+    e.personas = SimpleNamespace(wake_map=lambda kids=False: {"катя": "katya"})
+    e.s = SimpleNamespace(get=lambda *k, default=None: {("persona",): "katya"}.get(k, default))
     e.emit = lambda kind, **k: e.events.append(kind)
     e.set_state = lambda st: e.states.append(st)
     e.handle_text = lambda t, w, f, forced=None, dur=None: e.asked.append(t)
     e.interrupt = lambda *a, **k: None
     e.play_tone = lambda k: e.tones.append(k)
     e._chatter = collections.deque(maxlen=20)
-    e.state, e.wake_time, e._vosk_wake_word = "idle", 5.0, "лира"
+    e.state, e.wake_time, e._vosk_wake_word = "idle", 5.0, "катя"
     return e
 
 
 pcm = lambda s: b"\0\0" * int(16000 * s)
-# 1) «Лира» (фраза 3), быстрый слух выдал имя после её конца → ждал фразу 4; потом «как дела» (фраза 4)
-e = make(["Лира"])
+# 1) «Катя» (фраза 3), быстрый слух выдал имя после её конца → ждал фразу 4; потом «как дела» (фраза 4)
+e = make(["Катя"])
 e.vosk_wake_check, e._wake_soft_tone = 4, time.monotonic() - 1
 e.check_q.put(("utt", pcm(0.7), 3)); e.check_q.put(("utt", pcm(1.0), 4))
 E.Engine._check_worker(e)
-ok(e.asked == ["Лира"] and "wake_ok" in e.calls and e.vosk_wake_check == -1, f"имя подтвердилось в той фразе, где оно было: {e.asked} {e.calls}")
+ok(e.asked == ["Катя"] and "wake_ok" in e.calls and e.vosk_wake_check == -1, f"имя подтвердилось в той фразе, где оно было: {e.asked} {e.calls}")
 ok(e.stt_q.qsize() == 1 and "dismiss" not in e.tones and "wake_no" not in e.calls, "«как дела» после имени — вопрос, а не сверка имени (без «отбоя»)")
 
 # 2) быстрый слух ослышался: в прошлой фразе имени нет → «отбой», ожидание снято
@@ -71,12 +71,12 @@ e.check_q.put(("utt", pcm(2.0), 3))
 E.Engine._check_worker(e)
 ok(e.vosk_wake_check == -1 and "wake_no" in e.calls and e.tones == ["dismiss"], f"не подтвердилось — «отбой»: {e.tones} {e.calls}")
 
-# 3) «Лира, как дела» целиком, имя пришло поздно — вопрос идёт, а следующую фразу вопросом не считаем
-e = make(["Лира, как дела"])
+# 3) «Катя, как дела» целиком, имя пришло поздно — вопрос идёт, а следующую фразу вопросом не считаем
+e = make(["Катя, как дела"])
 e.vosk_wake_check, e._wake_soft_tone = 4, time.monotonic() - 1
 e.check_q.put(("utt", pcm(1.6), 3))
 E.Engine._check_worker(e)
-ok(e.asked == ["Лира, как дела"] and getattr(e, "_wake_follow_uid", -1) == -1, "вся фраза — вопрос; следующая чужая фраза — не вопрос")
+ok(e.asked == ["Катя, как дела"] and getattr(e, "_wake_follow_uid", -1) == -1, "вся фраза — вопрос; следующая чужая фраза — не вопрос")
 
 # 4) сверять нечего 8 с — «отбой» в потоке слуха
 src = (ROOT / "core/ears_listen.py").read_text(encoding="utf-8")

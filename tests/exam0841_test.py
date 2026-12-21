@@ -11,9 +11,9 @@
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -47,7 +47,7 @@ ok(Q.agenda_missed(ask, "На сегодня в справке нет запис
 ok(not Q.agenda_missed("Дела и напоминания на сегодня: нет.\n", "Дел на сегодня нет.") and not Q.agenda_missed(ask, "В 23:58 — позвонить маме."),
    "дел правда нет или дело названо — не переспрос")
 sk = (ROOT / "data/skills/morning-brief/SKILL.md").read_text(encoding="utf-8")
-ok("данные «Утра с Лирой»" in sk and "только инструментом weather" in sk and "web_search с запросом «погода сегодня»" not in sk,
+ok("данные «Утра с Катей»" in sk and "только инструментом weather" in sk and "web_search с запросом «погода сегодня»" not in sk,
    "навык morning-brief: есть данные «Утра» — только по ним; погода — weather, не поиском и не по памяти")
 
 songs = "Три проверенных:\n\n1. **«Ветер» — Сплин**. Тёплая\n2. **«Здесь» — Дельфин**. Спокойная\n3. **«Тёплый ветер» — Земфира**."

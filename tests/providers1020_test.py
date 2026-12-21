@@ -4,8 +4,8 @@ VseGPT; AITunnel и Polza.ai убраны). Компьютер, студия и 
 у сервиса есть сейчас (имена меняются), Gemini «models/…» — без приставки, не для разговора (голос, картинки) — не первыми."""
 import json, os, re, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_STATE_DIR"] = tempfile.mkdtemp()
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_STATE_DIR"] = tempfile.mkdtemp()
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

@@ -1,9 +1,9 @@
-"""Идея №48 (29.10): «Добавить настройку: включить/выключить окошко с Лирой всегда сверху». Студия → «Оформление» →
+"""Идея №48 (29.10): «Добавить настройку: включить/выключить окошко с Катей всегда сверху». Студия → «Оформление» →
 «Виджет поверх всех окон» (ui.on_top, по умолчанию — да; с 1.0.71 — нет); виджет при смене зовёт api.set_on_top — окно сразу становится
 обычным (или снова поверх), сторож «поверх окон» на Linux его больше не поднимает; при запуске окно создаётся как выбрано."""
 import os, sys, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

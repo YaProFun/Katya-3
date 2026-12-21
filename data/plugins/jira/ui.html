@@ -1,15 +1,15 @@
 <!doctype html>
 <!-- Своя страница плагина «Jira команды» (25.11, по образцу «Аналитики Jira» владельца: сводка, поток «создано / завершено»,
-     люди, застрявшее; отпуска и граф сотрудничества — не берём: нужны немногим). Связь — только window.dewiar:
+     люди, застрявшее; отпуска и граф сотрудничества — не берём: нужны немногим). Связь — только window.katya3:
      run — действия ЭТОГО плагина (jira_page / jira_sync / jira_check), settings()/saveSettings() — адрес, токен, проекты,
-     openUrl — задача в Jira, ask — «спросить Лиру». Всё, что пришло из Jira, выводится только через esc(). -->
+     openUrl — задача в Jira, ask — «спросить Катю». Всё, что пришло из Jira, выводится только через esc(). -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <title>Jira команды</title>
 <style>
   /* Только цвета студии (светлая и тёмная тема): свои оттенки — смесью с --ink, чтобы читались на любом фоне.
-     Владелец 25.11: «минимум обводок и полосок, приятный дизайн в стиле Лиры». */
+     Владелец 25.11: «минимум обводок и полосок, приятный дизайн в стиле Кати». */
   :root { --cr: var(--accent); --dn: var(--good); --no: var(--bad); --warm: color-mix(in srgb, #E8A317 74%, var(--ink)); }
   [hidden] { display: none !important; }
   .msg { font-size: 13px; color: var(--muted); margin: 0 0 10px; } .msg:empty { display: none; }
@@ -246,13 +246,13 @@
   <h2>Подключить Jira</h2>
   <ol>
     <li><b>Токен.</b> В Jira: аватар справа вверху → «Профиль» → «Персональные токены доступа» → «Создать токен».
-      Имя — например «Dewiar», срок — год или без срока. Скопируйте сразу: второй раз Jira его не покажет.</li>
-    <li><b>Права.</b> Токен видит ровно то же, что вы сами: открывается у вас доска — Лира её тоже увидит, отдельные права не
+      Имя — например «YaPro Katya_3 Осмысление», срок — год или без срока. Скопируйте сразу: второй раз Jira его не покажет.</li>
+    <li><b>Права.</b> Токен видит ровно то же, что вы сами: открывается у вас доска — Катя её тоже увидит, отдельные права не
       нужны. Доски не видно — попросите администратора Jira добавить вас в проект (просмотр проекта). Для сводки по всей
       команде нужен токен того, кто видит все её проекты.</li>
     <li><b>Что загружать.</b> Ссылки на доски (скопируйте адрес открытой доски) или ключи проектов — по одной в строке, «+ Добавить» — ещё одна.
       Пусто — всё, что видит токен. Отпуска и больничные ведёте задачами в отдельном проекте — добавьте и его.</li>
-    <li><b>Обновление.</b> Первая загрузка — несколько минут, дальше Лира сама дотягивает изменённое, когда её спрашивают
+    <li><b>Обновление.</b> Первая загрузка — несколько минут, дальше Катя сама дотягивает изменённое, когда её спрашивают
       или открыта эта страница. Срок токена кончился — создайте новый и вставьте сюда вместо старого.</li>
   </ol>
   <label>Адрес Jira<input type="text" id="s-url" placeholder="https://jira.company.ru" spellcheck="false"></label>
@@ -323,7 +323,7 @@
   const plural = (n, a, b, c) => { const m = Math.abs(n) % 100, k = m % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
   const msg = (t, kind) => { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (kind ? " " + kind : ""); };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function run(tool, args) { const r = await dewiar.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; }
+  async function run(tool, args) { const r = await katya3.run(tool, args || {}); if (!r.ok) throw new Error(r.error || "не получилось"); return r.data; }
   const st = { days: 30, project: "", tab: "ov", drawn: false, person: "", data: null, url: "", busy: false };
 
   const HUES = [212, 152, 32, 280, 350, 190, 100, 250, 15, 320, 60, 170, 230, 300, 0, 130];
@@ -562,8 +562,8 @@
     box.innerHTML = `<h3><span class="who">${ava(p.name)}${esc(p.name)}</span><span class="sub">за ${st.days} ${plural(st.days, "день", "дня", "дней")}</span></h3>
       <div class="grid2"><div><p class="hint">Закрыл · ${num(p.done_count)}</p>${table(p.done, [C.key, C.title, { h: "Когда", n: 1, f: (r) => esc(r.done) }], "Ничего не закрыл за период.")}</div>
       <div><p class="hint">Сейчас в работе</p>${table(p.in_progress, [C.key, C.title, C.age], "Ничего не в работе.")}</div></div>
-      <p style="margin:12px 0 0"><button class="btn small" id="p-ask">Спросить Лиру про ${esc(p.name.split(" ")[0])}</button></p>`;
-    $("#p-ask").onclick = () => dewiar.ask(`Что делал ${p.name} за ${st.days} ${plural(st.days, "день", "дня", "дней")} в Jira? Коротко: что закрыл, что в работе, что застряло.`).catch((e) => msg(e.message, "bad"));
+      <p style="margin:12px 0 0"><button class="btn small" id="p-ask">Спросить Катю про ${esc(p.name.split(" ")[0])}</button></p>`;
+    $("#p-ask").onclick = () => katya3.ask(`Что делал ${p.name} за ${st.days} ${plural(st.days, "день", "дня", "дней")} в Jira? Коротко: что закрыл, что в работе, что застряло.`).catch((e) => msg(e.message, "bad"));
   }
 
   // ---------- карточка задачи: всё по ней, не уходя со страницы ----------
@@ -581,9 +581,9 @@
         ${t.description ? `<h3>Описание</h3><p class="desc">${esc(t.description)}</p>` : ""}
         ${(t.history || []).length ? `<h3>Ход</h3><ol class="hist">${t.history.slice().reverse().map((h) => `<li class="${esc(h.cat)}"><i></i><span><b>${esc(h.to)}</b> · ${esc(h.who)}</span><small>${esc(h.at)}</small></li>`).join("")}</ol>` : ""}
         ${(t.comments || []).length ? `<h3>Последние комментарии</h3>${t.comments.map((c) => `<div class="com"><small>${esc(c.who)} · ${esc(c.at)}</small><p>${esc(c.text)}</p></div>`).join("")}` : ""}
-        <div class="tact"><button class="btn primary" id="t-open">Открыть в Jira</button><button class="btn" id="t-ask">Спросить Лиру</button></div>`;
-      $("#t-open").onclick = () => dewiar.openUrl(t.url).catch((x) => msg(x.message, "bad"));
-      $("#t-ask").onclick = () => dewiar.ask(`Расскажи про задачу ${t.key} в Jira: что нужно, кто делает, что мешает?`).catch((x) => msg(x.message, "bad"));
+        <div class="tact"><button class="btn primary" id="t-open">Открыть в Jira</button><button class="btn" id="t-ask">Спросить Катю</button></div>`;
+      $("#t-open").onclick = () => katya3.openUrl(t.url).catch((x) => msg(x.message, "bad"));
+      $("#t-ask").onclick = () => katya3.ask(`Расскажи про задачу ${t.key} в Jira: что нужно, кто делает, что мешает?`).catch((x) => msg(x.message, "bad"));
     } catch (e) { box.insertAdjacentHTML("beforeend", `<p class="msg bad">${esc(e.message)}</p>`); box.querySelector(".hint").remove(); }
   }
   function closeTask() { $("#task").hidden = true; $("#veil").hidden = true; st.list = "";
@@ -677,7 +677,7 @@
     $("#main").hidden = true; $("#setup").hidden = false;
     if (!$("#s-proj").children.length) projRows([]);
     try {
-      const s = await dewiar.settings(), v = s.values || {};
+      const s = await katya3.settings(), v = s.values || {};
       $("#s-url").value = v.url || ""; projRows(String(v.projects || "").split(/\n|;\s*|,\s*(?=https?:)/).map((x) => x.trim()).filter(Boolean));
       $("#s-token").placeholder = v.token ? "токен сохранён — вставьте новый, чтобы заменить" : "вставьте токен";
     } catch (e) { /* без настроек — пустая форма */ }
@@ -693,7 +693,7 @@
     const b = $("#s-go"); b.disabled = true;
     try {
       const patch = { url, projects }; if (token) patch.token = token;
-      await dewiar.saveSettings(patch);
+      await katya3.saveSettings(patch);
       msg("Проверяю связь с Jira…");
       let who = null, err = null;
       for (let i = 0; i < 6 && !who; i++) { try { who = await run("jira_check"); } catch (e) { err = e; await sleep(700); } }   // сервер плагина перезапускается с новыми настройками

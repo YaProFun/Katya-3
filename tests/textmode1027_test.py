@@ -1,7 +1,7 @@
 """YouTube 26.10: «Выключил микрофон и синтез речи, свернул виджет в трей… она стала вызывать инструмент, и виджет
 развернулся с подтверждением… текста было много и он мелкий… в чате не было информации о выполнении команды… добавить
 переключение в текстовый режим (без распознавания, без синтеза, с инструментами в чате)». И: llama.cpp с долгим разбором
-вопроса — «Dewiar прерывал генерацию». Студия → «Чат»:
+вопроса — «YaPro Katya_3 Осмысление прерывал генерацию». Студия → «Чат»:
 - «Текстовый режим»: микрофон выключен, голос выключен (прежний запомнен и возвращается), виджет на «Выполнить?» не
   выскакивает — открывается «Чат»;
 - «Выполнить?» — карточкой в ленте (крупно, кнопки «Выполнить / Не надо»), ответ закрывает вопрос;
@@ -10,9 +10,9 @@
 import asyncio, json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
+PY = os.environ.get("KATYA3_PY") or sys.executable
 fails = []
 
 
@@ -39,11 +39,11 @@ tmp = Path(tempfile.mkdtemp())
 LLM, PORT = free(), free()
 mock = subprocess.Popen([sys.executable, str(TESTS / "mock_llm.py"), str(LLM)], env=dict(os.environ, MOCK_LOG=str(tmp / "a.log")))
 cfg = tmp / "cfg"; cfg.mkdir()
-(cfg / "settings.json").write_text(json.dumps({"persona": "lira", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
+(cfg / "settings.json").write_text(json.dumps({"persona": "katya", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done"},
                                                "stt": {"engine": "vosk"}, "tts": {"engine": "piper", "v2": True}, "updates": {"auto_check": False},
                                                "llm": {"active": "m", "profiles": {"m": {"name": "Мок", "kind": "openai", "base_url": f"http://127.0.0.1:{LLM}/v1", "model": "mock"}}}}))
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8")
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8")
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -73,8 +73,8 @@ try:
             if pg.is_visible("#ch-ask"):
                 break
         ok(pg.is_visible("#ch-ask") and "Выполнить" in pg.inner_text("#ch-ask"), f"«Выполнить?» — карточкой в ленте: {pg.inner_text('#ch-ask')[:120]!r}")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.locator("#ch-box").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/textmode-ask.png")
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.locator("#ch-box").screenshot(path=os.environ["KATYA3_SHOTS"] + "/textmode-ask.png")
         fs = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#ch-ask .q')).fontSize)")
         ok(fs >= 15, f"вопрос — крупным текстом ({fs}px)")
         pg.click("#ch-ask [data-a='no']")
@@ -83,8 +83,8 @@ try:
             if "отказано" in pg.inner_text("#ch-msgs"):
                 break
         ok(not pg.is_visible("#ch-ask"), "ответили — вопрос закрылся")
-        if os.environ.get("DEWIAR_SHOTS"):
-            pg.locator("#ch-box").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/textmode-steps.png")
+        if os.environ.get("KATYA3_SHOTS"):
+            pg.locator("#ch-box").screenshot(path=os.environ["KATYA3_SHOTS"] + "/textmode-steps.png")
         ok("отказано" in pg.inner_text("#ch-msgs"), f"в ленте — «Разрешение на … — отказано»: {pg.inner_text('#ch-msgs')[-300:]!r}")
         log = [json.loads(x) for x in (tmp / "st" / "chat.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
         last = [x for x in log if x["role"] == "assistant"][-1]

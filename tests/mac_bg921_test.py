@@ -3,7 +3,7 @@
 серый цвет окна по умолчанию. Теперь подложка страницы и окно — в цвет самой студии (match_page_bg после загрузки)."""
 import os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 bad = 0
 def ok(c, m):

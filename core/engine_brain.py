@@ -1,8 +1,8 @@
-"""Движок Dewiar: лёгкий режим для слабого компьютера, прокси к серверам Dewiar, облако Dewiar и автоматический выбор
+"""Движок YaPro Katya_3 Осмысление: лёгкий режим для слабого компьютера, прокси к серверам YaPro Katya_3 Осмысление, Legasy Brain 🧠 и автоматический выбор
 «мозга», базы знаний персонажа, распознавание аудиофайлов и голосовых из Telegram, голосовой ответ в Telegram.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Связи: net.py (прокси), cloud.py и cloud.php (облако, /netcfg, /models), device.py (мощность, план лёгкого режима),
-account.py (вход dewiar.pro, базы знаний). _ensure_brain и _account_cloud сами меняют настройки «Мозга»;
+account.py (вход katya3.local, базы знаний). _ensure_brain и _account_cloud сами меняют настройки «Мозга»;
 ручной выбор модели (_brain_manual, ставит engine_commands.py) _ensure_brain час не перебивает."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
 
@@ -24,11 +24,11 @@ class BrainMixin:
         return "piper" if self.s.get("device", "light") else "vosk"
 
     def _cloud_stt_ok(self):
-        """Есть ключ Dewiar и облако умеет распознавать речь (stt_ok узнаём в _ensure_brain по /models)."""
+        """Есть ключ YaPro Katya_3 Осмысление и облако умеет распознавать речь (stt_ok узнаём в _ensure_brain по /models)."""
         return bool(self.s.get("cloud", "key") and self.s.get("cloud", "stt_ok"))
 
     def _net_conf(self):
-        """Для net.py: -> (прокси, [адреса серверов Dewiar]). Прокси — свой из настроек, иначе выданный Dewiar
+        """Для net.py: -> (прокси, [адреса серверов YaPro Katya_3 Осмысление]). Прокси — свой из настроек, иначе выданный YaPro Katya_3 Осмысление
         (если включён). Адреса — сайт аккаунта, облако, обновления, преднастройка и сайт, на который входим сейчас:
         через прокси ходят только к ним."""
         acc = getattr(self, "account", None)
@@ -36,15 +36,15 @@ class BrainMixin:
                  (self.s.get("provision") or {}).get("url", "") or "", self._net_try]
         own = self.s.get("net", "proxy") or ""
         # 13.11 (владелец: после сна «прокси не пустил: просит логин и пароль (407)» на каждый вопрос, помог только
-        # перезапуск): логин прокси Dewiar устарел — пока не взят свежий, к серверам Dewiar напрямую, без него
+        # перезапуск): логин прокси YaPro Katya_3 Осмысление устарел — пока не взят свежий, к серверам YaPro Katya_3 Осмысление напрямую, без него
         stale = getattr(self, "_px_stale", False)
-        dw = self.s.get("net", "dewiar_secret") or "" if self.s.get("net", "dewiar") and not stale else ""
-        # запасной путь: прокси Dewiar, полученный заранее, — только если напрямую dewiar.pro не открылся (net._DirectFirst)
-        rv = self.s.get("net", "dewiar_secret") or "" if self.s.get("net", "reserve") is not False and not stale else ""
-        return own or dw, extra, rv, bool(dw and not own)       # 4-е — прокси выдан Dewiar: в подсказках его адрес не показываем
+        dw = self.s.get("net", "katya3_secret") or "" if self.s.get("net", "katya3") and not stale else ""
+        # запасной путь: прокси YaPro Katya_3 Осмысление, полученный заранее, — только если напрямую katya3.local не открылся (net._DirectFirst)
+        rv = self.s.get("net", "katya3_secret") or "" if self.s.get("net", "reserve") is not False and not stale else ""
+        return own or dw, extra, rv, bool(dw and not own)       # 4-е — прокси выдан YaPro Katya_3 Осмысление: в подсказках его адрес не показываем
 
     def _host_px_conf(self):
-        """Для net.bind_hosts: {сервер модели: прокси} из профилей моделей (поле «Прокси» в студии → «Мозг»). Облако Dewiar —
+        """Для net.bind_hosts: {сервер модели: прокси} из профилей моделей (поле «Прокси» в студии → «Мозг»). Legasy Brain 🧠 —
         мимо (у него свой путь: «Сеть»), свой компьютер и домашняя сеть — тоже."""
         import net
         out = {}
@@ -53,7 +53,7 @@ class BrainMixin:
             if not px or p.get("cloud"):
                 continue
             h = net.host_of(p.get("base_url") or "")
-            if not h or h in ("localhost", "127.0.0.1", "::1") or net._private_host(h) or h.endswith("dewiar.pro"):
+            if not h or h in ("localhost", "127.0.0.1", "::1") or net._private_host(h) or h.endswith("katya3.local"):
                 continue
             try:
                 out[h] = net.normalize_proxy(px)
@@ -83,34 +83,34 @@ class BrainMixin:
         import net
         net.set_lan(lan.get("public", ""), lan.get("base", ""), lan.get("id", ""))
 
-    def _dewiar_proxy_fetch(self, force=False):
-        """«Использовать прокси Dewiar»: прокси выдаёт cloud.php (/netcfg) тем, у кого есть ключ или вход аккаунтом.
+    def _katya3_proxy_fetch(self, force=False):
+        """«Использовать прокси YaPro Katya_3 Осмысление»: прокси выдаёт cloud.php (/netcfg) тем, у кого есть ключ или вход аккаунтом.
         Получаем и сохраняем заранее, пока сайт открывается: если провайдер потом закроет сайт, прокси уже будет.
         Обновляем не чаще раза в 6 часов (force — сейчас). -> текст ошибки или ""."""
-        auto = not self.s.get("net", "dewiar") and self.s.get("net", "reserve") is not False   # запасной путь — заранее, тихо
-        if not self.s.get("net", "dewiar") and not auto:
+        auto = not self.s.get("net", "katya3") and self.s.get("net", "reserve") is not False   # запасной путь — заранее, тихо
+        if not self.s.get("net", "katya3") and not auto:
             return ""
-        if not force and time.time() - float(self.s.get("net", "dewiar_at") or 0) < 6 * 3600 and self.s.get("net", "dewiar_secret"):
+        if not force and time.time() - float(self.s.get("net", "katya3_at") or 0) < 6 * 3600 and self.s.get("net", "katya3_secret"):
             return ""
-        if auto and not force and time.time() - float(self.s.get("net", "dewiar_try") or 0) < 6 * 3600:
+        if auto and not force and time.time() - float(self.s.get("net", "katya3_try") or 0) < 6 * 3600:
             return ""                                    # запасной не выдали (раздача выключена, нет ключа) — не спрашиваем чаще
         from cloud import CloudError, fetch
         key = (self.s.get("cloud", "key") or "").strip() or (self.account.token() if self.account.logged_in() else "")
         if not key:
-            return "" if auto else "прокси Dewiar выдаётся тем, кто вошёл аккаунтом dewiar.pro или подключил ключ Dewiar"
+            return "" if auto else "прокси YaPro Katya_3 Осмысление выдаётся тем, кто вошёл аккаунтом katya3.local или подключил ключ YaPro Katya_3 Осмысление"
         server = (self.account.data.get("server") or "").rstrip("/")
         url = self.s.get("cloud", "url") or self.account.service_url("cloud") or (server + "/dwrapp/cloud.php" if server else "")
         if auto:
-            self.s.update({"net": {"dewiar_try": time.time()}})
+            self.s.update({"net": {"katya3_try": time.time()}})
         try:
             d = fetch(url, key, "/netcfg", timeout=15)
         except CloudError as e:
-            (log.debug if auto else log.info)("🌐 Прокси Dewiar не получен: %s", e)
+            (log.debug if auto else log.info)("🌐 Прокси YaPro Katya_3 Осмысление не получен: %s", e)
             if getattr(e, "code", "") == "proxy_off":
-                # №1229 (01.12): раздачу выключил администратор — галочка «Использовать прокси Dewiar» и «Запасной путь» в
-                # «Сети» обещают то, чего нет («Прокси Dewiar сейчас не раздаётся» красным). Помним: студия их прячет и
+                # №1229 (01.12): раздачу выключил администратор — галочка «Использовать прокси YaPro Katya_3 Осмысление» и «Запасной путь» в
+                # «Сети» обещают то, чего нет («Прокси YaPro Katya_3 Осмысление сейчас не раздаётся» красным). Помним: студия их прячет и
                 # предлагает свой прокси; раздачу включат — следующий запрос (раз в 6 ч или галочкой) снимет метку
-                self.s.update({"net": {"dewiar_off": time.time(), "dewiar": False, "dewiar_secret": ""}})
+                self.s.update({"net": {"katya3_off": time.time(), "katya3": False, "katya3_secret": ""}})
                 return "" if auto else "off"
             return "" if auto else str(e)
         import net
@@ -118,30 +118,30 @@ class BrainMixin:
             px = net.normalize_proxy(d.get("proxy") or "")
         except net.NetError as e:
             return str(e)
-        self.s.update({"net": {"dewiar_secret": px, "dewiar_at": time.time(), "dewiar_off": 0}})
-        self._px_stale = False                           # свежий логин — снова можно через прокси Dewiar
-        log.info("🌐 Прокси Dewiar получен%s: %s", " (запасной путь, если dewiar.pro не откроется)" if auto else "", net.hide(px) or "раздача выключена")
+        self.s.update({"net": {"katya3_secret": px, "katya3_at": time.time(), "katya3_off": 0}})
+        self._px_stale = False                           # свежий логин — снова можно через прокси YaPro Katya_3 Осмысление
+        log.info("🌐 Прокси YaPro Katya_3 Осмысление получен%s: %s", " (запасной путь, если katya3.local не откроется)" if auto else "", net.hide(px) or "раздача выключена")
         return ""
 
     def _proxy_auth_stale(self):
-        """Прокси ответил 407: если это прокси Dewiar (свой или запасной путь) — свежий логин с сайта, в фоне и не чаще
+        """Прокси ответил 407: если это прокси YaPro Katya_3 Осмысление (свой или запасной путь) — свежий логин с сайта, в фоне и не чаще
         раза в 10 минут (net.on_proxy_auth). Свой прокси человека — тут не поможем: ошибку увидит в «Сети»."""
-        if not self.s.get("net", "dewiar_secret") or self.s.get("net", "proxy"):
-            return False                                 # свой прокси человека (или прокси Dewiar нет) — не наш логин
+        if not self.s.get("net", "katya3_secret") or self.s.get("net", "proxy"):
+            return False                                 # свой прокси человека (или прокси YaPro Katya_3 Осмысление нет) — не наш логин
         self._px_stale = True                            # до свежего логина — напрямую (_net_conf), не повторять 407
         if time.time() - float(getattr(self, "_px_auth_at", 0) or 0) < 600:
             return False
         self._px_auth_at = time.time()
-        log.info("🌐 Прокси ответил 407 — беру свежий логин прокси Dewiar")
-        threading.Thread(target=self._dewiar_proxy_fetch, kwargs={"force": True}, daemon=True).start()
+        log.info("🌐 Прокси ответил 407 — беру свежий логин прокси YaPro Katya_3 Осмысление")
+        threading.Thread(target=self._katya3_proxy_fetch, kwargs={"force": True}, daemon=True).start()
         return True
 
     def net_cmd(self, cmd, a):
         """Команды студии «Сеть»: net (состояние), net_proxy (свой прокси — сохраняем, только если через него открывается
-        сервер обновлений), net_dewiar (галочка прокси Dewiar). -> состояние для окна, с проверкой связи."""
+        сервер обновлений), net_katya3 (галочка прокси YaPro Katya_3 Осмысление). -> состояние для окна, с проверкой связи."""
         import net
         from updater import DEFAULT_URL
-        url = self.s.get("updates", "url") or DEFAULT_URL           # latest.json — лёгкий публичный файл на сервере Dewiar
+        url = self.s.get("updates", "url") or DEFAULT_URL           # latest.json — лёгкий публичный файл на сервере YaPro Katya_3 Осмысление
         cur = self.s.get("net", "proxy") or ""
         if cmd == "net_proxy":
             try:
@@ -155,30 +155,30 @@ class BrainMixin:
                 if not r["proxy"][0]:
                     raise ValueError(f"через этот прокси {net.host_of(url)} не открывается ({r['proxy'][1]}) — не сохраняю")
             self.s.update({"net": {"proxy": px}})
-            log.info("🌐 Прокси для серверов Dewiar: %s", net.hide(px) or "выключен")
+            log.info("🌐 Прокси для серверов YaPro Katya_3 Осмысление: %s", net.hide(px) or "выключен")
             self.emit("settings", settings=self.s.snapshot())
             cur = px
         err = ""
-        if cmd == "net_dewiar":                                  # галочка «Использовать прокси Dewiar»
+        if cmd == "net_katya3":                                  # галочка «Использовать прокси YaPro Katya_3 Осмысление»
             on = bool(a.get("on"))
-            self.s.update({"net": {"dewiar": on}})
-            err = self._dewiar_proxy_fetch(force=True) if on else ""
-            log.info("🌐 Прокси Dewiar: %s", ("включён" if not err else f"включён, но не получен: {err}") if on else "выключен")
+            self.s.update({"net": {"katya3": on}})
+            err = self._katya3_proxy_fetch(force=True) if on else ""
+            log.info("🌐 Прокси YaPro Katya_3 Осмысление: %s", ("включён" if not err else f"включён, но не получен: {err}") if on else "выключен")
             self.emit("settings", settings=self.s.snapshot())
-        if cmd == "net_reserve":                                 # «Запасной путь, если dewiar.pro не открывается»
+        if cmd == "net_reserve":                                 # «Запасной путь, если katya3.local не открывается»
             on = bool(a.get("on"))
             self.s.update({"net": {"reserve": on}})
-            err = self._dewiar_proxy_fetch(force=True) if on and not self.s.get("net", "dewiar") else ""
+            err = self._katya3_proxy_fetch(force=True) if on and not self.s.get("net", "katya3") else ""
             self.emit("settings", settings=self.s.snapshot())
         eff = self._net_conf()[0]
         r = {"proxy": net.hide(cur), "on": bool(eff), "hosts": list(net.current()[1]), "check_url": url,
              "reserve": self.s.get("net", "reserve") is not False, "reserve_ready": bool(net.reserve()),
              "reserve_used": bool(net._reserve_bad),
-             "dewiar": bool(self.s.get("net", "dewiar")), "dewiar_ready": bool(self.s.get("net", "dewiar_secret")),
-             "dewiar_error": "" if err == "off" else err, "dewiar_off": bool(self.s.get("net", "dewiar_off")),
-             "via": "own" if cur else ("dewiar" if eff else ""),
+             "katya3": bool(self.s.get("net", "katya3")), "katya3_ready": bool(self.s.get("net", "katya3_secret")),
+             "katya3_error": "" if err == "off" else err, "katya3_off": bool(self.s.get("net", "katya3_off")),
+             "via": "own" if cur else ("katya3" if eff else ""),
              "sys_socks4": net.SOCKS4_HINT.format(px=net.hide(net.SOCKS4["seen"])) if net.SOCKS4["seen"] and not cur else ""}
-        if cmd not in ("net", "net_dewiar", "net_reserve") or (cmd == "net_dewiar" and a.get("on")):
+        if cmd not in ("net", "net_katya3", "net_reserve") or (cmd == "net_katya3" and a.get("on")):
             r["check"] = net.check(url, eff)
         return r
 
@@ -218,15 +218,15 @@ class BrainMixin:
         return d
 
     def _device_advice(self, d):
-        """Совет слабому компьютеру: как переложить распознавание речи на сервер Dewiar. Мощности хватает — ""."""
+        """Совет слабому компьютеру: как переложить распознавание речи на сервер YaPro Katya_3 Осмысление. Мощности хватает — ""."""
         if d["level"] == "ok":
             return ""
         if d["stt_server"]:
-            return "Речь распознаёт сервер Dewiar — компьютеру легко."
+            return "Речь распознаёт сервер YaPro Katya_3 Осмысление — компьютеру легко."
         if d["logged_in"] or d["cloud"]:
-            return "Включите «Распознавать речь на сервере Dewiar» — компьютеру станет совсем легко."
-        return ("Совет: войдите аккаунтом dewiar.pro (студия → «Dewiar» → «Войти») — думать и распознавать речь "
-                "будет сервер Dewiar, а компьютеру останутся только микрофон и динамики.")
+            return "Включите «Распознавать речь на сервере YaPro Katya_3 Осмысление» — компьютеру станет совсем легко."
+        return ("Совет: войдите аккаунтом katya3.local (студия → «YaPro Katya_3 Осмысление» → «Войти») — думать и распознавать речь "
+                "будет сервер YaPro Katya_3 Осмысление, а компьютеру останутся только микрофон и динамики.")
 
     def _device_check(self):
         """При запуске: слабый компьютер, а лёгкий режим ещё не решали для этого «железа» (device.sig — отпечаток
@@ -255,7 +255,7 @@ class BrainMixin:
             if not getattr(self, "_intro_running", False):
                 break
             time.sleep(1.0)
-        # №1199 (30.11): «написал Лире в MAX — на компьютере выскочило окно с лицом, хотя было скрыто»: совпало с весточкой
+        # №1199 (30.11): «написал Кате в MAX — на компьютере выскочило окно с лицом, хотя было скрыто»: совпало с весточкой
         # «Компьютеру не хватает памяти», а громкая весточка поднимает виджет из трея. Служебные — тихо: строкой, без окна
         self.push(title, text, telegram=False, quiet=True)
 
@@ -265,11 +265,11 @@ class BrainMixin:
         """Фоновый поток: раз в минуту — хватает ли памяти (device.pressure). Тесно две проверки подряд — один раз
         объяснить, кто занимает память и что сделать (не чаще раза в 6 часов; выключается настройкой device.mem_warn).
         Состояние — в self.mem (для студии). Опасно (critical: ещё чуть-чуть, и рабочий стол замрёт) — разгружаемся
-        сразу, без второй проверки, а пока тесно, проверяем каждые 10 с. Сколько занимает сам Dewiar (ядро и окна,
-        memcap.dewiar_memory) — в self.mem["dewiar"] и в журнале при заметном росте: отчёты несут цифры."""
+        сразу, без второй проверки, а пока тесно, проверяем каждые 10 с. Сколько занимает сам YaPro Katya_3 Осмысление (ядро и окна,
+        memcap.katya3_memory) — в self.mem["katya3"] и в журнале при заметном росте: отчёты несут цифры."""
         from device import pressure, pressure_text, top_memory
-        from memcap import dewiar_memory
-        if self.stopping.wait(float(os.environ.get("DEWIAR_MEM_WAIT") or 120)):
+        from memcap import katya3_memory
+        if self.stopping.wait(float(os.environ.get("KATYA3_MEM_WAIT") or 120)):
             return
         streak, told, calm, said = 0, 0.0, 0, (0.0, 0.0, 0.0)
         while not self.stopping.is_set():
@@ -279,14 +279,14 @@ class BrainMixin:
                 streak = streak + 1 if p["tight"] else 0
                 if p.get("critical"):
                     streak = max(streak, 2)
-                own = dewiar_memory()
+                own = katya3_memory()
                 if (abs(own["core"] - said[0]) >= 0.5 or abs(own["ui"] - said[1]) >= 0.5
                         or time.monotonic() - said[2] > 3600):
                     said = (own["core"], own["ui"], time.monotonic())
-                    log.info("🧠 Dewiar занимает: ядро %.1f ГБ, окна %.1f ГБ (больше всех — %s, %.1f ГБ); свободно %.1f ГБ из %.1f",
+                    log.info("🧠 YaPro Katya_3 Осмысление занимает: ядро %.1f ГБ, окна %.1f ГБ (больше всех — %s, %.1f ГБ); свободно %.1f ГБ из %.1f",
                              own["core"], own["ui"], own["biggest"][0] or "—", own["biggest"][1], p["free"], p["total"])
                 prev = getattr(self, "mem", None) or {}
-                self.mem = dict(p, streak=streak, dewiar=own,
+                self.mem = dict(p, streak=streak, katya3=own,
                                 text=prev.get("text", "") if p["tight"] else "")   # совет живёт, пока тесно
                 tight = streak >= 2
                 if bool(self.status.get("tight")) != tight:   # окна берегут ресурсы: облик почти неподвижен, лишнее не рисуется
@@ -310,7 +310,7 @@ class BrainMixin:
                         done = self.set_light(True)
                         st = self.device_status()
                         auto = ("Перехожу в лёгкий режим" + (": " + ", ".join(done) if done else "") + " — освободится "
-                                "память. Когда станет свободнее, верну как было; вернуть сразу — студия → «Dewiar.pro» → «Лёгкий режим». ")
+                                "память. Когда станет свободнее, верну как было; вернуть сразу — студия → «YaPro Katya_3 Осмысление.pro» → «Лёгкий режим». ")
                     text = auto + pressure_text(p, top, light=st["light"], advice=st.get("advice", ""))
                     self.mem["text"] = text
                     log.warning("🧠 Памяти мало: свободно %.2f ГБ из %.1f, подкачка %s%%, PSI %s; больше всех: %s", p["free"], p["total"],
@@ -318,7 +318,7 @@ class BrainMixin:
                     self._push_quiet("Компьютеру не хватает памяти", text)
             except Exception as e:  # noqa: BLE001
                 log.debug("проверка памяти: %s", e)
-            every = float(os.environ.get("DEWIAR_MEM_EVERY") or 60)
+            every = float(os.environ.get("KATYA3_MEM_EVERY") or 60)
             if p.get("tight") or (p.get("psi10") or 0) >= 10:
                 every = min(every, 10.0)                  # тесно — следим чаще, чтобы успеть до «замирания»
             if self.stopping.wait(every):
@@ -346,8 +346,8 @@ class BrainMixin:
                 done.append("распознавание — снова точный GigaAM")
             elif (st.get("engine") == "remote" and self.s.get("device", "light_stt") in ("cloud", "account")
                   and (rem.get("cloud") or rem.get("from_account"))):
-                # №689 (13.11): лёгкий режим отдал речь серверу Dewiar, а выключаясь, возвращал только голос — распознавание
-                # так и оставалось на сервере («у меня стоит локальное, а там — сервер Dewiar»). Отдал лёгкий режим — он и вернёт.
+                # №689 (13.11): лёгкий режим отдал речь серверу YaPro Katya_3 Осмысление, а выключаясь, возвращал только голос — распознавание
+                # так и оставалось на сервере («у меня стоит локальное, а там — сервер YaPro Katya_3 Осмысление»). Отдал лёгкий режим — он и вернёт.
                 self.s.update({"stt": {"engine": "gigaam", "remote": {"cloud": False, "from_account": False}}})
                 done.append("распознавание — снова своё (GigaAM)")
             self.s.update({"device": {"light_stt": ""}})
@@ -378,7 +378,7 @@ class BrainMixin:
             self.s.update({"stt": {"engine": "vosk"}})
 
     def _light_upgrade(self):
-        """Слабый компьютер распознаёт речь лёгким Vosk, а появился вход или ключ Dewiar — отдаём речь серверу."""
+        """Слабый компьютер распознаёт речь лёгким Vosk, а появился вход или ключ YaPro Katya_3 Осмысление — отдаём речь серверу."""
         if not self.s.get("device", "light") or self.s.get("stt", "engine") != "vosk":
             return
         if time.time() - float(self.s.get("device", "stt_slow_at") or 0) < 86400:
@@ -392,7 +392,7 @@ class BrainMixin:
         self.s.update({"device": {"notice": "", "stt_auto": True}})
         self.emit("settings", settings=self.s.snapshot())
         self.emit("device", **self.device_status())
-        self.push("Речь распознаёт сервер Dewiar", "Компьютер слабый — теперь распознаёт сервер: быстрее и точнее.", telegram=False)
+        self.push("Речь распознаёт сервер YaPro Katya_3 Осмысление", "Компьютер слабый — теперь распознаёт сервер: быстрее и точнее.", telegram=False)
 
     def _stt_timing(self, stt, ms):
         """№331 (пакет 27.10): слабый компьютер сам отдал речь серверу («быстрее и точнее»), а сервер распознавал по
@@ -415,7 +415,7 @@ class BrainMixin:
         self.s.update({"device": {"stt_auto": False, "stt_slow_at": time.time()}})
         self.apply_engines()
         self.emit("settings", settings=self.s.snapshot())
-        self.push("Речь снова распознаёт этот компьютер", "Сервер Dewiar сейчас распознаёт медленно — вернул распознавание сюда, так быстрее.", telegram=False)
+        self.push("Речь снова распознаёт этот компьютер", "Сервер YaPro Katya_3 Осмысление сейчас распознаёт медленно — вернул распознавание сюда, так быстрее.", telegram=False)
 
     def _cloud_key_gone(self):
         """Ключ dw- удалили или перевыпустили на сайте. Вошли аккаунтом — переходим на облако по аккаунту (один раз,
@@ -425,21 +425,21 @@ class BrainMixin:
         with self._key_gone_lock:
             if self.s.get("cloud", "account"):
                 return True
-            was_active = self.s.get("llm", "active") == "dewiar-cloud"
+            was_active = self.s.get("llm", "active") == "katya3-cloud"
             old = (self.s.get("cloud", "key") or "")[-4:]
             self.s.update({"cloud": {"key": "", "account": False}})
             self._account_cloud(force_active=was_active, quiet=True)
             if not self.s.get("cloud", "account"):
                 return False
-        log.info("☁ Ключ Dewiar …%s больше не действует — думаю по аккаунту dewiar.pro", old)
-        self.push("Ключ Dewiar больше не действует", "Его удалили на сайте — теперь думаю по аккаунту dewiar.pro, ничего делать не нужно.",
+        log.info("☁ Ключ YaPro Katya_3 Осмысление …%s больше не действует — думаю по аккаунту katya3.local", old)
+        self.push("Ключ YaPro Katya_3 Осмысление больше не действует", "Его удалили на сайте — теперь думаю по аккаунту katya3.local, ничего делать не нужно.",
                   telegram=False)
         return True
 
     BRAIN_FLAP_QUIET = 6 * 3600                 # №591: после сказанного «не отвечает» — столько часов о разрывах молчим
 
     def _brain_flap(self, kind, title, text):
-        """№591 (06.11, нестабильный интернет): «Лира постоянно сообщает поверх всех окон: соединение с таким-то мозгом
+        """№591 (06.11, нестабильный интернет): «Катя постоянно сообщает поверх всех окон: соединение с таким-то мозгом
         восстановлено, потеряно; вылезает посреди экрана, а спрятать нельзя» — в журнале три «не отвечает → снова на
         связи» за полдня, каждый раз окно Windows и виджет из трея. Теперь спокойно: тихо (без окна системы, виджет не
         поднимается), строкой в виджете; «не отвечает» — один раз за BRAIN_FLAP_QUIET, «снова на связи» — только после
@@ -447,7 +447,7 @@ class BrainMixin:
         now = time.monotonic()
         if kind == "down":
             if now - getattr(self, "_brain_down_at", -1e9) < self.BRAIN_FLAP_QUIET:
-                log.info("🧠 Снова переключился на модели Dewiar — о разрыве уже говорил, не тревожу")
+                log.info("🧠 Снова переключился на модели YaPro Katya_3 Осмысление — о разрыве уже говорил, не тревожу")
                 return
             self._brain_down_at, self._brain_down_open = now, True
             self._brain_note = f"{title}: {text}"
@@ -463,14 +463,14 @@ class BrainMixin:
         self.push(title, text, telegram=False, quiet=True)
 
     def _ensure_brain(self, why="start"):
-        """Рабочий «мозг» сам, без настроек. Есть вход dewiar.pro или ключ Dewiar, а модель не выбрана или не отвечает
-        (например, домашний сервер из преднастроенной сборки вне дома) — переключаемся на модели Dewiar и помним
+        """Рабочий «мозг» сам, без настроек. Есть вход katya3.local или ключ YaPro Katya_3 Осмысление, а модель не выбрана или не отвечает
+        (например, домашний сервер из преднастроенной сборки вне дома) — переключаемся на модели YaPro Katya_3 Осмысление и помним
         прежнюю в llm.auto_from; она снова ответила — возвращаемся к ней. Ручной выбор за последний час не трогаем.
-        Речь: свой GigaAM не загрузился, а облако умеет распознавать — отдаём речь серверу Dewiar (тот же GigaAM).
+        Речь: свой GigaAM не загрузился, а облако умеет распознавать — отдаём речь серверу YaPro Katya_3 Осмысление (тот же GigaAM).
         Вызывается при запуске, после входа, после подключения ключа и раз в 10 минут (_brain_watch). Ходит в сеть."""
         from cloud import CloudError, PROFILE_ID, fetch
         import egress
-        if egress.local_only():                                # стоп-кран: в модели Dewiar сами не переключаемся
+        if egress.local_only():                                # стоп-кран: в модели YaPro Katya_3 Осмысление сами не переключаемся
             return
         if not (self.account.logged_in() or self.s.get("cloud", "key")):
             return
@@ -513,66 +513,66 @@ class BrainMixin:
                 if (self.s.get("llm", "active") or "") != active or \
                         (active and time.monotonic() - getattr(self, "_brain_manual", -1e9) < 3600):
                     return                                     # пока проверяли, модель выбрали сами — не спорим
-                # №940 (21.11: «когда падает мой сервер, приложение перекидывает на облако Dewiar… все галочки страховки
+                # №940 (21.11: «когда падает мой сервер, приложение перекидывает на Legasy Brain 🧠… все галочки страховки
                 # сняла, но оно всё равно переключается»): своя модель или свой сервер не отвечает — в облако только с
-                # согласия («Если своя модель не отвечает — через Dewiar»); Dewiar Server дома и сервис по ключу — по «Подстраховке»
+                # согласия («Если своя модель не отвечает — через YaPro Katya_3 Осмысление»); YaPro Katya_3 Осмысление Server дома и сервис по ключу — по «Подстраховке»
                 if active:
                     from health import brain_kind
                     kind = brain_kind(profiles.get(active) or {})
-                    home = active == "dewiar-home" or str((profiles.get(active) or {}).get("name") or "").startswith("Dewiar Server")
+                    home = active == "katya3-home" or str((profiles.get(active) or {}).get("name") or "").startswith("YaPro Katya_3 Осмысление Server")
                     if self.s.get("llm", "key_fallback") is False or \
                             (kind in ("local", "server") and not home and not self.s.get("llm", "own_fallback")):
-                        log.info("🧠 «%s» не отвечает — в облако Dewiar не перехожу: подстраховка выключена", was)
+                        log.info("🧠 «%s» не отвечает — в Legasy Brain 🧠 не перехожу: подстраховка выключена", was)
                         return
                 if self.account.logged_in() and (not self.s.get("cloud", "key") or self.s.get("cloud", "account")):
                     self._account_cloud(force_active=True, quiet=True)
                 elif self.s.get("cloud", "key") and PROFILE_ID in profiles:
                     self.s.update({"llm": {"active": PROFILE_ID}})
                 elif self.s.get("cloud", "key"):
-                    # ключ есть, а моделей Dewiar в «Мозге» нет (например, восстановили копию настроек, сделанную до
+                    # ключ есть, а моделей YaPro Katya_3 Осмысление в «Мозге» нет (например, восстановили копию настроек, сделанную до
                     # подключения: ключ остался, список моделей старый) — подключаем заново тем же ключом
                     key = self.s.get("cloud", "key")
                     try:
                         self.cloud.connect(key, self.cloud.url, account=bool(self.s.get("cloud", "account")) or not key.lower().startswith("dw-"))
-                        log.info("☁ Ключ Dewiar был, а моделей в «Мозге» не было — подключил заново")
+                        log.info("☁ Ключ YaPro Katya_3 Осмысление был, а моделей в «Мозге» не было — подключил заново")
                     except CloudError as e:
-                        log.info("☁ Ключ Dewiar есть, моделей нет, подключить не вышло: %s", e)
+                        log.info("☁ Ключ YaPro Katya_3 Осмысление есть, моделей нет, подключить не вышло: %s", e)
                 if self.s.get("llm", "active") == PROFILE_ID:
                     if active:
                         self.s.update({"llm": {"auto_from": active}})
-                    log.info("🧠 %s — думают модели Dewiar (%s)", f"«{was}» не отвечает" if was else "модель не выбрана", why)
-                    msg = ((f"«{was}» сейчас не отвечает — " if was else "") + "подключил модели Dewiar"
+                    log.info("🧠 %s — думают модели YaPro Katya_3 Осмысление (%s)", f"«{was}» не отвечает" if was else "модель не выбрана", why)
+                    msg = ((f"«{was}» сейчас не отвечает — " if was else "") + "подключил модели YaPro Katya_3 Осмысление"
                            + (" по вашему аккаунту." if self.s.get("cloud", "account") else " по ключу.")
                            + (" Когда ваш сервер ответит, вернусь к нему сам." if was else ""))
                     if was:
-                        self._brain_flap("down", "Думают модели Dewiar", msg)
+                        self._brain_flap("down", "Думают модели YaPro Katya_3 Осмысление", msg)
                     else:
-                        self.push("Думают модели Dewiar", msg, telegram=False)
+                        self.push("Думают модели YaPro Katya_3 Осмысление", msg, telegram=False)
                     self.probe_tools_bg()
                     self.emit("settings", settings=self.s.snapshot())
                     self.emit("cloud", **self.cloud.status())
-            # подключено (ключ или вход аккаунтом), а моделей Dewiar в «Мозге» нет, хотя думает своя модель — возвращаем их
+            # подключено (ключ или вход аккаунтом), а моделей YaPro Katya_3 Осмысление в «Мозге» нет, хотя думает своя модель — возвращаем их
             # в список запасным вариантом, не перебивая выбор
             if self.s.get("cloud", "key") and PROFILE_ID not in (self.s.get("llm", "profiles") or {}):
                 key = self.s.get("cloud", "key")
                 try:
                     self.cloud.connect(key, self.cloud.url, account=bool(self.s.get("cloud", "account")) or not key.lower().startswith("dw-"),
                                        activate=not self.s.get("llm", "active"))
-                    log.info("☁ Модели Dewiar вернулись в «Мозг» (%s)", "по аккаунту" if self.s.get("cloud", "account") else "по ключу")
+                    log.info("☁ Модели YaPro Katya_3 Осмысление вернулись в «Мозг» (%s)", "по аккаунту" if self.s.get("cloud", "account") else "по ключу")
                     self.emit("settings", settings=self.s.snapshot())
                 except CloudError as e:
-                    log.info("☁ Вернуть модели Dewiar в «Мозг» не вышло: %s", e)
+                    log.info("☁ Вернуть модели YaPro Katya_3 Осмысление в «Мозг» не вышло: %s", e)
             # распознавание: умеет ли облако речь — спрашиваем у сервера каждый раз; свой GigaAM не загрузился — речь
             # серверу, временно (№513: stt.auto_from помнит выбор человека)
             self._cloud_caps()
             self._stt_temp_server()
 
     # ---------- №513: временная замена распознавания не перезаписывает выбор человека ----------
-    # Пакет 04.11, №513: «после обновления слетают настройки распознавания — переключается на «Сервер Dewiar»». Ключ
-    # Dewiar подключался через 6 с после запуска, пока GigaAM ещё грузился (stt_ready=False — «ещё не готов», а не
+    # Пакет 04.11, №513: «после обновления слетают настройки распознавания — переключается на «Сервер YaPro Katya_3 Осмысление»». Ключ
+    # YaPro Katya_3 Осмысление подключался через 6 с после запуска, пока GigaAM ещё грузился (stt_ready=False — «ещё не готов», а не
     # «сломался»), _ensure_brain отдавал речь серверу и записывал это в настройки насовсем. Теперь: на сервер — только
     # если своя модель правда не загрузилась; выбор человека — в stt.auto_from; при следующем запуске и раз в час
-    # пробуем свою модель снова и возвращаемся к ней; студия показывает «временно — сервер Dewiar».
+    # пробуем свою модель снова и возвращаемся к ней; студия показывает «временно — сервер YaPro Katya_3 Осмысление».
 
     def _own_stt_failed(self):
         """Своя модель распознавания не загрузилась (не «ещё грузится», а ошибка) -> bool."""
@@ -583,7 +583,7 @@ class BrainMixin:
         return isinstance(stt, NoSTT)
 
     def _stt_temp_server(self, quiet=False):
-        """Своя модель (gigaam/vosk) не загрузилась, а облако умеет речь — временно распознаёт сервер Dewiar; выбор
+        """Своя модель (gigaam/vosk) не загрузилась, а облако умеет речь — временно распознаёт сервер YaPro Katya_3 Осмысление; выбор
         человека помним в stt.auto_from. -> True, если переключили."""
         st = self.s.get("stt") or {}
         if st.get("engine") not in ("gigaam", "vosk") or not self._own_stt_failed() or not self._cloud_stt_ok():
@@ -597,11 +597,11 @@ class BrainMixin:
         self.s.update({"stt": {"auto_from": own}})
         self._stt_retry_at = time.monotonic()
         self.apply_engines()
-        log.info("🎤 Свой %s не загрузился — временно речь распознаёт сервер Dewiar (выбор «%s» сохранён)",
+        log.info("🎤 Свой %s не загрузился — временно речь распознаёт сервер YaPro Katya_3 Осмысление (выбор «%s» сохранён)",
                  "GigaAM" if own == "gigaam" else "Vosk", own)
         if not quiet and not getattr(self, "_stt_was_temp", False):
-            self.push("Речь распознаёт сервер Dewiar — временно", "Своя модель распознавания не загрузилась — пока речь "
-                      "распознаёт сервер Dewiar (тот же GigaAM). Ваш выбор в «Слухе» сохранён: когда своя модель "
+            self.push("Речь распознаёт сервер YaPro Katya_3 Осмысление — временно", "Своя модель распознавания не загрузилась — пока речь "
+                      "распознаёт сервер YaPro Katya_3 Осмысление (тот же GigaAM). Ваш выбор в «Слухе» сохранён: когда своя модель "
                       "загрузится, вернусь к ней сам.", telegram=False)
         self.emit("settings", settings=self.s.snapshot())
         return True
@@ -618,7 +618,7 @@ class BrainMixin:
             return False
         self.s.update({"stt": {"engine": back, "auto_from": "", "remote": {"cloud": False}}})
         self._stt_was_temp = True
-        log.info("🎤 Распознавание — снова «%s», как выбрано в «Слухе» (сервер Dewiar был временной заменой)", back)
+        log.info("🎤 Распознавание — снова «%s», как выбрано в «Слухе» (сервер YaPro Katya_3 Осмысление был временной заменой)", back)
         return True
 
     def _stt_retry_own(self, every=3600):
@@ -644,10 +644,10 @@ class BrainMixin:
             g = self.gigaam if getattr(self, "gigaam", None) and self.gigaam.model_name == name else GigaAMSTT(name)
             if not g.ready:
                 if getattr(g, "oom", False):
-                    log.info("🎤 Свой GigaAM не загрузился из-за нехватки памяти — не повторяю, распознаёт сервер Dewiar")
+                    log.info("🎤 Свой GigaAM не загрузился из-за нехватки памяти — не повторяю, распознаёт сервер YaPro Katya_3 Осмысление")
                     return False
                 if not g.cached():
-                    log.info("🎤 Свой GigaAM не скачан — в фоне не качаю, пока распознаёт сервер Dewiar")
+                    log.info("🎤 Свой GigaAM не скачан — в фоне не качаю, пока распознаёт сервер YaPro Katya_3 Осмысление")
                     return False
                 self._stt_retry_thread = threading.Thread(target=self._stt_retry_load, args=(g, back), name="stt-retry", daemon=True)
                 self._stt_retry_thread.start()
@@ -666,7 +666,7 @@ class BrainMixin:
             except Exception:  # noqa: BLE001
                 pass
             if not g.load():
-                log.info("🎤 Свой GigaAM всё ещё не загружается (%s) — пока распознаёт сервер Dewiar", g.error or "без причины")
+                log.info("🎤 Свой GigaAM всё ещё не загружается (%s) — пока распознаёт сервер YaPro Katya_3 Осмысление", g.error or "без причины")
                 return
             self.gigaam = g
             self._stt_back_own(back)
@@ -688,8 +688,8 @@ class BrainMixin:
 
     def _brain_watch(self):
         """Фоновый поток: через 20 с после запуска (сеть и вход уже есть) и затем раз в 10 минут — проверить «мозг»
-        и освежить прокси Dewiar. Сроки меняются переменными DEWIAR_BRAIN_WAIT/DEWIAR_BRAIN_EVERY (для проверок)."""
-        if self.stopping.wait(20 if not self.wav_input else float(os.environ.get("DEWIAR_BRAIN_WAIT") or 86400)):
+        и освежить прокси YaPro Katya_3 Осмысление. Сроки меняются переменными KATYA3_BRAIN_WAIT/KATYA3_BRAIN_EVERY (для проверок)."""
+        if self.stopping.wait(20 if not self.wav_input else float(os.environ.get("KATYA3_BRAIN_WAIT") or 86400)):
             return
         why = "запуск"                                         # причина в журнале: первый раз — запуск, дальше — проверка раз в 10 минут
         while not self.stopping.is_set():
@@ -711,31 +711,31 @@ class BrainMixin:
                 log.exception("распознавание: возврат своей модели")
             why = "проверка"
             try:
-                self._dewiar_proxy_fetch()                     # прокси Dewiar (если включён) — свежий, пока сайт открывается
+                self._katya3_proxy_fetch()                     # прокси YaPro Katya_3 Осмысление (если включён) — свежий, пока сайт открывается
             except Exception:  # noqa: BLE001
-                log.exception("прокси Dewiar")
+                log.exception("прокси YaPro Katya_3 Осмысление")
             self._disk_check()
 
-            if self.stopping.wait(float(os.environ.get("DEWIAR_BRAIN_EVERY") or 600)):
+            if self.stopping.wait(float(os.environ.get("KATYA3_BRAIN_EVERY") or 600)):
                 return
 
     def _disk_check(self):
         """Отчёт №395 (29.10): диск заполнился — звук, настройки и временные файлы перестали работать, а человек видел
         только «Микрофон недоступен». Места меньше 300 МБ — говорим прямо (в виджете и уведомлением, не чаще раза в 6 ч)."""
         free = disk_free_mb()
-        if free is None or free >= float(os.environ.get("DEWIAR_DISK_MIN_MB") or 300):
+        if free is None or free >= float(os.environ.get("KATYA3_DISK_MIN_MB") or 300):
             return False
         if time.monotonic() - getattr(self, "_disk_warned", -1e9) > 6 * 3600:
             self._disk_warned = time.monotonic()
             log.warning("💾 Мало места на диске: %.0f МБ", free)
             self.note(disk_full_note())
             try:
-                self.push("Dewiar: диск заполнен", disk_full_note(), telegram=False)
+                self.push("YaPro Katya_3 Осмысление: диск заполнен", disk_full_note(), telegram=False)
             except Exception:  # noqa: BLE001
                 pass
         return True
 
-    # ---------- заявка на Dewiar из программы и перенос кодом ----------
+    # ---------- заявка на YaPro Katya_3 Осмысление из программы и перенос кодом ----------
 
     def _cloud_connected(self, r, why):
         """После подключения ключа: студия видит профиль, модель проверяется на инструменты, мозг — в порядке."""
@@ -747,7 +747,7 @@ class BrainMixin:
         return r
 
     def join_send(self, name, contact, note=""):
-        """Заявка на модели Dewiar: одобрят (или само) — ключ подключится сам (_join_loop). -> ответ облака без секрета."""
+        """Заявка на модели YaPro Katya_3 Осмысление: одобрят (или само) — ключ подключится сам (_join_loop). -> ответ облака без секрета."""
         import cloud as C
         url = self.s.get("cloud", "url") or C.DEFAULT_URL
         d = C.join_send(url, (name or "").strip(), (contact or "").strip(), (note or "").strip(), ids=C.device_ids(self.s))
@@ -784,21 +784,21 @@ class BrainMixin:
             self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": "", "auto": False, "standby": False}}})
             self.emit("settings", settings=self.s.snapshot())
             self.emit("cloud", **self.cloud.status())
-            log.info("☁ Запасной мозг Dewiar подключён — своя модель остаётся главной")
-            self.note("Запасной мозг Dewiar подключён: если своя модель не ответит, отвечу через него.")
+            log.info("☁ Запасной мозг YaPro Katya_3 Осмысление подключён — своя модель остаётся главной")
+            self.note("Запасной мозг YaPro Katya_3 Осмысление подключён: если своя модель не ответит, отвечу через него.")
             return r
         r = self.cloud.connect(key, j.get("url", ""))
         # №567: заряд остался на прежнем ключе этого компьютера — карточка «Мозга» предложит перенести его сюда
         self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": "", "auto": False}, "prev": str(d.get("prev") or "")[:20]}})
         self._cloud_connected(r, "автоподключение" if auto else "заявка одобрена")
         import cloud as C
-        text = ("Я подключена к мозгу Dewiar и готова. Спросите меня что-нибудь!" if auto else
-                "Готово — Dewiar подключён" + (f" («{d.get('reply')}»)" if d.get("reply") else "") + ". Спроси меня что-нибудь!")
-        log.info("☁ %s — ключ подключён (%s)", "Автоподключение к Dewiar" if auto else "Заявка на Dewiar одобрена", d.get("gift") or "?")
+        text = ("Я подключена к мозгу YaPro Katya_3 Осмысление и готова. Спросите меня что-нибудь!" if auto else
+                "Готово — YaPro Katya_3 Осмысление подключён" + (f" («{d.get('reply')}»)" if d.get("reply") else "") + ". Спроси меня что-нибудь!")
+        log.info("☁ %s — ключ подключён (%s)", "Автоподключение к YaPro Katya_3 Осмысление" if auto else "Заявка на YaPro Katya_3 Осмысление одобрена", d.get("gift") or "?")
         self.emit("cloud", **self.cloud.status())
         # 0.82.1 (владелец 04.11: «много новых людей, а донатов нет»): не «бесплатный мозг», а честно — сколько примерно
         # ответов в подарке и где пополнить (или что подарок на этом компьютере уже был)
-        self.push("Dewiar подключён", C.gift_text(d) if auto or d.get("gift") else "Заявку одобрили — модели Dewiar работают.", telegram=False)
+        self.push("YaPro Katya_3 Осмысление подключён", C.gift_text(d) if auto or d.get("gift") else "Заявку одобрили — модели YaPro Katya_3 Осмысление работают.", telegram=False)
         try:
             self.announce(text)
         except Exception:  # noqa: BLE001
@@ -816,7 +816,7 @@ class BrainMixin:
             return False
         if self.account.logged_in() or (self.s.get("cloud", "join") or {}).get("id"):
             return False
-        if self.wav_input and not os.environ.get("DEWIAR_AUTOJOIN"):
+        if self.wav_input and not os.environ.get("KATYA3_AUTOJOIN"):
             return False
         if time.time() - float(self.s.get("cloud", "auto_tried") or 0) < 3600:
             return False
@@ -840,7 +840,7 @@ class BrainMixin:
         return False
 
     def standby_join(self):
-        """«Если своя модель не отвечает — отвечать через Dewiar» (29.10): мозга Dewiar ещё нет — заявка, как при
+        """«Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление» (29.10): мозга YaPro Katya_3 Осмысление ещё нет — заявка, как при
         автоподключении (сайт одобряет сам), но ключ подключается запасным: своя модель остаётся главной. -> True, если готово."""
         import cloud as C
         if (self.s.get("llm", "profiles") or {}).get(C.PROFILE_ID):
@@ -850,7 +850,7 @@ class BrainMixin:
         url = self.s.get("cloud", "url") or C.DEFAULT_URL
         d = C.join_send(url, _who_am_i(), "", "", device=f"компьютер {OS_NAME}", auto=True, ids=C.device_ids(self.s))
         self.s.update({"cloud": {"join": {"id": d.get("id"), "secret": d.get("secret"), "url": url, "auto": True, "standby": True}}})
-        log.info("☁ Запасной мозг Dewiar: заявка №%s — %s", d.get("id"), "ключ сразу" if d.get("key") else "ждёт одобрения")
+        log.info("☁ Запасной мозг YaPro Katya_3 Осмысление: заявка №%s — %s", d.get("id"), "ключ сразу" if d.get("key") else "ждёт одобрения")
         if d.get("key"):
             self._join_done(d["key"], d)
             return True
@@ -860,7 +860,7 @@ class BrainMixin:
         """«Как к вам обращаться и как связаться» — дополнить автоподключение (cloud.php /me/contact). -> ответ сайта."""
         import cloud as C
         if not self.s.get("cloud", "key"):
-            raise C.CloudError("сначала подключите Dewiar")
+            raise C.CloudError("сначала подключите YaPro Katya_3 Осмысление")
         d = C.fetch(self.cloud.url, self.cloud.key, "/me/contact", body={"name": (name or "").strip(), "contact": (contact or "").strip()})
         self.s.update({"cloud": {"contact_done": True}})
         return d
@@ -874,7 +874,7 @@ class BrainMixin:
 
     def _join_loop(self):
         """Фоновый поток: пока ждём заявку — раз в минуту спрашиваем, не одобрили ли (при вводе из wav — не работает)."""
-        every = os.environ.get("DEWIAR_JOIN_EVERY")                  # для проверок: опрос и при вводе из wav, чаще
+        every = os.environ.get("KATYA3_JOIN_EVERY")                  # для проверок: опрос и при вводе из wav, чаще
         if (self.wav_input and not every) or self.stopping.wait(1 if every else 15):
             return
         while not self.stopping.is_set():
@@ -882,8 +882,8 @@ class BrainMixin:
                 try:
                     self.join_check()
                 except Exception as e:  # noqa: BLE001
-                    log.debug("заявка на Dewiar: %s", e)
-            if self.stopping.wait(float(os.environ.get("DEWIAR_JOIN_EVERY") or 60)):
+                    log.debug("заявка на YaPro Katya_3 Осмысление: %s", e)
+            if self.stopping.wait(float(os.environ.get("KATYA3_JOIN_EVERY") or 60)):
                 return
 
     def pair_new(self):
@@ -892,17 +892,17 @@ class BrainMixin:
         import cloud as C
         tok, _, url = self.credentials()
         if not tok:
-            raise C.CloudError("здесь ещё нет входа в Dewiar — подключите Dewiar или введите код с другого устройства")
+            raise C.CloudError("здесь ещё нет входа в YaPro Katya_3 Осмысление — подключите YaPro Katya_3 Осмысление или введите код с другого устройства")
         return C.fetch(url or self.cloud.url, tok, "/pair/new", body={})
 
     def _has_own_brain(self):
-        """Работает своя модель (не облако Dewiar)? Тогда код с другого устройства её не трогает."""
+        """Работает своя модель (не Legasy Brain 🧠)? Тогда код с другого устройства её не трогает."""
         act = self.s.get("llm", "active") or ""
         prof = (self.s.get("llm", "profiles") or {}).get(act) or {}
         return bool(act and prof.get("base_url") and not prof.get("cloud"))
 
     def pair_claim(self, code, url=""):
-        """Код с другого устройства -> это устройство — та же Лира: тот же ключ dw- или вход тем же аккаунтом.
+        """Код с другого устройства -> это устройство — та же Катя: тот же ключ dw- или вход тем же аккаунтом.
         Своя модель остаётся главной (раньше код её заменял на облако — письмо пользователя 28.10); облако — запасом.
         После — синхронизация сразу. -> {account, login, brain_kept, ...}"""
         import cloud as C
@@ -915,7 +915,7 @@ class BrainMixin:
         if d.get("account"):
             from account import AccountError
             try:
-                st = self.account.adopt(re.sub(r"/(?:dwrapp/)?cloud\.php.*$|/dwrapp/?$", "", C.base_of(u)) or "https://dewiar.pro", cred)
+                st = self.account.adopt(re.sub(r"/(?:dwrapp/)?cloud\.php.*$|/dwrapp/?$", "", C.base_of(u)) or "https://katya3.local", cred)
             except AccountError as e:
                 raise C.CloudError(str(e)) from e
             r = dict(self.cloud.connect(cred, u, account=True, activate=not keep), account=True, login=st.get("login", ""))
@@ -926,12 +926,12 @@ class BrainMixin:
         if sy is not None:
             sy.state["rev"] = 0                      # всё с начала: память, заметки, дела другого устройства — сюда
             sy.soon.set()
-        log.info("🔗 Подключено к своему Dewiar кодом с другого устройства (%s)", "аккаунт" if d.get("account") else "ключ")
+        log.info("🔗 Подключено к своему YaPro Katya_3 Осмысление кодом с другого устройства (%s)", "аккаунт" if d.get("account") else "ключ")
         return self._cloud_connected(r, "код другого устройства")
 
     def _cloud_use(self, account=False):
-        """«Отвечать моделями Dewiar» (студия, телефон, первый ответ без модели): сделать модели Dewiar активными тем,
-        что есть, — своим ключом dw-… или входом аккаунтом dewiar.pro. Ключа нет и вход не выполнен — понятная ошибка.
+        """«Отвечать моделями YaPro Katya_3 Осмысление» (студия, телефон, первый ответ без модели): сделать модели YaPro Katya_3 Осмысление активными тем,
+        что есть, — своим ключом dw-… или входом аккаунтом katya3.local. Ключа нет и вход не выполнен — понятная ошибка.
         account — человек сам выбрал «по входу аккаунтом» (№1459, 12.12: «подключён по логину и паролю, а заряд в
         процентах» — на компьютере остался прежний ключ, и кнопка «по этому входу» подключала снова его): ключ этого
         компьютера уступает аккаунту, баланс — в талерах, как на других устройствах. -> cloud.status() + profile."""
@@ -939,9 +939,9 @@ class BrainMixin:
         switched = False
         if account and self.s.get("cloud", "key") and not self.s.get("cloud", "account"):
             if not self.account.logged_in():
-                raise CloudError("войдите в аккаунт dewiar.pro (раздел «Dewiar.pro»)")
+                raise CloudError("войдите в аккаунт katya3.local (раздел «YaPro Katya_3 Осмысление.pro»)")
             old = self.s.get("cloud", "key") or ""
-            log.info("☁ Модели Dewiar — по входу аккаунтом вместо ключа …%s (выбрал человек)", old[-4:])
+            log.info("☁ Модели YaPro Katya_3 Осмысление — по входу аккаунтом вместо ключа …%s (выбрал человек)", old[-4:])
             # рецензия 1.1.83: ключ уступает аккаунту, только когда вход правда подключился; прежний — в prev_key (его
             # остаток на сайте не пропадает — вернуть или перенести можно им), не вышло — ключ на месте, как был
             self.s.update({"cloud": {"key": "", "account": False, "prev_key": old}})
@@ -968,7 +968,7 @@ class BrainMixin:
                 key = ""
         if not switched and (not key or acc):
             if not self.account.logged_in():
-                raise CloudError("войдите в аккаунт dewiar.pro (раздел «Dewiar.pro») или вставьте ключ Dewiar")
+                raise CloudError("войдите в аккаунт katya3.local (раздел «YaPro Katya_3 Осмысление.pro») или вставьте ключ YaPro Katya_3 Осмысление")
             self._account_cloud(force_active=True, quiet=True, strict=True)
         self.s.update({"llm": {"active": PROFILE_ID, "auto_from": ""}})
         self.emit("settings", settings=self.s.snapshot())
@@ -977,7 +977,7 @@ class BrainMixin:
         return dict(self.cloud.status(), profile=PROFILE_ID)
 
     def _account_cloud(self, force_active=False, quiet=False, strict=False):
-        """Вошли аккаунтом dewiar.pro — модели Dewiar Облака по тому же входу: без ключа, со своим зарядом в талерах.
+        """Вошли аккаунтом katya3.local — модели YaPro Katya_3 Осмысление Облака по тому же входу: без ключа, со своим зарядом в талерах.
         Своя модель уже выбрана — облако добавляется в «Мозг» запасным вариантом и не перебивает её (force_active —
         сделать облако активным). Действующий свой ключ dw-… не трогаем. quiet — без уведомления."""
         from cloud import CloudError
@@ -989,13 +989,13 @@ class BrainMixin:
             except CloudError as e:
                 if not key_gone(e):
                     return
-                force_active = force_active or self.s.get("llm", "active") == "dewiar-cloud"
-                log.info("☁ Свой ключ Dewiar удалён на сайте — облако по аккаунту")
+                force_active = force_active or self.s.get("llm", "active") == "katya3-cloud"
+                log.info("☁ Свой ключ YaPro Katya_3 Осмысление удалён на сайте — облако по аккаунту")
         server = (self.account.data.get("server") or "").rstrip("/")
         url = self.account.service_url("cloud") or (server + "/dwrapp/cloud.php" if server else "")
         active = self.s.get("llm", "active")
         profiles = self.s.get("llm", "profiles") or {}
-        mine = bool(active and active in profiles and active != "dewiar-cloud") and not force_active
+        mine = bool(active and active in profiles and active != "katya3-cloud") and not force_active
         try:
             r = self.cloud.connect(self.account.token(), url, account=True, activate=not mine)
         except CloudError as e:
@@ -1009,12 +1009,12 @@ class BrainMixin:
             self.probe_tools_bg()
         self._light_upgrade()
         if not quiet:
-            self.push("Модели Dewiar подключены", f"По вашему аккаунту: заряд {r.get('percent', '?')}%"
+            self.push("Модели YaPro Katya_3 Осмысление подключены", f"По вашему аккаунту: заряд {r.get('percent', '?')}%"
                       + ("" if not mine else " — выбрать их можно в «Мозге»"), telegram=False)
 
     def _persona_folders(self):
         """Папки на этом компьютере, подключённые к персонажам как знания (YouTube 27.10) — для индекса knowledge.py.
-        «Облако Лиры» (папка «Знания») не в счёт: она и так в индексе."""
+        «Облако Кати» (папка «Знания») не в счёт: она и так в индексе."""
         try:
             kn = getattr(self, "knowledge", None)
             rt = str(kn.root.resolve()) if kn is not None else ""
@@ -1024,7 +1024,7 @@ class BrainMixin:
             return []
 
     def _kb_rerank_ok(self):
-        """Переставлять найденное реранкером облака Dewiar можно, когда персонаж и так думает облаком Dewiar: отрывки уходят
+        """Переставлять найденное реранкером облака YaPro Katya_3 Осмысление можно, когда персонаж и так думает облаком YaPro Katya_3 Осмысление: отрывки уходят
         туда вместе с вопросом — новых данных на сервер не попадает. Своя модель, ключ сервиса — только поиск на компьютере.
         Выключатель — knowledge.rerank (по умолчанию включено)."""
         try:
@@ -1066,7 +1066,7 @@ class BrainMixin:
         return bool(p.get("knowledge")) and not KB_NOTES_RX.search((text or "").split("\n\nВложения:")[0])
 
     def _persona_knowledge(self, text, turn, p=None, quiet=False, hist=None, info=None):
-        """У персонажа подключены базы сайта Dewiar (например, «Библия» из публичной библиотеки): перед ответом
+        """У персонажа подключены базы сайта YaPro Katya_3 Осмысление (например, «Библия» из публичной библиотеки): перед ответом
         ищем во всех параллельно по вопросу и даём модели найденное — персонаж отвечает по источнику, своим голосом.
         Нужен вход аккаунтом. -> добавка к системной подсказке ("" — баз нет или ход отменён); картинки к найденному
         показываются в фоне. p, quiet, hist — для «Бота персонажа» (pbot.py): чужой персонаж, без событий в окна и
@@ -1089,7 +1089,7 @@ class BrainMixin:
         bases = [b for b in allb if not (b.get("kind") == "folder" and b.get("path"))]
         if bases and not self.account.logged_in():
             if info is not None:
-                info.setdefault("errs", []).append("базы сайта: не выполнен вход в аккаунт Dewiar")
+                info.setdefault("errs", []).append("базы сайта: не выполнен вход в аккаунт YaPro Katya_3 Осмысление")
             return local
         if not bases:
             return local
@@ -1134,7 +1134,7 @@ class BrainMixin:
             threading.Thread(target=self._show_rag_images, args=(images,), daemon=True).start()
         out = ""
         if parts:
-            out = ("\n\nТВОЯ БАЗА ЗНАНИЙ (сайт Dewiar) — найдено по вопросу пользователя. Отвечай, опираясь на это: "
+            out = ("\n\nТВОЯ БАЗА ЗНАНИЙ (сайт YaPro Katya_3 Осмысление) — найдено по вопросу пользователя. Отвечай, опираясь на это: "
                    "где уместно, приводи дословные цитаты и называй источник (книга, глава и стих — или документ и "
                    "страница). Не выдумывай того, чего в найденном нет; если найденное не отвечает на вопрос — скажи "
                    "об этом честно и бережно ответь от себя.\n\n" + "\n\n".join(parts))
@@ -1145,7 +1145,7 @@ class BrainMixin:
             # ничего не нашлось», будто баз нет (письмо 25.11, №985). Теперь он знает, какие базы у него есть
             names = ", ".join(empty)
             one = len(empty) == 1
-            out = (f"\n\nТВОИ ЗНАНИЯ — {names} ({'база' if one else 'базы'} на сайте Dewiar). По словам этого вопроса "
+            out = (f"\n\nТВОИ ЗНАНИЯ — {names} ({'база' if one else 'базы'} на сайте YaPro Katya_3 Осмысление). По словам этого вопроса "
                    f"в {'ней' if one else 'них'} ничего не нашлось. "
                    f"Спрашивают, что ты знаешь, о чём можешь рассказать или чем поможешь, — скажи, что отвечаешь по {names}, "
                    "и предложи спросить о конкретном. Вопрос о другом — ответь от себя и одной фразой скажи, что в "
@@ -1164,7 +1164,7 @@ class BrainMixin:
         labels = ", ".join(f"«{b.get('label') or Path(b['path']).name}»" for b in folders)
         paths = [b["path"] for b in folders]
         try:
-            rr = getattr(self, "_kb_rerank_ok", lambda: False)()   # мозг — облако Dewiar: 30 кандидатов, лучшие 6 — реранкер
+            rr = getattr(self, "_kb_rerank_ok", lambda: False)()   # мозг — Legasy Brain 🧠: 30 кандидатов, лучшие 6 — реранкер
             res = kn.search(q, limit=30 if rr else 6, within=paths)
             prev = prev_ask(getattr(self, "history", None) or [], q)
             if len(res) < 3 and prev:                     # «а что было дальше?» — слова прошлого вопроса тоже в поиск
@@ -1499,7 +1499,7 @@ def folder_files(kn, paths):
     pre = [Path(os.path.expanduser(str(p))).resolve().as_posix().rstrip("/") + "/" for p in paths]
     try:
         keys = list(getattr(kn, "index", {}) or {})
-        cloud = kn.root.resolve().as_posix().rstrip("/") + "/" in pre       # «Облако Лиры» — файлы «Знаний» без «@»
+        cloud = kn.root.resolve().as_posix().rstrip("/") + "/" in pre       # «Облако Кати» — файлы «Знаний» без «@»
     except Exception:  # noqa: BLE001
         return []
     names = sorted({Path(k[1:]).name for k in keys if k.startswith("@") and any(k[1:].startswith(x) for x in pre)}

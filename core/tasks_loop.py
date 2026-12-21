@@ -237,7 +237,7 @@ class LoopMixin:
             ago = time.time() - float(last.read_text())
         except (OSError, ValueError):
             ago = 1e12
-        if ago < float(os.environ.get("DEWIAR_REFLECT_EVERY") or Q.REFLECT_EVERY):
+        if ago < float(os.environ.get("KATYA3_REFLECT_EVERY") or Q.REFLECT_EVERY):
             return
 
         def run():

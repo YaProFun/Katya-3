@@ -59,7 +59,7 @@ function pbRender() {
    (can_read_all_group_messages → read_all); выключен — говорим по шагам, что сделать в @BotFather, и «Проверить снова»;
    включён — что бот теперь слышит, а в группах, откуда ещё ничего не пришло, — «уберите и добавьте снова» */
 function pbPriv(d) {
-  const box = $("#bp-priv"), name = pbPersona().name || "Лира", bot = d.bot ? "@" + pbEsc(d.bot) : "вашего бота";
+  const box = $("#bp-priv"), name = pbPersona().name || "Катя", bot = d.bot ? "@" + pbEsc(d.bot) : "вашего бота";
   $("#bp-byname-row").hidden = !d.connected || !d.groups;
   $("#bp-byname-sub").textContent = `«${name}, подскажи…» — без @`;
   if (!d.connected || !d.groups || d.read_all == null) { box.hidden = true; return; }
@@ -114,8 +114,8 @@ function pbEnt(p) {
   if (PB.ent && PB.key === key) return;
   try { if (PB.ent) PB.ent.destroy(); } catch (e) { }
   PB.ent = null; PB.key = key;
-  if (typeof DewiarEntity !== "function") return;
-  try { PB.ent = new DewiarEntity($("#bp-ent"), { style: p.avatar_url && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#8B7CFF", image: p.avatar_url || null, ring: false }); PB.ent.set({ state: "idle" }); } catch (e) { }
+  if (typeof Katya3Entity !== "function") return;
+  try { PB.ent = new Katya3Entity($("#bp-ent"), { style: p.avatar_url && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#8B7CFF", image: p.avatar_url || null, ring: false }); PB.ent.set({ state: "idle" }); } catch (e) { }
 }
 function pbPulse() {
   const f = $("#bp-flow"); f.classList.remove("pulse"); void f.offsetWidth; f.classList.add("pulse");

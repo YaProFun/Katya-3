@@ -1,15 +1,15 @@
-Package: dewiar-assistant
-Version: 1.2.1
+Package: katya3-assistant
+Version: 1.0.0
 Section: utils
 Priority: optional
 Architecture: all
 Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0, libpulse0
 Recommends: pipewire-pulse | pulseaudio, libnotify-bin, playerctl, openssh-client, gir1.2-ayatanaappindicator3-0.1 | gir1.2-appindicator3-0.1, gstreamer1.0-libav, gstreamer1.0-plugins-good, bubblewrap, slirp4netns
 Suggests: ffmpeg, espeak-ng, pulseaudio-utils
-Conflicts: cortex-assistant, patrik-assistant
-Replaces: cortex-assistant, patrik-assistant
-Maintainer: Dewiar Project <dewiar@localhost>
-Description: Dewiar — голосовой ИИ-ассистент с персонажами (Девиар, Патрик, Агент, Джарвис, Лира, Эва)
+Conflicts: cortex-assistant, katerina-assistant
+Replaces: cortex-assistant, katerina-assistant
+Maintainer: YaPro Katya_3 Осмысление Project <katya3@localhost>
+Description: YaPro Katya_3 Осмысление — голосовой ИИ-ассистент с персонажами (Девиар, Катерина, Агент, Джарвис, Катя, Эва)
  Слушает имя персонажа, распознаёт речь (GigaAM), отвечает голосом через
  любую языковую модель: свой vLLM, Ollama, llama.cpp, LM Studio, OpenRouter,
  OpenAI или Anthropic Claude. Эхоподавление, перебивание голосом, живой

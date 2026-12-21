@@ -146,7 +146,7 @@ const ntCs = () => { try { return ((S && S.ui) || {}).pad_colors || ""; } catch 
 
 /* «Заметки» 1.1.89 (владелец 15.12: «никогда в заметки не захожу… всё в кучу смешано, все однородные, скучные»): три
    зоны, как в Obsidian. Слева — разделы: все заметки, закреплённые, папки, метки; отдельно — Блокнот Пульта (вкладки
-   блокнота — «Заметки/Блокнот») и «Разобрать» (что Лира записала, но не поняла: core/notekind.py inbox_of — трата, дело,
+   блокнота — «Заметки/Блокнот») и «Разобрать» (что Катя записала, но не поняла: core/notekind.py inbox_of — трата, дело,
    пустая заготовка; одно нажатие — записать тратой, поставить делом, оставить, удалить). Посередине — короткий список:
    значок вида (список, ссылка, команды, фото), название, одна строка, время. Справа — лист заметки. Плиток больше нет
    (ломали раскладку: окно поверх списка и кнопок). Метки, цвет, «закрепить», «в архив» — в шапке заметки (note_meta). */
@@ -226,10 +226,10 @@ function ntWhen(s) {
   if (days < 7) return d.toLocaleDateString(lc, { weekday: "short" });
   return d.toLocaleDateString(lc, { day: "numeric", month: "short", year: d.getFullYear() === now.getFullYear() ? undefined : "numeric" });
 }
-/* Ревью 1.1.89: из общего списка уходит только то, что записала Лира (n.lira — core/workspace.py lira_notes) и не поняла;
+/* Ревью 1.1.89: из общего списка уходит только то, что записала Катя (n.katya — core/workspace.py katya_notes) и не поняла;
    свои заметки человека остаются на месте, а в «Разобрать» — лишь подсказкой */
-function ntAway(n) { return !!(n.inbox && n.lira); }
-/* «Разобрать»: карточка на запись — что Лира в ней узнала и одно нажатие, что с ней сделать (note_inbox) */
+function ntAway(n) { return !!(n.inbox && n.katya); }
+/* «Разобрать»: карточка на запись — что Катя в ней узнала и одно нажатие, что с ней сделать (note_inbox) */
 const NT_INBOX_ACTS = { money: [["money", "Записать тратой"], ["delete", "Удалить"], ["keep", "Оставить заметкой"]],
   money_ask: [["delete", "Удалить"], ["keep", "Оставить заметкой"]], dela: [["dela", "Поставить делом"], ["keep", "Оставить заметкой"], ["delete", "Удалить"]],
   empty: [["delete", "Удалить"], ["keep", "Оставить"]] };
@@ -238,7 +238,7 @@ function ntInbox(l) {
   const card = (n) => `<div class="nt-ib" data-p="${escH(n.path)}"><div class="nt-ibt"><b>«${escH(n.inbox.text || n.title)}»</b>
       <small>${escH(n.inbox.say)} · ${escH(ntWhen(n.mtime))}${n.folder ? " · " + escH(n.folder) : ""}</small></div>
       <span class="nt-iba">${(NT_INBOX_ACTS[n.inbox.what] || NT_INBOX_ACTS.empty).map(([a, t], i) => `<button type="button" class="btn${i ? "" : " primary"}" data-a="${a}">${t}</button>`).join("")}</span></div>`;
-  $("#nt-list").innerHTML = `<p class="nt-iblead">Похоже на траты и дела — решите одним нажатием. Что записала Лира, лежит только здесь; ваши заметки остаются и в общем списке.</p>`
+  $("#nt-list").innerHTML = `<p class="nt-iblead">Похоже на траты и дела — решите одним нажатием. Что записала Катя, лежит только здесь; ваши заметки остаются и в общем списке.</p>`
     + (l.length ? l.map(card).join("") : `<div class="nt-none">Разбирать нечего — всё на своих местах.</div>`);
   $$("#nt-list .nt-ib [data-a]").forEach(b => b.onclick = async () => {
     const c = b.closest(".nt-ib"), p = c.dataset.p; c.querySelectorAll("button").forEach(x => { x.disabled = true; });   // вся карточка — одно действие
@@ -399,7 +399,7 @@ async function ntImg(path) {
 async function ntOpen(path, edit) {
   await ntFlush();
   let d; try { d = await core.call("ws_read", { path }); }
-  catch (e) {                     // №633: заметку убрали мимо студии (Лира, корзина, другой компьютер) — карточку прочь, без «файла нет»
+  catch (e) {                     // №633: заметку убрали мимо студии (Катя, корзина, другой компьютер) — карточку прочь, без «файла нет»
     if (/файла нет|не найден/i.test(e.message || "")) { if (NT.cur === path) NT.cur = ""; toast("Этой заметки уже нет — список обновлён", 3000); ntLoad().catch(() => { }); return; }
     toast(e.message); return; }
   NT.cur = path; NT.edit = !!edit; NT.doc = Object.assign(ntParse(path, d.text), { mtime: d.mtime });
@@ -419,7 +419,7 @@ function ntShow() {
           <span class="nt-morew"><button type="button" class="btn nt-more" id="nt-more" aria-haspopup="true" aria-expanded="false" aria-label="Ещё: закрепить, цвет, метка, замок, архив, удалить" title="Ещё"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
           <span class="nt-menu" id="nt-menu" hidden>${ntMetaHtml(d)}<span class="nt-mrow"><button class="btn" id="nt-open" title="Открыть файл заметки в своей программе">В программе</button><button class="btn danger${(d.meta || {}).locked ? " nt-locked" : ""}" id="nt-del"${(d.meta || {}).locked ? ' title="Заметка заперта — сначала откройте замок"' : ""}>${(d.meta || {}).locked ? '<i class="nt-lock"></i>' : ""}Удалить</button></span></span></span></span></div>
       <div class="nt-body"${ntCs() ? ` data-cs="${escH(ntCs())}"` : ""}>${ntRender(d.body) || `<p class="hint">Пустая заметка — нажмите «Изменить».</p>`}</div>${attHtml(false)}`;
-    if (window.DewiarRich) DewiarRich.diagrams($("#nt-view .nt-body")).catch(() => { });   // ```mermaid — схемой
+    if (window.Katya3Rich) Katya3Rich.diagrams($("#nt-view .nt-body")).catch(() => { });   // ```mermaid — схемой
     $("#nt-edit").onclick = () => { if (lkd) return ntLockedNudge(); NT.edit = true; ntShow(); setTimeout(() => $("#nt-text") && $("#nt-text").focus(), 50); };
     /* 1.1.89: закрепить, цвет, метки, замок, архив, «в программе», «удалить» — под «⋯», чтобы лист был для чтения (макет) */
     const mb = $("#nt-more"), mn = $("#nt-menu");

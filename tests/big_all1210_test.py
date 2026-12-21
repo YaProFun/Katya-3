@@ -4,10 +4,10 @@
 «Деньги»; беседа и другие направления — как были."""
 import json, os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -178,7 +178,7 @@ ok('if c.get("_as") == "dela":' in fsrc and 'if c.get("_as") == "money":' in fsr
 import ledger as LG  # noqa: E402
 fam = {n for _rx, ns in LG._FAMILY for n in ns}
 ok(not {"dela", "notes", "money", "music"} & fam, "журнал хода: крупное имя (чтение op=list/find) не подкрепляет «сделала»")
-# «Сеть Лиры»: пауза и громкость «Музыкой» — безопасны, как media_control и set_volume
+# «Сеть Кати»: пауза и громкость «Музыкой» — безопасны, как media_control и set_volume
 import llm_net as LN  # noqa: E402
 ok(LN.net_calls_filter([{"name": "music", "args": {"op": "pause"}}], "поставь на паузу", {"pause"}) == [{"name": "music", "args": {"op": "pause"}}]
    and not LN.net_calls_filter([{"name": "music", "args": {"op": "video", "query": "клип"}}], "клип", set()),

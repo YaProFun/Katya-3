@@ -1,4 +1,4 @@
-"""«Лира перестала говорить, „Прослушать“ тоже не работает» (30.10, отчёт №421, владелец): включился «Текстовый режим»
+"""«Катя перестала говорить, „Прослушать“ тоже не работает» (30.10, отчёт №421, владелец): включился «Текстовый режим»
 (студия → «Чат»): голос и микрофон выключены, прежний голос запомнен (ui.text_prev). Включился незаметно — в журнале
 ни строки, в виджете ни следа.
 Теперь: метка «голос выключен» в виджете видна всегда, нажали — режим выключен; «Прослушать» в текстовом режиме читает
@@ -7,7 +7,7 @@ import srctext  # noqa: E402 — текст исходника вместе с �
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -37,11 +37,11 @@ class Fake(RemoteMixin):
     def _voice_cfg(self, pid=None): return {}
 
 
-REM = {"base_url": "https://dewiar.pro/dwrapp/cloud.php?p=", "api_key": "k", "model": "tts-1", "cloud": True}
+REM = {"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "api_key": "k", "model": "tts-1", "cloud": True}
 f = Fake({"tts": {"engine": "off", "remote": REM, "eleven": {}}, "ui": {"text_mode": True, "text_prev": "remote"}})
 ok(f._engines_for_speech() == [], "текстовый режим: обычные ответы — молча, как и задумано")
 ch = f._engines_for_speech(None, True)
-ok(len(ch) == 1 and isinstance(ch[0], tts.RemoteTTS), f"«Прослушать» в текстовом режиме — прежним голосом (облако Dewiar): {ch}")
+ok(len(ch) == 1 and isinstance(ch[0], tts.RemoteTTS), f"«Прослушать» в текстовом режиме — прежним голосом (облако YaPro Katya_3 Осмысление): {ch}")
 ok(f._engines_for_speech(None, True)[0] is ch[0], "голос для «Прослушать» создаётся один раз")
 g = Fake({"tts": {"engine": "off", "remote": REM}, "ui": {}})
 ok(g._engines_for_speech(None, True) == [], "голос выключен сам («Без голоса») — «Прослушать» не включает его без спроса")
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     st.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); st.wait_for_timeout(1500)
     st.evaluate("() => { S.ui = Object.assign({}, S.ui, { text_mode: true }); document.querySelector('nav button[data-p=\"chat\"]').click(); chatTmSync(); }"); st.wait_for_timeout(300)
     ok(st.is_visible("#ch-tmbar") and "голос и микрофон выключены" in st.inner_text("#ch-tmbar"), "«Чат»: пока режим включён — строка «Текстовый режим» с кнопкой")
-    if os.environ.get("DEWIAR_SHOTS"): st.screenshot(path=str(Path(os.environ["DEWIAR_SHOTS"]) / "chat-textmode.png"))
+    if os.environ.get("KATYA3_SHOTS"): st.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "chat-textmode.png"))
     st.click("#ch-tmbar button"); st.wait_for_timeout(300)
     ok(["text_mode", {"on": False}] in st.evaluate("calls") and st.is_hidden("#ch-tmbar") and not st.is_checked("#ch-tm"), "«Включить голос» — режим выключен, строка ушла")
     st.evaluate("document.querySelector('#ch-tm').click()"); st.wait_for_timeout(300)

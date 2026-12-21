@@ -1,10 +1,10 @@
 """«Консультант по ссылке» (1.1.94; владелец 15.12 — человек спрашивал «можно ли выслать ссылку на настроенную
-Лиру-продажника?», а «Чат для сайта» не находили):
+Катю-продажника?», а «Чат для сайта» не находили):
 1) раздел называется «Консультант по ссылке» — в меню, на странице, в руководстве и в подсказке «?»;
 2) виден и без включённых «Клиентов»: заявки — списком в самом разделе (из карточек клиентов — не только за сеанс),
    «Клиенты» — предложением; включены — у заявки «Открыть»;
 3) ссылка первой — с QR-кодом и «Сохранить QR-код», код для сайта — вторым, свёрнут;
-4) Лира отвечает на «можно дать ссылку на тебя другим?» по руководству — КЛАСС вопросов, а не одна фраза; шаблоны «вопрос
+4) Катя отвечает на «можно дать ссылку на тебя другим?» по руководству — КЛАСС вопросов, а не одна фраза; шаблоны «вопрос
    о приложении» — одни на компьютере и телефоне (data/app_ask.json), и телефон прикладывает руководство так же осторожно."""
 import json
 import os
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -29,7 +29,7 @@ def ok(c, m):
 import guide  # noqa: E402
 
 SHARE = ["Можно дать ссылку на тебя другим?",
-         "можно ли выслать ссылку на настроенную Лиру-продажника?",
+         "можно ли выслать ссылку на настроенную Катю-продажника?",
          "Слушай, а можно дать ссылку на тебя другим людям? Чтобы они тоже с тобой поговорили",
          "Как поделиться тобой с клиентами?",
          "как скинуть ссылку на тебя подруге?",
@@ -63,17 +63,17 @@ ok(phone == pc, f"«вопрос о приложении» — телефон и
 ok(all(pc[:len(SHARE)]), "весь класс «дать ссылку на тебя» — вопрос о приложении")
 
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("DEWIAR_APP_ASK" in app and "const APP_Q = /" not in app, "телефон берёт шаблоны из data/app_ask.json, своей копии нет")
+ok("KATYA3_APP_ASK" in app and "const APP_Q = /" not in app, "телефон берёт шаблоны из data/app_ask.json, своей копии нет")
 ok("appAsk(text) && guideSure(text).length" in app and "function guideSure(" in app,
    "телефон прикладывает руководство, только если слово вопроса — в ключевых словах раздела (как компьютер)")
 # guideSure на деле: тот же код, что в app.js, на настоящем руководстве
 src19 = (ROOT / "android/www-src/app/19-close.js").read_text(encoding="utf-8")
 part = src19[src19.index("const G_STOP"):src19.index("\n}\n", src19.index("function guideSure(")) + 3]
-js2 = ("const window = { DEWIAR_GUIDE: JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')) };\n" + part
+js2 = ("const window = { KATYA3_GUIDE: JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')) };\n" + part
        + "\nconsole.log(JSON.stringify(JSON.parse(process.argv[2]).map(q => (guideSure(q)[0] || {}).id || '')));")
 r2 = subprocess.run(["node", "-e", js2, str(ROOT / "data/guide.json"), json.dumps(["Можно дать ссылку на тебя другим?", "Есть у тебя любимая книга?"])],
                     capture_output=True, text=True)
-r3 = subprocess.run(["node", "-e", ("const window = { DEWIAR_GUIDE: JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')) };\n" + part
+r3 = subprocess.run(["node", "-e", ("const window = { KATYA3_GUIDE: JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')) };\n" + part
                      + "\nconst d = JSON.parse(require('fs').readFileSync(process.argv[3], 'utf8')); const Q = new RegExp(d.q, 'i'), A = new RegExp(d.about, 'i');"
                      + "\nconsole.log(JSON.stringify(JSON.parse(process.argv[2]).filter(q => Q.test(q) && A.test(q) && guideSure(q).length)));"),
                      str(ROOT / "data/guide.json"), json.dumps(EVERYDAY), str(ROOT / "data/app_ask.json")], capture_output=True, text=True)
@@ -82,12 +82,12 @@ ok("(appAsk(ask) && guideSure(ask).length)" in app, "телефон пересп
 ok('typeof s === "string" && s ? new RegExp(s, "i") : /(?!x)x/' in app, "нет шаблонов — «вопрос о приложении» не совпадает ни с чем (а не со всем)")
 ok((r2.stdout or "").strip() == '["sitechat",""]', f"телефон: guideSure находит консультанта и не цепляется к «любимой книге»: {r2.stdout.strip() or r2.stderr[-200:]}")
 asm = (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8")
-ok("data/app_ask.json" in asm and "DEWIAR_APP_ASK" in asm, "сборка телефона и веб-версии кладёт шаблоны в guide.js")
+ok("data/app_ask.json" in asm and "KATYA3_APP_ASK" in asm, "сборка телефона и веб-версии кладёт шаблоны в guide.js")
 # сам guide.js — как в сборке: руководство и шаблоны
-line = next(l for l in asm.splitlines() if "DEWIAR_APP_ASK" in l and "python3" in l)
+line = next(l for l in asm.splitlines() if "KATYA3_APP_ASK" in l and "python3" in l)
 code = re.search(r"python3 -c '(.+)' \\$", line).group(1)
 out = subprocess.run([sys.executable, "-c", code, str(ROOT / "data/guide.json"), str(ROOT / "data/app_ask.json")], capture_output=True, text=True).stdout
-ok(out.startswith("window.DEWIAR_GUIDE = [") and "window.DEWIAR_APP_ASK = {" in out, "guide.js собирается: руководство и шаблоны")
+ok(out.startswith("window.KATYA3_GUIDE = [") and "window.KATYA3_APP_ASK = {" in out, "guide.js собирается: руководство и шаблоны")
 
 # руководство — новое имя; старое — подсказкой «раньше назывался»
 gd = {s["id"]: s for s in json.loads((ROOT / "data/guide.json").read_text(encoding="utf-8"))}
@@ -105,9 +105,9 @@ import sitechat  # noqa: E402
 clients = SimpleNamespace(st={"clients": {
     "c1": {"name": "Анна", "log": [{"ts": 100, "t": "Заявка с сайта (12.12 10:00): +7 900 111-22-33 — хочет доставку\nПосетитель: привет"}]},
     "c2": {"name": "Борис", "log": [{"ts": 300, "t": "Заявка из Telegram (13.12 11:00): @boris"}, {"ts": 50, "t": "Позвонить в пятницу"}]},
-    "c3": {"name": "Вера", "log": [{"ts": 200, "t": "Заявка через консультанта · tea.dewiar.pro (12.12 12:00): vera@mail.ru"}]},
+    "c3": {"name": "Вера", "log": [{"ts": 200, "t": "Заявка через консультанта · tea.katya3.local (12.12 12:00): vera@mail.ru"}]},
     "c4": {"name": "Глеб", "log": [{"ts": 400, "t": "Договорились о встрече"}]},
-    "c5": {"name": "Дина", "log": [{"ts": 500, "t": "Заявка с сайта tea.dewiar.pro (14.12 09:00): +7 911 000-00-00"}]},
+    "c5": {"name": "Дина", "log": [{"ts": 500, "t": "Заявка с сайта tea.katya3.local (14.12 09:00): +7 911 000-00-00"}]},
     "c6": {"name": "Ева", "log": [{"ts": 450, "t": "Заявка через консультанта (14.12 08:00): eva@mail.ru"}, {"ts": 1, "t": None}]}}})
 host = SimpleNamespace(clients=clients)
 fake = SimpleNamespace(host=host, recent=[], LEAD_RX=sitechat.SiteChat.LEAD_RX)
@@ -123,7 +123,7 @@ ok(t2 == 1 and lst2[0]["name"] == "X", "нет «Клиентов» в ядре 
 src = (ROOT / "core/sitechat.py").read_text(encoding="utf-8")
 take = src[src.index("def take("):src.index("def poll(")]
 ok('"Заявка из Telegram" if lead.get("via") == "tg" else f"Заявка через консультанта{where}"' in take and 'f"{head} ({when}): {contact}"' in take
-   and 'where = f" · {lead[\'site\']}.dewiar.pro"' in take,
+   and 'where = f" · {lead[\'site\']}.katya3.local"' in take,
    "запись заявки в карточке — того вида, что читает leads()")
 
 # ---------- 1–3. студия ----------
@@ -138,7 +138,7 @@ ok('p === "sitechat"' not in (ROOT / "ui/studio/show.js").read_text(encoding="ut
 FAKE_CORE = """(() => {
   window.calls = [];
   const base = { persona: "", title: "Чайный двор", greeting: "", brief: "", kb: "", folders: false, ask_contact: true, per_ip: 40, per_day: 500, on: true, kb_chars: 0,
-    remote: { id: "abc123def0", link: "https://dewiar.pro/dwrapp/sitechat.php?id=abc123def0", embed: '<script src="https://dewiar.pro/dwrapp/sitechat.js" data-id="abc123def0" async></script>', today: 3, total: 41 },
+    remote: { id: "abc123def0", link: "https://katya3.local/dwrapp/sitechat.php?id=abc123def0", embed: '<script src="https://katya3.local/dwrapp/sitechat.js" data-id="abc123def0" async></script>', today: 3, total: 41 },
     error: "", recent: window.LEADS || [], leads_total: (window.LEADS || []).length, signed: true };
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
@@ -148,7 +148,7 @@ FAKE_CORE = """(() => {
     setTimeout(() => core.emit("hello", {}), 200); };
   ready(); })();"""
 
-SHOTS = os.environ.get("DEWIAR_SHOTS")
+SHOTS = os.environ.get("KATYA3_SHOTS")
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
@@ -160,8 +160,8 @@ if sync_playwright:
         st.route(re.compile(r"^https?://"), lambda r: r.abort())
         st.add_init_script(FAKE_CORE)
         st.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); st.wait_for_timeout(1500)
-        st.evaluate("""() => { personas = [{ id: "lira", name: "Лира", color: "#5aa9e6", character: "тёплая", knowledge: [], avatar_url: "../data/avatars/lira.webp" }];
-            if (!S) S = {}; S.persona = "lira"; S.features = { clients: false }; featuresApply();
+        st.evaluate("""() => { personas = [{ id: "katya", name: "Катя", color: "#5aa9e6", character: "тёплая", knowledge: [], avatar_url: "../data/avatars/katya.webp" }];
+            if (!S) S = {}; S.persona = "katya"; S.features = { clients: false }; featuresApply();
             window.save = async (patch) => { calls.push(["save", patch]); S.features = Object.assign({}, S.features, patch.features || {}); }; }""")
         ok(st.locator('nav button[data-p="sitechat"]').is_visible(), "«Клиенты» выключены — «Консультант по ссылке» всё равно в меню")
         st.evaluate("document.querySelector('nav button[data-p=\"sitechat\"]').click()"); st.wait_for_timeout(700)

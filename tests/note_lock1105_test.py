@@ -1,17 +1,17 @@
 """Замок на заметке и вкладке блокнота (владелец, 05.11: «в заметках и блокноте иногда информация настолько важная, что
 переживаю — не сотру ли случайно. Добавить замочек, который не даст случайно изменить или удалить»).
-Компьютер: запертую нельзя изменить, переименовать, дополнить, удалить (и папкой целиком) — ни из студии, ни Лирой
-(save_note, update_note, списки, черновики, delete_files); Лира говорит «заметка заперта — сначала откройте замок»;
+Компьютер: запертую нельзя изменить, переименовать, дополнить, удалить (и папкой целиком) — ни из студии, ни Катей
+(save_note, update_note, списки, черновики, delete_files); Катя говорит «заметка заперта — сначала откройте замок»;
 открыть замок — только руками (note_meta из студии, pad_lock из блокнота), у модели такого инструмента нет.
 Блокнот: замок в шапке файла, лист её не показывает и не теряет. Синхронизация и Obsidian: правка с другого устройства
 не перетирает запертую молча — ложится рядом копией; пришло «то же, но без замка» — замок открыли там, принимаем."""
 import srctext  # noqa: E402 — текст модуля с частями (чистое ядро)
 import os, sys, tempfile, time, types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_CONFIG_DIR=str(tmp / "cfg"), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_WORKSPACE=str(tmp / "ws"))
+os.environ.update(KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_WORKSPACE=str(tmp / "ws"))
 fails = []
 
 
@@ -54,7 +54,7 @@ ws = W.Workspace(FakeS())
 ws.ensure()
 rel = ws.save_note("Пароли от Wi-Fi", "Дом: секрет-123\nДача: другое-456")
 p = ws.safe(rel)
-ok(W.LOCKED_MSG == "заметка заперта — сначала откройте замок", "фраза для человека и Лиры — та, что просил владелец")
+ok(W.LOCKED_MSG == "заметка заперта — сначала откройте замок", "фраза для человека и Кати — та, что просил владелец")
 
 # 1) запереть (руками — из студии) и что теперь нельзя
 n = ws.note_meta(rel, {"locked": True})
@@ -63,8 +63,8 @@ before = p.read_text(encoding="utf-8")
 ok(raises(lambda: ws.write(rel, "стёрто")), "студия: правка запертой — нельзя")
 ok(raises(lambda: ws.rename(rel, "Другое")), "переименовать — нельзя")
 ok(raises(lambda: ws.remove(rel)), "удалить — нельзя")
-ok(raises(lambda: ws.update_note("Пароли от Wi-Fi", "ещё строка")), "Лира: update_note — нельзя")
-ok(raises(lambda: ws.save_note("Пароли от Wi-Fi", "дописать", append=True)), "Лира: save_note с дописыванием — нельзя")
+ok(raises(lambda: ws.update_note("Пароли от Wi-Fi", "ещё строка")), "Катя: update_note — нельзя")
+ok(raises(lambda: ws.save_note("Пароли от Wi-Fi", "дописать", append=True)), "Катя: save_note с дописыванием — нельзя")
 ok(raises(lambda: ws.note_attach(rel, "фото.png", b"\x89PNG")), "фото к запертой — нельзя")
 sub = ws.save_note("Код от сейфа", "1234", folder="Важное")
 ws.note_meta(sub, {"locked": True})
@@ -76,7 +76,7 @@ lst = ws.list_add("Список покупок", ["хлеб"])[0]
 ws.note_meta(lst, {"locked": True})
 ok(raises(lambda: ws.list_add("Список покупок", ["молоко"])), "список заперт — «добавь молоко» не дописывает")
 
-# 2) Лира: инструменты говорят понятно
+# 2) Катя: инструменты говорят понятно
 ctx = {"workspace": ws}
 try:
     TL.t_update_note({"note": "Пароли от Wi-Fi", "text": "x"}, ctx)
@@ -106,7 +106,7 @@ eng.workspace, said = ws, []
 eng._say_quick = lambda msg, text, via=None, **k: said.append(msg)
 book = ws.save_note("Книга", "Глава 1", folder="Черновики")
 ws.note_meta(book, {"locked": True})
-ok(eng._draft_cmd("Лира, запиши в книгу: герой проснулся рано утром") and said and "заперта" in said[-1], f"черновик заперт: {said[-1:]}")
+ok(eng._draft_cmd("Катя, запиши в книгу: герой проснулся рано утром") and said and "заперта" in said[-1], f"черновик заперт: {said[-1:]}")
 eng.emit = lambda *a, **k: None
 ok(eng._capture({"op": "list", "name": "Список покупок", "items": ["молоко"]}, "добавь молоко в список покупок") and "заперта" in said[-1],
    f"список заперт: {said[-1:]}")

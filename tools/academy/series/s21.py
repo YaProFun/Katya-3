@@ -8,8 +8,8 @@ TAG = "Расскажите, что у вас за дело, — сайт гот
 NEXT = "Скоро — новые уроки"
 ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.4" cy="6.5" r=".6"/><path d="M7 13h6M7 16h4"/></svg>'
 SCENES = ["title", "problem", "ask", "redo", "publish", "leads", "how", "end"]
-# живая сцена: Патрик просит, Лира отвечает — оба на виду
-POS = {"problem": "{ lira: [330, 730, 210, 1], patrik: [330, 350, 250, 1] }"}
+# живая сцена: Катерина просит, Катя отвечает — оба на виду
+POS = {"problem": "{ katya: [330, 730, 210, 1], katerina: [330, 350, 250, 1] }"}
 CSS = KIT_CSS + KIT2_CSS + """
 .site { --sb: #FBF4EC; --sf: #3A2A1F; --sm: rgba(58,42,31,.62); --sa: #B8652E; --sk: #fff; --sc: #FFFFFF; --sh: #F3E3D2;
   position: relative; height: 520px; overflow: hidden; border-radius: 16px; background: var(--sb); color: var(--sf); font-family: Manrope; }
@@ -86,10 +86,10 @@ def site(cls=""):
       <div class="nv"><div class="lg"><i>☕</i>Зерно</div><span>Меню</span><span>Завтраки</span><span>Контакты</span><div class="bt">{'☰' if 'm' in cls.split() else 'Забронировать'}</div></div>
       <div class="hero"><div><h4>Кофе и завтраки на Садовой</h4><p>Каждый день с 8:00 до 22:00,<br>завтраки — до полудня</p><div class="bt">Забронировать столик</div></div><div class="ill">{CUP}</div></div>
       <div class="mn"><div><i>☕</i><span><b>Капучино</b><small>на овсяном</small></span></div><div><i>🥞</i><span><b>Сырники</b><small>со сметаной</small></span></div><div><i>🥐</i><span><b>Круассан</b><small>с миндалём</small></span></div></div>
-      <div class="ft"><span>📍 Садовая, 12</span><div class="lw"><p>Забронировать столик?</p><img src="../../../../data/avatars/lira.webp" alt=""></div></div></div>"""
+      <div class="ft"><span>📍 Садовая, 12</span><div class="lw"><p>Забронировать столик?</p><img src="../../../../data/avatars/katya.webp" alt=""></div></div></div>"""
 
 
-def win(wid, body, addr="zerno.dewiar.pro"):
+def win(wid, body, addr="zerno.katya3.local"):
     return f'<div class="win" id="{wid}"><div class="bar"><i></i><i></i><i></i><span>🔒 <b>{addr}</b></span></div><div class="pic">{body}</div></div>'
 
 
@@ -107,12 +107,12 @@ HTML = """
     <div class="say" id="q2">«Переделай в тёмных тонах»</div>
     """ + win("w2", site() + site("dk")) + """
     <div class="card" id="hist"><small>ИСТОРИЯ</small><div class="row" id="h3">🌙 Тёмные тона<em class="ok">сейчас</em></div><div class="row">🧾 Добавлены цены<em>вчера</em></div><div class="row">✨ Первый вариант<em>вчера</em></div></div>
-    <div class="card" id="pub"><h3>Опубликовать</h3><small>ИМЯ САЙТА</small><div class="in"><b id="nm"></b><u>.dewiar.pro</u></div><div class="go" id="go">Опубликовать</div>
+    <div class="card" id="pub"><h3>Опубликовать</h3><small>ИМЯ САЙТА</small><div class="in"><b id="nm"></b><u>.katya3.local</u></div><div class="go" id="go">Опубликовать</div>
       <div class="chips" id="pch"><span>🔒 Защищённая ссылка</span><span>📱 Удобно с телефона</span><span>⚡ Без хостинга и настроек</span></div></div>
-    <div class="card" id="qr"><div class="q">""" + qr() + """</div><p>zerno.dewiar.pro</p><span>Распечатайте — и на витрину</span></div>
+    <div class="card" id="qr"><div class="q">""" + qr() + """</div><p>zerno.katya3.local</p><span>Распечатайте — и на витрину</span></div>
     <div class="card" id="leads"><small>ЗАЯВКИ</small>
       <div class="row"><i>🙋</i>Анна · столик на 4, 19:00<em>с формы</em></div>
-      <div class="row"><i>💬</i>Олег · торт к пятнице<em>из чата Лиры</em></div>
+      <div class="row"><i>💬</i>Олег · торт к пятнице<em>из чата Кати</em></div>
       <div class="row"><i>🙋</i>Мария · завтрак на шестерых<em>с формы</em></div>
       <div class="to">→ уже в «Клиентах», с телефоном и пожеланием</div></div>
     <div class="card" id="ana"><small>АНАЛИТИКА · 7 ДНЕЙ</small><div class="big">412<span>посещений</span></div>
@@ -120,8 +120,8 @@ HTML = """
       <div class="src">""" + "".join(f'<div>{n}<s><i data-w="{w}"></i></s><b>{w}%</b></div>' for n, w in SRC) + """</div></div>
     <div class="card" id="studio"><h3>Сайты</h3><small>Студия → «Сайты»</small>
       <div class="row"><i>🗣</i>Расскажите о деле — или шаблон<em>11 шаблонов</em></div>
-      <div class="row"><i>✏️</i>Редактор и «Сказать Лире»<em>история версий</em></div>
-      <div class="row"><i>🚀</i>Опубликовать на имя.dewiar.pro<em>QR-код</em></div>
+      <div class="row"><i>✏️</i>Редактор и «Сказать Кате»<em>история версий</em></div>
+      <div class="row"><i>🚀</i>Опубликовать на имя.katya3.local<em>QR-код</em></div>
       <div class="row"><i>📊</i>Аналитика, заявки, продвижение<em>без cookie</em></div></div>
   </div>
   <div class="layer" id="L-phone"><div class="phone" id="ph1"><div class="scr web">""" + site("m") + """</div></div></div>

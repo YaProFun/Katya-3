@@ -10,9 +10,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -49,13 +49,13 @@ ok(not [t for t in draw if "photo" not in MD.wanted(t)], f"рисунок, фо�
    f"(«Рисунки» нарочно без слов): {[t for t in draw if 'photo' not in MD.wanted(t)]}")
 ok(not [t for t in ("купи шапку", "Подготовь кассационную жалобу", "Сделай таблицу расходов") if "photo" in MD.wanted(t)], "шапка в магазине, жалоба, таблица — без «Фото»")
 ok((P.match(LEGAL + " Нарисуй к жалобе схему.") or {}).get("id") is None, "просьба к плагину в хвосте длинного документа — не просьба (смотрим начало)")
-ok((P.match("Лира, привет. Слушай. " + LEGAL.replace("по изученным", "Нарисуй схему: по изученным", 1)) or {}).get("id") == "artist",
+ok((P.match("Катя, привет. Слушай. " + LEGAL.replace("по изученным", "Нарисуй схему: по изученным", 1)) or {}).get("id") == "artist",
    "приветствие и «Слушай.» — не предложения просьбы: просьба после них узнаётся (ревью 1.1.61)")
 ok((P.match(LEGAL + " Покажи это в «Художнике».") or {}).get("id") == "artist", "плагин, названный по имени в конце длинного текста, — узнаётся")
 ok((P.match("Нарисуй схему. " + LEGAL) or {}).get("id") == "artist", "просьба в начале длинного текста — узнаётся")
 
 A = "Готово, записала. Учтено."
-yes = ["потратил 500 на такси", "купил хлеб за 2 руб", "Лира, вчера заплатил за свет 45 рублей, запиши", "получил зарплату 2000",
+yes = ["потратил 500 на такси", "купил хлеб за 2 руб", "Катя, вчера заплатил за свет 45 рублей, запиши", "получил зарплату 2000",
        "внеси расход 40 рублей продукты", "запиши трату 300 рублей на обед"]
 no = [LEGAL + " Банк получил 250000 руб.", "Проверь договор: Договор подряда на 150 000 руб., оплата 50%",
       "Составь претензию: оплатил 12 000 руб., товар не пришёл", "Напиши письмо поставщику: мы оплатили счёт на 40 тыс.",
@@ -82,7 +82,7 @@ llm.stream_events = fake_stream
 cls = [c for c in vars(CF).values() if isinstance(c, type) and hasattr(c, "ocr_vision")][0]
 e = cls.__new__(cls)
 e._blind = set()
-e.persona_llm = lambda: {"base_url": "https://dewiar.pro/x", "model": "chat", "max_tokens": 1024, "cloud": True}
+e.persona_llm = lambda: {"base_url": "https://katya3.local/x", "model": "chat", "max_tokens": 1024, "cloud": True}
 r = e.ocr_vision("AAAA")
 ok(r.startswith("КОПИЯ") and seen and seen[0]["max_tokens"] >= 8192 and seen[0]["think"] == "off",
    f"облако: страница скана — одним запросом с пределом ≥ 8192: {seen[0].get('max_tokens') if seen else None}")

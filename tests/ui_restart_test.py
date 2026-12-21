@@ -1,10 +1,10 @@
 """Ubuntu: настоящее окно (ui/app.py на pywebview + GTK, виртуальный экран Xvfb) минуту работает и не перезапускается.
-0.28.3/0.28.4: окно каждые ~20 с перезапускалось с «Dewiar обновлён» (watch_version читал из version.py не ту строку).
-DEWIAR_ROOT — проверить установленный или распакованный пакет. Нужен python3 с gi и webview (DEWIAR_UI_PY)."""
+0.28.3/0.28.4: окно каждые ~20 с перезапускалось с «YaPro Katya_3 Осмысление обновлён» (watch_version читал из version.py не ту строку).
+KATYA3_ROOT — проверить установленный или распакованный пакет. Нужен python3 с gi и webview (KATYA3_UI_PY)."""
 import os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-PY = os.environ.get("DEWIAR_UI_PY") or shutil.which("python3.12") or sys.executable
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+PY = os.environ.get("KATYA3_UI_PY") or shutil.which("python3.12") or sys.executable
 SECS = int(os.environ.get("UI_RESTART_SECS") or 60)
 r = subprocess.run([PY, "-c", "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk; import webview"],
                    capture_output=True)
@@ -18,8 +18,8 @@ os.close(wfd)
 disp = ":" + os.read(rfd, 16).decode().strip()
 os.close(rfd)
 env = dict(os.environ, DISPLAY=disp, HOME=str(tmp), XDG_CONFIG_HOME=str(tmp / "cfg"), XDG_DATA_HOME=str(tmp / "data"),
-           DEWIAR_CONFIG_DIR=str(tmp / "cfg/dewiar"), DEWIAR_STATE_DIR=str(tmp / "state"), DEWIAR_UPDATE_CMD="1",
-           DEWIAR_NO_CORE="1", PYTHONUNBUFFERED="1")
+           KATYA3_CONFIG_DIR=str(tmp / "cfg/katya3"), KATYA3_STATE_DIR=str(tmp / "state"), KATYA3_UPDATE_CMD="1",
+           KATYA3_NO_CORE="1", PYTHONUNBUFFERED="1")
 log = open(tmp / "ui.log", "w+")
 ui = subprocess.Popen([PY, str(ROOT / "ui/app.py")], env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
 time.sleep(SECS)

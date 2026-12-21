@@ -4,7 +4,7 @@
 жирным. Заодно: переключатель «Текстовый режим» виден на светлой теме, лента сверху мягко уходит под шапку."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 
 bad = 0
 def ok(c, m):

@@ -66,7 +66,7 @@ function paras(text) {
 function home(msg) {
   cur = null;
   $("#app").innerHTML = `<section class="hero"><h1>Читалка</h1>
-      <p>Вставьте ссылку на статью или сам текст — покажу его чисто и крупно, без меню и рекламы. Лира перескажет главное.</p>
+      <p>Вставьте ссылку на статью или сам текст — покажу его чисто и крупно, без меню и рекламы. Катя перескажет главное.</p>
       <div class="in"><textarea id="src" placeholder="https://… или текст статьи" aria-label="Ссылка или текст статьи"></textarea>
         <button class="btn primary" id="go">Читать</button></div>
       <p class="hint2">Ссылку читалка откроет по вашему нажатию; текст никуда не уходит.</p>
@@ -91,7 +91,7 @@ async function open() {
   let a;
   if (isUrl(v)) {
     go.disabled = true; go.innerHTML = `<i class="spin"></i> Открываю…`;
-    try { const r = await dewiar.readUrl(v); a = { url: r.url || v, title: r.title || host(v), text: r.text || "" }; }
+    try { const r = await katya3.readUrl(v); a = { url: r.url || v, title: r.title || host(v), text: r.text || "" }; }
     catch (e) { home("Не открылась: " + e.message); $("#src").value = v; return; }
     if (words(a.text) < 30) { home("На странице почти нет текста — возможно, статья за входом или собирается скриптами. Скопируйте текст и вставьте сюда."); $("#src").value = v; return; }
   } else {
@@ -125,18 +125,18 @@ function show(a) {
   document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { prefs.w = b.dataset.w; re(); });
   document.querySelectorAll(".bar [data-t]").forEach(b => b.onclick = () => { prefs.t = b.dataset.t; re(); });
   $("#sum").onclick = $("#sum2").onclick = () => retell(a);
-  if ($("#orig")) $("#orig").onclick = () => dewiar.openUrl(a.url).catch(e => dewiar.toast(e.message));
+  if ($("#orig")) $("#orig").onclick = () => katya3.openUrl(a.url).catch(e => katya3.toast(e.message));
 }
 
 function retell(a) {
   const q = a.url ? `Перескажи коротко, по пунктам, главное из статьи «${a.title}»: ${a.url}`
     : `Перескажи коротко, по пунктам, главное из этого текста «${a.title}»:\n\n${a.text.slice(0, 10000)}`;
-  dewiar.ask(q).then(() => dewiar.toast("Лира пересказывает — ответ в «Чате»")).catch(e => dewiar.toast(e.message));
+  katya3.ask(q).then(() => katya3.toast("Катя пересказывает — ответ в «Чате»")).catch(e => katya3.toast(e.message));
 }
 
-async function save() { try { await dewiar.store.set("recent", recent); await dewiar.store.set("prefs", prefs); } catch (e) { dewiar.toast(e.message); } }
+async function save() { try { await katya3.store.set("recent", recent); await katya3.store.set("prefs", prefs); } catch (e) { katya3.toast(e.message); } }
 (async () => {
-  try { recent = (await dewiar.store.get("recent")) || []; prefs = Object.assign(prefs, (await dewiar.store.get("prefs")) || {}); } catch (e) { }
+  try { recent = (await katya3.store.get("recent")) || []; prefs = Object.assign(prefs, (await katya3.store.get("prefs")) || {}); } catch (e) { }
   home();
 })();
 </script>

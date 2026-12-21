@@ -1,11 +1,11 @@
-"""Телефон (app.js): голоса персонажей. Было: голос устройства один на всех — даже Патрик говорил женским (только чуть
+"""Телефон (app.js): голоса персонажей. Было: голос устройства один на всех — даже Катерина говорил женским (только чуть
 ниже). Теперь героям — мужской голос устройства (признак пола у голоса или голоса Google по имени: ru-ru-x-rud/ruf —
 мужские, ruc/rue — женские), героиням — женский; выбранный в настройках важнее. ElevenLabs своим ключом: голос героя или
 героини, ключ — заголовком xi-api-key. Свой сервер голоса — тоже с голосом героев отдельно."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -37,19 +37,19 @@ with sync_playwright() as p:
         D.speakRemote = (id, url, key, body) => remote.push({ url, key, body: JSON.parse(body) });
         const as = (pid, fn) => { const was = S.persona; S.persona = pid; fn(); S.persona = was; };
         S.tts = Object.assign({}, DEF.tts); S.textMode = false;
-        as("patrik", () => say("Привет.")); as("lira", () => say("Привет.")); as("patrik", () => say("Привет."));
+        as("katerina", () => say("Привет.")); as("katya", () => say("Привет.")); as("katerina", () => say("Привет."));
         const auto = spoken.splice(0);
-        S.tts.sys_voice = "ru-ru-x-rue-network"; as("lira", () => say("Привет.")); as("patrik", () => say("Привет."));
+        S.tts.sys_voice = "ru-ru-x-rue-network"; as("katya", () => say("Привет.")); as("katerina", () => say("Привет."));
         const chosen = spoken.splice(0);
-        S.tts.sys_voice_m = "ru-ru-x-ruf-local"; as("patrik", () => say("Привет."));
+        S.tts.sys_voice_m = "ru-ru-x-ruf-local"; as("katerina", () => say("Привет."));
         const chosenM = spoken.splice(0);
         D.voices = () => JSON.stringify([{ name: "ru-RU-language", offline: true, features: [] }]); voicesCache = null; S.tts = Object.assign({}, DEF.tts);
-        as("patrik", () => say("Привет.")); as("lira", () => say("Привет."));
+        as("katerina", () => say("Привет.")); as("katya", () => say("Привет."));
         const single = spoken.splice(0);
         S.tts = Object.assign({}, DEF.tts, { engine: "eleven", el_key: "sk_test" });
-        as("patrik", () => say("Привет.")); as("lira", () => say("Привет."));
+        as("katerina", () => say("Привет.")); as("katya", () => say("Привет."));
         S.tts = Object.assign({}, DEF.tts, { engine: "server", url: "http://10.0.0.5:8091/v1", voice: "nova", voice_m: "onyx" });
-        as("patrik", () => say("Привет.")); as("lira", () => say("Привет."));
+        as("katerina", () => say("Привет.")); as("katya", () => say("Привет."));
         D.voices = () => JSON.stringify(voices); voicesCache = null; setTab = "voice"; renderSettings();
         const ui = { el: !!document.querySelector("#tts-eng option[value=eleven]"), m: !!document.querySelector("#tts-voice-m"),
                      marks: document.querySelector("#tts-voice") ? document.querySelector("#tts-voice").textContent : "" };
@@ -58,9 +58,9 @@ with sync_playwright() as p:
     b.close()
 
 a = R["auto"]
-ok(a[0]["voice"] in ("ru-ru-x-rud-local", "ru-ru-x-ruf-local") and a[0]["pitch"] == 1.0, f"Патрик — мужской голос устройства: {a[0]}")
-ok(a[1]["voice"] == "ru-ru-x-ruc-local" and a[1]["pitch"] == 1.0, f"Лира — женский: {a[1]}")
-ok(a[2]["voice"] == a[0]["voice"], "Патрик снова — тот же мужской голос")
+ok(a[0]["voice"] in ("ru-ru-x-rud-local", "ru-ru-x-ruf-local") and a[0]["pitch"] == 1.0, f"Катерина — мужской голос устройства: {a[0]}")
+ok(a[1]["voice"] == "ru-ru-x-ruc-local" and a[1]["pitch"] == 1.0, f"Катя — женский: {a[1]}")
+ok(a[2]["voice"] == a[0]["voice"], "Катерина снова — тот же мужской голос")
 c = R["chosen"]
 ok(c[0]["voice"] == "ru-ru-x-rue-network" and c[1]["voice"] in ("ru-ru-x-rud-local", "ru-ru-x-ruf-local"),
    f"выбран голос героинь — у героинь он, героям всё равно мужской: {c}")

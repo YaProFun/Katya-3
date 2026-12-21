@@ -11,9 +11,9 @@ import tempfile
 import time
 import types
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
-os.environ["DEWIAR_WORKSPACE"] = tempfile.mkdtemp()
-os.environ.setdefault("DEWIAR_DATA", tempfile.mkdtemp())
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
+os.environ["KATYA3_WORKSPACE"] = tempfile.mkdtemp()
+os.environ.setdefault("KATYA3_DATA", tempfile.mkdtemp())
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

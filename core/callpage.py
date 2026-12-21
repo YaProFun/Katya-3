@@ -7,12 +7,12 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-log = logging.getLogger("dewiar.callpage")
+log = logging.getLogger("katya3.callpage")
 UI = Path(__file__).resolve().parent.parent / "ui"
 FILES = {"/call.html": (UI / "call.html", "text/html; charset=utf-8"),
          "/assets/boot.js": (UI / "assets" / "boot.js", "text/javascript; charset=utf-8"),   # первый скрипт каждой страницы (0.85)
          "/assets/call.js": (UI / "assets" / "call.js", "text/javascript; charset=utf-8"),
-         "/assets/dewiar.js": (UI / "assets" / "dewiar.js", "text/javascript; charset=utf-8"),
+         "/assets/katya3.js": (UI / "assets" / "katya3.js", "text/javascript; charset=utf-8"),
          "/assets/i18n.data.js": (UI / "assets" / "i18n.data.js", "text/javascript; charset=utf-8"),   # язык окна (0.95)
          "/assets/i18n.js": (UI / "assets" / "i18n.js", "text/javascript; charset=utf-8"),
          "/assets/i18n.tx.js": (UI / "assets" / "i18n.tx.js", "text/javascript; charset=utf-8"),   # перевод по тексту — не по-русски

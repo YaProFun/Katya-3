@@ -17,12 +17,12 @@ import threading
 import time
 from pathlib import Path
 
-log = logging.getLogger("dewiar.smarthome")
-API = os.environ.get("DEWIAR_YANDEX_IOT") or "https://api.iot.yandex.net/v1.0"
-# приложение «Dewiar» на oauth.yandex.ru (доступы iot:view и iot:control, адрес возврата verification_code): общее для всех —
+log = logging.getLogger("katya3.smarthome")
+API = os.environ.get("KATYA3_YANDEX_IOT") or "https://api.iot.yandex.net/v1.0"
+# приложение «YaPro Katya_3 Осмысление» на oauth.yandex.ru (доступы iot:view и iot:control, адрес возврата verification_code): общее для всех —
 # человеку остаётся «Получить ключ» → «Разрешить» → вставить ключ. ClientID не секрет (он и так в адресе входа);
-# своё приложение — настройка smarthome.client_id или DEWIAR_YANDEX_CLIENT_ID.
-CLIENT_ID = os.environ.get("DEWIAR_YANDEX_CLIENT_ID") or "bd46169129964deea1f608cf45f7122a"
+# своё приложение — настройка smarthome.client_id или KATYA3_YANDEX_CLIENT_ID.
+CLIENT_ID = os.environ.get("KATYA3_YANDEX_CLIENT_ID") or "bd46169129964deea1f608cf45f7122a"
 CLIENT_ID_RX = re.compile(r"[0-9a-f]{32}")
 OAUTH_URL = "https://oauth.yandex.ru/authorize?response_type=token&client_id={cid}"
 

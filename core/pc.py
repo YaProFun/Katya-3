@@ -3,7 +3,7 @@
 
 parse(text) — разбор фразы (только короткие команды целиком, до 9 слов: «выключи компьютер» внутри длинной фразы —
 не команда); Power — выполнение (выключение и перезагрузка — через минуту, отменить можно голосом). Громкость
-выполняет вызывающий код. DEWIAR_DRY_TOOLS=<файл> — для проверок: команды питания не выполняются, а пишутся в файл."""
+выполняет вызывающий код. KATYA3_DRY_TOOLS=<файл> — для проверок: команды питания не выполняются, а пишутся в файл."""
 
 import json
 import logging
@@ -14,10 +14,10 @@ import subprocess
 import sys
 import threading
 
-log = logging.getLogger("dewiar.pc")
+log = logging.getLogger("katya3.pc")
 WIN = os.name == "nt"
 MAC = sys.platform == "darwin"
-DRY = os.environ.get("DEWIAR_DRY_TOOLS")
+DRY = os.environ.get("KATYA3_DRY_TOOLS")
 
 PC = r"(?:компьютер|комп|ноутбук|ноут|пк|систему)"
 NUM = {"десять": 10, "двадцать": 20, "тридцать": 30, "сорок": 40, "пятьдесят": 50, "шестьдесят": 60, "семьдесят": 70,

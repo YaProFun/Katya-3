@@ -6,9 +6,9 @@
    уведомление «если меняли не вы — верните и перевыпустите ключ». Телефон принимает душу и конституцию по тем же правилам."""
 import os, re, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -86,10 +86,10 @@ ok(sy._apply_extra("mind", "constitution", {"text": ["не", "текст"]}, Fal
 n = len(h.pushes)
 sy._apply_extra("mind", "constitution", {"text": before}, False)
 ok(len(h.pushes) == n, "та же конституция — без лишнего уведомления")
-ok(sy._apply_extra("soul", "Лира", {"text": "Я — " + "очень " * 3000}, False) is False and h.soul.soul("Лира") == "",
+ok(sy._apply_extra("soul", "Катя", {"text": "Я — " + "очень " * 3000}, False) is False and h.soul.soul("Катя") == "",
    "слишком длинная «душа» не принимается")
-sy._apply_extra("soul", "Лира", {"text": "Я люблю утро.⁦"}, False)
-ok(h.soul.soul("Лира").strip() == "Я люблю утро.", "обычная душа ложится, без невидимых знаков")
+sy._apply_extra("soul", "Катя", {"text": "Я люблю утро.⁦"}, False)
+ok(h.soul.soul("Катя").strip() == "Я люблю утро.", "обычная душа ложится, без невидимых знаков")
 ok(sy._apply_extra("diary", "2026-10-19", {"text": "д" * (S.DIARY_MAX + 1)}, False) is False
    and not (tmp / "ws/Дневник/2026-10-19.md").exists(), "день дневника больше предела — не принимается")
 ok(sy._apply_extra("diary", "../../etc", {"text": "x"}, False) is False, "имя дня дневника — только дата")

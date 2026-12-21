@@ -6,7 +6,7 @@
 выполненные функции (tests/trace/sitecustomize.py)."""
 import gzip, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -79,7 +79,7 @@ git("tag", "v1")
 tr = tmp / "trace"
 tr.mkdir()
 for n in tests:
-    env = dict(os.environ, DEWIAR_TRACE_FILE=str(tr / (n + ".txt")), DEWIAR_TRACE_ROOT=str(R),
+    env = dict(os.environ, KATYA3_TRACE_FILE=str(tr / (n + ".txt")), KATYA3_TRACE_ROOT=str(R),
                PYTHONPATH=str(ROOT / "tests/trace") + os.pathsep + str(R / "core"))
     subprocess.run([sys.executable, str(R / "tests" / n)], cwd=R, env=env, capture_output=True, text=True, timeout=60)
 ta = (tr / "a_test.py.txt").read_text(encoding="utf-8")

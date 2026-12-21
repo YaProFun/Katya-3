@@ -19,77 +19,77 @@
   {
    "id": "s1a",
    "scene": "title",
-   "who": "lira",
-   "sub": "Hi! This is Lira's Academy, lesson fifteen — “Plugins”.",
-   "tts": "Hi! This is Lira's Academy, lesson fifteen — Plugins."
+   "who": "katya",
+   "sub": "Hi! This is Katya's Academy, lesson fifteen — “Plugins”.",
+   "tts": "Hi! This is Katya's Academy, lesson fifteen — Plugins."
   },
   {
    "id": "s2a",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Everyone needs something different: a gardener — weather and watering, a cook — menus, a traveller — exchange rates and a packing list.",
    "tts": "Everyone needs something different: a gardener — weather and watering, a cook — menus, a traveller — exchange rates and a packing list."
   },
   {
    "id": "s2b",
    "scene": "problem",
-   "who": "lira",
+   "who": "katya",
    "sub": "Build everything in at once — and it's easy to get lost.",
    "tts": "Build everything in at once — and it's easy to get lost."
   },
   {
    "id": "s3a",
    "scene": "catalog",
-   "who": "lira",
+   "who": "katya",
    "sub": "That's why I have plugins — ready-made skills. You turn on only what you need.",
    "tts": "That's why I have plugins — ready-made skills. You turn on only what you need."
   },
   {
    "id": "s4a",
    "scene": "install",
-   "who": "lira",
+   "who": "katya",
    "sub": "Open the “Garden” plugin, enter your city and what grows there — and tap “Install”.",
    "tts": "Open the Garden plugin, enter your city and what grows there — and tap Install."
   },
   {
    "id": "s5a",
    "scene": "use",
-   "who": "lira",
+   "who": "katya",
    "sub": "Now just ask: “Will there be frost this week?” — I'll answer from your city's weather.",
    "tts": "Now just ask: Will there be frost this week? — I'll answer from your city's weather."
   },
   {
    "id": "s6a",
    "scene": "jobs",
-   "who": "lira",
+   "who": "katya",
    "sub": "Plugins can have scheduled jobs: every evening I'll check the forecast and warn you if there's frost at night.",
    "tts": "Plugins can have scheduled jobs: every evening I'll check the forecast and warn you if there's frost at night."
   },
   {
    "id": "s7a",
    "scene": "remove",
-   "who": "lira",
+   "who": "katya",
    "sub": "Don't need it — “Remove”, in one tap. Nothing else in me changes.",
    "tts": "Don't need it — Remove, in one tap. Nothing else in me changes."
   },
   {
    "id": "s8a",
    "scene": "how",
-   "who": "lira",
+   "who": "katya",
    "sub": "In the studio — the “Plugins” section: what each one can do and what to say to it.",
    "tts": "In the studio — the Plugins section: what each one can do and what to say to it."
   },
   {
    "id": "s9a",
    "scene": "end",
-   "who": "lira",
-   "sub": "Dewiar is free, at dewiar.pro.",
+   "who": "katya",
+   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {
    "id": "s9b",
    "scene": "end",
-   "who": "lira",
+   "who": "katya",
    "sub": "See you in the next lesson!",
    "tts": "See you in the next lesson!"
   }

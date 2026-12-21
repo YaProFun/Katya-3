@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""«Что нового» для кабинета: dist/dewiar-notes-X.Y.Z.txt — пункты RELEASE_NOTES.md этого выпуска (компьютер X.Y.Z и
+"""«Что нового» для кабинета: dist/katya3-notes-X.Y.Z.txt — пункты RELEASE_NOTES.md этого выпуска (компьютер X.Y.Z и
 телефон из BuildInfo.java) простым текстом. Файл кладётся в папку обновлений вместе со сборками — кабинет («Обновления»)
 сам подставляет его в поле «Что нового», когда выбрана эта версия (cloud.php: upd_notes).
     python3 tools/release_notes.py [папка]   -> путь к файлу"""
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def versions():
     pc = re.search(r'^VERSION = "([^"]+)"', (ROOT / "core/version.py").read_text(), re.M).group(1)
-    ph = re.search(r'VERSION = "([^"]+)"', (ROOT / "android/src/pro/dewiar/app/BuildInfo.java").read_text()).group(1)
+    ph = re.search(r'VERSION = "([^"]+)"', (ROOT / "android/src/pro/katya3/app/BuildInfo.java").read_text()).group(1)
     return pc, ph
 
 
@@ -35,6 +35,6 @@ if __name__ == "__main__":
     out_dir.mkdir(parents=True, exist_ok=True)
     pc, ph = versions()
     items = notes(pc, ph)
-    f = out_dir / f"dewiar-notes-{pc}.txt"
-    f.write_text(f"Dewiar {pc} · телефон {ph}\n" + "\n".join(items) + "\n", encoding="utf-8")
+    f = out_dir / f"katya3-notes-{pc}.txt"
+    f.write_text(f"YaPro Katya_3 Осмысление {pc} · телефон {ph}\n" + "\n".join(items) + "\n", encoding="utf-8")
     print(f)

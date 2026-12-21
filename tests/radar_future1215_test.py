@@ -1,4 +1,4 @@
-"""Пакет 15.12: «dewiar.bridge: Команда insight_pulse упала: list index out of range» (2 устройства). У материала ленты время
+"""Пакет 15.12: «katya3.bridge: Команда insight_pulse упала: list index out of range» (2 устройства). У материала ленты время
 из будущего (часовой пояс ленты впереди) — индекс дня в «искре» темы выходил за конец, и «Радар» не открывался. Время из
 будущего — это «сегодня»: тренды и «поле сигналов» считаются, точка поля не уходит за край."""
 import os
@@ -6,7 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 import insight as I  # noqa: E402
 fails = []
@@ -19,7 +19,7 @@ def ok(c, m):
 
 
 now = time.time()
-items = [{"id": f"i{k}", "a": {"tags": ["ИИ"], "entities": ["Dewiar"], "signal": 5}, "ts": now + dt, "title": f"м{k}", "src": "s"}
+items = [{"id": f"i{k}", "a": {"tags": ["ИИ"], "entities": ["YaPro Katya_3 Осмысление"], "signal": 5}, "ts": now + dt, "title": f"м{k}", "src": "s"}
          for k, dt in enumerate((3 * 3600, 26 * 3600, -3600, -2 * 86400))]
 try:
     tr = I.trends(items, now)

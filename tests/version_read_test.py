@@ -1,13 +1,13 @@
 """Версию, которую окна читают из core/version.py регулярным выражением (ui/app.py _disk_version, ui/doctor.py),
 должна совпадать с той, что даёт импорт. 0.28.3: пояснение в файле с образцом строки версии -> окно читало «…»,
-считало, что пакет обновили, и перезапускалось по кругу каждые 20 с с уведомлением «Dewiar обновлён»."""
+считало, что пакет обновили, и перезапускалось по кругу каждые 20 с с уведомлением «YaPro Katya_3 Осмысление обновлён»."""
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 from version import VERSION  # noqa: E402
 
@@ -41,7 +41,7 @@ check(ns["_disk_version"]() == VERSION, f"_disk_version() = {ns['_disk_version']
 # предохранитель: не номер версии — не перезапускаемся; та же пара версий второй раз — не перезапускаемся
 fn = re.search(r"\ndef watch_version\(api\):.*?(?=\n\n\n)", code, re.S).group(0)
 with tempfile.TemporaryDirectory() as d:
-    os.environ["DEWIAR_STATE_DIR"] = d
+    os.environ["KATYA3_STATE_DIR"] = d
     import types
     calls = []
     for disk, expect, why in (("…", 0, "не номер версии — без перезапуска"),

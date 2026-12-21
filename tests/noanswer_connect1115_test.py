@@ -4,7 +4,7 @@
 ответа ждём как раньше (облако 3 мин, своя — 10)."""
 import os, re, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path[:0] = [str(ROOT), str(ROOT / "core")]
 fails = []
 
@@ -28,7 +28,7 @@ def spy(*a, **k):
 
 llm.httpx.Timeout = spy
 try:
-    for base in ("https://dewiar.pro/v1", "http://127.0.0.1:11434/v1", "http://192.168.1.5:1234/v1"):
+    for base in ("https://katya3.local/v1", "http://127.0.0.1:11434/v1", "http://192.168.1.5:1234/v1"):
         try:
             list(llm.stream_events({"base_url": base, "model": "m", "api_key": "k", "kind": "openai"}, "s", [{"role": "user", "content": "привет"}]))
         except Exception:  # noqa: BLE001

@@ -1,4 +1,4 @@
-/* «Утро с Лирой» на главной студии (0.57; core/morning.py). С 4 до 13 часов — над карточками «Сегодня»: погода
+/* «Утро с Катей» на главной студии (0.57; core/morning.py). С 4 до 13 часов — над карточками «Сегодня»: погода
    крупно, и по строке на каждое, что ждёт: встречи и дела, сотрудники, клиенты, почта от людей, задачи. Строка ведёт
    в свой раздел. «Расскажи утро» — та же сводка голосом (job_run brief); «Каждое утро в …» — дело по расписанию
    (job_add, preset brief — та же карточка, что в «Делах по расписанию»); «Свернуть до завтра» (строкой с погодой, «Развернуть» рядом). Нет города — поле
@@ -26,9 +26,9 @@ const mnDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const mnTime = () => { const h = new Date().getHours(); return window.MN_FORCE || (h >= 4 && h < 13); };
 const mnN = (n, one, few, many) => { const a = n % 10, b = n % 100; return `${n} ${a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many}`; };
 
-/* «с Лирой», «с Патриком», «с Эвой» — имя в творительном падеже */
+/* «с Катей», «с Катериной», «с Эвой» — имя в творительном падеже */
 function mnWith(n) {
-  n = String(n || "Лира");
+  n = String(n || "Катя");
   if (/[жшчщц]а$/i.test(n)) return n.slice(0, -1) + "ей";
   if (/а$/i.test(n)) return n.slice(0, -1) + "ой";
   if (/я$/i.test(n)) return n.slice(0, -1) + "ей";
@@ -108,7 +108,7 @@ function mnRender() {
   const box = $("#hm-morning"); if (!box) return;
   const d = MN;
   if (!d || !mnTime()) { box.hidden = true; return; }
-  const nm = typeof hmWho === "function" ? hmWho("") : "Лира", who = mnWith(nm === "Ассистент" ? "Лира" : nm);
+  const nm = typeof hmWho === "function" ? hmWho("") : "Катя", who = mnWith(nm === "Ассистент" ? "Катя" : nm);
   // 13.11 (владелец: «закрыл погоду, думал свернётся — а она исчезла, и не знаю, как включить обратно»): × теперь
   // сворачивает «Утро» в строку до завтра — погода видна, «Развернуть» — рядом
   if ((d.settings || {}).hide === mnDay()) {

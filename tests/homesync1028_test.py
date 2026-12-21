@@ -1,6 +1,6 @@
-"""«Дома по Wi-Fi» (0.59; владелец 28.10: синхронизация без dewiar.pro — напрямую по домашнему Wi-Fi «подойдёт»):
+"""«Дома по Wi-Fi» (0.59; владелец 28.10: синхронизация без katya3.local — напрямую по домашнему Wi-Fi «подойдёт»):
 компьютер — узел (core/homehub.py) с тем же обменом, что ?p=/sync, его Sync — HomeSync по 127.0.0.1; телефон (app.js в
-Chromium) подключается кодом dewiar://home с экрана компьютера и меняется с ним зашифрованными запросами.
+Chromium) подключается кодом katya3://home с экрана компьютера и меняется с ним зашифрованными запросами.
 Проверяем: чужой ключ, повтор, старое время, отключённый телефон — отказ; без ключа данных не отдать; заметка, напоминание,
 расход и память — с компьютера на телефон и обратно, без эха; компьютер вне сети — понятная причина, правки ждут."""
 import datetime as dt
@@ -16,10 +16,10 @@ import types
 import urllib.error
 import urllib.request
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_CONFIG_DIR=str(tmp / "cfg"))
-os.environ.pop("DEWIAR_WORKSPACE", None)
+os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
+os.environ.pop("KATYA3_WORKSPACE", None)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -91,7 +91,7 @@ try:
     st, b = post(U + "sync", b"{}", {"Authorization": "Bearer hm-chuzhoj"})
     ok(st == 401, "чужой «свой» ключ — отказ")
     p = hub.pair_new(); link = hub.pair_link(p); K = CC.b64d(p["k"])
-    ok(link.startswith("dewiar://home?u=http%3A%2F%2F127.0.0.1%3A") and f"t={p['tid']}" in link and "n=%D0%94%D0%BE%D0%BC" in link, f"ссылка для кода: {link[:90]}…")
+    ok(link.startswith("katya3://home?u=http%3A%2F%2F127.0.0.1%3A") and f"t={p['tid']}" in link and "n=%D0%94%D0%BE%D0%BC" in link, f"ссылка для кода: {link[:90]}…")
     st, b = post(U + "sync", sealed(os.urandom(32), {}).encode(), {"X-Home": p["tid"]})
     ok(st == 401 and "не расшифровался" in b, "запрос, зашифрованный другим ключом, — отказ")
     nn = "одинаковый"
@@ -134,7 +134,7 @@ try:
         b = pw.chromium.launch(); pg = b.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
-        if not pg.evaluate("!!window.DewiarCrypto"):
+        if not pg.evaluate("!!window.Katya3Crypto"):
             pg.add_script_tag(path=str(www / "closecrypto.js"))
         p3 = hub.pair_new(); link3 = hub.pair_link(p3)
         R1 = pg.evaluate("""async (link) => {
@@ -144,7 +144,7 @@ try:
         }""", link3)
         ok(not R1["err"] and R1["st"]["ok"] and R1["cred"]["home"], f"телефон подключился кодом: {R1['err']} {R1['st'].get('error')} {R1['cred'].get('via')}")
         ok("напрямую по Wi-Fi с «Домашний»" in (R1["cred"].get("via") or ""), f"как синхронизируется — понятно: {R1['cred'].get('via')}")
-        ok(R1["cloud"] is None, "облачные дела («Близкие», почта своих устройств) по-прежнему знают: входа в dewiar.pro нет — к компьютеру с ними не ходят")
+        ok(R1["cloud"] is None, "облачные дела («Близкие», почта своих устройств) по-прежнему знают: входа в katya3.local нет — к компьютеру с ними не ходят")
         ok(any(a["id"] == r1["id"] and a["title"] == "Позвонить маме" for a in R1["alarms"]), "напоминание компьютера — на телефоне")
         ok(any(n["title"] == "Идея" and "бабушки" in n["text"] for n in R1["notes"]), "заметка компьютера — на телефоне")
         ok([m["amount"] for m in R1["money"]] == [12], "расход — на телефоне")
@@ -175,9 +175,9 @@ try:
             openSettings("devices"); await new Promise(r => setTimeout(r, 900)); }""")
         txt = pg.evaluate("document.querySelector('#sh-set') ? document.querySelector('#sh-set').innerText : ''")
         ok("компьютер дома" in txt.lower() and "Домашний" in txt and "Отключить" in txt and "ввести код" not in txt.lower(), "«Устройства»: компьютер дома и «Отключить»; облачного «Ввести код» нет")
-        pg.screenshot(path=str(Path(os.environ.get("DEWIAR_SHOTS") or tmp) / "home-phone.png"))
+        pg.screenshot(path=str(Path(os.environ.get("KATYA3_SHOTS") or tmp) / "home-phone.png"))
 
-        # ---- задания с телефона по Wi-Fi (04.11: «Лира на смартфоне могла бы давать задания конкретным ПК»; раньше
+        # ---- задания с телефона по Wi-Fi (04.11: «Катя на смартфоне могла бы давать задания конкретным ПК»; раньше
         # узел забирал задание в _claims, а взяться — некому: следующим обменом оно удалялось, телефон его уже забыл) ----
         R7 = pg.evaluate("""async () => { while (syncBusy) await new Promise(r => setTimeout(r, 100));
             const said = await runTool("start_task", { title: "Отчёт", goal: "Собрать отчёт за неделю" });
@@ -197,7 +197,7 @@ try:
            f"итог пересланного на телефон по Wi-Fi не вернётся — так и сказано, без «уже берётся»: {R8['said'][:90]}")
         A.home.run_once(); A.home.run_once()
         R9 = pg.evaluate("""async () => { await syncRun(true); const t = Object.values(mind().tasks).find(v => v.title === "Презентация"); return t || null; }""")
-        ok(R9 and R9.get("status") == "failed" and "Рабочий" in R9.get("error", "") and "не на связи" in R9["error"] and "dewiar.pro" in R9["error"]
+        ok(R9 and R9.get("status") == "failed" and "Рабочий" in R9.get("error", "") and "не на связи" in R9["error"] and "katya3.local" in R9["error"]
            and "Презентация" not in [m[0] for m in A.made],
            f"облака нет — на телефоне честное «не передано», а не тишина: {(R9 or {}).get('error')}")
         # облако есть: пересылка настоящим send_taskreq; ответ облака потерялся — повтор той же записью (iid, время, prev),
@@ -313,7 +313,7 @@ try:
     h0 = e.home_cmd("homelan_get", {})
     ok(h0["on"] is False and not h0["running"], "по умолчанию узел выключен — компьютер сеть не слушает")
     h1 = e.home_cmd("homelan_pair", {})
-    ok(h1["on"] and h1["running"] and h1["pair"]["link"].startswith("dewiar://home?") and e.s.get("sync", "home", "on") is True,
+    ok(h1["on"] and h1["running"] and h1["pair"]["link"].startswith("katya3://home?") and e.s.get("sync", "home", "on") is True,
        f"«Показать код» — узел включается сам, ссылка для QR: {h1['pair']['link'][:40]}")
     ht = e.home_cmd("homelan_set", {"tasks": False})
     ok(ht["tasks"] is False and ht["on"] and e.s.get("sync", "home", "tasks") is False, "ядро: «Принимать задания» выключается отдельно, узел не трогает")
@@ -344,16 +344,16 @@ try:
           document.querySelector('nav button[data-p=devices]').click(); }""", link3)
         pg.wait_for_timeout(700)
         ok(pg.is_visible("#dv-home") and pg.get_attribute("#dv-ways [data-way=home]", "aria-selected") == "true",
-           "входа в Dewiar нет — в «Как связать устройства» сразу открыт способ «Дома по Wi-Fi»")
+           "входа в YaPro Katya_3 Осмысление нет — в «Как связать устройства» сразу открыт способ «Дома по Wi-Fi»")
         ok("ещё и напрямую, без интернета" in pg.inner_text("#dv-ways") and "везде, где есть интернет" in pg.inner_text("#dv-ways"),
            "два способа рядом — и чем отличаются")
-        pg.locator("#dv-ways").screenshot(path=str(Path(os.environ.get("DEWIAR_SHOTS") or tmp) / "home-studio-ways.png"))
+        pg.locator("#dv-ways").screenshot(path=str(Path(os.environ.get("KATYA3_SHOTS") or tmp) / "home-studio-ways.png"))
         pg.click("#dv-ways [data-way=cloud]")
-        ok(pg.is_visible("#dv-give") and pg.is_hidden("#dv-home"), "«Через dewiar.pro» — код из 6 цифр и «Ввести код»")
+        ok(pg.is_visible("#dv-give") and pg.is_hidden("#dv-home"), "«Через katya3.local» — код из 6 цифр и «Ввести код»")
         pg.click("#dv-ways [data-way=home]")
         pg.click("#dv-home-go"); pg.wait_for_timeout(500)
         ok(pg.is_visible("#dv-home-qr svg") and "Код действует ещё" in pg.inner_text("#dv-home-left"), "«Показать код» — QR и сколько он действует")
-        shots = Path(os.environ.get("DEWIAR_SHOTS") or tmp)
+        shots = Path(os.environ.get("KATYA3_SHOTS") or tmp)
         pg.locator("#dv-home").screenshot(path=str(shots / "home-studio-code.png"))
         pg.wait_for_timeout(3500)
         ok(pg.is_hidden("#dv-home-code") and "Pixel Миши" in pg.inner_text("#dv-home-list"), "телефон подключился — код спрятан, телефон в списке с «Отключить»")

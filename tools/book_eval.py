@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "core"))
 tmp = Path(tempfile.mkdtemp())
-os.environ.setdefault("DEWIAR_CONFIG_DIR", str(tmp / "cfg"))
-os.environ.setdefault("DEWIAR_STATE_DIR", str(tmp / "st"))
+os.environ.setdefault("KATYA3_CONFIG_DIR", str(tmp / "cfg"))
+os.environ.setdefault("KATYA3_STATE_DIR", str(tmp / "st"))
 import knowledge as K  # noqa: E402
 
 

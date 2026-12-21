@@ -14,7 +14,7 @@ import quality as Q
 from codework import CodeWork
 from llm import stream_events
 
-log = logging.getLogger("dewiar.tasks")
+log = logging.getLogger("katya3.tasks")
 
 # статусы: running → waiting (ask_user) / sleeping (wait, передышка, повтор после сбоя) → done | failed | stopped;
 # paused — остановлена до команды человека (или до автопродолжения после перезапуска)
@@ -22,25 +22,25 @@ ACTIVE = ("running", "waiting")
 ALIVE = ("running", "waiting", "sleeping")         # задача ещё в работе: sleeping проснётся сама
 STATUS_RU = {"running": "выполняется", "waiting": "ждёт ответа", "paused": "на паузе", "done": "готово",
              "failed": "не получилось", "stopped": "остановлена", "sleeping": "ждёт и вернётся"}
-BUDGET = int(os.environ.get("DEWIAR_TASK_BUDGET") or 60000)     # потолок разговора задачи в памяти (символов); меньше —
+BUDGET = int(os.environ.get("KATYA3_TASK_BUDGET") or 60000)     # потолок разговора задачи в памяти (символов); меньше —
                                                    # если не позволяет окно модели (_budget)
 # «Большие задачи», выпуск 1 (docs/HARNESS.md): запрос задачи подстраивается под окно модели, начало запроса не меняется
-WIN_DEFAULT = int(os.environ.get("DEWIAR_TASK_WINDOW") or 65536)   # окно модели, если сервер его не называет
+WIN_DEFAULT = int(os.environ.get("KATYA3_TASK_WINDOW") or 65536)   # окно модели, если сервер его не называет
 TINY_WIN = 6144                                    # окно меньше — описания инструментов до первой фразы, набор короче
 TINY_DROP = {"notes", "notify", "wait", "download", "file_glob", "set_criteria", "explore"}   # …без этих (они — через find_tool)
 LIGHT_WIN = 16384                                  # окно не больше — «лёгкий режим»: короче подсказка, без уроков и частей
-COMPACT_AT = float(os.environ.get("DEWIAR_TASK_COMPACT_AT") or 0.65)   # весь запрос больше этой доли окна — сжать историю
-TRIM_AFTER = int(os.environ.get("DEWIAR_TASK_TRIM_AFTER") or 12)   # результаты старше стольких шагов — заглушкой
+COMPACT_AT = float(os.environ.get("KATYA3_TASK_COMPACT_AT") or 0.65)   # весь запрос больше этой доли окна — сжать историю
+TRIM_AFTER = int(os.environ.get("KATYA3_TASK_TRIM_AFTER") or 12)   # результаты старше стольких шагов — заглушкой
 TRIM_EVERY = 6                                     # чистить пачкой раз в столько шагов: каждая чистка — промах кэша
 OUT_MAX = 4000                                     # вывод инструмента длиннее (знаков) — целиком в _out/, в историю — начало
 CTX_TRIES = 3                                      # «не хватило окна» подряд — столько раз сжимаем и повторяем, потом сбой
-RETRY_MIN = tuple(float(x) for x in (os.environ.get("DEWIAR_TASK_RETRY") or "2,5,15,30").split(","))  # сбой модели/сети — повтор через N минут
-RESUME_SEC = float(os.environ.get("DEWIAR_TASK_RESUME_SEC") or 20)   # после запуска программы — продолжить прерванные
-CYCLES = int(os.environ.get("DEWIAR_TASK_CYCLES") or 0)   # кругов по max_steps шагов подряд (0 — из настроек tasks.cycles,
+RETRY_MIN = tuple(float(x) for x in (os.environ.get("KATYA3_TASK_RETRY") or "2,5,15,30").split(","))  # сбой модели/сети — повтор через N минут
+RESUME_SEC = float(os.environ.get("KATYA3_TASK_RESUME_SEC") or 20)   # после запуска программы — продолжить прерванные
+CYCLES = int(os.environ.get("KATYA3_TASK_CYCLES") or 0)   # кругов по max_steps шагов подряд (0 — из настроек tasks.cycles,
                                                    # по умолчанию 15: 80 × 15 = 1200 шагов), потом пауза до команды человека.
-BREATHER_SEC = float(os.environ.get("DEWIAR_TASK_BREATHER_SEC") or 60)   # передышка между кругами
+BREATHER_SEC = float(os.environ.get("KATYA3_TASK_BREATHER_SEC") or 60)   # передышка между кругами
 STALE_CYCLES = 2                                   # кругов подряд без продвижения (план, блокнот, файлы) — пауза раньше
-STUCK_STEPS = int(os.environ.get("DEWIAR_TASK_STUCK_STEPS") or 40)   # шагов подряд без продвижения — пауза («буксует», №58)
+STUCK_STEPS = int(os.environ.get("KATYA3_TASK_STUCK_STEPS") or 40)   # шагов подряд без продвижения — пауза («буксует», №58)
 ASK_DECLINES = 3                                   # отказов человека за запуск — пауза, а не новые вопросы (№54, №58)
 ASK_SILENT = 2                                     # вопросов подряд без ответа (человека нет рядом) — пауза
 PROGRESS_TOOLS = {"code_edit", "code_write", "code_delete", "code_undo"}   # правки рабочей копии — тоже продвижение
@@ -51,17 +51,17 @@ IDLE_CHANCE = ("Ты уже несколько раз подряд ответи�
                "— цель достигнута — вызови finish: в summary итог (что сделано, где результат, ссылки); отчёт пишется в "
                "finish, а не текстом ответа;\n— цель не достигнута — сделай следующий пункт плана инструментом (web_search, "
                "read_webpage, write_file, remember…), одним вызовом, без пересказа плана.\nНе пиши ответ текстом без вызова.")
-HANG_SEC = float(os.environ.get("DEWIAR_TASK_HANG_SEC") or 600)     # шаг молчит столько (модель) — «задача не отвечает»
-HANG_TOOL_SEC = float(os.environ.get("DEWIAR_TASK_HANG_TOOL_SEC") or 1800)   # …а инструмент (скачивание, код) — столько
-PROGRESS_FIRST = float(os.environ.get("DEWIAR_TASK_PROGRESS_FIRST") or 600)  # долгая задача: первая весточка «как идёт»
-PROGRESS_EVERY = float(os.environ.get("DEWIAR_TASK_PROGRESS_EVERY") or 1800)  # …и дальше не чаще, если есть сдвиг
-ASK_REMIND_SEC = float(os.environ.get("DEWIAR_TASK_ASK_REMIND_SEC") or 7200)  # вопрос без ответа — напомнить один раз
+HANG_SEC = float(os.environ.get("KATYA3_TASK_HANG_SEC") or 600)     # шаг молчит столько (модель) — «задача не отвечает»
+HANG_TOOL_SEC = float(os.environ.get("KATYA3_TASK_HANG_TOOL_SEC") or 1800)   # …а инструмент (скачивание, код) — столько
+PROGRESS_FIRST = float(os.environ.get("KATYA3_TASK_PROGRESS_FIRST") or 600)  # долгая задача: первая весточка «как идёт»
+PROGRESS_EVERY = float(os.environ.get("KATYA3_TASK_PROGRESS_EVERY") or 1800)  # …и дальше не чаще, если есть сдвиг
+ASK_REMIND_SEC = float(os.environ.get("KATYA3_TASK_ASK_REMIND_SEC") or 7200)  # вопрос без ответа — напомнить один раз
 PARTS_MAX = 4                                      # частей за раз у spawn_parts (по умолчанию; настройка tasks.parts_max, 1–8)
-PARTS_PARALLEL = int(os.environ.get("DEWIAR_TASK_PARALLEL") or 3)   # сколько частей работают одновременно
+PARTS_PARALLEL = int(os.environ.get("KATYA3_TASK_PARALLEL") or 3)   # сколько частей работают одновременно
 # «Большие задачи», выпуск 6 (docs/HARNESS.md): подзадачи с чистым контекстом — разведчик (explore), проверяющий (verify),
 # части по поручению (цель, формат результата, источники, границы) с бюджетом шагов и токенов
 EXPLORE_TOOLS = ("file_glob", "file_grep", "file_read", "web_search", "read_webpage")   # разведчик только читает
-EXPLORE_STEPS = int(os.environ.get("DEWIAR_TASK_EXPLORE_STEPS") or 0)   # шагов разведчика (0 — tasks.explore_steps, по умолчанию 10)
+EXPLORE_STEPS = int(os.environ.get("KATYA3_TASK_EXPLORE_STEPS") or 0)   # шагов разведчика (0 — tasks.explore_steps, по умолчанию 10)
 EXPLORE_OUT = 1500                                 # выжимка разведчика — не больше стольких токенов (≈ ×3 знаков)
 VERIFY_LOOKS = 2                                   # проверяющий может дочитать файлы и источники столько раз за проверку
 PART_STEPS = 60                                    # шагов у части (tasks.part_steps): потом — итог с тем, что есть
@@ -76,8 +76,8 @@ VOICE_AFTER = 600                                  # голосом — зада
 VOICE_GAP = 900                                    # и не чаще раза в 15 минут: весточка, а не диктор
 NOTEBOOK_HEAD = ("# Блокнот задачи\n\n## Что известно\n\n## Что решено\n\n## Чего ждём\n\n## Что дальше\n")
 # «Большие задачи», выпуски 3–4 (docs/HARNESS.md): критерии готовности, проверка по существу, список дел со статусами, опрос хода
-POLL_EVERY = int(os.environ.get("DEWIAR_TASK_POLL_EVERY") or 8)   # раз в столько шагов — короткий опрос хода (Magentic-One)
-POLL_LOCAL = int(os.environ.get("DEWIAR_TASK_POLL_LOCAL") or POLL_EVERY * 3)   # …у своего сервера модели (кэш одного разговора)
+POLL_EVERY = int(os.environ.get("KATYA3_TASK_POLL_EVERY") or 8)   # раз в столько шагов — короткий опрос хода (Magentic-One)
+POLL_LOCAL = int(os.environ.get("KATYA3_TASK_POLL_LOCAL") or POLL_EVERY * 3)   # …у своего сервера модели (кэш одного разговора)
 TODO_STATUS = ("pending", "in_progress", "done", "blocked")
 TODO_MARK = {"pending": "○", "in_progress": "▶", "done": "✓", "blocked": "✗"}
 SRC_MAX = 8 << 20                                  # _src/результаты.txt — опора для сверки ссылок и цифр, не больше (байт)
@@ -200,7 +200,7 @@ WORK_TOOLS = {
     "file_dupes": ("Найти файлы-дубликаты — одинаковые по СОДЕРЖИМОМУ (не по имени), надёжно, без своего кода: в папке задачи или "
                    "в данной ей папке (path — полный путь), pattern — какие файлы (**/*, *.jpg). Ответ — сколько групп и лишних "
                    "копий, сколько места освободится, первые группы; полный список — outputs/дубликаты.csv (в группе один файл "
-                   "«оставить» — самый старый, остальные «лишний»). Удалить лишние — delete_files с их путями: Dewiar сам спросит "
+                   "«оставить» — самый старый, остальные «лишний»). Удалить лишние — delete_files с их путями: YaPro Katya_3 Осмысление сам спросит "
                    "человека и удалит только после «да», в Корзину (можно вернуть).",
                    S({"path": {"type": "string"}, "pattern": {"type": "string"}, "min_size": {"type": "integer"}})),
     "read_file": ("То же, что file_read (старое имя).",
@@ -270,7 +270,7 @@ PROFILE_WORK = ("write_file", "file_read", "file_edit", "file_grep", "file_glob"
 SKILL_BASE = ("todo_update", "ask_user", "finish", "remember", "notify", "file_read", "file_glob")
 PROFILE_CHAT = ("web_search", "read_webpage", "use_skill")      # read_skill_file — подключается сам, когда навык его назовёт
 RETRY_SAFE = {"web_search", "read_webpage", "download", "file_read", "read_file", "file_grep", "file_glob", "file_dupes", "use_skill", "read_skill_file"}
-RETRY_SEC = float(os.environ.get("DEWIAR_TASK_TOOL_RETRY_SEC") or 3)    # безопасный инструмент упал на сбое сети — пауза и ещё раз
+RETRY_SEC = float(os.environ.get("KATYA3_TASK_TOOL_RETRY_SEC") or 3)    # безопасный инструмент упал на сбое сети — пауза и ещё раз
 LIST_MAX = 200                                     # строк в ответе поиска и списка файлов — дальше «сузь: …»
 FIND_TOOL = {"find_tool": ("Найти инструмент, которого нет в списке (напоминания, погода, расчёты, почта, расшифровка записи, "
                            "музыка…): query — что нужно сделать, своими словами. Вернёт подходящие с описанием; connect — имя "
@@ -329,7 +329,7 @@ def _rd(p, default=""):
 
 
 def _wr(p, data, append=False, root=None):
-    """Запись Dewiar в папку задачи (B2, выпуск 5): код задачи мог оставить там ссылку (журнал.md → ~/.bashrc) — по ссылкам
+    """Запись YaPro Katya_3 Осмысление в папку задачи (B2, выпуск 5): код задачи мог оставить там ссылку (журнал.md → ~/.bashrc) — по ссылкам
     не пишем: ссылка на месте файла удаляется, файл открывается без перехода по ссылке (O_NOFOLLOW), а папка, куда пишем
     (root задан), должна быть внутри root по настоящему пути."""
     p = Path(p)
@@ -462,7 +462,7 @@ class Task:
         b = d.get("budget") or {}
         if b.get("tokens"):                                # выпуск 7: сколько бюджета потрачено (%)
             d["budget_pct"] = round(100 * task_spent(d) / max(1, int(b["tokens"])))
-        if d.get("status") in ("running", "waiting", "paused"):   # Пульт (Лира 2, глубокая дорожка): план идущей задачи — на виду
+        if d.get("status") in ("running", "waiting", "paused"):   # Пульт (Катя 2, глубокая дорожка): план идущей задачи — на виду
             try:
                 d["todos"] = [{"text": str(x.get("text") or "")[:120], "status": str(x.get("status") or "pending")} for x in self.todos()[:12]]
             except Exception:  # noqa: BLE001

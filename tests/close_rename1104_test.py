@@ -4,7 +4,7 @@
 import os, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -41,12 +41,12 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('nav button[data-p=\"close\"]').click()"); pg.wait_for_timeout(500)
     pg.evaluate("clOpen('p1')"); pg.wait_for_timeout(300)
     ok(pg.is_visible("#cl-ren") and pg.text_content("#cl-ren") == "Переименовать", "в переписке — кнопка «Переименовать»")
-    pg.evaluate("window.DEWIAR_AUTO_ASK = 'Мама'"); pg.click("#cl-ren"); pg.wait_for_timeout(300)
+    pg.evaluate("window.KATYA3_AUTO_ASK = 'Мама'"); pg.click("#cl-ren"); pg.wait_for_timeout(300)
     ok(pg.evaluate("calls.filter(c => c[0] === 'close_rename').pop()[1]") == {"pid": "p1", "name": "Мама"}, "имя ушло ядру")
     ok(pg.text_content("#cl-who") == "Мама" and "Без имени" in (pg.get_attribute("#cl-who", "title") or ""),
        f"в шапке — новое имя, в подсказке — как он себя назвал: {pg.text_content('#cl-who')!r}")
     ok("Мама" in pg.evaluate("[...document.querySelectorAll('#cl-list b, .cl-p b')].map(e => e.textContent).join(' ')"), "и в списке близких")
-    pg.evaluate("window.DEWIAR_AUTO_ASK = ' '"); pg.click("#cl-ren"); pg.wait_for_timeout(300)
+    pg.evaluate("window.KATYA3_AUTO_ASK = ' '"); pg.click("#cl-ren"); pg.wait_for_timeout(300)
     ok(pg.text_content("#cl-who") == "Без имени", "пустое имя — снова как он сам себя назвал")
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()

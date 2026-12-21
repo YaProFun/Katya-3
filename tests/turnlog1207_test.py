@@ -13,9 +13,9 @@
 import os, re, sys, tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 import fast_confirm as F  # noqa: E402
 import outcome as O  # noqa: E402
@@ -90,14 +90,14 @@ ok(F.confirm_log("напомни позвонить маме", [C("dela")], ["О
 ok(F.confirm_log("какая погода", [C("weather")], ["Минск: +3"]) == "", "действие без данных итога — модель")
 ok(F.confirm_log("напомни утром про прогноз", [C("dela")], [r4]) == "", "итог с оговоркой — модель")
 # класс просьб: фраза итога не зависит от того, КАК попросили
-asks = ["напомни завтра в 9 позвонить маме", "Лира, напомни, пожалуйста, завтра в девять позвонить маме",
-        "напомни завтра в 9 позвонить маме, спасибо", "лира напомнии завтра в 9 позвонить маме", "Поставь напоминание: позвонить маме завтра в 9"]
+asks = ["напомни завтра в 9 позвонить маме", "Катя, напомни, пожалуйста, завтра в девять позвонить маме",
+        "напомни завтра в 9 позвонить маме, спасибо", "катя напомнии завтра в 9 позвонить маме", "Поставь напоминание: позвонить маме завтра в 9"]
 outs = {F.confirm_log(a, [C("dela")], [r1]) for a in asks}
 ok(len(outs) == 1 and next(iter(outs)) == O.say_of(r1), f"класс просьб (вежливо, с именем, с огрехом распознавания) — одна фраза: {outs}")
 
 # переключатель и журнал хода
 import settings as ST  # noqa: E402
-ok(ST.DEFAULTS["llm"].get("turnlog") == "auto", "llm.turnlog по умолчанию — auto (облако Dewiar, стенд 08.12)")
+ok(ST.DEFAULTS["llm"].get("turnlog") == "auto", "llm.turnlog по умолчанию — auto (облако YaPro Katya_3 Осмысление, стенд 08.12)")
 import xray as X  # noqa: E402
 X.setup(tmp / "xr", True)
 xr = X.begin("напомни завтра в 9 позвонить маме")
@@ -108,7 +108,7 @@ ok('xr_fc["said_by"] = "program"' in ea, "рентген: ответ, сказа
 et = (ROOT / "core/engine_tools.py").read_text(encoding="utf-8")
 ok("outcome=out_of(res)" in et, "данные итога уходят в журнал из одного места — обёртки действий")
 eng = (ROOT / "core/engine.py").read_text(encoding="utf-8")
-ok('turnlog=self._llm_switch("turnlog")' in eng, "быстрый итог читает переключатель (auto — облако Dewiar)")
+ok('turnlog=self._llm_switch("turnlog")' in eng, "быстрый итог читает переключатель (auto — облако YaPro Katya_3 Осмысление)")
 import ledger as LG  # noqa: E402
 h = LG.honest(["Записала: продукты в Евроопте — 21,00 руб."], [], "Записала: продукты в Евроопте — 21,00 руб.")
 ok("Евроопт" not in h and h.startswith("Поправлюсь: на самом деле я этого не сделал"), f"№1374: «Поправлюсь» не повторяет неправду дословно: {h}")

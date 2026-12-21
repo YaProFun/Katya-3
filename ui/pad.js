@@ -8,11 +8,11 @@ const P = { tabs: [], active: "", base: null, dirty: false, saving: false, loade
 
 /* ---------- тема и «выезд» ---------- */
 // «Тема — каждый день новая» (ui.skin_auto, владелец 29.11: «не меняется текстовый редактор рядом… без этого эффект не
-// такой удобный») — блокнот берёт ту же тему дня, что виджет (skins.js dewiarSkinPick), и меняет её утром и вечером сам
+// такой удобный») — блокнот берёт ту же тему дня, что виджет (skins.js katya3SkinPick), и меняет её утром и вечером сам
 let padSkinId = "", padSkinAuto = false;
 function skin(id, auto) {
   padSkinId = id || ""; padSkinAuto = auto === true;
-  const sk = window.dewiarSkinPick ? dewiarSkinPick(padSkinId, padSkinAuto) : window.dewiarSkin ? dewiarSkin(id) : { id: "brand" };
+  const sk = window.katya3SkinPick ? katya3SkinPick(padSkinId, padSkinAuto) : window.katya3Skin ? katya3Skin(id) : { id: "brand" };
   document.body.className = document.body.className.replace(/\b(skin-\S+|light|neu|vivid)\b/g, "").trim();
   document.body.classList.add("skin-" + sk.id);
   if (sk.light) document.body.classList.add("light");
@@ -23,7 +23,7 @@ function skin(id, auto) {
     : getComputedStyle(document.body).getPropertyValue("--paper").trim() || (sk.light ? "#e7edf6" : "#12131b");
 }
 skin(Q.get("skin") || "", Q.get("skin_auto") === "1");
-setInterval(() => { if (padSkinAuto && window.dewiarSkinAuto && !document.body.classList.contains("skin-" + dewiarSkinAuto())) skin(padSkinId, true); }, 60000);
+setInterval(() => { if (padSkinAuto && window.katya3SkinAuto && !document.body.classList.contains("skin-" + katya3SkinAuto())) skin(padSkinId, true); }, 60000);
 window.padSide = (side) => { document.body.classList.toggle("side-left", side !== "right"); document.body.classList.toggle("side-right", side === "right"); };
 /* окно = лист + зазор до виджета; в зазоре — защёлки (ui/app.py _pad_geom: side, gap, clips [[y, высота]]) */
 window.padCfg = (c) => {
@@ -131,13 +131,13 @@ async function refresh() {
     P.tabs = r.tabs; if (!P.active || !P.tabs.some(t => t.name === P.active)) P.active = r.active;
     drawTabs();
     if (!P.loaded) await openTab(P.active, true);
-  } catch (e) { status("Нет связи с Dewiar — " + e.message, "bad"); }
+  } catch (e) { status("Нет связи с YaPro Katya_3 Осмысление — " + e.message, "bad"); }
 }
 /* GitHub №34: несохранённую правку ничто не затирает. Перед сменой вкладки (и перед перечитыванием после
    переподключения) — сначала записать; не записалось — остаёмся на месте с текстом и ошибкой. Ответ чтения, пришедший
    после того, как человек продолжил печатать или открыл другую вкладку, — выбрасываем. */
 function unsaved() {
-  return `правка во вкладке «${P.active}» ${P.failed === "lost" ? "— не знаю, сохранилась ли: нет связи с Dewiar" : "не сохранилась"}. Текст на месте; Ctrl+S — повторить`;
+  return `правка во вкладке «${P.active}» ${P.failed === "lost" ? "— не знаю, сохранилась ли: нет связи с YaPro Katya_3 Осмысление" : "не сохранилась"}. Текст на месте; Ctrl+S — повторить`;
 }
 async function openTab(name, first) {
   if ((P.dirty || P.saveP) && !(await saveNow())) { P.loaded = true; status((name === P.active ? "Не перечитываю: " : "Не переключаю: ") + unsaved(), "bad"); return false; }
@@ -177,7 +177,7 @@ function rename(el, name) {
 }
 let askFn = null;
 function askDelete(name) {
-  $("#ask-t").textContent = P.tabs.length > 1 ? `Удалить вкладку «${name}»? Она уйдёт в корзину Dewiar.` : `Очистить «${name}»? Последнюю вкладку не удаляю.`;
+  $("#ask-t").textContent = P.tabs.length > 1 ? `Удалить вкладку «${name}»? Она уйдёт в корзину YaPro Katya_3 Осмысление.` : `Очистить «${name}»? Последнюю вкладку не удаляю.`;
   $("#ask").classList.add("on"); $("#ask-yes").focus();
   askFn = async () => { $("#ask").classList.remove("on");
     try { const r = await core.call("pad_delete", { name }); P.tabs = r.tabs;
@@ -292,7 +292,7 @@ async function saveNow() {
       else if (!P.dirty) status("Сохранено · " + await syncLine());
     } catch (e) {
       P.dirty = true; P.failed = e && e.lost ? "lost" : "no";
-      status(P.failed === "lost" ? "Связь с Dewiar оборвалась во время записи — не знаю, сохранилось ли. Текст на месте: запишу ещё раз, когда связь вернётся (Ctrl+S — сейчас)"
+      status(P.failed === "lost" ? "Связь с YaPro Katya_3 Осмысление оборвалась во время записи — не знаю, сохранилось ли. Текст на месте: запишу ещё раз, когда связь вернётся (Ctrl+S — сейчас)"
         : `Не сохранилось: ${e && e.message || "ошибка"}. Текст на месте — Ctrl+S или следующая правка повторит запись`, "bad");
     }
     P.saving = false;
@@ -317,7 +317,7 @@ core.on("pad_changed", async (e) => {                 // правка с дру�
 });
 core.on("hello", (d) => { try { const u = (d && d.settings && d.settings.ui) || {}; if (u.skin || u.skin_auto) skin(u.skin, u.skin_auto === true); textSize(u.pad_text, true); colorScheme(u.pad_colors, true); gamesOn((d.settings || {}).features); } catch (e) { }
   // ядро перезапустилось — перечитать; и если первое чтение не удалось (окно застало прежнее ядро на выходе — обновление
-  // 08.12: Пульт оставался пустым с «Нет связи с Dewiar», хотя новое ядро уже работало)
+  // 08.12: Пульт оставался пустым с «Нет связи с YaPro Katya_3 Осмысление», хотя новое ядро уже работало)
   P.loaded = false; refresh(); });
 core.on("settings", (e) => { try { const st = (e && e.settings) || e || {}, u = st.ui || {}; if (u.skin || "skin_auto" in u) skin(u.skin || padSkinId, u.skin_auto === true); textSize(u.pad_text, true); colorScheme(u.pad_colors, true); gamesOn(st.features); } catch (x) { } });   // тему сменили в студии        // ядро перезапустилось — перечитать
 
@@ -400,7 +400,7 @@ $("#sheet").addEventListener("mousedown", (e) => {
 });
 window.PadFile = { open: (el) => fileOpen(el, false), folder: (el) => fileOpen(el, true), remove: fileRemove };
 /* куда вставить (1.1.93, владелец 16.12: «не понятно, куда вставляется, — должно туда, где стоит курсор»): курсор
-   запоминаем, когда открывают выбор файла (кнопка, меню правой кнопки, «Из «Облака Лиры»»), и при броске — точка броска;
+   запоминаем, когда открывают выбор файла (кнопка, меню правой кнопки, «Из «Облака Кати»»), и при броске — точка броска;
    перед вставкой возвращаем его (окно выбора файла и долгая загрузка уводят фокус из листа) */
 let fileAt = null;
 function curRange() { const s = getSelection(); if (!s || !s.rangeCount) return null; const r = s.getRangeAt(0); return ED.contains(r.commonAncestorContainer) ? r.cloneRange() : null; }
@@ -411,14 +411,14 @@ function here() {
   else if (!curRange()) { const s = getSelection(), e = document.createRange(); e.selectNodeContents(ED); e.collapse(false); s.removeAllRanges(); s.addRange(e); }
 }
 function pickFile(r) { fileAt = r || curRange(); $("#file").click(); }
-/* «Из «Облака Лиры»»: список файлов облака, что уже здесь, с поиском; выбранный — копией во «Вложения» вкладки */
+/* «Из «Облака Кати»»: список файлов облака, что уже здесь, с поиском; выбранный — копией во «Вложения» вкладки */
 const KIND_L = { pdf: "PDF", doc: "DOC", sheet: "XLS", slides: "PPT", image: "IMG", text: "TXT", archive: "ZIP", audio: "AUDIO" };
 async function pickCloud(r, x, y) {
   fileAt = r || curRange();
   let box = $("#cldp");
   if (!box) {
-    box = document.createElement("div"); box.id = "cldp"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Из «Облака Лиры»");
-    box.innerHTML = `<div class="cph"><b>Из «Облака Лиры»</b><button class="cpx" type="button" aria-label="Закрыть">✕</button></div>
+    box = document.createElement("div"); box.id = "cldp"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Из «Облака Кати»");
+    box.innerHTML = `<div class="cph"><b>Из «Облака Кати»</b><button class="cpx" type="button" aria-label="Закрыть">✕</button></div>
       <input class="cpq" type="search" placeholder="Найти файл…" aria-label="Найти файл"><div class="cpl" role="listbox"></div><small class="cpf"></small>`;
     document.body.appendChild(box);
     box.querySelector(".cpx").onclick = () => { box.hidden = true; };
@@ -427,7 +427,7 @@ async function pickCloud(r, x, y) {
     box.querySelector(".cpl").addEventListener("click", async (e) => {
       const b = e.target.closest("[data-f]"); if (!b) return;
       box.hidden = true; const f = b.dataset.f;
-      status(`Кладу «${f}» из «Облака Лиры»…`, "busy");
+      status(`Кладу «${f}» из «Облака Кати»…`, "busy");
       try {
         const r2 = await core.call("pad_attach_cloud", { name: P.active, file: f });
         if (r2.image) { const link = r2.line.match(/\]\(([^)]+)\)/)[1]; here(); insertHtml(`<p><img alt="" data-src="${link.replace(/"/g, "&quot;")}"></p><p><br></p>`); paint(); }
@@ -447,7 +447,7 @@ function cloudDraw() {
   const box = $("#cldp"); if (!box) return;
   const q = box.querySelector(".cpq").value.trim().toLowerCase(), l = (box._list || []).filter(f => !q || f.name.toLowerCase().includes(q));
   box.querySelector(".cpl").innerHTML = l.length ? l.map(f => `<button type="button" role="option" data-f="${f.name.replace(/"/g, "&quot;")}" class="k-${f.kind}"><i>${KIND_L[f.kind] || "FILE"}</i><span>${f.name.replace(/</g, "&lt;")}</span><small>${kb(f.size)}</small></button>`).join("")
-    : `<p class="cpe">${(box._list || []).length ? "Ничего не нашлось" : "В «Облаке Лиры» пока пусто — положите файл в «Мои файлы», и он появится здесь и на всех устройствах."}</p>`;
+    : `<p class="cpe">${(box._list || []).length ? "Ничего не нашлось" : "В «Облаке Кати» пока пусто — положите файл в «Мои файлы», и он появится здесь и на всех устройствах."}</p>`;
   box.querySelector(".cpf").textContent = (box._list || []).length ? "Файл встанет туда, где курсор, — копией во вкладке" : "";
 }
 window.PadFiles = { pick: pickFile, cloud: pickCloud,
@@ -458,7 +458,7 @@ async function addFiles(files) {
   const list = [...files].filter(Boolean), pics = list.filter(f => /^image\//.test(f.type)), rest = list.filter(f => !/^image\//.test(f.type));
   if (pics.length) await addImages(pics);
   for (const f of rest) {
-    if (f.size > 20 * 1048576) { status(`«${f.name}» больше 20 МБ — такой лучше положить в «Облако Лиры»`, "bad"); continue; }
+    if (f.size > 20 * 1048576) { status(`«${f.name}» больше 20 МБ — такой лучше положить в «Облако Кати»`, "bad"); continue; }
     status(`Кладу «${f.name}»…`, "busy");
     try {
       const r = await core.call("pad_attach", { name: P.active, filename: f.name || "файл", b64: await fileB64(f) });
@@ -755,7 +755,7 @@ function imgBtn() {
 }
 /* Картинка крупно и «Скачать» (12.12, владелец: «вставил изображение, захотел просмотреть в полный экран — никак; пытался
    скачать — тоже никак, есть только кнопка удаления»): двойной щелчок, «⤢» рядом с «×» или правая кнопка → «Открыть
-   крупно» — тот же просмотр, что у схем и картинок студии (DewiarRich.picture), в нём «Скачать». */
+   крупно» — тот же просмотр, что у схем и картинок студии (Katya3Rich.picture), в нём «Скачать». */
 const imgName = (img) => {
   let n = ""; try { n = decodeURIComponent(img.getAttribute("data-src") || "").split(/[?#]/)[0].split("/").pop(); } catch (e) { }
   return /\.\w{2,5}$/.test(n) ? n : "Картинка.png";
@@ -782,7 +782,7 @@ function imgView(img) {
   if (!img || !img.src) return;
   const a = api();
   if (a && a.scene_pic) { a.scene_pic(img.src, imgName(img)).catch(() => { }); return; }
-  if (window.DewiarRich) DewiarRich.picture(img.src, { title: imgName(img).replace(/\.\w+$/, ""), save: () => imgSave(img) });
+  if (window.Katya3Rich) Katya3Rich.picture(img.src, { title: imgName(img).replace(/\.\w+$/, ""), save: () => imgSave(img) });
 }
 window.PadImg = { view: imgView, save: imgSave, remove: (img) => imgRemove(img), select: (img) => imgSel(img) };
 $("#imgbar").addEventListener("mousedown", (e) => e.preventDefault());
@@ -1040,7 +1040,7 @@ textSize(1, true);
   g.addEventListener("dblclick", (ev) => { ev.stopPropagation(); const a = api(); if (a && a.pad_resize) a.pad_resize(0, 0, true).then(save).catch(() => { }); });
 })();
 
-/* ---------- потянуть блокнот за пустое место наверху (вкладки, панель) — едет весь Dewiar ----------
+/* ---------- потянуть блокнот за пустое место наверху (вкладки, панель) — едет весь YaPro Katya_3 Осмысление ----------
    22.10, владелец: «можно всё перетягивать за виджет, но не за окошко блокнота, а интуитивно хочется». Двигаем карточку
    виджета (Api.move_to / на Windows drag_step — окно за курсором), блокнот едет за ней сам (_pad_follow_at). */
 (() => {
@@ -1080,13 +1080,13 @@ const wait = setInterval(() => { if (core.connected) { clearInterval(wait); padS
    padMode('play') — полка игр (assets/arcade/shelf.js), выбрали — игра во фрейме; padMode('notes') — снова блокнот.
    Игра во фрейме не уходит со страницы: «Игры» в ней шлют {arcade: 'home'} — показываем полку. Ушли из «Досуга» или
    убрали лист — фрейм пустеет (музыка и игра останавливаются; рекорды игры хранит сама). Кнопка 🎮 — только если
-   «Досуг» включён в «Возможностях» (features.games), сам режим открывают кнопка у виджета и «Лира, давай поиграем». */
+   «Досуг» включён в «Возможностях» (features.games), сам режим открывают кнопка у виджета и «Катя, давай поиграем». */
 const ARC = "assets/arcade/";
 let GAMES_ON = true;
 function gamesOn(f) { GAMES_ON = !(f && f.games === false); $("#b-play").hidden = !GAMES_ON; if (!GAMES_ON && document.body.classList.contains("play")) padMode("notes"); }
 function shelfDraw() {
-  if (!window.DewiarArcade) return;
-  $("#shelf").innerHTML = DewiarArcade.html(ARC) + '<p class="tip">Стрелки или WASD — движение, пробел — действие, P — пауза, M — музыка. Геймпад подключается сам.</p>';
+  if (!window.Katya3Arcade) return;
+  $("#shelf").innerHTML = Katya3Arcade.html(ARC) + '<p class="tip">Стрелки или WASD — движение, пробел — действие, P — пауза, M — музыка. Геймпад подключается сам.</p>';
   $$("#shelf .ag").forEach(b => { b.onclick = () => gameOpen(b.dataset.game); });
 }
 /* «Морской бой» голосом (0.63): открыта игра — ядро знает (game_mark): «бэ пять» станет ходом (событие game -> игре
@@ -1097,7 +1097,7 @@ core.on("game", (e) => { const f = $("#game"); if (e.game && e.game === GAME_CUR
 function gameOpen(id) {
   gameMark(id);
   const f = $("#game"), light = document.body.classList.contains("light");
-  f.src = DewiarArcade.url(ARC, id) + (light ? "?light=1" : "");
+  f.src = Katya3Arcade.url(ARC, id) + (light ? "?light=1" : "");
   $("#play").classList.add("in");
   f.onload = () => { try { f.focus(); f.contentWindow.focus(); const c = f.contentDocument && f.contentDocument.querySelector("canvas"); if (c) c.focus(); } catch (e) { } };
 }
@@ -1121,7 +1121,7 @@ window.addEventListener("message", (e) => { if (!e.data || e.source !== $("#game
   else if (e.data.arcade === "say" && e.data.text) core.call("game_say", { text: String(e.data.text).slice(0, 400) }).catch(() => { }); });
 $("#b-play").onclick = () => padMode("play");
 $("#b-notes").onclick = () => padMode("notes");
-window.padGame = (id) => { padMode("play"); if (id && window.DewiarArcade && DewiarArcade.find(id) && GAMES_ON) gameOpen(id); };
+window.padGame = (id) => { padMode("play"); if (id && window.Katya3Arcade && Katya3Arcade.find(id) && GAMES_ON) gameOpen(id); };
 if (Q.get("mode") === "play") padGame(Q.get("game") || "");
 
 /* ---------- «Вырезать кусок экрана» (идея №83, 03.11) ----------

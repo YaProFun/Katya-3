@@ -12,10 +12,10 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TMP = Path(tempfile.mkdtemp())
-os.environ.update(DEWIAR_WORKSPACE=str(TMP / "ws"), DEWIAR_STATE_DIR=str(TMP / "st"), DEWIAR_CONFIG_DIR=str(TMP / "cfg"),
-                  DEWIAR_TASK_RETRY="0.03,0.03,0.03", DEWIAR_TASK_RESUME_SEC="1", DEWIAR_BUSY_WAIT="0.1")
+os.environ.update(KATYA3_WORKSPACE=str(TMP / "ws"), KATYA3_STATE_DIR=str(TMP / "st"), KATYA3_CONFIG_DIR=str(TMP / "cfg"),
+                  KATYA3_TASK_RETRY="0.03,0.03,0.03", KATYA3_TASK_RESUME_SEC="1", KATYA3_BUSY_WAIT="0.1")
 sys.path.insert(0, str(ROOT / "core"))
 from workspace import Workspace  # noqa: E402
 import tools as T  # noqa: E402
@@ -172,7 +172,7 @@ class Host:
         self.prof = dict({"name": "mock", "kind": "openai", "base_url": mock.url, "model": "m"}, **prof)
 
     def persona_name(self):
-        return "Лира"
+        return "Катя"
 
     def memory(self):
         return ""

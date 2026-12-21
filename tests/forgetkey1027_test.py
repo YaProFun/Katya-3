@@ -4,7 +4,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda x: errs.append(str(x)))
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
     r = pg.evaluate("""async () => {
-      S.llm = Object.assign({}, DEF.llm, { kind: 'openai', cloud: true, name: 'Dewiar Облако', base_url: 'https://dewiar.pro/dwrapp/cloud.php?p=', api_key: 'dw-test-ab12', model: 'chat' });
+      S.llm = Object.assign({}, DEF.llm, { kind: 'openai', cloud: true, name: 'YaPro Katya_3 Осмысление Облако', base_url: 'https://katya3.local/dwrapp/cloud.php?p=', api_key: 'dw-test-ab12', model: 'chat' });
       saveS(); llmSeen = JSON.parse(JSON.stringify(S.llm));
       await forgetKey(); saveS(); llmRemember();
       const back = llmBack(); return { now: S.llm.base_url || '', back: back.map(x => [brainNameOf(x), x.api_key]) }; }""")
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     r = pg.evaluate("""() => { const x = (S.llmSaved || []).find(y => y.forgot); x.forgot = Date.now() - 31 * 864e5; saveS(); return llmBack().some(y => y.forgot); }""")
     ok(r is False, "через 30 дней забытый ключ из списка уходит сам")
     app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-    ok("Вернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть»" in app and "Забыть ключ Dewiar …${k4}?" in app,
+    ok("Вернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть»" in app and "Забыть ключ YaPro Katya_3 Осмысление …${k4}?" in app,
        "вопрос называет ключ и говорит, как вернуть")
     ok(not errs, f"без ошибок: {errs[:2]}")
     b.close()

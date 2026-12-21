@@ -2,7 +2,7 @@
 группе работает»). На настоящем ядре и студии, Telegram и модель — подставные:
 - отдельный публичный бот: токен личного бота не берёт, токен в студию не отдаётся, файл — 0600;
 - отвечает всем лично; в группе — только когда упомянули, ответили ему или /ask; ответ — ответом на сообщение;
-- думает мозгом персонажа (свой мозг Патрика), отвечает по его знаниям (папка), без памяти владельца, без разметки;
+- думает мозгом персонажа (свой мозг Катерины), отвечает по его знаниям (папка), без памяти владельца, без разметки;
 - ограничения: на человека в день (одна вежливая фраза сверх), пауза бота — молчит; добавили в группу — здоровается;
 - студия: схема, «Проверить ответ», «Что спрашивали», группы."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
@@ -10,10 +10,10 @@ import json, os, re, socket, stat, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 TESTS = Path(__file__).resolve().parent
-PY = os.environ.get("DEWIAR_PY") or sys.executable
-SHOTS = os.environ.get("DEWIAR_SHOTS", "")
+PY = os.environ.get("KATYA3_PY") or sys.executable
+SHOTS = os.environ.get("KATYA3_SHOTS", "")
 fails = []
 
 
@@ -60,7 +60,7 @@ class M(BaseHTTPRequestHandler):
                     time.sleep(1)
                 return self._json({"ok": True, "result": [] if meth == "getUpdates" else {"id": 7000000002, "username": "my_own_bot", "first_name": "Мой"}})
             if meth == "getMe":
-                return self._json({"ok": True, "result": {"id": BOT_ID, "is_bot": True, "username": "lira_shop_bot", "first_name": "Чайный двор"}})
+                return self._json({"ok": True, "result": {"id": BOT_ID, "is_bot": True, "username": "katya_shop_bot", "first_name": "Чайный двор"}})
             if meth == "getUpdates":
                 off = body.get("offset", 0)
                 for _ in range(10):
@@ -92,14 +92,14 @@ kb = tmp / "Прайс чая"; kb.mkdir()
 (kb / "прайс.md").write_text("# Прайс\n\nСенча — 450 рублей за 100 граммов. Доставка по городу бесплатно от 1500 рублей.\n", encoding="utf-8")
 PORT = free()
 (cfg / "settings.json").write_text(json.dumps({
-    "persona": "lira", "user_name": "Секретов Иннокентий", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "mode_seen": 1},
+    "persona": "katya", "user_name": "Секретов Иннокентий", "audio": {"sounds": False}, "ui": {"news_seen": "99.0.0", "welcome": "done", "mode_seen": 1},
     "stt": {"engine": "vosk"}, "tts": {"engine": "off"}, "updates": {"auto_check": False}, "workspace": {"path": str(tmp / "ws")},
     "llm": {"active": "g", "profiles": {"g": {"name": "ChatGPT", "kind": "openai", "base_url": BASE + "/v1", "model": "gpt-mock"},
                                         "c": {"name": "Claude", "kind": "openai", "base_url": BASE + "/v1", "model": "claude-mock"}},
-            "persona": {"patrik": "c"}}}), encoding="utf-8")
+            "persona": {"katerina": "c"}}}), encoding="utf-8")
 (cfg / "telegram.json").write_text(json.dumps({"token": OWN, "bot": {"username": "my_own_bot"}, "owner": {"id": 1, "chat": 1}}), encoding="utf-8")
-env = dict(os.environ, DEWIAR_CONFIG_DIR=str(cfg), DEWIAR_STATE_DIR=str(tmp / "st"), DEWIAR_PORT=str(PORT), DEWIAR_ASSUME_AEC="1",
-           DEWIAR_WORKSPACE_DIR=str(tmp / "ws"), DEWIAR_FAKE_RAM_GB="16", DEWIAR_FAKE_CORES="8", DEWIAR_TG_API=BASE)
+env = dict(os.environ, KATYA3_CONFIG_DIR=str(cfg), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT=str(PORT), KATYA3_ASSUME_AEC="1",
+           KATYA3_WORKSPACE_DIR=str(tmp / "ws"), KATYA3_FAKE_RAM_GB="16", KATYA3_FAKE_CORES="8", KATYA3_TG_API=BASE)
 core = subprocess.Popen([PY, str(ROOT / "core/main.py"), "--wav", str(TESTS / "silence90.wav"), "--null-audio"], env=env,
                         stdout=open(tmp / "core.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(150):
@@ -142,20 +142,20 @@ try:
         ok("личный бот" in (r.get("__err") or ""), f"токен личного бота — нельзя: {r}")
         r = call("pbot_connect", {"token": "123"})
         ok("не похоже на токен" in (r.get("__err") or ""), "не токен — понятная ошибка")
-        call("persona_save", {"persona": {"id": "patrik", "name": "Патрик", "knowledge": [{"kind": "folder", "path": str(kb), "label": "Прайс чая"}]}})
+        call("persona_save", {"persona": {"id": "katerina", "name": "Катерина", "knowledge": [{"kind": "folder", "path": str(kb), "label": "Прайс чая"}]}})
         pg.fill("#bp-token", TOK); pg.click("#bp-connect"); pg.wait_for_selector("#bp-bot:not([hidden])", timeout=20000); time.sleep(0.3)
-        ok(pg.is_visible("#bp-bot") and "@lira_shop_bot" in pg.inner_text("#bp-bot") and pg.get_attribute("#bp-addgr", "href").endswith("?startgroup=1"),
+        ok(pg.is_visible("#bp-bot") and "@katya_shop_bot" in pg.inner_text("#bp-bot") and pg.get_attribute("#bp-addgr", "href").endswith("?startgroup=1"),
            "подключён: имя бота, «Открыть», «Добавить в группу»")
         d = call("pbot_get")
         ok(TOK not in json.dumps(d) and "b" * 32 not in json.dumps(d), "токен в студию не отдаётся")
         mode = stat.S_IMODE((cfg / "pbot.json").stat().st_mode)
         ok(mode == 0o600, f"файл с токеном — только владельцу: {oct(mode)}")
-        pg.click('#bp-ps .co-m[data-id="patrik"]'); time.sleep(0.8)
-        ok(call("pbot_get").get("persona") == "patrik" and "Патрик" in pg.inner_text("#bp-who") and "claude-mock" in pg.inner_text("#bp-model"),
-           "кто отвечает — Патрик; на схеме его мозг: claude-mock")
+        pg.click('#bp-ps .co-m[data-id="katerina"]'); time.sleep(0.8)
+        ok(call("pbot_get").get("persona") == "katerina" and "Катерина" in pg.inner_text("#bp-who") and "claude-mock" in pg.inner_text("#bp-model"),
+           "кто отвечает — Катерина; на схеме его мозг: claude-mock")
         # «Знания» на схеме — кнопка (вопрос пользователя 29.10: «где подключаются Знания (RAG)?»)
         pg.click("#bp-n-kb"); time.sleep(1.0)
-        ok(pg.is_visible("#drawer.open") and pg.inner_text("#dtitle") == "Патрик" and "Прайс чая" in pg.inner_text("#e-kb"),
+        ok(pg.is_visible("#drawer.open") and pg.inner_text("#dtitle") == "Катерина" and "Прайс чая" in pg.inner_text("#e-kb"),
            "«Знания» на схеме бота — открывают этого персонажа на разделе «Знания»")
         pg.evaluate("closeEditor()"); pg.click('nav button[data-p="pbot"]'); time.sleep(0.8)
         pg.fill("#bp-brief", "Ты консультант магазина «Чайный двор»."); time.sleep(1.4)
@@ -170,12 +170,12 @@ try:
         ok("450 рублей" in last and "**" not in last, f"«Проверить ответ»: отвечает по знаниям, без разметки: {last!r}")
         ok("Нашлось в «Прайс чая»" in last, f"25.11: под ответом — что нашлось в знаниях: {last[-80:]!r}")
         s0 = LLM[-1]["system"] if LLM else ""
-        ok(LLM and LLM[-1]["model"] == "claude-mock" and "Ты — Патрик" in s0 and "Чайный двор" in s0, "думает мозгом Патрика, с «О чём бот»")
+        ok(LLM and LLM[-1]["model"] == "claude-mock" and "Ты — Катерина" in s0 and "Чайный двор" in s0, "думает мозгом Катерины, с «О чём бот»")
         ok("НЕТ доступа" in s0 and "Секретов" not in s0 and "Иннокентий" not in s0, "в подсказке — что доступа к личному нет; имени владельца нет")
         # лично
         n0 = len(SENT); push({"message_id": 1, "chat": DM, "from": ANNA, "text": "/start"})
         got = wait_sent(501, n0)
-        ok(got and "Патрик" in got[0]["text"] and "Чайный двор" in got[0]["text"], f"/start — приветствие персонажа: {got[:1]}")
+        ok(got and "Катерина" in got[0]["text"] and "Чайный двор" in got[0]["text"], f"/start — приветствие персонажа: {got[:1]}")
         n0 = len(SENT); push({"message_id": 2, "chat": DM, "from": ANNA, "text": "Сколько стоит Сенча?"})
         got = wait_sent(501, n0)
         ok(got and "450 рублей" in got[0]["text"] and "reply_parameters" not in got[0], f"лично — отвечает на всё: {got[:1]}")
@@ -185,7 +185,7 @@ try:
         push({"message_id": 10, "chat": GR, "from": BOB, "text": "Всем привет, кто пьёт пуэр?"})
         time.sleep(2.5)
         ok(not sent_to(-9001, n0) and len(LLM) == l0, "в группе без обращения — молчит и модель не зовёт")
-        push({"message_id": 11, "chat": GR, "from": BOB, "text": "@lira_shop_bot а Сенча почём?"})
+        push({"message_id": 11, "chat": GR, "from": BOB, "text": "@katya_shop_bot а Сенча почём?"})
         got = wait_sent(-9001, n0)
         ok(got and got[0].get("reply_parameters", {}).get("message_id") == 11 and "450" in got[0]["text"], f"упомянули — отвечает ответом на сообщение: {got[:1]}")
         u = [m for m in LLM[l0:]][-1]["messages"][-1]["content"] if len(LLM) > l0 else ""
@@ -239,13 +239,13 @@ import pbot as PB  # noqa: E402
 srv2 = ThreadingHTTPServer(("127.0.0.1", 0), M); threading.Thread(target=srv2.serve_forever, daemon=True).start()
 B2 = f"http://127.0.0.1:{srv2.server_address[1]}"
 heard = []
-host = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k: "patrik", active_llm=lambda: {}),
-                             personas=types.SimpleNamespace(get=lambda pid: {"id": "patrik", "name": "Патрик", "character": "весёлый"}),
+host = types.SimpleNamespace(s=types.SimpleNamespace(get=lambda *k: "katerina", active_llm=lambda: {}),
+                             personas=types.SimpleNamespace(get=lambda pid: {"id": "katerina", "name": "Катерина", "character": "весёлый"}),
                              persona_llm=lambda pid: {"kind": "openai", "base_url": B2 + "/v1", "model": "claude-mock"},
                              _persona_knowledge=lambda *a, **k: "\n\nТВОЯ БАЗА ЗНАНИЙ: Сенча — 450 рублей.",
                              _tg_transcribe=lambda b: heard.append(b) or "Сколько стоит Сенча?", emit=lambda *a, **k: None)
 bot = PB.PersonaBot(host, path=tmp / "pb2.json")
-bot.data = {"token": TOK, "api": B2, "bot": {"id": BOT_ID, "username": "lira_shop_bot"}}
+bot.data = {"token": TOK, "api": B2, "bot": {"id": BOT_ID, "username": "katya_shop_bot"}}
 bot.download = lambda fid, size=None: b"OggS-voice"
 n0 = len(SENT)
 bot._handle({"update_id": 1, "message": {"message_id": 5, "chat": {"id": 801, "type": "private"}, "from": {"id": 801, "first_name": "Ира"},

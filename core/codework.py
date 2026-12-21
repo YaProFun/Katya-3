@@ -18,16 +18,16 @@ import subprocess
 import time
 from pathlib import Path, PurePosixPath
 
-log = logging.getLogger("dewiar.code")
+log = logging.getLogger("katya3.code")
 
 IGNORE_DIRS = {".git", ".ruff_cache", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".mypy_cache", ".idea",
-               ".pytest_cache", "target", ".next", ".cache", ".tox", ".gradle", ".dewiar"}
+               ".pytest_cache", "target", ".next", ".cache", ".tox", ".gradle", ".katya3"}
 MAX_COPY = 400 * 1024 * 1024        # проект без git крупнее не копируем целиком — просим git init
 # мусор от запусков (кэши, байткод) в изменения не попадает: исключается из git add
 JUNK = ["__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", "node_modules", ".ruff_cache", ".coverage"]
 GIT_ADD = ["add", "-A", "--", "."] + [f":(exclude,glob)**/{j}" for j in JUNK] + [f":(exclude,glob)**/{j}/**" for j in JUNK]
-GIT_ENV = {"GIT_AUTHOR_NAME": "Dewiar", "GIT_AUTHOR_EMAIL": "dewiar@localhost", "GIT_COMMITTER_NAME": "Dewiar",
-           "GIT_COMMITTER_EMAIL": "dewiar@localhost"}
+GIT_ENV = {"GIT_AUTHOR_NAME": "YaPro Katya_3 Осмысление", "GIT_AUTHOR_EMAIL": "katya3@localhost", "GIT_COMMITTER_NAME": "YaPro Katya_3 Осмысление",
+           "GIT_COMMITTER_EMAIL": "katya3@localhost"}
 
 
 class CodeError(Exception):
@@ -37,7 +37,7 @@ class CodeError(Exception):
 
 def _git(cwd, *args, check=True, input_=None):
     """Запустить git в cwd -> stdout строкой. input_ байтами — для двоичных патчей. check: при ошибке CodeError.
-    Автор коммитов — Dewiar (GIT_ENV), чтобы не зависеть от настроек git пользователя; 0x08000000 — CREATE_NO_WINDOW
+    Автор коммитов — YaPro Katya_3 Осмысление (GIT_ENV), чтобы не зависеть от настроек git пользователя; 0x08000000 — CREATE_NO_WINDOW
     (Windows: без мелькающего окна консоли)."""
     txt = input_ is None or isinstance(input_, str)
     r = subprocess.run(["git", "-C", str(cwd)] + list(args), capture_output=True, text=txt,
@@ -49,7 +49,7 @@ def _git(cwd, *args, check=True, input_=None):
     return r.stdout if isinstance(r.stdout, str) else r.stdout.decode(errors="replace")
 
 
-# Рабочую копию правит код задачи в песочнице (выпуск 5), а git по ней Dewiar запускает вне песочницы. Поэтому git
+# Рабочую копию правит код задачи в песочнице (выпуск 5), а git по ней YaPro Katya_3 Осмысление запускает вне песочницы. Поэтому git
 # рабочей копии — только с явным GIT_DIR (служебная папка worktree в .git проекта, куда песочница писать не может; файл
 # «.git» рабочей копии не читается вовсе), без fsmonitor, хуков, внешнего diff, пейджера, подмодулей, и с выключенными
 # драйверами filter/diff/merge, которые назвали .gitattributes рабочей копии (B3, рецензия выпуска 5).
@@ -65,7 +65,7 @@ def _walk(root: Path, limit=5000):
     """Файлы проекта -> [PurePosixPath относительно root], отсортированные, без IGNORE_DIRS; не больше limit."""
     out = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in IGNORE_DIRS and not d.startswith(".dewiar"))
+        dirnames[:] = sorted(d for d in dirnames if d not in IGNORE_DIRS and not d.startswith(".katya3"))
         for f in sorted(filenames):
             out.append(PurePosixPath(Path(dirpath, f).relative_to(root).as_posix()))   # «/» и в Windows
             if len(out) >= limit:
@@ -250,7 +250,7 @@ class CodeWork:
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src, dst)
             self.wgit("add", "-A")
-            self.wgit("commit", "-q", "--allow-empty", "--no-verify", "-m", "dewiar: исходное состояние")
+            self.wgit("commit", "-q", "--allow-empty", "--no-verify", "-m", "katya3: исходное состояние")
             base = self.wgit("rev-parse", "HEAD").strip()
             self.meta.write_text(f'{{"mode": "git", "base": "{base}"}}', encoding="utf-8")
         else:
@@ -791,7 +791,7 @@ class CodeWork:
                         a.unlink()
                 else:
                     a.parent.mkdir(parents=True, exist_ok=True)
-                    tmp = a.with_name(f".{a.name}.dewiar.tmp")
+                    tmp = a.with_name(f".{a.name}.katya3.tmp")
                     shutil.copyfile(b, tmp, follow_symlinks=False)
                     shutil.copystat(b, tmp, follow_symlinks=False)
                     os.replace(tmp, a)

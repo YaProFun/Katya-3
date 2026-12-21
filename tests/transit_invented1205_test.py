@@ -4,7 +4,7 @@
 звучит. Компьютер — quality.invented_numbers (и hold_sentence), телефон — transitInvented. Сценарий remember_trip1205."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 

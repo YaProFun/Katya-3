@@ -12,7 +12,7 @@ from pathlib import Path
 
 from settings import CONFIG_DIR, STATE_DIR  # noqa: F401 — CONFIG_DIR: копия id устройства (sync_device, №851)
 
-log = logging.getLogger("dewiar.sync")
+log = logging.getLogger("katya3.sync")
 
 BASE_KINDS = ("reminder", "note", "money", "memory")          # знает любой сервер
 EXTRA_KINDS = ("soul", "mind", "diary", "dayturn", "taskreq", "task", "vault", "done", "persona", "bill", "pay", "payfile", "pmemory", "safe",

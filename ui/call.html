@@ -4,7 +4,7 @@
 <base href="call.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Звонок — Dewiar</title>
+<title>Звонок — YaPro Katya_3 Осмысление</title>
 <link rel="icon" href="assets/logo-white.png">
 <style>
   html, body { margin: 0; height: 100%; background: #0a0b10; color: #fff; font: 15px/1.4 "Manrope", "Ubuntu", system-ui, sans-serif; }
@@ -12,8 +12,8 @@
 </style>
 </head>
 <body>
-<div id="wait">Подключаюсь к Dewiar…</div>
-<script src="assets/dewiar.js"></script>
+<div id="wait">Подключаюсь к YaPro Katya_3 Осмысление…</div>
+<script src="assets/katya3.js"></script>
 <script src="assets/call.js"></script>
 <script>
 /* Звонок «Близким» на компьютере (открывает ядро: core/close.py → callpage.py). Ядро даёт данные звонка (call_info),
@@ -26,8 +26,8 @@ core.on("hello", async () => {
   let info;
   try { info = await core.call("call_info", { call: CALL }); } catch (e) { document.getElementById("wait").textContent = "Звонок не найден — " + e.message; return; }
   document.getElementById("wait").remove();
-  document.title = (info.role === "caller" ? "Звонок: " : "Звонит: ") + info.peer.name + " — Dewiar";
-  DewiarCall.start({ role: info.role, peer: info.peer, video: !!info.video, call: info.call, offer: info.offer || "",
+  document.title = (info.role === "caller" ? "Звонок: " : "Звонит: ") + info.peer.name + " — YaPro Katya_3 Осмысление";
+  Katya3Call.start({ role: info.role, peer: info.peer, video: !!info.video, call: info.call, offer: info.offer || "",
     transport: {
       face: async () => { const st = await core.call("close_state"), p = ((st || {}).people || []).find(x => x.pid === info.peer.pid);   // фото близкого на экране звонка
         return p && p.face ? ((await core.call("close_face", { pid: p.pid, v: p.face })) || "") : ""; },
@@ -40,9 +40,9 @@ core.on("hello", async () => {
 });
 // «я жива»: пока звонок идёт, страница раз в 20 с напоминает о себе — закрыли вкладку, и компьютер через ~минуту
 // перестаёт опрашивать сервер каждую секунду и снова принимает звонки
-setInterval(() => { if (DewiarCall.active()) core.call("call_fast", { call: CALL, on: true }).catch(() => {}); }, 20000);
-core.on("close_sig", e => { if (e.sig && e.sig.s) DewiarCall.signal(e.peer, e.sig.s, {}); });
-core.on("offline", () => { if (!DewiarCall.active()) document.title = "Dewiar — нет связи"; });
+setInterval(() => { if (Katya3Call.active()) core.call("call_fast", { call: CALL, on: true }).catch(() => {}); }, 20000);
+core.on("close_sig", e => { if (e.sig && e.sig.s) Katya3Call.signal(e.peer, e.sig.s, {}); });
+core.on("offline", () => { if (!Katya3Call.active()) document.title = "YaPro Katya_3 Осмысление — нет связи"; });
 </script>
 </body>
 </html>

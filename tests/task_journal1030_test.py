@@ -4,7 +4,7 @@
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 fails = []
 
 
@@ -38,8 +38,8 @@ with sync_playwright() as p:
     ok("шаг 1" in first and pg.evaluate("document.querySelector('.tj-o[data-tj=old]').getAttribute('aria-pressed')") == "true", f"«По порядку» — как раньше: {first!r}")
     pg.evaluate("openTask('t1')"); pg.wait_for_timeout(300)
     ok("шаг 1" in pg.evaluate("document.querySelector('#t-view .tj').innerText.trim().split('\\n')[0]"), "выбор помнится")
-    if os.environ.get("DEWIAR_SHOTS"):
-        pg.locator("#t-view").screenshot(path=os.environ["DEWIAR_SHOTS"] + "/task-journal.png")
+    if os.environ.get("KATYA3_SHOTS"):
+        pg.locator("#t-view").screenshot(path=os.environ["KATYA3_SHOTS"] + "/task-journal.png")
     # выпуск 4 «Больших задач»: в карточке — список дел со статусами и «Готово, когда» с итогом проверки (критерии)
     pg.evaluate("""TASK.todos = [{id: 1, text: "найти источники", status: "done", evidence: "outputs/цифры.csv"},
                                  {id: 2, text: "сравнить с газом", status: "in_progress", evidence: ""},

@@ -1,4 +1,4 @@
-/* Студия → «Идеи Лиры» (0.59; владелец 28.10: «идеи — видеть красиво, за что проголосовали другие, есть ли уже в списке моя,
+/* Студия → «Идеи Кати» (0.59; владелец 28.10: «идеи — видеть красиво, за что проголосовали другие, есть ли уже в списке моя,
    если нет — добавить, и повлиять на рейтинг своим голосом; сделанные — с пагинацией и поиском»).
    Сверху — «Опишите идею»: по мере набора ищем похожие (поддержать голосом), нет — «Предложить идею». Ниже — вкладки «Будем
    делать» (по голосам), «Сделано» (с версией), «Мои» (свои — и на рассмотрении), поиск и страницы. Новое в плане с прошлого
@@ -14,7 +14,7 @@ async function loadIdeas(keep) {
   const list = $("#id-list");
   if (!ID.d) list.innerHTML = `<li class="id-empty">Загружаю идеи…</li>`;
   try { ID.d = await core.call("ideas_list", { tab: ID.tab, q: ID.q, page: ID.page }); }
-  catch (e) { list.innerHTML = `<li class="id-empty bad">Идеи не загрузились: ${idEsc(e.message)}. Они живут на сайте Dewiar — нужен интернет.</li>`; $("#id-pager").innerHTML = ""; return; }
+  catch (e) { list.innerHTML = `<li class="id-empty bad">Идеи не загрузились: ${idEsc(e.message)}. Они живут на сайте YaPro Katya_3 Осмысление — нужен интернет.</li>`; $("#id-pager").innerHTML = ""; return; }
   idRender();
 }
 window.loadIdeas = loadIdeas;
@@ -34,7 +34,7 @@ function idRender() {
   const d = ID.d || { items: [], counts: {}, pages: 1, page: 1 };
   ["plan", "done", "mine"].forEach(k => { const el = $("#id-n-" + k); if (el) el.textContent = d.counts[k] ? d.counts[k] : ""; });
   $$("#p-ideas .id-tabs [data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === ID.tab)));
-  const empty = ID.q ? `По «${idEsc(ID.q)}» ничего — предложите это идеей сверху.` : ID.tab === "mine" ? "Вы ещё не предлагали идей. Напишите сверху, что Лире уметь, — разработчик увидит."
+  const empty = ID.q ? `По «${idEsc(ID.q)}» ничего — предложите это идеей сверху.` : ID.tab === "mine" ? "Вы ещё не предлагали идей. Напишите сверху, что Кате уметь, — разработчик увидит."
     : ID.tab === "done" ? "Здесь появятся идеи, которые уже сделаны, — с номером версии." : "Пока пусто — станьте первым: опишите идею сверху.";
   $("#id-list").innerHTML = d.items.length ? d.items.map(idItem).join("") : `<li class="id-empty">${empty}</li>`;
   $("#id-pager").innerHTML = d.pages > 1 ? Array.from({ length: d.pages }, (_, i) => i + 1).map(n =>

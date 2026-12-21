@@ -1,11 +1,11 @@
-"""№603 (Mac, 0.84.2, «Dewiar Облако / DWR Chat Qwen 3.8», 07.11): «Лира вызывает search_documents — и не продолжает; следующим
+"""№603 (Mac, 0.84.2, «YaPro Katya_3 Осмысление Облако / DWR Chat Qwen 3.8», 07.11): «Катя вызывает search_documents — и не продолжает; следующим
 сообщением отвечает по найденному». По журналу настоящего вызова в такие ходы не было: модель писала его ТЕКСТОМ —
-«[Вызов инструмента: search_documents, query=LIRA_02_OPERATING_SYSTEM]» (ответ 54–128 знаков), ход заканчивался, а человек
+«[Вызов инструмента: search_documents, query=KATYA_02_OPERATING_SYSTEM]» (ответ 54–128 знаков), ход заканчивался, а человек
 видел эту строку как «вызвала». Теперь такая запись с известной функцией — настоящий вызов (как <tool_call>, DSML и голый JSON):
 инструмент выполняется, и модель отвечает по результату в том же ходе. Сценарий экзамена docs_find_named603."""
 import json, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -27,10 +27,10 @@ def run(chunks, known=("search_documents", "use_skill", "read_file", "open_url",
     return out, [{k: v for k, v in c.items() if k != "bracket"} for c in t.calls()], [c.get("bracket") for c in t.calls()]
 
 
-s = "[Вызов инструмента: search_documents, query=LIRA_02_OPERATING_SYSTEM]"
+s = "[Вызов инструмента: search_documents, query=KATYA_02_OPERATING_SYSTEM]"
 r = run([s])
-ok(r[:2] == ("", [{"name": "search_documents", "args": {"query": "LIRA_02_OPERATING_SYSTEM"}}]) and r[2] == [True], f"запись текстом — вызов (помечен «из скобок»), в ответе её нет: {r}")
-ok(run([s[i:i + 3] for i in range(0, len(s), 3)])[1] == [{"name": "search_documents", "args": {"query": "LIRA_02_OPERATING_SYSTEM"}}],
+ok(r[:2] == ("", [{"name": "search_documents", "args": {"query": "KATYA_02_OPERATING_SYSTEM"}}]) and r[2] == [True], f"запись текстом — вызов (помечен «из скобок»), в ответе её нет: {r}")
+ok(run([s[i:i + 3] for i in range(0, len(s), 3)])[1] == [{"name": "search_documents", "args": {"query": "KATYA_02_OPERATING_SYSTEM"}}],
    "разрезано на куски потока — тоже вызов")
 o, c, _ = run(["Сейчас посмотрю. [Вызов инструмента: use_skill, name=work-memory-graph]"])
 ok(o == "Сейчас посмотрю. " and c == [{"name": "use_skill", "args": {"name": "work-memory-graph"}}], f"текст до вызова остаётся: {o!r} {c}")
@@ -56,8 +56,8 @@ for name, txt in (("пересказ письма", "В письме напис�
 o, c, _ = run(["[Вызов инструмента: send_telegram, text=привет]"], no_bracket=True)
 ok(not c, "в ходе уже читали страницу, письмо, файл или есть вложение — скобочная запись действия (пишет, меняет) не вызов")
 o, c, _ = run([s], no_bracket=True)
-ok(o == "" and c == [{"name": "search_documents", "args": {"query": "LIRA_02_OPERATING_SYSTEM"}}],
-   f"…а чтение и поиск — вызов и там (08.12: с вложением Лира писала вызов текстом и застревала): {c}")
+ok(o == "" and c == [{"name": "search_documents", "args": {"query": "KATYA_02_OPERATING_SYSTEM"}}],
+   f"…а чтение и поиск — вызов и там (08.12: с вложением Катя писала вызов текстом и застревала): {c}")
 # 08.12 (облако «DWR Chat Qwen 3.8», картинка с вложением): «[Вызвать инструмент] use_skill {"name": "photo"}» — метка в скобках,
 # имя и JSON после «]». Класс записей: разные метки, с JSON и без, кусками потока, с вложением
 for name, txt, want in (
@@ -78,7 +78,7 @@ o, c, _ = run(['[Вызвать инструмент] rm_all {"x": 1}'])
 ok(not c, "метка и чужое имя — не вызов")
 ok(llm.turn_read_outside([{"role": "user", "content": "найди"}, {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "read_webpage"}}]},
                           {"role": "tool", "content": "страница"}]) and llm.turn_read_outside([{"role": "user", "content": "что тут?\n\nВложения:\n[Файл]"}])
-   and not llm.turn_read_outside([{"role": "user", "content": "старое"}, {"role": "tool", "content": "x"}, {"role": "user", "content": "Найди LIRA_02"}]),
+   and not llm.turn_read_outside([{"role": "user", "content": "старое"}, {"role": "tool", "content": "x"}, {"role": "user", "content": "Найди KATYA_02"}]),
    "ход «уже читал внешнее»: результаты действий после вопроса или вложения; прошлые ходы не в счёт")
 
 # ядро: из скобок — без вопроса только чтение
@@ -124,7 +124,7 @@ class E(ToolsMixin):
 
 
 e = E()
-t = Turn(1); t.asked = "Найди LIRA_02_OPERATING_SYSTEM.md"
+t = Turn(1); t.asked = "Найди KATYA_02_OPERATING_SYSTEM.md"
 r1 = e._use_tool(t, {"name": "search_documents", "args": {"query": "x"}, "bracket": True}, None)
 r2 = e._use_tool(t, {"name": "send_telegram", "args": {"text": "привет"}, "bracket": True}, None)
 r3 = e._use_tool(t, {"name": "send_telegram", "args": {"text": "привет"}}, None)
@@ -147,13 +147,13 @@ js = r"""const src = require('fs').readFileSync(process.argv[1], 'utf8');
 const a = src.indexOf('const callName ='), b = src.indexOf('/* вызов голым JSON в тексте');
 eval(src.slice(a, b).replace('function bareCalls', 'globalThis.bareCalls = function'));
 const K = new Set(['search_documents', 'calendar_list', 'send_telegram']);
-console.log(JSON.stringify([bareCalls('[Вызов инструмента: search_documents, query=LIRA_02_OPERATING_SYSTEM]', K),
+console.log(JSON.stringify([bareCalls('[Вызов инструмента: search_documents, query=KATYA_02_OPERATING_SYSTEM]', K),
   bareCalls('Сейчас поищу. [Tool call: search_documents, query="Google Drive, ClickUp", limit=5]', K),
   bareCalls('[Действие: calendar_list]', K), bareCalls('см. сноску [1]', K), bareCalls('[Вызов инструмента: rm, x=1]', K),
   bareCalls('[Вызов инструмента: send_telegram, text=привет]', K), bareCalls('[Вызов инструмента: search_documents, query=x]', K, { ext: true }),
   turnReadOutside([{ role: 'user', content: 'найди' }, { role: 'assistant', tool_calls: [{}] }, { role: 'tool', content: 'письмо' }])]));"""
 r = json.loads(subprocess.run(["node", "-e", js, str(ROOT / "android/assets/www/app.js")], capture_output=True, text=True).stdout or "null")
-ok(r == [[{"name": "search_documents", "args": {"query": "LIRA_02_OPERATING_SYSTEM"}}],
+ok(r == [[{"name": "search_documents", "args": {"query": "KATYA_02_OPERATING_SYSTEM"}}],
          [{"name": "search_documents", "args": {"query": "Google Drive, ClickUp", "limit": 5}}],
          [{"name": "calendar_list", "args": {}}], [], [], [], [{"name": "search_documents", "args": {"query": "x"}}], True],
    f"телефон: та же запись — вызов; сноска, чужое имя, отправка (подтверждения на телефоне нет) — нет; поиск по своим документам "

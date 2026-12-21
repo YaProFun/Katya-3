@@ -1,9 +1,9 @@
 """Obsidian: хранилище заметок пользователя и папка ассистента — вместе.
 
-  • Зеркало: в хранилище — папка «DEWIAR» (имя настраивается; папка со старым именем «Dewiar» переименовывается,
-    _migrate) с FOLDERS из рабочей папки ассистента и оглавлением «DEWIAR.md» (_write_index, пишется только туда).
+  • Зеркало: в хранилище — папка «KATYA3» (имя настраивается; папка со старым именем «YaPro Katya_3 Осмысление» переименовывается,
+    _migrate) с FOLDERS из рабочей папки ассистента и оглавлением «KATYA3.md» (_write_index, пишется только туда).
     Сверка двусторонняя по отпечаткам прошлой сверки (obsidian-sync.json), раз в 20 секунд и по кнопке. Заметка,
-    положенная прямо в «DEWIAR» или в свою подпапку, у ассистента — в «Заметках» (alias), в хранилище остаётся на месте.
+    положенная прямо в «KATYA3» или в свою подпапку, у ассистента — в «Заметках» (alias), в хранилище остаётся на месте.
     Удалили с одной стороны — с другой файл уходит в корзину, не пропадает; правка побеждает удаление. Изменили
     с обеих сторон — новее остаётся на месте, другая версия рядом («… (из Obsidian).md» / «… (от ассистента).md»).
   • Поиск: ассистент ищет и по всему хранилищу (vault_files), но чужие заметки не меняет — пишет только в свою папку.
@@ -20,14 +20,14 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 
-log = logging.getLogger("dewiar.obsidian")
+log = logging.getLogger("katya3.obsidian")
 
 FOLDERS = ("Заметки", "Дневник", "Память")      # что из папки ассистента живёт и в хранилище
 ONE_WAY = ("Напоминания.md",)                    # только из папки ассистента (файл пересобирается сам)
 LOOSE = "Заметки"                                # заметки, положенные в хранилище мимо этих папок, — у ассистента здесь
 PRIVATE = ("Память/Уроки задач.md",)             # служебное — в хранилище не выносим
-DEFAULT_FOLDER = "DEWIAR"                        # заглавными — заметнее в списке файлов Obsidian
-OLD_FOLDER = "Dewiar"                            # старое имя папки — переименовывается в DEFAULT_FOLDER
+DEFAULT_FOLDER = "KATYA3"                        # заглавными — заметнее в списке файлов Obsidian
+OLD_FOLDER = "YaPro Katya_3 Осмысление"                            # старое имя папки — переименовывается в DEFAULT_FOLDER
 MAX_FILE = 20 << 20                              # файлы больше 20 МБ не синхронизируем
 MAX_SEARCH_FILES = 8000
 SKIP_DIRS = {".obsidian", ".trash", ".git", "node_modules"}
@@ -35,7 +35,7 @@ SKIP_DIRS = {".obsidian", ".trash", ".git", "node_modules"}
 
 
 def _locked_note(p):
-    """Заметка Dewiar заперта (замок 05.11, workspace._locked)."""
+    """Заметка YaPro Katya_3 Осмысление заперта (замок 05.11, workspace._locked)."""
     if Path(p).suffix.lower() != ".md":
         return False
     from workspace import _locked
@@ -149,7 +149,7 @@ class Obsidian:
         return v / name
 
     def _migrate(self, v):
-        """Папка со старым именем «Dewiar» → «DEWIAR», если имя не выбрано вручную и «DEWIAR» ещё нет;
+        """Папка со старым именем «YaPro Katya_3 Осмысление» → «KATYA3», если имя не выбрано вручную и «KATYA3» ещё нет;
         сохранённое в настройках старое имя заменяем на новое."""
         c = (self.s.get("obsidian") if self.s else None) or {}
         if (c.get("folder") or "").strip() not in ("", OLD_FOLDER):
@@ -246,7 +246,7 @@ class Obsidian:
         # через временный файл: Obsidian не увидит недописанную заметку; copy2 сохраняет время правки — по нему
         # решаются конфликты
         dst.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dst.with_name(dst.name + ".dewiar-tmp")
+        tmp = dst.with_name(dst.name + ".katya3-tmp")
         shutil.copy2(src, tmp)
         os.replace(tmp, dst)
 
@@ -303,7 +303,7 @@ class Obsidian:
         a = {}
         for f in FOLDERS:
             a.update({f"{f}/{r}": p for r, p in _files(root / f).items() if f"{f}/{r}" not in PRIVATE})
-        # хранилище: свои папки — один в один; заметка прямо в «DEWIAR» или в своей подпапке — у ассистента в «Заметках»
+        # хранилище: свои папки — один в один; заметка прямо в «KATYA3» или в своей подпапке — у ассистента в «Заметках»
         rev = {v: k for k, v in alias.items()}
         b = {}
         for r, p in _files(mir).items():
@@ -329,7 +329,7 @@ class Obsidian:
             pa, pb, known = a.get(rel), b.get(rel), state.get(rel)
             try:
                 if pa and pb and _hash(pa) != _hash(pb) and known != _hash(pb) and _locked_note(pa) and not _lock_only(pa, pb):
-                    # 05.11: заметка заперта в Dewiar — правка из Obsidian её не перетирает: ложится рядом, запертая — обратно
+                    # 05.11: заметка заперта в YaPro Katya_3 Осмысление — правка из Obsidian её не перетирает: ложится рядом, запертая — обратно
                     p = Path(rel)
                     alt = p.with_name(f"{p.stem} (правка из Obsidian — заметка заперта){p.suffix}").as_posix()
                     self._copy(pb, root / alt)
@@ -406,7 +406,7 @@ class Obsidian:
     # ---------- чтобы папка в Obsidian была заметной и полезной ----------
 
     def _write_index(self, mir, index, files, alias):
-        """«DEWIAR.md» — оглавление папки: что ассистент знает, дневник, заметки. Пересобирается каждой сверкой и
+        """«KATYA3.md» — оглавление папки: что ассистент знает, дневник, заметки. Пересобирается каждой сверкой и
         только в хранилище, правки в нём не сохраняются. Имя и дни дневника даёт index_info(), если её подставило ядро."""
         try:
             info = self.index_info() if getattr(self, "index_info", None) else {}
@@ -449,11 +449,11 @@ class Obsidian:
         if not obs.is_dir():
             return extra
         sel = f'.nav-folder-title[data-path="{mir.name}"]'
-        css = ("/* Dewiar: папка ассистента заметна в списке файлов. Файл создал Dewiar — можно удалить или выключить. */\n"
+        css = ("/* YaPro Katya_3 Осмысление: папка ассистента заметна в списке файлов. Файл создал YaPro Katya_3 Осмысление — можно удалить или выключить. */\n"
                f"{sel} {{ font-weight: 700; color: #9C8CFF; }}\n"
                f"{sel} .nav-folder-title-content::before {{ content: \"✦ \"; color: #D07CFF; }}\n")
         try:
-            sn = obs / "snippets" / "dewiar.css"
+            sn = obs / "snippets" / "katya3.css"
             if not sn.exists() or sn.read_text(encoding="utf-8") != css:
                 sn.parent.mkdir(parents=True, exist_ok=True)
                 sn.write_text(css, encoding="utf-8")
@@ -462,9 +462,9 @@ class Obsidian:
                 d = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
                 if isinstance(d, dict):
                     on = list(d.get("enabledCssSnippets") or [])
-                    if "dewiar" not in on:
-                        d["enabledCssSnippets"] = on + ["dewiar"]
-                        tmp = ap.with_name(ap.name + ".dewiar-tmp")
+                    if "katya3" not in on:
+                        d["enabledCssSnippets"] = on + ["katya3"]
+                        tmp = ap.with_name(ap.name + ".katya3-tmp")
                         tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
                         os.replace(tmp, ap)
                     extra = dict(extra, snippet_on=True)

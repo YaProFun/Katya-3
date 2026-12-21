@@ -49,10 +49,10 @@ function clRender() {
   if (!CL.cur && people.length && !$("#cl-invite").offsetParent) clOpen((people.find(p => p.unread) || people[0]).pid);   // пришли по строке «💌» виджета — сразу та переписка
   else clHead();
 }
-/* Зовут в «Близкие» из «Рефералов» (тот, кто пригласил вас в Dewiar, или кого пригласили вы) — согласие здесь */
+/* Зовут в «Близкие» из «Рефералов» (тот, кто пригласил вас в YaPro Katya_3 Осмысление, или кого пригласили вы) — согласие здесь */
 function clOffers(list) {
   $("#cl-offers").innerHTML = list.map(o => `<div class="cl-of"><b>${clEsc(o.name)} зовёт вас в «Близкие»</b>
-      <span>Вы связаны приглашением в Dewiar. Согласитесь — помощники смогут передавать друг другу сообщения, можно будет созваниваться.</span>
+      <span>Вы связаны приглашением в YaPro Katya_3 Осмысление. Согласитесь — помощники смогут передавать друг другу сообщения, можно будет созваниваться.</span>
       <div class="actions" style="margin:8px 0 0"><button class="btn primary small" data-y="${clEsc(o.pid)}">Принять</button><button class="btn small" data-n="${clEsc(o.pid)}">Не сейчас</button></div></div>`).join("");
   $$("#cl-offers [data-y], #cl-offers [data-n]").forEach(b => b.onclick = async () => {
     const pid = b.dataset.y || b.dataset.n, yes = !!b.dataset.y; b.disabled = true;
@@ -71,7 +71,7 @@ function clHead() {
   $("#cl-who").textContent = p.name;
   $("#cl-who").title = p.orig && p.orig !== p.name ? `Сам себя назвал: «${p.orig}»` : "";
   $("#cl-ren").style.display = "";
-  $("#cl-devs").textContent = (p.about ? p.about + " · " : "") + ((p.devs || []).length ? "устройств: " + p.devs.length + " · сообщения шифруются" : "ещё не открывал Dewiar после приглашения");
+  $("#cl-devs").textContent = (p.about ? p.about + " · " : "") + ((p.devs || []).length ? "устройств: " + p.devs.length + " · сообщения шифруются" : "ещё не открывал YaPro Katya_3 Осмысление после приглашения");
   $("#cl-devs").title = p.about || "";
   $("#cl-call").style.display = $("#cl-vcall").style.display = (p.devs || []).length ? "" : "none";
   $("#cl-pick").textContent = CL.pick ? "Готово" : "Удалить сообщения";
@@ -87,9 +87,9 @@ async function clOpen(pid) {
   clMsgs();
 }
 /* «Отправлено» ✓, «Доставлено» ✓✓, «Прочитано» ✓✓ цветом (24.10, владелец: «не понятно, прочитал ли человек сообщение,
-   дошло ли оно»). sid — номер письма в ящике близкого; marks — до какого номера его Dewiar забрал и открыл переписку. */
+   дошло ли оно»). sid — номер письма в ящике близкого; marks — до какого номера его YaPro Katya_3 Осмысление забрал и открыл переписку. */
 const CL_TICK = { pend: ["Отправляю…", "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"], fail: ["Не ушло — нажмите «Отправить» ещё раз", "M12 8v5M12 16.5v.5M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"],
-  sent: ["Отправлено — его Dewiar ещё не забирал почту", "M5 12.5l4 4 9-9"],
+  sent: ["Отправлено — его YaPro Katya_3 Осмысление ещё не забирал почту", "M5 12.5l4 4 9-9"],
   dlv: ["Доставлено — ещё не прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"],
   read: ["Прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"],
   grp: ["Ушло участникам группы", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"] };
@@ -127,13 +127,13 @@ function clEmoInsert(e) {                                               // вс�
 }
 function clEmoDraw() {
   const r = $("#cl-emo");
-  if (window.DewiarEmoji && DewiarEmoji.ready) return DewiarEmoji.picker(r, { onPick: clEmoInsert });
+  if (window.Katya3Emoji && Katya3Emoji.ready) return Katya3Emoji.picker(r, { onPick: clEmoInsert });
   r.innerHTML = `<div class="cl-emo-tabs" role="tablist">${CL_EMO_SETS.map(([n, l], i) => `<button role="tab" data-t="${i}" aria-selected="${i === clEmoTab}" title="${n}">${l[0]}<span>${n}</span></button>`).join("")}</div>`
     + `<div class="cl-emo-g" role="tabpanel">${CL_EMO_SETS[clEmoTab][1].map(e => `<button data-e="${e}" title="Вставить ${e}">${e}</button>`).join("")}</div>`;
   $$("#cl-emo [data-t]").forEach(b => b.onclick = () => { clEmoTab = +b.dataset.t; clEmoDraw(); });
   $$("#cl-emo button[data-e]").forEach(b => b.onclick = () => clEmoInsert(b.dataset.e));
 }
-const clEmo = (escaped) => window.DewiarEmoji ? DewiarEmoji.html(escaped) : escaped;     // смайлы в тексте — картинками
+const clEmo = (escaped) => window.Katya3Emoji ? Katya3Emoji.html(escaped) : escaped;     // смайлы в тексте — картинками
 const clRxList = (m) => Object.values(m.rx || {}).filter(Boolean);   // у человека — them и me, в группе — по участникам
 const clEmoOnly = (t) => !!t && t.length <= 12 && /^(?:\p{Extended_Pictographic}|\u200d|\ufe0f|\s)+$/u.test(t);
 function clReClose() { $$(".cl-repick").forEach(x => x.remove()); }
@@ -289,12 +289,12 @@ async function clInvite(renew) {
   try {
     const d = await core.call("close_invite", { renew: !!renew });
     const code = String(d.link || "").split("&from=")[0];        // в коде — короткая ссылка (без имени)
-    const seal = window.DewiarCodes ? DewiarCodes.seal(code) : "";
+    const seal = window.Katya3Codes ? Katya3Codes.seal(code) : "";
     $("#cl-invite").style.display = ""; $("#cl-qr").innerHTML = seal || qrSvg(code); $("#cl-qr").classList.toggle("seal", !!seal); $("#cl-inv-link").textContent = d.link;
     $("#cl-inv-qr").textContent = seal ? "Показать обычный QR" : "";
     $("#cl-inv-qr").onclick = (e) => { e.preventDefault(); const isSeal = $("#cl-qr").classList.contains("seal");
-      $("#cl-qr").innerHTML = isSeal ? qrSvg(code) : seal; $("#cl-qr").classList.toggle("seal", !isSeal); $("#cl-inv-qr").textContent = isSeal ? "Показать печать Dewiar" : "Показать обычный QR"; };
-    $("#cl-inv-copy").onclick = () => navigator.clipboard.writeText(`Добавь меня в «Близкие» в Dewiar — наши помощники смогут передавать друг другу сообщения: ${d.link}`)
+      $("#cl-qr").innerHTML = isSeal ? qrSvg(code) : seal; $("#cl-qr").classList.toggle("seal", !isSeal); $("#cl-inv-qr").textContent = isSeal ? "Показать печать YaPro Katya_3 Осмысление" : "Показать обычный QR"; };
+    $("#cl-inv-copy").onclick = () => navigator.clipboard.writeText(`Добавь меня в «Близкие» в YaPro Katya_3 Осмысление — наши помощники смогут передавать друг другу сообщения: ${d.link}`)
       .then(() => toast("Ссылка скопирована"), () => toast(d.link));
     r.className = "res"; r.textContent = "";
   } catch (e) { r.className = "res bad"; r.textContent = e.message; }
@@ -347,7 +347,7 @@ $("#cl-inv-new").onclick = async () => { if (await ask("Сделать нову�
 $("#cl-inv-x").onclick = () => { $("#cl-invite").style.display = "none"; clHead(); };
 $("#cl-link-go").onclick = clAccept;
 /* ---------- карточка «Я» (0.45, владелец: «возможность загрузить своё фото… которое увидят близкие и на встречах… фото, имя
-   и может ещё что»). Фото сжимается здесь до 256×256 JPEG; хранится на dewiar.pro как аватар — видят близкие и, если
+   и может ещё что»). Фото сжимается здесь до 256×256 JPEG; хранится на katya3.pro как аватар — видят близкие и, если
    включено, люди рядом во «Встречах». Фото других — core.call("close_face") с кэшем по номеру версии. ---------- */
 CL.faces = {};
 function clFaceGet(pid, v, meet) {

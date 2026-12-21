@@ -1,13 +1,13 @@
-"""Кто делает плагин (04.11, пользователь: «у Лиры модель не особо мощная, а у Патрика получше; не смог сделать, чтобы
-изменением плагина занялся Патрик — менять настройки Лиры не хочется»): плагин пишет модель персонажа — того, кто
-отвечает, или названного («пусть Патрик сделает», by), и выбранного в студии («Кто делает»); общий «Мозг» — только если у
+"""Кто делает плагин (04.11, пользователь: «у Кати модель не особо мощная, а у Катерины получше; не смог сделать, чтобы
+изменением плагина занялся Катерина — менять настройки Кати не хочется»): плагин пишет модель персонажа — того, кто
+отвечает, или названного («пусть Катерина сделает», by), и выбранного в студии («Кто делает»); общий «Мозг» — только если у
 персонажа своей модели нет."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, tempfile
 from pathlib import Path
-ROOT = Path(os.environ.get("DEWIAR_ROOT") or Path(__file__).resolve().parent.parent)
+ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp())
-os.environ["DEWIAR_STATE_DIR"] = str(tmp / "st"); os.environ["DEWIAR_CONFIG_DIR"] = str(tmp / "cfg")
+os.environ["KATYA3_STATE_DIR"] = str(tmp / "st"); os.environ["KATYA3_CONFIG_DIR"] = str(tmp / "cfg")
 sys.path.insert(0, str(ROOT / "core"))
 fails = []
 
@@ -26,7 +26,7 @@ asked = []
 
 class S:
     def __init__(self):
-        self.d = {"persona": "lira"}
+        self.d = {"persona": "katya"}
 
     def get(self, *k):
         return self.d.get(k[0])
@@ -42,15 +42,15 @@ class Host:
     def persona_llm(self, pid=None):
         pid = pid or self.s.get("persona")
         asked.append(pid)
-        return {"lira": {"base_url": "http://weak", "model": "weak"}, "patrik": {"base_url": "http://strong", "model": "strong"}}[pid]
+        return {"katya": {"base_url": "http://weak", "model": "weak"}, "katerina": {"base_url": "http://strong", "model": "strong"}}[pid]
 
     def find_persona(self, name):
-        return {"патрик": "patrik", "патрика": "patrik", "лира": "lira"}.get(name.lower())
+        return {"катерина": "katerina", "Катерины": "katerina", "катя": "katya"}.get(name.lower())
 
     class personas:
         @staticmethod
         def get(pid):
-            return {"lira": {"name": "Лира"}, "patrik": {"name": "Патрик"}}.get(pid)
+            return {"katya": {"name": "Катя"}, "katerina": {"name": "Катерина"}}.get(pid)
 
 
 H = Host()
@@ -61,14 +61,14 @@ L.stream_chat = lambda prof, system, msgs: (used.append(prof["model"]), iter(["o
 PM.stream_chat = L.stream_chat
 
 M.llm("s", "u")
-ok(used[-1] == "weak", f"по умолчанию — модель того, кто отвечает (Лира): {used[-1]}")
-with M.using("patrik"):
+ok(used[-1] == "weak", f"по умолчанию — модель того, кто отвечает (Катя): {used[-1]}")
+with M.using("katerina"):
     M.llm("s", "u")
-    ok(M.who() == "Патрик", "кто делает — Патрик")
-ok(used[-1] == "strong", f"«Кто делает: Патрик» — модель Патрика: {used[-1]}")
+    ok(M.who() == "Катерина", "кто делает — Катерина")
+ok(used[-1] == "strong", f"«Кто делает: Катерина» — модель Катерины: {used[-1]}")
 M.llm("s", "u")
 ok(used[-1] == "weak" and M.by is None, "после — снова тот, кто отвечает")
-ok(T._maker_by(M, {"by": "Патрика"}) == "patrik" and T._maker_by(M, {}) is None, "by: имя персонажа -> его id; пусто — тот, кто отвечает")
+ok(T._maker_by(M, {"by": "Катерины"}) == "katerina" and T._maker_by(M, {}) is None, "by: имя персонажа -> его id; пусто — тот, кто отвечает")
 try:
     T._maker_by(M, {"by": "Вася"}); ok(False, "неизвестный персонаж — ошибка")
 except T.ToolError as e:
@@ -83,7 +83,7 @@ for _n in ("plugin_create", "plugin_change"):
 ok(all(isinstance(v[4], str) for v in T.TOOLS.values()), "у всех действий подпись — текст (каталог для окна сериализуется)")
 _json.dumps({n: [v[0], v[1], v[2], v[4]] for n, v in T.TOOLS.items()})
 src = srctext.text(ROOT, "core/tools.py")
-ok('"by": {"type": "string"}' in src and "пусть Патрик сделает" in src, "у plugin_create и plugin_change — поле by")
+ok('"by": {"type": "string"}' in src and "пусть Катерина сделает" in src, "у plugin_create и plugin_change — поле by")
 js = (ROOT / "ui/studio/plugmake.js").read_text(encoding="utf-8") + (ROOT / "ui/studio/plugpage.js").read_text(encoding="utf-8")
 ok('pmkWho("pmk-who")' in js and 'by: pmkWhoVal("pmk-who")' in js and 'pmkWho("plp-ed-who")' in js, "студия: «Кто делает» при создании и правке плагина")
 eng = srctext.text(ROOT, "core/engine_commands.py")

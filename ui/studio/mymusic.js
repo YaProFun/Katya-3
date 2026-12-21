@@ -1,4 +1,4 @@
-/* Студия Dewiar, раздел «Музыка» (27.10): своя папка с музыкой, подборки и ведущий между треками.
+/* Студия YaPro Katya_3 Осмысление, раздел «Музыка» (27.10): своя папка с музыкой, подборки и ведущий между треками.
    Команды ядра: mm_status, mm_list {what}, mm_play {what|path}, mm_ctl {act}, mm_folder {folder}, mm_scan, mm_fav {path,on};
    события: «mymusic» (что играет, сколько треков) и «radio» (играет / пауза). Голосом — engine_mymusic.py. */
 let mmWhat = "", mmData = null, mmList = [];
@@ -18,7 +18,7 @@ function mmNow(s) {
   $("#mm-np").innerHTML = n
     ? `<small>${s.paused ? "На паузе" : "Сейчас играет"}${s.what ? " · подборка «" + escH(s.what) + "»" : ""}</small><h2>${escH(n.title)}</h2>` +
       `<div class="ar">${escH([n.artist, n.album && "«" + n.album + "»", n.year].filter(Boolean).join(" · "))}</div>`
-    : `<small>Тишина</small><h2>Выберите подборку</h2><div class="ar">или скажите: «Лира, поставь мою музыку»</div>`;
+    : `<small>Тишина</small><h2>Выберите подборку</h2><div class="ar">или скажите: «Катя, поставь мою музыку»</div>`;
   $("#mm-pp").classList.toggle("playing", !!(n && !(s && s.paused)));
   $("#mm-pp").title = s && s.paused || !n ? "Играть" : "Пауза";
   if ($("#mm-time")) $("#mm-time").hidden = !n;
@@ -77,7 +77,7 @@ function mmHost() {
   const n = +get("music.dj_every") || 3;
   $$("#mm-every button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.n === n)));
   const say = Object.assign({ track: true, time: true, weather: true, tasks: false, mail: false }, get("music.dj_say") || {}), notes = [];
-  if (say.weather && !get("morning.city")) notes.push("Погоду скажу, когда буду знать город: скажите «я живу в Минске» или укажите его в «Утре с Лирой».");
+  if (say.weather && !get("morning.city")) notes.push("Погоду скажу, когда буду знать город: скажите «я живу в Минске» или укажите его в «Утре с Катей».");
   if (say.mail && !(mmData && mmData.mail_on)) notes.push("Писем не будет, пока не подключена почта — раздел «Подключения».");
   if (!Object.values(say).some(Boolean)) notes.push("Ничего не отмечено — ведущий будет молчать.");
   $("#mm-hnote").textContent = notes.join(" ");
@@ -253,7 +253,7 @@ if ($("#rc-add")) {
    каталогу radio-browser. Значки — favicon из каталога (у нашего списка ядро ищет их в фоне), нет или не загрузился —
    буквы на цветной плашке. Ядро: radio_home, radio_search {q}, radio_play {url,name,logo,tags}, radio_fav {…, on}. */
 const RS = { tab: "mine", home: null, res: null, q: "", busy: false, err: "", seq: 0 };
-const RS_TAB = "dewiar_music_tab";
+const RS_TAB = "katya3_music_tab";
 function rsTab(t) {
   if (!$("#mm-tabs")) return;
   if (!t) { try { t = localStorage.getItem(RS_TAB) || ""; } catch (e) { t = ""; } }

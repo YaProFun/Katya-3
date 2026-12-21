@@ -1,5 +1,5 @@
-"""Команды окон (студия, виджет, телефон): настройки, «Мозг» (проверка, модели, запасной), облако Dewiar, звонки, «Близкие», приглашения и
-заявки, Сеть Лиры, сеть и прокси, SSH, устройство, антивирус, папка ассистента (дерево).
+"""Команды окон (студия, виджет, телефон): настройки, «Мозг» (проверка, модели, запасной), Legasy Brain 🧠, звонки, «Близкие», приглашения и
+заявки, Сеть Кати, сеть и прокси, SSH, устройство, антивирус, папка ассистента (дерево).
 Часть разбора CommandsMixin.command (core/engine_commands.py; чистое ядро, 1.0.9 — docs/CORE_PLAN.md): ветки
 проверяются по порядку, как раньше в одном методе; команда не своя — NotImplemented, и разбор идёт дальше."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
@@ -61,8 +61,8 @@ class BrainCommands:
             return r
         if cmd == "ask_cloud":
             # 30.11 (владелец: «было бы удобно, если бы пользователь не сам догадывался и такие тесты делал, а система
-            # сама подсказывала»): своя модель долго молчит — в виджете «Ответить через Dewiar». Одно нажатие — согласие
-            # отдать облаку только этот вопрос: тот же вопрос — мозгу Dewiar, а после ответа — сравнение «облако за N с,
+            # сама подсказывала»): своя модель долго молчит — в виджете «Ответить через YaPro Katya_3 Осмысление». Одно нажатие — согласие
+            # отдать облаку только этот вопрос: тот же вопрос — мозгу YaPro Katya_3 Осмысление, а после ответа — сравнение «облако за N с,
             # своя модель молчала M с» и причина от Ollama, если она её назвала. Своя модель остаётся выбранной
             from cloud import PROFILE_ID
             t = getattr(self, "turn", None)
@@ -74,18 +74,18 @@ class BrainCommands:
             diag = ollama_diag(own.get("base_url") or "", own.get("model") or "") if str(own.get("base_url") or "").startswith("http://") else ""
             self._next_cloud = {"t": time.monotonic(), "text": q, "waited": int(time.monotonic() - t.t0),
                                 "own": str(own.get("model") or own.get("name") or "своя модель"), "diag": diag}
-            log.info("☁ «Ответить через Dewiar»: своя модель молчала %d с — тот же вопрос облаку", self._next_cloud["waited"])
+            log.info("☁ «Ответить через YaPro Katya_3 Осмысление»: своя модель молчала %d с — тот же вопрос облаку", self._next_cloud["waited"])
             threading.Thread(target=self.ask, args=(q,), name="ask-cloud", daemon=True).start()
             return {"ok": True}
-        if cmd == "own_fallback":                         # «Если своя модель не отвечает — отвечать через Dewiar» (29.10)
+        if cmd == "own_fallback":                         # «Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление» (29.10)
             on = bool(a.get("on"))
             self.s.update({"llm": {"own_fallback": on}})
-            ready = bool((self.s.get("llm", "profiles") or {}).get("dewiar-cloud"))
+            ready = bool((self.s.get("llm", "profiles") or {}).get("katya3-cloud"))
             if on and not ready:
                 try:
                     ready = self.standby_join()
                 except Exception as e:  # noqa: BLE001 — нет сети: настройка остаётся, подключим, когда спросят снова
-                    return {"on": on, "ready": False, "error": f"не получилось подключить мозг Dewiar: {e}"}
+                    return {"on": on, "ready": False, "error": f"не получилось подключить мозг YaPro Katya_3 Осмысление: {e}"}
             return {"on": on, "ready": ready}
         if cmd == "llm_models":
             import net
@@ -130,7 +130,7 @@ class BrainCommands:
                         self.s.update({"stt": {"engine": self._stt_local()}})
                         r = self.s.get("stt")
                     self.apply_engines()
-                elif cmd == "cloud_tts":                  # «Голос Dewiar» — тот же, что на телефоне
+                elif cmd == "cloud_tts":                  # «Голос YaPro Katya_3 Осмысление» — тот же, что на телефоне
                     r = self.cloud.set_tts(bool(a.get("on")), self._tts_local())
                     self.apply_engines()
                 else:
@@ -234,7 +234,7 @@ class BrainCommands:
             from cloud import CloudError, fetch
             token, _, base = self.credentials()
             if not token:
-                raise ValueError("сначала подключите Dewiar: вход аккаунтом dewiar.pro или ключ")
+                raise ValueError("сначала подключите YaPro Katya_3 Осмысление: вход аккаунтом katya3.local или ключ")
             try:
                 if cmd == "ref_info":
                     return fetch(base, token, "/ref")
@@ -249,7 +249,7 @@ class BrainCommands:
                 return r
             except CloudError as e:
                 raise ValueError(str(e)) from e
-        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):   # Dewiar по заявке и перенос кодом
+        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):   # YaPro Katya_3 Осмысление по заявке и перенос кодом
             from cloud import CloudError
             try:
                 if cmd == "contact_get":            # автоподключение (0.69): как к вам обращаться и как связаться — дополнить позже
@@ -269,33 +269,33 @@ class BrainCommands:
                 return self.pair_new()
             except CloudError as e:
                 raise ValueError(str(e)) from e
-        if cmd.startswith("lnode_"):                  # «Нода Лиры» (0.87): компьютер сам отвечает на общие вопросы сети (liranode.py)
-            import liranode
-            return liranode.command(self, cmd, a)
-        if cmd.startswith("lnet_"):                   # «Сеть Лиры»: правила с подписью, «Мой узел», приглашение узла (liranet.py)
-            import liranet
+        if cmd.startswith("lnode_"):                  # «Нода Кати» (0.87): компьютер сам отвечает на общие вопросы сети (katyanode.py)
+            import katyanode
+            return katyanode.command(self, cmd, a)
+        if cmd.startswith("lnet_"):                   # «Сеть Кати»: правила с подписью, «Мой узел», приглашение узла (katyanet.py)
+            import katyanet
             try:
-                return liranet.command(self, cmd, a)
-            except liranet.NetError as e:
+                return katyanet.command(self, cmd, a)
+            except katyanet.NetError as e:
                 raise ValueError(str(e)) from e
         if cmd in ("cloud_connect", "cloud_status", "cloud_forget"):
             from cloud import CloudError
             try:
                 if cmd == "cloud_connect" and (a.get("use") or not (a.get("key") or "").strip()):
-                    return self._cloud_use(account=a.get("use") == "account")   # «Отвечать моделями Dewiar»: ключом или по аккаунту
+                    return self._cloud_use(account=a.get("use") == "account")   # «Отвечать моделями YaPro Katya_3 Осмысление»: ключом или по аккаунту
                 if cmd == "cloud_connect":
                     key = (a.get("key") or "").strip()
                     if re.fullmatch(r"\d[\d\s-]{4,8}\d", key):          # 6 цифр — код с другого устройства
                         return self.pair_claim(key, a.get("url", ""))
                     r = self.cloud.connect(key, a.get("url", ""))
-                    return self._cloud_connected(r, "ключ Dewiar")      # студия сразу видит новый профиль
+                    return self._cloud_connected(r, "ключ YaPro Katya_3 Осмысление")      # студия сразу видит новый профиль
                 if cmd == "cloud_forget":
                     own_key = not self.s.get("cloud", "account")
-                    was_active = self.s.get("llm", "active") == "dewiar-cloud"
+                    was_active = self.s.get("llm", "active") == "katya3-cloud"
                     r = self.cloud.forget()
                     if own_key:                          # 0.82.1: сами больше не подключаемся (раньше — новый ключ с новым подарком)
                         self.s.update({"cloud": {"forgot": time.time()}})
-                    if own_key and self.account.logged_in():   # убрали свой ключ, а вход аккаунтом есть — модели Dewiar по аккаунту
+                    if own_key and self.account.logged_in():   # убрали свой ключ, а вход аккаунтом есть — модели YaPro Katya_3 Осмысление по аккаунту
                         self._account_cloud(force_active=was_active, quiet=True)
                         r = self.cloud.status()
                     if self.s.get("stt", "engine") == "remote" and self.s.get("stt", "remote", "cloud"):
@@ -312,7 +312,7 @@ class BrainCommands:
                 return self.cloud.status(refresh=bool(a.get("refresh")))
             except CloudError as e:
                 raise ValueError(str(e)) from e
-        if cmd in ("net", "net_proxy", "net_check", "net_dewiar", "net_reserve"):   # dewiar.pro заблокирован провайдером — прокси
+        if cmd in ("net", "net_proxy", "net_check", "net_katya3", "net_reserve"):   # katya3.local заблокирован провайдером — прокси
             return self.net_cmd(cmd, a)
         if cmd in ("sshlink", "sshlink_save", "sshlink_test"):     # запасной вход через SSH (владелец сервера, 29.10)
             if cmd == "sshlink_save":
@@ -324,7 +324,7 @@ class BrainCommands:
             if a.get("fresh"):                         # раздел «Голос» открыт — что умеет облако сейчас (озвучку могли включить)
                 self._cloud_caps()
             return self.device_status()
-        if cmd in ("av_status", "av_exclude", "av_copy"):     # Windows: антивирус и исключения для Dewiar
+        if cmd in ("av_status", "av_exclude", "av_copy"):     # Windows: антивирус и исключения для YaPro Katya_3 Осмысление
             import winav
             root = Path(__file__).resolve().parent.parent
             if cmd == "av_status":
@@ -358,7 +358,7 @@ class BrainCommands:
         return NotImplemented
 
     def _max_shared_ok(self):
-        """Бот Dewiar в MAX настроен на сайте? (№748, 15.11: «пишет, что MAX не подключён к сервису» — на сайте нет токена
+        """Бот YaPro Katya_3 Осмысление в MAX настроен на сайте? (№748, 15.11: «пишет, что MAX не подключён к сервису» — на сайте нет токена
         бота, а студия предлагала «Подключить MAX»). Сайт без токена отвечает 503 «MAX пока не подключён». Кэш 30 минут;
         не узнали (нет связи) — None: студия показывает кнопку как раньше. -> {"ok": True | False | None}"""
         c = getattr(self, "_max_shared_c", None)
