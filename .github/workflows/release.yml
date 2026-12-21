@@ -113,7 +113,7 @@ jobs:
         if: env.HAS_KEY == '1'
         env:
           KS_B64: ${{ secrets.KATYA3_KEYSTORE_B64 }}
-          KATYA3_KEYPASS: ${{ secrets.KATYA3_KEYPASS }}
+          KATYA_KEYPASS: ${{ secrets.KATYA_KEYPASS }}
         run: |
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
           KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
