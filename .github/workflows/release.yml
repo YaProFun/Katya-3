@@ -42,7 +42,7 @@ jobs:
           }
 
           # Android build tools: default path for Ubuntu 24.04 GitHub Actions
-          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/29.0.3"
+          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
           has_rel() {   # выпуск с такой меткой есть (и черновик: …/releases/tags/… черновиков не видит — 11.11 вышел бы второй)
             gh api "repos/$GITHUB_REPOSITORY/releases/tags/$1" >/dev/null 2>&1 && return 0
             local n; n=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=40" --jq "[.[] | select(.tag_name == \"$1\")] | length" 2>/dev/null)
@@ -88,7 +88,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       HAS_KEY: ${{ secrets.KATYA3_KEYSTORE_B64 != '' && '1' || '' }}     # ключ подписи телефона — в секретах (если положили)
-      ANDROID_BUILD_TOOLS: "/usr/lib/android-sdk/build-tools/29.0.3"
+      ANDROID_BUILD_TOOLS: "/usr/lib/android-sdk/build-tools/33.0.2"
     steps:
       - uses: actions/checkout@v5
       - name: Install Android SDK Build Tools and Platform
@@ -97,9 +97,9 @@ jobs:
           # Install build tools from Google (provides d8, aapt2, zipalign, apksigner) to home directory
           mkdir -p $HOME/android-sdk/build-tools
           cd $HOME/android-sdk/build-tools
-          curl -sL "https://dl.google.com/android/repository/build-tools_r29.0.3-linux.zip" -o build-tools.zip
+          curl -sL "https://dl.google.com/android/repository/build-tools_r33.0.2-linux.zip" -o build-tools.zip
           unzip -o build-tools.zip
-          mv android-10 29.0.3
+          mv android-10 33.0.2
           rm build-tools.zip
           # Install platform packages (provides framework-res.apk and android-23.jar)
           sudo apt-get install -y android-sdk-platform-23 android-sdk
@@ -132,7 +132,7 @@ jobs:
           ANDROID_FRAMEWORK_RES: "/usr/share/android-framework-res/framework-res.apk"
           ANDROID_JAR: "/usr/lib/android-sdk/platforms/android-23/android.jar"
         run: |
-          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/29.0.3"
+          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
           KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
           rm -f "$RUNNER_TEMP/k.jks" dist/*.idsig
