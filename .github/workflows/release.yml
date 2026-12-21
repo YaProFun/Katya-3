@@ -131,6 +131,7 @@ jobs:
           KATYA_KEYPASS: ${{ secrets.KATYA_KEYPASS }}
           ANDROID_FRAMEWORK_RES: "/usr/share/android-framework-res/framework-res.apk"
           ANDROID_JAR: "/usr/lib/android-sdk/platforms/android-23/android.jar"
+          KS: ${{ secrets.KATYA3_KEYSTORE_B64 }}
         run: |
           export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
