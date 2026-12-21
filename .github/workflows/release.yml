@@ -80,14 +80,6 @@ jobs:
           # поправили текст прошлых версий в CHANGELOG.md — освежить и их выпуски (таблица «Скачать» остаётся)
           python3 tools/release_refresh.py 6 || true
 
-  mac:
-    name: Mac
-    needs: tag
-    uses: ./.github/workflows/mac.yml
-    with:
-      release: true
-    secrets: inherit
-
   files:
     name: Файлы к выпуску
     needs: tag
