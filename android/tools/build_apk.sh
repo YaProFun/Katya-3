@@ -10,7 +10,7 @@ set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"
 CHECK=""; [ "${1:-}" = "--check" ] && { CHECK=1; shift; }
 OUT="${1:-$ROOT/dist}"; [ -n "$CHECK" ] || mkdir -p "$OUT"
-BT=${ANDROID_BUILD_TOOLS:-/usr/lib/android-sdk/build-tools/debian}
+BT=${ANDROID_BUILD_TOOLS:-$HOME/android-sdk/build-tools/29.0.3}
 FR=${ANDROID_FRAMEWORK_RES:-/usr/share/android-framework-res/framework-res.apk}
 AJ=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 KS="${KATYA_KEYSTORE:-/home/claude/katya-keys/katya-release.jks}"
