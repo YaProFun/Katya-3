@@ -133,11 +133,12 @@ jobs:
           cd dist
           shopt -s nullglob                               # телефона может не быть (нет ключа) — пустые маски не ошибка
           cp katya3-assistant_*_all.deb katya3-assistant_all.deb
-          cp YaPro Katya_3 Осмысление-Setup-*-online.exe YaPro Katya_3 Осмысление-Setup-online.exe
-          for f in YaPro Katya_3 Осмысление-Setup-[0-9]*.exe; do case "$f" in *-online.exe) ;; *) cp "$f" YaPro Katya_3 Осмысление-Setup.exe;; esac; done
+          shopt -s nullglob
+          for f in YaPro\ Katya_3\ Осмысление-Setup-*-online.exe; do cp "$f" "YaPro Katya_3 Осмысление-Setup-online.exe"; done
+          for f in YaPro\ Katya_3\ Осмысление-Setup-[0-9]*.exe; do case "$f" in *-online.exe) ;; *) cp "$f" "YaPro Katya_3 Осмысление-Setup.exe";; esac; done
           cp katya3-notes-*.txt katya3-notes.txt
-          for f in YaPro Katya_3 Осмысление-[0-9]*-hands.apk; do [ -f "$f" ] && cp "$f" YaPro Katya_3 Осмысление-hands.apk; done
-          for f in YaPro Katya_3 Осмысление-[0-9]*.apk; do case "$f" in *-hands.apk) ;; *) cp "$f" YaPro Katya_3 Осмысление.apk;; esac; done
+          for f in YaPro\ Katya_3\ Осмысление-[0-9]*-hands.apk; do [ -f "$f" ] && cp "$f" "YaPro Katya_3 Осмысление-hands.apk"; done
+          for f in YaPro\ Katya_3\ Осмысление-[0-9]*.apk; do case "$f" in *-hands.apk) ;; *) cp "$f" "YaPro Katya_3 Осмысление.apk";; esac; done
           # 1.0.67 (№1005: «Версия не обновляется» — katya3.local из сети человека не открывается): сведения о выпуске для
           # обновления мимо сайта — …/releases/latest/download/YaPro Katya_3 Осмысление-latest.json (core/updater.py GH_JSON), адреса полные
           V=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' ../core/version.py) R="https://github.com/$GITHUB_REPOSITORY/releases/download/v$V" python3 - <<'PY'
@@ -162,7 +163,7 @@ jobs:
           V=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' core/version.py)
           PH=$(sed -n 's/.*static final String VERSION = "\([0-9.]*\)".*/\1/p' android/src/pro/katya3/app/BuildInfo.java)
           say() { out=$("$@" 2>&1) || { echo "::error::$* → $out"; echo "$out"; return 1; }; echo "$out"; }   # ошибка — в замечания запуска
-          say gh release upload "v$V" dist/*.deb dist/*.exe dist/*.txt dist/YaPro Katya_3 Осмысление-latest.json $(ls dist/*.apk 2>/dev/null) --clobber
+          say gh release upload "v$V" dist/*.deb dist/*.exe dist/*.txt "dist/YaPro Katya_3 Осмысление-latest.json" $(ls dist/*.apk 2>/dev/null) --clobber
           R="https://github.com/$GITHUB_REPOSITORY/releases/download/v$V"
           L="https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
           {
@@ -179,7 +180,7 @@ jobs:
             echo "| **Ubuntu 22.04 / 24.04** | [katya3-assistant_${V}_all.deb]($R/katya3-assistant_${V}_all.deb) | [katya3-assistant_all.deb]($L/katya3-assistant_all.deb) |"
             echo "| **macOS** 13 и новее, Apple Silicon (M1 и новее) | [YaPro Katya_3 Осмысление-$V-mac.dmg]($R/YaPro Katya_3 Осмысление-$V-mac.dmg) | [YaPro Katya_3 Осмысление-mac.dmg]($L/YaPro Katya_3 Осмысление-mac.dmg) |"
             echo "| **macOS** 13 и новее, Mac на Intel | [YaPro Katya_3 Осмысление-$V-mac-intel.dmg]($R/YaPro Katya_3 Осмысление-$V-mac-intel.dmg) | [YaPro Katya_3 Осмысление-mac-intel.dmg]($L/YaPro Katya_3 Осмысление-mac-intel.dmg) |"
-            if ls dist/YaPro Katya_3 Осмысление-[0-9]*.apk >/dev/null 2>&1; then
+            if ls dist/YaPro\ Katya_3\ Осмысление-[0-9]*.apk >/dev/null 2>&1; then
               echo "| **Android** | [YaPro Katya_3 Осмысление-$PH.apk]($R/YaPro Katya_3 Осмысление-$PH.apk) | [YaPro Katya_3 Осмысление.apk]($L/YaPro Katya_3 Осмысление.apk) |"
               echo "| **Android, с управлением приложениями** | [YaPro Katya_3 Осмысление-$PH-hands.apk]($R/YaPro Katya_3 Осмысление-$PH-hands.apk) | [YaPro Katya_3 Осмысление-hands.apk]($L/YaPro Katya_3 Осмысление-hands.apk) |"
             else
@@ -208,10 +209,13 @@ jobs:
           V=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' core/version.py)
           M="$RUNNER_TEMP/dist-mirror"; rm -rf "$M"; mkdir -p "$M"
           shopt -s nullglob
-          for f in dist/*"$V"*.deb dist/*"$V"*-online.exe dist/YaPro Katya_3 Осмысление-[0-9]*.apk dist/katya3-notes-*.txt dist/YaPro Katya_3 Осмысление-latest.json; do
+          for f in dist/*"$V"*.deb dist/*"$V"*-online.exe dist/katya3-notes-*.txt; do
             [ "$(stat -c%s "$f")" -lt 95000000 ] && cp "$f" "$M/"
+          done
+          for f in dist/YaPro\ Katya_3\ Осмысление-[0-9]*.apk dist/YaPro\ Katya_3\ Осмысление-latest.json; do
+            [ -f "$f" ] && [ "$(stat -c%s "$f")" -lt 95000000 ] && cp "$f" "$M/"
           done
           cd "$M" && sha256sum * > SHA256SUMS
           git init -q -b dist && git add -A
-          git -c user.name=YaPro Katya_3 Осмысление -c user.email=dev@katya3.local commit -qm "YaPro Katya_3 Осмысление $V — сборки для быстрой загрузки"
+          git -c 'user.name="YaPro Katya_3 Осмысление"' -c 'user.email="dev@katya3.local"' commit -qm "YaPro Katya_3 Осмысление $V — сборки для быстрой загрузки"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" dist || echo "::warning::ветка dist не обновилась — сервер возьмёт файлы выпуска"
