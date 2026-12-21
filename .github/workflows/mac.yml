@@ -133,7 +133,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           M="$RUNNER_TEMP/dist-mac"; rm -rf "$M"; mkdir -p "$M"
-          cp dist/YaPro Katya_3 Осмысление-mac.json "$M/"
+          cp "dist/YaPro Katya_3 Осмысление-mac.json" "$M/"
           for f in dist/YaPro\ Katya_3\ Осмысление-[0-9]*-mac*.dmg; do
             [ -f "$f" ] || continue
             split -b 90m -d -a 2 "$f" "$M/$(basename "$f").part"
