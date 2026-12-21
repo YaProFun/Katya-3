@@ -99,8 +99,7 @@ jobs:
           cd $HOME/android-sdk/build-tools
           curl -sL "https://dl.google.com/android/repository/build-tools_r33.0.2-linux.zip" -o build-tools.zip
           unzip -o build-tools.zip
-          mv android-10 33.0.2
-          rm build-tools.zip
+          mv android-*/. . && rm -rf android-* build-tools.zip
           # Install platform packages (provides framework-res.apk and android-23.jar)
           sudo apt-get install -y android-sdk-platform-23 android-sdk
 
