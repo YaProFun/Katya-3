@@ -136,8 +136,6 @@ jobs:
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
           KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
           rm -f "$RUNNER_TEMP/k.jks" dist/*.idsig
-          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
           KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
           rm -f "$RUNNER_TEMP/k.jks" dist/*.idsig
 
