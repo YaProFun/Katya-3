@@ -13,7 +13,7 @@ OUT="${1:-$ROOT/dist}"; [ -n "$CHECK" ] || mkdir -p "$OUT"
 BT=${ANDROID_BUILD_TOOLS:-$HOME/android-sdk/build-tools/29.0.3}
 FR=${ANDROID_FRAMEWORK_RES:-/usr/share/android-framework-res/framework-res.apk}
 AJ=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
-KS="${KATYA_KEYSTORE:-/home/claude/katya-keys/katya-release.jks}"
+KS="${KATYA3_KEYSTORE:-${KATYA_KEYSTORE:-$HOME/katya3-keys/katya-release.jks}}"
 KP="${KATYA_KEYPASS:-}"                                  # пароль — только из окружения или файла рядом с ключом (<ключ>.pass), не из кода
 [ -z "$KP" ] && [ -f "$KS.pass" ] && KP=$(cat "$KS.pass")
 [ -n "$KP" ] || [ -n "$CHECK" ] || { echo "нет пароля ключа подписи: задайте KATYA_KEYPASS или положите его в $KS.pass" >&2; exit 1; }
