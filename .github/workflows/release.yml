@@ -171,7 +171,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' core/version.py)
-          PH=$(sed -n 's/.*static final String VERSION = "\([0-9.]*\)".*/\1/p' android/src/pro/katya3/app/BuildInfo.java)
+          PH=$(sed -n 's/.*static final String VERSION = "\([0-9.]*\)".*/\1/p' android/src/pro/yapro/katya3/BuildInfo.java)
           say() { out=$("$@" 2>&1) || { echo "::error::$* → $out"; echo "$out"; return 1; }; echo "$out"; }   # ошибка — в замечания запуска
           say gh release upload "v$V" dist/*.deb dist/*.exe "dist/YaPro Katya_3 Осмысление-latest.json" $(ls dist/*.apk 2>/dev/null) dist/katya3-notes.txt 2>/dev/null --clobber
           R="https://github.com/$GITHUB_REPOSITORY/releases/download/v$V"
