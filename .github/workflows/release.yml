@@ -131,8 +131,11 @@ jobs:
           KATYA_KEYPASS: ${{ secrets.KATYA_KEYPASS }}
           ANDROID_FRAMEWORK_RES: "/usr/share/android-framework-res/framework-res.apk"
           ANDROID_JAR: "/usr/lib/android-sdk/platforms/android-23/android.jar"
-          KATYA3_KEYSTORE: "$RUNNER_TEMP/k.jks"
         run: |
+          export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
+          KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
+          rm -f "$RUNNER_TEMP/k.jks" dist/*.idsig
           export ANDROID_BUILD_TOOLS="$HOME/android-sdk/build-tools/33.0.2"
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
           KATYA3_KEYSTORE="$RUNNER_TEMP/k.jks" bash android/tools/build_apk.sh dist
