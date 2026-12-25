@@ -3747,7 +3747,7 @@ async function ask(text, opts = {}) {
         continue;
       }
       // экзамен 0.9.18: «на столько же минут» — другое число; погода числами без weather; «покажи, как выглядит» — без картинок;
-      // «в Катя такого нет» без руководства; «через сколько дней» — без числа; поручение — «Я проверю.» (один раз за ход)
+      // «в Катю такого нет» без руководства; «через сколько дней» — без числа; поручение — «Я проверю.» (один раз за ход)
       const xfix = !opts.hidden && !r.calls.length && !xAsked && round < maxRounds - 1 ? (sameMinutesFix(text, doneCalls) || inventedFacts(text, sink.text() + (r.text || ""), called) || lawUnsourced(text, sink.text() + (r.text || ""), called)
         || imagesMissing(text, r.text || "", called) || appHelpMissing(text, r.text || "", called) || daysMissing(text, sink.text() + (r.text || ""), called)
         || (!nudged && !aboutMe ? orderUndone(text, r.text || "", called) : "")) : "";
@@ -5694,7 +5694,7 @@ function imagesMissing(ask, answer, called) {
   plog("info", "✋ просили показать, как выглядит, — картинок нет: прошу show_images");
   return "ПРОВЕРКА: тебя попросили показать, как это выглядит, а картинок на экране нет. Вызови сейчас show_images (query — 2–5 ключевых слов, лучше по-английски) и одной фразой скажи, что показано. Рассказ не повторяй.";
 }
-/* «Как вести общий бюджет с женой?» — «в Катя такого нет»; «Есть видеоуроки?» — «не могу показать видео»; «Как добавить
+/* «Как вести общий бюджет с женой?» — «в Катю такого нет»; «Есть видеоуроки?» — «не могу показать видео»; «Как добавить
    маму?» — выдуманный поиск по имени. Вопрос о самом приложении — руководство (app_help) прикладываем сами (appGuideFor);
    а «такой функции нет / пока нет» без руководства — перезапрос: сначала загляни в руководство. */
 // шаблоны — общие с компьютером: data/app_ask.json → guide.js (window.KATYA3_APP_ASK; 1.1.94 — раньше своя, отставшая копия)
@@ -10568,7 +10568,7 @@ function syncChans() {
   if (homeOn()) { const h = S.sync.home; out.push({ key: "sync_home:" + (h.h || h.t), home: true, token: "home:" + h.h + ":" + h.t, link: "", base: (h.u || [])[0] || "", via: `напрямую по Wi-Fi с «${h.n || "компьютер"}»` }); }
   return out;
 }
-/* Главный канал (04.11): вход в Катя есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
+/* Главный канал (04.11): вход в Катю есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
 function syncChan() {
   const cs = syncChans(); if (!cs.length) return null;
   return cs.length > 1 ? Object.assign({}, cs[0], { via: cs[0].via + ` · дома ещё и по Wi-Fi с «${S.sync.home.n || "компьютер"}»`, both: true }) : cs[0];
@@ -10913,7 +10913,7 @@ function syncApply(it) {
   return true;
 }
 /* Обмен по всем каналам (04.11, жалоба: «смартфон видит только тот компьютер, с которым синхронизировал по Wi-Fi»):
-   вход в Катя есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
+   вход в Катю есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
    своё состояние (pref «sync» — облако, «sync_home:<узел>» — Wi-Fi: rev и отпечатки idx не сбрасываются при смене),
    а очереди (dayturn, taskreq, task) — только в первый удавшийся: их забирает компьютер, второй раз в дневнике не нужно.
    Облако — первым и под syncBusy; Wi-Fi — следом, под своим homeBusy: облако его не ждёт (рецензия 04.11). Облако живо —
@@ -11001,7 +11001,7 @@ function syncDevice() {
   cl.device = "phone-" + Math.random().toString(36).slice(2, 12); cl.rev = cl.rev || 0; cl.idx = cl.idx || {}; cl.who = cl.who || "";
   prefSet("sync", JSON.stringify(cl)); return cl.device;
 }
-/* Новый канал (вход в Катя у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
+/* Новый канал (вход в Катю у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
    отпечатков: всё уходило заново со временем «сейчас», перебивало правки других устройств и воскрешало удалённое
    (рецензия 04.11: расход, удалённый на «Рабочем», вернулся). Теперь его состояние засевается отпечатками другого канала
    (seed): ушло только то, что и правда изменилось, а из облака пришло всё, включая удаления. Чего в канале после полного
@@ -11772,7 +11772,7 @@ function refDraw(calm) {
       <button class="ib soft" id="rf-copy" title="Скопировать ссылку"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
       <button class="btn p w" id="rf-share" style="margin-top:10px">Пригласить</button>
       <p class="hint" style="margin:8px 0 0">${esc(rules)}</p></div>
-    ${d.by ? `<h3>Вас пригласил</h3>${refRow(d.by, "by", "с этого приглашения вы в Катя")}` : ""}
+    ${d.by ? `<h3>Вас пригласил</h3>${refRow(d.by, "by", "с этого приглашения вы в Катю")}` : ""}
     <h3>Приглашённые${list.length ? ` · ${list.length}` : ""}</h3>
     ${list.length ? list.map((x, i) => refRow(x, i, refState(x) + (x.sub ? ` · позвал ещё ${x.sub}` : ""))).join("")
       : `<div class="card"><b>Пока никого</b><p class="hint" style="margin:4px 0 0">${esc(refEmpty(d))}</p></div>`}
@@ -12915,7 +12915,7 @@ N.on("pause", () => { if (state === "listening") stopListen(), setState("idle");
 /* Что пришло снаружи (MainActivity.handle): при запуске — через YaPro_Katya_3.takeIntent(), когда страница уже открыта — событием
    intent. listen — кнопка помощника, type — ярлык «написать», say — текст из «Поделиться», import — файл настроек,
    link — ссылка katya3:// (QR с настройками или адрес сервера). */
-/* 1.0.94 (человек 28.11: «записываю разговоры, потом расшифровываю, чтобы ничего не забыть — файлом записи с телефона в Катя
+/* 1.0.94 (человек 28.11: «записываю разговоры, потом расшифровываю, чтобы ничего не забыть — файлом записи с телефона в Катю
    не поделиться»): запись из «Поделиться» расшифровывает сервер распознавания (тот же, что слушает голос; AudioFile.java режет
    на куски и шлёт по очереди), текст — заметкой в папку «Разговоры» и вложением в поле ввода: «Кратко… дела — запиши». */
 let audioJob = null;
@@ -12984,7 +12984,7 @@ function handleIntent(e) {
   else if (e.action === "close_call") {                                             // уведомление звонка близкого (CloseLive)
     clAutoAnswer = e.answer ? { pid: e.pid, until: Date.now() + 40000 } : null; clPoll(); }
   else if (e.action === "link" && /^katya3:\/\/close/.test(e.url || "")) clAcceptLink(e.url);    // приглашение в «Близкие»
-  else if (e.action === "link" && /^katya3:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в Катя»
+  else if (e.action === "link" && /^katya3:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в Катю»
     S.refPending = ((/[?&]c=([A-Za-z0-9]+)/.exec(e.url) || [])[1] || "").toUpperCase(); saveS();
     if (S.llm.cloud) refPendingUse();
     else showBot("Код приглашения сохранён. Подключите мозг Кати — и подарок придёт сам.");
@@ -14582,12 +14582,12 @@ function clInvShow(d) {
   const code = String(d.link || "").split("&from=")[0];          // в коде — короткая ссылка (без имени): код чище и легче читается
   const seal = window.Katya3Codes && window.ZXing ? Katya3Codes.seal(code) : "";
   box.innerHTML = `<div class="card clinv"><div class="clqr ${seal ? "seal" : ""}" id="cl-code">${seal || (typeof qrcode === "function" ? clQr(code) : "")}</div>
-    <p class="hint" style="margin:8px 0">Покажите печать близкому: в Катя — «Сканер» в «Близких», без Кати — Google Lens. Или отправьте ссылку. Одна ссылка — для всех, кого зовёте, 7 дней; поэтому отправляйте её только своим.</p><p class="hint cllinks">${seal ? `<a href="#" id="cl-code-qr">Обычный QR</a>` : ""}<a href="#" id="cl-renew">Новая ссылка</a></p>
+    <p class="hint" style="margin:8px 0">Покажите печать близкому: в Катю — «Сканер» в «Близких», без Кати — Google Lens. Или отправьте ссылку. Одна ссылка — для всех, кого зовёте, 7 дней; поэтому отправляйте её только своим.</p><p class="hint cllinks">${seal ? `<a href="#" id="cl-code-qr">Обычный QR</a>` : ""}<a href="#" id="cl-renew">Новая ссылка</a></p>
     <div class="row2"><button class="btn p" id="cl-share" style="flex:1">Отправить</button><button class="btn" id="cl-copy" style="flex:1">Копировать</button><button class="btn" id="cl-inv-hide" style="flex:1">Скрыть</button></div></div>`;
   $("#cl-inv-hide").onclick = () => { clInvOpen = false; clRender(); };
   if ($("#cl-code-qr")) $("#cl-code-qr").onclick = (e) => { e.preventDefault(); const c = $("#cl-code"), isSeal = c.classList.contains("seal");
     c.innerHTML = isSeal ? clQr(code) : seal; c.classList.toggle("seal", !isSeal); e.target.textContent = isSeal ? "Печать Кати" : "Обычный QR"; };
-  $("#cl-share").onclick = () => D.share(`Добавь меня в «Близкие» в Катя — наши помощники смогут передавать друг другу сообщения: ${d.link}`);
+  $("#cl-share").onclick = () => D.share(`Добавь меня в «Близкие» в Катю — наши помощники смогут передавать друг другу сообщения: ${d.link}`);
   $("#cl-copy").onclick = () => { D.copy(d.link); toast("Ссылка скопирована"); };
   $("#cl-renew").onclick = (e) => { e.preventDefault();                        // попала не туда — прежняя перестаёт действовать
     if (confirm("Сделать новую ссылку? Старая перестанет действовать — те, кто уже добавился, останутся в близких.")) clInvite(true).then(clInvShow, (x) => toast(x.message, 4000)); };
