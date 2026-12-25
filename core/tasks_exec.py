@@ -155,7 +155,7 @@ class ExecMixin:
             _wr(part, b"", root=t.dir)                     # B2: ни ссылки на месте файла, ни папки-ссылки наружу
             try:
                 with httpx.stream("GET", url, follow_redirects=True, timeout=httpx.Timeout(20, read=120),
-                                  headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление)"}) as r:
+                                  headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3)"}) as r:
                     r.raise_for_status()
                     try:
                         size = int(r.headers.get("content-length") or 0)

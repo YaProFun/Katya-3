@@ -59,7 +59,7 @@ asyncio.run(m())
       sleep 3
       /usr/bin/python3.12 ui/app.py > {T}/ui.log 2>&1 & UP=$!
       sleep 14
-      W=$(xdotool search --onlyvisible --name '^YaPro Katya_3 Осмысление$' | head -1)
+      W=$(xdotool search --onlyvisible --name '^YaPro Katya_3$' | head -1)
       eval $(xdotool getwindowgeometry --shell $W)
       PX=$((X + WIDTH - 51)); PY=$((Y + 23))
       xdotool mousemove $PX $PY; sleep 0.6; xdotool click 1; sleep 4

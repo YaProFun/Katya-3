@@ -49,7 +49,7 @@ news = me.complaints_check()
 ok(len(news) == 1 and pushes and pushes[0][0] == "Ваша жалоба №401 исправлена" and pushes[0][2].get("telegram", True) is not False,
    f"ответили — уведомление системы и в Telegram: {pushes[:1]}")
 ok(any(t == "dev_reply" and k.get("id") == 401 and k.get("unread") == 1 for t, k in ev), "виджету — строка «ответ разработчика»")
-ok(said and "Вам ответил разработчик YaPro Katya_3 Осмысление — на жалобу номер 401. Нашли и исправили" in said[0], f"голосом — коротко: {said[:1]}")
+ok(said and "Вам ответил разработчик YaPro Katya_3 — на жалобу номер 401. Нашли и исправили" in said[0], f"голосом — коротко: {said[:1]}")
 v = me.complaints_view()
 ok(v["unread"] == 1 and v["mine"][0].get("unread"), "в «О программе» — новый ответ отмечен")
 me.complaints_seen()

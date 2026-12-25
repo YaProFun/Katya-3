@@ -30,7 +30,7 @@ for rel, miss in T.todo("en").items():
     left |= set(miss)
 ok(len(left) <= 90, f"не переведено в интерфейсах компьютера: {len(left)} строк (в основном подсказки модели и куски кода)")
 data_left = sum(len(v) for v in T.todo("en", data=True).values())
-ok(data_left <= 5, f"руководство, «Что я умею» и плагины YaPro Katya_3 Осмысление — переведены (осталось {data_left})")
+ok(data_left <= 5, f"руководство, «Что я умею» и плагины YaPro Katya_3 — переведены (осталось {data_left})")
 tx = (ROOT / "ui/assets/i18n.tx.js").read_text(encoding="utf-8")
 ok("window.DW_TX" in tx and "DW_TX" not in (ROOT / "ui/assets/i18n.data.js").read_text(encoding="utf-8"),
    "перевод по тексту — отдельным файлом i18n.tx.js: русским окнам грузить его не нужно")

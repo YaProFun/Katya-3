@@ -32,13 +32,13 @@ class Win:
     def set_keep_above(self, v): self.calls.append(v); self.gdw.above = v
 
 
-wins = [Win("YaPro Katya_3 Осмысление", False), Win("YaPro Katya_3 Осмысление — блокнот", True), Win("YaPro Katya_3 Осмысление — значок", False, visible=False), Win("Nautilus", False)]
+wins = [Win("YaPro Katya_3", False), Win("YaPro Katya_3 — блокнот", True), Win("YaPro Katya_3 — значок", False, visible=False), Win("Nautilus", False)]
 gi = types.ModuleType("gi"); rep = types.ModuleType("gi.repository")
 rep.Gdk = types.SimpleNamespace(WindowState=types.SimpleNamespace(ABOVE=4))
 rep.Gtk = types.SimpleNamespace(Window=types.SimpleNamespace(list_toplevels=lambda: wins))
 rep.GdkX11 = types.SimpleNamespace(X11Window=X11Window)
 gi.repository = rep; sys.modules["gi"] = gi; sys.modules["gi.repository"] = rep
-ns = {"TITLES": {"card": "YaPro Katya_3 Осмысление", "mini": "YaPro Katya_3 Осмысление — значок"}, "PAD_TITLE": "YaPro Katya_3 Осмысление — блокнот", "ABOVE_TITLES": None, "sys": sys,
+ns = {"TITLES": {"card": "YaPro Katya_3", "mini": "YaPro Katya_3 — значок"}, "PAD_TITLE": "YaPro Katya_3 — блокнот", "ABOVE_TITLES": None, "sys": sys,
       "ON_TOP": [True], "STUDIO_FRONT": [False]}                  # 0.68: «Виджет поверх всех окон» можно выключить (№48)
 exec(ast.get_source_segment(src, fn), ns)
 r = ns["keep_above_guard"]()

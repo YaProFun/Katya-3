@@ -3,7 +3,7 @@
 Mica (DWMWA_SYSTEMBACKDROP_TYPE = 2), а Windows 11 рисует его на весь прямоугольник окна, не по форме SetWindowRgn —
 в углах тёмная подложка. Теперь каждой форме окна — flat_frame (без подложки, своего скругления и рамки DWM), а сторож
 формы снимает подложку снова, если pywebview вернул её при смене темы.
-№453: «на панели задач значок Python, а не YaPro Katya_3 Осмысление» — ID приложения ставится первым делом (до значка в трее), а ярлыкам
+№453: «на панели задач значок Python, а не YaPro Katya_3» — ID приложения ставится первым делом (до значка в трее), а ярлыкам
 «Пуска» записывается тот же System.AppUserModel.ID: по нему панель задач Windows 11 и берёт значок.
 №476 (журнал): «ctypes.ArgumentError: argument 5: TypeError: 'NoneType' object cannot be interpreted as an integer» —
 наши argtypes на ОБЩЕМ ctypes.windll.user32.SetWindowPos ломали window.move у pywebview (он передаёт размер None):

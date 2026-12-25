@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python-окружение YaPro Katya_3 Осмысление: /opt/katya3/venv + библиотеки из requirements.txt.
+"""Python-окружение YaPro Katya_3: /opt/katya3/venv + библиотеки из requirements.txt.
 
 Запускается из postinst (root) и вручную: sudo /opt/katya3/katya3-env
 Не требует из apt ни python3-venv, ни python3-pip: окружение создаётся без pip, а библиотеки
@@ -29,7 +29,7 @@ PYPI = os.environ.get("KATYA3_PYPI_JSON", "https://pypi.org/pypi/uv/json")
 
 
 def say(msg):
-    print("YaPro Katya_3 Осмысление: " + msg, flush=True)
+    print("YaPro Katya_3: " + msg, flush=True)
 
 
 def has_gi(py):
@@ -188,7 +188,7 @@ def check():
         say("внимание: не хватает библиотек: " + (r.stderr.strip().splitlines() or ["?"])[-1])
     # точное распознавание речи (GigaAM): без onnx_asr слух работает только запасной моделью — говорим это сразу (№455)
     if subprocess.run([str(py), "-c", "import onnx_asr"], capture_output=True).returncode:
-        say("внимание: не встала библиотека распознавания речи onnx-asr — YaPro Katya_3 Осмысление попробует докачать её сам при запуске")
+        say("внимание: не встала библиотека распознавания речи onnx-asr — YaPro Katya_3 попробует докачать её сам при запуске")
     return r.returncode == 0
 
 

@@ -39,17 +39,8 @@ public final class Bridge {
             return new JSONObject().put("version", BuildInfo.VERSION).put("sdk", Build.VERSION.SDK_INT)
                     .put("android", Build.VERSION.RELEASE).put("device", Build.MANUFACTURER + " " + Build.MODEL)
                     .put("recognizer", Speech.systemAvailable(a)).put("tts", a.tts.ready()).put("crash", crash).put("aid", joinAid())
-                    .put("store", store()).toString();
+                    .toString();
         } catch (Exception e) { return "{}"; }
-    }
-
-    /** Сборка для магазинов (YaPro_Katya_3-X-store.apk, build_apk.sh): метка pro.katya3.store в манифесте — обновляет магазин,
-     *  приложение само обновлений не ищет (в этой сборке нет и разрешения ставить пакеты). */
-    private boolean store() {
-        try {
-            android.content.pm.ApplicationInfo ai = a.getPackageManager().getApplicationInfo(a.getPackageName(), android.content.pm.PackageManager.GET_META_DATA);
-            return ai.metaData != null && ai.metaData.get("pro.katya3.store") != null;
-        } catch (Exception e) { return false; }
     }
 
     /** 0.82.1 (владелец 04.11: «Забыть ключ» и переустановка давали новый подарок): номер этого телефона для сайта — хэш

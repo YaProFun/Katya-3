@@ -1,6 +1,6 @@
 """№1321 (05.12, Windows 10, 1.1.40): «Ошибка в виджете: [WinError 2] Не удается найти указанный файл:
-'…\\Documents\\YaPro Katya_3 Осмысление\\Входящие'» — и задача не создалась ('…\\YaPro Katya_3 Осмысление\\Задачи\\…'), и «Напоминания.md не обновлён: [Errno 9]
-Bad file descriptor». Папка YaPro Katya_3 Осмысление на месте — Windows не даёт в ней создавать и записывать («КонтроКатюемый доступ к
+'…\\Documents\\YaPro Katya_3\\Входящие'» — и задача не создалась ('…\\YaPro Katya_3\\Задачи\\…'), и «Напоминания.md не обновлён: [Errno 9]
+Bad file descriptor». Папка YaPro Katya_3 на месте — Windows не даёт в ней создавать и записывать («КонтроКатюемый доступ к
 папкам»). Теперь человек видит не «не найден файл», а что случилось и где разрешить."""
 import os, sys, tempfile
 from pathlib import Path
@@ -17,10 +17,10 @@ def ok(c, m):
 
 
 from engine_base import folder_blocked, folder_blocked_note  # noqa: E402
-d = Path(tempfile.mkdtemp()) / "YaPro Katya_3 Осмысление"; d.mkdir()
+d = Path(tempfile.mkdtemp()) / "YaPro Katya_3"; d.mkdir()
 inbox = d / "Входящие"
 e = FileNotFoundError(2, "Не удается найти указанный файл", str(inbox))
-ok(folder_blocked(e) == str(inbox), "папка YaPro Katya_3 Осмысление есть, а «Входящие» создать «не найдено» — это запрет записи")
+ok(folder_blocked(e) == str(inbox), "папка YaPro Katya_3 есть, а «Входящие» создать «не найдено» — это запрет записи")
 n = folder_blocked_note(folder_blocked(e))
 ok(str(d) in n and "КонтроКатюемый доступ к папкам" in n and "«Мои файлы»" in n, "подсказка: где, почему и что сделать: " + n[:90])
 ok(folder_blocked(FileNotFoundError(2, "нет", str(d / "Нет такой" / "файл.md"))) == "", "нет и папки над файлом — обычная ошибка пути, не запрет")

@@ -483,7 +483,7 @@ function qrSvg(text) {
   try { s = qrPretty(String(text || "")); } catch (e) { console.warn("QR:", e); }
   return s || `<div class="qr-fail">Код не нарисовался. Обновите студию (Ctrl+R) или перезапустите Катю.</div>`;
 }
-/* Первый код — ссылка на YaPro_Katya_3.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
+/* Первый код — ссылка на YaPro-Katya3-<версия>.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
    поэтому рисуется только по кнопке «Показать код». */
 async function phFill() {
   try {

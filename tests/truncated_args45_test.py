@@ -29,7 +29,7 @@ class Box:
     def describe(self, n, a): return n
     def run(self, n, a):
         RAN.append((n, dict(a)))
-        return "Записал в папку YaPro Katya_3 Осмысление: заметка" if n == "save_note" else "нашлось: 2 заметки"
+        return "Записал в папку YaPro Katya_3: заметка" if n == "save_note" else "нашлось: 2 заметки"
 
 
 class E(ToolsMixin):

@@ -1,9 +1,9 @@
 """№1113 (26.11): «Обновление на телефоне так и не работает… Не проверилось: unexpected end of stream on null» — с 0.9.81 по
 0.9.93, и отчёт с телефона не уходит, а сайт в браузере открывается. Повтор новым соединением (№994, 0.9.87) не помог:
-«…on null» Android пишет, когда ПРОКСИ на пути молча закрыл связь на CONNECT (свой, прокси YaPro Katya_3 Осмысление или прокси из настроек
+«…on null» Android пишет, когда ПРОКСИ на пути молча закрыл связь на CONNECT (свой, прокси YaPro Katya_3 или прокси из настроек
 Wi-Fi/VPN), — тем же путём шёл и повтор.
 - отказ прокси — повтор напрямую, мимо любых прокси; открылось — 15 минут к этому адресу напрямую;
-- сайт ответил, что прокси YaPro Katya_3 Осмысление больше не раздаётся, — старый адрес прокси забываем (иначе все запросы — в мёртвый прокси,
+- сайт ответил, что прокси YaPro Katya_3 больше не раздаётся, — старый адрес прокси забываем (иначе все запросы — в мёртвый прокси,
   и обновить его некому: запрос за новым идёт туда же);
 - человеку — понятная причина, а не «unexpected end of stream on null»."""
 import os
@@ -83,7 +83,7 @@ public class M { public static void main(String[] a) throws Exception {
     print(out.stderr[-1500:])
     out = out.stdout
     print(out)
-    ok("uses true any true" in out, "адрес YaPro Katya_3 Осмысление с прокси — «через прокси»")
+    ok("uses true any true" in out, "адрес YaPro Katya_3 с прокси — «через прокси»")
     ok("A ERR" in out, "мёртвый прокси — ошибка (так и было у человека)")
     ok("D 200" in out, "напрямую, мимо прокси, — открывается")
     ok("B 200" in out, "после удачи напрямую — и дальше напрямую (15 минут), без мёртвого прокси")
@@ -97,7 +97,7 @@ net = (ROOT / "android/src/pro/katya3/app/Net.java").read_text(encoding="utf-8")
 ok("NetProxy.openDirect(new URL(url))" in net and "NetProxy.proxyFail(e)" in net and "NetProxy.directOk(new URL(url))" in net,
    "Net.request: отказ прокси — повтор напрямую; удалось — запомнить")
 
-# ---------- app.js: причина словами, мёртвый прокси YaPro Katya_3 Осмысление забываем ----------
+# ---------- app.js: причина словами, мёртвый прокси YaPro Katya_3 забываем ----------
 app = (ROOT / "android/www-src/app/02-radio.js").read_text(encoding="utf-8")
 js = r"""
 const src = require("fs").readFileSync(process.argv[1], "utf8");
@@ -111,7 +111,7 @@ ok("прокси" in o[0] and "Wi-Fi" in o[0] and "end of stream" not in o[0], f
 ok(o[1] == "связь с сервером оборвалась", f"обрыв без прокси — «связь оборвалась»: {o[1]}")
 h = (ROOT / "android/www-src/app/04-health.js").read_text(encoding="utf-8")
 fn = h[h.index("async function dwProxyFetch"):h.index("\n}\n", h.index("async function dwProxyFetch")) + 3]
-ok('if (!e.net && S.net.katya3_secret) { S.net.katya3_secret = ""' in fn, "прокси YaPro Katya_3 Осмысление больше не раздают — старый адрес забыт")
+ok('if (!e.net && S.net.katya3_secret) { S.net.katya3_secret = ""' in fn, "прокси YaPro Katya_3 больше не раздают — старый адрес забыт")
 built = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 ok("end of stream on null|response code for CONNECT" in built, "app.js собран из частей")
 

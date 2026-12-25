@@ -1,6 +1,6 @@
 <?php
 /**
- * YaPro Katya_3 Осмысление — заплатка шлюза vLLM (gate/index.php): вызовы действий (tool_calls) в потоке.
+ * YaPro Katya_3 — заплатка шлюза vLLM (gate/index.php): вызовы действий (tool_calls) в потоке.
  *
  * Что чинит. Шлюз в потоковом ответе /v1/chat/completions пересылал только текст (delta.content) и рассуждения,
  * а куски с delta.tool_calls выбрасывал. Модель «вызывала» действие (finish_reason tool_calls), а до сайта доходил
@@ -35,7 +35,7 @@ $steps = [
 ];
 foreach ($steps as $i => [$a, $b]) {
     if (substr_count($s, $a) !== 1) {
-        fwrite(STDERR, 'Не нашла место ' . ($i + 1) . " в $f — версия шлюза другая. Пришлите файл разработчику YaPro Katya_3 Осмысление.\n");
+        fwrite(STDERR, 'Не нашла место ' . ($i + 1) . " в $f — версия шлюза другая. Пришлите файл разработчику YaPro Katya_3.\n");
         exit(1);
     }
     $s = str_replace($a, $b, $s);

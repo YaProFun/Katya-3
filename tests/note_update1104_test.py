@@ -99,7 +99,7 @@ ok(out.startswith("Готово, сохранено") and "Ещё строка" 
    and not any(p.name.startswith(NAME[:20]) and p != note for p in (root / "Заметки").iterdir()), "save_note(append) с «’» — дописал в ту же")
 out = tools.t_save_note({"title": "Новая мысль", "text": "текст", "append": True}, {"workspace": ws})
 ok(out.startswith("Такой заметки не было — создал новую") and (root / "Заметки" / "Новая мысль.md").exists(), "дописать некуда — честно: создал новую")
-ok(tools.t_save_note({"title": "Покупки", "text": "молоко"}, {"workspace": ws}).startswith("Записал в папку YaPro Katya_3 Осмысление: Заметки/Покупки.md"), "обычная новая заметка — как раньше")
+ok(tools.t_save_note({"title": "Покупки", "text": "молоко"}, {"workspace": ws}).startswith("Записал в папку YaPro Katya_3: Заметки/Покупки.md"), "обычная новая заметка — как раньше")
 
 # 4) инструмент виден модели: в списке, в «только безопасном», в главных; просьба «добавь в ту же заметку» — не отбрасывается
 ok("update_note" in tools.TOOLS and tools.TOOLS["update_note"][2] == "safe" and "update_note" in tools.SAFE_CORE, "update_note — безопасный инструмент")

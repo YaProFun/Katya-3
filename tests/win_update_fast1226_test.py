@@ -25,7 +25,7 @@ ok('StrCmp "${PYSTAMP}" "" done' in f and 'StrCmp $IsUpdate "1" 0 done' in f,
 ok(all(x in f for x in ("python\\python.exe", "python\\pythonw.exe", "site-packages\\webview\\__init__.py", "site-packages\\numpy\\__init__.py")),
    "и только если главные файлы на месте (антивирус ничего не убрал)")
 ok("katya3-python.stamp" in f and 'StrCmp $1 "${PYSTAMP}" 0 done' in f, "отпечаток на диске совпал с отпечатком сборки")
-sec = nsi[nsi.index('Section "YaPro Katya_3 Осмысление" SecMain'):nsi.index("SectionEnd", nsi.index('Section "YaPro Katya_3 Осмысление" SecMain'))]
+sec = nsi[nsi.index('Section "YaPro Katya_3" SecMain'):nsi.index("SectionEnd", nsi.index('Section "YaPro Katya_3" SecMain'))]
 full = sec[sec.index("!else"):sec.index("!endif", sec.index("!else"))]
 ok(full.index("Call PythonSame") < full.index('RMDir /r "$INSTDIR\\python"') < full.index('File /r "${STAGE}\\app"') < full.index('File /r "${STAGE}\\python"'),
    "порядок: проверка → стереть python (если нужно) → программа → python (если нужно)")

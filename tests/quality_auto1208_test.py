@@ -1,6 +1,6 @@
-"""Стенд владельца 08.12 (×5, облако YaPro Katya_3 Осмысление, судья Gemini): «Журнал хода», родная история действий, обязательное действие после
+"""Стенд владельца 08.12 (×5, облако YaPro Katya_3, судья Gemini): «Журнал хода», родная история действий, обязательное действие после
 обещания и правила только к действиям хода — вместе не хуже ни в одной группе (210 прогонов: 187 → 193). С 1.1.55 они "auto":
-включены у облака YaPro Katya_3 Осмысление, где измерены; у своей модели и сервиса по ключу — как раньше, пока не измерим. Один раз
+включены у облака YaPro Katya_3, где измерены; у своей модели и сервиса по ключу — как раньше, пока не измерим. Один раз
 переключаем всем, кто хранил «false» из умолчаний; выбор человека дальше сохраняется."""
 import json, os, sys, tempfile
 from pathlib import Path
@@ -44,7 +44,7 @@ class E(PromptMixin):
 
 
 for k in KEYS:
-    ok(E("auto", CLOUD)._llm_switch(k) is True, f"{k}: auto у облака YaPro Katya_3 Осмысление — включён")
+    ok(E("auto", CLOUD)._llm_switch(k) is True, f"{k}: auto у облака YaPro Katya_3 — включён")
     ok(E("auto", OWN)._llm_switch(k) is False and E("auto", KEY)._llm_switch(k) is False, f"{k}: auto у своей модели и ключа — выключен")
     ok(E(True, OWN)._llm_switch(k) is True and E(False, CLOUD)._llm_switch(k) is False, f"{k}: True/False — всегда/никогда")
     ok(E("auto", OWN)._llm_switch(k, CLOUD) is True, f"{k}: профиль хода важнее общего")

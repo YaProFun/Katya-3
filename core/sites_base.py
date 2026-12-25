@@ -17,7 +17,7 @@ def fetch_image(url, timeout=20.0, limit=25 * 1024 * 1024):
     if not re.match(r"^https?://[^/\s]+", u, re.I):
         raise SiteError("нужна ссылка на картинку (https://…)")
     try:
-        with httpx.stream("GET", u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3 Осмысление"}) as r:
+        with httpx.stream("GET", u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3"}) as r:
             r.raise_for_status()
             if not r.headers.get("content-type", "").lower().startswith("image/"):
                 raise SiteError("по ссылке не картинка")
@@ -66,7 +66,7 @@ def ref_outline(url, timeout=12.0, media=None):
     if not re.match(r"^https?://[^/\s]+\.[^/\s]+", u):
         raise SiteError("это не похоже на адрес сайта")
     try:
-        r = httpx.get(u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3 Осмысление"})
+        r = httpx.get(u, timeout=timeout, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 YaPro Katya_3"})
         r.raise_for_status()
     except httpx.HTTPError as e:
         raise SiteError(f"сайт-образец не открылся: {e}") from e

@@ -2,7 +2,7 @@
 чтобы и было, но не мелькало лишний раз без необходимости». Разделы не пропали, а ушли вкладками в соседние:
 «Обучение» (Неделя с Катей, Видеоуроки, Вопрос — ответ, Что я умею) — один пункт внизу; «Память и душа» (Память, Дневник,
 Душа, Конституция, Обо мне); «Семья» — вкладкой «Платежей» («+ Семья», пока не включена); «Рефералы» — вкладкой
-«YaPro Katya_3 Осмысление.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»)."""
+«YaPro Katya_3.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»)."""
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -89,10 +89,10 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('nav button[data-p=pay] .ndot')].some(x => x.classList.contains('on'))"),
        "зовут в семью — точка у «Платежей» слева")
 
-    # «YaPro Katya_3 Осмысление.pro» + «Рефералы»
+    # «YaPro Katya_3.pro» + «Рефералы»
     pg.click('nav button[data-p="dw"]'); pg.wait_for_timeout(200)
     tabs = pg.evaluate("[...document.querySelectorAll('#p-dw > .ntabs button[data-go]')].filter(x => x.offsetParent).map(x => x.dataset.go)")
-    ok(tabs == ["dw"] and pg.is_visible("#p-dw .nmore-b"), f"«YaPro Katya_3 Осмысление.pro» — «Рефералы» в «Ещё»: {tabs}")
+    ok(tabs == ["dw"] and pg.is_visible("#p-dw .nmore-b"), f"«YaPro Katya_3.pro» — «Рефералы» в «Ещё»: {tabs}")
     q = pg.evaluate("() => { fdIndex(); FD.at = 0; return fdIndex().filter(o => o.p === 'tricks' || o.p === 'ref' || o.p === 'soul').map(o => o.p); }")
     ok({"tricks", "ref", "soul"} <= set(q), f"спрятанные в «Ещё» находятся поиском: {sorted(set(q))}")
 

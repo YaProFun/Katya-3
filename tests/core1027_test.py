@@ -92,7 +92,7 @@ out = "".join(t.feed(txt[i:i + 5]) for i in range(0, len(txt), 5)) + t.tail()
 ok(out == "Сейчас узнаю." and t.calls() == [{"name": "weather", "args": {"city": "Москва", "days": 1}}], f"DSML на компьютере: {out!r} {t.calls()}")
 t = llm.ToolTagStripper()
 ok(t.feed("Вот знак <｜ и текст.") + t.tail() == "Вот знак <｜ и текст.", "похожий на DSML текст — не теряется")
-# №301/№304: open-meteo не открылся — погода через сервер YaPro Katya_3 Осмысление, а не «прогноз не получить»
+# №301/№304: open-meteo не открылся — погода через сервер YaPro Katya_3, а не «прогноз не получить»
 import json as _j  # noqa: E402
 def via(kind, url):
     if "geocoding" in url:
@@ -104,7 +104,7 @@ with mock.patch.object(tools.httpx, "get", side_effect=httpx.ConnectError("timeo
         w = tools.t_weather({"city": "Москва", "days": 1}, {"katya3_web": via})
     except Exception as e:  # noqa: BLE001
         w = "ИСКЛЮЧЕНИЕ " + str(e)
-ok(str(w).startswith("Москва: сейчас 7°"), f"погода через сервер YaPro Katya_3 Осмысление: {str(w)[:60]!r}")
+ok(str(w).startswith("Москва: сейчас 7°"), f"погода через сервер YaPro Katya_3: {str(w)[:60]!r}")
 # №323: голос Windows (SAPI) — в отдельном процессе, сбой COM не роняет ядро
 import tts, base64 as _b  # noqa: E402,E401
 compile(tts.SAPI_PY, "sapi", "exec")

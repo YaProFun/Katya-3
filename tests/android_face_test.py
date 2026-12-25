@@ -1,5 +1,5 @@
 """Телефон: уведомления от лица персонажа. Интерфейс рисует облик (фото или облик в круге с буквой имени) и отдаёт его
-YaPro Katya_3 Осмысление.setFace — Faces.java кладёт его в крупный значок уведомления и на экран будильника; напоминание помнит, кто его
+YaPro Katya_3.setFace — Faces.java кладёт его в крупный значок уведомления и на экран будильника; напоминание помнит, кто его
 ставил (поле who), чтобы и через неделю пришло от Кати, а не от того, кто отвечает сейчас. Картинки — в папку из аргумента."""
 import base64, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.add_init_script("window._png = {}")
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(800)
     R = pg.evaluate("""async () => {
-        const keep = YaPro Katya_3 Осмысление.setFace; YaPro Katya_3 Осмысление.setFace = (id, n, c, png) => { window._png[id] = png; keep(id, n, c, png); };
+        const keep = YaPro Katya_3.setFace; YaPro Katya_3.setFace = (id, n, c, png) => { window._png[id] = png; keep(id, n, c, png); };
         const ids = PERSONAS.map(p => p.id), out = {};
         for (const id of ids) { S.persona = id; applyPersona(); }
         await new Promise(r => setTimeout(r, 800));

@@ -55,7 +55,7 @@ def diag(model="qwen3:14b"):
 
 PS["models"] = [{"name": "qwen3:14b", "model": "qwen3:14b", "size": 9.3 * G, "size_vram": 0}]
 d = diag()
-ok("считает процессор" in d and "9,3 ГБ" in d and "облако YaPro Katya_3 Осмысление" in d, f"модель целиком на процессоре: {d}")
+ok("считает процессор" in d and "9,3 ГБ" in d and "облако YaPro Katya_3" in d, f"модель целиком на процессоре: {d}")
 PS["models"] = [{"name": "qwen3:14b", "model": "qwen3:14b", "size": 9 * G, "size_vram": 3 * G}]
 d = diag()
 ok("не помещается в видеокарту" in d and "3 из 9 ГБ" in d, f"модель частью на процессоре: {d}")
@@ -81,10 +81,10 @@ ok("ollama_diag(base, model)" in am and 'not str(info.get("base")).startswith("h
 hud = (ROOT / "ui/hud.html").read_text(encoding="utf-8")
 ok("health(waitNote || `Модель отвечает долго — ${think} с.`" in hud and "waitNote = /«Стоп» — прервать" in hud,
    "виджет: причина — в видимой строке у «Стоп», а не под карточкой вопроса")
-# «Ответить через YaPro Katya_3 Осмысление»: система сама делает проверку «модель или Катя» (владелец 30.11: «чтобы система сама подсказывала»)
+# «Ответить через YaPro Katya_3»: система сама делает проверку «модель или Катя» (владелец 30.11: «чтобы система сама подсказывала»)
 from answer_rules import cloud_cmp_note  # noqa: E402
 n = cloud_cmp_note({"own": "qwen3:14b", "waited": 64, "diag": "Модель «qwen3:14b» (9,3 ГБ) считает процессор."}, 2.4)
-ok(n.startswith("Облако YaPro Katya_3 Осмысление ответило за 2 с, а «qwen3:14b» молчала 64 с") and "считает процессор" in n and "«Мозг»" in n,
+ok(n.startswith("Облако YaPro Katya_3 ответило за 2 с, а «qwen3:14b» молчала 64 с") and "считает процессор" in n and "«Мозг»" in n,
    f"после ответа облака — сравнение и что делать: {n}")
 ok("молчала 5 с" in cloud_cmp_note({"own": "x", "waited": 5}, None) and "ответило сразу" in cloud_cmp_note({"own": "x", "waited": 5}, None),
    "без замера первого слова — «сразу», без причины — без пустых слов")
@@ -96,7 +96,7 @@ ok('nc["text"] == text' in ea and "prof, turn.cloud_cmp = dict(fb), nc" in ea an
 ok("CLOUD_OFFER_SEC = 40" in am and 'self.emit("own_slow", on=True)' in am and 'self.emit("own_slow", on=False)' in am,
    "своя модель молчит 40 с — предложение; ход кончился — убрано")
 ok('core.call("ask_cloud")' in hud and "if (ownSlow) cloudBtn();" in hud and 'core.on("cloud_cmp"' in hud,
-   "виджет: кнопка «Ответить через YaPro Katya_3 Осмысление» и сравнение видимой строкой")
+   "виджет: кнопка «Ответить через YaPro Katya_3» и сравнение видимой строкой")
 srv.shutdown()
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

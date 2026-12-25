@@ -21,7 +21,7 @@ TIMEOUT = 4
 
 def _get(url):
     import httpx
-    r = httpx.get(url, timeout=TIMEOUT, headers={"User-Agent": "YaPro Katya_3 Осмысление"}, follow_redirects=True)
+    r = httpx.get(url, timeout=TIMEOUT, headers={"User-Agent": "YaPro Katya_3"}, follow_redirects=True)
     if r.status_code != 200:
         raise ValueError(f"HTTP {r.status_code}")
     return r.json()

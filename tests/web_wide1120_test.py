@@ -20,7 +20,7 @@ shutil.copytree(ROOT / "android/assets/www", www)
 for f in ("entities.js", "skins.css", "skins.js", "privacy.js"):
     shutil.copy(ROOT / "ui/assets" / f, www / f)
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
-                                                capture_output=True, text=True, check=True).stdout, encoding="utf-8")
+                                                capture_output=True, text=True, encoding="utf-8", check=True).stdout, encoding="utf-8")
 TXT = "Привет. В мире физики случилось необычное: впервые передали сообщение с помощью гравитации. " * 2
 box = "(s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.width)]; }"
 with sync_playwright() as p:

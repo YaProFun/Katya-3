@@ -5805,22 +5805,10 @@ const HANDS_TOOLS = [
     parameters: O({ action: { type: "string", enum: ["back", "home", "recents", "notifications", "katya3"] } }, ["action"]) },
 ];
 const HANDS_SET = new Set(HANDS_TOOLS.map(t => t.name));
-const HANDS_PAGE = "https://katya3.local/dwrapp/download";
-/* №818 (17.11, Олег: «скачать версию с руками — ссылка не работает», ERR_TOO_MANY_REDIRECTS): постоянного файла
-   YaPro_Katya_3-hands.apk на сайте может не быть (его кладёт «Опубликовать», когда загружены оба APK) — тогда сайт уводил по кругу.
-   Берём файл из описания выпуска (latest.json, то же, что обновление); нет его — страница «Скачать» и честная подсказка. */
-async function handsUrl() {
-  try {
-    const a = (JSON.parse((await http("GET", UPD_URL, { timeout: 8000 })).body || "{}").android) || {};
-    if (a.hands_apk) return UPD_URL.replace(/latest\.json$/, a.hands_apk);
-  } catch (e) { }
-  return "";
-}
+/* 1.0.2: APK теперь один и всегда с «руками» (Hands.java) — отдельной «расширенной версии» нет, скачивать нечего:
+   в настройках сразу показываем, как включить службу. */
 function handsCard() {
   const st = typeof D.handsState === "function" ? D.handsState() : "";
-  if (st === "none") return `<p class="hint" style="margin:0 0 10px">Ассистент может сам нажимать кнопки, вводить текст и листать в других приложениях: «напиши маме в Telegram…», «найди в YouTube…». Для этого нужна расширенная версия Кати — она ставится поверх этой, всё сохранится.
-    Android предупредит, что приложение просит «специальные возможности»: так он встречает любое приложение не из магазина, которое умеет нажимать за вас. Если установка не идёт — Настройки → Google → Play Защита → на время выключить проверку приложений.</p>
-    <button class="btn p w" id="hands-dl">Скачать версию с «руками»</button>`;
   if (st === "on") return `<div class="row2"><span class="res ok" style="flex:1;margin:0">Включено</span><button class="btn" id="hands-go">Настройки</button></div>
     <p class="hint" style="margin:8px 0 0">Просите голосом: «напиши маме в Telegram, что я задержусь», «найди в YouTube новости», «включи вайфай». Перед отправкой, оплатой и удалением ассистент спросит. Пароли не читаются и не вводятся.</p>`;
   if (st === "pending") return `<p class="hint" style="margin:0 0 10px">Включено в настройках Android — подключается…</p><button class="btn p w" id="hands-go">Настройки</button>`;
@@ -5845,7 +5833,7 @@ function handsCard() {
       <p><b>Включил, а через время снова выключено.</b> Android и оптимизация батареи иногда отключают службу после обновления. Включите снова; на Xiaomi — ещё «Автозапуск» и «Без ограничений» в «Контроле активности» для Кати.</p>
       <p><b>Страшное предупреждение «полный контроль над устройством».</b> Так Android пишет про любое приложение, которое умеет нажимать за вас. Катя нажимает только по вашей просьбе, пароли не читает и не вводит, перед отправкой, оплатой и удалением спрашивает.</p>
     </details>
-    ${s13 ? `<div class="row2"><button class="btn p" id="hands-app" style="flex:1">1. Страница YaPro_Katya_3</button><button class="btn" id="hands-go" style="flex:1">2. Включить</button></div>`
+    ${s13 ? `<div class="row2"><button class="btn p" id="hands-app" style="flex:1">1. Страница Катя</button><button class="btn" id="hands-go" style="flex:1">2. Включить</button></div>`
       : `<div class="row2"><button class="btn p" id="hands-go" style="flex:1">Включить</button></div>`}`;
 }
 /* Где в «Специальных возможностях» лежат службы скачанных приложений — у разных марок по-разному (идея №144) */
@@ -5861,13 +5849,6 @@ function handsDevice() {
 }
 function androidSdk() { try { return +JSON.parse(D.info() || "{}").sdk || 0; } catch (e) { return 0; } }
 function wireHands() {
-  const dl = $("#hands-dl");
-  if (dl) dl.onclick = async () => {
-    const u = await handsUrl();
-    if (u) return D.openUrl(u);
-    toast("Версию с управлением приложениями ещё не выложили на сайт — открываю страницу «Скачать»: загляните чуть позже", 6000);
-    D.openUrl(HANDS_PAGE);
-  };
   const b = $("#hands-go");
   if (b) b.onclick = () => { handsAsked = Date.now(); if (!D.openSettings("accessibility")) toast("Откройте Настройки Android → Специальные возможности → Катя"); };
   const ap = $("#hands-app");
@@ -7355,7 +7336,6 @@ async function weatherQuick(text) {
   if (SANDBOX) SANDBOX.dev.push({ name: "weather", args: `${wqStored(place)}${c.day ? ", через " + c.day + " дн." : ""}`, result: "прогноз Open-Meteo получен приложением, без модели: " + say, t: Date.now() });
   return { say };
 }
-
 /* ---------- заметки и деньги — файлы notes.json и money.json в памяти приложения (Katya3.files/saveFile);
    после каждой записи — синхронизация с компьютером (syncSoon) ---------- */
 const notes = () => { try { return JSON.parse(fileGet("notes.json") || "[]"); } catch (e) { return []; } };
@@ -9691,7 +9671,7 @@ function renderSoul() {
 
 /* ---------- лист настроек: вкладки «Мозг», «Слух и голос», «Ещё»; разметка собирается строкой, обработчики вешаются
    после вставки; мастера подключения мозга (плитки data-w) — в wizard() ---------- */
-const UPD_URL = "https://katya3.local/dwrapp/latest.json";
+const UPD_URL = "https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json";
 const CLOUD = {
   openrouter: { name: "OpenRouter", url: "https://openrouter.ai/api/v1", model: "google/gemini-2.5-flash", key: "https://openrouter.ai/settings/keys" },
   openai: { name: "OpenAI", url: "https://api.openai.com/v1", model: "gpt-4.1-mini", key: "https://platform.openai.com/api-keys" },
@@ -12479,10 +12459,10 @@ N.on("upd_ready", () => { plog("info", "⬇️ обновление скачан
 N.on("upd_retry", e => plog("warn", `⬇️ обновление: попытка ${e.try} — ${e.error}`));
 N.on("upd_error", e => { plog("warn", `⬇️ обновление не скачалось: ${e.error}`);
   updRender(`Не скачалось три раза: ${esc(e.error || "ошибка связи")}. Похоже, файл портит сеть — VPN, прокси или экономия трафика. `
-    + `Выключите их и попробуйте ещё раз — или скачайте Катю со страницы <b>katya3.local</b> в браузере и установите поверх: всё сохранится.`
+    + `Выключите их и попробуйте ещё раз — или скачайте свежий выпуск со страницы выпусков на GitHub в браузере и установите поверх: всё сохранится.`
     + `<button class="btn w" id="upd-go" style="margin-top:8px">Попробовать ещё раз</button>`, "bad"); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && updWantInstall && D.updateCanInstall && D.updateCanInstall()) { updWantInstall = false; updInstall(); } });
-const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые YaPro_Katya_3-….apk, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
+const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые файлы обновления, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
 /* «обновись» голосом: есть новее — открываем «О приложении» и запускаем обновление; нет — говорим, какая стоит.
    install=false («проверь обновления», «есть новая версия?») — только говорим и показываем «О приложении», без скачивания;
    детский режим — не скачиваем и настройки (PIN) не открываем: обновление ставит взрослый */
@@ -12494,8 +12474,6 @@ async function updateSay(install) {
     const a = (JSON.parse((await http("GET", UPD_URL, { timeout: 10000 })).body || "{}") || {}).android;
     if (!a || cmpVer(a.version, mine) <= 0) return `У вас последняя версия — ${mine}.`;
     if (typeof kidsOn === "function" && kidsOn()) return `Есть новая версия ${a.version}. Обновление ставит взрослый.`;
-    if (typeof D.handsState === "function" && D.handsState() !== "none" && !a.hands_apk)     // отчёт 835: «руки» не теряем
-      return `Есть версия ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится.`;
     if (!install) {
       if (!SANDBOX) { openSettings("about"); setTimeout(() => { checkUpdate(true); }, 400); }
       return `Есть версия ${a.version}. Скажите «обновись» — обновлю.`;
@@ -12504,7 +12482,7 @@ async function updateSay(install) {
     openSettings("about");
     setTimeout(() => { checkUpdate(true).then(() => { const g = $("#upd-go"); if (g) g.click(); }); }, 400);
     return `Есть новая версия ${a.version} — обновляю. Всё ваше сохранится.`;
-  } catch (e) { return "Не получилось проверить обновление — нет связи с katya3.local. Попробуйте чуть позже."; }
+  } catch (e) { return "Не получилось проверить обновление — нет связи с сервером выпусков. Попробуйте чуть позже."; }
 }
 /* Ритм обновлений (1.0.53, владелец 20.11: «обновлений несколько раз в день — некоторых уже не радует; напоминать раз в
    2–3 дня, вручную — сразу»): сама предлагаю не раньше чем через 2 дня после того, как встала нынешняя версия, плюс своя
@@ -12522,10 +12500,6 @@ async function checkUpdate(manual) {
   const r = $("#upd-res");
   try {
     const inf = JSON.parse(D.info() || "{}");
-    if (inf.store) {                                   // сборка для магазинов (RuStore, Google Play): обновляет магазин
-      if (manual && r) updRender("Обновления приходят через магазин приложений, откуда вы установили YaPro_Katya_3.");
-      return false;
-    }
     const cur = inf.version || "0", due = updDue(cur);
     const d = JSON.parse((await http("GET", UPD_URL, { timeout: 10000 })).body || "{}"), a = d.android;
     const newer = a && cmpVer(a.version, cur) > 0;
@@ -12533,20 +12507,11 @@ async function checkUpdate(manual) {
       plog("info", `⬆ есть ${a.version} — предложу через ${Math.max(1, Math.round((due - Date.now()) / 3600000))} ч (обновления раз в 2–3 дня)`);
       return false;
     }
-    // стоит версия с «руками» (или руки у человека уже работали — №1501: сразу после обновления Android мог ответить «службы
-    // нет») — и обновляем её
-    const hands = typeof D.handsState === "function" && (D.handsState() !== "none" || !!S.handsOk);
-    if (newer && hands && !a.hands_apk) {
-      // отчёт 835 (17.11): «скачиваю версию с руками, приходит обновление — и руки слетают; после каждого обновления
-      // скачивать заново» — в выпуске не было сборки с «руками», и ставилась обычная. Теперь ждём её, обычной не заменяем
-      if (r) { r.className = "res"; r.textContent = `Есть Катя ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится. Обычная версия управление приложениями не умеет.`; }
-      return false;
-    }
     if (newer) {
-      const url = UPD_URL.replace(/latest\.json$/, hands && a.hands_apk ? a.hands_apk : a.apk);
-      updInfo = { version: a.version, url, sha: hands && a.hands_apk ? a.hands_sha256 : a.sha256 };
-      // №1404 («версия с руками при обновлении скачивает обычную»): какую сборку берём и почему — видно в отчёте
-      plog("info", `⬆ обновление ${a.version}: ${hands && a.hands_apk ? "с «руками»" : "обычная"} (руки: ${D.handsState ? D.handsState() || "выкл." : "—"}) → ${url.split("/").pop()}`);
+      // в выпуске теперь один APK — с «руками», отдельной сборки нет
+      const url = UPD_URL.replace(/latest\.json$/, a.apk);
+      updInfo = { version: a.version, url, sha: a.sha256 };
+      plog("info", `⬆ обновление ${a.version} → ${url.split("/").pop()}`);
       if (r) {
         if (D.updateGet) updRender(`Есть Катя ${esc(a.version)}.<button class="btn w p" id="upd-go" style="margin-top:8px">Обновить</button>`);
         else { r.className = "res ok"; r.innerHTML = `Есть Катя ${esc(a.version)}. <a href="${esc(url)}">Скачать</a> — откройте файл и нажмите «Обновить».`; }

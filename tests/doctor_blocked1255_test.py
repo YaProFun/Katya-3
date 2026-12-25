@@ -1,4 +1,4 @@
-"""№1255 (ПК 1.1.18, 02.12): «YaPro Katya_3 Осмысление не запускается (диагностика)». Процессы Кати работают, библиотеки в порядке, включён
+"""№1255 (ПК 1.1.18, 02.12): «YaPro Katya_3 не запускается (диагностика)». Процессы Кати работают, библиотеки в порядке, включён
 Dr.Web Security Space, а журнал окна забит «ConnectionAbortedError: [WinError 10053] Программа на вашем хост-компьютере
 разорвала установленное подключение» — окно не получает свои файлы, ядро не достаёт до katya3.local (10060). ИТОГ говорил
 «библиотеки в порядке». Теперь ИТОГ сам называет причину: сетевой фильтр антивируса, и где добавить исключение."""
@@ -17,7 +17,7 @@ def ok(c, m):
 sys.path.insert(0, str(ROOT / "ui")); sys.path.insert(0, str(ROOT / "core"))
 import doctor  # noqa: E402
 import winav  # noqa: E402
-UI = ["  File \"H:\\YaPro Katya_3 Осмысление\\app\\ui\\app.py\", line 843, in end_headers",
+UI = ["  File \"H:\\YaPro Katya_3\\app\\ui\\app.py\", line 843, in end_headers",
       "ConnectionAbortedError: [WinError 10053] Программа на вашем хост-компьютере разорвала установленное подключение"] * 4 + [
       "ConnectionResetError: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение"]
 DRWEB = [{"name": "Dr.Web Security Space", "kind": winav.kind_of("Dr.Web Security Space"), "on": True},

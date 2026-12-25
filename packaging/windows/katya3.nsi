@@ -6,7 +6,7 @@
 ; • Компактный (-DONLINE=1, меньше 30 МБ): внутри Python и программа, библиотеки скачиваются с PyPI при установке
 ;   по закреплённому списку requirements-win.lock; при переустановке уже скачанные сохраняются.
 ; • Настройки — %APPDATA%\YaPro_Katya_3, модели и голоса — %LOCALAPPDATA%\YaPro_Katya_3, заметки — «Документы\YaPro_Katya_3».
-; • Обновление из виджета: YaPro_Katya_3-Setup-X.Y.Z.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
+; • Обновление из виджета: YaPro-Katya3-Setup-X.Y.Z-full.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
 ;   в конце запускает новую версию сам.
 
 Target amd64-unicode      ; 64-битный установщик (Катя и так только для 64-битной Windows)
@@ -60,9 +60,9 @@ InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Установка Катя ${VERSION}"
 !ifdef ONLINE
-!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nЭто компактный установщик: во время установки он скачает библиотеки (около 100 МБ) — нужен интернет, займёт 2–5 минут. Права администратора не нужны.$\r$\n$\r$\nПосле запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
+!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nЭто компактный установщик: во время установки он скачает библиотеки (около 100 МБ) — нужен интернет, займёт 2–5 минут. Права администратора не нужны.$\r$\n$\r$\nПосле запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\n"
 !else
-!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nУстановка займёт минуту и не требует прав администратора. После запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
+!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nУстановка займёт минуту и не требует прав администратора. После запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\n"
 !endif
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_FINISHPAGE_RUN
@@ -143,7 +143,7 @@ Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами ад
 ; главные файлы на месте — папку python не трогаем: ставится только app (секунды). Иначе, и при обычной
 ; установке или переустановке, — как раньше, целиком (она же чинит то, что мог убрать антивирус).
 ; №1237 (01.12: «обновился — опять перезапускался минут 10, хотя вы писали, что исправили»): обновление из программы
-; ставит КОМПАКТНЫЙ установщик (-online), а пропуск был только в полном. Компактный распаковывал python и каждый раз
+; ставит КОМПАКТНЫЙ установщик (-lite), а пропуск был только в полном. Компактный распаковывал python и каждый раз
 ; заново звал pip (библиотеки ~100 МБ — с медленной сетью это минуты). Теперь и он: отпечаток тот же — ни python, ни
 ; pip; после удачного pip отпечаток записывается (InstallLibs), со следующего обновления — секунды.
 Function PythonSame
@@ -176,10 +176,10 @@ Function InstallLibs
   Pop $0
   ${If} $0 == "error"
     ; python.exe не запустился вовсе (19.10: «код error» — интернет тут ни при чём): обычно его убрал антивирус
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке Кати — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro_Katya_3-Setup.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке Кати — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → YaPro-Katya3-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
     Abort "Python не запустился — установка не завершена."
   ${ElseIf} $0 != "0"
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки Катя (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro_Katya_3-Setup.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки Катя (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → YaPro-Katya3-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
     Abort "Библиотеки не скачались — установка не завершена."
   ${EndIf}
   DetailPrint "Библиотеки готовы."
@@ -292,7 +292,7 @@ Section "Катя" SecMain
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "Катя"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "Катя"
-  WriteRegStr HKCU "${UNKEY}" "URLInfoAbout" "https://katya3.local"
+  WriteRegStr HKCU "${UNKEY}" "URLInfoAbout" "https://github.com/YaProFun/Katya-3"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\katya3.ico"
   WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

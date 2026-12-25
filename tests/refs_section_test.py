@@ -135,7 +135,7 @@ with sync_playwright() as p:
     ok("Ссылку открыли 1 человек" in r and "появится здесь сам" in r, f"студия: «ссылку открыли» в пустом списке: {r}")
     pg.evaluate("$('nav button[data-p=\"dw\"]').click(); dwRef()"); pg.wait_for_timeout(500)
     pg.evaluate("$('#dw-ref-open').click()"); pg.wait_for_timeout(300)
-    ok(pg.evaluate("$('#p-ref').classList.contains('cur')") and "K7M2QX" in pg.inner_text("#dw-ref-text"), "«YaPro Katya_3 Осмысление.pro» → карточка «Рефералы» ведёт в раздел")
+    ok(pg.evaluate("$('#p-ref').classList.contains('cur')") and "K7M2QX" in pg.inner_text("#dw-ref-text"), "«YaPro Katya_3.pro» → карточка «Рефералы» ведёт в раздел")
     pg.close()
 
     # телефон

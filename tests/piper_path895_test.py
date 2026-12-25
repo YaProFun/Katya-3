@@ -34,7 +34,7 @@ if PE is None:
 else:
     real = Path(PE.ESPEAK_DATA_DIR)
     ok(tts.espeak_dir() == real, "обычный путь (Linux, латиница) — словари на месте, без копий")
-    cyr = tmp / "Users" / "Екатерина" / "YaPro Katya_3 Осмысление" / "piper" / "espeak-ng-data"
+    cyr = tmp / "Users" / "Екатерина" / "YaPro Katya_3" / "piper" / "espeak-ng-data"
     cyr.mkdir(parents=True)
     (cyr / "phontab").write_bytes(b"x" * 100)
     (cyr / "ru_dict").write_bytes(b"y" * 50)

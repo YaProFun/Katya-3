@@ -106,7 +106,7 @@ import time as _t  # noqa: E402
 E._care_after(again, "seen")
 _t.sleep(0.3)
 ok(len(E.close.sent) == 1 and E.close.sent[0][0] == "p1" and "не ответила про «Таблетка от давления» в 21:00" in E.close.sent[0][1],
-   f"снова нет — присматривающему (у кого YaPro Katya_3 Осмысление открыт): {E.close.sent}")
+   f"снова нет — присматривающему (у кого YaPro Katya_3 открыт): {E.close.sent}")
 ok(not E._care_item({"text": "Позвонить в ЖЭС", "kind": "reminder"}) and E._care_item({"text": "Выпить капли в нос", "kind": "reminder"})
    and not E._care_item({"text": "Итог дня", "kind": "job"}), "лекарство узнаётся по словам; дела и обычные напоминания — нет")
 
@@ -194,8 +194,8 @@ with sync_playwright() as p:
     calls = pg.evaluate("_calls")
     ok(["senior_set", {"name": "Галина Петровна"}] in calls and ["senior_set", {"watchers": ["p1"]}] in calls
        and ["senior_med_add", {"text": "Таблетка от давления", "times": ["09:00", "21:00"]}] in calls, "имя, кто присматривает, лекарство — сохраняются")
-    ok(pg.evaluate("document.querySelectorAll('#sr-meds .sr-med').length") == 2 and "ещё не открывал YaPro Katya_3 Осмысление" in pg.inner_text("#sr-who"),
-       "лекарства — списком по времени; кто ещё не открыл YaPro Katya_3 Осмысление — так и сказано")
+    ok(pg.evaluate("document.querySelectorAll('#sr-meds .sr-med').length") == 2 and "ещё не открывал YaPro Katya_3" in pg.inner_text("#sr-who"),
+       "лекарства — списком по времени; кто ещё не открыл YaPro Katya_3 — так и сказано")
     pg.click("#sr-on"); pg.wait_for_timeout(400)
     ok(["mode_set", {"mode": "senior"}] in pg.evaluate("_calls") and "включён — Галина Петровна" in pg.inner_text("#sr-bar")
        and pg.inner_text("#hm-mode") == "Катя — для старших", "«Включить режим» — включён, на «Главной» — «для старших»")

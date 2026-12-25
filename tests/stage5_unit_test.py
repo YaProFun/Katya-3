@@ -46,8 +46,8 @@ check("удалённые из настроек серверы отключаю�
 m.close(); [p.terminate() for p in hp]
 
 # ---- подключение по адресу ----
-MAN = {"katya3": 1, "name": "YaPro Katya_3 Осмысление Cloud", "key": {"required": True, "hint": "Код из кабинета"},
-       "llm": {"active": "cloud", "profiles": {"cloud": {"name": "YaPro Katya_3 Осмысление Cloud", "kind": "openai", "base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}}},
+MAN = {"katya3": 1, "name": "YaPro Katya_3 Cloud", "key": {"required": True, "hint": "Код из кабинета"},
+       "llm": {"active": "cloud", "profiles": {"cloud": {"name": "YaPro Katya_3 Cloud", "kind": "openai", "base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}}},
        "stt": {"engine": "remote", "remote": {"base_url": "http://127.0.0.1:8153/v1", "api_key": "${KEY}"}},
        "tts": {"engine": "remote", "remote": {"base_url": "http://127.0.0.1:8153/v1", "model": "qwen3-tts", "sample_rate": 24000}},
        "skills": [{"name": "hello", "url": "http://127.0.0.1:8153/skills/hello.zip"}],

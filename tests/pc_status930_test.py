@@ -24,7 +24,7 @@ with sync_playwright() as p:
 
     def show(seen_ago):
         return pg.evaluate("""a => { syncStatus.devices = a === null ? [] : [{ pc: true, name: "NB", seen: Date.now() / 1000 - a },
-              { pc: true, name: "Облако YaPro Katya_3 Осмысление", seen: Date.now() / 1000 }];
+              { pc: true, name: "Облако YaPro Katya_3", seen: Date.now() / 1000 }];
             openPcInfo(); const c = document.querySelector('#pci-body .pci-st');
             return { ok: c.classList.contains('ok'), t: c.innerText, dl: !!document.querySelector('#pci-dl') }; }""", seen_ago)
     r = show(3 * 3600)

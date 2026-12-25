@@ -30,7 +30,7 @@ def poll():
     if r == "stop":
         stop.set(); return
     if r == "fail":
-        raise CL.CloseError("нет связи с YaPro Katya_3 Осмысление — проверьте интернет")
+        raise CL.CloseError("нет связи с YaPro Katya_3 — проверьте интернет")
 
 
 class Soon:

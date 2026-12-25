@@ -266,10 +266,10 @@ class Cloud:
 
 
 host.cloud = Cloud()
-host.prof = {"name": "YaPro Katya_3 Осмысление", "kind": "openai", "base_url": "https://x/cloud.php?p=", "model": "m", "cloud": True}
+host.prof = {"name": "YaPro Katya_3", "kind": "openai", "base_url": "https://x/cloud.php?p=", "model": "m", "cloud": True}
 est = P.estimate(10, 30_000)
-ok(est["cloud"] and est["talers"] and est["talers"] > 0 and est["rub"] and est["answers"] >= 1 and est["voice"] == "голоса YaPro Katya_3 Осмысление",
-   f"облако YaPro Katya_3 Осмысление: цена в талерах, ≈ рублях и «ответах»: {est}")
+ok(est["cloud"] and est["talers"] and est["talers"] > 0 and est["rub"] and est["answers"] >= 1 and est["voice"] == "голоса YaPro Katya_3",
+   f"облако YaPro Katya_3: цена в талерах, ≈ рублях и «ответах»: {est}")
 host.cloud.info = {"empty": True}
 ok(bad(lambda: P.start({"topic": "вирусы"}), "пусто"), "пустой ИИ-баланс — сразу понятный отказ")
 del host.cloud

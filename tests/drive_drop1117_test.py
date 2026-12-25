@@ -123,7 +123,7 @@ with sync_playwright() as p:
     pg.close()
     # 22:04 (владелец): «Всё облако — в студии» из блокнота открывало «Мои файлы» пустыми — раздел нажимался до связи с ядром
     import copy, settings as SET  # noqa: E401
-    SS = copy.deepcopy(SET.DEFAULTS); SS["llm"]["active"] = "d"; SS["llm"]["profiles"] = {"d": {"cloud": True, "name": "YaPro Katya_3 Осмысление"}}
+    SS = copy.deepcopy(SET.DEFAULTS); SS["llm"]["active"] = "d"; SS["llm"]["profiles"] = {"d": {"cloud": True, "name": "YaPro Katya_3"}}
     HELLO = (CORE % json.dumps(ON)).replace("core.call = async", "setTimeout(() => core.emit('hello', { settings: %s, personas: [], persona: 'katya', presets: {}, piper_voices: [], voice_fx: [] }), 700); core.call = async" % json.dumps(SS))
     pg = b.new_page(viewport={"width": 1300, "height": 900}); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route(re.compile(r"^https?://"), lambda q: q.abort()); pg.add_init_script(HELLO)

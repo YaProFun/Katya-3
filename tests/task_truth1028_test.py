@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 import llm  # noqa: E402
-raw = '\n{"name": "run_python", "arguments": {"code": "import os, glob\nbase = r\'C:\\\\Users\\\\ветал\\\\Documents\\\\YaPro Katya_3 Осмысление\'\nfor p in glob.glob(os.path.join(base, \'*\')):\n    print(p)"}}'
+raw = '\n{"name": "run_python", "arguments": {"code": "import os, glob\nbase = r\'C:\\\\Users\\\\ветал\\\\Documents\\\\YaPro Katya_3\'\nfor p in glob.glob(os.path.join(base, \'*\')):\n    print(p)"}}'
 c = llm.parse_tool_call(raw)
 ok(c and c["name"] == "run_python" and "glob.glob" in c["args"]["code"] and "\n" in c["args"]["code"], f"вызов текстом с переводами строк в коде — разобран: {c}")
 c = llm.parse_tool_call('{"name": "write_file", "arguments": {"path": "C:\\Users\\a.md", "content": "it\\\'s ok"}}')

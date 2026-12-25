@@ -17,7 +17,7 @@ def ok(c, m):
 
 
 hits = []
-MSG = "В пробном разговоре — 12 ответов в час. Подключите мозг YaPro Katya_3 Осмысление — на старте подарок: «Мозг» → «Подключить», без регистрации — и я смогу отвечать подробно и делать дела."
+MSG = "В пробном разговоре — 12 ответов в час. Подключите мозг YaPro Katya_3 — на старте подарок: «Мозг» → «Подключить», без регистрации — и я смогу отвечать подробно и делать дела."
 
 
 class H(BaseHTTPRequestHandler):
@@ -48,7 +48,7 @@ for code in ("trial_limit", "trial_busy"):
     ok("12 ответов в час" in err, f"{code}: человеку — слова сайта: {err[:80]}")
 from answer_models import ModelsMixin as AnswerModels  # noqa: E402
 ok(AnswerModels._cloud_said(prof, LLMError(MSG)), "облако объяснило само — без повтора «без действий»")
-ok(AnswerModels._cloud_said(prof, LLMError("Пробовать YaPro Katya_3 Осмысление сейчас пришло очень много людей.")), "и когда пробовать пришло много людей")
+ok(AnswerModels._cloud_said(prof, LLMError("Пробовать YaPro Katya_3 сейчас пришло очень много людей.")), "и когда пробовать пришло много людей")
 src = (ROOT / "core/llm.py").read_text(encoding="utf-8")
 ok("user_limit|day_limit|trial_limit|trial_busy" in src, "лимиты дня и часа — без ожидания и повторов")
 srv.shutdown()

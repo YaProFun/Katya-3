@@ -155,7 +155,7 @@ def changed(base):
     return sorted(out)
 
 
-VERSION_FILES = ("core/version.py", "packaging/katya3-setup", "packaging/DEBIAN/control", "android/src/pro/katya3/app/BuildInfo.java")
+VERSION_FILES = ("core/version.py", "packaging/katya3-setup", "packaging/DEBIAN/control", "android/src/pro/yapro/katya3/BuildInfo.java")
 VERSION_LINE = re.compile(r'^(?:VERSION\s*=\s*"[\d.]+"|Version:\s*[\d.]+|public static final (?:String VERSION\s*=\s*"[\d.]+"|int CODE\s*=\s*\d+);)\s*$')
 
 

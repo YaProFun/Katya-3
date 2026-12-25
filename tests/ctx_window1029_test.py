@@ -4,7 +4,7 @@
   max_model_len); не узнать — None;
 - всё влезает — без изменений; не влезает — по ступеням: без старой истории → без действий → самая короткая подсказка;
   заметка с советом — один раз;
-- облако и YaPro Katya_3 Осмысление не трогаем (окно у них большое и не наше)."""
+- облако и YaPro Katya_3 не трогаем (окно у них большое и не наше)."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import json, os, sys, threading, types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -122,7 +122,7 @@ ok(llm.take_profile(sa) == "Имя: Миша." and sc[0]["content"].count("(Да
 src6 = srctext.text(ROOT, "core/engine_answer.py")
 ok("system, msgs = self._system_min(), drop_profile(msgs[-1:])" in src6, "запасной путь «и без действий не влезло» — тоже без личной справки")
 
-for prof, why in (({"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True}, "облако YaPro Katya_3 Осмысление"),
+for prof, why in (({"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True}, "облако YaPro Katya_3"),
                   ({"base_url": "https://api.openai.com/v1", "model": "gpt-4.1"}, "чужой облачный сервис")):
     s5, sp5, m5 = fit(prof, SYS_FULL, specs, hist)
     ok(s5 == SYS_FULL and sp5 == specs and m5 == hist, f"{why} — не трогаем")

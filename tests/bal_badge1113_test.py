@@ -28,7 +28,7 @@ with sync_playwright() as p:
     pg.evaluate("balBadge({ site: true, balance: 23.4, balance_text: '23,4 тал.', percent: 20 })")
     ok(pg.text_content("#bal-t") == "23", "от 10 — целое")
     pg.evaluate("balBadge({ site: false, balance: 1, percent: 12 })")
-    ok(pg.text_content("#bal-t") == "12%", "ключ YaPro Katya_3 Осмысление — как раньше, процент")
+    ok(pg.text_content("#bal-t") == "12%", "ключ YaPro Katya_3 — как раньше, процент")
     pg.evaluate("dwSetLang('en'); balBadge({ site: true, balance: 1.763, balance_text: '1.763', percent: 5 })")
     ok((pg.get_attribute("#bal", "title") or "").startswith("Balance: "), "по-английски — словарём")
     b.close()

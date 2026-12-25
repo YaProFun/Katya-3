@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { window._llm = { ok: false, error: 'нет связи' }; S.ui = {}; wlcOpen(); }"); pg.wait_for_timeout(300)
     ok(vis("#wlc-brain") and not vis("#wlc-qs") and not vis("#wlc-sub") and not vis("#wlc-done") and "не отвечает" in pg.inner_text("#wlc-brain"), "мозг не отвечает — вместо вопросов одна карточка «Подключить»")
     pg.evaluate("() => { S.llm = { profiles: {}, active: '' }; wlcOpen(); }"); pg.wait_for_timeout(200)
-    ok(vis("#wlc-brain") and "Ollama" in pg.inner_text("#wlc-brain") and "облако YaPro Katya_3 Осмысление" in pg.inner_text("#wlc-brain"),
+    ok(vis("#wlc-brain") and "Ollama" in pg.inner_text("#wlc-brain") and "облако YaPro Katya_3" in pg.inner_text("#wlc-brain"),
        "мозг не выбран — коротко, что есть бесплатно")
     if OUT.name:
         pg.screenshot(path=str(OUT / "wlc-3.png"))

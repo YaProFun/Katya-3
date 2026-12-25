@@ -1,8 +1,8 @@
-"""Отчёт №362 (27.10): весь вечер «облако YaPro Katya_3 Осмысление не ответило» (WinError 10060) — провайдер или сеть не пускали к
-katya3.local, а прокси человек не включал; модель не отвечала, человек жал «стоп». Запасной путь: прокси YaPro Katya_3 Осмысление берётся
-заранее, пока сайт открывается (вошедшим или с ключом, если раздача включена на сайте), а запросы к YaPro Katya_3 Осмысление идут
+"""Отчёт №362 (27.10): весь вечер «облако YaPro Katya_3 не ответило» (WinError 10060) — провайдер или сеть не пускали к
+katya3.local, а прокси человек не включал; модель не отвечала, человек жал «стоп». Запасной путь: прокси YaPro Katya_3 берётся
+заранее, пока сайт открывается (вошедшим или с ключом, если раздача включена на сайте), а запросы к YaPro Katya_3 идут
 напрямую; не соединилось — тот же запрос через этот прокси, 15 минут дальше — сразу через него, человеку — одно
-сообщение в чат. Свой прокси или галочка «Использовать прокси YaPro Katya_3 Осмысление» — как раньше (запасной не нужен)."""
+сообщение в чат. Свой прокси или галочка «Использовать прокси YaPro Katya_3» — как раньше (запасной не нужен)."""
 import os, sys, tempfile, time
 from pathlib import Path
 from types import SimpleNamespace
@@ -60,7 +60,7 @@ d = get(URL)
 ok(d[0] == 0 and not told, f"ни напрямую, ни запасным — ошибка как раньше: {d[1]}")
 # свой прокси — главнее: запасной не нужен
 conf["v"] = (SOCKS, [], f"socks5://127.0.0.1:{K.DEAD}")
-ok(net.reserve() == "", "свой прокси (или галочка «прокси YaPro Katya_3 Осмысление») — запасной не используется")
+ok(net.reserve() == "", "свой прокси (или галочка «прокси YaPro Katya_3») — запасной не используется")
 net._reserve_bad.clear()
 
 # ядро: настройки и получение прокси заранее
@@ -82,7 +82,7 @@ class Sett:
 
 fake = SimpleNamespace(s=Sett(), account=SimpleNamespace(logged_in=lambda: False, token=lambda: "", data={}, service_url=lambda k: ""), _net_try="")
 c = BrainMixin._net_conf(fake)
-ok(c[0] == "" and c[2] == "socks5://u:p@1.2.3.4:1080", f"по умолчанию: напрямую, прокси YaPro Katya_3 Осмысление — запасным: {c[0]!r}, {net.hide(c[2])}")
+ok(c[0] == "" and c[2] == "socks5://u:p@1.2.3.4:1080", f"по умолчанию: напрямую, прокси YaPro Katya_3 — запасным: {c[0]!r}, {net.hide(c[2])}")
 st["net"]["reserve"] = False
 ok(BrainMixin._net_conf(fake)[2] == "", "запасной путь выключен — его нет")
 st["net"]["reserve"] = True
@@ -91,7 +91,7 @@ defaults = (ROOT / "core/settings.py").read_text(encoding="utf-8")
 ok('"reserve": True' in defaults, "запасной путь включён по умолчанию")
 ui = (ROOT / "ui/settings.html").read_text(encoding="utf-8") + (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8")
 ok('id="dw-rv"' in ui and 'core.call("net_reserve"' in ui and "Сейчас работает: katya3.local напрямую не открывался" in ui,
-   "студия → «YaPro Katya_3 Осмысление.pro» → «Сеть»: переключатель «Запасной путь» и что сейчас с ним")
+   "студия → «YaPro Katya_3.pro» → «Сеть»: переключатель «Запасной путь» и что сейчас с ним")
 eng = (ROOT / "core/engine.py").read_text(encoding="utf-8")
 ok("net.on_reserve = lambda h: self.chat.notify(" in eng, "сообщение в чат, когда запасной путь сработал")
 print("ИТОГ:", "все проверки пройдены" if not fails else f"не пройдено {len(fails)}")

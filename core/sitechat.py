@@ -303,7 +303,7 @@ class SiteChat:
             raise SiteChatError("впишите адрес сайта, например example.ru")
 
         def get(u):
-            r = httpx.get(u, timeout=12, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление; site knowledge)"})
+            r = httpx.get(u, timeout=12, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3; site knowledge)"})
             if r.status_code >= 400 or "html" not in r.headers.get("content-type", "html"):
                 raise SiteChatError(f"сайт ответил {r.status_code}")
             return str(r.url), r.text[:1_500_000]

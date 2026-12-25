@@ -77,7 +77,7 @@ with sync_playwright() as p:
         c = [x[0] for x in pg.evaluate("calls") if x[0] in ("pair_claim", "cloud_connect", "account_login")]
         ok(c == ["account_login"], f"№636: логин из 6 цифр с паролем — вход, а не код: {c}")
     else:
-        ok(False, "форма входа в «YaPro Katya_3 Осмысление.pro» не найдена")
+        ok(False, "форма входа в «YaPro Katya_3.pro» не найдена")
     ok("Есть код из 6 цифр" in (ROOT / "ui/settings.html").read_text(encoding="utf-8"), "поле для кода подписано понятно")
     ok(not errs, f"без ошибок на странице: {errs[:2]}")
     b.close()

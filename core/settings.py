@@ -323,8 +323,8 @@ DEFAULTS = {
               "dj_say": {"track": True, "time": True, "weather": True, "tasks": False, "mail": False}},
     "smarthome": {"client_id": ""},     # ID приложения Яндекс OAuth (iot:view, iot:control) для кнопки «Получить ключ»
     "backup": {"dir": "", "auto": True},  # резервные копии: папка (пусто — «Документы/YaPro_Katya_3 — копии»), раз в неделю сама
-    "updates": {"url": "", "auto_check": True,         # пусто = https://katya3.local/dwrapp/latest.json
-                "mirror_github": True,              # запасной путь скачивания — GitHub (если latest.json даёт "github"); False — только сайт
+    "updates": {"url": "", "auto_check": True,         # пусто = карта выпуска на GitHub (GH_JSON в core/updater.py)
+                "mirror_github": True,              # запасной путь скачивания с GitHub (только при адресе по умолчанию); False — не пробовать
                 "auto_install": True},              # Windows: скачанное обновление ставится само, когда вы 10 минут не за компьютером
     "tasks": {"llm": "", "max_steps": 80, "cycles": 15, "auto_run": False,   # модель задач (пусто = активная); шагов за круг и кругов подряд; команды без вопроса
               "self_check": True, "learn": True,               # самопроверка итога и уроки из прошлых задач (quality.py)

@@ -1,6 +1,6 @@
 """№493 (02.12, «встроенный поиск на любые запросы отвечает „Ничего не нашлось“»): пустая страница первого поисковика
 (сменил вёрстку или тихо не пускает программы, без слова «капча») считалась честным «пусто», и дальше не искали. Теперь —
-следующий поисковик; пусто у всех — ещё сервер YaPro Katya_3 Осмысление; на телефоне пустая страница — тоже поиск через сервер YaPro Katya_3 Осмысление."""
+следующий поисковик; пусто у всех — ещё сервер YaPro Katya_3; на телефоне пустая страница — тоже поиск через сервер YaPro Katya_3."""
 import os, sys
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
@@ -43,10 +43,10 @@ W._engines = engines([("DuckDuckGo", "<html></html>", W.parse_ddg), ("Bing", "<h
 via_q = []
 out = W.t_web_search({"query": "редкий запрос"}, {"settings": type("S", (), {"get": lambda *a: None})(),
                                                    "katya3_web": lambda k, q: via_q.append(q) or [{"title": "С сервера", "url": "https://s.example", "snippet": "найдено"}]})
-ok(via_q == ["редкий запрос"] and "С сервера" in out, f"пусто у всех — спросили сервер YaPro Katya_3 Осмысление: {out[:60]}")
+ok(via_q == ["редкий запрос"] and "С сервера" in out, f"пусто у всех — спросили сервер YaPro Katya_3: {out[:60]}")
 out = W.t_web_search({"query": "совсем ничего"}, {"settings": type("S", (), {"get": lambda *a: None})(), "katya3_web": lambda k, q: []})
 ok(out == "Ничего не нашлось.", "пусто везде — честно «ничего не нашлось»")
 js = (ROOT / "android/www-src/app/12-tools.js").read_text(encoding="utf-8")
 ws = js[js.find("async function webSearch"):js.find("async function webSearch") + 2200]
-ok("пустая страница поисковика" in ws and "katya3Web(\"search\"" in ws, "телефон: пустая страница — поиск через сервер YaPro Katya_3 Осмысление")
+ok("пустая страница поисковика" in ws and "katya3Web(\"search\"" in ws, "телефон: пустая страница — поиск через сервер YaPro Katya_3")
 sys.exit(1 if fails else 0)

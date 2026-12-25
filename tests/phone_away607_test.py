@@ -29,11 +29,11 @@ out.same = netErr('timeout', 'http://192.168.0.177:1234/v1/chat/completions');
 out.cloud = netErr('timeout', 'https://katya3.local/dwrapp/cloud.php?p=/chat/completions');
 console.log(JSON.stringify(out));"""
 r = json.loads(subprocess.run(["node", "-e", js, str(ROOT / "android/assets/www/app.js")], capture_output=True, text=True).stdout or "{}")
-ok("в другой сети Wi-Fi" in r.get("friend", "") and "Так и задумано" in r["friend"] and "YaPro Katya_3 Осмысление Облако" in r["friend"], f"у друга в Wi-Fi — понятно, почему и что делать: {r.get('friend')}")
+ok("в другой сети Wi-Fi" in r.get("friend", "") and "Так и задумано" in r["friend"] and "YaPro Katya_3 Облако" in r["friend"], f"у друга в Wi-Fi — понятно, почему и что делать: {r.get('friend')}")
 ok(r.get("away") == "wifi", "другая сеть Wi-Fi узнаётся по адресам телефона")
 ok("на мобильном интернете" in r.get("mobile", ""), f"на мобильном — так и сказано: {r.get('mobile')}")
 ok("возможно, вы не дома" in r.get("same", ""), f"та же сеть, но не отвечает — как раньше: {r.get('same')}")
-ok("сервер YaPro Katya_3 Осмысление долго не отвечает" in r.get("cloud", ""), "облако — без «домашней сети»")
+ok("сервер YaPro Katya_3 долго не отвечает" in r.get("cloud", ""), "облако — без «домашней сети»")
 dv = (ROOT / "android/assets/www/devices.js").read_text(encoding="utf-8")
 ok("чужой Wi-Fi его не покажет" in dv and "!cl && hs && hs.ok === false" in dv, "«Устройства» → «Дома по Wi-Fi»: вне дома — объяснение и путь «Через katya3.local»")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")

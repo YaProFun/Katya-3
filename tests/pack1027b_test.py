@@ -1,5 +1,5 @@
 """Пакет 27.10, 11:31. №348: DeepSeek v4.1 (polza.ai) писал вызовы «<DSML calls><DSML invoke …><DSML parameter
-name="arguments" string="false">{json}» — без «｜» и одним JSON; YaPro Katya_3 Осмысление не узнавал их и читал код вслух («бэкслэш,
+name="arguments" string="false">{json}» — без «｜» и одним JSON; YaPro Katya_3 не узнавал их и читал код вслух («бэкслэш,
 бэкслэш…»). №347: «Запустишь заново?» — «Перезапустила», а задачи нет — в «Задачах» пусто."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys
@@ -38,6 +38,6 @@ ok(not Q.task_claim("Я запустила задачу 10 минут назад
 src = srctext.text(ROOT, "core/engine_answer.py")
 ok("task_claim(step_text, called_n)" in src, "ответ проверяется на «перезапустила» без запуска")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("/^Script error\\.?$/i.test(e.message) && !e.filename" in app, "веб-версия: «Script error. (:0)» чужих скриптов (расширения браузера) — не сбой YaPro Katya_3 Осмысление, не шлётся")
+ok("/^Script error\\.?$/i.test(e.message) && !e.filename" in app, "веб-версия: «Script error. (:0)» чужих скриптов (расширения браузера) — не сбой YaPro Katya_3, не шлётся")
 print("ИТОГ:", "все проверки пройдены" if not fails else f"не пройдено {len(fails)}")
 sys.exit(1 if fails else 0)

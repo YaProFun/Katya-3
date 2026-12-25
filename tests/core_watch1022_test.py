@@ -23,7 +23,7 @@ app = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 src = app[app.index("CORE_PROC = []"):app.index("    print(f\"Ядро не запустилось:")]
 tmp = Path(tempfile.mkdtemp())
 logs = tmp / "logs"; logs.mkdir()
-OLD = ("08:39:16 INFO    katya3: YaPro Katya_3 Осмысление 0.38.95 — запуск ядра\n"
+OLD = ("08:39:16 INFO    katya3: YaPro Katya_3 0.38.95 — запуск ядра\n"
        "08:39:17 INFO    katya3.skills: Навыки: archive, code-review, debugging, explain-error, git\n"
        "08:40:29 INFO    katya3: Останавливаюсь…\n")
 (logs / "core.log").write_text(OLD, encoding="utf-8")
@@ -50,7 +50,7 @@ def start_core(root):
     if b == "ok":
         world["alive"] = True
         with open(logs / "core.log", "a", encoding="utf-8") as f:
-            f.write("08:54:33 INFO    katya3: YaPro Katya_3 Осмысление 0.39.1 — запуск ядра\n")
+            f.write("08:54:33 INFO    katya3: YaPro Katya_3 0.39.1 — запуск ядра\n")
     if b == "crash":
         with open(logs / "core.log", "a", encoding="utf-8") as f:
             f.write("09:00:01 ERROR   katya3: Ядро не запустилось\nTraceback (most recent call last):\n"

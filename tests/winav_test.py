@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "core"))
 import winav as W  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp())
-prog = tmp / "Programs" / "YaPro Katya_3 Осмысление"
+prog = tmp / "Programs" / "YaPro Katya_3"
 for f in ("python/python.exe", "python/python312.dll", "app/core/main.py", "app/ui/app.py",
           "python/Lib/site-packages/onnxruntime/__init__.py", "python/Lib/site-packages/vosk/libvosk.dll"):
     (prog / f).parent.mkdir(parents=True, exist_ok=True); (prog / f).write_text("x")

@@ -21,7 +21,7 @@ import engine_answer as EA  # noqa: E402
 import answer_rules as AR  # noqa: E402
 import settings as ST  # noqa: E402
 
-ok(ST.DEFAULTS["llm"]["history_native"] == "auto", "переключатель есть, по умолчанию — auto (облако YaPro Katya_3 Осмысление, стенд 08.12)")
+ok(ST.DEFAULTS["llm"]["history_native"] == "auto", "переключатель есть, по умолчанию — auto (облако YaPro Katya_3, стенд 08.12)")
 
 # 1) что уходит в историю
 done = [{"name": "more_tools", "args": {"packs": ["core"]}, "result": "Добавлены: core"},

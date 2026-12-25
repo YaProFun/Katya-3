@@ -126,7 +126,7 @@ SN.SNAP_MAX, SN.OBJ_MAX = 40, 256 << 20
 ok("_snap" in TK.Q.SERVICE and "_snap" not in tm._tool(t2, "file_glob", {"pattern": "**/*"}) and "_snap" not in tm._tool(t2, "list_files", {}),
    "снимки — служебное: не в списках файлов и не «продвижение»")
 r = tm._tool(t2, "write_file", {"path": "_snap/1.json", "content": "{}"})
-ok(r.startswith("Ошибка") and "служебный" in r, "write_file в _snap/ — отказ (снимки ведёт YaPro Katya_3 Осмысление)")
+ok(r.startswith("Ошибка") and "служебный" in r, "write_file в _snap/ — отказ (снимки ведёт YaPro Katya_3)")
 
 # целиком: модель портит файл и сама откатывает; человек откатывает — задача узнаёт на следующем шаге
 A = "Порча и откат"
@@ -153,7 +153,7 @@ msg = tm.rewind(tb.id, step=2)
 ok((tb.dir / "outputs/a.md").read_text(encoding="utf-8") == "раз", f"студия откатила спящую задачу к шагу 2: {msg}")
 tm.start(tb.id)
 ok(wait_for(lambda: tb.status in ("done", "failed"), 60), "задача продолжила и закончила")
-ok(any("Сообщение YaPro Katya_3 Осмысление" in json.dumps(r_["messages"], ensure_ascii=False) and "Человек откатил" in json.dumps(r_["messages"], ensure_ascii=False)
+ok(any("Сообщение YaPro Katya_3" in json.dumps(r_["messages"], ensure_ascii=False) and "Человек откатил" in json.dumps(r_["messages"], ensure_ascii=False)
        for r_ in mock.of(B)), "об откате человеком задача узнала следующим шагом")
 
 # студия: вкладка «Снимки» — кнопка «Откатить к шагу N» зовёт task_rewind, у работающей — выключена

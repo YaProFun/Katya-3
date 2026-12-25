@@ -1,5 +1,5 @@
 """Нехватка памяти прямо сейчас: компьютер мощный, но память заняли другие программы (браузер, Java, базы) — система
-уходит в подкачку, окна открываются чёрными, голос запаздывает. YaPro Katya_3 Осмысление замечает это сам (две проверки подряд), один раз
+уходит в подкачку, окна открываются чёрными, голос запаздывает. YaPro Katya_3 замечает это сам (две проверки подряд), один раз
 объясняет, кто занимает память и что сделать, и показывает это в студии. Без настоящей нехватки: замер подменяется."""
 import os
 import subprocess
@@ -37,13 +37,13 @@ del os.environ["KATYA3_FAKE_PRESSURE"]
 real = D.pressure()
 ok(real["total"] > 0 and "tight" in real, f"настоящий замер этого компьютера: {real}")
 
-# кто занимает: сам YaPro Katya_3 Осмысление называется по имени, мелочь не показывается
+# кто занимает: сам YaPro Katya_3 называется по имени, мелочь не показывается
 hog = subprocess.Popen([sys.executable, "-c", "import time; x = bytearray(450 * 2**20); x[::4096] = b'1' * len(x[::4096]); time.sleep(20)",
                         "katya3-memory-test"])
 time.sleep(2.5)
 top = D.top_memory(8)
 hog.kill()
-ok(any(k == "YaPro Katya_3 Осмысление" and v >= 0.4 for k, v in top), f"процесс YaPro Katya_3 Осмысление назван по имени: {top}")
+ok(any(k == "YaPro Katya_3" and v >= 0.4 for k, v in top), f"процесс YaPro Katya_3 назван по имени: {top}")
 ok(all(v >= 0.3 for _, v in top), "мелкие программы (меньше 0,3 ГБ) не перечисляются")
 ok(D._nice("chrome.exe") == "Chrome" and D._nice("java") == "Java" and D._nice("Isolated Web Co") == "Firefox", "понятные названия программ")
 
@@ -123,11 +123,11 @@ time.sleep(1.0)
 e4.stopping.set()
 th.join(2)
 ok(e4.lights == [True] and len(e4.pushed) == 1, f"опасно — лёгкий режим с первой проверки: {e4.lights}")
-ok(isinstance(e4.mem.get("katya3"), dict) and e4.mem["katya3"]["core"] > 0, f"сколько занимает сам YaPro Katya_3 Осмысление: {e4.mem.get('katya3')}")
+ok(isinstance(e4.mem.get("katya3"), dict) and e4.mem["katya3"]["core"] > 0, f"сколько занимает сам YaPro Katya_3: {e4.mem.get('katya3')}")
 for k in ("KATYA3_FAKE_PRESSURE", "KATYA3_MEM_WAIT", "KATYA3_MEM_EVERY"):
     os.environ.pop(k, None)
 
-# «Java 1,7 ГБ — это наш YaPro Katya_3 Осмысление?» (11.10) — нет: YaPro Katya_3 Осмысление на Python и так и называется; Java — по командной строке, какая именно
+# «Java 1,7 ГБ — это наш YaPro Katya_3?» (11.10) — нет: YaPro Katya_3 на Python и так и называется; Java — по командной строке, какая именно
 got = [D.java_name(c) for c in (b"/usr/lib/jvm/bin/java\0-cp\0/home/u/.gradle/wrapper/gradle-launcher-8.5.jar\0org.gradle.launcher.daemon.bootstrap.GradleDaemon\0",
                                 b"/opt/idea-IC/jbr/bin/java\0com.intellij.idea.Main\0", b"java\0-jar\0/opt/x/server.jar\0", b"java\0Main\0")]
 ok(got == ["Java (сборка Gradle)", "Java (IntelliJ IDEA)", "Java (server.jar)", "Java"], f"Java в совете — с именем программы: {got}")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Настройка YaPro Katya_3 Осмысление для текущего пользователя (без root): служба ядра systemd --user.
+"""Настройка YaPro Katya_3 для текущего пользователя (без root): служба ядра systemd --user.
 Идемпотентна, при обновлении версии переписывает юнит и перезапускает ядро.
 У службы — потолок памяти и скромная доля процессора (core/memcap.py): что бы ни случилось с ядром, рабочий стол
-не замрёт — система притормозит или перезапустит только YaPro Katya_3 Осмысление."""
+не замрёт — система притормозит или перезапустит только YaPro Katya_3."""
 import subprocess
 import sys
 from pathlib import Path
@@ -26,7 +26,7 @@ def limits():
 
 
 UNIT_TEXT = f"""[Unit]
-Description=YaPro Katya_3 Осмысление — ядро голосового ассистента
+Description=YaPro Katya_3 — ядро голосового ассистента
 After=pipewire.service pipewire-pulse.service pulseaudio.service
 StartLimitIntervalSec=120
 StartLimitBurst=6

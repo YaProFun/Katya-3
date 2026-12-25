@@ -6,19 +6,9 @@
 поручаете большую задачу — и она делается в фоне, пока вы заняты своим. Думает любой моделью: вашей
 (vLLM, Ollama, llama.cpp, LM Studio) или облачной (Legasy Brain 🧠, OpenRouter, OpenAI, Claude).
 
-Свой сервер · История версий · Для разработчика
+Версия 1.0.2 · [Все выпуски](https://github.com/YaProFun/Katya-3/releases/latest) · [Сторонние материалы](NOTICE)
 
 </div>
-
-> **In English.** Катя is a voice assistant for Windows, macOS, Ubuntu and Android. Call it
-> by name and talk — and when it explains something, tells a story, the weather or the news, the top of the widget
-> turns into a screen showing it in glowing particles. Katerina records meetings of any length
-> and turns them into a summary with decisions and tasks in one tap, keeps your files in her cloud on every device,
-> and helps with daily tasks. It sets reminders (with screenshots attached), calls and messages your people, builds walking
-> routes, reads receipts from a photo, remembers what you told it — and how that changed, runs big tasks (even code
-> fixes against tests) in the background. Risky actions need your "yes". Any model works: your own (vLLM, Ollama,
-> llama.cpp, LM Studio) or a cloud one. Every release passes a 50+ scenario exam judged by a separate model.
-> Version 1.0.1.
 
 ## Что умеет
 
@@ -63,7 +53,7 @@
 лекции или видео можно просто положить — Катя расшифрует её на этом компьютере. Все записи — в «Диктофоне» студии с
 поиском по тексту («где говорили про сроки?»), сами файлы — в «Облаке Кати».
 
-**Везде одно.** Компьютер, телефон и сервер синхронизируются через аккаунт katya3.local; Telegram и MAX — ещё один
+**Везде одно.** Компьютер, телефон и сервер синхронизируются через аккаунт; Telegram и MAX — ещё один
 способ поговорить. Компьютер выключен — отвечает телефон, а большие задачи делает облако Кати. «Облако Кати» —
 ваши файлы на всех устройствах: документы, картинки, архивы и записи; Катя отвечает по любому из них.
 
@@ -98,117 +88,24 @@ Telegram вашей компании.
 **«Ваши данные»** — коротко и честно, что где хранится и куда уходит: в студии, на телефоне, на сайте — и Катя
 сама спокойно ответит на «как защищены мои данные?».
 
-Всё по шагам, с примерами фраз и поиском «своими словами» — в
-**руководстве на katya3.local**. Катя знает его сама: спросите «как добавить
-маму в близкие?» или «где поменять фон?».
+Катя знает руководство сама: спросите «как добавить маму в близкие?» или
+«где поменять фон?».
+
+### Скачать и установка
+
+Все файлы последнего выпуска — на странице
+[Releases](https://github.com/YaProFun/Katya-3/releases/latest).
+
+| Где | Файл | Как поставить |
+|---|---|---|
+| **Windows 10 / 11** | полный `YaPro-Katya3-Setup-1.0.2-full.exe` или компактный `YaPro-Katya3-Setup-1.0.2-lite.exe` | запустить, дальше установщик всё сделает сам |
+| **Ubuntu / Debian** | `katya3-assistant_1.0.2_all.deb` | `sudo apt install ./katya3-assistant_1.0.2_all.deb` |
+| **Android 7 и новее** | `YaPro-Katya3-1.0.2.apk` — один файл, с «руками» в других приложениях | открыть на телефоне и разрешить установку из этого источника; для «рук» включить службу «Управлять приложениями» в «Специальных возможностях» |
+
+Память: от 8 ГБ (удобнее 16). iPhone и iPad работают в браузере, без установки.
 
 ### Стили
 
 Виджет, студия и телефон — в любом стиле: фирменный, глассморфизм, неоморфизм, «Вижн», белоснежный и другие.
 Фон и анимация голоса выбираются отдельно — студия → «Оформление», на телефоне — «Ещё» → «Оформление».
 
-## Что нужно и что бесплатно
-
-- **Программа — бесплатно**, целиком: без подписок и рекламы.
-- **Кто думает — выбираете вы.** Облако Кати (подключается само — кнопка «Подключить мозг Кати»; расход — в ИИ-талерах:
-  на старте подарок, дальше — пополнение), ваш компьютер (Ollama или LM Studio — бесплатно и без интернета, нужна видеокарта) или ключ сервиса
-  (OpenAI, DeepSeek, OpenRouter и другие — платите им по их тарифу).
-- **Компьютер.** С облаком или ключом — Windows 10–11, macOS 13 и новее или Linux, память от 8 ГБ (удобнее 16); слабому компьютеру
-  Катя сама включит лёгкий режим. Для своей модели — видеокарта от 8 ГБ для лёгких моделей, для моделей уровня
-  Qwen 27B — от 24 ГБ или две по 16.
-- **Телефон** — Android 7 и новее. **iPhone и iPad** — в браузере, без установки;
-  на iPhone: Safari → «Поделиться» → «На экран Домой».
-
-## Скачать — всегда последняя версия
-
-Проще всего — страница **katya3.local/dwrapp/download**: сама узнаёт ваше
-устройство и даёт свежую версию, для телефона на компьютере — QR-код.
-
-Все файлы последнего выпуска — на странице Releases → latest. Имена
-файлов ниже:
-
-| Где | Файл |
-|---|---|
-| **Windows 10 / 11** | YaPro_Katya_3-Setup-online.exe |
-| **Ubuntu 22.04 / 24.04** | katya3-assistant_all.deb |
-| **macOS 13 и новее** | Apple Silicon (M1 и новее) — YaPro_Katya_3-mac.dmg · Mac на Intel — YaPro_Katya_3-mac-intel.dmg |
-| **Android** | RuStore — обновляется магазином · YaPro_Katya_3.apk · с управлением приложениями — YaPro_Katya_3-hands.apk — с сайта, подписаны ключом выпуска |
-
-## Установка
-
-| Где | Как |
-|---|---|
-| **Ubuntu 22.04 / 24.04** | `sudo apt install ./katya3-assistant_X.Y.Z_all.deb` — дальше обновляется сам |
-| **Другой Linux** (Arch, Manjaro, Omarchy, Fedora, openSUSE, ALT, Void, Debian…) | `curl -fsSL https://raw.githubusercontent.com/dwr-git/katya3-app/main/install.sh \| bash` — поставит библиотеки окна и звука вашим менеджером пакетов и саму Катю; удалить — `bash install.sh --remove` |
-| **Windows 10 / 11** | `YaPro_Katya_3-Setup-X.Y.Z-online.exe` (< 30 МБ) или полный `YaPro_Katya_3-Setup-X.Y.Z.exe`; права администратора не нужны |
-| **macOS 13 и новее** | откройте `YaPro_Katya_3-mac.dmg` и перетащите Катю в «Программы» — дальше обновляется сам. Mac пишет «Не удалось проверить разработчика» — нажмите «Готово», затем «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть» (один раз: сборка пока не подписана сертификатом Apple) |
-| **Android** | RuStore, `YaPro_Katya_3.apk` или QR-код в студии → «Подключение» → «Катя на телефоне» |
-| **Сервер, круглосуточно** | тот же `.deb`, затем `sudo katya3-server setup` |
-
-Первый запуск откроет студию на разделе «Мозг»: выберите, где думать ассистенту, — мастер найдёт сервер в сети,
-модель на этом компьютере или подключит облако по ключу. Дальше — первые пять минут.
-
-## Как устроено
-
-<details>
-<summary><b>Для разработчика: из чего состоит программа</b></summary>
-<br>
-
-```mermaid
-flowchart LR
-  subgraph PC["Компьютер · Linux / Windows"]
-    UI["Виджет и студия<br/>ui/ · pywebview"] <-->|WebSocket| Core["Ядро<br/>core/ · Python"]
-    Core --- Ears["Слух<br/>Vosk · GigaAM · VAD · AEC"]
-    Core --- Voice["Голос<br/>Vosk TTS · Piper"]
-    Core --- Tasks["Задачи · руки · навыки · MCP"]
-  end
-  Phone["Телефон<br/>android/ · WebView + Java"]
-  Server["Ядро на сервере<br/>katya3-server"]
-  Site["katya3.local<br/>аккаунт, синхронизация, модели"]
-  LLM["Модели<br/>vLLM · Ollama · облако"]
-  Core <--> LLM
-  Phone <--> LLM
-  Core <-->|синхронизация| Site
-  Phone <-->|синхронизация| Site
-  Server <-->|синхронизация| Site
-  Site --- Bots["Telegram · MAX"]
-```
-
-| Папка | Что внутри |
-|---|---|
-| `core/` | Ядро: слух, голос, разговор и персонажи, модели, руки, задачи, память, синхронизация, сейф, обновления |
-| `ui/` | Окна компьютера: виджет `hud.html`, студия `settings.html` + `studio/*.js`, обёртка `app.py` |
-| `android/` | Приложение Android: интерфейс `assets/www/app.js`, мост и службы на Java; сборка без Gradle |
-| `server/` | Серверы речи и синтеза для своей машины с видеокартой (`install-server.sh`) |
-| `packaging/`, `tools/` | Пакет `.deb`, установщики Windows, выпуск версии одной командой |
-| `data/` | Облики персонажей, встроенные навыки, модель VAD, радио |
-| `tests/` | 1146 наборов проверок: настоящее ядро, окна в Chromium, телефон на подменённом мосте |
-
-</details>
-
-## Разработка
-
-```bash
-pip install -r requirements.txt -r requirements-extra.txt
-python3 core/main.py            # ядро (слух, голос, разговор);  окна — python3 ui/app.py
-tests/run_quick.sh              # быстрые проверки, ~2 минуты — их же гоняет GitHub
-tests/run_all.sh                # все: нужны Playwright с Chromium, espeak-ng, ffmpeg
-tools/build_deb.sh dist         # пакет Linux;  tools/build_win.sh — Windows;  android/tools/build_apk.sh — телефон
-```
-
-Как сообщить об ошибке, предложить правку и правила кода — в CONTRIBUTING.md. Нашли уязвимость — SECURITY.md.
-
-## Поддержать
-
-Понравилось — поставьте ⭐ репозиторию: так Катю находят другие. Нашли ошибку или есть идея —
-откройте issue, отвечаем быстро.
-
-## Авторы
-
-Катя придумал и ведёт katya3.local. Код пишется вместе с Claude (Anthropic) — соавтором
-проекта: его записи в истории помечены строкой `Co-Authored-By: Claude`.
-
-## Лицензия
-
-© 2026 Катя. Все права защищены — см. LICENSE. Сторонние библиотеки, модели и шрифты —
-на условиях своих лицензий; звонки будильника — из Android Open Source Project (Apache 2.0), см. NOTICE.

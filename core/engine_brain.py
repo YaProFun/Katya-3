@@ -141,7 +141,7 @@ class BrainMixin:
         сервер обновлений), net_katya3 (галочка прокси Кати). -> состояние для окна, с проверкой связи."""
         import net
         from updater import DEFAULT_URL
-        url = self.s.get("updates", "url") or DEFAULT_URL           # latest.json — лёгкий публичный файл на сервере Кати
+        url = self.s.get("updates", "url") or DEFAULT_URL           # latest.json — лёгкий публичный файл последнего выпуска на GitHub
         cur = self.s.get("net", "proxy") or ""
         if cmd == "net_proxy":
             try:

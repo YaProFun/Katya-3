@@ -1,6 +1,6 @@
 """№1454 (12.12, Mac): «скриншот при нажатии на жучка не делается, хотя в настройках всё выставлено правильно». «Запись
-экрана» macOS даёт приложению YaPro Katya_3 Осмысление.app — процессу окон; ядро — отдельный процесс в своей сессии, и система может не
-считать его «YaPro Katya_3 Осмысление» (или помнит старый ответ, пока ядро не перезапустят). Теперь снимок для жалобы делает процесс окон
+экрана» macOS даёт приложению YaPro Katya_3.app — процессу окон; ядро — отдельный процесс в своей сессии, и система может не
+считать его «YaPro Katya_3» (или помнит старый ответ, пока ядро не перезапустят). Теперь снимок для жалобы делает процесс окон
 (Api.screen_png, только Mac), ядру уходит готовая картинка; не вышло — ядро пробует само, как раньше."""
 import ast, os, re, sys
 from pathlib import Path
@@ -34,7 +34,7 @@ os.environ["HOME"] = home
 macsys.subprocess = types.SimpleNamespace(run=lambda a, **k: (runs.append(a), types.SimpleNamespace(returncode=0))[1])
 os.environ.pop("KATYA3_APP_BUNDLE", None); fakeq.ok = False
 ok(macsys.tcc_refresh() is False and not runs, "не из приложения (исходники) — не трогаем")
-os.environ["KATYA3_APP_BUNDLE"] = "/Applications/YaPro Katya_3 Осмысление.app"; fakeq.ok = True
+os.environ["KATYA3_APP_BUNDLE"] = "/Applications/YaPro Katya_3.app"; fakeq.ok = True
 ok(macsys.tcc_refresh() is False and not runs, "разрешение действует — не трогаем")
 fakeq.ok = False
 ok(macsys.tcc_refresh() is True and runs == [["tccutil", "reset", "ScreenCapture", "pro.yapro.katya3"]], f"нет — сбросить только своё: {runs}")

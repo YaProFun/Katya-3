@@ -1,4 +1,4 @@
-"""Окно голосом: «спрячься» — виджет в трей, «покажись» — обратно, «отключись» — выйти из YaPro Katya_3 Осмысление совсем.
+"""Окно голосом: «спрячься» — виджет в трей, «покажись» — обратно, «отключись» — выйти из YaPro Katya_3 совсем.
 Живое ядро и настоящая страница виджета (ui/hud.html) в Chromium; окнами вместо ui/app.py управляет поддельный
 pywebview.api — проверяем, что страница зовёт to_tray / from_tray / quit_all, а ядро после «отключись» завершается
 и само, если интерфейс не справился. Плюс разбор фраз (window_phrase) и «имя услышано, а окна нет» (_ui_wake)."""
@@ -102,6 +102,6 @@ finally:
         core.terminate()
     mock.terminate()
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
-ok("Отключаюсь" in log or "выхожу из YaPro Katya_3 Осмысление" in log, "в журнале — почему ядро вышло")
+ok("Отключаюсь" in log or "выхожу из YaPro Katya_3" in log, "в журнале — почему ядро вышло")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

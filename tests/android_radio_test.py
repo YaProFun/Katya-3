@@ -78,7 +78,7 @@ try:
         def say(t, wait=900):
             pg.evaluate("t => ask(t)", t)
             pg.wait_for_timeout(wait)
-            return pg.evaluate("""() => ({ bot: document.querySelector('#bot').textContent, st: radio.state(), log: YaPro Katya_3 Осмысление._radio.log.slice(),
+            return pg.evaluate("""() => ({ bot: document.querySelector('#bot').textContent, st: radio.state(), log: YaPro Katya_3._radio.log.slice(),
                 chip: !document.querySelector('#radiobox').hidden, chipName: document.querySelector('#rchip b').textContent,
                 paused: document.querySelector('#rchip').classList.contains('paused') })""")
 

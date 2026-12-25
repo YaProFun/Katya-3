@@ -79,7 +79,7 @@ class VerifyMixin:
         from urllib.parse import urljoin
         cur = str(url)
         try:
-            with httpx.Client(follow_redirects=False, timeout=15, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление)"}) as c:
+            with httpx.Client(follow_redirects=False, timeout=15, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3)"}) as c:
                 for _ in range(6):
                     why = self._url_inner(t, cur)
                     if why:

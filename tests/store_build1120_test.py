@@ -1,7 +1,7 @@
-"""RuStore (владелец 20.11: модерация отклонила APK за REQUEST_INSTALL_PACKAGES; «третья сборка — можно, если не замедлит
-сборки»). build_apk.sh собирает и третью: YaPro Katya_3 Осмысление-X-store.apk — как основная, но без самообновления (нет разрешения ставить
-пакеты и UpdateProvider), с меткой pro.katya3.store; приложение по ней само обновлений не ищет — обновляет магазин."""
-import os, re, subprocess, sys, tempfile
+"""Телефон — одна сборка (решение владельца 1.0.2): отдельной сборки «для магазинов» и сборки без «рук» больше нет.
+build_apk.sh делает один APK YaPro-Katya3-X.Y.Z.apk: один aapt2 link по одному манифесту, «руки» и самообновление
+(REQUEST_INSTALL_PACKAGES, UpdateProvider) — в каждом. Приложение больше не спрашивает у моста про магазин."""
+import os, sys
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 bad = 0
@@ -14,23 +14,17 @@ def ok(c, m):
 
 
 sh = (ROOT / "android/tools/build_apk.sh").read_text(encoding="utf-8")
-py = re.search(r"<<'PY'\n(.*?)\nPY\n", sh, re.S).group(1)
-tmp = Path(tempfile.mkdtemp())
-r = subprocess.run([sys.executable, "-c", py, str(ROOT / "android/AndroidManifest.xml"), str(tmp / "base.xml"), str(tmp / "store.xml")],
-                   capture_output=True, text=True)
-ok(r.returncode == 0, "манифесты собираются " + r.stderr[-200:])
+ok(sh.count("aapt2") >= 2 and sh.count(" link ") == 1, "ресурсы линкуются один раз — по одному манифесту")
+ok("-hands" not in sh and "-store" not in sh and "hands.apk" not in sh and "store.apk" not in sh, "нет отдельных имён для «магазина» и сборки без «рук»")
+ok('APK="$OUT/YaPro-Katya3-$VER.apk"' in sh and 'sign --ks "$KS"' in sh and 'apksigner" verify' in sh, "имя файла и проверка подписи — как у единственного выпуска")
+ok('fgs_type.py" "$B/base.apk"' in sh, "тип службы поправлен в единственной собранной основе")
+ok("<<'PY'" not in sh, "текста питона внутри скрипта уже нет")
 full = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
-base, store = (tmp / "base.xml").read_text(encoding="utf-8"), (tmp / "store.xml").read_text(encoding="utf-8")
-ok("REQUEST_INSTALL_PACKAGES" in base and "UpdateProvider" in base, "основная — с самообновлением, как раньше")
-ok("REQUEST_INSTALL_PACKAGES" not in store and "UpdateProvider" not in store and ".Hands" not in store, "для магазинов — без самообновления и без «рук»")
-ok('<meta-data android:name="pro.katya3.store" android:value="1"/>' in store and store.count("</application>") == 1, "метка сборки для магазинов")
-ok(len(store.splitlines()) >= len(full.splitlines()) - 12, "остальное — то же")
-ok('for V in base hands store; do' in sh and 'YaPro Katya_3 Осмысление-$VER-store.apk' in sh and '"$B/base-store.apk"' in sh, "три APK одной подписью")
-br = (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8")
-ok('.put("store", store())' in br and 'ai.metaData.get("pro.katya3.store")' in br, "приложение знает, что оно из магазина")
+ok("REQUEST_INSTALL_PACKAGES" in full and "UpdateProvider" in full, "в единой сборке есть самообновление")
+ok(".Hands" in full and "pro.katya3.store" not in full, "«руки» есть, метки магазина нет")
+br = (ROOT / "android/src/pro/yapro/katya3/Bridge.java").read_text(encoding="utf-8")
+ok('.put("store"' not in br and "private boolean store()" not in br and "pro.katya3.store" not in br, "мост больше не сообщает про магазин")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("if (inf.store) {" in app and "Обновления приходят через магазин приложений" in app, "из магазина — само обновлений не ищет")
-fb = (ROOT / "tools/files_branch.sh").read_text(encoding="utf-8")
-ok('"$DIR"/YaPro Katya_3 Осмысление-*.apk' in fb and "store" in fb, "папка выпуска: и сборка для магазинов")
+ok("inf.store" not in app and "Обновления приходят через магазин приложений" not in app, "интерфейс телефона не ищет ветку магазина")
 print("ИТОГ:", "всё в порядке" if not bad else f"ошибок {bad}")
 sys.exit(1 if bad else 0)

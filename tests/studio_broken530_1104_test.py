@@ -58,7 +58,7 @@ with sync_playwright() as p:
         else:
             ok(errs and "dw-e2e" not in errs[0] and pg.evaluate("!window.__studioReady"), f"смесь версий: студия падает при загрузке ({errs[:1]})")
             ok(conn.strip() == "ядро на связи", f"но ядро на связи — так и написано, а не «нет связи с ядром» ({conn!r})")
-            ok("Студия загрузилась не целиком" in ban and "katya3.js" in ban and "Переустановите YaPro Katya_3 Осмысление поверх" in ban and "сохранятся" in ban,
+            ok("Студия загрузилась не целиком" in ban and "katya3.js" in ban and "Переустановите YaPro Katya_3 поверх" in ban and "сохранятся" in ban,
                f"плашка: какой файл и что делать: {ban[:160]!r}")
             js = [c for c in pg.evaluate("calls") if c[0] == "js_errors"]
             ok(js and "студия не загрузилась целиком" in js[0][1]["errors"][0] and any("katya3.js" in x for x in js[0][1]["errors"]),

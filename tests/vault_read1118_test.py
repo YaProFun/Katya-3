@@ -128,7 +128,7 @@ with sync_playwright() as p:
     ph.click("#sf-show"); ph.wait_for_timeout(150)
     t = ph.inner_text("#sf-pv")
     ok(ph.locator("#sf-pv .sp-kv").count() == 7 and "Серверы" in t and all(s not in t for s in SECRETS), "телефон: «Показать» — страница как документ, секреты точками")
-    ph.evaluate("window._copies = []; YaPro Katya_3 Осмысление.copy = (x) => { window._copies.push(x); return true; }; 0")
+    ph.evaluate("window._copies = []; YaPro Katya_3.copy = (x) => { window._copies.push(x); return true; }; 0")
     ph.click("#sf-pv .sp-kv:has-text('Код домофона') .sp-ib"); ph.wait_for_timeout(100)
     ok(ph.evaluate("window._copies[0]") == "4711", "телефон: «Скопировать» у ряда")
     ok(ph.evaluate("document.documentElement.scrollWidth <= innerWidth"), "телефон: без прокрутки вбок")

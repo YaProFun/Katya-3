@@ -177,7 +177,7 @@ run(e, ("text", "раз два три"))
 br = [k for ev, k in e.events if ev == "intro" and k.get("step") == "brain"]
 ok(br and br[0].get("page") == "brain" and "try" not in steps(e) and "Claude" in br[0].get("text", "") and "подарок" in br[0].get("text", "") and "бесплатн" not in br[0].get("text", ""), "без мозга — мягкий выбор в «Мозге», фраз не предлагает")
 ok(any("я открыла" in t.lower() for t in e.said), f"женский род: {[t for t in e.said if 'открыл' in t]}")
-# 5б. 0.69: мозга нет, но мозг YaPro Katya_3 Осмысление подключается сам (автоподключение), а пока — пробный разговор: студию не открываем,
+# 5б. 0.69: мозга нет, но мозг YaPro Katya_3 подключается сам (автоподключение), а пока — пробный разговор: студию не открываем,
 # говорим, что можно спрашивать сразу, и предлагаем фразы
 e = make(llm=False)
 run(e, ("text", "раз два три"))

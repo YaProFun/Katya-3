@@ -104,15 +104,17 @@ ok('go.textContent = "Обновить"' in nw and "#up-check" in nw and "downlo
 
 # ---------- №818, №820: телефон
 tools = (ROOT / "android/www-src/app/12-tools.js").read_text(encoding="utf-8")
-ok("HANDS_APK" not in tools and "a.hands_apk" in tools and "UPD_URL" in tools.split("async function handsUrl")[1][:300],
-   "«с руками» — файл из описания выпуска, нет его — страница «Скачать» и подсказка")
-bt = (ROOT / "android/src/pro/katya3/app/BtMic.java").read_text(encoding="utf-8")
+st = (ROOT / "android/www-src/app/15-leisure-settings.js").read_text(encoding="utf-8")
+ok("HANDS_APK" not in tools and "a.hands_apk" not in tools and "handsUrl" not in tools
+   and 'const UPD_URL = "https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json"' in st,
+   "одна сборка на всех: отдельных «версий с руками» и ссылок на них в настройках больше нет")
+bt = (ROOT / "android/src/pro/yapro/katya3/BtMic.java").read_text(encoding="utf-8")
 off = bt.split("static void offNow")[1]
 ok("clearCommunicationDevice" in off and "stopBluetoothSco" in off.split("clearCommunicationDevice")[-1], "канал гарнитуры выключается и старым способом")
-ok("static String info(" in bt and "audioInfo" in (ROOT / "android/src/pro/katya3/app/Bridge.java").read_text(encoding="utf-8"),
+ok("static String info(" in bt and "audioInfo" in (ROOT / "android/src/pro/yapro/katya3/Bridge.java").read_text(encoding="utf-8"),
    "отчёт телефона знает громкость и куда идёт звук")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("audio: audioInfo()" in app and "async function handsUrl" in app, "app.js пересобран из частей")
+ok("audio: audioInfo()" in app and "handsUrl" not in app and "a.hands_apk" not in app, "app.js пересобран из частей и без отдельной сборки с руками")
 
 print("\n" + ("❌ Ошибок: %d" % len(fails) if fails else "✅ Всё в порядке"))
 sys.exit(1 if fails else 0)

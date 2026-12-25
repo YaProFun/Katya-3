@@ -32,7 +32,7 @@ OWNER = {"connected": True, "tail": "ab12", "active": True, "percent": 80, "bala
                      "invites": [{"code": "ABCD-EFGH", "name": "Пётр", "until": now + 86400 * 10}]}}
 MEMBER = dict(OWNER, company=dict(OWNER["company"], role="member", lim=5, spent_month=4.6, seats=None, invites=None))
 NONE = {"connected": True, "tail": "zz99", "active": True, "percent": 60, "balance": 3, "turns": 600, "per_taler": 200, "label": "Мой ключ",
-        "service": "YaPro Katya_3 Осмысление Облако", "pay": [], "topup": ""}
+        "service": "YaPro Katya_3 Облако", "pay": [], "topup": ""}
 CORE = r"""
 (() => { window.calls = []; window.__CS = %s; window.SS = %s;
   const merge = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object") merge(a[k], b[k]); else a[k] = b[k]; } return a; };
@@ -162,7 +162,7 @@ with sync_playwright() as p:
     if SHOT:
         pg.locator("#tm-co").screenshot(path=str(Path(SHOT) / "company-create.png"))
     pg.close()
-    # 30.11 (владелец: «Катя давно работает на мозгах YaPro Katya_3 Осмысление — а первый шаг велит открыть „Мозг“ и подключить модель… дальше
+    # 30.11 (владелец: «Катя давно работает на мозгах YaPro Katya_3 — а первый шаг велит открыть „Мозг“ и подключить модель… дальше
     # не понимаю»): вошедший аккаунтом katya3.local заводит компанию прямо здесь, как и с ключом
     pg = page(dict(NONE, account=True, site=True, tail=""))
     pg.evaluate("() => { const b = document.querySelector('nav button[data-p=team]'); b.hidden = false; b.click(); }"); pg.wait_for_timeout(500)
@@ -171,10 +171,10 @@ with sync_playwright() as p:
     pg.close()
     pg = page({"connected": False})
     pg.evaluate("() => { const b = document.querySelector('nav button[data-p=team]'); b.hidden = false; b.click(); }"); pg.wait_for_timeout(500)
-    ok(pg.is_visible("#cz-brain") and "Подключить облако YaPro Katya_3 Осмысление" in pg.inner_text("#cz-brain") and "счёт YaPro Katya_3 Осмысление" in pg.inner_text("#tm-co"),
-       "облака YaPro Katya_3 Осмысление нет — сказано зачем (счёт для ответов сотрудников) и одна кнопка «Подключить облако YaPro Katya_3 Осмысление»")
+    ok(pg.is_visible("#cz-brain") and "Подключить облако YaPro Katya_3" in pg.inner_text("#cz-brain") and "счёт YaPro Katya_3" in pg.inner_text("#tm-co"),
+       "облака YaPro Katya_3 нет — сказано зачем (счёт для ответов сотрудников) и одна кнопка «Подключить облако YaPro Katya_3»")
     pg.click("#cz-brain"); pg.wait_for_timeout(500)
-    ok(pg.is_visible("#p-brain"), "кнопка ведёт прямо в подключение облака (раздел «Мозг», мастер «Подключить мозг YaPro Katya_3 Осмысление»)")
+    ok(pg.is_visible("#p-brain"), "кнопка ведёт прямо в подключение облака (раздел «Мозг», мастер «Подключить мозг YaPro Katya_3»)")
     pg.close()
     pg = page(dict(OWNER, site=True, account=True, company=dict(OWNER["company"], own_wallet=True)))
     t = pg.inner_text("#cloud-card")

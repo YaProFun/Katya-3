@@ -1,4 +1,4 @@
-"""Телефон: прокси для серверов YaPro Katya_3 Осмысление. Java-часть (NetProxy — без зависимостей от Android) — на обычной JDK против
+"""Телефон: прокси для серверов YaPro Katya_3. Java-часть (NetProxy — без зависимостей от Android) — на обычной JDK против
 того же стенда, что и компьютер: свой «katya3.local» по HTTPS, SOCKS5 с логином, HTTP-прокси (CONNECT).
 Интерфейс (app.js) — в Chromium: разбор адреса, скрытый пароль, нерабочий прокси не сохраняется, адреса своего сайта."""
 import os, shutil, subprocess, sys, tempfile

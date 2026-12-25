@@ -1,6 +1,6 @@
-"""Идея №144 (05.11): «новичок долго не понимал, что включать в настройках Android после „Включить“ в YaPro Katya_3 Осмысление — пять раз
+"""Идея №144 (05.11): «новичок долго не понимал, что включать в настройках Android после „Включить“ в YaPro Katya_3 — пять раз
 переключался между экранами». Теперь у «Управлять приложениями» — шаги с названиями пунктов как на экране (у Xiaomi,
-Samsung, Huawei — их подписи), что делать, если YaPro Katya_3 Осмысление серый («Ограниченная настройка» Android 13+), и «Что-то не так?»."""
+Samsung, Huawei — их подписи), что делать, если YaPro Katya_3 серый («Ограниченная настройка» Android 13+), и «Что-то не так?»."""
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -35,14 +35,14 @@ with sync_playwright() as p:
         t = pg.evaluate("() => { const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }")
         n = pg.evaluate("() => document.querySelectorAll('#hands-card .hguide > li').length")
         if sdk >= 33:
-            ok(n == 3 and "Разрешить ограниченные настройки" in t and "Пункта ⋮ нет?" in t and want in t and "Использовать YaPro Katya_3 Осмысление" in t,
+            ok(n == 3 and "Разрешить ограниченные настройки" in t and "Пункта ⋮ нет?" in t and want in t and "Использовать YaPro Katya_3" in t,
                f"Android {sdk}, {dev.split()[0]}: три шага, «Разрешить ограниченные настройки», куда нажать — «{want}»: {n}")
-            ok(pg.evaluate("!!document.querySelector('#hands-app') && !!document.querySelector('#hands-go')"), "две кнопки: «1. Страница YaPro Katya_3 Осмысление», «2. Включить»")
+            ok(pg.evaluate("!!document.querySelector('#hands-app') && !!document.querySelector('#hands-go')"), "две кнопки: «1. Страница YaPro Katya_3», «2. Включить»")
         else:
             ok(n == 2 and "ограниченные" not in t and want in t, f"Android {sdk}: без шага про ограниченные настройки: {n}")
         pg.evaluate("() => document.querySelector('#hands-card .hfaq').open = true"); pg.wait_for_timeout(100)
         t = pg.evaluate("() => document.querySelector('#hands-card').innerText")
-        ok("YaPro Katya_3 Осмысление серый" in t and "Автозапуск" in t and "полный контроль" in t, f"«Что-то не так?» — серый, выключилось, предупреждение Android")
+        ok("YaPro Katya_3 серый" in t and "Автозапуск" in t and "полный контроль" in t, f"«Что-то не так?» — серый, выключилось, предупреждение Android")
         if os.environ.get("KATYA3_SHOTS") and sdk == 33:
             pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "phone-hands144.png"), full_page=True)
         pg.close()

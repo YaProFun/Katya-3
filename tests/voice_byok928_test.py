@@ -1,6 +1,6 @@
-"""№928 и идея №363 (20.11, телефон 0.9.73): своя модель по API (мозг), а слух — облако YaPro Katya_3 Осмысление своим ключом. В телефоне нет
+"""№928 и идея №363 (20.11, телефон 0.9.73): своя модель по API (мозг), а слух — облако YaPro Katya_3 своим ключом. В телефоне нет
 своего синтеза речи — ответы шли только текстом («мой голос записывает, а твоего не слышно»); помогала лишь установка
-«Синтеза речи Google». Теперь тот же ключ облака озвучивает ответы — как было с мозгом YaPro Katya_3 Осмысление."""
+«Синтеза речи Google». Теперь тот же ключ облака озвучивает ответы — как было с мозгом YaPro Katya_3."""
 import os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -31,10 +31,10 @@ with sync_playwright() as p:
         const c = cloudVoice();
         return { a, b, c }; }""")
     ok(r["a"] and r["a"]["url"] == "https://katya3.local/dwrapp/cloud.php?p=" and r["a"]["key"] == "dw-test",
-       f"своя модель + слух облаком YaPro Katya_3 Осмысление — голос облака тем же ключом: {r['a']}")
+       f"своя модель + слух облаком YaPro Katya_3 — голос облака тем же ключом: {r['a']}")
     ok(r["b"] is None and r["c"] is None, "без ключа облака (свой сервер слуха, слух устройства) — как раньше")
     src = (ROOT / "android/www-src/app/06-ears-voice.js").read_text(encoding="utf-8")
-    ok('(S.tts.engine === "system" && !ttsOk())) ? cloudVoice()' in src, "голос облака — только когда своего голоса в телефоне нет или выбран «Голос YaPro Katya_3 Осмысление»")
+    ok('(S.tts.engine === "system" && !ttsOk())) ? cloudVoice()' in src, "голос облака — только когда своего голоса в телефоне нет или выбран «Голос YaPro Katya_3»")
     ok(not errs, f"без ошибок страницы {errs[:2]}")
     b.close()
 print("ИТОГ:", "всё прошло" if not fails else f"{len(fails)} ошибок")

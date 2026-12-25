@@ -18,7 +18,7 @@ FC = "https://api.open-meteo.com/v1/forecast"
 if __import__("os").environ.get("KATYA3_WEATHER_API"):        # проверки («Базовый разговор»): свой open-meteo
     GEO = __import__("os").environ["KATYA3_WEATHER_API"].rstrip("/") + "/v1/search"
     FC = __import__("os").environ["KATYA3_WEATHER_API"].rstrip("/") + "/v1/forecast"
-UA = {"User-Agent": "Mozilla/5.0 YaPro Katya_3 Осмысление"}
+UA = {"User-Agent": "Mozilla/5.0 YaPro Katya_3"}
 WMO = {0: "ясно", 1: "в основном ясно", 2: "переменная облачность", 3: "пасмурно", 45: "туман", 48: "изморозь", 51: "морось",
        53: "морось", 55: "сильная морось", 61: "небольшой дождь", 63: "дождь", 65: "сильный дождь", 66: "ледяной дождь",
        67: "ледяной дождь", 71: "небольшой снег", 73: "снег", 75: "сильный снег", 77: "снежная крупа", 80: "ливень", 81: "ливни",
@@ -292,7 +292,7 @@ def say(where, f, day=0, ask=None):
 METNO = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
 if __import__("os").environ.get("KATYA3_WEATHER_API"):        # проверки: второй сервис — тот же подставной (или его нет)
     METNO = __import__("os").environ.get("KATYA3_METNO_API") or ""
-METNO_UA = {"User-Agent": "YaPro Katya_3 Осмысление/1.1 https://katya3.local"}       # MET Norway просит назвать приложение (их условия)
+METNO_UA = {"User-Agent": "YaPro Katya_3/1.1 https://katya3.local"}       # MET Norway просит назвать приложение (их условия)
 SPREAD = 5                                                         # на столько градусов и больше — «сервисы расходятся»
 
 

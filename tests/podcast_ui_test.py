@@ -59,7 +59,7 @@ EP = {"id": "a1b2c3d4e5", "title": "Невидимки: как открыли в
 STOP = {"id": "f0f0f0f0f0", "title": "Как работает память", "status": "stopped", "created": 1762840000, "hosts": EP["hosts"], "lines": [], "minutes": 10, "style": "deep"}
 ITEMS = [{"id": EP["id"], "title": EP["title"], "status": "done", "created": EP["created"], "duration": EP["duration"], "audio": True},
          {"id": STOP["id"], "title": STOP["title"], "status": "stopped", "created": STOP["created"], "duration": 0, "audio": False}]
-EST = {"minutes": 10, "talers": 0.046, "rub": 3.7, "answers": 9, "voice": "голоса YaPro Katya_3 Осмысление", "wait": 4, "cloud": True, "long": False}
+EST = {"minutes": 10, "talers": 0.046, "rub": 3.7, "answers": 9, "voice": "голоса YaPro Katya_3", "wait": 4, "cloud": True, "long": False}
 
 CORE = """(() => { const ready = () => { if (!window.core) return setTimeout(ready, 5);
   core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
@@ -127,7 +127,7 @@ with sync_playwright() as p:
             src = pg.inner_text("#pd-src")
             ok("лекция.pdf" in src and "глава.epub" in src and "youtu.be/abc123" in src and "видео" in src and "страница" in src,
                f"материал — списком: файлы с размером, ссылки: {src!r}")
-            ok("0,046 талера" in pg.inner_text("#pd-cost") and "через 4" in pg.inner_text("#pd-cost") and "голоса YaPro Katya_3 Осмысление" in pg.inner_text("#pd-cost"),
+            ok("0,046 талера" in pg.inner_text("#pd-cost") and "через 4" in pg.inner_text("#pd-cost") and "голоса YaPro Katya_3" in pg.inner_text("#pd-cost"),
                f"цена и время до старта: {pg.inner_text('#pd-cost')!r}")
             e = pg.evaluate("CALLS.filter(c => c[0] === 'podcast_estimate').pop()[1]")
             ok(e["urls"] == 2 and len(e["files"]) == 2 and e["files"][0]["size"] > 300_000, f"оценка знает о файлах и ссылках: {e}")

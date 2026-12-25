@@ -25,8 +25,8 @@ low = lambda n, **a: D.lower({"name": n, "args": a})  # noqa: E731
 s = low("close", op="send", to="маме", text="Задержусь на полчаса", remind_when="", who="x", video=True)
 ok(s["name"] == "close_send" and s["args"] == {"to": "маме", "text": "Задержусь на полчаса"} and s["_as"] == "close",
    f"send → close_send, пустое и чужое — прочь: {s}")
-g = low("close", op="send", to="Семья", text="Едем на дачу", remind_when="в субботу в 10", files=["/home/a/YaPro Katya_3 Осмысление/план.pdf"])
-ok(g["args"] == {"to": "Семья", "text": "Едем на дачу", "remind_when": "в субботу в 10", "files": ["/home/a/YaPro Katya_3 Осмысление/план.pdf"]},
+g = low("close", op="send", to="Семья", text="Едем на дачу", remind_when="в субботу в 10", files=["/home/a/YaPro Katya_3/план.pdf"])
+ok(g["args"] == {"to": "Семья", "text": "Едем на дачу", "remind_when": "в субботу в 10", "files": ["/home/a/YaPro Katya_3/план.pdf"]},
    "группа с напоминанием всем и файлами — как у узкого")
 ok(low("close", op="read", who="Андрей")["name"] == "close_read" and low("close", op="read")["args"] == {}, "read → close_read (пусто — все)")
 c = low("close", op="call", to="маме", video=True)
@@ -78,7 +78,7 @@ class _C:
 full, lean = CL.Close.prompt(_C()), CL.Close.prompt(_C(), lean=True)
 ok("close_send" in full and "Мама" in full, "без крупного — подсказка как была")
 ok("Мама, Андрей" in lean and "close_send" not in lean and "Людмила" not in lean and len(lean) < len(full) / 2,
-   f"с крупным — только имена и «через YaPro Katya_3 Осмысление» ({len(full)} → {len(lean)} знаков)")
+   f"с крупным — только имена и «через YaPro Katya_3» ({len(full)} → {len(lean)} знаков)")
 ap = (ROOT / "core/answer_prompt.py").read_text(encoding="utf-8")
 ok('self.close.prompt(lean="close" in _dm.big_on(self.s.get) and self.s.get("llm", "lean_rules") is not False)' in ap,
    "короткая подсказка — по включённым крупным, а не по ходу (кэш начала запроса)")
@@ -91,7 +91,7 @@ ok('{ name: "close", description: skill("close")' in part and 'enum: ["send", "r
    "телефон: описание из общего файла, op с where и wave")
 for op, n in (("send", "close_send"), ("read", "close_read"), ("call", "close_call"), ("where", "close_where"), ("wave", "close_wave")):
     ok(f'op === "{op}") r = ["{n}"' in part, f"телефон: {op} → {n}")
-ok("if (leanRules()) return \"БЛИЗКИЕ (через YaPro Katya_3 Осмысление — действием close)" in cl and 'return bigView("БЛИЗКИЕ' in cl,
+ok("if (leanRules()) return \"БЛИЗКИЕ (через YaPro Katya_3 — действием close)" in cl and 'return bigView("БЛИЗКИЕ' in cl,
    "телефон: подсказка с крупным — только имена; без lean — узкие имена видом крупных (личная часть не проходит bigView)")
 sk = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))["close"]
 ok("where" in sk.get("phone", "") and "wave" in sk.get("phone", "") and "where" not in sk["text"] and "files" in sk.get("pc", ""),

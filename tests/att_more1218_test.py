@@ -82,7 +82,7 @@ while k < 30:
 ok("".join(chunks) == doc1, f"ревью 1.2.1: русский текст кусками — без дыр и повторов, склеивается в файл целиком ({len(chunks)} кусков)")
 ok("конец файла" in TD.t_read_file({"path": "Входящие/длинный.txt", "part": 99}, ctx), "part за концом — «это уже конец файла»")
 try:
-    TD.t_read_file({"path": "C:\\Users\\Михаил\\Documents\\YaPro Katya_3 Осмысление\\Assistant\\HomeChats\\12-18.12.2026.txt"}, ctx)
+    TD.t_read_file({"path": "C:\\Users\\Михаил\\Documents\\YaPro Katya_3\\Assistant\\HomeChats\\12-18.12.2026.txt"}, ctx)
     msg = ""
 except ToolError as e:
     msg = str(e)

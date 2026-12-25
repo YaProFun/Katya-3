@@ -5,7 +5,7 @@
 2. Окно: «Все» и по строке на персонажа → выбор из подключённых («как у всех» у персонажа) → llm.persona / llm.active.
 3. «Подключить по ключу»: плитка сервиса → ключ → ВЕСЬ список моделей с поиском и «рекомендую» → проверка живым вопросом →
    кому. Та же пара «сервис + ключ + модель» — тот же профиль. «Свой адрес» — любой сервис «как OpenAI».
-4. Подстраховка (llm.key_fallback, по умолчанию да): сервис по ключу не ответил — отвечает YaPro Katya_3 Осмысление, одной фразой почему;
+4. Подстраховка (llm.key_fallback, по умолчанию да): сервис по ключу не ответил — отвечает YaPro Katya_3, одной фразой почему;
    своя модель (LM Studio) — по-прежнему только с согласия (own_fallback)."""
 import json, os, sys, tempfile
 from pathlib import Path
@@ -23,7 +23,7 @@ def ok(c, m):
 
 
 S = {"llm": {"active": "katya3-cloud", "profiles": {
-    "katya3-cloud": {"name": "YaPro Katya_3 Осмысление Облако", "kind": "openai", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "model": "chat", "cloud": True, "title": "DWR Chat Qwen 3.8"},
+    "katya3-cloud": {"name": "YaPro Katya_3 Облако", "kind": "openai", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "model": "chat", "cloud": True, "title": "DWR Chat Qwen 3.8"},
     "lm": {"name": "LM Studio — qwen3-8b", "kind": "openai", "base_url": "http://127.0.0.1:1234/v1", "model": "qwen3-8b"}},
     "persona": {}, "persona_model": {}, "key_fallback": True}, "ui": {"news_seen": "99.0.0", "welcome": "done"}}
 PERS = [{"id": "katya", "name": "Катя", "color": "#7a7ff0", "tagline": "твоя помощница"}, {"id": "patrick", "name": "Катерина", "color": "#4BE3A1", "tagline": "друг"},
@@ -55,8 +55,8 @@ with sync_playwright() as p:
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&skin=neusky")
     pg.wait_for_timeout(1800)
     pg.evaluate("() => { const w = document.querySelector('#wlc'); if (w) w.remove(); }")
-    ok(pg.is_visible("#hm-brain") and pg.inner_text("#hm-brain").strip().endswith("YaPro Katya_3 Осмысление") and "Qwen" not in pg.inner_text("#hm-brain"),
-       f"на «Главной» — чем думает Катя; облако — просто «YaPro Katya_3 Осмысление», без модели сервера (владелец 15.11): {pg.inner_text('#hm-brain')!r}")
+    ok(pg.is_visible("#hm-brain") and pg.inner_text("#hm-brain").strip().endswith("YaPro Katya_3") and "Qwen" not in pg.inner_text("#hm-brain"),
+       f"на «Главной» — чем думает Катя; облако — просто «YaPro Katya_3», без модели сервера (владелец 15.11): {pg.inner_text('#hm-brain')!r}")
     pg.click("#hm-brain")
     pg.wait_for_timeout(300)
     rows = pg.locator("#br-body .br-row")
@@ -159,11 +159,11 @@ class E:
 
 
 e = E()
-dw = {"name": "YaPro Katya_3 Осмысление Облако", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True, "model": "chat"}
+dw = {"name": "YaPro Katya_3 Облако", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True, "model": "chat"}
 e.s = Sett({"profiles": {"katya3-cloud": dw}, "key_fallback": True, "own_fallback": False, "tools_modes": {}})
 kimi = {"name": "Kimi — kimi-k2", "base_url": "https://api.moonshot.ai/v1", "model": "kimi-k2"}
 fb = EA.AnswerMixin._own_fallback(e, kimi, Exception("402 Payment Required: quota exceeded"))
-ok(fb and fb.get("cloud") and notes and "«Kimi» не ответил (кончились деньги на ключе)" in notes[-1], f"Kimi без денег — ответил YaPro Katya_3 Осмысление: {notes[-1:]}")
+ok(fb and fb.get("cloud") and notes and "«Kimi» не ответил (кончились деньги на ключе)" in notes[-1], f"Kimi без денег — ответил YaPro Katya_3: {notes[-1:]}")
 ok(EA.AnswerMixin._own_fallback(e, kimi, Exception("400 bad request: messages invalid")) is None, "ошибка запроса (не связь и не ключ) — не подменяем")
 e.s.llm["key_fallback"] = False
 ok(EA.AnswerMixin._own_fallback(e, kimi, Exception("connect error")) is None, "подстраховку выключили — не подменяем")

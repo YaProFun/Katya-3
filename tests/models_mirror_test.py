@@ -47,7 +47,7 @@ site = www / "dwrapp"
 deb = tmp / "katya3-assistant_99.2.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os.urandom(3000))
 env = dict(os.environ, KATYA3_SRC_ALPHACEPHEI=f"{base}/alpha", KATYA3_SRC_HF=f"{base}/hf")
 r = subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), str(deb), str(site), "--models"], capture_output=True, text=True, env=env)
-man = json.loads((site / "latest.json").read_text())
+man = json.loads((site / "YaPro-Katya3-latest.json").read_text())
 m = man.get("models", {})
 ok(r.returncode == 0 and man["version"] == "99.2.0" and {"gigaam", "vosk_tts", "piper"} <= set(m), "publish_update --models: пакет и модели в папке сайта")
 ok(m["vosk_tts"]["name"] == "vosk-model-tts-ru-0.10-multi" and man["mirrors"]["vosk_tts"] == m["vosk_tts"]["url"]
@@ -60,10 +60,10 @@ ok(len(m["piper"]["files"]) == 8, "Piper: 4 голоса с суммами")
 if real_vosk:
     ok(m.get("vosk_small", {}).get("sha256") == "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4", "модель имён Vosk — с проверкой суммы")
 r2 = subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), str(site), "--models"], capture_output=True, text=True, env=env)
-man2 = json.loads((site / "latest.json").read_text())
+man2 = json.loads((site / "YaPro-Katya3-latest.json").read_text())
 ok(r2.returncode == 0 and man2["version"] == "99.2.0" and man2["sha256"] == man["sha256"], "повторный запуск без пакета: версия и пакет не тронуты")
 
-url = f"{base}/dwrapp/latest.json"
+url = f"{base}/dwrapp/YaPro-Katya3-latest.json"
 class S:
     def get(self, *k): return url if k == ("updates", "url") else None
 u = Updater(S(), "0.11.2", tmp / "st")
@@ -107,4 +107,4 @@ ok(u2.model("piper") and u2.model("gigaam"), "сайт недоступен — 
 
 class Old:
     def get(self, *k): return "https://katya3.local/dwr/latest.json" if k == ("updates", "url") else None
-ok(Updater(Old(), "0.11.2", tmp / "st2").url == DEFAULT_URL == "https://katya3.local/dwrapp/latest.json", "старый адрес dwr → dwrapp")
+ok(Updater(Old(), "0.11.2", tmp / "st2").url == DEFAULT_URL == "https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json", "старый адрес dwr → GitHub Releases")

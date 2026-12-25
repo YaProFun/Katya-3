@@ -1,7 +1,7 @@
 #!/bin/bash
 # Сборка установщика Windows:
-#   tools/build_win.sh            → dist/YaPro-Katya3-Setup-X.Y.Z.exe          полный (~150 МБ), при установке ничего не качает
-#   tools/build_win.sh --online   → dist/YaPro-Katya3-Setup-X.Y.Z-online.exe   компактный (<30 МБ): Python и программа внутри,
+#   tools/build_win.sh            → dist/YaPro-Katya3-Setup-X.Y.Z-full.exe   полный (~170 МБ), при установке ничего не качает
+#   tools/build_win.sh --online   → dist/YaPro-Katya3-Setup-X.Y.Z-lite.exe   компактный (~29 МБ): Python и программа внутри,
 #                                   библиотеки (~100 МБ) скачиваются с PyPI при установке по requirements-win.lock
 # Нужно: makensis (apt install nsis), uv, ImageMagick не обязателен (иконка лежит готовой).
 # Python для Windows — python-build-standalone (скачивается один раз в кэш), библиотеки — колёса win_amd64.
@@ -62,11 +62,11 @@ if [ "$ONLINE" = 1 ]; then
   # на PyPI у двух крошечных библиотек нет готовых колёс (только исходники) — везём колёса с собой,
   # чтобы установка ничего не собирала (packaging/windows/wheels, сделаны `uv build --wheel`)
   cp -r "$ROOT/packaging/windows/wheels" "$STAGE/app/wheels"
-  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-online.exe"
+  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-lite.exe"
   makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DONLINE=1 -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/katya3.nsi"
 else
   printf '%s' "$PYSTAMP" > "$STAGE/python/katya-python.stamp"
-  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION.exe"
+  OUT="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-full.exe"
   makensis -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUT="$OUT" -DPYSTAMP="$PYSTAMP" "$ROOT/packaging/windows/katya3.nsi"
 fi
 ls -la "$OUT"

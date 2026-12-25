@@ -344,7 +344,7 @@ try:
           document.querySelector('nav button[data-p=devices]').click(); }""", link3)
         pg.wait_for_timeout(700)
         ok(pg.is_visible("#dv-home") and pg.get_attribute("#dv-ways [data-way=home]", "aria-selected") == "true",
-           "входа в YaPro Katya_3 Осмысление нет — в «Как связать устройства» сразу открыт способ «Дома по Wi-Fi»")
+           "входа в YaPro Katya_3 нет — в «Как связать устройства» сразу открыт способ «Дома по Wi-Fi»")
         ok("ещё и напрямую, без интернета" in pg.inner_text("#dv-ways") and "везде, где есть интернет" in pg.inner_text("#dv-ways"),
            "два способа рядом — и чем отличаются")
         pg.locator("#dv-ways").screenshot(path=str(Path(os.environ.get("KATYA3_SHOTS") or tmp) / "home-studio-ways.png"))

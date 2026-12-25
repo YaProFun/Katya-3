@@ -31,18 +31,19 @@ N = json.loads((ROOT / "data/whatsnew.json").read_text(encoding="utf-8"))
 ok(N and all(r.get("pc") and r.get("phone") and r.get("items") for r in N) and all(i.get("title") and i.get("text") and i.get("where") for r in N for i in r["items"]),
    "whatsnew.json: у выпусков — версии компьютера и телефона, у пунктов — заголовок, текст и где")
 ok(N[0]["pc"] == VERSION, f"верхний выпуск — текущая версия компьютера ({N[0]['pc']} = {VERSION})")
-bi = (ROOT / "android/src/pro/katya3/app/BuildInfo.java").read_text(encoding="utf-8")
+bi = (ROOT / "android/src/pro/yapro/katya3/BuildInfo.java").read_text(encoding="utf-8")
 ok(f'"{N[0]["phone"]}"' in bi, "и телефона")
 r = news.releases("0.38.21", VERSION)
-PC_RELS = [x["pc"] for x in N if any("pc" in i["where"] for i in x["items"])]       # выпуски, где есть новое для компьютера
-ok([x["version"] for x in r] == [v for v in PC_RELS if news.ver_key(v) > news.ver_key("0.38.21")][:3] and all("pc" in i["where"] for x in r for i in x["items"]),
+PC_RELS = sorted((x["pc"] for x in N if any("pc" in i["where"] for i in x["items"])), key=news.ver_key, reverse=True)  # новое сверху; один номер может встречаться дважды — в истории
+PC_OK = [v for v in PC_RELS if news.ver_key("0.38.21") < news.ver_key(v) <= news.ver_key(VERSION)]  # потолок — текущая версия, как в news.releases
+ok([x["version"] for x in r] == PC_OK[:3] and all("pc" in i["where"] for x in r for i in x["items"]),
    f"компьютер: новее увиденного, только свои пункты: {[x['version'] for x in r]}")
 ok(news.releases(VERSION, VERSION) == [], "всё увидено — пусто")
 f = news.say_fact(news.releases("0.38.20", VERSION, "pc", 3))
 p = presence.plan(3600, __import__("datetime").datetime.now().replace(hour=12) - __import__("datetime").timedelta(hours=1), [], [], None,
                   now=__import__("datetime").datetime.now().replace(hour=12), news=f)
-ok(p and f in p["facts"] and f.startswith(f"YaPro Katya_3 Осмысление обновился до {PC_RELS[0]}") and "Что нового" not in f.split("Скажи")[0], f"приветствие: скажет, что нового: {f[:80]}")
-ok("whatsnew.json" in (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8") and 'src="whatsnew.js"' in (ROOT / "android/assets/www/index.html").read_text(),
+ok(p and f in p["facts"] and f.startswith(f"Катя обновился до {PC_OK[0]}") and "Что нового" not in f.split("Скажи")[0], f"приветствие: скажет, что нового: {f[:80]}")
+ok("whatsnew.json" in (ROOT / "android/tools/www_assemble.sh").read_text(encoding="utf-8") and 'src="whatsnew.js"' in (ROOT / "android/assets/www/index.html").read_text(encoding="utf-8"),
    "телефон: сборка кладёт whatsnew.js")
 
 # студия с настоящим ядром: обновились с 0.38.20
@@ -72,7 +73,7 @@ for case, ui in (("обновились", {"welcome": "done", "news_seen": "0.38
                 ok(g["open"] and g["items"] == want and not (set(g["items"]) & phone_only),
                    f"студия после обновления: окно «Что нового» — пункты компьютера, без телефонных: {g}")
                 pg.click("#nw-ok"); time.sleep(0.8)
-                ok(json.loads((cfg / "settings.json").read_text())["ui"].get("news_seen") == VERSION, "«Понятно» — запомнено, больше не покажет")
+                ok(json.loads((cfg / "settings.json").read_text(encoding="utf-8"))["ui"].get("news_seen") == VERSION, "«Понятно» — запомнено, больше не покажет")
                 pg.reload(); time.sleep(3)
                 ok(not pg.evaluate("document.getElementById('news-dlg').open"), "второй раз — не показывает")
                 pg.click('nav button[data-p="about"]'); time.sleep(0.5); pg.click("#ab-news"); time.sleep(0.8)
@@ -94,7 +95,7 @@ for case, ui in (("обновились", {"welcome": "done", "news_seen": "0.38
                 pg.mouse.click(max(2, bx[0] - 30), bx[1] + bx[3] / 2); time.sleep(0.3)
                 ok(not pg.evaluate("document.getElementById('news-dlg').open"), "нажатие мимо окна (на затемнение) — закрывает")
             else:
-                ok(not g["open"] and json.loads((cfg / "settings.json").read_text())["ui"].get("news_seen") == VERSION, "новая установка — без окна, отмечено увиденным")
+                ok(not g["open"] and json.loads((cfg / "settings.json").read_text(encoding="utf-8"))["ui"].get("news_seen") == VERSION, "новая установка — без окна, отмечено увиденным")
             ok(not errs, f"{case}: студия без ошибок: {errs[:2]}")
             b.close()
     finally:
@@ -109,7 +110,7 @@ www = tmp / "www"
 shutil.copytree(ROOT / "android/assets/www", www)
 for f_ in ("entities.js", "skins.css", "skins.js", "privacy.js"):
     shutil.copy(ROOT / "ui/assets" / f_, www / f_)
-(www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)], capture_output=True, text=True, check=True).stdout, encoding="utf-8")
+(www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)], capture_output=True, text=True, encoding="utf-8", check=True).stdout, encoding="utf-8")
 (www / "whatsnew.js").write_text("window.KATYA3_NEWS = " + json.dumps(N, ensure_ascii=False) + ";", encoding="utf-8")
 with sync_playwright() as pw:
     b = pw.chromium.launch(); errs = []
@@ -119,12 +120,12 @@ with sync_playwright() as pw:
     ok(not pg.evaluate("document.getElementById('sh-news').classList.contains('on')"), "телефон: новая установка — без листа")
     v = N[0]["phone"]
     vk = lambda x: tuple(int(p_) for p_ in x.split("."))  # noqa: E731
-    PH_WANT = [i["title"] for r_ in sorted([r_ for r_ in N if vk(r_["phone"]) > vk("0.6.18") and any("phone" in i["where"] for i in r_["items"])],
+    PH_WANT = [i["title"] for r_ in sorted([r_ for r_ in N if vk(r_["phone"]) > vk("0.6.18") and vk(r_["phone"]) <= vk(v) and any("phone" in i["where"] for i in r_["items"])],
                                            key=lambda r_: vk(r_["phone"]), reverse=True)[:3] for i in r_["items"] if "phone" in i["where"]]
     r = pg.evaluate("""(v) => { D.info = () => JSON.stringify({ version: v }); prefSet("news_seen", "0.6.18"); S.llm.base_url = "http://x/v1"; window._asked = []; ask = (t) => _asked.push(t);
         const shown = newsCheck(); return { shown, items: [...document.querySelectorAll('#news-body .nwi b')].map(x => x.textContent), sub: document.querySelector('.nwsub').textContent,
           seen: prefGet("news_seen"), tries: document.querySelectorAll('.nwtry').length }; }""", v)
-    ok(r["shown"] and r["seen"] == v and f"YaPro Katya_3 Осмысление {v}" in r["sub"] and r["items"] == PH_WANT and "Отмечайте сделанное — получайте достижения" not in r["items"],
+    ok(r["shown"] and r["seen"] == v and f"YaPro_Katya_3 {v}" in r["sub"] and "вот что появилось" in r["sub"] and r["items"] == PH_WANT and "Отмечайте сделанное — получайте достижения" not in r["items"],
        f"телефон после обновления с 0.6.18: лист — только новее увиденного: {r}")
     if os.environ.get("NEWS_SHOT"):
         pg.screenshot(path=os.environ["NEWS_SHOT"])
@@ -133,10 +134,12 @@ with sync_playwright() as pw:
     pg.click(".nwtry"); pg.wait_for_timeout(300)
     ok(pg.evaluate("_asked.length") == 1 and not pg.evaluate("document.getElementById('sh-news').classList.contains('on')"), f"«Попробовать» — Катя слышит фразу: {pg.evaluate('_asked')}")
     ok(pg.evaluate("newsCheck()") is False, "второй раз — не показывает")
-    pg.evaluate("() => openSettings('about')"); pg.wait_for_timeout(400)
-    pg.click("#news-open"); pg.wait_for_timeout(500)
+    # раздела «О программе» на телефоне нет (№1521) — «Что нового» открывается плиткой в листе «Всё»
+    pg.click("#b-apps"); pg.wait_for_timeout(500)
+    ok(pg.evaluate("() => document.getElementById('sh-apps').classList.contains('on') && !!document.querySelector('#apps-body [data-app=news]')"), "телефон: «Всё» — лист с плиткой «Что нового»")
+    pg.click("#apps-body [data-app=news]"); pg.wait_for_timeout(800)
     ok(pg.evaluate("document.getElementById('sh-news').classList.contains('on') && document.querySelectorAll('#news-body .nwi').length === newsList('', JSON.parse(D.info()).version, true).reduce((a, r) => a + r.items.length, 0) && document.querySelectorAll('#news-body .nwi').length >= 3 && document.querySelectorAll('#news-body .nwv').length === newsList('', JSON.parse(D.info()).version, true).length && newsList('', JSON.parse(D.info()).version, true).length > 3"),
-       "«Ещё» → «Что нового» — все выпуски, с заголовком версии над пунктами (идея №57)")
+       "«Всё» → «Что нового» — все выпуски, с заголовком версии над пунктами (идея №57)")
     ok(not errs, f"телефон без ошибок: {errs[:2]}")
     b.close()
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

@@ -80,7 +80,7 @@ with sync_playwright() as p:
     pg.set_content("<html><body><p>окно</p></body></html>")
     pg.add_script_tag(path=str(ROOT / "ui/assets/katya3.js"))
     r = pg.evaluate(drop, "p")
-    ok(r[0] and r[1], f"любое окно YaPro Katya_3 Осмысление: брошенный мимо файл не открывается вместо окна: {r}")
+    ok(r[0] and r[1], f"любое окно YaPro Katya_3: брошенный мимо файл не открывается вместо окна: {r}")
     b.close()
 ok(not errs, f"без ошибок на странице: {errs[:3]}")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

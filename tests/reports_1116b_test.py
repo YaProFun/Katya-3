@@ -1,7 +1,7 @@
 """Пачка 16.11, 00:40, №761–764 (Windows, снимки): ядро запускали вручную «python main.py --debug» системным Python 3.11
 (C:\\Users\\…\\Python311), а не тем, что поставил установщик: «No module named 'vosk'», студия — «нет связи с ядром».
-Ядро, запущенное чужим Python в установленной папке, перезапускается своим (<папка YaPro Katya_3 Осмысление>\\python\\python.exe) и говорит,
-что обычно YaPro Katya_3 Осмысление запускают ярлыком."""
+Ядро, запущенное чужим Python в установленной папке, перезапускается своим (<папка YaPro Katya_3>\\python\\python.exe) и говорит,
+что обычно YaPro Katya_3 запускают ярлыком."""
 import importlib.util, os, sys, tempfile
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)

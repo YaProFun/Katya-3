@@ -61,7 +61,7 @@ ok(B.compose(bg, "avatar", "АН").size == (800, 800) and B.compose(noisy((864, 
 fc = B.face("elegant", 120)
 lines = B.wrap("Розыгрыш до пятницы", fc, 900, 3)
 ok(lines and len(lines) == 2 and lines[0].endswith("Розыгрыш"), f"строки ровные, без одинокого «до»: {lines}")
-ok(B.face("bright", 60).width("YaPro Katya_3 Осмысление Катя") > B.face("bright", 60).width("Катя") + 100, "кириллица и латиница в одной строке — обе шрифтом студии")
+ok(B.face("bright", 60).width("YaPro Katya_3 Катя") > B.face("bright", 60).width("Катя") + 100, "кириллица и латиница в одной строке — обе шрифтом студии")
 ok(B.compose(bg, "yt_thumb", "Очень длинное название " * 6, "и подпись " * 20).size == (1280, 720), "длинная надпись не ломает — уменьшается")
 
 # плагин «Фото»: обложка, «обновить надпись» без нового фона

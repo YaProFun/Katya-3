@@ -1,16 +1,16 @@
-/* YaPro Katya_3 Осмысление.app/Contents/MacOS/YaPro Katya_3 Осмысление — пускач приложения для Mac (собирает tools/build_mac.sh: clang -framework Cocoa).
+/* YaPro Katya_3.app/Contents/MacOS/YaPro Katya_3 — пускач приложения для Mac (собирает tools/build_mac.sh: clang -framework Cocoa).
 
    Запускает интерфейс ui/app.py своим Python из Contents/Resources/python отдельным процессом и живёт, пока живёт он.
    Почему не exec: macOS спрашивает разрешение на микрофон и запись экрана от имени «ответственного» процесса — это сам
    пускач (Mach-O из Contents/MacOS, его Info.plist с NSMicrophoneUsageDescription). Python, интерфейс и ядро — его
-   потомки, поэтому окно разрешения говорит «YaPro Katya_3 Осмысление», а не «python3». У пускача LSUIElement — своего значка в Доке у него
-   нет; значок и окна — у интерфейса (процесс называется «YaPro Katya_3 Осмысление»: копия python3 под этим именем, см. build_mac.sh).
+   потомки, поэтому окно разрешения говорит «YaPro Katya_3», а не «python3». У пускача LSUIElement — своего значка в Доке у него
+   нет; значок и окна — у интерфейса (процесс называется «YaPro Katya_3»: копия python3 под этим именем, см. build_mac.sh).
 
-   Пускач — маленькое приложение Cocoa, чтобы слышать macOS: YaPro Katya_3 Осмысление открыли ещё раз (Launchpad, Finder, Spotlight) —
-   «покажись»; ссылка katya3://… или файл .katya3 — «открой». Это он пишет строкой в ~/Library/Caches/YaPro Katya_3 Осмысление/
+   Пускач — маленькое приложение Cocoa, чтобы слышать macOS: YaPro Katya_3 открыли ещё раз (Launchpad, Finder, Spotlight) —
+   «покажись»; ссылка katya3://… или файл .katya3 — «открой». Это он пишет строкой в ~/Library/Caches/YaPro Katya_3/
    launcher.signal, интерфейс читает (ui/macui.py, main_mac). Выход из системы — завершает интерфейс.
 
-   Внутри приложения ничего не пишется (подпись бы сломалась): кэш байт-кода — в ~/Library/Caches/YaPro Katya_3 Осмысление/pycache. */
+   Внутри приложения ничего не пишется (подпись бы сломалась): кэш байт-кода — в ~/Library/Caches/YaPro Katya_3/pycache. */
 #import <Cocoa/Cocoa.h>
 #include <mach-o/dyld.h>
 #include <signal.h>
@@ -26,7 +26,7 @@ static void forward(int sig) {
 }
 
 static void poke(NSString *line) {
-    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3 Осмысление"];
+    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3"];
     [[NSFileManager defaultManager] createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
     NSString *f = [dir stringByAppendingPathComponent:@"launcher.signal"];
     NSString *old = [NSString stringWithContentsOfFile:f encoding:NSUTF8StringEncoding error:nil] ?: @"";
@@ -40,12 +40,12 @@ static void poke(NSString *line) {
 @implementation Katya3Launcher
 - (void)applicationDidFinishLaunching:(NSNotification *)note {
     NSString *contents = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Contents"];
-    NSString *py = [contents stringByAppendingPathComponent:@"Resources/python/bin/YaPro Katya_3 Осмысление"];
+    NSString *py = [contents stringByAppendingPathComponent:@"Resources/python/bin/YaPro Katya_3"];
     if (![[NSFileManager defaultManager] isExecutableFileAtPath:py])      /* копии нет — обычный python3 */
         py = [contents stringByAppendingPathComponent:@"Resources/python/bin/python3"];
     NSString *app = [contents stringByAppendingPathComponent:@"Resources/app/ui/app.py"];
 
-    NSString *cache = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3 Осмысление/pycache"];
+    NSString *cache = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Caches/YaPro Katya_3/pycache"];
     setenv("PYTHONPYCACHEPREFIX", cache.fileSystemRepresentation, 1);
     unsetenv("PYTHONHOME");                 /* чужой Python человека не должен подменить наш */
     unsetenv("PYTHONPATH");
@@ -65,8 +65,8 @@ static void poke(NSString *line) {
     int rc = posix_spawn(&child, argv[0], NULL, NULL, argv, environ);
     if (rc != 0) {
         NSAlert *a = [NSAlert new];
-        a.messageText = @"YaPro Katya_3 Осмысление не запустился";
-        a.informativeText = [NSString stringWithFormat:@"Не запустился Python внутри приложения (%s). Скачайте YaPro Katya_3 Осмысление "
+        a.messageText = @"YaPro Katya_3 не запустился";
+        a.informativeText = [NSString stringWithFormat:@"Не запустился Python внутри приложения (%s). Скачайте YaPro Katya_3 "
                              "с katya3.pro заново и перетащите в «Программы».", strerror(rc)];
         [a runModal];
         exit(1);

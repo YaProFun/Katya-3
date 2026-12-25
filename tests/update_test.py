@@ -7,7 +7,10 @@ SRC = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp())
 os.environ.update(KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_CONFIG_DIR=str(tmp / "cfg"))
 sys.path.insert(0, str(ROOT / "core"))
+import updater  # noqa: E402
 from updater import Updater, vtuple  # noqa: E402
+
+updater.WIN = False  # это тест Linux-пакета: ядро должно взять верхний уровень карты (deb), а не раздел windows
 
 def ok(c, m): print(("✅ " if c else "❌ ") + m)
 
@@ -16,15 +19,15 @@ deb = tmp / "katya3-assistant_99.1.0_all.deb"; deb.write_bytes(b"!<arch>\n" + os
 model = tmp / "vosk-model-tts-ru-0.9-multi.zip"; model.write_bytes(b"PK")
 r = subprocess.run([sys.executable, str(SRC / "tools/publish_update.py"), str(deb), str(site), "--notes", "**Новое:** голоса", "--model", str(model)],
                    capture_output=True, text=True)
-man = json.loads((site / "latest.json").read_text())
-ok(r.returncode == 0 and man["version"] == "99.1.0" and len(man["sha256"]) == 64 and (site / deb.name).exists(), "publish_update: пакет и latest.json в папке сайта")
+man = json.loads((site / "YaPro-Katya3-latest.json").read_text())
+ok(r.returncode == 0 and man["version"] == "99.1.0" and len(man["sha256"]) == 64 and (site / deb.name).exists(), "publish_update: пакет и карта YaPro-Katya3-latest.json в папке сайта")
 ok(man["mirrors"].get("vosk_tts") == "models/vosk-model-tts-ru-0.9-multi.zip" and (site / "models" / model.name).exists(), "зеркало модели голосов")
 srv = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(tmp / "www")))
 SimpleHTTPRequestHandler.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{srv.server_port}/dwr/latest.json"
+url = f"http://127.0.0.1:{srv.server_port}/dwr/YaPro-Katya3-latest.json"
 class S:
-    def get(self, *k): return {"url": url, "auto_check": True} if k == ("updates",) else (url if k == ("updates", "url") else None)
+    def get(self, *k): return {"url": url, "auto_check": True, "mirror_github": False} if k == ("updates",) else (url if k == ("updates", "url") else None)
 events = []
 u = Updater(S(), "0.11.0", tmp / "st", emit=lambda *a, **k: events.append((a, k)))
 info = u.check()

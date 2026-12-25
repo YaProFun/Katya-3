@@ -24,7 +24,7 @@ except Exception:  # noqa: BLE001
     parse_file_type = None
 rx = re.compile(r"^([\w ]+)\((\*(?:\.(?:\w+|\*))*(?:;\*(?:\.(?:\w+|\*))*)*)\)$")
 cases = ["Файл «Генерация коротких роликов с помощью ИИ — запись эфира _ AI Empire.m4a» (*.m4a)",
-         "Файл «отчёт (финал).v2.docx» (*.docx)", "Слепок YaPro Katya_3 Осмысление (*.dwr;*.zip;*.dwbak)", "Архив Google Takeout (*.zip)",
+         "Файл «отчёт (финал).v2.docx» (*.docx)", "Слепок YaPro Katya_3 (*.dwr;*.zip;*.dwbak)", "Архив Google Takeout (*.zip)",
          "Аудио и видео (*.mp3;*.m4a;*.wav;*.ogg;*.opus;*.flac;*.mp4;*.mov;*.mkv;*.webm;*.avi)"]
 for c in cases:
     r = ft(c)

@@ -87,10 +87,10 @@ for ph in NO:
     ok(not e.run(ph) and not R2.items[0].get("only_new"), f"«{ph}» — не про тишину дела: модели, дело не меняется")
 R2 = fresh()
 T.t_schedule_job({"task": "Присылать курс доллара", "when": "каждый день в 9"}, {"reminders": R2})
-T.t_schedule_job({"task": "Искать новости о YaPro Katya_3 Осмысление", "when": "каждый день в 10"}, {"reminders": R2})
+T.t_schedule_job({"task": "Искать новости о YaPro Katya_3", "when": "каждый день в 10"}, {"reminders": R2})
 ok(not eng(R2).run("Не говори ничего, если ничего нового нет"), "два дела не про почту, не сказано какое — решает модель (спросит)")
 R2 = fresh()
-T.t_schedule_job({"task": "Искать новости о YaPro Katya_3 Осмысление", "when": "каждый день в 10"}, {"reminders": R2})
+T.t_schedule_job({"task": "Искать новости о YaPro Katya_3", "when": "каждый день в 10"}, {"reminders": R2})
 ok(not eng(R2).run("Не говори ничего, если ничего нового нет") and not R2.items[0].get("only_new"),
    "одно дело не про почту — модели: тишину без нового программа держит только у проверки почты, «промолчу» не обещаем")
 R2 = fresh()

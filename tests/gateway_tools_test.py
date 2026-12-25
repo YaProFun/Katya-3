@@ -1,5 +1,5 @@
 """Шлюз, который молча выбрасывает поле tools (модель отвечает «не могу»), и шлюз, который на tools отвечает пустотой:
-YaPro Katya_3 Осмысление сам определяет, как с ними работать, и действия выполняются."""
+YaPro Katya_3 сам определяет, как с ними работать, и действия выполняются."""
 import http.server, json, os, re, socket, sys, tempfile, threading
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)

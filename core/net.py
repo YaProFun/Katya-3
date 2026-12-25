@@ -816,7 +816,7 @@ def _probe_try(url, proxy, timeout):
     признаки блокировки (DNS не находит адрес, подменённый сертификат)."""
     _tl.off = True
     try:
-        kw = {"timeout": timeout, "follow_redirects": True, "headers": {"User-Agent": "YaPro Katya_3 Осмысление net check", "Cache-Control": "no-cache"}}
+        kw = {"timeout": timeout, "follow_redirects": True, "headers": {"User-Agent": "YaPro Katya_3 net check", "Cache-Control": "no-cache"}}
         if proxy:
             kw["mounts"] = {"all://": httpx.HTTPTransport(proxy=proxy)}
         else:

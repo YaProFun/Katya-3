@@ -1,5 +1,5 @@
 Package: katya3-assistant
-Version: 1.0.0
+Version: 1.0.2
 Section: utils
 Priority: optional
 Architecture: all
@@ -8,8 +8,8 @@ Recommends: pipewire-pulse | pulseaudio, libnotify-bin, playerctl, openssh-clien
 Suggests: ffmpeg, espeak-ng, pulseaudio-utils
 Conflicts: cortex-assistant, katerina-assistant
 Replaces: cortex-assistant, katerina-assistant
-Maintainer: YaPro Katya_3 Осмысление Project <katya3@localhost>
-Description: YaPro Katya_3 Осмысление — голосовой ИИ-ассистент с персонажами (Девиар, Катерина, Агент, Джарвис, Катя, Эва)
+Maintainer: YaPro <katya3@localhost>
+Description: YaPro Katya_3 — голосовой ИИ-ассистент с персонажами (Девиар, Катерина, Агент, Джарвис, Катя, Эва)
  Слушает имя персонажа, распознаёт речь (GigaAM), отвечает голосом через
  любую языковую модель: свой vLLM, Ollama, llama.cpp, LM Studio, OpenRouter,
  OpenAI или Anthropic Claude. Эхоподавление, перебивание голосом, живой

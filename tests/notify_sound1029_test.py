@@ -1,7 +1,7 @@
-"""Свой звук и знак в уведомлениях телефона (владелец 29.10: «синий значок YaPro Katya_3 Осмысление — сделать в стиле лого»; «у Viber свой
+"""Свой звук и знак в уведомлениях телефона (владелец 29.10: «синий значок YaPro Katya_3 — сделать в стиле лого»; «у Viber свой
 звук — можем и мы свой: пришла новость, пуш»). Сообщения, новости и близкие — канал dw_note с фирменным звуком
 res/raw/katya3_note.ogg (короткий, до 1,5 с), прежний канал info удаляется (звук канала Android меняет только новым id);
-до Android 8 — звук у самого уведомления. Новости и «YaPro Katya_3 Осмысление на связи» — с крупным знаком YaPro Katya_3 Осмысление (маленький значок система
+до Android 8 — звук у самого уведомления. Новости и «YaPro Katya_3 на связи» — с крупным знаком YaPro Katya_3 (маленький значок система
 красит сама), цвет знака — почти чёрный (Compat.BRAND)."""
 import os, re, subprocess, sys
 from pathlib import Path
@@ -24,7 +24,7 @@ ok('CH_INFO = "dw_note"' in cp and 'invoke(b, note(c), aa)' in cp and "CH_OLD_IN
 ok('"/raw/katya3_note"' in cp and "USAGE_NOTIFICATION" in cp, "звук — по имени ресурса, как уведомление (не будильник)")
 ok("b.setSound(note(c))" in cp and "0xFF111111" in cp, "до Android 8 — звук у уведомления; знак — почти чёрный")
 cl = (ROOT / "android/src/pro/katya3/app/CloseLive.java").read_text(encoding="utf-8")
-ok(cl.count("Compat.logo(this)") >= 2, "новости и «YaPro Katya_3 Осмысление на связи» — с крупным знаком YaPro Katya_3 Осмысление")
+ok(cl.count("Compat.logo(this)") >= 2, "новости и «YaPro Katya_3 на связи» — с крупным знаком YaPro Katya_3")
 gen = (ROOT / "tools/sounds/notify_sound.py").read_text(encoding="utf-8") + (ROOT / "tools/sounds/signature.py").read_text(encoding="utf-8")
 ok('"kalimba"' in gen and "1568.0" in gen and "2349.3" in gen, "звук — «Калимба» (выбор владельца), собирается из исходника (tools/sounds)")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

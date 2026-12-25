@@ -26,7 +26,7 @@ import speechnorm as S  # noqa: E402
 S.CMUDICT, S._CMU = str(cmu), None
 
 cases = {"meeting": "м+итинг", "deadline": "д+эдлайн", "feedback": "ф+идбэк", "computer": "кэмпь+ютэр", "button": "б+атн",
-         "top": "топ", "team": "т+им", "know": "н+оу", "Google": "гугл", "YouTube": "ютуб", "API": "эй-пи-ай", "YaPro Katya_3 Осмысление": "Дэви+ар"}
+         "top": "топ", "team": "т+им", "know": "н+оу", "Google": "гугл", "YouTube": "ютуб", "API": "эй-пи-ай", "YaPro Katya_3": "Дэви+ар"}
 for w, want in cases.items():
     got = S.en_ru(w)
     ok(got == want, f"{w} → {got} (ждали {want})")

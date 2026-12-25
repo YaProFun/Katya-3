@@ -20,7 +20,7 @@ shutil.copytree(ROOT / "android/assets/www", www)
 shutil.copy(ROOT / "ui/assets/entities.js", www / "entities.js")
 shutil.copytree(ROOT / "ui/assets/live", www / "live", dirs_exist_ok=True)   # живое лицо Эвы
 (www / "personas.js").write_text(subprocess.run([sys.executable, str(ROOT / "android/tools/personas_json.py"), str(ROOT)],
-                                                capture_output=True, text=True, check=True).stdout, encoding="utf-8")
+                                                capture_output=True, text=True, encoding="utf-8", check=True).stdout, encoding="utf-8")
 JS = """async (handsOn) => {
   Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
   S.onboarded = true; window.resolveModel = async () => "chat"; window.sleep = (ms) => new Promise(r => setTimeout(r, 5));
@@ -93,18 +93,26 @@ with sync_playwright() as p:
     ok("Включить" in card and "Специальные возможности" in card, f"карточка «Управлять приложениями» в настройках: {card[:90]}")
     opened = pg.evaluate("() => { let w = ''; D.openSettings = (x) => { w = x; return true; }; document.querySelector('#hands-go').click(); return w; }")
     ok(opened == "accessibility", "кнопка открывает «Специальные возможности»")
-    # основная сборка без «рук» (Katya3.apk ставится без предупреждений Android) — карточка ведёт к версии с руками
-    # №818 (17.11): ссылка — из описания выпуска (latest.json → hands_apk), а не постоянный адрес, которого может не быть
-    pg.evaluate("""() => { D.handsState = () => "none"; window._u = ""; D.openUrl = (x) => { window._u = x; return true; };
-        window.http = async () => ({ body: JSON.stringify({ android: { hands_apk: "YaPro Katya_3 Осмысление-0.9.52-hands.apk" } }) });
-        renderSettings(); const b = document.querySelector('#hands-dl'); if (b) b.click(); }""")
+    # одна сборка (решение владельца 1.0.2): отдельных версий «с руками» и «без рук» больше нет — карточка всегда ведёт к шагам включения
+    gate = pg.evaluate("""() => { D.handsState = () => "none"; window._u = ""; let n = 0; D.openUrl = (x) => { window._u = x; n++; return true; };
+        window.http = async () => { n++; return { body: JSON.stringify({ android: { hands_apk: "YaPro Katya_3-0.9.52-hands.apk" } }) }; };
+        renderSettings(); window._n = () => n; const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }""")
     pg.wait_for_timeout(300)
-    url = pg.evaluate("window._u")
-    card2 = pg.evaluate("() => { const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }")
-    ok(url.endswith("/dwrapp/YaPro Katya_3 Осмысление-0.9.52-hands.apk") and "расширенная версия" in card2, f"в основной сборке — «Скачать версию с «руками»» из описания выпуска: {url}")
-    pg.evaluate("""() => { window._u = ""; window.http = async () => ({ body: "{}" }); document.querySelector('#hands-dl').click(); }""")
-    pg.wait_for_timeout(300)
-    ok(pg.evaluate("window._u").endswith("/dwrapp/download"), "файла с руками ещё нет (короткий адрес, 1.0.49) — страница «Скачать», а не мёртвая ссылка")
+    ok("Специальные возможности" in gate and "Включите Катя в «Специальных возможностях»" in gate
+       and "hsteps" in pg.evaluate("() => document.querySelector('#hands-card ol').className")
+       and "расширенная версия" not in gate and "Скачать версию" not in gate,
+       f"выключена: сразу шаги включения службы, без ссылки на особую сборку: {gate[:90]}")
+    ok(pg.evaluate("() => document.querySelector('#hands-dl') === null"), "кнопки скачивания особой сборки нет")
+    ok(pg.evaluate("() => window._u === '' && window._n() === 0"), "ничего не открывается и не запрашивается")
+    pg.evaluate("""() => { D.handsState = () => ""; renderSettings(); }""")
+    pg.wait_for_timeout(200)
+    gate2 = pg.evaluate("() => { const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }")
+    ok("Специальные возможности" in gate2 and "Включите Катя в «Специальных возможностях»" in gate2
+       and "Включить" in gate2, "пустой ответ моста — тот же общий блок включения")
+    pg.evaluate("""() => { D.handsState = () => "on"; renderSettings(); }""")
+    pg.wait_for_timeout(200)
+    gate3 = pg.evaluate("() => { const c = document.querySelector('#hands-card'); return c ? c.innerText : ''; }")
+    ok("Включено" in gate3 and "Специальные возможности" not in gate3, f"включена: короткая карточка «Включено»: {gate3[:40]}")
     ok(not errors, f"без ошибок страницы {errors[:2]}")
     b.close()
 print("ALL OK" if not fails else f"ошибок: {len(fails)}")

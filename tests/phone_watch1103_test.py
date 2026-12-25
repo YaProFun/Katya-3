@@ -83,7 +83,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { window.ownSent = []; devOwnSend = async (b) => { ownSent.push(b); return true; }; }")
     q = "как там статус дозора, не изменился?"
     r = pg.evaluate("(q) => pcWatchQuick(q)", q)
-    ok(r and "не вижу" in r["say"] and "студия → «Дозор»" in r["say"] and "Обновите YaPro Katya_3 Осмысление на компьютере" in r["say"],
+    ok(r and "не вижу" in r["say"] and "студия → «Дозор»" in r["say"] and "Обновите YaPro Katya_3 на компьютере" in r["say"],
        f"снимков нет — честно: отсюда не видно, где посмотреть: {r}")
     pg.wait_for_timeout(100)
     ok(pg.evaluate("ownSent.some(b => (b.want || []).includes('watch'))"), "и попросили компьютер прислать дозоры")

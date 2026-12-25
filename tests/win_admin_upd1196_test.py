@@ -1,4 +1,4 @@
-"""№1196 (пакет 30.11): YaPro Katya_3 Осмысление стоит в «D:\\Program Files\\YaPro Katya_3 Осмысление» (первый раз поставили с правами администратора), а
+"""№1196 (пакет 30.11): YaPro Katya_3 стоит в «D:\\Program Files\\YaPro Katya_3» (первый раз поставили с правами администратора), а
 тихое обновление идёт без них — «Невозможно открыть файл для записи … LICENSE.txt», «Обновление до 1.1.5 не установилось»,
 и так каждый раз. Теперь: папка закрыта для записи — тот же установщик с правами администратора (Windows спросит), новую
 версию запускает сторож без этих прав (/NOLAUNCH), отказ — понятная строка; «Открыть установщик» — так же."""
@@ -30,6 +30,6 @@ ok("winshell.run_elevated(p)" in body.split("def run_installer")[1], "«Откр
 ws = (ROOT / "ui/winshell.py").read_text(encoding="utf-8")
 ok("def can_write(folder):" in ws and 'se(None, "runas", str(exe)' in ws, "winshell: проба записи и запуск «runas»")
 nsi = (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8")
-ok('${GetOptions} $R0 "/NOLAUNCH" $R1' in nsi and '${AndIf} $NoLaunch != "1"' in nsi, "установщик: /NOLAUNCH — не запускать YaPro Katya_3 Осмысление с правами администратора")
+ok('${GetOptions} $R0 "/NOLAUNCH" $R1' in nsi and '${AndIf} $NoLaunch != "1"' in nsi, "установщик: /NOLAUNCH — не запускать YaPro Katya_3 с правами администратора")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

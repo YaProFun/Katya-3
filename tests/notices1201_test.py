@@ -58,7 +58,7 @@ with sync_playwright() as p:
     order = st.evaluate("[...document.querySelectorAll('#ch-msgs .cl-m, #ch-msgs .ch-sys')].map(x => x.classList.contains('ch-sys') ? 'SYS' : x.textContent.trim().slice(0, 12))")
     ok(len(order) == 4 and order[2] == "SYS", f"в «Чате» — по времени, между репликами: {order}")
     ok("2 раза" in st.inner_text(".ch-sys") and "Chrome" in st.inner_text(".ch-sys"), "строка с временем и «2 раза»")
-    st.evaluate(f"core.emit('notice', {{ item: {{ id: 'n2', ts: 1793300600, text: 'Своя модель не отвечает — ответила через YaPro Katya_3 Осмысление.' }} }})"); st.wait_for_timeout(300)
+    st.evaluate(f"core.emit('notice', {{ item: {{ id: 'n2', ts: 1793300600, text: 'Своя модель не отвечает — ответила через YaPro Katya_3.' }} }})"); st.wait_for_timeout(300)
     ok(st.evaluate("document.querySelectorAll('#ch-msgs .ch-sys').length") == 2, "новое сообщение — сразу в ленте")
     b.close()
 ok(not errors, f"без ошибок на странице: {errors[:3]}")

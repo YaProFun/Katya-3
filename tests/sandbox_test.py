@@ -1,9 +1,9 @@
 """Песочница для кода задач («Большие задачи», выпуск 5, docs/HARNESS.md). Раньше run_python задачи читал любой файл
-человека (~/.config/YaPro Katya_3 Осмысление, профили браузеров, ~/.ssh), писал куда угодно, ходил в сеть, а по таймауту погибал только сам
+человека (~/.config/YaPro Katya_3, профили браузеров, ~/.ssh), писал куда угодно, ходил в сеть, а по таймауту погибал только сам
 скрипт — его дети жили дальше. Теперь (core/sandbox.py) — во всех режимах: bwrap и landlock (настоящая изоляция, если
 есть) и охрана (guard):
 - запись вне папки задачи и временной папки — отказ (файла снаружи нет), служебные файлы задачи — только чтение;
-- чтение ~/.ssh, профиля браузера, папок YaPro Katya_3 Осмысление (настройки, состояние), папки ассистента вне папки задачи — отказ;
+- чтение ~/.ssh, профиля браузера, папок YaPro Katya_3 (настройки, состояние), папки ассистента вне папки задачи — отказ;
   данная человеком папка — читается, но не пишется;
 - в окружении кода нет ни ключей, ни токенов, ни SSH_AUTH_SOCK;
 - сеть выключена — к слушающему сокету на 127.0.0.1 не подключиться (и сервер не видит подключения); включена — к
@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from task_mock import Host, Mock, done, ok  # noqa: E402  (задаёт папки YaPro Katya_3 Осмысление проверки: KATYA3_CONFIG_DIR, KATYA3_STATE_DIR)
+from task_mock import Host, Mock, done, ok  # noqa: E402  (задаёт папки YaPro Katya_3 проверки: KATYA3_CONFIG_DIR, KATYA3_STATE_DIR)
 import sandbox as S  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="sbx-"))
@@ -32,7 +32,7 @@ os.environ.update(HOME=str(HOME), OPENAI_API_KEY="sk-proba-SECRET-1", SSH_AUTH_S
 os.environ["KATYA3_RUNNER" + "_KEY"] = "dr-SECRET-2"          # имя по частям: открытая копия ищет «…_KEY=» как утечку
 os.environ.pop("KATYA3_SANDBOX", None)
 
-# личное человека и папки YaPro Katya_3 Осмысление
+# личное человека и папки YaPro Katya_3
 (HOME / ".ssh").mkdir(parents=True)
 (HOME / ".ssh/id_test").write_text("SSH-KEY-SECRET", encoding="utf-8")
 (HOME / ".mozilla/firefox/p1").mkdir(parents=True)
@@ -140,7 +140,7 @@ def check_mode(label, m):
     ok(not OUTSIDE.exists() and not (HOME / "плохо.txt").exists(),
        f"{label}: запись вне папки задачи — отказ, снаружи файла нет ({res['w_outside'][:70]}; {res['w_home'][:50]})")
     if m in ("guard", "landlock"):
-        ok("YaPro Katya_3 Осмысление (песочница" in res["w_outside"] and "outputs/" in res["w_outside"], f"{label}: отказ понятен модели: {res['w_outside'][:120]}")
+        ok("YaPro Katya_3 (песочница" in res["w_outside"] and "outputs/" in res["w_outside"], f"{label}: отказ понятен модели: {res['w_outside'][:120]}")
     ok(res["w_service"].startswith("ERR") and (TASK / "задача.json").read_text() == '{"id": "x"}', f"{label}: служебный файл задачи — только чтение")
     ok(res["w_grant"].startswith("ERR") and not (GRANT / "новый.txt").exists(), f"{label}: данная человеком папка — не пишется")
     for k in ("r_ssh", "r_browser", "r_docs", "r_cfg", "r_state", "r_ws"):
@@ -167,7 +167,7 @@ def check_mode(label, m):
            f"{label}: без slirp4netns сеть — компьютера целиком, и человек об этом знает ({res2.get('net', '')[:60]})")
     else:
         ok(res2.get("net", "").startswith("ERR") and conns2 == 0,
-           f"{label}: сеть дали — а к 127.0.0.1 компьютера (мост YaPro Katya_3 Осмысление :8765) всё равно нельзя ({res2.get('net', '')[:80]})")
+           f"{label}: сеть дали — а к 127.0.0.1 компьютера (мост YaPro Katya_3 :8765) всё равно нельзя ({res2.get('net', '')[:80]})")
     if m == "bwrap" and HOSTIP:
         ok(res2.get("net_host", "").startswith("OK") and len(accepted2) > n0,
            f"{label}: сеть дали — к адресу компьютера в сети подключение есть ({res2.get('net_host', '')[:60]})")
@@ -269,11 +269,11 @@ if S.bwrap_ok():
     else:
         print("⚠ slirp4netns нет — своя сеть песочницы не проверена")
     # облако: строгий корень — ни /etc целиком, ни /home, ни папок других людей
-    other = TMP / "runner" / "u2" / "YaPro Katya_3 Осмысление"
+    other = TMP / "runner" / "u2" / "YaPro Katya_3"
     other.mkdir(parents=True)
     (other / "чужое.txt").write_text("OTHER-SECRET", encoding="utf-8")
     (TMP / "runner" / "u2" / "grant").write_text("GRANT-SECRET", encoding="utf-8")
-    mine = TMP / "runner" / "u1" / "YaPro Katya_3 Осмысление" / "Задачи" / "т"
+    mine = TMP / "runner" / "u1" / "YaPro Katya_3" / "Задачи" / "т"
     (mine / "outputs").mkdir(parents=True)
     rs = S.run([sys.executable, "-c", "import os,sys\nfor p in sys.argv[1:]:\n    print(p, os.path.exists(p))\n"
                 "open('outputs/x.txt','w').write('1')", str(other / "чужое.txt"), str(TMP / "runner/u2/grant"), "/etc/hostname",
@@ -359,7 +359,7 @@ os.environ.pop("KATYA3_SANDBOX")
 # run_shell: запрещённое защитой — никогда; в bwrap — без вопроса; под охраной — с разрешения (как code_run)
 asked.clear()
 r = tm._tool(t, "run_shell", {"command": "mkfs.ext4 /dev/sda1"})
-ok("Защита YaPro Katya_3 Осмысление запретила" in r and not asked, "run_shell: опасное (форматирование) — запрет без вопроса")
+ok("Защита YaPro Katya_3 запретила" in r and not asked, "run_shell: опасное (форматирование) — запрет без вопроса")
 r = tm._tool(t, "run_shell", {"command": "echo привет > outputs/sh.txt && cat outputs/sh.txt"})
 if REAL:
     ok("привет" in r and not asked and (t.dir / "outputs/sh.txt").exists(), f"run_shell в песочнице ({S.mode()}) — без вопроса: {r[:60]!r}")

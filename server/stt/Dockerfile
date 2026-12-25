@@ -1,4 +1,4 @@
-# GigaAM (распознавание речи) на видеокарте для приложений YaPro Katya_3 Осмысление.
+# GigaAM (распознавание речи) на видеокарте для приложений YaPro Katya_3.
 # Нужен NVIDIA Container Toolkit на хосте (как для vLLM). Без видеокарты тоже заработает — на процессоре.
 FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 HF_HOME=/models

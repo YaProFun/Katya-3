@@ -1,4 +1,4 @@
-"""YaPro Katya_3 Осмысление не может «положить» компьютер: у ядра и окон — свои потолки памяти (systemd), программы, открытые Катей,
+"""YaPro Katya_3 не может «положить» компьютер: у ядра и окон — свои потолки памяти (systemd), программы, открытые Катей,
 живут отдельно от ядра, голоса уступают процессор. Без настоящего systemd: systemd-run подменяется скриптом."""
 import os
 import subprocess
@@ -38,7 +38,7 @@ env0 = dict(os.environ)
 os.environ.update(PATH=f"{fake.parent}:{os.environ['PATH']}", XDG_RUNTIME_DIR=str(tmp / "run"))
 os.environ.pop("KATYA3_NO_SCOPE", None)
 M._SCOPE.clear()
-cmd = M.scope_cmd(["python3", "ui/app.py"], "ui", "YaPro Katya_3 Осмысление — окна")
+cmd = M.scope_cmd(["python3", "ui/app.py"], "ui", "YaPro Katya_3 — окна")
 ok(cmd[:5] == ["systemd-run", "--user", "--scope", "--quiet", "--collect"] and "MemoryMax=4096M" in cmd and "MemoryHigh=3584M" in cmd
    and cmd[-2:] == ["python3", "ui/app.py"], f"окна — в коробке с потолком: {' '.join(cmd)}")
 app = M.scope_cmd(["xdg-open", "https://ya.ru"])
@@ -58,7 +58,7 @@ tools.launch(["xdg-open", "https://ya.ru"])
 time.sleep(0.5)
 ok("xdg-open https://ya.ru" in log.read_text() and "--scope" in log.read_text(), f"launch: {log.read_text().strip()}")
 
-# сколько занимает сам YaPro Katya_3 Осмысление: ядро с потомками и окна (ui/app.py) с их WebKit
+# сколько занимает сам YaPro Katya_3: ядро с потомками и окна (ui/app.py) с их WebKit
 kid = subprocess.Popen([sys.executable, "-c", "import time; x = bytearray(300 * 2**20); x[::4096] = b'1' * len(x[::4096]); time.sleep(20)"])
 (tmp / "ui").mkdir()
 (tmp / "ui" / "app.py").write_text("import time\nx = bytearray(200 * 2**20)\nx[::4096] = b'1' * len(x[::4096])\ntime.sleep(20)\n")

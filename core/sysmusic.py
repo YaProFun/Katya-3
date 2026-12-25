@@ -368,7 +368,7 @@ def art_data(src, wait=False):
         if not os.path.exists(path):
             try:
                 d.mkdir(parents=True, exist_ok=True)
-                with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "YaPro Katya_3 Осмысление"}), timeout=4) as r:
+                with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "YaPro Katya_3"}), timeout=4) as r:
                     body = r.read(4 * 1024 * 1024 + 1)
                 if len(body) > 4 * 1024 * 1024:
                     return ""

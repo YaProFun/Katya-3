@@ -1,7 +1,7 @@
 """Телефон, пакет здоровья 25.10:
-— №253 «телефон без русской прошивки, YaPro Katya_3 Осмысление настойчиво пытается распознать английский и китайский»: распознаватель
+— №253 «телефон без русской прошивки, YaPro Katya_3 настойчиво пытается распознать английский и китайский»: распознаватель
   просят «только русский» (EXTRA_LANGUAGE_PREFERENCE), а если он всё равно вернул иероглифы или латиницу без русских
-  букв — Кате это не уходит: первый раз переспрашиваем и слушает сервер YaPro Katya_3 Осмысление, второй раз подряд — сервер насовсем;
+  букв — Кате это не уходит: первый раз переспрашиваем и слушает сервер YaPro Katya_3, второй раз подряд — сервер насовсем;
   сервера нет — честно сказано, что делать; русское — счётчик сбрасывается;
 — «Каляка» на телефоне (владелец: «экран моргает вспышками») — на полке телефона её нет, голосом — объяснение;
   на компьютере — есть."""
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     pg.evaluate("() => listen()"); pg.wait_for_timeout(1500)
     R = pg.evaluate("() => ({ asked: _asked, srv: _srv, sys: _sys.length, eng: S.stt.engine, n: S.stt.notRu || 0, toasts })")
     ok("你好今天天气" not in R["asked"] and R["asked"] == ["напомни купить хлеб"], f"иероглифы Кате не ушли, переспросили — второй раз уже по-русски: {R['asked']}")
-    ok(R["srv"] == 1 and R["eng"] == "system", f"переспрос слушал сервер YaPro Katya_3 Осмысление, насовсем пока не переключили: сервер {R['srv']}, {R['eng']}")
+    ok(R["srv"] == 1 and R["eng"] == "system", f"переспрос слушал сервер YaPro Katya_3, насовсем пока не переключили: сервер {R['srv']}, {R['eng']}")
     ok(any("по-русски" in t for t in R["toasts"]) and R["n"] == 0, f"сказали «не разобрала по-русски»; русское — счётчик к нулю: {R['n']}")
     # два раза подряд — сервер насовсем
     pg.evaluate(STUB, ["hello how are you", "", "what is the weather", "какая погода"])
@@ -58,8 +58,8 @@ with sync_playwright() as p:
     pg.evaluate("() => { if (state !== 'idle') setState('idle'); }")
     pg.evaluate("() => { S.stt.engine === 'system' && listen(); }"); pg.wait_for_timeout(1500)
     R = pg.evaluate("() => ({ asked: _asked, eng: S.stt.engine, url: S.stt.url || '', toasts })")
-    ok(R["eng"] == "server" and "cloud.php" in R["url"], f"второй раз подряд не по-русски — слушает сервер YaPro Katya_3 Осмысление насовсем: {R['eng']}")
-    ok(any("теперь слушает сервер YaPro Katya_3 Осмысление" in t for t in R["toasts"]), "и сказано почему")
+    ok(R["eng"] == "server" and "cloud.php" in R["url"], f"второй раз подряд не по-русски — слушает сервер YaPro Katya_3 насовсем: {R['eng']}")
+    ok(any("теперь слушает сервер YaPro Katya_3" in t for t in R["toasts"]), "и сказано почему")
     ok(all(not a.startswith(("hello", "what")) for a in R["asked"]), f"латиница без русских букв Кате не ушла: {R['asked']}")
     # одно английское слово — не трогаем
     pg.evaluate("() => { S.stt = { engine: 'system' }; saveS(); }")

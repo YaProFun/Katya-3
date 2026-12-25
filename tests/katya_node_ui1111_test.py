@@ -3,7 +3,7 @@
 настоящего вызова. Проверяем: раздел — в меню на видном месте (до групп) и на «Главной»; путь «Проверить компьютер» →
 «Стать нодой» (кнопка не работает без проверки, выбор «когда» и «сколько» уходит в ядро); работает — «сердце» горит,
 видно примерно заработанное сегодня, счёт и честный журнал; пауза и «ждёт допуска» — словами; «Выключить» — lnode_stop;
-в карточке «YaPro Katya_3 Осмысление.pro» — дорога в раздел; без горизонтальной прокрутки; снимки в светлой и тёмной темах."""
+в карточке «YaPro Katya_3.pro» — дорога в раздел; без горизонтальной прокрутки; снимки в светлой и тёмной темах."""
 import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -44,7 +44,7 @@ tok = (cfg / "token").read_text().strip()
 # подменные ответы ядра: человек ещё не нода → проверка → «Стать нодой» → работает
 FIX = r"""
 window.__nd = { calls: [], joined: false, on: false, st: "off", why: "" };
-const W = { idle: "пока компьютер простаивает", night: "ночью, с 0 до 7", always: "всегда, пока YaPro Katya_3 Осмысление открыт" };
+const W = { idle: "пока компьютер простаивает", night: "ночью, с 0 до 7", always: "всегда, пока YaPro Katya_3 открыт" };
 const SH = { low: "немного — до 20 ответов в час", half: "побольше — до 60 в час", all: "сколько попросят" };
 const now = Math.floor(Date.now() / 1000);
 window.__ndInfo = () => { const n = window.__nd; return {
@@ -52,10 +52,10 @@ window.__ndInfo = () => { const n = window.__nd; return {
   today: n.joined ? 14 : 0, total: n.joined ? 211 : 0, when_text: W, share_text: SH, account: true,
   journal: n.joined ? [{ t: now - 40, kind: "ok", text: "ответила на общий вопрос: пришло 38 зн., ушло 214 зн., 2,6 с" },
                       { t: now - 400, kind: "skip", text: "пауза: вы за компьютером — начну, когда он простоит 5 минут" },
-                      { t: now - 900, kind: "err", text: "своя модель не ответила за 9,8 с — вопрос ответил сервер YaPro Katya_3 Осмысление" },
+                      { t: now - 900, kind: "err", text: "своя модель не ответила за 9,8 с — вопрос ответил сервер YaPro Katya_3" },
                       { t: now - 3000, kind: "info", text: "стала нодой: модель qwen3:8b, пока компьютер простаивает, немного — до 20 ответов в час" }] : [],
   rules: { ok: true, on: true, share: 0.5, fp: "7F3A-91C2-0B4D-55E1", pay: { coin: "талер", share: 0.5, share_max: 0.7, what: "принятые обычные ответы: контрольные, отклонённые и медленные не оплачиваются",
-    when: "раз в сутки за прошедшие сутки", to: "ИИ-баланс владельца ноды (модели YaPro Katya_3 Осмысление, облако)", withdraw: false, own_questions: false,
+    when: "раз в сутки за прошедшие сутки", to: "ИИ-баланс владельца ноды (модели YaPro Katya_3, облако)", withdraw: false, own_questions: false,
     formula: "доля × сколько списали со спрашивающего за вопрос и ответ ноды × доверие (новая нода ×0,5, доверие ниже 0,5 — 0)" }, app: { on: true, max_answer_s: 6 } },
   site: n.joined ? { node: { state: n.site || "on", state_text: n.site === "wait" ? "ждёт допуска" : "в сети", answers_day: 14, tried_day: 15, bad_day: 1, answers_30d: 211,
     paid_total: 3.214, waiting: 0, trust: 0.97, new: true, kind: "app" }, paid_total: 3.214, est_day: 0.042, share: 0.5 } : null };
@@ -63,7 +63,7 @@ window.__ndInfo = () => { const n = window.__nd; return {
 const CHECK = { ok: true, pick: { base: "http://127.0.0.1:11434/v1", model: "qwen3:8b", app: "Ollama" },
   models: [{ name: "Ollama", base_url: "http://127.0.0.1:11434/v1", models: ["qwen3:8b", "gemma3:12b", "nomic-embed-text"] }],
   items: [{ k: "account", ok: true, title: "Аккаунт katya3.local", text: "есть — талеры придут на ваш ИИ-баланс" },
-          { k: "rules", ok: true, title: "Правила сети", text: "подписаны ключом YaPro Katya_3 Осмысление, сеть открыта" },
+          { k: "rules", ok: true, title: "Правила сети", text: "подписаны ключом YaPro Katya_3, сеть открыта" },
           { k: "model", ok: true, title: "Своя модель", text: "Ollama: qwen3:8b" },
           { k: "gpu", ok: true, title: "Видеокарта", text: "NVIDIA GeForce RTX 4070, 12 ГБ" },
           { k: "ram", ok: null, title: "Память", text: "8 ГБ — хватит, если модель целиком на видеокарте" },
@@ -142,7 +142,7 @@ try:
                 ok(pg.inner_text("#nd-state") == "Пауза" and "батаре" in pg.inner_text("#nd-why") and pg.evaluate("() => document.querySelector('#nd-hero').dataset.st") == "wait",
                    "пауза — словами, почему")
                 pg.evaluate("() => { Object.assign(window.__nd, { st: 'ready', why: '', site: 'wait' }); ndLoad(); }"); time.sleep(0.3)
-                ok(pg.inner_text("#nd-state") == "Ждёт допуска", "новая нода — «ждёт допуска» владельцем YaPro Katya_3 Осмысление")
+                ok(pg.inner_text("#nd-state") == "Ждёт допуска", "новая нода — «ждёт допуска» владельцем YaPro Katya_3")
                 pg.evaluate("() => { window.__nd.site = 'on'; ndLoad(); }"); time.sleep(0.3)
                 pg.click("#nd-go"); time.sleep(0.5)
                 ok(pg.evaluate("() => window.__nd.calls.some(c => c[0] === 'lnode_stop')") and pg.inner_text("#nd-state") == "Выключена" and pg.inner_text("#nd-go") == "Включить",
@@ -153,7 +153,7 @@ try:
                 ok(over <= 1 and cols == 1, f"узкое окно — в одну колонку, без прокрутки вбок: {over} {cols}")
                 pg.click('nav button[data-p="dw"]'); time.sleep(0.6)
                 pg.click("#dw-ln-node"); time.sleep(0.4)
-                ok(pg.evaluate("() => document.querySelector('#p-node').classList.contains('cur')"), "в «YaPro Katya_3 Осмысление.pro» → «Стать нодой» ведёт в раздел")
+                ok(pg.evaluate("() => document.querySelector('#p-node').classList.contains('cur')"), "в «YaPro Katya_3.pro» → «Стать нодой» ведёт в раздел")
             pg.close()
         b.close()
     ok(not errs, f"без ошибок на странице: {errs[:3]}")

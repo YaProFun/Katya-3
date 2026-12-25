@@ -12,7 +12,7 @@ def start(tmp):
     sh = lambda *a: subprocess.run(a, cwd=tmp, check=True, capture_output=True)
     # расширения — как у настоящих центров: Python 3.13 проверяет сертификаты строго (VERIFY_X509_STRICT) и без keyUsage
     # у центра и authorityKeyIdentifier у сайта отвергает их («CA cert does not include key usage extension»)
-    sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "ca.key", "-out", "ca.pem", "-days", "2", "-subj", "/CN=YaPro Katya_3 Осмысление Test CA",
+    sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "ca.key", "-out", "ca.pem", "-days", "2", "-subj", "/CN=YaPro Katya_3 Test CA",
        "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign", "-addext", "subjectKeyIdentifier=hash")
     (tmp / "ext.cnf").write_text("subjectAltName=DNS:katya3.local,DNS:*.katya3.local,DNS:my.site.test\nbasicConstraints=CA:FALSE\n"
                                  "keyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n"
@@ -23,7 +23,7 @@ def start(tmp):
 
 
     class Site(BaseHTTPRequestHandler):
-        """Сайт YaPro Katya_3 Осмысление: обновления и вход для приложения."""
+        """Сайт YaPro Katya_3: обновления и вход для приложения."""
         def log_message(self, *a): pass
 
         def _out(self, code, obj):
@@ -34,7 +34,7 @@ def start(tmp):
         def do_GET(self):
             SEEN["site"].append(self.headers.get("Host", "") + self.path)
             if self.path.startswith("/dwrapp/latest.json"):
-                return self._out(200, {"name": "YaPro Katya_3 Осмысление", "version": "0.0.1", "deb": "x.deb", "sha256": "0" * 64, "size": 1, "notes": "", "mirrors": {}})
+                return self._out(200, {"name": "YaPro Katya_3", "version": "0.0.1", "deb": "x.deb", "sha256": "0" * 64, "size": 1, "notes": "", "mirrors": {}})
             if self.path.startswith("/dwrapp/login.php"):
                 ok_ = self.headers.get("Authorization") == "Bearer tok-123"
                 return self._out(200 if ok_ else 401, {"ok": ok_, "user": {"login": "anna"}, "rag_url": "/synapbase/api_rag", "services": {}})
@@ -66,7 +66,7 @@ def start(tmp):
 
 
     def target(host, port):
-        """Прокси «видит» интернет: адреса YaPro Katya_3 Осмысление → наш сайт; остальное — как есть (127.0.0.1)."""
+        """Прокси «видит» интернет: адреса YaPro Katya_3 → наш сайт; остальное — как есть (127.0.0.1)."""
         if host in ("katya3.local", "cdn.katya3.local", "my.site.test"):
             return ("127.0.0.1", TLS if port == 443 else PLAIN)
         return (host, port)

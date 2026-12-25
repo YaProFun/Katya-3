@@ -405,7 +405,7 @@ if sync_playwright:
         pg.add_init_script(f"window.PNG = {json.dumps(png)};"); pg.add_init_script(CORE)
         pg.goto((ROOT / "ui/pad.html").as_uri() + "?skin=brand&cfg=" + urllib.parse.quote(json.dumps({"side": "left", "gap": 14, "clips": []})))
         pg.wait_for_timeout(1300)
-        ok(pg.is_visible("#b-snip"), "кнопка ✂ видна на панели блокнота (окно YaPro Katya_3 Осмысление)")
+        ok(pg.is_visible("#b-snip"), "кнопка ✂ видна на панели блокнота (окно YaPro Katya_3)")
         pg.click("#b-snip"); pg.wait_for_timeout(200)
         ok(any(c[0] == "snip_open" and c[1] == "pad" for c in pg.evaluate("apiCalls")), "кнопка открывает окно выделения")
         pg.evaluate("""core.emit("snip", {id: "s1", tab: "Главное", state: "image", line: "![Вырезано](Вложения/Вырезано%201.png)"})""")

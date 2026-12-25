@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YaPro Katya_3 Осмысление на своём сервере — круглосуточно, без экрана, микрофона и звука (ядро core/main.py --server).
+"""YaPro Katya_3 на своём сервере — круглосуточно, без экрана, микрофона и звука (ядро core/main.py --server).
 
 Зачем: телефон отдаёт большие задачи «компьютеру» (start_task через синхронизацию), Telegram-бот отвечает, напоминания
 и календари идут — даже когда домашний компьютер выключен. Сервер — такой же «компьютер» в вашем аккаунте katya3.local.
@@ -10,7 +10,7 @@
     sudo katya3-server restart | stop | remove
     katya3-server exam --key dw-… [--long]  — экзамен способностей: итог — в кабинете, вкладка «Экзамен» (sudo не нужен)
 
-Без вопросов: KATYA3_LOGIN, KATYA3_PASSWORD, KATYA3_LLM_URL (пусто — модели YaPro Katya_3 Осмысление по аккаунту), KATYA3_LLM_MODEL,
+Без вопросов: KATYA3_LOGIN, KATYA3_PASSWORD, KATYA3_LLM_URL (пусто — модели YaPro Katya_3 по аккаунту), KATYA3_LLM_MODEL,
 KATYA3_LLM_KEY, KATYA3_SITE (по умолчанию https://katya3.local). Пароль никуда не записывается — только токен входа."""
 import getpass
 import json
@@ -28,7 +28,7 @@ PY = APP / "venv/bin/python3" if (APP / "venv/bin/python3").exists() else Path(s
 
 
 def say(t):
-    print(f"YaPro Katya_3 Осмысление-сервер: {t}", flush=True)
+    print(f"YaPro Katya_3-сервер: {t}", flush=True)
 
 
 def ask(prompt, env, default="", secret=False):
@@ -55,7 +55,7 @@ def configure():
     # нет». Сначала — модель; со своей моделью вход необязателен (Enter — пропустить): без него сервер работает сам по себе,
     # только без связи с телефоном и Telegram. Без своей модели вход нужен — модели тогда берутся по аккаунту
     print("Модель: адрес OpenAI-совместимого сервера (Ollama — http://127.0.0.1:11434/v1, vLLM — http://127.0.0.1:8000/v1).")
-    print("Пусто — модели YaPro Katya_3 Осмысление по аккаунту (облако; тогда нужен вход на katya3.local).")
+    print("Пусто — модели YaPro Katya_3 по аккаунту (облако; тогда нужен вход на katya3.local).")
     url = ask("Адрес модели", "KATYA3_LLM_URL")
     model = ask("Имя модели", "KATYA3_LLM_MODEL") if url else ""
     key = ask("Ключ модели (если нужен)", "KATYA3_LLM_KEY", secret=True) if url else ""
@@ -98,7 +98,7 @@ if job["login"]:
 
 def write_unit():
     UNIT.write_text(f"""[Unit]
-Description=YaPro Katya_3 Осмысление — ассистент на сервере (задачи с телефона, Telegram, напоминания; без звука)
+Description=YaPro Katya_3 — ассистент на сервере (задачи с телефона, Telegram, напоминания; без звука)
 After=network-online.target
 Wants=network-online.target
 [Service]
@@ -135,7 +135,7 @@ def main():
         sys.exit("Запустите через sudo: sudo katya3-server " + cmd)
     if cmd == "setup":
         if not (APP / "core/main.py").exists():
-            sys.exit(f"YaPro Katya_3 Осмысление не найден в {APP} — сначала: sudo apt install ./katya3-assistant_*.deb")
+            sys.exit(f"YaPro Katya_3 не найден в {APP} — сначала: sudo apt install ./katya3-assistant_*.deb")
         ensure_user()
         account = configure()
         write_unit()

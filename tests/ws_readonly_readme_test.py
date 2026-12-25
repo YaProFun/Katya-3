@@ -1,5 +1,5 @@
 """Пакет 02.12, частый сбой нового выпуска: «katya3.sync: Синхронизация — PermissionError: [Errno 13] Permission denied:
-'…\\Documents\\YaPro Katya_3 Осмысление\\README.md'» (2 компьютера). «КонтроКатюемый доступ к папкам» Защитника Windows не даёт писать в
+'…\\Documents\\YaPro Katya_3\\README.md'» (2 компьютера). «КонтроКатюемый доступ к папкам» Защитника Windows не даёт писать в
 «Документы»: workspace.ensure() падал на подсказке README.md — и с ним вся синхронизация. Теперь README и «Обо мне»
 не записались — предупреждение в журнал один раз, папка отдаётся как раньше."""
 import logging, os, sys, tempfile

@@ -65,12 +65,12 @@ try:
         # первый запуск: одна главная кнопка — бесплатно; остальное — второй кнопкой
         first = pg.evaluate("() => [...document.querySelectorAll('#card .start button')].map(b => b.textContent)")
         # 23.10 (№216): второе устройство — код, а не вторая заявка
-        ok(first == ["Подключить мозг YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление уже есть на компьютере — ввести код", "Свой ключ или своя модель"], f"первый запуск — понятные кнопки: {first}")
+        ok(first == ["Подключить мозг YaPro Katya_3", "YaPro Katya_3 уже есть на компьютере — ввести код", "Свой ключ или своя модель"], f"первый запуск — понятные кнопки: {first}")
         ok("подключить" in pg.evaluate("document.querySelector('#bot').textContent") and "Ollama" not in pg.content().split('id="sheet')[0],
            "приветствие простыми словами, без названий моделей")
         pg.evaluate("openBrain()"); pg.wait_for_timeout(400)
         tiles = pg.evaluate("() => [...document.querySelectorAll('.tiles > .tile')].map(t => [t.querySelector('b').textContent, !!t.closest('details.pro')])")
-        ok(tiles[0] == ["Подключить мозг YaPro Katya_3 Осмысление", False] and all(pro for n, pro in tiles if n in ("Своя модель", "Ключ любимого сервиса")),
+        ok(tiles[0] == ["Подключить мозг YaPro Katya_3", False] and all(pro for n, pro in tiles if n in ("Своя модель", "Ключ любимого сервиса")),
            f"в выборе мозга — сначала бесплатно, своя модель и ключи — в «Для опытных»: {tiles}")
         ok(not pg.evaluate("() => [...document.querySelectorAll('.card, .tile')].some(e => getComputedStyle(e).borderTopWidth !== '0px')"),
            "карточки и плитки — без рамок (стекло и тень)")
@@ -122,7 +122,7 @@ try:
         ok(pg.evaluate("notes().length") == n0 + 1 and "Belhard" in pg.evaluate("notes().slice(-1)[0].text"), "«В заметки» — заметка появилась")
         pg.click("#bot .acts button[data-a=save]"); pg.wait_for_timeout(200)
         dl = pg.evaluate("window._downloads || []")
-        ok(dl and dl[-1][0].endswith(".md") and "Belhard" in dl[-1][1], f"«Скачать» — файл в «Загрузки/YaPro Katya_3 Осмысление»: {dl and dl[-1][0]}")
+        ok(dl and dl[-1][0].endswith(".md") and "Belhard" in dl[-1][1], f"«Скачать» — файл в «Загрузки/YaPro Katya_3»: {dl and dl[-1][0]}")
         pg.evaluate("showBot('Коротко.')")
         ok(pg.evaluate("document.querySelector('#bot').className") == "" and not pg.evaluate("document.querySelector('#stage').classList.contains('long')"),
            "короткий ответ — как раньше, без рамки")

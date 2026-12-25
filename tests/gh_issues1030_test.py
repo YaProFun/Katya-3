@@ -21,7 +21,7 @@ def ok(c, m):
 tmp = Path(tempfile.mkdtemp())
 os.environ["KATYA3_STATE_DIR"] = str(tmp / "st")
 os.environ["KATYA3_WORKSPACE_DIR"] = str(tmp / "ws")
-os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")          # не трогать настоящую папку YaPro Katya_3 Осмысление
+os.environ["KATYA3_WORKSPACE"] = str(tmp / "ws")          # не трогать настоящую папку YaPro Katya_3
 import settings as ST  # noqa: E402
 import workspace as W  # noqa: E402
 import pad as PD  # noqa: E402

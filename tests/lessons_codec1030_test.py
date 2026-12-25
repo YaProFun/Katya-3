@@ -1,7 +1,7 @@
 """Видеоуроки на Ubuntu (30.10, владелец, 0.70: «на убунте не открывается видео, только в браузере»): окну программы
 (WebKitGTK) для MP4 нужен gstreamer1.0-libav — при обновлении поверх старой версии его не ставят.
 Кодека нет — окно знает сразу (canPlayType пустой): без 8 секунд чёрного экрана — «Установить видеокодек» и «Смотреть
-в браузере»; кнопка ставит пакет через pkexec apt-get (система спросит пароль), затем «Перезапустить YaPro Katya_3 Осмысление».
+в браузере»; кнопка ставит пакет через pkexec apt-get (система спросит пароль), затем «Перезапустить YaPro Katya_3».
 На Windows и в браузере кнопки кодека нет. Ядро окна: install_codec — только этот пакет, ошибки понятным языком."""
 import json, os, re, sys, tempfile
 from pathlib import Path
@@ -70,8 +70,8 @@ with sync_playwright() as p:
     pg.click("#ls-codec"); pg.wait_for_timeout(100)
     ok("пароль" in pg.inner_text("#ls-codec") and pg.is_disabled("#ls-codec"), "ставим — «введите пароль в окне системы», кнопка ждёт")
     pg.wait_for_timeout(500)
-    ok(pg.evaluate("window.inst") == 1 and pg.inner_text("#ls-codec") == "Перезапустить YaPro Katya_3 Осмысление" and "установлен" in pg.inner_text("#ls-fail-why"),
-       "поставили — «Перезапустить YaPro Katya_3 Осмысление»")
+    ok(pg.evaluate("window.inst") == 1 and pg.inner_text("#ls-codec") == "Перезапустить YaPro Katya_3" and "установлен" in pg.inner_text("#ls-fail-why"),
+       "поставили — «Перезапустить YaPro Katya_3»")
     pg.click("#ls-codec"); pg.wait_for_timeout(200)
     ok("Видеокодек установлен" in (pg.evaluate("window.restarted") or ""), "перезапуск — с понятной заметкой")
     pg.close()

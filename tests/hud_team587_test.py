@@ -51,7 +51,7 @@ import app as UI  # noqa: E402
 seen = []
 os.environ["HYPRLAND_INSTANCE_SIGNATURE"] = "test"
 r = UI.hypr_rules(run=lambda a: (seen.append(a), "invalid field\n\n" if "windowrulev2" in a[1] else "ok\n\nok\n\nok\n\nok")[1])
-ok(r == "windowrule" and "float, class:^(YaPro Katya_3 Осмысление)$" in seen[-1][1] and "YaPro Katya_3 Осмысление — студия" not in seen[-1][1],
+ok(r == "windowrule" and "float, class:^(YaPro Katya_3)$" in seen[-1][1] and "YaPro Katya_3 — студия" not in seen[-1][1],
    f"Hyprland: карточки плавающие (старый синтаксис не принят — новый), студию не трогаем: {r}")
 os.environ.pop("HYPRLAND_INSTANCE_SIGNATURE")
 ok(UI.hypr_rules(run=lambda a: "ok") == "", "не Hyprland — ничего не делаем")

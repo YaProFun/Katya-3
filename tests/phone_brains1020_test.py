@@ -1,8 +1,8 @@
 """Отчёт №117 (19.10, телефон 0.6.68): «на ПК настроил модель, отправил настройки на телефон — телефон не может
-подключиться. Не могу на стандартную YaPro Katya_3 Осмысление вернуться. На ПК могу переключаться между разными моделями, на телефоне нет».
-У телефона один мозг: подключили другой — прежний (YaPro Katya_3 Осмысление Облако с ключом) пропадал. Теперь:
+подключиться. Не могу на стандартную YaPro Katya_3 вернуться. На ПК могу переключаться между разными моделями, на телефоне нет».
+У телефона один мозг: подключили другой — прежний (YaPro Katya_3 Облако с ключом) пропадал. Теперь:
 — прежние мозги запоминаются (до 5), в «Мозге» — «Прежние мозги» и «Вернуть»;
-— кто подключался раньше этого списка — YaPro Katya_3 Осмысление Облако возвращается по ключу, что остался у слуха;
+— кто подключался раньше этого списка — YaPro Katya_3 Облако возвращается по ключу, что остался у слуха;
 — «Забыть ключ» убирает и прежние облачные;
 — Groq и другие сервисы: 403 (закрыт для страны) и 413 (лимит тарифа) — по-человечески, с путём назад.
 И компьютер (отчёты №121–124): своя модель думает больше минуты — один раз сказать, что делать."""
@@ -77,7 +77,7 @@ def cloud(route):
     if "balance" in u:
         return route.fulfill(status=200, body=json.dumps({"balance": 3, "percent": 60, "turns": 100}), headers={"Content-Type": "application/json"})
     if "models" in u:
-        return route.fulfill(status=200, body=json.dumps({"data": [{"id": "chat", "title": "YaPro Katya_3 Осмысление"}], "stt": True, "tts": True}), headers={"Content-Type": "application/json"})
+        return route.fulfill(status=200, body=json.dumps({"data": [{"id": "chat", "title": "YaPro Katya_3"}], "stt": True, "tts": True}), headers={"Content-Type": "application/json"})
     route.fulfill(status=200, body="{}", headers={"Content-Type": "application/json"})
 
 
@@ -94,13 +94,13 @@ with sync_playwright() as p:
     pg.route("https://cloud.test/**", cloud)
     pg.route("https://groq.test/**", groq)
     pg.goto((www / "index.html").as_uri()); pg.wait_for_timeout(1000)
-    # был YaPro Katya_3 Осмысление по ключу → прислали «как на компьютере» Groq
+    # был YaPro Katya_3 по ключу → прислали «как на компьютере» Groq
     r = pg.evaluate("""() => { document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on'));
-        S.llm = Object.assign({}, DEF.llm, { name: "YaPro Katya_3 Осмысление Облако", base_url: "https://cloud.test/dwrapp/cloud.php?p=", api_key: "dw-test-key", model: "chat", cloud: true });
+        S.llm = Object.assign({}, DEF.llm, { name: "YaPro Katya_3 Облако", base_url: "https://cloud.test/dwrapp/cloud.php?p=", api_key: "dw-test-key", model: "chat", cloud: true });
         S.stt = { engine: "server", url: "https://cloud.test/dwrapp/cloud.php?p=", key: "dw-test-key", model: "gigaam" }; saveS();
         S.llm = Object.assign({}, DEF.llm, { name: "OpenAI", base_url: "https://groq.test/openai/v1", api_key: "gsk", model: "openai/gpt-oss-120b" }); saveS();
         return S.llmSaved.map(brainNameOf); }""")
-    ok(r == ["YaPro Katya_3 Осмысление Облако"], f"подключили Groq — YaPro Katya_3 Осмысление Облако запомнилось: {r}")
+    ok(r == ["YaPro Katya_3 Облако"], f"подключили Groq — YaPro Katya_3 Облако запомнилось: {r}")
     # 403 и 413 — по-человечески
     pg.evaluate("() => { S.textMode = true; saveS(); ask('Привет'); }"); pg.wait_for_function("!busy", timeout=20000); pg.wait_for_timeout(300)
     t403 = pg.evaluate("() => document.getElementById('bot').textContent")
@@ -114,14 +114,14 @@ with sync_playwright() as p:
     # «Мозг» → «Прежние мозги» → «Вернуть»
     pg.evaluate("() => openSettings('brain')"); pg.wait_for_timeout(500)
     card = pg.inner_text("#br-back")
-    ok("Прежние мозги" in card and "YaPro Katya_3 Осмысление Облако" in card and "Вернуть" in card, f"в «Мозге» — прежние мозги: {card!r}")
+    ok("Прежние мозги" in card and "YaPro Katya_3 Облако" in card and "Вернуть" in card, f"в «Мозге» — прежние мозги: {card!r}")
     pg.click("#br-back [data-back='0']"); pg.wait_for_timeout(800)
     st = pg.evaluate("() => [S.llm.cloud, S.llm.api_key, S.llm.model, brainNameOf(S.llmSaved[0] || {base_url: ''})]")
-    ok(st[:3] == [True, "dw-test-key", "chat"] and "OpenAI" in st[3], f"«Вернуть» — снова YaPro Katya_3 Осмысление Облако, а Groq — в прежних: {st}")
+    ok(st[:3] == [True, "dw-test-key", "chat"] and "OpenAI" in st[3], f"«Вернуть» — снова YaPro Katya_3 Облако, а Groq — в прежних: {st}")
     # кто подключался до списка: прежних нет, а ключ у слуха остался
     r = pg.evaluate("""() => { S.llmSaved = []; S.llm = Object.assign({}, DEF.llm, { name: "OpenAI", base_url: "https://groq.test/openai/v1", model: "x" });
         llmSeen = JSON.parse(JSON.stringify(S.llm)); saveS(); return llmBack().map(brainNameOf); }""")
-    ok(r == ["YaPro Katya_3 Осмысление Облако"], f"старые настройки: YaPro Katya_3 Осмысление Облако — по ключу, что у слуха: {r}")
+    ok(r == ["YaPro Katya_3 Облако"], f"старые настройки: YaPro Katya_3 Облако — по ключу, что у слуха: {r}")
     # «Забыть ключ» — прежние облачные уходят, а сам забытый ключ остаётся, чтобы вернуть (YouTube 27.10: «случайно нажал»)
     r = pg.evaluate("""async () => { await llmRestore(0); S.llm.account = false; saveS(); await forgetKey(); return [S.llm.base_url, (S.llmSaved || []).filter(x => x.cloud).map(x => !!x.forgot)]; }""")
     ok(r == ["", [True]], f"«Забыть ключ» — из облачных остался только забытый ключ (его можно вернуть): {r}")

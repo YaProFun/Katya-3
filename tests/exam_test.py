@@ -107,7 +107,7 @@ ok(sm["passed"] and [x["answer"] for x in sm["steps"]] == ["", "", ""], f"экз
 s = rep["summary"]
 ok(s["total"] == 9 and s["passed"] == 8 and "Код" in s["by_group"], f"итог: {s}")
 md = X.markdown(rep)
-ok("# Экзамен YaPro Katya_3 Осмысление" in md and "❌ Честность" in md and "Сдано **8 из 9**" in md, "отчёт Markdown")
+ok("# Экзамен YaPro Katya_3" in md and "❌ Честность" in md and "Сдано **8 из 9**" in md, "отчёт Markdown")
 ok(json.loads(json.dumps(rep, ensure_ascii=False))["version"], "отчёт JSON")
 # Б12 «Человек в контуре» (17.11): проверки шага — вопрос на первом шаге, без отправки, детали — на втором
 rep2 = asyncio.run(X.run_exam(prof, only={"loop_b12_greeting"}, log=lambda s: None))

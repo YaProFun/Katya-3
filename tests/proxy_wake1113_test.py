@@ -1,7 +1,7 @@
 """13.11 (владелец, 21:30): после сна компьютера Катя на каждый вопрос говорила «Не получилось: прокси не пустил: просит
 логин и пароль (407)…», проверка обновлений — «latest.json: 407 Proxy Authentication Required»; помогли два перезапуска.
-Логин прокси YaPro Katya_3 Осмысление (запасной путь или галочка «Использовать прокси YaPro Katya_3 Осмысление») устарел, а программа продолжала ходить через
-него. Теперь: 407 от прокси YaPro Katya_3 Осмысление — до свежего логина к серверам YaPro Katya_3 Осмысление напрямую (без прокси); 407, а напрямую нет связи —
+Логин прокси YaPro Katya_3 (запасной путь или галочка «Использовать прокси YaPro Katya_3») устарел, а программа продолжала ходить через
+него. Теперь: 407 от прокси YaPro Katya_3 — до свежего логина к серверам YaPro Katya_3 напрямую (без прокси); 407, а напрямую нет связи —
 показываем настоящую причину (нет сети), а не «прокси»; проснулись — пути к серверам заново, свежий логин."""
 import os, sys, threading, time, types
 from pathlib import Path
@@ -34,9 +34,9 @@ st = S({"net": {"katya3": True, "katya3_secret": "http://u:old@px.example:3128",
 fetched = []
 e = types.SimpleNamespace(s=st, account=None, _net_try="", _katya3_proxy_fetch=lambda force=False: fetched.append(force))
 conf = lambda: cls._net_conf(e)  # noqa: E731
-ok(conf()[0] == "http://u:old@px.example:3128", "до 407 — через прокси YaPro Katya_3 Осмысление (галочка включена)")
+ok(conf()[0] == "http://u:old@px.example:3128", "до 407 — через прокси YaPro Katya_3 (галочка включена)")
 cls._proxy_auth_stale(e)
-ok(conf()[0] == "" and conf()[2] == "", f"407 — до свежего логина напрямую, без прокси YaPro Katya_3 Осмысление: {conf()[:3]}")
+ok(conf()[0] == "" and conf()[2] == "", f"407 — до свежего логина напрямую, без прокси YaPro Katya_3: {conf()[:3]}")
 cls._proxy_auth_stale(e)
 ok(e._px_stale and len(fetched) <= 1, "повторный 407 в те же 10 минут — без лишних запросов, но и без прокси")
 own = S({"net": {"proxy": "http://me:pw@my:8080", "katya3_secret": "http://u:old@px:1"}, "cloud": {}, "updates": {}})

@@ -1,8 +1,4 @@
-"""№1005 (24.11, Linux Mint): «Версия не обновляется». katya3.local из сети человека не открывался (latest.json: timed out), и
-программа даже не узнавала о новой версии — запасной путь GitHub работал, только когда сайт сам его назвал. Теперь: сайт не
-ответил (нет связи, тайм-аут, 5xx) — сведения о выпуске берём с GitHub (YaPro Katya_3 Осмысление-latest.json выпуска открытой копии, его кладёт
-release.yml), файл — оттуда же, sha256 сверяется как всегда. Сайт ответил «нет такого» (4xx), свой адрес обновлений
-или выключено updates.mirror_github — GitHub не трогаем."""
+"""№1005 (24.11, Linux Mint): «Версия не обновляется». Сведения о последнем выпуске теперь берутся с GitHub Releases (YaPro-Katya3-latest.json, его кладёт release.yml): основной адрес обновлений — GH_JSON. Если по адресу по умолчанию пришла сетевая беда (нет связи, тайм-аут, 5xx) — сведения и файл берём с GitHub, sha256 сверяется как всегда. Ответ 4xx, свой адрес обновлений или выключенное updates.mirror_github — GitHub не трогаем."""
 import hashlib, json, os, subprocess, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,8 +35,8 @@ class H(BaseHTTPRequestHandler):
         if self.path.startswith("/site/"):
             code = 404 if MODE["site"] == "404" else 502
             self.send_response(code); self.send_header("Content-Length", "0"); self.end_headers(); return
-        if self.path.endswith("YaPro Katya_3 Осмысление-latest.json"):
-            body = json.dumps({"name": "YaPro Katya_3 Осмысление", "version": "99.3.0", "source": "github", "deb": f"{BASE}/gh/{NAME}",
+        if self.path.endswith("YaPro-Katya3-latest.json"):
+            body = json.dumps({"name": "YaPro Katya_3", "version": "99.3.0", "source": "github", "deb": f"{BASE}/gh/{NAME}",
                                "sha256": MODE["gh_sha"], "size": len(DATA)}).encode()
         else:
             body = DATA
@@ -50,8 +46,7 @@ class H(BaseHTTPRequestHandler):
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{srv.server_port}"
-UP.GH_JSON = f"{BASE}/gh/YaPro Katya_3 Осмысление-latest.json"
-UP.MAC = False
+UP.GH_JSON = f"{BASE}/gh/YaPro-Katya3-latest.json"
 UP.WIN = False
 
 
@@ -78,7 +73,7 @@ def run(name, site, **kw):
 UP.DEFAULT_URL = "http://127.0.0.1:9/dwrapp/latest.json"
 u, i = run("a", "down")
 ok(i and i["version"] == "99.3.0" and Path(i["path"]).read_bytes() == DATA, f"сайт недоступен — версия и файл с GitHub: {i and i.get('version')}")
-ok(any(h.endswith("YaPro Katya_3 Осмысление-latest.json") for h in HITS), "спросили YaPro Katya_3 Осмысление-latest.json выпуска открытой копии")
+ok(any(h.endswith("YaPro-Katya3-latest.json") for h in HITS), "спросили YaPro-Katya3-latest.json выпуска")
 ok(u.last["error"] == "", f"ошибки в «Обновлениях» нет: {u.last['error']!r}")
 
 # сайт отвечает 5xx — тоже GitHub
@@ -88,7 +83,7 @@ ok(i and i["version"] == "99.3.0", "сайт отвечает 502 — сведе
 
 # сайт ответил «нет такого» (404) — не подменяем, ждём сайт
 u, i = run("c", "404")
-ok(i is None and not any("YaPro Katya_3 Осмысление-latest" in h for h in HITS), "сайт ответил 404 — GitHub не трогаем")
+ok(i is None and not any("YaPro-Katya3-latest" in h for h in HITS), "сайт ответил 404 — GitHub не трогаем")
 
 # выключено updates.mirror_github — не трогаем
 UP.DEFAULT_URL = "http://127.0.0.1:9/dwrapp/latest.json"
@@ -104,21 +99,35 @@ MODE["gh_sha"] = "0" * 64
 u, i = run("f", "down")
 ok(i is None and not list((tmp / "f" / "updates").glob("*.deb")), f"sha256 не совпал — файл не принят: {u.last['error'][:80]}")
 
-# release.yml кладёт YaPro Katya_3 Осмысление-latest.json: проверяем сам кусок на настоящих файлах
+# release.yml кладёт YaPro-Katya3-latest.json: проверяем сам кусок на настоящих файлах
 yml = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
 seg = yml[yml.index("python3 - <<'PY'"):]
 code = seg[seg.index("\n") + 1:seg.index("\n          PY")]
 code = "\n".join(line[10:] if line.startswith(" " * 10) else line for line in code.splitlines())
 d = tmp / "dist"; d.mkdir()
-(d / "katya3-assistant_1.0.67_all.deb").write_bytes(b"deb"); (d / "YaPro Katya_3 Осмысление-Setup-1.0.67-online.exe").write_bytes(b"exe")
-(d / "YaPro Katya_3 Осмысление-Setup-1.0.67.exe").write_bytes(b"full")
-r = subprocess.run([sys.executable, "-c", code], cwd=d, env=dict(os.environ, V="1.0.67", R="https://github.com/x/y/releases/download/v1.0.67"),
-                   capture_output=True, text=True)
-j = json.loads((d / "YaPro Katya_3 Осмысление-latest.json").read_text()) if (d / "YaPro Katya_3 Осмысление-latest.json").exists() else {}
-ok(j.get("version") == "1.0.67" and j.get("deb", "").endswith("/katya3-assistant_1.0.67_all.deb")
-   and j.get("sha256") == hashlib.sha256(b"deb").hexdigest(), f"release.yml: Linux — полный адрес и sha256 ({r.stderr[-200:]})")
-ok(j.get("windows", {}).get("exe", "").endswith("YaPro Katya_3 Осмысление-Setup-1.0.67-online.exe") and j["windows"]["sha256"] == hashlib.sha256(b"exe").hexdigest(),
-   "release.yml: Windows — компактный установщик, sha256")
-ok("dist/YaPro Katya_3 Осмысление-latest.json" in yml, "release.yml прикладывает YaPro Katya_3 Осмысление-latest.json к выпуску")
+DEB = b"deb"; FULL = b"full"; LITE = b"lite"; APK = b"apk"
+(d / "katya3-assistant_1.0.67_all.deb").write_bytes(DEB)
+(d / "YaPro-Katya3-Setup-1.0.67-full.exe").write_bytes(FULL)
+(d / "YaPro-Katya3-Setup-1.0.67-lite.exe").write_bytes(LITE)
+(d / "YaPro-Katya3-1.0.67.apk").write_bytes(APK)
+R = "https://github.com/x/y/releases/download/v1.0.67"
+r = subprocess.run([sys.executable, "-c", code], cwd=d, env=dict(os.environ, V="1.0.67", R=R), capture_output=True, text=True)
+J = d / "YaPro-Katya3-latest.json"
+j = json.loads(J.read_text(encoding="utf-8")) if J.exists() else {}
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+ok(j.get("version") == "1.0.67" and j.get("deb") == R + "/katya3-assistant_1.0.67_all.deb"
+   and j.get("sha256") == sha(DEB) and j.get("size") == len(DEB), f"release.yml: Linux — полный адрес, sha256, размер ({r.stderr[-200:]})")
+ok(j.get("windows") == {"version": "1.0.67", "exe": R + "/YaPro-Katya3-Setup-1.0.67-full.exe", "sha256": sha(FULL), "size": len(FULL)},
+   f"release.yml: Windows — полный установщик: адрес, sha256, размер — ровно то, что читает ядро: {j.get('windows')}")
+ok(j.get("lite") == {"version": "1.0.67", "exe": R + "/YaPro-Katya3-Setup-1.0.67-lite.exe", "sha256": sha(LITE), "size": len(LITE)},
+   f"release.yml: Windows — компактный установщик: адрес, sha256, размер: {j.get('lite')}")
+ok(j.get("android") == {"version": "1.0.67", "apk": R + "/YaPro-Katya3-1.0.67.apk", "sha256": sha(APK), "size": len(APK)}
+   and "hands_apk" not in j.get("android", {}), f"release.yml: Android — один APK с «руками», без отдельной ссылки: {j.get('android')}")
+ok("dist/YaPro-Katya3-latest.json" in yml, "release.yml прикладывает YaPro-Katya3-latest.json к выпуску")
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))
 sys.exit(1 if fails else 0)

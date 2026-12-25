@@ -1,5 +1,5 @@
-"""№706 (пакет 14.11): «Раздел «Мозг»: при обновлении слетел адрес сервера для модели» — на снимке у «YaPro Katya_3 Осмысление Облака»
-протокол Anthropic и «не найдено: проверьте адрес». Облако YaPro Katya_3 Осмысление отвечает только по OpenAI-протоколу: профиль облака
+"""№706 (пакет 14.11): «Раздел «Мозг»: при обновлении слетел адрес сервера для модели» — на снимке у «YaPro Katya_3 Облака»
+протокол Anthropic и «не найдено: проверьте адрес». Облако YaPro Katya_3 отвечает только по OpenAI-протоколу: профиль облака
 приводится к openai при загрузке и при каждом сохранении настроек, а в студии протокол облака не меняется."""
 import json, os, sys, tempfile
 from pathlib import Path
@@ -17,7 +17,7 @@ def ok(c, m):
 import settings as S  # noqa: E402
 d = Path(tempfile.mkdtemp())
 f = d / "settings.json"
-CLOUD = {"name": "YaPro Katya_3 Осмысление Облако", "kind": "anthropic", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "api_key": "k",
+CLOUD = {"name": "YaPro Katya_3 Облако", "kind": "anthropic", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "api_key": "k",
          "model": "chat", "cloud": True}
 OWN = {"name": "ProxyAPI", "kind": "anthropic", "base_url": "https://api.proxyapi.ru", "model": "x"}
 f.write_text(json.dumps({"llm": {"active": "katya3-cloud", "profiles": {"katya3-cloud": CLOUD, "own": OWN}}}), encoding="utf-8")

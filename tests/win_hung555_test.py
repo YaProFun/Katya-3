@@ -1,4 +1,4 @@
-"""№555 (05.11, «YaPro Katya_3 Осмысление не запускается», Windows 11, 0.76): мьютекс «один экземпляр» держал осиротевший pythonw прошлого
+"""№555 (05.11, «YaPro Katya_3 не запускается», Windows 11, 0.76): мьютекс «один экземпляр» держал осиротевший pythonw прошлого
 запуска (жил с 04.11), а номера из ui.pid уже не было в живых. Каждый новый запуск писал сигнал «покажись» и молча выходил —
 сигнал никто не брал. Теперь: сигнал не взят за 8 с и номера из ui.pid нет в живых — процессы Python из папки программы
 завершаются, и запуск идёт заново; номер жив (тот ещё запускается) — ничего не трогаем."""
@@ -25,10 +25,10 @@ def grab(path, *names):
 
 
 W, wsrc = grab("ui/winshell.py", "pythons_in")
-lst = "\n".join(["101|D:\\Programs\\YaPro Katya_3 Осмысление\\python\\pythonw.exe", "102|d:\\programs\\katya3\\python\\python.exe",
+lst = "\n".join(["101|D:\\Programs\\YaPro Katya_3\\python\\pythonw.exe", "102|d:\\programs\\katya3\\python\\python.exe",
                  "103|C:\\Users\\A\\AppData\\Roaming\\uv\\python\\python.exe", "104|D:\\Programs\\Katya3X\\python\\python.exe",
-                 "105|D:\\Programs\\YaPro Katya_3 Осмысление\\python\\pythonw.exe", "garbage"])
-got = W["pythons_in"](lst, "D:\\Programs\\YaPro Katya_3 Осмысление", skip=(105,))
+                 "105|D:\\Programs\\YaPro Katya_3\\python\\pythonw.exe", "garbage"])
+got = W["pythons_in"](lst, "D:\\Programs\\YaPro Katya_3", skip=(105,))
 ok(got == [101, 102], f"только python из папки программы (без чужих uv/hermes, без похожей папки и без себя): {got}")
 
 A, asrc = grab("ui/app.py", "hung_instance")

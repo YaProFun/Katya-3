@@ -1,5 +1,5 @@
 """Ядро в режиме сервера (main.py --server): без микрофона и звука, но задачи, ответы текстом и уведомления работают —
-так YaPro Katya_3 Осмысление на своём сервере круглосуточно берёт задачи с телефона (packaging/katya3-server.service)."""
+так YaPro Katya_3 на своём сервере круглосуточно берёт задачи с телефона (packaging/katya3-server.service)."""
 import asyncio, http.server, json, os, re, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)

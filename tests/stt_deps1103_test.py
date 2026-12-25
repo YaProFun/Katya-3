@@ -74,7 +74,7 @@ ok(g.load() is False and "библиотеки onnx_asr" in g.error, f"GigaAM н
 pydeps.ensure = real
 import engine_audio as EA  # noqa: E402
 t = EA.AudioMixin._gigaam_fail_text(g.error)
-ok("Пока слушаю запасной" in t and "Починить" in t and "YaPro Katya_3 Осмысление Облако" in t, f"подсказка человеку — что делать и запасной путь: {t}")
+ok("Пока слушаю запасной" in t and "Починить" in t and "YaPro Katya_3 Облако" in t, f"подсказка человеку — что делать и запасной путь: {t}")
 ok("GigaAM не загрузился: файл повреждён. Работаю на Vosk." == EA.AudioMixin._gigaam_fail_text("файл повреждён"), "другие причины — как раньше")
 src = (ROOT / "core/stt.py").read_text(encoding="utf-8")
 ok('pydeps.ensure("onnx_asr", on_status=on_status)' in src, "загрузка GigaAM сначала докачивает onnx_asr")
@@ -110,7 +110,7 @@ nt = []
 eng3 = types.SimpleNamespace(gigaam=None, vosk_stt=None, note=nt.append)
 ok(EA.AudioMixin._stt_spare(eng3, remote, e500) is None and "писать текстом" in nt[0], f"запасного нет — сказано честно: {nt}")
 cloud = S.RemoteSTT({"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "cloud": True})
-ok("Облако YaPro Katya_3 Осмысление" in S.stt_error_text(cloud, e500, vosk), "облако — своими словами, без советов про свой сервер")
+ok("Облако YaPro Katya_3" in S.stt_error_text(cloud, e500, vosk), "облако — своими словами, без советов про свой сервер")
 eto = httpx.ConnectTimeout("timed out")
 ok("не отвечает" in S.stt_error_text(remote, eto, vosk), "сервер не отвечает — так и сказано")
 asrc = srctext.text(ROOT, "core/engine_audio.py")
@@ -141,7 +141,7 @@ ok("работает" in doctor.works_in_core("onnx_asr", log) and doctor.works_
 cl = ["13:31:21 INFO    katya3.llm: Сервер модели: соединение не установилось (ConnectTimeout)"] * 4
 ok("нет связи" in doctor.net_note(cl) and doctor.net_note(log) == "", "модель не отвечает — в ИТОГ")
 # №1047 (24.11): своя модель отвечала, а «нет связи» шло от команды студии (каталог курсов) — это не модель
-_br = ["21:31:35 WARNING katya3.bridge: Команда academy_list: нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет."] * 6
+_br = ["21:31:35 WARNING katya3.bridge: Команда academy_list: нет связи с облаком YaPro Katya_3 — проверьте интернет."] * 6
 ok(doctor.net_note(_br) == "", "«нет связи» у команд студии (katya3.bridge) — не «модель не отвечает»")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

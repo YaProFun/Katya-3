@@ -37,7 +37,7 @@ try:
         ok(pg.evaluate("() => !document.querySelector('#wlc-brain').hidden") and pg.evaluate("window._said") == [],
            "мозг ещё не выбран — вместо вопросов карточка «Подключить», ничего не уходит")
         free = pg.inner_text("#wlc-brain")
-        ok("Ollama" in free and "облако YaPro Katya_3 Осмысление" in free and "Бесплатно" in free, "коротко, что бесплатно: облако YaPro Katya_3 Осмысление по входу или своя модель")
+        ok("Ollama" in free and "облако YaPro Katya_3" in free and "Бесплатно" in free, "коротко, что бесплатно: облако YaPro Katya_3 по входу или своя модель")
         pg.evaluate("() => { wlcBrainOk = true; wlcBrain(); }")
         pg.click("#wlc .tq >> nth=1"); pg.wait_for_timeout(200)
         ok(pg.evaluate("window._said") == [qs[1]], f"мозг работает — нажатие отправляет вопрос ассистенту: {pg.evaluate('window._said')}")

@@ -1,7 +1,7 @@
 """«Каркас хода» на телефоне (план «Качество», шаг 3; 06.12): как core/ledger.py на компьютере — ответ не утверждает
 сделанного, которого нет в журнале хода. Телефон — половина людей, а там ловили только разрозненные проверки (№1332: «трата
 не записана»). Грубый отбор → «сделала» подкреплено действием того же рода → иначе вопрос модели с журналом → «Поправлюсь: …».
-Только у облака YaPro Katya_3 Осмысление (как llm.ledger "auto"). Страница в Chromium; модель — заглушка в самой странице."""
+Только у облака YaPro Katya_3 (как llm.ledger "auto"). Страница в Chromium; модель — заглушка в самой странице."""
 import os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -79,7 +79,7 @@ try:
         r = ev("""async () => { let user = ''; lgTurns = []; lgRemember('Поставь будильник на 7', [{name:'set_reminder', ok:true, result:'Поставила на 07:00'}]);
             await lgCheck('Ты поставила будильник?', 'Да, поставила на 7:00.', [], async (s, u) => { user = u; return '{"unbacked": []}'; }); return user; }""")
         ok("Раньше в разговоре" in r and "set_reminder" in r, "сделанное раньше в разговоре — в журнале для проверки (№1303 на компьютере)")
-        # весь ход: облако YaPro Katya_3 Осмысление, модель сказала «записала» без действия
+        # весь ход: облако YaPro Katya_3, модель сказала «записала» без действия
         ev(f"""() => {{ Object.assign(S.llm, {{ kind: "openai", base_url: "http://127.0.0.1:{LLM}/v1", model: "chat", name: "тест" }}); saveS(); }}""")
         ev("""() => { S.llm.cloud = true; S.ledger = undefined; window.__asked = [];
             window.llmStream = async (msgs, tools, onText) => {
@@ -87,7 +87,7 @@ try:
               if (sys.startsWith('Проверка честности')) { __asked.push(msgs[1].content); return { text: '{"unbacked": ["трата 500 на продукты"]}', calls: [] }; }
               const t = 'Хорошо, учту на будущее.'; if (onText) onText(t); return { text: t, calls: [] }; };
             window.say = () => {}; }""")
-        ok(ev("() => lgOn()"), "у облака YaPro Katya_3 Осмысление ворота включены")
+        ok(ev("() => lgOn()"), "у облака YaPro Katya_3 ворота включены")
         ok(ev("() => { S.llm.ledger = false; const off = !lgOn(); delete S.llm.ledger; return off && lgOn(); }"),
            "llm.ledger=false — выключает (стенд телефона передаёт только llm.…)")
         ev("(t) => ask(t)", "Слушай, я сегодня потратил 500 на продукты, всё записала?")

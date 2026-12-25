@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ok("Впишите адрес почты" in pg.inner_text("#ml-guide") and pg.inner_text("#mail-box .ml-f span").startswith("Адрес почты"), "пусто — «впишите адрес», поля подписаны")
     pg.fill("#ml-addr", "ivan@gmail.com"); pg.dispatch_event("#ml-addr", "change"); pg.wait_for_timeout(300)
     g = pg.inner_text("#ml-guide")
-    ok(pg.locator("#ml-guide .ml-steps li").count() == 4 and "YaPro Katya_3 Осмысление" in g and "16 букв" in g and "Безопасность" in g and pg.inner_text("#ml-pass-l") == "Пароль приложения — 16 букв от Google",
+    ok(pg.locator("#ml-guide .ml-steps li").count() == 4 and "YaPro Katya_3" in g and "16 букв" in g and "Безопасность" in g and pg.inner_text("#ml-pass-l") == "Пароль приложения — 16 букв от Google",
        "Gmail — четыре шага: где страница, что вписать, что скопировать, куда вставить")
     pg.click("#ml-guide .ml-go"); pg.wait_for_timeout(150)
     ok(pg.evaluate("window.opened") == ["https://myaccount.google.com/apppasswords"], "кнопка открывает «Пароли приложений» Google в браузере")

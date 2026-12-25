@@ -102,7 +102,7 @@ except Exception:  # noqa: BLE001
 ok((o.get("real") or {}).get("host") == "katya3.local" and o.get("fake") is None, f"телефон: настоящий файл проходит, подменённый — нет: {o.get('real')}, {o.get('fake')}")
 ok(o.get("url") == "https://katya-new.example/dwrapp/cloud.php?p=/x" and o.get("sub") == "https://ivan.katya-new.example/" and o.get("other") == "https://api.openai.com/v1",
    f"телефон: запросы к katya3.local — на новый адрес, чужие — как были: {o}")
-ok("url = movedUrl(url);" in app and "whereHost].concat(extra" in app, "телефон: все запросы идут через movedUrl, прокси YaPro Katya_3 Осмысление знает новый адрес")
+ok("url = movedUrl(url);" in app and "whereHost].concat(extra" in app, "телефон: все запросы идут через movedUrl, прокси YaPro Katya_3 знает новый адрес")
 eng = (ROOT / "core/engine.py").read_text(encoding="utf-8")
 ok("where.Watch(_SD, net.set_moved).loop" in eng, "ядро проверяет where.txt раз в сутки")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

@@ -1,18 +1,18 @@
 #!/bin/bash
-# Выпуск новой версии ОДНОЙ командой на вашем сервере: собирает пакет Linux (.deb) и установщик Windows (.exe)
-# и сразу выкладывает оба в папку обновлений сайта. Клиенты увидят обновление сами, а установщик Windows
-# будет лежать по прямой ссылке  https://katya3.local/dwrapp/YaPro_Katya_3-Setup-X.Y.Z.exe  — целиком, без кусков.
+# Локальный выпуск новой версии ОДНОЙ командой: собирает пакет Linux (.deb), установщики Windows (-full и -lite)
+# и, если есть Android SDK, APK для телефона; затем раскладывает файлы и карту YaPro-Katya3-latest.json в папку.
+# Публикация на GitHub отдельной командой: .github/workflows/release.yml (он же собирает APK на раннере).
 #
-#   tar xzf katya3-source-0.13.0.tar.gz && cd katya3-source-0.13.0
-#   tools/release.sh /путь/к/сайту/dwrapp                 # всё сразу
-#   tools/release.sh /путь/к/сайту/dwrapp --docker        # собрать в контейнере (ничего не ставится в систему)
-#   tools/release.sh /путь/к/сайту/dwrapp --models        # плюс первый раз выложить модели (≈0,7 ГБ)
+#   tools/release.sh /путь/к/папке/раздачи            # всё сразу
+#   tools/release.sh /путь/к/папке/раздачи --docker   # deb и exe собрать в контейнере (ничего не ставится в систему)
+#   tools/release.sh /путь/к/папке/раздачи --models   # плюс первый раз выложить модели (≈0,7 ГБ)
 #
-# Нужно (без --docker): curl, dpkg-deb, makensis (apt install nsis), python3. uv поставится сам в ~/.local/bin.
+# Нужно (без --docker): curl, dpkg-deb, makensis (apt install nsis), python3; для APK — android-sdk и build-tools
+# (см. android/tools/build_apk.sh). uv поставится сам в ~/.local/bin.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${1:-}"; shift || true
-[ -n "$DEST" ] || { sed -n '2,11p' "$0"; exit 1; }
+[ -n "$DEST" ] || { sed -n '2,10p' "$0"; exit 1; }
 DOCKER=0; EXTRA=()
 for a in "$@"; do
   case "$a" in --docker) DOCKER=1 ;; *) EXTRA+=("$a") ;; esac
@@ -38,21 +38,31 @@ else
   fi
   export PATH="$HOME/.local/bin:$PATH"
   echo "== Пакет Linux";   "$ROOT/tools/build_deb.sh" "$ROOT/dist"
-  echo "== Установщик Windows (5–10 минут, первый раз скачивается Python для Windows)"; "$ROOT/tools/build_win.sh"
-  echo "== Компактный установщик Windows (<30 МБ, библиотеки скачивает при установке)"; "$ROOT/tools/build_win.sh" --online
+  echo "== Установщик Windows полный (5–10 минут, первый раз скачивается Python для Windows)"; "$ROOT/tools/build_win.sh"
+  echo "== Установщик Windows компактный (<30 МБ, библиотеки скачивает при установке)"; "$ROOT/tools/build_win.sh" --online
 fi
 
 DEB="$ROOT/dist/katya3-assistant_${VERSION}_all.deb"
-EXE="$ROOT/dist/YaPro_Katya_3-Setup-$VERSION.exe"
-[ -f "$DEB" ] && [ -f "$EXE" ] || { echo "Сборка не получилась — пакетов нет в dist/"; exit 1; }
+FULL="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-full.exe"
+LITE="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-lite.exe"
+APK="$ROOT/dist/YaPro-Katya3-$VERSION.apk"
+FILES=()
+for f in "$DEB" "$FULL" "$LITE"; do
+  if [ -f "$f" ]; then FILES+=("$f"); else echo "Нет файла: $(basename "$f")"; fi
+done
+if [ -f "$ROOT/android/tools/build_apk.sh" ]; then
+  echo "== APK для телефона (один файл, «руки» уже внутри)"
+  if ! "$ROOT/android/tools/build_apk.sh" "$ROOT/dist"; then
+    echo "APK не собран: нет Android SDK или ключа подписи — выпускаем без него (в GitHub-сборке APK делает android/tools/build_apk.sh в отдельном шаге)."
+  fi
+fi
+if [ -f "$APK" ]; then FILES+=("$APK"); fi
+[ "${#FILES[@]}" -gt 0 ] || { echo "Сборка не получилась — пакетов нет в dist/"; exit 1; }
 NOTES=()
 [ -f "$ROOT/RELEASE_NOTES.md" ] && NOTES=(--notes "$(cat "$ROOT/RELEASE_NOTES.md")")
-echo "== Выкладываю на сайт"
-python3 "$ROOT/tools/publish_update.py" "$EXE" "$DEB" "$DEST" "${NOTES[@]}" "${EXTRA[@]}"
-ONL="$ROOT/dist/YaPro_Katya_3-Setup-$VERSION-online.exe"
-[ -f "$ONL" ] && cp "$ONL" "$DEST/" && echo "Компактный установщик: $(basename "$ONL")"
+echo "== Раскладываю в $DEST"
+python3 "$ROOT/tools/publish_update.py" "${FILES[@]}" "$DEST" "${NOTES[@]}" "${EXTRA[@]}"
 echo
-echo "Готово. Ссылки для скачивания (если папка отдаётся как https://katya3.local/dwrapp/):"
-echo "  Windows: https://katya3.local/dwrapp/$(basename "$EXE")   (полный, ничего не качает)"
-[ -f "$ONL" ] && echo "           https://katya3.local/dwrapp/$(basename "$ONL")   (компактный)"
-echo "  Linux:   https://katya3.local/dwrapp/$(basename "$DEB")"
+echo "Готово. Файлы и карта YaPro-Katya3-latest.json лежат в $DEST:"
+for f in "${FILES[@]}"; do echo "  $(basename "$f")"; done
+echo "Публикация в GitHub: .github/workflows/release.yml (release/latest/download/YaPro-Katya3-latest.json)."

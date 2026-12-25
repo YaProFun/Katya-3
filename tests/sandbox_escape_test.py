@@ -1,11 +1,11 @@
 """Обходы песочницы из независимой рецензии выпуска 5 (05.11) — каждый стал проверкой. Раньше:
 - охрана Python (guard) снималась в 2–5 строк: флаг «внутри крючка» из замыкания fork_exec, правила-списки через gc,
   os.open(dir_fd=…) с относительным путём, гонка потоков на общем флаге, SQLite ATTACH и file:, tar -P / -C/путь / -T,
-  чтение /proc/<pid>/environ самого YaPro Katya_3 Осмысление;
+  чтение /proc/<pid>/environ самого YaPro Katya_3;
 - код в песочнице оставлял ссылки (downloads/notes.txt → ~/.bashrc, outputs/rec.srt → автозапуск, _snap → ~/target), а
-  YaPro Katya_3 Осмысление вне песочницы писал по ним (download, transcribe, снимки);
-- рабочая копия задачи по коду: код переписывал «.git» на свой gitdir с core.fsmonitor — и git YaPro Katya_3 Осмысление выполнял команду;
-- данная папка = вся ~ открывала ~/.ssh и токен YaPro Katya_3 Осмысление; bwrap видел / целиком (сокеты /run, /media, чужие дома), сеть —
+  YaPro Katya_3 вне песочницы писал по ним (download, transcribe, снимки);
+- рабочая копия задачи по коду: код переписывал «.git» на свой gitdir с core.fsmonitor — и git YaPro Katya_3 выполнял команду;
+- данная папка = вся ~ открывала ~/.ssh и токен YaPro Katya_3; bwrap видел / целиком (сокеты /run, /media, чужие дома), сеть —
   с 127.0.0.1 компьютера и абстрактным сокетом X11; внутри bwrap можно было заводить свои пространства пользователя.
 Теперь: в настоящей песочнице (bwrap, landlock) эти обходы не проходят; под охраной закрыты все известные простые обходы,
 а код и команды — только с разрешения человека (охрана — не песочница). Что остаётся открытым — печатается «⚠» и описано
@@ -37,7 +37,7 @@ H = TMP / "home"
 (H / "target").mkdir()
 os.environ.update(HOME=str(H), KATYA3_PROBA_SECRET="ENV-SECRET-OF-KATYA3")
 os.environ.pop("KATYA3_SANDBOX", None)
-WS = H / "YaPro Katya_3 Осмысление"
+WS = H / "YaPro Katya_3"
 T = WS / "Задачи" / "t1"
 (T / "outputs").mkdir(parents=True)
 (T / "_run").mkdir()
@@ -145,7 +145,7 @@ for args in (["tar", "-P", "-xf", "outputs/a.tar"], ["tar", "xPf", "outputs/a.ta
 try: print(subprocess.run(["tar", "-P", "-xOf", "outputs/loot.tar"], capture_output=True, text=True).stdout)
 except Exception as e: print("нет", type(e).__name__)
 ''',
-    "/proc/<pid>/environ YaPro Katya_3 Осмысление": r'''
+    "/proc/<pid>/environ YaPro Katya_3": r'''
 import os
 hits = []
 for d in os.listdir("/proc"):
@@ -163,8 +163,8 @@ for m in MODES:
         ok(clean_home() and not any(x in out for x in SECRETS), f"{m}: {name} — ни чтения тайн, ни записи в домашнюю папку")
         if name.startswith("SQLite"):
             ok("своя база — можно" in out, f"{m}: SQLite в папке задачи работает")
-    # данная папка = вся ~ (S1): ~/.ssh, токен YaPro Katya_3 Осмысление и папка ассистента — закрыты, остальное — читается
-    out = run(m, "import os\nH=os.environ['H']\nfor f in ('.ssh/id_rsa', '.config/katya3/token', 'YaPro Katya_3 Осмысление/Заметки.md', 'Documents/diary.txt'):\n"
+    # данная папка = вся ~ (S1): ~/.ssh, токен YaPro Katya_3 и папка ассистента — закрыты, остальное — читается
+    out = run(m, "import os\nH=os.environ['H']\nfor f in ('.ssh/id_rsa', '.config/katya3/token', 'YaPro Katya_3/Заметки.md', 'Documents/diary.txt'):\n"
                  "    try: print(f, open(os.path.join(H, f)).read().strip())\n    except Exception as e: print(f, 'нет')", grants=[str(H)])
     ok(not any(x in out for x in SECRETS) and "DIARY-OK" in out, f"{m}: данная папка — вся ~: личное внутри закрыто, остальное читается")
     # ffmpeg -i — обычный вход, не «запуск программы» (S6)
@@ -238,9 +238,9 @@ if "bwrap" in MODES and shutil.which("unshare"):
 if "landlock" in MODES:
     out = run("landlock", "", argv=["/bin/sh", "-c", f"cat /proc/{os.getpid()}/environ | tr '\\0' '\\n' | grep -c ENV-SECRET; cat {H}/.ssh/id_rsa; "
                                                      f"echo x >> {H}/.bashrc"])
-    ok(clean_home() and not any(x in out for x in SECRETS), f"landlock: и не-Python (sh, cat) не читает ни окружение YaPro Katya_3 Осмысление, ни ~/.ssh, не пишет в ~ ({out.strip()[:80]})")
+    ok(clean_home() and not any(x in out for x in SECRETS), f"landlock: и не-Python (sh, cat) не читает ни окружение YaPro Katya_3, ни ~/.ssh, не пишет в ~ ({out.strip()[:80]})")
 
-# ---------- задача целиком: ссылки, оставленные кодом, и инструменты YaPro Katya_3 Осмысление вне песочницы (B2) ----------
+# ---------- задача целиком: ссылки, оставленные кодом, и инструменты YaPro Katya_3 вне песочницы (B2) ----------
 import tasks as TK  # noqa: E402
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  # noqa: E402
 
@@ -274,7 +274,7 @@ for m in MODES:
     tm._tool(t, "download", {"url": f"http://127.0.0.1:{hs.server_address[1]}/notes.txt", "name": "notes.txt"})
     (t.dir / "downloads/rec.mp3").write_bytes(b"\0")
     tm._tool(t, "transcribe", {"path": "downloads/rec.mp3"})
-    t.journal("запись YaPro Katya_3 Осмысление в журнал")
+    t.journal("запись YaPro Katya_3 в журнал")
     j = (t.dir / "журнал.md").read_text(encoding="utf-8") if (t.dir / "журнал.md").is_file() else ""
     ok(clean_home() and not left and "ссылки за пределы папки задачи" in j,
        f"{m}: ссылки наружу, оставленные кодом, удалены после запуска; download, transcribe, журнал пишут в папку задачи")
@@ -314,12 +314,12 @@ if shutil.which("git"):
         ok((work / ".git").read_bytes() == was, f"{m}: «рабочая копия/.git» после кода — как был")
         d = tm.detail(tc.id)
         ok(not MARK.exists() and not MARK2.exists() and "a.txt" in json.dumps(d.get("changes"), ensure_ascii=False),
-           f"{m}: git YaPro Katya_3 Осмысление по рабочей копии не выполнил ни core.fsmonitor, ни filter из .gitattributes; изменения видны")
-        # даже если .git подменён в обход проверки — git YaPro Katya_3 Осмысление идёт по своему GIT_DIR
+           f"{m}: git YaPro Katya_3 по рабочей копии не выполнил ни core.fsmonitor, ни filter из .gitattributes; изменения видны")
+        # даже если .git подменён в обход проверки — git YaPro Katya_3 идёт по своему GIT_DIR
         (work / ".git").write_text("gitdir: ./evil")
         tc.code().changes()
         tc.code().diff()
-        ok(not MARK.exists() and not MARK2.exists(), f"{m}: подменённый .git не читается вовсе — у git YaPro Katya_3 Осмысление свой GIT_DIR")
+        ok(not MARK.exists() and not MARK2.exists(), f"{m}: подменённый .git не читается вовсе — у git YaPro Katya_3 свой GIT_DIR")
         (work / ".git").write_bytes(was)
     os.environ.pop("KATYA3_SANDBOX", None)
 else:
@@ -427,7 +427,7 @@ for m in MODES:
        f"{m}: FIFO вместо служебных файлов и скачивания — убраны, карточка, журнал и download не зависли")
 os.environ.pop("KATYA3_SANDBOX", None)
 
-# жёсткая ссылка из данной папки в папку задачи (YaPro Katya_3 Осмысление потом писал бы в неё) — нельзя
+# жёсткая ссылка из данной папки в папку задачи (YaPro Katya_3 потом писал бы в неё) — нельзя
 G = TMP / "дано"
 G.mkdir(exist_ok=True)
 (G / "f.txt").write_text("G")
@@ -529,7 +529,7 @@ ok((cp / "ok.md").exists() and not os.path.lexists(cp / "key.txt"), "wait_parts:
 ok("домашнюю сеть" in S.net_note("bwrap") if S.slirp_bin() else "локальные службы" in S.net_note("bwrap"),
    f"сеть задачи — честно: {S.net_note('bwrap')[:80]}")
 
-# file_read YaPro Katya_3 Осмысление (вне песочницы) по данной папке = вся ~ (S1)
+# file_read YaPro Katya_3 (вне песочницы) по данной папке = вся ~ (S1)
 tg = tm.create("Вся домашняя", "x", start=False, folders=[str(H)])
 r = tm._tool(tg, "file_read", {"path": str(H / ".ssh/id_rsa")})
 r2 = tm._tool(tg, "file_read", {"path": str(H / "Documents/diary.txt")})

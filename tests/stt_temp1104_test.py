@@ -1,9 +1,9 @@
 """№513 (пакет 04.11, компьютер 0.80.0): «Раздел «Слух»: после обновления слетают настройки распознавания фраз —
-переключается на «Сервер YaPro Katya_3 Осмысление»». Причина (журнал): ключ YaPro Katya_3 Осмысление подключался через 6 с после запуска, пока GigaAM ещё
+переключается на «Сервер YaPro Katya_3»». Причина (журнал): ключ YaPro Katya_3 подключался через 6 с после запуска, пока GigaAM ещё
 грузился (stt_ready=False — «не готов», а не «сломался»); _ensure_brain отдавал речь серверу и записывал это в
-настройки насовсем («Свой GigaAM не загрузился — речь распознаёт сервер YaPro Katya_3 Осмысление», и через секунду «GigaAM готов»).
+настройки насовсем («Свой GigaAM не загрузился — речь распознаёт сервер YaPro Katya_3», и через секунду «GigaAM готов»).
 Теперь: на сервер — только если своя модель правда не загрузилась, и временно (stt.auto_from помнит выбор человека);
-при следующем запуске и раз в час — снова своя модель; студия показывает «временно — сервер YaPro Katya_3 Осмысление»."""
+при следующем запуске и раз в час — снова своя модель; студия показывает «временно — сервер YaPro Katya_3»."""
 import srctext  # noqa: E402 — текст исходника вместе с частями (tests/srctext.py)
 import os, sys, tempfile, types
 from pathlib import Path
@@ -70,7 +70,7 @@ class Eng(BrainMixin):
     def apply_engines(self):
         self.applied += 1
         st = self.s.get("stt")
-        self.stt = types.SimpleNamespace(name="YaPro Katya_3 Осмысление Облако", ready=True) if st["engine"] == "remote" else self.gigaam
+        self.stt = types.SimpleNamespace(name="YaPro Katya_3 Облако", ready=True) if st["engine"] == "remote" else self.gigaam
 
     def push(self, title, text, **k):
         self.pushes.append(title)
@@ -91,7 +91,7 @@ ok(e.s.get("stt", "engine") == "gigaam" and not e.s.get("stt", "auto_from"), "в
 FakeGiga.good = False
 e.gigaam.load()
 ok(e._own_stt_failed(), "ошибка загрузки — «не загрузился»")
-ok(e._stt_temp_server() is True, "своя модель не загрузилась — временно распознаёт сервер YaPro Katya_3 Осмысление")
+ok(e._stt_temp_server() is True, "своя модель не загрузилась — временно распознаёт сервер YaPro Katya_3")
 st = e.s.get("stt")
 ok(st["engine"] == "remote" and st["remote"].get("cloud") and st.get("auto_from") == "gigaam", f"на время — сервер, выбор «gigaam» в auto_from: {st.get('auto_from')!r}")
 ok(e.pushes and "временно" in e.pushes[-1], f"уведомление честно говорит «временно»: {e.pushes[-1:]}")
@@ -149,10 +149,10 @@ n = len(e2.pushes)
 ok(e2._stt_temp_server() and e2.s.get("stt", "auto_from") == "gigaam" and len(e2.pushes) == n,
    "снова не загрузилась — опять временно сервер, без повторного уведомления при каждом запуске")
 
-# 5) человек сам выбрал «Сервер YaPro Katya_3 Осмысление» — это не замена: при запуске не трогаем
+# 5) человек сам выбрал «Сервер YaPro Katya_3» — это не замена: при запуске не трогаем
 e3 = Eng()
 e3.s.update({"stt": {"engine": "remote", "auto_from": "", "remote": {"cloud": True}}})
-ok(e3._stt_choice_back() is False and e3.s.get("stt", "engine") == "remote", "выбранный самим «Сервер YaPro Katya_3 Осмысление» остаётся")
+ok(e3._stt_choice_back() is False and e3.s.get("stt", "engine") == "remote", "выбранный самим «Сервер YaPro Katya_3» остаётся")
 e3.s.update({"stt": {"engine": "vosk", "auto_from": "gigaam"}})
 ok(e3._stt_choice_back() is False and not e3.s.get("stt", "auto_from"), "выбрал другое сам — память о замене стирается")
 
@@ -164,12 +164,12 @@ ok("self._stt_retry_own()" in src[src.index("def _brain_watch"):], "раз в ч
 ok("self._stt_temp_server()" in srctext.text(ROOT, "core/engine_audio.py"), "сбой загрузки GigaAM — сразу временная замена")
 ok("self._stt_choice_back()" in (ROOT / "core/engine.py").read_text(encoding="utf-8"), "при запуске — выбор человека")
 cmd = srctext.text(ROOT, "core/engine_commands.py")
-ok(cmd.count('{"stt": {"auto_from": ""}}') >= 3, "ручной выбор (настройки, «Сервер YaPro Katya_3 Осмысление» по ключу и по аккаунту) стирает замену")
+ok(cmd.count('{"stt": {"auto_from": ""}}') >= 3, "ручной выбор (настройки, «Сервер YaPro Katya_3» по ключу и по аккаунту) стирает замену")
 
-# 7) студия: отмечен выбор человека, строка «Сейчас» — «временно — сервер YaPro Katya_3 Осмысление»
+# 7) студия: отмечен выбор человека, строка «Сейчас» — «временно — сервер YaPro Katya_3»
 js = (ROOT / "ui/studio/brain.js").read_text(encoding="utf-8")
 ok("const sttTemp = () =>" in js and "eng = tmp ||" in js, "в «Слухе» отмечена своя модель, а не временный сервер")
-ok("временно — сервер YaPro Katya_3 Осмысление, пока своя модель не готова" in js, "строка «Сейчас: временно — сервер YaPro Katya_3 Осмысление, пока своя модель не готова»")
+ok("временно — сервер YaPro Katya_3, пока своя модель не готова" in js, "строка «Сейчас: временно — сервер YaPro Katya_3, пока своя модель не готова»")
 ok("renderStatus(); })" in (ROOT / "ui/studio/katya3.js").read_text(encoding="utf-8"), "строка обновляется вместе с настройками")
 print("ИТОГ:", "OK" if not fails else f"{len(fails)} ошибок")
 sys.exit(1 if fails else 0)

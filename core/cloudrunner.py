@@ -673,7 +673,7 @@ class WorldJob(threading.Thread):
         self.job = job
 
     def fetch(self, url):
-        r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 Осмысление world digest)"})
+        r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (YaPro Katya_3 world digest)"})
         r.raise_for_status()
         return r.text
 

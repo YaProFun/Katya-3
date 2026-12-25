@@ -19,7 +19,7 @@ def ok(c, m):
 
 import video as V  # noqa: E402
 urls = {"https://www.youtube.com/watch?v=lXRiHj9j9Pk": True, "https://youtu.be/lXRiHj9j9Pk": True, "https://m.youtube.com/shorts/abc": True,
-        "https://rutube.ru/video/0123abcd/": True, "https://vk.com/video-1_2": True, "https://www.youtube.com/@MrYaPro Katya_3 Осмысление": False,
+        "https://rutube.ru/video/0123abcd/": True, "https://vk.com/video-1_2": True, "https://www.youtube.com/@MrYaPro Katya_3": False,
         "https://katya3.local/dwrapp/": False, "https://habr.com/ru/articles/1/": False}
 ok({u: V.is_video(u) for u in urls} == urls, "ссылки на видео узнаются: YouTube (watch, youtu.be, shorts), Rutube, VK; канал и статьи — нет")
 

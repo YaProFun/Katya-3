@@ -209,7 +209,7 @@ function renderSoul() {
 
 /* ---------- лист настроек: вкладки «Мозг», «Слух и голос», «Ещё»; разметка собирается строкой, обработчики вешаются
    после вставки; мастера подключения мозга (плитки data-w) — в wizard() ---------- */
-const UPD_URL = "https://katya3.local/dwrapp/latest.json";
+const UPD_URL = "https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json";
 const CLOUD = {
   openrouter: { name: "OpenRouter", url: "https://openrouter.ai/api/v1", model: "google/gemini-2.5-flash", key: "https://openrouter.ai/settings/keys" },
   openai: { name: "OpenAI", url: "https://api.openai.com/v1", model: "gpt-4.1-mini", key: "https://platform.openai.com/api-keys" },

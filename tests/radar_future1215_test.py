@@ -19,7 +19,7 @@ def ok(c, m):
 
 
 now = time.time()
-items = [{"id": f"i{k}", "a": {"tags": ["ИИ"], "entities": ["YaPro Katya_3 Осмысление"], "signal": 5}, "ts": now + dt, "title": f"м{k}", "src": "s"}
+items = [{"id": f"i{k}", "a": {"tags": ["ИИ"], "entities": ["YaPro Katya_3"], "signal": 5}, "ts": now + dt, "title": f"м{k}", "src": "s"}
          for k, dt in enumerate((3 * 3600, 26 * 3600, -3600, -2 * 86400))]
 try:
     tr = I.trends(items, now)

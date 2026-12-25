@@ -1,6 +1,6 @@
 """04.11, владелец: «по плагинам очень красиво, но у нас же были готовые — переводчик, путешествия, художник, — они должны
 здесь отображаться? Запутался, где что». В группе «Плагины» — «Все плагины» (каталог готовых), на странице «Создать плагин» —
-полоса «Готовые плагины YaPro Katya_3 Осмысление» со ссылкой на каталог, а шаблоны своего плагина названы «Заготовки для своего плагина»."""
+полоса «Готовые плагины YaPro Katya_3» со ссылкой на каталог, а шаблоны своего плагина названы «Заготовки для своего плагина»."""
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     st.evaluate("() => document.querySelector('#nav-plg-all').click()"); st.wait_for_timeout(400)
     ok(st.evaluate("document.querySelector('#p-skills').classList.contains('cur')"), "«Все плагины» открывает каталог готовых")
     st.evaluate("() => { document.querySelector('#nav-plg-new').click(); if (!document.querySelector('#pmk-cat')) pmkRender(); }"); st.wait_for_timeout(600)
-    ok(st.locator("#pmk-cat").is_visible() and "Художник" in st.inner_text("#pmk-cat"), "на «Создать плагин» — полоса «Готовые плагины YaPro Katya_3 Осмысление»")
+    ok(st.locator("#pmk-cat").is_visible() and "Художник" in st.inner_text("#pmk-cat"), "на «Создать плагин» — полоса «Готовые плагины YaPro Katya_3»")
     ok("Заготовки для своего плагина" in st.inner_text("#p-plgnew"), "шаблоны своего плагина названы заготовками, не «готовыми»")
     if SHOTS:
         st.screenshot(path=os.path.join(SHOTS, "plugins-all.png"))

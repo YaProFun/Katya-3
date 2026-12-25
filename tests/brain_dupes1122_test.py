@@ -1,4 +1,4 @@
-"""Владелец 22.11 (снимок «Мозг» персонажа): «в выборе мозга три Гугла и мозг YaPro Katya_3 Осмысление — непонятно, что выбирать». Каждое
+"""Владелец 22.11 (снимок «Мозг» персонажа): «в выборе мозга три Гугла и мозг YaPro Katya_3 — непонятно, что выбирать». Каждое
 «Подключить» по ключу добавляло новый профиль с тем же сервисом и моделью. Теперь: студия переподключает в тот же профиль
 (тот же адрес и модель), а уже набравшиеся одинаковые при запуске сливаются в один — ссылки персонажей переходят к нему."""
 import json, os, sys, tempfile
@@ -19,7 +19,7 @@ import settings as SM  # noqa: E402
 g = {"kind": "openai", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-flash-latest", "api_key": "k1"}
 f = tmp / "settings.json"
 f.write_text(json.dumps({"llm": {"active": "g2", "profiles": {
-    "dw": {"name": "YaPro Katya_3 Осмысление Облако", "cloud": True, "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "kind": "openai", "model": "chat"},
+    "dw": {"name": "YaPro Katya_3 Облако", "cloud": True, "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "kind": "openai", "model": "chat"},
     "g1": dict(g, name="Google Gemini — gemini-flash-latest"), "g2": dict(g, name="Google Gemini — gemini-flash-latest"),
     "g3": dict(g, base_url=g["base_url"] + "/", name="Google Gemini — gemini-flash-latest"),
     "g4": dict(g, model="gemini-pro-latest", name="Google Gemini — gemini-pro-latest")},

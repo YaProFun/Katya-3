@@ -2,7 +2,7 @@
 найти её — стала открывать какие-то файлы, ошибки „нужен полный адрес страницы“». Три поломки:
   • напоминание «Открыть ссылку на Instagram Reel» — без самой ссылки: теперь адрес из просьбы едет с напоминанием (программой);
   • свои заметки модель открывала «веб-страницей» (file:///…/Память/Разговоры/…md) — теперь это чтение файла;
-  • полный путь к заметке (/home/…/YaPro Katya_3 Осмысление/Память/…) шёл внутрь папки ещё раз — «файла нет»; теперь находится."""
+  • полный путь к заметке (/home/…/YaPro Katya_3/Память/…) шёл внутрь папки ещё раз — «файла нет»; теперь находится."""
 import os, sys, tempfile, types
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
@@ -32,14 +32,14 @@ ok(TR._with_link(f"Открыть {URL}", {"engine": eng}) == f"Открыть {
 
 import workspace as W  # noqa: E402
 ws = W.Workspace.__new__(W.Workspace) if hasattr(W, "Workspace") else None
-root = tmp / "YaPro Katya_3 Осмысление"
+root = tmp / "YaPro Katya_3"
 (root / "Память" / "Разговоры").mkdir(parents=True)
 f = root / "Память" / "Разговоры" / "2026-11-29 0556.md"
 f.write_text(f"…и ссылка {URL}", encoding="utf-8")
 pass
 ws.ensure = lambda: root
 ok(ws.safe(str(f)) == f.resolve(), "полный путь внутри папки ассистента — как есть")
-ok(ws.safe("/home/katya3/YaPro Katya_3 Осмысление/Память/Разговоры/2026-11-29 0556.md") == f.resolve(), "полный путь с другим домом — хвост внутри нашей папки")
+ok(ws.safe("/home/katya3/YaPro Katya_3/Память/Разговоры/2026-11-29 0556.md") == f.resolve(), "полный путь с другим домом — хвост внутри нашей папки")
 ok(ws.safe("file://" + str(f).replace(" ", "%20")) == f.resolve(), "file:// — тоже")
 try:
     p = ws.safe("/etc/passwd"); ok(root in p.parents and not p.exists(), "чужой полный путь — не наружу")

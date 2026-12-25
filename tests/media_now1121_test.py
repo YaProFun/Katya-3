@@ -21,7 +21,7 @@ H = [{"role": "user", "content": "включи радио"}, {"role": "assistant
 e = SimpleNamespace(history=H, radio=SimpleNamespace(status=lambda: {"playing": False, "station": "", "paused": ""}))
 ok("не играет" in M(e) and "не говори, что она звучит" in M(e), f"радио выключили — справка говорит правду: {M(e)}")
 e.radio = SimpleNamespace(status=lambda: {"playing": True, "station": "Groove Salad", "paused": ""})
-ok(M(e) == "Сейчас в YaPro Katya_3 Осмысление играет «Groove Salad».", f"играет — называет что: {M(e)}")
+ok(M(e) == "Сейчас в YaPro Katya_3 играет «Groove Salad».", f"играет — называет что: {M(e)}")
 e.radio = SimpleNamespace(status=lambda: {"playing": False, "station": "", "paused": "Groove Salad"})
 ok("на паузе" in M(e), "на паузе — так и говорит")
 e.history = [{"role": "user", "content": "как дела?"}, {"role": "assistant", "content": "Хорошо."}]

@@ -136,7 +136,7 @@ class WatchMixin:
         if egress.local_only():
             return False, "на паузе: включён режим «Ничего не уходит в интернет»"
         r = httpx.get(x["url"], timeout=15, follow_redirects=True,
-                      headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) YaPro Katya_3 Осмысление", "Accept-Language": "ru,en;q=0.8"})
+                      headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) YaPro Katya_3", "Accept-Language": "ru,en;q=0.8"})
         if r.status_code >= 400:
             return False, f"страница ответила {r.status_code}"
         return self.watches.check_page(x, r.text[:2_000_000])

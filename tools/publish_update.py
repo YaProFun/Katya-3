@@ -1,38 +1,42 @@
 #!/usr/bin/env python3
-"""Выложить Катя на свой сайт: новая версия и все модели — клиенты берут их оттуда сами.
+"""Собрать папку для раздачи Катя 3: файлы выпуска, модели и карта YaPro-Katya3-latest.json.
 
-    # первый раз: скачать на сервер все модели (≈0,7 ГБ) и выложить пакет
-    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --models
+    # Linux-пакет (.deb) и, сразу же, модели (≈0,7 ГБ; их можно докачать и позже)
+    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb папка --models
 
-    # дальше — только новые версии
-    python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --notes "Что нового"
+    # всё для выпуска одной командой: установщики Windows, пакет Ubuntu и приложение для телефона
+    python3 publish_update.py YaPro-Katya3-Setup-X.Y.Z-full.exe YaPro-Katya3-Setup-X.Y.Z-lite.exe \
+        YaPro-Katya3-X.Y.Z.apk katya3-assistant_X.Y.Z_all.deb папка --notes "Что нового"
 
-    # установщик Windows — так же (можно вместе с .deb одной командой)
-    python3 publish_update.py YaPro_Katya_3-Setup-X.Y.Z.exe katya3-assistant_X.Y.Z_all.deb .
-
-    # приложение для Android — так же (YaPro_Katya_3-X.Y.Z.apk); --notes к нему не меняет «что нового» на компьютере;
-    # рядом можно сборку с «руками» (YaPro_Katya_3-X.Y.Z-hands.apk → постоянная ссылка …/dwrapp/YaPro_Katya_3-hands.apk)
-    python3 publish_update.py YaPro_Katya_3-X.Y.Z.apk YaPro_Katya_3-X.Y.Z-hands.apk .
-
-    # уже находитесь в папке сайта и пакет лежит здесь же — папку можно не указывать
+    # файлы уже лежат в папке — папку можно не указывать
     python3 publish_update.py katya3-assistant_X.Y.Z_all.deb
 
-    # только обновить модели, без пакета
-    python3 publish_update.py /var/www/katya3.local/dwrapp --models
+    # только модели, без новых файлов
+    python3 publish_update.py папка --models
 
-Версия .deb берётся из пакета (dpkg-deb, иначе из имени файла), .exe и .apk — из имени файла.
+Что можно положить:
+    katya3-assistant_X.Y.Z_all.deb            один пакет Ubuntu (22.04/24.04) — верхний уровень карты;
+    YaPro-Katya3-Setup-X.Y.Z-full.exe         полный офлайн-установщик Windows — раздел "windows";
+    YaPro-Katya3-Setup-X.Y.Z-lite.exe         компактный онлайн-установщик Windows — раздел "lite";
+    YaPro-Katya3-X.Y.Z.apk                    один APK для телефона, «руки» уже внутри — раздел "android".
+Старые сборки с приставками (-hands, -store, -online) не принимаются; копий без версии и
+«запасных адресов» карта больше не хранит. Версия .deb берётся из пакета (dpkg-deb, иначе из имени
+файла), .exe и .apk — из имени файла. Оба установщика Windows должны быть одной версии.
 
-Что получается в папке (сайт отдаёт её как https://katya3.local/dwrapp/):
-    latest.json                         версия, sha256 пакета, что нового, список моделей;
-                                        разделы "windows" и "android" — для установщика и телефона;
-                                        "github" — запасной адрес того же файла (только если sha256 на GitHub тот же)
-    katya3-assistant_X.Y.Z_all.deb      пакеты, установщики, .apk (старые не удаляются — можно откатиться)
-    YaPro_Katya_3.apk                          копия последнего .apk — постоянная ссылка для телефона
-    models/                             распознавание имён (Vosk), GigaAM, голоса Vosk TTS и Piper
+Что получается в папке:
+    YaPro-Katya3-latest.json             карта обновления: версия, имя файла, sha256, размер, что нового,
+                                         список моделей. Формат — тот, что читает core/updater.py:
+                                         {"version","deb","sha256","size","notes",
+                                          "windows":{"version","exe","sha256","size"},
+                                          "lite":{...}, "android":{"version","apk","sha256","size"}}
+    пакеты, установщики, .apk             старые версии не удаляются — можно откатиться
+    models/                              распознавание имён (Vosk), GigaAM, голоса Vosk TTS и Piper
 
-Нужен только Python 3 (стандартная библиотека) и интернет на сервере — модели скачиваются с исходных сайтов
-(alphacephei.com, huggingface.co; другие адреса — KATYA3_SRC_ALPHACEPHEI, KATYA3_SRC_HF) один раз и дальше
-раздаются вашим пользователям с вашего сервера. Модель, которую скачать не удалось, клиенты берут с исходного сайта.
+Нужен только Python 3 (стандартная библиотека) и интернет, если докачиваются модели: они скачиваются с
+исходных сайтов (alphacephei.com, huggingface.co; другие адреса — KATYA3_SRC_ALPHACEPHEI, KATYA3_SRC_HF)
+один раз и дальше раздаются вашим пользователям из этой папки. Модель, которую скачать не удалось,
+клиенты берут с исходного сайта.
+
 Секретов здесь нет: в папке только публичные файлы. Не кладите в неё .env и ничего служебного.
 """
 import argparse
@@ -95,35 +99,6 @@ def fetch(url, dst, expect_sha=None):
         raise RuntimeError(f"{url}: контрольная сумма не совпала")
     tmp.replace(dst)
     return dst
-
-
-GH_REPO = os.environ.get("KATYA3_GH_REPO") or "dwr-git/katya3-app"
-GH_API = (os.environ.get("DWR_GH_API") or "https://api.github.com").rstrip("/")
-_gh_rel = {}
-
-
-def gh_mirror(name, ver, sha):
-    """Запасной путь скачивания (0.82.2): тот же файл в выпуске v<ver> открытой копии на GitHub -> (адрес или "", пояснение).
-    Только при совпадении sha256 (digest, его даёт GitHub); нет связи, выпуска или файл другой — "" (программы берут только
-    с сайта). Как upd_gh_mirror в cloud.php."""
-    if ver not in _gh_rel:
-        try:
-            req = urllib.request.Request(f"{GH_API}/repos/{GH_REPO}/releases/tags/v{ver}",
-                                         headers={"User-Agent": "katya3-publish", "Accept": "application/vnd.github+json"})
-            with urllib.request.urlopen(req, timeout=8) as r:
-                _gh_rel[ver] = json.load(r)
-        except Exception as e:  # noqa: BLE001
-            _gh_rel[ver] = f"GitHub не ответил ({e})" if "404" not in str(e) else f"на GitHub нет выпуска v{ver}"
-    rel = _gh_rel[ver]
-    if not isinstance(rel, dict):
-        return "", rel
-    for a in rel.get("assets") or []:
-        if a.get("name") == name:
-            url, dg = str(a.get("browser_download_url") or ""), str(a.get("digest") or "")
-            if not dg.startswith("sha256:") or not url.startswith("https://"):
-                return "", "GitHub не сообщил сумму файла"
-            return (url, "тот же файл") if dg[7:].lower() == sha else ("", "на GitHub другой файл")
-    return "", f"на GitHub нет {name}"
 
 
 def get_json(url):
@@ -221,35 +196,51 @@ def fill_models(target, data):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("paths", nargs="+", metavar="[пакет.deb] папка", help="пакет (необязательно) и папка сайта")
+    ap.add_argument("paths", nargs="+", metavar="файл … [папка]", help="файлы выпуска и, необязательно, папка для раздачи")
     ap.add_argument("--notes", default=None, help="что нового (Markdown)")
-    ap.add_argument("--models", action="store_true", help="скачать все модели в папку сайта (models/)")
-    ap.add_argument("--no-github", action="store_true",
-                    help="не давать программам запасной путь на GitHub (по умолчанию — даётся, если там тот же файл)")
+    ap.add_argument("--models", action="store_true", help="скачать все модели в папку (models/)")
     ap.add_argument("--model", help=argparse.SUPPRESS)                   # скрытый: выложить готовый архив Vosk TTS вместо скачивания
     a = ap.parse_args()
-    exes = [Path(p) for p in a.paths if p.lower().endswith(".exe")]
-    allapk = [Path(p) for p in a.paths if p.lower().endswith(".apk")]
-    hands = [p for p in allapk if p.stem.endswith("-hands")]           # YaPro_Katya_3-X.Y.Z-hands.apk — сборка с «руками»
-    apks = [p for p in allapk if p not in hands]
-    debs = [Path(p) for p in a.paths if p.endswith(".deb")]
-    rest = [Path(p) for p in a.paths if not p.endswith(".deb") and not p.lower().endswith((".exe", ".apk"))]
-    if len(debs) > 1 or len(exes) > 1 or len(apks) > 1 or len(hands) > 1 or (hands and not apks) or len(rest) > 1 \
-            or not (debs or exes or apks or rest):
-        sys.exit("укажите пакет и папку сайта, например:\n"
-                 "  python3 publish_update.py katya3-assistant_0.11.2_all.deb . --models")
+    given = [(Path(p), p.lower()) for p in a.paths]
+    exes = [p for p, s in given if s.endswith(".exe")]
+    apks = [p for p, s in given if s.endswith(".apk")]
+    debs = [p for p, s in given if s.endswith(".deb")]
+    rest = [p for p, s in given if not s.endswith((".exe", ".apk", ".deb"))]
+    win = {}
+    for exe in exes:
+        kind = next((k for k in ("full", "lite") if exe.name.lower().endswith(f"-{k}.exe")), None)
+        if kind is None:
+            sys.exit(f"не понял вид установщика {exe.name}: нужен YaPro-Katya3-Setup-X.Y.Z-full.exe (офлайн) "
+                     f"или YaPro-Katya3-Setup-X.Y.Z-lite.exe (онлайн)")
+        if kind in win:
+            sys.exit(f"установщиков вида -{kind}.exe больше одного — нужен ровно один каждого вида")
+        win[kind] = exe
+    for apk in apks:
+        if apk.stem.lower().endswith(("-hands", "-store", "-online")):
+            sys.exit(f"{apk.name}: выпускается один YaPro-Katya3-X.Y.Z.apk — «руки» уже внутри, отдельные сборки не нужны")
+    if len(debs) > 1 or len(apks) > 1 or len(rest) > 1 or not (debs or exes or apks or rest):
+        sys.exit("укажите файлы выпуска и, при желании, папку, например:\n"
+                 "  python3 publish_update.py katya3-assistant_X.Y.Z_all.deb YaPro-Katya3-X.Y.Z.apk папка --models")
+    if not (debs or exes or apks) and not (a.models or a.model):
+        sys.exit("нечего публиковать: передайте хотя бы один файл выпуска (.deb, .exe или .apk) либо --models — "
+                 "тогда в папку скачаются только модели")
     target = rest[0] if rest else (debs or exes or apks)[0].resolve().parent   # папку не указали — та, где лежит пакет
-    say(f"Папка сайта: {target.resolve()}")
+    say(f"Папка для раздачи: {target.resolve()}")
     target.mkdir(parents=True, exist_ok=True)
     if (target / ".env").exists():
-        say("ВНИМАНИЕ: в папке сайта лежит .env — уберите его, эта папка публичная!")
+        say("ВНИМАНИЕ: в папке лежит .env — уберите его, эта папка публичная!")
+    MAP = "YaPro-Katya3-latest.json"
     data = {}
-    if (target / "latest.json").exists():
-        try:
-            data = json.loads((target / "latest.json").read_text(encoding="utf-8"))
-        except ValueError:
-            data = {}
-    data["name"] = "Катя"
+    for name in (MAP, "latest.json"):                 # прежнюю карту читаем лишь ради списка моделей
+        if (target / name).is_file():
+            try:
+                data = json.loads((target / name).read_text(encoding="utf-8"))
+            except ValueError:
+                data = {}
+            break
+    data.pop("github", None)                          # запасной адрес прежней схемы больше не пишем
+    data["name"] = "YaPro Katya_3"
+    data["source"] = "github"
     if debs:
         deb = debs[0]
         if not deb.is_file():
@@ -265,11 +256,7 @@ def main():
             shutil.copy2(deb, target / deb.name)
         data.update(version=ver, date=dt.date.today().isoformat(), deb=deb.name, sha256=sha256(deb),
                     size=deb.stat().st_size, notes=a.notes or "")
-        data.pop("github", None)                          # прежний запасной адрес — от прежней версии
-        gu, why = ("", "выключен") if a.no_github else gh_mirror(deb.name, ver, data["sha256"])
-        if gu:
-            data["github"] = gu
-        say(f"Linux: запасной путь на GitHub — {'есть' if gu else 'нет (' + why + ')'}")
+        say(f"Linux: {deb.name} ({deb.stat().st_size / 1e6:.1f} МБ), версия {ver}")
     elif a.notes is not None and not apks:            # заметки к телефону не трогают «что нового» на компьютере
         data["notes"] = a.notes
     if a.model:
@@ -282,59 +269,42 @@ def main():
     if a.models:
         fill_models(target, data)
     data.setdefault("mirrors", {})
-    if exes:                            # установщик Windows: свой раздел, Linux-клиенты его не видят
-        exe = exes[0]
-        if not exe.is_file():
-            sys.exit(f"нет файла {exe}")
-        m = re.search(r"(\d+(?:\.\d+)+)", exe.name)
-        if not m:
-            sys.exit("не понял версию из имени установщика (ожидается YaPro_Katya_3-Setup-X.Y.Z.exe)")
-        onl = exe.with_name(f"YaPro_Katya_3-Setup-{m.group(1)}-online.exe")
-        if not exe.name.endswith("-online.exe"):
-            # обновление из программы — компактным: полный (~155 МБ) тихо не вставал (отчёты 19.10) — как upd_publish в cloud.php
-            if onl.is_file():
-                say(f"Windows: для обновления беру компактный {onl.name} (полный тихо не встаёт)")
-                exe = onl
-            else:
-                say(f"⚠ Windows: {exe.name} — полный установщик; обновление из программы им не встаёт — опубликуйте {onl.name}")
-        if exe.resolve() != (target / exe.name).resolve():
-            shutil.copy2(exe, target / exe.name)
-        data["windows"] = {"version": m.group(1), "date": dt.date.today().isoformat(), "exe": exe.name,
-                           "sha256": sha256(exe), "size": exe.stat().st_size, "notes": a.notes or ""}
-        gu, why = ("", "выключен") if a.no_github else gh_mirror(exe.name, m.group(1), data["windows"]["sha256"])
-        if gu:
-            data["windows"]["github"] = gu
-        say(f"Windows: запасной путь на GitHub — {'есть' if gu else 'нет (' + why + ')'}")
-        say(f"Windows: {exe.name} ({exe.stat().st_size / 1e6:.0f} МБ)")
-    if apks:                            # Android: свой раздел — телефон проверяет его сам
+    if win:                                            # установщики Windows: каждый в своём разделе, Linux-клиенты их не видят
+        vers = {}
+        for kind, exe in win.items():
+            if not exe.is_file():
+                sys.exit(f"нет файла {exe}")
+            m = re.search(r"-(\d+(?:\.\d+)+)-(?:full|lite)\.exe$", exe.name, re.IGNORECASE)
+            if not m:
+                sys.exit(f"не понял версию из имени {exe.name} (ожидается YaPro-Katya3-Setup-X.Y.Z-full.exe или …-lite.exe)")
+            vers[kind] = m.group(1)
+        if len(set(vers.values())) > 1:
+            sys.exit("полный и компактный установщики Windows разной версии — опубликуйте оба из одного выпуска")
+        for kind, exe in win.items():
+            if exe.resolve() != (target / exe.name).resolve():
+                shutil.copy2(exe, target / exe.name)
+            data["lite" if kind == "lite" else "windows"] = {
+                "version": vers[kind], "exe": exe.name, "sha256": sha256(exe), "size": exe.stat().st_size}
+            say(f"Windows, {'компактный онлайн' if kind == 'lite' else 'полный офлайн'}: {exe.name} ({exe.stat().st_size / 1e6:.0f} МБ)")
+    if apks:                                           # Android: свой раздел — телефон проверяет его сам
         apk = apks[0]
         if not apk.is_file():
             sys.exit(f"нет файла {apk}")
         m = re.search(r"(\d+(?:\.\d+)+)", apk.name)
         if not m:
-            sys.exit("не понял версию из имени (ожидается YaPro_Katya_3-X.Y.Z.apk)")
+            sys.exit("не понял версию из имени (ожидается YaPro-Katya3-X.Y.Z.apk)")
         if apk.resolve() != (target / apk.name).resolve():
             shutil.copy2(apk, target / apk.name)
-        shutil.copy2(target / apk.name, target / "Katya3.apk")       # постоянная ссылка: …/dwrapp/YaPro_Katya_3.apk — всегда последняя
-        data["android"] = {"version": m.group(1), "date": dt.date.today().isoformat(), "apk": apk.name,
-                           "sha256": sha256(apk), "size": apk.stat().st_size, "notes": a.notes or ""}
-        say(f"Android: {apk.name} ({apk.stat().st_size / 1e6:.1f} МБ) — ссылка для телефона: …/dwrapp/{apk.name}")
-        if hands:
-            hk = hands[0]
-            if hk.resolve() != (target / hk.name).resolve():
-                shutil.copy2(hk, target / hk.name)
-            shutil.copy2(target / hk.name, target / "YaPro_Katya_3-hands.apk")   # постоянная ссылка на версию с «руками»
-            data["android"].update(hands_apk=hk.name, hands_sha256=sha256(hk), hands_size=hk.stat().st_size)
-            say(f"Android с «руками»: {hk.name} — постоянная ссылка …/dwrapp/YaPro_Katya_3-hands.apk")
-    tmp = target / "latest.json.part"
+        data["android"] = {"version": m.group(1), "apk": apk.name, "sha256": sha256(apk), "size": apk.stat().st_size}
+        say(f"Android: {apk.name} ({apk.stat().st_size / 1e6:.1f} МБ) — один файл, «руки» уже внутри")
+    tmp = target / (MAP + ".part")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(target / "latest.json")
-    say(f"Опубликовано → {target}/latest.json" + (f" (Катя {data['version']})" if data.get("version") else ""))
+    tmp.replace(target / MAP)
+    say(f"Карта обновления готова → {target / MAP}" + (f" (версия {data['version']})" if data.get("version") else ""))
     if data.get("models"):
-        say("Модели на сайте: " + ", ".join(sorted(data["models"])))
-    say("Клиенты увидят обновление при следующей проверке (запуск программы или раз в 6 часов) и скачают его")
-    say("в течение 6 часов — каждый в своё время (0.82.2+), чтобы не забить канал сайта;")
-    say("или сразу — студия → «О программе» → «Проверить сейчас».")
+        say("Модели в папке: " + ", ".join(sorted(data["models"])))
+    say("GitHub Actions (release.yml) кладёт такую же карту в выпуск: ссылки в ней ведут на файлы выпуска,")
+    say("а клиенты проверяют /releases/latest/download/YaPro-Katya3-latest.json.")
 
 
 if __name__ == "__main__":

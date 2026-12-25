@@ -247,7 +247,8 @@ class TasksCommands:
             out.update(self._phone_homes())
             raw = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             return {"url": "katya3://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("="),
-                    "apk": (self.s.get("updates", "url") or "https://katya3.local/dwrapp/latest.json").rsplit("/", 1)[0] + "/YaPro_Katya_3.apk",
+                    # 1.0.2: один APK с «руками» — YaPro-Katya3-<версия>.apk в Releases (или рядом со своей картой latest.json)
+                    "apk": self.updater.url.rsplit("/", 1)[0] + "/YaPro-Katya3-" + VERSION + ".apk",
                     "brain": keep.get("name") or keep.get("base_url", ""), "local_note": local_note, "lan": was_local or bool(re.match(r"https?://(192\.168|10\.|172\.(1[6-9]|2\d|3[01])|localhost|127\.)", keep.get("base_url", "")))}
         if cmd == "config_export":
             return provision.export_settings(self.s.snapshot(), bool(a.get("secrets")),

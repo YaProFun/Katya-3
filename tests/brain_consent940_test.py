@@ -1,7 +1,7 @@
-"""№940 (21.11, компьютер 1.0.53): «когда падает мой сервер, приложение автоматически перекидывает меня на облако YaPro Katya_3 Осмысление…
-все галочки страховки сняла, но оно всё равно переключается». Сторож мозга (_ensure_brain) переключал на модели YaPro Katya_3 Осмысление
+"""№940 (21.11, компьютер 1.0.53): «когда падает мой сервер, приложение автоматически перекидывает меня на облако YaPro Katya_3…
+все галочки страховки сняла, но оно всё равно переключается». Сторож мозга (_ensure_brain) переключал на модели YaPro Katya_3
 любую молчащую модель. Теперь: своя модель (LM Studio, Ollama, свой сервер) — только с согласия «Если своя модель не
-отвечает — через YaPro Katya_3 Осмысление»; YaPro Katya_3 Осмысление Server дома и сервис по ключу — по «Подстраховке» (выключена — не переключаем);
+отвечает — через YaPro Katya_3»; YaPro Katya_3 Server дома и сервис по ключу — по «Подстраховке» (выключена — не переключаем);
 «модель не выбрана» — чиним всегда."""
 import os, sys, tempfile, threading
 from pathlib import Path
@@ -34,7 +34,7 @@ class Acc:
 
 def run(active, prof, **llm):
     s = ST.Settings(tmp / f"s{len(llm)}{active}.json")
-    s.update({"cloud": {"key": "dw-test"}, "llm": dict({"active": active, "profiles": {active: prof, PROFILE_ID: {"name": "YaPro Katya_3 Осмысление", "cloud": True,
+    s.update({"cloud": {"key": "dw-test"}, "llm": dict({"active": active, "profiles": {active: prof, PROFILE_ID: {"name": "YaPro Katya_3", "cloud": True,
               "base_url": "https://katya3.local/dwrapp/cloud.php/v1", "model": "chat"}}}, **llm)})
     cls = next(c for c in vars(EB).values() if isinstance(c, type) and hasattr(c, "_ensure_brain"))
     e = cls.__new__(cls)
@@ -54,12 +54,12 @@ def run(active, prof, **llm):
 own = {"name": "LM Studio", "kind": "openai", "base_url": "http://127.0.0.1:1234/v1", "model": "qwen"}
 srv = {"name": "Мой сервер", "kind": "openai", "base_url": "http://192.168.1.20:8000/v1", "model": "qwen"}
 key = {"name": "Kimi", "kind": "openai", "base_url": "https://api.moonshot.ai/v1", "api_key": "k", "model": "kimi"}
-home = {"name": "YaPro Katya_3 Осмысление Server — домашняя сеть", "kind": "openai", "base_url": "http://192.168.1.46:9099/v1", "model": "chat"}
+home = {"name": "YaPro Katya_3 Server — домашняя сеть", "kind": "openai", "base_url": "http://192.168.1.46:9099/v1", "model": "chat"}
 ok(run("own", own) == "own", "своя модель молчит, согласия нет — в облако не переключаемся")
 ok(run("srv", srv) == "srv", "свой сервер молчит, согласия нет — тоже нет (№940)")
-ok(run("own", own, own_fallback=True) == PROFILE_ID, "согласие «если своя модель не отвечает — через YaPro Katya_3 Осмысление» — переключаемся")
+ok(run("own", own, own_fallback=True) == PROFILE_ID, "согласие «если своя модель не отвечает — через YaPro Katya_3» — переключаемся")
 ok(run("key", key, key_fallback=False) == "key", "сервис по ключу, «Подстраховка» выключена — не переключаемся")
-ok(run("katya3-home", home, key_fallback=False) == "katya3-home", "YaPro Katya_3 Осмысление Server дома, «Подстраховка» выключена — не переключаемся")
-ok(run("katya3-home", home) == PROFILE_ID, "YaPro Katya_3 Осмысление Server дома, «Подстраховка» как по умолчанию — переключаемся, как раньше")
+ok(run("katya3-home", home, key_fallback=False) == "katya3-home", "YaPro Katya_3 Server дома, «Подстраховка» выключена — не переключаемся")
+ok(run("katya3-home", home) == PROFILE_ID, "YaPro Katya_3 Server дома, «Подстраховка» как по умолчанию — переключаемся, как раньше")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

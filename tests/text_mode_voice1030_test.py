@@ -41,7 +41,7 @@ REM = {"base_url": "https://katya3.local/dwrapp/cloud.php?p=", "api_key": "k", "
 f = Fake({"tts": {"engine": "off", "remote": REM, "eleven": {}}, "ui": {"text_mode": True, "text_prev": "remote"}})
 ok(f._engines_for_speech() == [], "текстовый режим: обычные ответы — молча, как и задумано")
 ch = f._engines_for_speech(None, True)
-ok(len(ch) == 1 and isinstance(ch[0], tts.RemoteTTS), f"«Прослушать» в текстовом режиме — прежним голосом (облако YaPro Katya_3 Осмысление): {ch}")
+ok(len(ch) == 1 and isinstance(ch[0], tts.RemoteTTS), f"«Прослушать» в текстовом режиме — прежним голосом (облако YaPro Katya_3): {ch}")
 ok(f._engines_for_speech(None, True)[0] is ch[0], "голос для «Прослушать» создаётся один раз")
 g = Fake({"tts": {"engine": "off", "remote": REM}, "ui": {}})
 ok(g._engines_for_speech(None, True) == [], "голос выключен сам («Без голоса») — «Прослушать» не включает его без спроса")

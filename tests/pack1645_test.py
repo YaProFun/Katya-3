@@ -22,6 +22,6 @@ for code, body in ((413, {"error": {"message": "[groq/openai/gpt-oss-120b] [413]
     t = llm._humanize(httpx.HTTPStatusError("x", request=req, response=httpx.Response(code, request=req, json=body)), "http://127.0.0.1:4000/v1", "gpt-oss")
     ok("лимит" in t and "токенов в минуту" in t and "org_" not in t and "«Мозге»" in t, f"{code}: понятно, без сырого текста: {t}")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
-ok("No Listener: tabs:" in app and "Extension context" in app, "веб: сообщения расширений браузера — не сбой YaPro Katya_3 Осмысление")
+ok("No Listener: tabs:" in app and "Extension context" in app, "веб: сообщения расширений браузера — не сбой YaPro Katya_3")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

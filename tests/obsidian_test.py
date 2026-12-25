@@ -1,4 +1,4 @@
-"""Obsidian: подключение хранилища — заметки ассистента в папке «YaPro Katya_3 Осмысление» хранилища, правки с обеих сторон,
+"""Obsidian: подключение хранилища — заметки ассистента в папке «YaPro Katya_3» хранилища, правки с обеих сторон,
 удаления — в корзину, конфликт — обе версии; поиск по всему хранилищу; чтение «obsidian:…» только внутри хранилища;
 найденные на компьютере хранилища Obsidian."""
 import json, os, sys, tempfile, time
@@ -109,22 +109,22 @@ ok(not any(h["kind"] == "obsidian" for h in rc.search("Тбилиси отель
 pub = ob.forget()
 ok(not pub["connected"] and (mir / "Заметки/Идеи.md").is_file(), "отключили — папка KATYA3 в хранилище осталась")
 
-# Хранилище с прежней папкой «YaPro Katya_3 Осмысление»: заметка, положенная туда в Obsidian, доходит до ассистента; папка становится
+# Хранилище с прежней папкой «YaPro Katya_3»: заметка, положенная туда в Obsidian, доходит до ассистента; папка становится
 # заметной «KATYA3»; служебные файлы ассистента в хранилище не выносятся
 v2 = tmp / "Хранилище 2"
 (v2 / ".obsidian").mkdir(parents=True)
 (v2 / ".obsidian/appearance.json").write_text(json.dumps({"cssTheme": "Minimal", "enabledCssSnippets": ["мой"]}), encoding="utf-8")
-(v2 / "YaPro Katya_3 Осмысление/Память").mkdir(parents=True)
-(v2 / "YaPro Katya_3 Осмысление/Память/Обо мне.md").write_text((root / "Память/Обо мне.md").read_text(encoding="utf-8"), encoding="utf-8")
-(v2 / "YaPro Katya_3 Осмысление/Запомнить на будущее.md").write_text("# Запомнить\n\nКривая забывания Эббингауза — эффект сбережения.\n", encoding="utf-8")
-(v2 / "YaPro Katya_3 Осмысление/Идеи").mkdir()
-(v2 / "YaPro Katya_3 Осмысление/Идеи/Сад.md").write_text("# Сад\n\nтеплица из поликарбоната\n", encoding="utf-8")
+(v2 / "YaPro Katya_3/Память").mkdir(parents=True)
+(v2 / "YaPro Katya_3/Память/Обо мне.md").write_text((root / "Память/Обо мне.md").read_text(encoding="utf-8"), encoding="utf-8")
+(v2 / "YaPro Katya_3/Запомнить на будущее.md").write_text("# Запомнить\n\nКривая забывания Эббингауза — эффект сбережения.\n", encoding="utf-8")
+(v2 / "YaPro Katya_3/Идеи").mkdir()
+(v2 / "YaPro Katya_3/Идеи/Сад.md").write_text("# Сад\n\nтеплица из поликарбоната\n", encoding="utf-8")
 (root / "Память/Уроки задач.md").write_text("# Уроки задач\n\n- служебное\n", encoding="utf-8")
-s.update({"obsidian": {"folder": "YaPro Katya_3 Осмысление"}})
+s.update({"obsidian": {"folder": "YaPro Katya_3"}})
 ob.index_info = lambda: {"name": "Катя", "days": [{"day": "2026-10-03", "label": "3 октября 2026", "title": "День, когда получилось", "mood": "🌿"}]}
 st = ob.connect(str(v2))
 m2 = v2 / "KATYA3"
-ok(m2.is_dir() and not (v2 / "YaPro Katya_3 Осмысление").exists() and ob.public()["folder"] == "KATYA3", "прежняя папка «YaPro Katya_3 Осмысление» стала заметной «KATYA3»")
+ok(m2.is_dir() and not (v2 / "YaPro Katya_3").exists() and ob.public()["folder"] == "KATYA3", "прежняя папка «YaPro Katya_3» стала заметной «KATYA3»")
 ok((root / "Заметки/Запомнить на будущее.md").is_file() and "Эббингауза" in (root / "Заметки/Запомнить на будущее.md").read_text(encoding="utf-8")
    and (root / "Заметки/Идеи/Сад.md").is_file(), "заметка, положенная прямо в KATYA3 (и в свою подпапку), — у ассистента в «Заметках»")
 ok((m2 / "Запомнить на будущее.md").is_file() and not (m2 / "Заметки/Запомнить на будущее.md").exists() and not (m2 / "Заметки/Идеи/Сад.md").exists(),

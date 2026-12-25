@@ -16,7 +16,7 @@ def ok(c, m):
         fails.append(m)
 
 
-LLM = {"active": "dw", "profiles": {"dw": {"cloud": True, "name": "YaPro Katya_3 Осмысление"},
+LLM = {"active": "dw", "profiles": {"dw": {"cloud": True, "name": "YaPro Katya_3"},
                                     "or": {"name": "OpenRouter — deepseek/deepseek-v4.1-flash", "model": "deepseek/deepseek-v4.1-flash",
                                            "base_url": "https://openrouter.ai/api/v1", "kind": "openai"}},
        "persona": {"patrick": "or", "katya": "or"}, "persona_model": {"patrick": "google/gemini-4-hydrogen"}}

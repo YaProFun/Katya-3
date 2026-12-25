@@ -16,7 +16,7 @@ def ok(c, m):
 
 
 tmp = Path(tempfile.mkdtemp())
-own = tmp / "Документы_YaPro Katya_3 Осмысление"; own.mkdir()
+own = tmp / "Документы_YaPro Katya_3"; own.mkdir()
 (own / "старый.txt").write_text("Договор аренды склада на Ленина, 5: оплата до десятого числа.", encoding="utf-8")
 ws = types = None
 import types as T  # noqa: E402

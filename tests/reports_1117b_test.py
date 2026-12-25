@@ -48,7 +48,7 @@ ok("s.setTextZoom(100);" in ma, "WebView не раздувает только т
 ra = (ROOT / "android/src/pro/katya3/app/Radio.java").read_text(encoding="utf-8")
 ok("TRANSPORT_VPN" in ra and "похоже, мешает VPN" in ra, "№815: станция не ответила при включённом VPN — подсказка про VPN")
 dj = (ROOT / "ui/assets/katya3.js").read_text(encoding="utf-8")
-ok("reject(new Error(NO_CORE))" in dj and "закройте YaPro Katya_3 Осмысление" in dj and 'new Error("нет связи с ядром")' in dj,
+ok("reject(new Error(NO_CORE))" in dj and "закройте YaPro Katya_3" in dj and 'new Error("нет связи с ядром")' in dj,
    "№814: ядро не ответило — в ошибке сказано, что делать; обрыв посреди вызова — прежний текст (его ловят по словам)")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

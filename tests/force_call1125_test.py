@@ -55,7 +55,7 @@ ok(SEEN[-1].get("tool_choice") == "auto" and len(SEEN) == n + 3, "и больш�
 src = (ROOT / "core/engine_answer.py").read_text(encoding="utf-8")
 ok('turn.force_call = PromptMixin._llm_switch(self, "force_call", prof)' in src and 'dict(prof, _force_call=True) if getattr(turn, "force_call", False) and specs' in src,
    "ход: флаг ставит просьба «сделай, а не обещай», и только при llm.force_call")
-ok('"force_call": "auto"' in (ROOT / "core/settings.py").read_text(encoding="utf-8"), "по умолчанию — auto (облако YaPro Katya_3 Осмысление, стенд 08.12)")
+ok('"force_call": "auto"' in (ROOT / "core/settings.py").read_text(encoding="utf-8"), "по умолчанию — auto (облако YaPro Katya_3, стенд 08.12)")
 ok('body["tool_choice"] = {"type": "any"}' in (ROOT / "core/llm.py").read_text(encoding="utf-8"), "Claude — tool_choice any")
 srv.shutdown()
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

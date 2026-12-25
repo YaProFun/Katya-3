@@ -1,6 +1,6 @@
-"""Прокси для серверов YaPro Katya_3 Осмысление — на случай, когда провайдер блокирует katya3.local.
+"""Прокси для серверов YaPro Katya_3 — на случай, когда провайдер блокирует katya3.local.
 Свой «katya3.local» по HTTPS (сертификат от тестового центра — как настоящий), SOCKS5 с логином и HTTP-прокси с CONNECT.
-Через прокси идут только адреса YaPro Katya_3 Осмысление (katya3.local, поддомены, свой сайт), всё остальное — напрямую.
+Через прокси идут только адреса YaPro Katya_3 (katya3.local, поддомены, свой сайт), всё остальное — напрямую.
 Сквозная проверка с ядром: без прокси вход не проходит и подсказывает, где прокси; ссылка t.me/socks сохраняется,
 пароль прокси в ответах скрыт; нерабочий прокси не сохраняется; вход по https://katya3.local и обновления — через прокси."""
 import asyncio, json, os, select, socket, ssl, struct, subprocess, sys, tempfile, threading, time
@@ -78,11 +78,11 @@ for t in ("tg://proxy?server=1.2.3.4&port=443&secret=ee00", "ftp://x:21", "socks
         pass
 ok(not bad and net.normalize_proxy("10.0.0.5:3128") == "http://10.0.0.5:3128"
    and net.normalize_proxy(f"https://t.me/socks?server=127.0.0.1&port={SP}&user=anna&pass=s3cret") == SOCKS, "разбор адреса прокси")
-# прокси «не с первого раза»: отвечает «502 Bad Gateway», пока не повторишь — YaPro Katya_3 Осмысление повторяет запрос сам
+# прокси «не с первого раза»: отвечает «502 Bad Gateway», пока не повторишь — YaPro Katya_3 повторяет запрос сам
 net.configure(f"http://127.0.0.1:{K.HPF}")
 f0 = SEEN.get("http_502", 0)
 d = get(URL)
-ok(d[0] == 200 and SEEN.get("http_502", 0) - f0 == 2, f"прокси отвечает «502 Bad Gateway» дважды — YaPro Katya_3 Осмысление сам повторяет, третий раз проходит: {d[0] or d[1]}")
+ok(d[0] == 200 and SEEN.get("http_502", 0) - f0 == 2, f"прокси отвечает «502 Bad Gateway» дважды — YaPro Katya_3 сам повторяет, третий раз проходит: {d[0] or d[1]}")
 with httpx.stream("GET", URL, timeout=6) as r:
     body = b"".join(r.iter_bytes())
 ok(b"0.0.1" in body, "и скачивание обновлений через такой прокси")
@@ -155,7 +155,7 @@ finally:
 log = (tmp / "core.log").read_text(encoding="utf-8", errors="replace")
 ok(R["net0"]["on"] is False and "katya3.local" in R["net0"]["hosts"], f"по умолчанию — напрямую: {R['net0']}")
 ok(not R["check0"]["check"]["direct"][0] and "укажите прокси" in R["check0"]["check"]["advice"], "«Проверить всё»: сайт не открывается → совет про прокси")
-ok(not R["login0"]["ok"] and "«Сеть»" in R["login0"]["error"] and "«YaPro Katya_3 Осмысление.pro»" in R["login0"]["error"], f"вход без прокси — понятно, где прокси: {R['login0'].get('error', '')[-90:]}")
+ok(not R["login0"]["ok"] and "«Сеть»" in R["login0"]["error"] and "«YaPro Katya_3.pro»" in R["login0"]["error"], f"вход без прокси — понятно, где прокси: {R['login0'].get('error', '')[-90:]}")
 ok(not R["bad"]["ok"] and "не сохраняю" in R["bad"]["error"], f"нерабочий прокси не сохраняется: {R['bad'].get('error')}")
 ok(not R["mt"]["ok"] and "MTProto" in R["mt"]["error"], "MTProto-прокси — понятный отказ")
 st = R["set"]

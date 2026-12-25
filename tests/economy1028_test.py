@@ -1,7 +1,7 @@
 """Экономный режим (0.63; план «Идей Кати»: «простые вопросы — недорогой модели, трудные — сильной: тот же ответ дешевле»).
 Свой ключ сервиса: в профиле «Мозга» economy — недорогая модель того же сервиса. «Привет, как дела?» — ей; поручения,
 длинное, сложное, с вложениями и после действий — основной; дешёвая не ответила — тот же вопрос основной, человек не
-замечает; облаку YaPro Katya_3 Осмысление поле не нужно (делит само). Студия — поле и «Подобрать»; телефон — переключатель в «Мозге»."""
+замечает; облаку YaPro Katya_3 поле не нужно (делит само). Студия — поле и «Подобрать»; телефон — переключатель в «Мозге»."""
 import json, os, socket, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,7 +30,7 @@ ok(EC.model_for(P, "привет", images=True) == "" and EC.model_for(P, "чт�
 ok(EC.model_for(P, "ок", [{"role": "assistant", "content": "Поставила", "acts": ["set_reminder"]}]) == "", "сразу после действий — основной")
 ok(EC.model_for(P, "привет", think=True) == "" and EC.model_for(dict(P, economy=""), "привет") == ""
    and EC.model_for(dict(P, cloud=True), "привет") == "" and EC.model_for(dict(P, economy="openai/gpt-4o"), "привет") == "",
-   "выключен, облако YaPro Katya_3 Осмысление, та же модель или «подумать» — основной")
+   "выключен, облако YaPro Katya_3, та же модель или «подумать» — основной")
 ok(EC.suggest(["openai/gpt-4o", "openai/gpt-4o-mini", "anthropic/claude-3.5-haiku"], "openai/gpt-4o") == "openai/gpt-4o-mini"
    and EC.suggest(["claude-sonnet-4-5", "claude-haiku-4-5"], "claude-sonnet-4-5") == "claude-haiku-4-5"
    and EC.suggest(["deepseek-reasoner", "deepseek-chat"], "deepseek-reasoner") == "deepseek-chat"
@@ -161,7 +161,7 @@ with sync_playwright() as p:
     t = pg.inner_text("#br-econ") if pg.locator("#br-econ").count() else ""
     ok("Экономный режим" in t and "openai/gpt-4o-mini" in t and pg.is_checked("#br-econ-on"), f"телефон: в «Мозге» — «Экономный режим», включён, видно модель: {t[:90]!r}")
     pg.evaluate("() => { S.llm = Object.assign({}, DEF.llm, { cloud: true, base_url: 'https://katya3.local/dwrapp/cloud.php?p=', api_key: 'dw-x', model: 'x' }); openSettings('brain'); }"); pg.wait_for_timeout(400)
-    ok(pg.locator("#br-econ").count() == 0, "облако YaPro Katya_3 Осмысление — переключателя нет (делит само)")
+    ok(pg.locator("#br-econ").count() == 0, "облако YaPro Katya_3 — переключателя нет (делит само)")
     b.close()
 ok(not errs, "без ошибок JavaScript" + (f": {errs[:2]}" if errs else ""))
 import shutil  # noqa: E402

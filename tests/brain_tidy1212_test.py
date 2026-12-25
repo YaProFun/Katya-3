@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.route(re.compile(r"^https?://"), lambda r: r.abort())
     pg.add_init_script("window.pywebview = { api: new Proxy({}, { get: () => () => Promise.resolve(true) }) };")
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(900)
-    pg.evaluate("""(d) => { S = d; S.llm = Object.assign({}, S.llm, { active: 'c1', profiles: { c1: { cloud: true, name: 'YaPro Katya_3 Осмысление', title: 'Gemini 2.5 Flash', api_key: 'dw-x' },
+    pg.evaluate("""(d) => { S = d; S.llm = Object.assign({}, S.llm, { active: 'c1', profiles: { c1: { cloud: true, name: 'YaPro Katya_3', title: 'Gemini 2.5 Flash', api_key: 'dw-x' },
         l1: { name: 'LM Studio', base_url: 'http://localhost:1234/v1', model: 'qwen3-8b' } } });
       window.__CL = { connected: true, active: true, tail: '9m3s', percent: 100, turns: 900, balance: 3.2, limits: { day: 0, month: 5 } }; window.__used = [];
       core.call = (c, a) => { __used.push([c, a]); return c === 'llm_test' ? Promise.resolve(a.profile.cloud ? { ok: true, total_ms: 1340, model: 'x', reply: 'да' } : { ok: false, error: 'LM Studio не запущена' })
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     vis = lambda sel: pg.evaluate(f"(() => {{ const e = document.querySelector('{sel}'); return !!e && e.checkVisibility({{ contentVisibilityAuto: true, visibilityProperty: true }}) && !!(e.offsetWidth || e.offsetHeight); }})()")
     txt = lambda sel: pg.inner_text(sel)
-    ok("Модели YaPro Katya_3 Осмысление" in txt("#bn-name") and "по ключу …9m3s" in txt("#bn-sub"), f"сверху — какой мозг думает сейчас: {txt('#bn-name')} / {txt('#bn-sub')}")
+    ok("Модели YaPro Katya_3" in txt("#bn-name") and "по ключу …9m3s" in txt("#bn-sub"), f"сверху — какой мозг думает сейчас: {txt('#bn-name')} / {txt('#bn-sub')}")
     ok(vis("#bn-warn") and "по ключу …9m3s" in txt("#bn-warn-t") and txt("#bn-fix") == "Перейти на аккаунт",
        "вошли аккаунтом, а модели по ключу (№1459) — одна строка и кнопка «Перейти на аккаунт»")
     ok(not vis("#br-change") and vis("#bn-change"), "мозг есть — способы подключения свёрнуты под «Сменить мозг»")

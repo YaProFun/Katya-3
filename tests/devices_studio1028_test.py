@@ -22,7 +22,7 @@ DEV = {"me": {"id": "pc-home", "name": "Домашний", "app": "pc", "custom"
        "devices": [{"id": "pc-home", "name": "Домашний", "app": "pc", "ver": "0.56.0", "seen": now, "me": True},
                    {"id": "phone-1", "name": "Pixel 7", "app": "phone", "ver": "0.9.0", "seen": now - 40, "me": False},
                    {"id": "pc-work", "name": "Рабочий", "app": "pc", "ver": "0.55.1", "seen": now - 7200, "me": False},
-                   {"id": "pc-cloud", "name": "Облако YaPro Katya_3 Осмысление", "app": "cloud", "ver": "", "seen": now - 30, "me": False}]}
+                   {"id": "pc-cloud", "name": "Облако YaPro Katya_3", "app": "cloud", "ver": "", "seen": now - 30, "me": False}]}
 NEW = dict(DEV, devices=DEV["devices"] + [{"id": "pc-lap", "name": "Ноутбук", "app": "pc", "ver": "0.56.0", "seen": now, "me": False}])
 NOLOG = dict(DEV, mode="", can_pair=False, sync=dict(SYNC, available=False), devices=[DEV["devices"][0]])
 with sync_playwright() as p:
@@ -48,9 +48,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(700)
     rows = pg.evaluate("() => [...document.querySelectorAll('#dv-list li')].map(li => [li.querySelector('b').textContent, li.querySelector('small').textContent, li.className, !!li.querySelector('[data-forget]')])")
     ok(len(rows) == 4 and rows[0][0].startswith("Домашний") and "это устройство" in rows[0][0] and not rows[0][3], f"список: это устройство первым, без «Убрать»: {rows[0]}")
-    ok("на связи сейчас" in rows[1][1] and "Телефон · YaPro Katya_3 Осмысление 0.9.0" in rows[1][1] and "on" in rows[1][2], f"телефон — на связи сейчас: {rows[1][1]}")
+    ok("на связи сейчас" in rows[1][1] and "Телефон · YaPro Katya_3 0.9.0" in rows[1][1] and "on" in rows[1][2], f"телефон — на связи сейчас: {rows[1][1]}")
     ok("был 2 ч назад" in rows[2][1] and "on" not in rows[2][2] and rows[2][3], f"рабочий — был 2 ч назад, можно убрать: {rows[2][1]}")
-    ok(not rows[3][3] and "Облако YaPro Katya_3 Осмысление" in rows[3][1], "облако YaPro Katya_3 Осмысление — без «Убрать»")
+    ok(not rows[3][3] and "Облако YaPro Katya_3" in rows[3][1], "облако YaPro Katya_3 — без «Убрать»")
     sub0 = pg.evaluate("() => [...document.querySelectorAll('#dv-map .dv-sub')].map(e => e.textContent)")
     ok("аккаунт misha" in sub0, f"под облаком — чей аккаунт, а не «был …» (отзыв 10.12: «к какой учётке подключено?»): {sub0}")
     m = pg.evaluate("() => [document.querySelectorAll('#dv-map .dv-node').length, document.querySelectorAll('#dv-map .dv-ln.on').length, document.querySelector('#dv-map .dv-orbt').textContent]")
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     # без входа
     pg.evaluate("() => { _st = _nolog; return loadMyDevices(true); }"); pg.wait_for_timeout(400)
     ok(pg.get_attribute("#dv-ways [data-way=home]", "aria-selected") == "true" and pg.is_visible("#dv-home"),
-       "без входа в YaPro Katya_3 Осмысление сразу открыт способ, который работает без него, — «Дома по Wi-Fi» (0.59)")
+       "без входа в YaPro Katya_3 сразу открыт способ, который работает без него, — «Дома по Wi-Fi» (0.59)")
     pg.click("#dv-ways [data-way=cloud]"); pg.wait_for_timeout(200)
     r = pg.evaluate("() => [document.querySelector('#dv-give-go').classList.contains('ghost'), document.querySelector('#dv-give-hint').textContent, document.querySelector('#dv-sync-st').textContent]")
     n = len(pg.evaluate("_calls"))

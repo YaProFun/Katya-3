@@ -226,10 +226,10 @@ N.on("upd_ready", () => { plog("info", "⬇️ обновление скачан
 N.on("upd_retry", e => plog("warn", `⬇️ обновление: попытка ${e.try} — ${e.error}`));
 N.on("upd_error", e => { plog("warn", `⬇️ обновление не скачалось: ${e.error}`);
   updRender(`Не скачалось три раза: ${esc(e.error || "ошибка связи")}. Похоже, файл портит сеть — VPN, прокси или экономия трафика. `
-    + `Выключите их и попробуйте ещё раз — или скачайте Катю со страницы <b>katya3.local</b> в браузере и установите поверх: всё сохранится.`
+    + `Выключите их и попробуйте ещё раз — или скачайте свежий выпуск со страницы выпусков на GitHub в браузере и установите поверх: всё сохранится.`
     + `<button class="btn w" id="upd-go" style="margin-top:8px">Попробовать ещё раз</button>`, "bad"); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && updWantInstall && D.updateCanInstall && D.updateCanInstall()) { updWantInstall = false; updInstall(); } });
-const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые YaPro_Katya_3-….apk, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
+const UPD_OLD = `<p class="hint" style="margin:8px 2px 0">Раньше обновления скачивал браузер — в «Загрузках» могли остаться старые файлы обновления, их можно удалить.</p><button class="btn w" id="upd-dl" style="margin-top:6px">Открыть Загрузки</button>`;
 /* «обновись» голосом: есть новее — открываем «О приложении» и запускаем обновление; нет — говорим, какая стоит.
    install=false («проверь обновления», «есть новая версия?») — только говорим и показываем «О приложении», без скачивания;
    детский режим — не скачиваем и настройки (PIN) не открываем: обновление ставит взрослый */
@@ -241,8 +241,6 @@ async function updateSay(install) {
     const a = (JSON.parse((await http("GET", UPD_URL, { timeout: 10000 })).body || "{}") || {}).android;
     if (!a || cmpVer(a.version, mine) <= 0) return `У вас последняя версия — ${mine}.`;
     if (typeof kidsOn === "function" && kidsOn()) return `Есть новая версия ${a.version}. Обновление ставит взрослый.`;
-    if (typeof D.handsState === "function" && D.handsState() !== "none" && !a.hands_apk)     // отчёт 835: «руки» не теряем
-      return `Есть версия ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится.`;
     if (!install) {
       if (!SANDBOX) { openSettings("about"); setTimeout(() => { checkUpdate(true); }, 400); }
       return `Есть версия ${a.version}. Скажите «обновись» — обновлю.`;
@@ -251,7 +249,7 @@ async function updateSay(install) {
     openSettings("about");
     setTimeout(() => { checkUpdate(true).then(() => { const g = $("#upd-go"); if (g) g.click(); }); }, 400);
     return `Есть новая версия ${a.version} — обновляю. Всё ваше сохранится.`;
-  } catch (e) { return "Не получилось проверить обновление — нет связи с katya3.local. Попробуйте чуть позже."; }
+  } catch (e) { return "Не получилось проверить обновление — нет связи с сервером выпусков. Попробуйте чуть позже."; }
 }
 /* Ритм обновлений (1.0.53, владелец 20.11: «обновлений несколько раз в день — некоторых уже не радует; напоминать раз в
    2–3 дня, вручную — сразу»): сама предлагаю не раньше чем через 2 дня после того, как встала нынешняя версия, плюс своя
@@ -269,10 +267,6 @@ async function checkUpdate(manual) {
   const r = $("#upd-res");
   try {
     const inf = JSON.parse(D.info() || "{}");
-    if (inf.store) {                                   // сборка для магазинов (RuStore, Google Play): обновляет магазин
-      if (manual && r) updRender("Обновления приходят через магазин приложений, откуда вы установили YaPro_Katya_3.");
-      return false;
-    }
     const cur = inf.version || "0", due = updDue(cur);
     const d = JSON.parse((await http("GET", UPD_URL, { timeout: 10000 })).body || "{}"), a = d.android;
     const newer = a && cmpVer(a.version, cur) > 0;
@@ -280,20 +274,11 @@ async function checkUpdate(manual) {
       plog("info", `⬆ есть ${a.version} — предложу через ${Math.max(1, Math.round((due - Date.now()) / 3600000))} ч (обновления раз в 2–3 дня)`);
       return false;
     }
-    // стоит версия с «руками» (или руки у человека уже работали — №1501: сразу после обновления Android мог ответить «службы
-    // нет») — и обновляем её
-    const hands = typeof D.handsState === "function" && (D.handsState() !== "none" || !!S.handsOk);
-    if (newer && hands && !a.hands_apk) {
-      // отчёт 835 (17.11): «скачиваю версию с руками, приходит обновление — и руки слетают; после каждого обновления
-      // скачивать заново» — в выпуске не было сборки с «руками», и ставилась обычная. Теперь ждём её, обычной не заменяем
-      if (r) { r.className = "res"; r.textContent = `Есть Катя ${a.version}, но версии «с руками» ещё нет — обновлю, как только она появится. Обычная версия управление приложениями не умеет.`; }
-      return false;
-    }
     if (newer) {
-      const url = UPD_URL.replace(/latest\.json$/, hands && a.hands_apk ? a.hands_apk : a.apk);
-      updInfo = { version: a.version, url, sha: hands && a.hands_apk ? a.hands_sha256 : a.sha256 };
-      // №1404 («версия с руками при обновлении скачивает обычную»): какую сборку берём и почему — видно в отчёте
-      plog("info", `⬆ обновление ${a.version}: ${hands && a.hands_apk ? "с «руками»" : "обычная"} (руки: ${D.handsState ? D.handsState() || "выкл." : "—"}) → ${url.split("/").pop()}`);
+      // в выпуске теперь один APK — с «руками», отдельной сборки нет
+      const url = UPD_URL.replace(/latest\.json$/, a.apk);
+      updInfo = { version: a.version, url, sha: a.sha256 };
+      plog("info", `⬆ обновление ${a.version} → ${url.split("/").pop()}`);
       if (r) {
         if (D.updateGet) updRender(`Есть Катя ${esc(a.version)}.<button class="btn w p" id="upd-go" style="margin-top:8px">Обновить</button>`);
         else { r.className = "res ok"; r.innerHTML = `Есть Катя ${esc(a.version)}. <a href="${esc(url)}">Скачать</a> — откройте файл и нажмите «Обновить».`; }

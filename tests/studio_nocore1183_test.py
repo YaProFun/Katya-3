@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&token=x")      # ядра нет — hello не придёт
     pg.wait_for_timeout(1500)
     t = pg.evaluate("(document.getElementById('studio-nocore') || {}).textContent || ''")
-    ok("Студия не связалась с Катей" in t and "Выйти из YaPro Katya_3 Осмысление" in t, f"без связи — плашка, что делать: {t[:80]}")
+    ok("Студия не связалась с Катей" in t and "Выйти из YaPro Katya_3" in t, f"без связи — плашка, что делать: {t[:80]}")
     pg.evaluate("document.querySelector('nav button[data-p=\"brain\"]') && document.querySelector('nav button[data-p=\"brain\"]').click()")
     pg.wait_for_timeout(300)
     pg.evaluate("document.getElementById('discover').click()")

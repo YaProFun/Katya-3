@@ -9,9 +9,9 @@
 3. Жалоба голосом оборвалась на паузе (№90: «передай разработчику приложения что» ушло как есть) — переспросить и дописать.
 4. «Как пройти регистрацию? Только окно входа» (№88–89 и комментарии): студия больше не шлёт «зарегистрироваться на
    katya3.local» — там вход для тех, кому выдали аккаунт; ведёт в «Подключить бесплатно».
-5. Телефон: «Рефералы» — «Пригласить» налезала на код (№91); «Управлять приложениями» — YaPro Katya_3 Осмысление серый в «Специальных
-   возможностях» на Android 13+ (№87): шаги и кнопка «Страница YaPro Katya_3 Осмысление».
-6. Журналы: нет папки «Документы» (342 сбоя за сутки) — запасная ~/YaPro Katya_3 Осмысление; сетевое хранилище Obsidian пропало — реже и
+5. Телефон: «Рефералы» — «Пригласить» налезала на код (№91); «Управлять приложениями» — YaPro Katya_3 серый в «Специальных
+   возможностях» на Android 13+ (№87): шаги и кнопка «Страница YaPro Katya_3».
+6. Журналы: нет папки «Документы» (342 сбоя за сутки) — запасная ~/YaPro Katya_3; сетевое хранилище Obsidian пропало — реже и
    без потока ошибок; «модели не хватило контекста» (LM Studio) — повтор с короткой историей и понятный совет;
    проверка порта окном — не «сбой» в журнале.
 7. Windows: «оба окна просто чёрные» — пустое окно узнаём по снимку (blank_image) и включаем простую отрисовку."""
@@ -108,7 +108,7 @@ try:
     engine_tools.ToolsMixin._katya3_web(et2, "search", "x"); wv = ""
 except RuntimeError as e:
     wv = str(e)
-ok("выключен" in wv, f"компьютер: запасной путь через сервер YaPro Katya_3 Осмысление выключается настройкой net.web_via: {wv}")
+ok("выключен" in wv, f"компьютер: запасной путь через сервер YaPro Katya_3 выключается настройкой net.web_via: {wv}")
 
 import net as _net  # noqa: E402
 ok(_net.lan_url("http://127.0.0.1:1234/v1", "192.168.1.5") == ("http://192.168.1.5:1234/v1", True)
@@ -121,8 +121,8 @@ ok("_net.lan_url(" in src and "Serve on Local" in src, "phone_config: адрес
 bad = TMP / "file.txt"; bad.write_text("x")
 code = ("import os,sys; sys.path.insert(0, sys.argv[1]); import workspace; print(workspace.Workspace(None).root)")
 out = subprocess.run([PY, "-c", code, str(ROOT / "core")], capture_output=True, text=True,
-                     env=dict(os.environ, KATYA3_WORKSPACE_DIR=str(bad / "Документы" / "YaPro Katya_3 Осмысление"), KATYA3_WORKSPACE_FALLBACK=str(TMP / "home-YaPro Katya_3 Осмысление"))).stdout.strip()
-ok(out == str(TMP / "home-YaPro Katya_3 Осмысление") and (TMP / "home-YaPro Katya_3 Осмысление").is_dir(), f"«Документы» недоступны — рабочая папка ~/YaPro Katya_3 Осмысление, а не сбой на каждом шаге: {out}")
+                     env=dict(os.environ, KATYA3_WORKSPACE_DIR=str(bad / "Документы" / "YaPro Katya_3"), KATYA3_WORKSPACE_FALLBACK=str(TMP / "home-YaPro Katya_3"))).stdout.strip()
+ok(out == str(TMP / "home-YaPro Katya_3") and (TMP / "home-YaPro Katya_3").is_dir(), f"«Документы» недоступны — рабочая папка ~/YaPro Katya_3, а не сбой на каждом шаге: {out}")
 
 import obsidian  # noqa: E402
 waits, recs = [], []
@@ -300,7 +300,7 @@ try:
         ok(prof.get("base_url") == f"http://127.0.0.1:{MOCK}/v1" and prof.get("model") == "mock-qwen" and prof.get("api_key") == "sk-test"
            and "Готово" in pg.inner_text("#w-done"), f"«Подключить» работает: свой адрес без /v1 → /v1, модель из списка, проверка: "
                                                      f"{prof.get('base_url')} {prof.get('model')} | {pg.inner_text('#ck-res')} {pg.inner_text('#w-done')[:80]}")
-        # «Подключить бесплатно» из «YaPro Katya_3 Осмысление.pro»
+        # «Подключить бесплатно» из «YaPro Katya_3.pro»
         pg.evaluate("() => document.querySelector('nav button[data-p=\"katya3\"]') && document.querySelector('nav button[data-p=\"katya3\"]').click()")
         pg.wait_for_timeout(400)
         pg.evaluate("() => document.querySelector('[data-free]').click()"); pg.wait_for_timeout(600)
@@ -343,7 +343,7 @@ try:
           let opened = ""; D.openSettings = (w) => { opened = w; return true; }; wireHands(); document.querySelector('#hands-app').click();
           return { h, opened, off: HANDS_OFF }; }""")
         ok("Разрешить ограниченные настройки" in hc["h"] and hc["opened"] == "app" and "ограниченные настройки" in hc["off"],
-           f"«Управлять приложениями» на Android 13+: шаг про серый YaPro Katya_3 Осмысление и кнопка «Страница YaPro Katya_3 Осмысление»: {hc['opened']}")
+           f"«Управлять приложениями» на Android 13+: шаг про серый YaPro Katya_3 и кнопка «Страница YaPro Katya_3»: {hc['opened']}")
         rem = pg.evaluate("""async () => {
           Object.assign(S.llm, { kind: "openai", base_url: "https://katya3.local/dwrapp/cloud.php?p=", api_key: "dw-x", model: "chat", cloud: true });
           S.onboarded = true; window.resolveModel = async () => "chat";
@@ -383,7 +383,7 @@ try:
           return { r, added: notes().length - before }; }""")
         ok("set_reminder" in an["r"] and an["added"] == 0, f"телефон: встреча со временем — не заметка, а напоминание (№94): {an}")
         wv = pg.evaluate("""async () => { S.net.web_via = false; let e = ""; try { await katya3Web("search", "x"); } catch (x) { e = x.message; } S.net.web_via = true; return e; }""")
-        ok("выключен" in wv, f"телефон: запасной путь через сервер YaPro Katya_3 Осмысление выключается (письмо 19.10): {wv}")
+        ok("выключен" in wv, f"телефон: запасной путь через сервер YaPro Katya_3 выключается (письмо 19.10): {wv}")
         lh = pg.evaluate("""async () => { const m = D.mock; D.mock = false; let e = ""; try { await probeServer("127.0.0.1:1234"); } catch (x) { e = x.message; } D.mock = m; return e; }""")
         ok("сам телефон" in lh, f"телефон: адрес 127.0.0.1 — объясняет, что это сам телефон, и как найти адрес компьютера: {lh[:90]}")
         pv = pg.evaluate("() => Object.keys(CLOUD)")

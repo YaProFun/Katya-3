@@ -59,7 +59,7 @@ ok('id="dw-balloon"' in pv and 'id="dw-star"' in pv and "dw-nope\"" not in pv.sp
 r = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"))
 d = Path(os.environ["KATYA3_WORKSPACE"]) / "Рисунки"
 ok(Path(r["saved"]).is_file() and Path(r["page"]).is_file() and r["size"] == "1500×1050" and Path(r["saved"]).parent == d,
-   f"сохранено в «Рисунки» папки YaPro Katya_3 Осмысление, размер — из настроек плагина: {r['size']}")
+   f"сохранено в «Рисунки» папки YaPro Katya_3, размер — из настроек плагина: {r['size']}")
 ok(any("рождения" in x for x in r["notes"]) and r["shown"], f"надпись почти у края — замечание, но рисунок показан: {r['notes']}")
 r2 = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"))
 r3 = A.draw("Открытка маме", (ROOT / "tests/fixtures/artist/card.svg").read_text(encoding="utf-8"), replace=True)
@@ -138,7 +138,7 @@ import shutil  # noqa: E402
 ev = tmp / "evil"; shutil.copytree(ROOT / "data/plugins/artist", ev)
 mm = json.loads((ev / "plugin.json").read_text(encoding="utf-8")); mm["links"] = [{"label": "x", "path": "../../etc/passwd"}, {"label": "y", "path": "C:/Windows"}, {"label": "z", "path": "/etc"}]
 (ev / "plugin.json").write_text(json.dumps(mm, ensure_ascii=False), encoding="utf-8")
-ok(PL.parse_plugin(ev, False)["links"] == [], "ссылки плагина — только внутрь папки YaPro Katya_3 Осмысление")
+ok(PL.parse_plugin(ev, False)["links"] == [], "ссылки плагина — только внутрь папки YaPro Katya_3")
 P.install("artist")
 mgr = M.MCPManager(s)
 seen = {}
@@ -160,7 +160,7 @@ s.update({"workspace": {"path": str(tmp / "Мои документы")}})
 mgr.reconcile()
 M.Server = orig
 x = M.plugin_expand(seen.get("artist-main") or {})
-ok(x.get("env", {}).get("KATYA3_WORKSPACE") == str(tmp / "Мои документы"), "плагину — папка YaPro Katya_3 Осмысление из настроек (туда — «Рисунки»)")
+ok(x.get("env", {}).get("KATYA3_WORKSPACE") == str(tmp / "Мои документы"), "плагину — папка YaPro Katya_3 из настроек (туда — «Рисунки»)")
 src = srctext.text(ROOT, "core/engine_tools.py")
 ok("«Художник» (действие …art_draw)" in src and "если включить плагин «Художник»" in src, "«нарисуй» без плагина — честно и с подсказкой включить; с плагином — рисует")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

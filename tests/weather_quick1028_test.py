@@ -40,11 +40,11 @@ _err = ""
 _get = TL.httpx.get
 TL.httpx.get = lambda *a, **k: (_ for _ in ()).throw(TL.httpx.ConnectTimeout("timed out"))   # сеть до сервиса погоды не пускает
 try:
-    TL.t_weather({"city": "Хабаровск"}, {"katya3_web": lambda k, v: (_ for _ in ()).throw(RuntimeError("нет входа в аккаунт katya3.local и ключа YaPro Katya_3 Осмысление"))})
+    TL.t_weather({"city": "Хабаровск"}, {"katya3_web": lambda k, v: (_ for _ in ()).throw(RuntimeError("нет входа в аккаунт katya3.local и ключа YaPro Katya_3"))})
 except Exception as e:  # noqa: BLE001
     _err = str(e)
 TL.httpx.get = _get
-ok("сервис погоды не отвечает" in _err and "katya3.local" not in _err.lower().replace("про katya3", ""), f"прогноз не получить — без слов об аккаунте YaPro Katya_3 Осмысление: {_err!r}")
+ok("сервис погоды не отвечает" in _err and "katya3.local" not in _err.lower().replace("про katya3", ""), f"прогноз не получить — без слов об аккаунте YaPro Katya_3: {_err!r}")
 ok(W.memory_place("- Живёт в Минске\n- Любит чай") == ("Минске", True) and W.memory_place("Мой город — Гродно") == ("Гродно", False)
    and W.memory_city("город Железногорск Курской области") == "Железногорск Курской области", "город из памяти")
 

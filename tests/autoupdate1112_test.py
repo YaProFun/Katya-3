@@ -31,7 +31,7 @@ class S:
         return self.v if (sec, key) == ("updates", "auto_install") else None
 
 
-a = {"version": "0.90.0", "path": "/x/YaPro Katya_3 Осмысление-Setup-0.90.0.exe"}
+a = {"version": "0.90.0", "path": "/x/YaPro Katya_3-Setup-0.90.0.exe"}
 I = U.AUTO_IDLE
 ok(U.auto_due(S(), a, I + 1, win=True), "Windows, скачано, вас нет 10 минут, разговора нет — ставим")
 ok(not U.auto_due(S(), a, I + 1, win=False), "Linux — нет (система спросит пароль)")

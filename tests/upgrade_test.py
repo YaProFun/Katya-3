@@ -11,7 +11,7 @@ for label, url, expect in (("сервер отвечает → включён", 
     tmp = Path(tempfile.mkdtemp()); (tmp / "cfg").mkdir()
     (tmp / "cfg/settings.json").write_text(json.dumps({"persona": "katerina", "stt": {"engine": "vosk"}, "tts": {"engine": "espeak"},
         "llm": {"active": "old", "profiles": {"old": {"name": "old", "kind": "openai", "base_url": "http://127.0.0.1:8133/v1"}}}}))
-    (tmp / "prov.json").write_text(json.dumps({"katya3": 1, "name": "YaPro Katya_3 Осмысление Server", "revision": 1, "apply_on_upgrade": True, "persona": "katya3",
+    (tmp / "prov.json").write_text(json.dumps({"katya3": 1, "name": "YaPro Katya_3 Server", "revision": 1, "apply_on_upgrade": True, "persona": "katya3",
         "llm": {"active": "srv", "profiles": {"srv": {"name": "srv", "kind": "openai", "base_url": url, "model": "chat"}}}}))
     env = dict(os.environ, KATYA3_CONFIG_DIR=str(tmp / "cfg"), KATYA3_STATE_DIR=str(tmp / "st"), KATYA3_PORT="8784", KATYA3_PROVISION=str(tmp / "prov.json"))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "8", "-sample_fmt", "s16", str(tmp / "s.wav")])

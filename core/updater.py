@@ -1,22 +1,19 @@
-"""Обновления и модели с вашего сайта (по умолчанию https://katya3.local/dwrapp/latest.json).
+"""Обновления и модели: сведения о последнем выпуске — на GitHub Releases (GH_JSON), там же лежат файлы выпуска.
 
-latest.json (его делает tools/publish_update.py):
+latest.json (YaPro-Katya3-latest.json — его делает выпускной workflow .github/workflows/release.yml):
 {
-  "name": "Катя", "version": "0.10.11", "date": "2026-10-01",
-  "deb": "katya3-assistant_0.10.11_all.deb", "sha256": "…", "size": 2200000,
-  "notes": "Что нового — коротко, Markdown",
-  "mirrors": {"vosk_tts": "models/vosk-model-tts-ru-0.9-multi.zip"},  # упрощённый вид (только строки) — для старых версий
-  "models": {                                                            # все модели со своего сайта
-    "vosk_small": {"url": "models/vosk-model-small-ru-0.22.zip", "sha256": "…", "size": 45000000},
-    "gigaam":     {"url": "models/gigaam-v3-e2e-rnnt-int8.zip", "sha256": "…", "name": "gigaam-v3-e2e-rnnt"},
-    "vosk_tts":   {"url": "models/vosk-model-tts-ru-0.9-multi.zip", "sha256": "…", "name": "vosk-model-tts-ru-0.9-multi"},
-    "piper":      {"url": "models/piper/", "files": {"ru_RU-denis-medium.onnx": "sha256…", …}}
-  },
-  "windows": {"version": "…", "exe": "YaPro_Katya_3-Setup-….exe", "sha256": "…"},              # свой раздел для Windows
-  "mac": {"version": "…", "arm64": {"dmg": "…", "sha256": "…"}, "x86_64": {…}}           # Mac — по желанию (зеркало)
+  "name": "YaPro Katya_3", "version": "1.0.2", "source": "github",
+  "deb": "https://github.com/…/katya3-assistant_1.0.2_all.deb", "sha256": "…", "size": 2200000,
+  "windows": {"version": "1.0.2", "exe": "https://…/YaPro-Katya3-Setup-1.0.2-full.exe", "sha256": "…", "size": 180000000},
+  "lite": {"version": "1.0.2", "exe": "https://…/YaPro-Katya3-Setup-1.0.2-lite.exe", "sha256": "…", "size": 30000000},
+  "android": {"version": "1.0.2", "apk": "https://…/YaPro-Katya3-1.0.2.apk", "sha256": "…", "size": 8000000}
 }
-Пути — относительно latest.json (или полные адреса). Всё это делает tools/publish_update.py (--models); формат менять
-вместе с ним. Модели скачиваются с проверкой sha256; нет сайта или нет модели на нём — берём с исходного места.
+Что читает это ядро:
+- Windows — свой раздел "windows" (version, exe — адрес установщика, sha256, size); "lite" — для сведения, ядро его не берёт;
+- Linux — верхний уровень (version, deb — строка-адрес .deb, sha256, size);
+- "android" ядро не читает: телефон обновляется сам, по своему адресу в интерфейсе.
+Адреса файлов в нём полные, поэтому base (адрес latest.json) для GitHub-выпуска ни на что не влияет.
+Формат менять вместе с выпускным workflow.
 
 Ядро проверяет адрес через минуту после запуска и раз в 6 часов, новую версию скачивает само и сверяет sha256
 (без sha256 не ставим).
@@ -25,46 +22,39 @@ latest.json (его делает tools/publish_update.py):
 с сайта разом и забивали его канал):
 - фоновая проверка качает новую версию не сразу, а через случайную задержку 0–6 ч (своя на каждом компьютере, помнится
   в updates/spread.json); «Проверить обновления» — сразу;
-- основной источник — сайт (katya3.local); оборвалось — докачиваем с места обрыва (Range);
-- GitHub — только запасной путь и только если в разделе latest.json есть поле "github" (адрес того же файла в выпуске
-  открытой копии; кабинет и publish_update.py пишут его, только когда sha256 файла на GitHub совпал с опубликованным)
-  и не выключена настройка updates.mirror_github. Идём туда, когда сайт не ответил, ответил «занят» (503) или отдаёт
-  медленнее ~100 КБ/с дольше минуты. sha256 сверяется всегда;
-- сайт занят или медленный, а запасного пути нет — откладываем на час (не долбим повторами), .part остаётся для докачки;
+- основной источник — адрес из настроек, по умолчанию GH_JSON (последний выпуск на GitHub); оборвалось — докачиваем
+  с места обрыва (Range);
+- GitHub — ещё и запасной путь: если основной адрес не ответил (нет связи, тайм-аут, 500-е) или ответил «занят» (503),
+  берём те же сведения с GH_JSON (если это не выключено настройкой updates.mirror_github и адрес обновлений — не свой),
+  а также если в разделе выпуска есть поле "github" — второй адрес того же файла. sha256 сверяется всегда;
+- основной адрес занят или медленный, а запасного пути нет — откладываем на час (не долбим повторами), .part остаётся
+  для докачки;
 - ручная проверка не ждёт скачивания: ответ за секунды, ход — в public()["downloading"] и событии "update"
-  («Скачиваю 0.82.2 — 45 % (с katya3.local)»). Устанавливает интерфейс (ui/app.py, он в сеансе рабочего стола): на Linux — pkexec apt-get
-install, GNOME спросит пароль.
-
-Mac: раздела "mac" в latest.json нет — сведения с GitHub: YaPro_Katya_3-mac.json последнего выпуска открытой копии (его кладёт
-задание mac в .github/workflows/mac.yml — версия, имя образа и sha256 для Apple Silicon и Intel); образ — с того же
-выпуска. Ставит ui/macui.py (подмена YaPro_Katya_3.app на месте).
+  («Скачиваю 1.0.2 — 45 % (с GitHub)»). Устанавливает интерфейс (ui/app.py, он в сеансе рабочего стола): на Linux — pkexec apt-get
+install, GNOME спросит пароль; Windows — установщик Setup-…-full.exe.
 """
 
 import hashlib
 import os
 import json
 import logging
-import platform
 import random
 import re
-import sys
 import threading
 import time
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 WIN = os.name == "nt"
-MAC = sys.platform == "darwin"
-MAC_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro_Katya_3-mac.json"
-# 1.0.67 (№1005: «Версия не обновляется» — katya3.local из сети человека не открывается, а значит, и о новой версии программа
-# не узнавала): сведения о последнем выпуске открытой копии — их кладёт её release.yml; адреса файлов в нём полные
-GH_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro_Katya_3-latest.json"
-MAC_DL = "https://github.com/dwr-git/katya3-app/releases/download/"
+# 1.0.67 (№1005: «Версия не обновляется» — прежний сайт из сети человека не открывался, и о новой версии программа не
+# узнавала): сведения о последнем выпуске — на GitHub Releases, их кладёт выпускной workflow; адреса файлов в нём полные
+GH_JSON = "https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json"
 
 log = logging.getLogger("katya3.update")
 
-DEFAULT_URL = "https://katya3.local/dwrapp/latest.json"
-OLD_URLS = {"https://katya3.local/dwr/latest.json"}          # прежний адрес latest.json — вместо него берём DEFAULT_URL
+DEFAULT_URL = GH_JSON
+# Прежние адреса latest.json (сайт katya3.local). У кого такой адрес прописан в настройках — считаем его адресом по умолчанию
+OLD_URLS = {"https://katya3.local/dwr/latest.json", "https://katya3.local/dwrapp/latest.json"}
 
 
 # Блокировка на каждый файл назначения (два потока не качают одно и то же) и когда файл последний раз докачан.
@@ -166,37 +156,13 @@ class _Busy(Exception):
 
 
 def _src_name(url, info=None):
-    """Подпись источника для людей: «GitHub» (запасной путь из поля "github" или адрес GitHub) или имя сайта (katya3.local)."""
+    """Подпись источника для людей: «GitHub» (запасной путь из поля "github" или адрес GitHub) или имя сайта из адреса."""
     if info and url == info.get("mirror"):
         return "GitHub"
     host = (urlparse(url).hostname or "").lower()
     if host == "github.com" or host.endswith((".github.com", ".githubusercontent.com")):
         return "GitHub"
     return host.removeprefix("www.") or "сайт"
-
-
-def mac_arch():
-    """Какой образ нужен этому Mac: arm64 (Apple Silicon) или x86_64 (Intel; и Intel-сборка под Rosetta — та же)."""
-    return "x86_64" if platform.machine() == "x86_64" else "arm64"
-
-
-def mac_info(d, base, arch):
-    """Сведения о Mac-версии ({version, tag?, date?, arm64: {dmg, sha256, size}, x86_64: {…}}) -> {version, url, sha256,
-    size, date, notes} для этого Mac или None (нет версии, образа для этой архитектуры или sha256). base — откуда считать
-    путь к образу: адрес latest.json или папка выпусков GitHub (тогда …/v<версия>/<образ>)."""
-    if not isinstance(d, dict):
-        return None
-    ver = str(d.get("version") or "")
-    one = d.get(arch)
-    if not ver or not isinstance(one, dict) or not one.get("dmg") or not one.get("sha256"):
-        return None
-    dmg = str(one["dmg"])
-    if base == MAC_DL:
-        url = dmg if dmg.startswith("https://") else f"{MAC_DL}{d.get('tag') or 'v' + ver}/{dmg}"
-    else:
-        url = urljoin(base, dmg)
-    return {"version": ver, "url": url, "sha256": str(one["sha256"]).lower(), "size": one.get("size"),
-            "date": d.get("date", ""), "notes": d.get("notes", "")}
 
 
 # 12.11 (пакет 11.11: 262 компьютера из 541 — на 0.84.2): вопрос «Обновить сейчас?» виджет задаёт только развёрнутым
@@ -364,11 +330,11 @@ class Updater:
         return m, base
 
     def _fetch_github(self, err):
-        """Сайт не ответил (нет связи, тайм-аут, 5xx) -> сведения о выпуске с GitHub (GH_JSON) или (None, None). Не на Mac
-        (у него своё), не при своём адресе обновлений, не при выключенном updates.mirror_github и не когда сайт ответил,
+        """Основной адрес не ответил (нет связи, тайм-аут, 5xx) -> сведения о выпуске с GitHub (GH_JSON) или (None, None).
+        Не при своём адресе обновлений и не при выключенном updates.mirror_github, и не когда основной адрес ответил,
         но «нет такого» (4xx). sha256 файла сверяется как всегда."""
         import httpx
-        if MAC or self.url != DEFAULT_URL or (self.s and self.s.get("updates", "mirror_github") is False):
+        if self.url != DEFAULT_URL or (self.s and self.s.get("updates", "mirror_github") is False):
             return None, None                  # свой адрес обновлений (своя сборка, компания) — GitHub не подставляем
         if isinstance(err, httpx.HTTPStatusError) and err.response.status_code < 500:
             return None, None
@@ -383,7 +349,7 @@ class Updater:
         except Exception as e:  # noqa: BLE001
             log.info("Обновления с GitHub: %s", e)
             return None, None
-        log.info("Сайт обновлений не ответил — сведения о выпуске с GitHub (%s)", m.get("version"))
+        log.info("Основной адрес не ответил — сведения о выпуске с GitHub (%s)", m.get("version"))
         self.last["error"] = ""
         return m, str(r.url)
 
@@ -434,8 +400,6 @@ class Updater:
                 if m is None:
                     return None
             self.last["error"] = ""
-            if MAC:
-                return self._check_mac(m, base, download, manual, wait)
             if WIN:                     # Windows: свой раздел в том же latest.json — {"windows": {"version", "exe", "sha256", …}}
                 m, key = (m.get("windows") or {}), "exe"
             else:
@@ -594,40 +558,8 @@ class Updater:
             pass
         return at
 
-    def _check_mac(self, m, base, download=True, manual=True, wait=True):
-        """Mac: раздел "mac" latest.json (если сайт его публикует) или YaPro_Katya_3-mac.json с GitHub -> как check()."""
-        try:
-            info = mac_info(m.get("mac") or {}, base, mac_arch())
-            if info is None:
-                import httpx
-                r = httpx.get(MAC_JSON, timeout=15, follow_redirects=True, headers={"Cache-Control": "no-cache"})
-                r.raise_for_status()
-                info = mac_info(r.json(), MAC_DL, mac_arch())
-        except Exception as e:  # noqa: BLE001
-            if getattr(getattr(e, "response", None), "status_code", 0) == 404:
-                # №1508 (16.12, Mac: «уже обновиться не может… глючная штука»): выпуск на GitHub появляется раньше, чем
-                # собрана программа для Mac (сборка — 15–40 мин), и «последний» выпуск без Кати-mac.json давал 404 —
-                # в виджете красное «Не получилось проверить». Это не ошибка: обновления для Mac просто ещё нет
-                self.last["error"] = ""                  # «available» не трогаем: скачанное прежде обновление ждёт перезапуска
-                log.info("Обновления (Mac): новый выпуск для Mac ещё собирается — проверю позже")
-                return None
-            self.last["error"] = f"{MAC_JSON}: {e}"
-            log.info("Обновления (Mac): %s", self.last["error"])
-            return None
-        if info is None:                               # в выпуске нет сборки для этого Mac (Apple Silicon / Intel) — ещё нет
-            self.available = None
-            return None
-        self.last["remote"] = info["version"]
-        if vtuple(info["version"]) <= vtuple(self.version):
-            self.available = None
-            return None
-        if info["version"] == str(m.get("version") or ""):
-            info.update(notes=m.get("notes", ""), date=info.get("date") or m.get("date", ""))
-        info["sources"] = [info["url"]]
-        return self._deliver(info, download, manual, wait)
-
     def _dst(self, info):
-        name = info["url"].rsplit("/", 1)[-1].split("?")[0] or f"katya3-{info['version']}.{'exe' if WIN else 'dmg' if MAC else 'deb'}"
+        name = info["url"].rsplit("/", 1)[-1].split("?")[0] or f"katya3-{info['version']}.{'exe' if WIN else 'deb'}"
         return self.dir / name
 
     def _ready(self, info):
@@ -747,7 +679,7 @@ class Updater:
                     info["from"] = _src_name(url, info)
                     log.info("Обновление %s скачано с %s", info["version"], info["from"])
                     self.last.pop("defer", None)
-                    for old in list(self.dir.glob("*.exe" if WIN else "*.dmg" if MAC else "*.deb")) + list(self.dir.glob("*.part")):
+                    for old in list(self.dir.glob("*.exe" if WIN else "*.deb")) + list(self.dir.glob("*.part")):
                         if old != dst and not old.name.startswith(dst.stem + "."):   # старые версии и чужие .part не копим
                             try:
                                 old.unlink(missing_ok=True)

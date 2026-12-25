@@ -1,6 +1,6 @@
 """№853 (18.11): «Нет такой кнопки, не получается добавить комп к телефону». Телефон был связан с компьютером и через
 katya3.local, и дома по Wi-Fi — в «Устройствах» открывалась вкладка «Дома по Wi-Fi», а «Подключить ещё устройство» и
-«Ввести код» живут во вкладке «Через katya3.local». Теперь при входе в YaPro Katya_3 Осмысление сначала открыта она; во вкладке Wi-Fi —
+«Ввести код» живут во вкладке «Через katya3.local». Теперь при входе в YaPro Katya_3 сначала открыта она; во вкладке Wi-Fi —
 подсказка, где кнопки; руководство и экзамен телефона говорят то же."""
 import json, os, subprocess, sys
 from pathlib import Path
@@ -36,7 +36,7 @@ both = out.get("both", "")
 ok('data-way="cloud" class="on"' in both and "Подключить ещё устройство" in both and "Ввести код" in both,
    "связан и через katya3.local, и по Wi-Fi — сначала вкладка katya3.local с «Подключить ещё устройство» и «Ввести код»")
 ok("во вкладке «Через katya3.local»" in out.get("homeTab", ""), "во вкладке Wi-Fi — подсказка, где кнопки")
-ok('data-way="home" class="on"' in out.get("homeOnly", ""), "только Wi-Fi, без входа в YaPro Katya_3 Осмысление — как раньше, вкладка Wi-Fi")
+ok('data-way="home" class="on"' in out.get("homeOnly", ""), "только Wi-Fi, без входа в YaPro Katya_3 — как раньше, вкладка Wi-Fi")
 guide = (ROOT / "data/guide.json").read_text(encoding="utf-8")
 ok("во вкладке «Через katya3.local» (на телефоне, связанном и по Wi-Fi" in guide, "руководство: где кнопки на телефоне со связью по Wi-Fi")
 exam = (ROOT / "android/assets/www/exam.js").read_text(encoding="utf-8")

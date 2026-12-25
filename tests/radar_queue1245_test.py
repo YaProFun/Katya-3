@@ -2,7 +2,7 @@
 Мозг (GigaChat) на разбор по теме человека отвечал пустотой — «сервер вернул ответ без текста (модель …)»; в тексте ошибки
 есть слово «модель», и разбор останавливался на ПЕРВОМ материале, не отметив его: следующий заход — снова он. Теперь:
 пустой ответ — материал отмечен («модель промолчала»), очередь идёт дальше; три пустых подряд — заход закончен; облако
-YaPro Katya_3 Осмысление подключено вторым мозгом — разбирает оно; «нет модели» — остановка, как раньше."""
+YaPro Katya_3 подключено вторым мозгом — разбирает оно; «нет модели» — остановка, как раньше."""
 import json, os, sys, tempfile, types
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
@@ -77,7 +77,7 @@ ok('col.finish == "content_filter"' in src, "llm: отказ фильтра — 
 calls.clear()
 r2 = radar({"dw": {"cloud": True, "api_key": "k", "base_url": "https://katya3.local/dwrapp/cloud.php?p=", "model": "chat"}})
 n2 = r2.analyze(10, paced=False)
-ok(n2 == 8 and not r2.st.queue(20) and all(x.get("a") for x in r2.st.items()), f"облако YaPro Katya_3 Осмысление подключено — разбирает оно: {n2}")
+ok(n2 == 8 and not r2.st.queue(20) and all(x.get("a") for x in r2.st.items()), f"облако YaPro Katya_3 подключено — разбирает оно: {n2}")
 ok(calls.count("https://giga") == 8 and calls.count("https://katya3.local/dwrapp/cloud.php?p=") == 8, "сначала свой мозг, промолчал — облако")
 
 r3 = radar({})

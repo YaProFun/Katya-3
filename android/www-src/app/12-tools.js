@@ -66,22 +66,10 @@ const HANDS_TOOLS = [
     parameters: O({ action: { type: "string", enum: ["back", "home", "recents", "notifications", "katya3"] } }, ["action"]) },
 ];
 const HANDS_SET = new Set(HANDS_TOOLS.map(t => t.name));
-const HANDS_PAGE = "https://katya3.local/dwrapp/download";
-/* №818 (17.11, Олег: «скачать версию с руками — ссылка не работает», ERR_TOO_MANY_REDIRECTS): постоянного файла
-   YaPro_Katya_3-hands.apk на сайте может не быть (его кладёт «Опубликовать», когда загружены оба APK) — тогда сайт уводил по кругу.
-   Берём файл из описания выпуска (latest.json, то же, что обновление); нет его — страница «Скачать» и честная подсказка. */
-async function handsUrl() {
-  try {
-    const a = (JSON.parse((await http("GET", UPD_URL, { timeout: 8000 })).body || "{}").android) || {};
-    if (a.hands_apk) return UPD_URL.replace(/latest\.json$/, a.hands_apk);
-  } catch (e) { }
-  return "";
-}
+/* 1.0.2: APK теперь один и всегда с «руками» (Hands.java) — отдельной «расширенной версии» нет, скачивать нечего:
+   в настройках сразу показываем, как включить службу. */
 function handsCard() {
   const st = typeof D.handsState === "function" ? D.handsState() : "";
-  if (st === "none") return `<p class="hint" style="margin:0 0 10px">Ассистент может сам нажимать кнопки, вводить текст и листать в других приложениях: «напиши маме в Telegram…», «найди в YouTube…». Для этого нужна расширенная версия Кати — она ставится поверх этой, всё сохранится.
-    Android предупредит, что приложение просит «специальные возможности»: так он встречает любое приложение не из магазина, которое умеет нажимать за вас. Если установка не идёт — Настройки → Google → Play Защита → на время выключить проверку приложений.</p>
-    <button class="btn p w" id="hands-dl">Скачать версию с «руками»</button>`;
   if (st === "on") return `<div class="row2"><span class="res ok" style="flex:1;margin:0">Включено</span><button class="btn" id="hands-go">Настройки</button></div>
     <p class="hint" style="margin:8px 0 0">Просите голосом: «напиши маме в Telegram, что я задержусь», «найди в YouTube новости», «включи вайфай». Перед отправкой, оплатой и удалением ассистент спросит. Пароли не читаются и не вводятся.</p>`;
   if (st === "pending") return `<p class="hint" style="margin:0 0 10px">Включено в настройках Android — подключается…</p><button class="btn p w" id="hands-go">Настройки</button>`;
@@ -106,7 +94,7 @@ function handsCard() {
       <p><b>Включил, а через время снова выключено.</b> Android и оптимизация батареи иногда отключают службу после обновления. Включите снова; на Xiaomi — ещё «Автозапуск» и «Без ограничений» в «Контроле активности» для Кати.</p>
       <p><b>Страшное предупреждение «полный контроль над устройством».</b> Так Android пишет про любое приложение, которое умеет нажимать за вас. Катя нажимает только по вашей просьбе, пароли не читает и не вводит, перед отправкой, оплатой и удалением спрашивает.</p>
     </details>
-    ${s13 ? `<div class="row2"><button class="btn p" id="hands-app" style="flex:1">1. Страница YaPro_Katya_3</button><button class="btn" id="hands-go" style="flex:1">2. Включить</button></div>`
+    ${s13 ? `<div class="row2"><button class="btn p" id="hands-app" style="flex:1">1. Страница Катя</button><button class="btn" id="hands-go" style="flex:1">2. Включить</button></div>`
       : `<div class="row2"><button class="btn p" id="hands-go" style="flex:1">Включить</button></div>`}`;
 }
 /* Где в «Специальных возможностях» лежат службы скачанных приложений — у разных марок по-разному (идея №144) */
@@ -122,13 +110,6 @@ function handsDevice() {
 }
 function androidSdk() { try { return +JSON.parse(D.info() || "{}").sdk || 0; } catch (e) { return 0; } }
 function wireHands() {
-  const dl = $("#hands-dl");
-  if (dl) dl.onclick = async () => {
-    const u = await handsUrl();
-    if (u) return D.openUrl(u);
-    toast("Версию с управлением приложениями ещё не выложили на сайт — открываю страницу «Скачать»: загляните чуть позже", 6000);
-    D.openUrl(HANDS_PAGE);
-  };
   const b = $("#hands-go");
   if (b) b.onclick = () => { handsAsked = Date.now(); if (!D.openSettings("accessibility")) toast("Откройте Настройки Android → Специальные возможности → Катя"); };
   const ap = $("#hands-app");
@@ -1616,4 +1597,3 @@ async function weatherQuick(text) {
   if (SANDBOX) SANDBOX.dev.push({ name: "weather", args: `${wqStored(place)}${c.day ? ", через " + c.day + " дн." : ""}`, result: "прогноз Open-Meteo получен приложением, без модели: " + say, t: Date.now() });
   return { say };
 }
-
