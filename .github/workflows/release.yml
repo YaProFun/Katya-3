@@ -3,7 +3,7 @@ name: Метка версии
 # Новая версия в core/version.py попала в main — ставим метку vX.Y.Z и выпуск на GitHub с текстом из CHANGELOG.md,
 # затем (задание files) собираем и прикладываем к выпуску всё: один .deb, установщики Windows (-full — полный,
 # -lite — компактный, скачивает нужное при установке) и телефон — один YaPro-Katya3-<версия>.apk с «руками»,
-# если в секретах репозитория есть ключ подписи (KATYA3_KEYSTORE_B64, KATYA3_KEYPASS).
+# если в секретах репозитория есть ключ подписи (KATYA3_KEYSTORE_B64, KATYA_KEYPASS).
 # Копий без номера версии нет: каждый файл лежит только под своим именем с версией.
 # Карта обновления для компьютеров — YaPro-Katya3-latest.json, всегда свежая по адресу
 # …/releases/latest/download/YaPro-Katya3-latest.json; какие поля в ней читает программа — см. core/updater.py.
@@ -86,7 +86,7 @@ jobs:
     needs: tag
     runs-on: ubuntu-24.04
     env:
-      HAS_KEY: ${{ secrets.KATYA3_KEYSTORE_B64 != '' && '1' || '' }}     # ключ подписи телефона — в секретах (если положили)
+      HAS_KEY: ${{ secrets.KATYA3_KEYSTORE_B64 != '' && secrets.KATYA_KEYPASS != '' && '1' || '' }}     # ключ подписи телефона — в секретах (если положили)
       ANDROID_BUILD_TOOLS: "/usr/lib/android-sdk/build-tools/33.0.2"
     steps:
       - uses: actions/checkout@v5
@@ -127,7 +127,7 @@ jobs:
         if: env.HAS_KEY == '1'
         env:
           KS_B64: ${{ secrets.KATYA3_KEYSTORE_B64 }}
-          KATYA_KEYPASS: ${{ secrets.KATYA3_KEYPASS }}
+          KATYA_KEYPASS: ${{ secrets.KATYA_KEYPASS }}
           ANDROID_FRAMEWORK_RES: "/usr/share/android-framework-res/framework-res.apk"
           ANDROID_JAR: "/usr/lib/android-sdk/platforms/android-23/android.jar"
         run: |
