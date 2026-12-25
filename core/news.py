@@ -21,7 +21,7 @@ def announcements(url, timeout=10):
         VERSION = ""
     # версия — сайту (29.10): старым компьютерам он сам покажет «Вышла новая версия» (220 компьютеров сидели на 0.45.3:
     # обновление там ставится только кнопкой, а её не нажимают)
-    r = httpx.get(base + "?p=/news", timeout=timeout, headers={"User-Agent": f"YaPro Katya_3 Осмысление-PC/{VERSION}"})
+    r = httpx.get(base + "?p=/news", timeout=timeout, headers={"User-Agent": f"YaPro_Katya_3-PC/{VERSION}"})
     r.raise_for_status()
     out = []
     for i in r.json().get("items") or []:
@@ -64,11 +64,11 @@ def releases(frm, to, where="pc", limit=3):
 
 
 def say_fact(rels):
-    """Одной строкой для приветствия: «YaPro Katya_3 Осмысление обновился до 0.38.23. Новое: …»."""
+    """Одной строкой для приветствия: «Катя обновился до 0.38.23. Новое: …»."""
     if not rels:
         return ""
     titles = [i["title"] for r in rels for i in r["items"] if "Что нового" not in i["title"]][:4]   # о самом окне — не вслух
     if not titles:
         return ""
-    return (f"YaPro Katya_3 Осмысление обновился до {rels[0]['version']}. Новое: " + "; ".join(titles)
+    return (f"Катя обновился до {rels[0]['version']}. Новое: " + "; ".join(titles)
             + ". Скажи об этом одной-двумя фразами, своими словами; подробнее — в студии («Что нового»).")

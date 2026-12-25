@@ -8,7 +8,7 @@
   новых пространств пользователя внутри (--disable-userns), без возможностей ядра. Корень — белый список: /usr, /lib*, /bin,
   /etc (без ключей сети), /opt, /sys — только чтение; своя /dev, /proc, /tmp, пустая /run. Домашней папки, /media, /mnt,
   /srv, чужих домов и сокетов системы (/run/docker.sock…) в песочнице нет вовсе; обратно — только сам Python (чтение),
-  данные человеком папки (чтение; личное внутри них — ~/.ssh, папки YaPro Katya_3 Осмысление… — закрыто поверх) и папка задачи (запись).
+  данные человеком папки (чтение; личное внутри них — ~/.ssh, папки Кати… — закрыто поверх) и папка задачи (запись).
   Сеть — только если задаче её дали: через slirp4netns (своя сеть, без 127.0.0.1 компьютера), а без него — сеть компьютера
   целиком (так и говорим человеку). strict=True (облачный исполнитель): из /etc — только нужное (ETC_KEEP), без /opt и /sys.
 - «landlock» (Linux 5.13+ без bubblewrap) — тоже настоящая: перед запуском кода процесс сам себя запирает Landlock
@@ -28,7 +28,7 @@
 - «off» — без песочницы (KATYA3_SANDBOX=off): как до выпуска 5.
 
 После каждого запуска (во всех режимах) — ссылки, которые код оставил в папке задачи и которые ведут наружу, удаляются
-(purge_links): иначе YaPro Katya_3 Осмысление (вне песочницы) писал бы через них в домашнюю папку.
+(purge_links): иначе Катя (вне песочницы) писал бы через них в домашнюю папку.
 
 KATYA3_SANDBOX=auto|bwrap|landlock|guard|off (по умолчанию auto: bwrap → landlock → guard), KATYA3_SANDBOX_UNSHARE=0 —
 без unshare, KATYA3_SANDBOX_SLIRP=0 — без slirp4netns, KATYA3_SANDBOX_MEM_MB — потолок памяти кода задачи.
@@ -68,11 +68,11 @@ PRIVATE_HOME = (
     ".local/share/katya3", ".local/share/TelegramDesktop", ".var/app", "snap/firefox", "snap/chromium", ".netrc",
     ".git-credentials", ".pgpass", ".npmrc", ".pypirc", ".bash_history", ".zsh_history", ".python_history",
     "Library/Keychains", "Library/Cookies",
-    "Library/Application Support/Google/Chrome", "Library/Application Support/Firefox", "Library/Application Support/YaPro Katya_3 Осмысление",
+    "Library/Application Support/Google/Chrome", "Library/Application Support/Firefox", "Library/Application Support/YaPro_Katya_3",
     "AppData/Roaming/Mozilla", "AppData/Local/Google/Chrome/User Data", "AppData/Local/Microsoft/Edge/User Data",
     "AppData/Roaming/Opera Software", "AppData/Local/BraveSoftware", "AppData/Local/Yandex", "AppData/Roaming/Telegram Desktop",
     "AppData/Roaming/Microsoft/Credentials", "AppData/Local/Microsoft/Credentials", "AppData/Roaming/Microsoft/Protect",
-    "AppData/Roaming/YaPro Katya_3 Осмысление", "AppData/Local/YaPro Katya_3 Осмысление")
+    "AppData/Roaming/YaPro_Katya_3", "AppData/Local/YaPro_Katya_3")
 SECRET_NAMES = ("credentials.json", "provision.json", "config.php", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")
 # strict (облако): из /etc — только нужное программам; ни .env сайта, ни /etc/katya3-runner.env с ключом исполнителя
 ETC_KEEP = ("/etc/ssl", "/etc/ca-certificates", "/etc/pki", "/etc/resolv.conf", "/etc/hosts", "/etc/nsswitch.conf",
@@ -279,7 +279,7 @@ def home():
 
 
 def private_paths():
-    """Личное, что код задачи читать не должен, даже вне домашней папки: папки YaPro Katya_3 Осмысление (настройки, состояние), ключи,
+    """Личное, что код задачи читать не должен, даже вне домашней папки: папки Кати (настройки, состояние), ключи,
     профили браузеров, связки ключей."""
     h = home()
     out = [h / x for x in PRIVATE_HOME]
@@ -302,7 +302,7 @@ def private_paths():
 
 def is_private(p, grants=(), hide=(), root=None):
     """Путь — личное человека, которое задаче не дано, даже если лежит в данной ей папке (S1: дали всю ~ — ~/.ssh и
-    папки YaPro Katya_3 Осмысление всё равно закрыты; открыты, только если дали саму эту папку). Папка задачи root — всегда своя."""
+    папки Кати всё равно закрыты; открыты, только если дали саму эту папку). Папка задачи root — всегда своя."""
     p = _real(p)
     if root is not None and _under(p, _real(root)):
         return False
@@ -368,7 +368,7 @@ def python_roots(py=None):
 def policy(root, grants=(), hide=(), protect=(), net=False, python=None, extra_tmp=None, tools=()):
     """Правила для охраны, Landlock и bwrap: w — запись, r — данные человеком папки (чтение), c — Python и программы
     (чтение), p — личное, h — «личные зоны» (домашняя папка, папка ассистента): в них читать только w/r/c, nw — служебные
-    файлы задачи (их ведёт YaPro Katya_3 Осмысление; писать нельзя), x — личное и зоны внутри данных папок (закрыть поверх них, S1)."""
+    файлы задачи (их ведёт Катя; писать нельзя), x — личное и зоны внутри данных папок (закрыть поверх них, S1)."""
     root = _real(root)
     w = [root] + ([_real(extra_tmp)] if extra_tmp else [])
     croots, ubase = python_roots(python)
@@ -387,7 +387,7 @@ def policy(root, grants=(), hide=(), protect=(), net=False, python=None, extra_t
 
 
 # ---------- охрана внутри Python (guard; в landlock — вдобавок) ----------
-# sitecustomize.py во временной папке YaPro Katya_3 Осмысление (вне папки задачи — код задачи её не перепишет). Python сам загружает его при
+# sitecustomize.py во временной папке Кати (вне папки задачи — код задачи её не перепишет). Python сам загружает его при
 # старте (PYTHONPATH), до кода задачи. Крючок аудита снять нельзя; дочерние Python получают ту же охрану (то же окружение).
 # Правила — неизменяемые кортежи, флага «внутри крючка» нет вовсе (крючок не порождает событий, кроме чтения /proc — оно
 # проверяется им же и не зацикливается), dir_fd и ATTACH в SQLite закрыты. Это затрудняет простые обходы, но Python —
@@ -442,7 +442,7 @@ def _katya3_guard():
     SID = _o.getsid(0) if hasattr(_o, "getsid") else None
 
     def mine(pid):
-        """Свой процесс: этот же или из той же сессии (сессию заводит YaPro Katya_3 Осмысление на каждый запуск). Без чтения файлов —
+        """Свой процесс: этот же или из той же сессии (сессию заводит Катя на каждый запуск). Без чтения файлов —
         крючок не порождает своих событий."""
         try:
             return int(pid) == ME or (SID is not None and _o.getsid(int(pid)) == SID)
@@ -456,7 +456,7 @@ def _katya3_guard():
         if b == ".env" or b.startswith(".env.") or b in SECRET:
             return False
         m = PROC_RX.match(p)
-        if m and not mine(m.group(1)):        # окружение и память чужих процессов (в том числе самого YaPro Katya_3 Осмысление)
+        if m and not mine(m.group(1)):        # окружение и память чужих процессов (в том числе самого Катя)
             return False
         if under(p, X):                       # личное и папка ассистента внутри данных папок (S1)
             return False
@@ -470,7 +470,7 @@ def _katya3_guard():
         return under(p, W) and not under(p, NW)
 
     def deny(msg):
-        raise PermissionError("YaPro Katya_3 Осмысление (песочница задачи): " + msg)
+        raise PermissionError("Катя (песочница задачи): " + msg)
 
     def path_of(x, base=None):
         if isinstance(x, int) or x is None:
@@ -493,7 +493,7 @@ def _katya3_guard():
         p = path_of(x, base)
         if p is not None and not can_write(p):
             if under(p, NW):
-                deny(f"«{x}» — служебный файл задачи, его ведёт YaPro Katya_3 Осмысление. Результаты — в outputs/")
+                deny(f"«{x}» — служебный файл задачи, его ведёт YaPro_Katya_3. Результаты — в outputs/")
             deny(f"писать можно только в папку задачи и во временную папку, а не в «{x}». Как исправить: сохрани в "
                  "outputs/ (относительный путь)")
 
@@ -581,7 +581,7 @@ def _katya3_guard():
              "(ffmpeg, pandoc, LibreOffice, ImageMagick, tesseract…). Команды — инструментом run_shell")
 
     def chk_addr(addr):
-        """Сеть дали: не к этому компьютеру и не в домашнюю сеть (там — мост YaPro Katya_3 Осмысление, роутер, принтеры)."""
+        """Сеть дали: не к этому компьютеру и не в домашнюю сеть (там — мост Катя, роутер, принтеры)."""
         try:
             ip = _ip.ip_address(str(addr[0]).split("%")[0])
         except Exception:
@@ -774,7 +774,7 @@ if spec != "-":
     L.syscall.restype = ctypes.c_long
     abi = L.syscall(444, None, 0, 1)
     def die(msg):
-        sys.stderr.write("YaPro Katya_3 Осмысление: песочница Landlock не встала (" + msg + ")\n"); os._exit(126)
+        sys.stderr.write("YaPro_Katya_3: песочница Landlock не встала (" + msg + ")\n"); os._exit(126)
     if abi < 1:
         die("нет в ядре")
     fs = (1 << 13) - 1
@@ -1081,9 +1081,9 @@ def _reap(marker):
 
 
 def purge_links(root):
-    """Ссылки в папке задачи, ведущие наружу (их мог оставить код задачи), — удалить (B2): YaPro Katya_3 Осмысление пишет в папку задачи
+    """Ссылки в папке задачи, ведущие наружу (их мог оставить код задачи), — удалить (B2): Катя пишет в папку задачи
     вне песочницы и иначе писал бы через них в ~/.bashrc или автозапуск. И особые файлы (FIFO, сокеты, устройства) —
-    тоже: чтение такого «файла» вешает YaPro Katya_3 Осмысление. -> [удалённые относительные пути]."""
+    тоже: чтение такого «файла» вешает YaPro_Katya_3. -> [удалённые относительные пути]."""
     root = _real(root)
     out = []
     import stat as _st
@@ -1345,7 +1345,7 @@ def run(argv, root, *, grants=(), net=False, timeout=180, env=None, hide=(), pro
     """Запустить команду argv в песочнице с текущей папкой root (папка задачи) -> Result. grants — папки, данные человеком
     (только чтение), hide — ещё «личные зоны» (папка ассистента, папки людей в облаке), protect — служебные имена в root
     (только чтение), python — каким Python (для его папок), cancel — threading.Event (остановили задачу — всё гибнет),
-    tools — ещё программы (ffmpeg из папки YaPro Katya_3 Осмысление), которые можно читать, max_bytes — потолок папки задачи (облако: выросла
+    tools — ещё программы (ffmpeg из папки Кати), которые можно читать, max_bytes — потолок папки задачи (облако: выросла
     больше — всё останавливается), min_free — сколько байт оставить свободными на диске, max_grow — сколько диска может занять
     один запуск (компьютер, 1.1.96: код не заполнит диск). Нет нужного режима — SandboxError."""
     m = m or mode(strict)

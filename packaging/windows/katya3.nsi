@@ -1,15 +1,15 @@
-; Установщик YaPro Katya_3 Осмысление для Windows 10/11 (64-бит).
+; Установщик Кати для Windows 10/11 (64-бит).
 ; Собирается tools/build_win.sh:  makensis -DVERSION=0.12.0 -DSTAGE=… -DOUT=… katya3.nsi
 ;
-; • Ставится в профиль пользователя (%LOCALAPPDATA%\Programs\YaPro Katya_3 Осмысление) — права администратора не нужны.
+; • Ставится в профиль пользователя (%LOCALAPPDATA%\Programs\YaPro_Katya_3) — права администратора не нужны.
 ; • Полный (по умолчанию): внутри Python и все библиотеки, при установке ничего не скачивается.
 ; • Компактный (-DONLINE=1, меньше 30 МБ): внутри Python и программа, библиотеки скачиваются с PyPI при установке
 ;   по закреплённому списку requirements-win.lock; при переустановке уже скачанные сохраняются.
-; • Настройки — %APPDATA%\YaPro Katya_3 Осмысление, модели и голоса — %LOCALAPPDATA%\YaPro Katya_3 Осмысление, заметки — «Документы\YaPro Katya_3 Осмысление».
-; • Обновление из виджета: YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
+; • Настройки — %APPDATA%\YaPro_Katya_3, модели и голоса — %LOCALAPPDATA%\YaPro_Katya_3, заметки — «Документы\YaPro_Katya_3».
+; • Обновление из виджета: YaPro_Katya_3-Setup-X.Y.Z.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
 ;   в конце запускает новую версию сам.
 
-Target amd64-unicode      ; 64-битный установщик (YaPro Katya_3 Осмысление и так только для 64-битной Windows)
+Target amd64-unicode      ; 64-битный установщик (Катя и так только для 64-битной Windows)
 ManifestDPIAware true
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
@@ -24,10 +24,10 @@ RequestExecutionLevel user
   !error "нужен -DVERSION=X.Y.Z"
 !endif
 
-Name "YaPro Katya_3 Осмысление"
+Name "Катя"
 OutFile "${OUT}"
-InstallDir "$LOCALAPPDATA\Programs\YaPro Katya_3 Осмысление"
-BrandingText "YaPro Katya_3 Осмысление ${VERSION}"
+InstallDir "$LOCALAPPDATA\Programs\YaPro_Katya_3"
+BrandingText "Катя ${VERSION}"
 !ifdef ONLINE
 ShowInstDetails show
 !else
@@ -36,17 +36,17 @@ ShowInstDetails nevershow
 ShowUninstDetails nevershow
 
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey /LANG=1049 "ProductName" "YaPro Katya_3 Осмысление"
-VIAddVersionKey /LANG=1049 "FileDescription" "Установщик YaPro Katya_3 Осмысление — голосового ассистента"
+VIAddVersionKey /LANG=1049 "ProductName" "Катя"
+VIAddVersionKey /LANG=1049 "FileDescription" "Установщик Кати — голосового ассистента"
 VIAddVersionKey /LANG=1049 "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=1049 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=1049 "CompanyName" "YaPro Katya_3 Осмысление"
-VIAddVersionKey /LANG=1049 "LegalCopyright" "YaPro Katya_3 Осмысление"
+VIAddVersionKey /LANG=1049 "CompanyName" "Катя"
+VIAddVersionKey /LANG=1049 "LegalCopyright" "Катя"
 
 !define PYW   "$INSTDIR\python\pythonw.exe"
 !define APPPY "$INSTDIR\app\ui\app.py"
 !define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
-!define UNKEY  "Software\Microsoft\Windows\CurrentVersion\Uninstall\YaPro Katya_3 Осмысление"
+!define UNKEY  "Software\Microsoft\Windows\CurrentVersion\Uninstall\YaPro_Katya_3"
 ; переустановка вручную — в ту же папку, что выбрали в прошлый раз (обновление из программы и так передаёт /D=)
 InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"
 !define WV2    "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
@@ -58,21 +58,21 @@ InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"
 !define MUI_HEADERIMAGE_BITMAP "${STAGE}\header.bmp"
 !define MUI_UNICON "${STAGE}\katya3.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "Установка YaPro Katya_3 Осмысление ${VERSION}"
+!define MUI_WELCOMEPAGE_TITLE "Установка Катя ${VERSION}"
 !ifdef ONLINE
-!define MUI_WELCOMEPAGE_TEXT "YaPro Katya_3 Осмысление — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nЭто компактный установщик: во время установки он скачает библиотеки (около 100 МБ) — нужен интернет, займёт 2–5 минут. Права администратора не нужны.$\r$\n$\r$\nПосле запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
+!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nЭто компактный установщик: во время установки он скачает библиотеки (около 100 МБ) — нужен интернет, займёт 2–5 минут. Права администратора не нужны.$\r$\n$\r$\nПосле запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
 !else
-!define MUI_WELCOMEPAGE_TEXT "YaPro Katya_3 Осмысление — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nУстановка займёт минуту и не требует прав администратора. После запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
+!define MUI_WELCOMEPAGE_TEXT "Катя — голосовой ассистент с персонажами. Он слушает имя, отвечает голосом, открывает программы и сайты, ведёт заметки и помнит главное о вас.$\r$\n$\r$\nУстановка займёт минуту и не требует прав администратора. После запуска подключите «мозг» — модель на вашем сервере или в интернете: мастер в студии проведёт по шагам.$\r$\n$\r$\nПродолжая установку, вы принимаете Условия использования (katya3.local/dwrapp/terms) и Политику конфиденциальности (katya3.local/dwrapp/privacy)."
 !endif
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_FINISHPAGE_RUN
-!define MUI_FINISHPAGE_RUN_TEXT "Запустить YaPro Katya_3 Осмысление"
+!define MUI_FINISHPAGE_RUN_TEXT "Запустить Катя"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchApp
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 ; выбор папки (24.10, совет пользователя: «чтоб был выбор диска куда ставить»); путь с русскими буквами — предупреждаем
-!define MUI_DIRECTORYPAGE_TEXT_TOP "Куда установить YaPro Katya_3 Осмысление. Лучше папка, в пути к которой только латинские буквы и цифры — например, C:\YaPro Katya_3 Осмысление или D:\YaPro Katya_3 Осмысление: часть библиотек речи не открывает файлы по пути с русскими буквами."
+!define MUI_DIRECTORYPAGE_TEXT_TOP "Куда установить Катю. Лучше папка, в пути к которой только латинские буквы и цифры — например, C:\YaPro_Katya_3 или D:\YaPro_Katya_3: часть библиотек речи не открывает файлы по пути с русскими буквами."
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE DirLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -86,10 +86,10 @@ Var PyKeep        ; №1226: обновление, а Python с библиоте
 Var StepT0      ; №1270: шаги тихого обновления по времени — update-steps.txt, ядро кладёт их в журнал и пульс
 Var StepTxt
 Var StepNow
-Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами администратора — новую версию запустит сторож YaPro Katya_3 Осмысление, без этих прав
+Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами администратора — новую версию запустит сторож Катя, без этих прав
 
 ; №1270 (02.12, Windows 10: «опять перезапуск при обновлении занял минут 5»): от «Останавливаюсь» до запуска новой
-; версии — 4 минуты, а из чего они, не видно. Отмечаем шаги (мс от начала): stop — YaPro Katya_3 Осмысление остановлен, app — программа
+; версии — 4 минуты, а из чего они, не видно. Отмечаем шаги (мс от начала): stop — Катя остановлен, app — программа
 ; заменена, py — Python и библиотеки (если трогали), done — перед запуском новой версии; keep=1 — Python не трогали.
 !macro STEP NAME
   System::Call 'kernel32::GetTickCount()i .s'
@@ -98,7 +98,7 @@ Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами ад
   StrCpy $StepTxt "$StepTxt ${NAME}=$StepNow"
 !macroend
 
-; ---------- остановить запущенный YaPro Katya_3 Осмысление (только его pythonw/python, другие программы на Python не трогаем) ----------
+; ---------- остановить запущенный Катя (только его pythonw/python, другие программы на Python не трогаем) ----------
 !macro KILL_PIDFILE FILE
   ClearErrors
   FileOpen $1 "${FILE}" r
@@ -108,8 +108,8 @@ Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами ад
     ${If} $2 != ""
       ; номер мог остаться от прошлого сеанса и достаться другой программе (даже самому установщику) —
       ; поэтому завершаем, только если под этим номером сейчас python/pythonw. Без /T (дерева процессов): установщик
-      ; запущен из окна YaPro Katya_3 Осмысление, он его потомок — /T убивал и сам установщик («нажимаю „Далее“ — и всё исчезает»,
-      ; отчёты №126, №131 и комментарии 19–20.10). Остальные python YaPro Katya_3 Осмысление гасит stop_katya3.py по папке.
+      ; запущен из окна Катя, он его потомок — /T убивал и сам установщик («нажимаю „Далее“ — и всё исчезает»,
+      ; отчёты №126, №131 и комментарии 19–20.10). Остальные python Катя гасит stop_katya3.py по папке.
       nsExec::Exec 'taskkill /F /IM pythonw.exe /FI "PID eq $2"'
       Pop $0
       nsExec::Exec 'taskkill /F /IM python.exe /FI "PID eq $2"'
@@ -119,10 +119,10 @@ Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами ад
 !macroend
 
 !macro STOP_KATYA3
-  ; сначала по номерам процессов, которые записал сам YaPro Katya_3 Осмысление, затем — все его python по пути: своим же Python
+  ; сначала по номерам процессов, которые записал сам Катя, затем — все его python по пути: своим же Python
   ; (ui/stop_katya3.py). Раньше — PowerShell с -ExecutionPolicy Bypass: антивирусы (Kaspersky) видели в этом вирус
-  !insertmacro KILL_PIDFILE "$LOCALAPPDATA\YaPro Katya_3 Осмысление\ui.pid"
-  !insertmacro KILL_PIDFILE "$LOCALAPPDATA\YaPro Katya_3 Осмысление\core.pid"
+  !insertmacro KILL_PIDFILE "$LOCALAPPDATA\YaPro_Katya_3\ui.pid"
+  !insertmacro KILL_PIDFILE "$LOCALAPPDATA\YaPro_Katya_3\core.pid"
   ${If} ${FileExists} "$INSTDIR\python\python.exe"
     InitPluginsDir                                ; сценарий — из самого установщика: у прежней версии его ещё нет
     File "/oname=$PLUGINSDIR\stop_katya3.py" "${STAGE}\app\ui\stop_katya3.py"
@@ -176,10 +176,10 @@ Function InstallLibs
   Pop $0
   ${If} $0 == "error"
     ; python.exe не запустился вовсе (19.10: «код error» — интернет тут ни при чём): обычно его убрал антивирус
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке YaPro Katya_3 Осмысление — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro Katya_3 Осмысление-Setup.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке Кати — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro_Katya_3-Setup.exe" /SD IDCANCEL IDRETRY retry
     Abort "Python не запустился — установка не завершена."
   ${ElseIf} $0 != "0"
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки YaPro Katya_3 Осмысление (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro Katya_3 Осмысление-Setup.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки Катя (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/dwr-git/katya3-app/releases/latest → YaPro_Katya_3-Setup.exe" /SD IDCANCEL IDRETRY retry
     Abort "Библиотеки не скачались — установка не завершена."
   ${EndIf}
   DetailPrint "Библиотеки готовы."
@@ -213,14 +213,14 @@ Function SelfCheck
     Return                                        ; что делать, уже объяснила сама проверка (окном)
   ${EndIf}
   ; Python не запускается вовсе — скорее всего, его файлы убрал антивирус
-  MessageBox MB_YESNO|MB_ICONEXCLAMATION "Похоже, антивирус не даёт запуститься файлам YaPro Katya_3 Осмысление (это ложная тревога).$\r$\n$\r$\nЕсли у вас Kaspersky, ESET, Dr.Web, Avast или другой антивирус — откройте его, найдите «Исключения» и добавьте туда папку:$\r$\n$INSTDIR$\r$\nЗатем запустите этот установщик ещё раз.$\r$\n$\r$\nЕсли антивирус — только Защитник Windows, нажмите «Да»: откроются его настройки, там «Исключения» → «Добавить исключение» → «Папка»." /SD IDNO IDNO selfcheck_done
-  ; сами исключения не добавляем: скрытый PowerShell, добавляющий исключения Защитника — поведение вирусов (за это Kaspersky и убирал YaPro Katya_3 Осмысление)
+  MessageBox MB_YESNO|MB_ICONEXCLAMATION "Похоже, антивирус не даёт запуститься файлам Катя (это ложная тревога).$\r$\n$\r$\nЕсли у вас Kaspersky, ESET, Dr.Web, Avast или другой антивирус — откройте его, найдите «Исключения» и добавьте туда папку:$\r$\n$INSTDIR$\r$\nЗатем запустите этот установщик ещё раз.$\r$\n$\r$\nЕсли антивирус — только Защитник Windows, нажмите «Да»: откроются его настройки, там «Исключения» → «Добавить исключение» → «Папка»." /SD IDNO IDNO selfcheck_done
+  ; сами исключения не добавляем: скрытый PowerShell, добавляющий исключения Защитника — поведение вирусов (за это Kaspersky и убирал Катя)
   ExecShell "open" "windowsdefender://threatsettings"
-  MessageBox MB_OK|MB_ICONINFORMATION "В открывшемся окне: «Исключения» → «Добавление или удаление исключений» → «Добавить исключение» → «Папка» → выберите:$\r$\n$INSTDIR$\r$\n$\r$\nПотом запустите установщик YaPro Katya_3 Осмысление ещё раз: он вернёт убранные файлы." /SD IDOK
+  MessageBox MB_OK|MB_ICONINFORMATION "В открывшемся окне: «Исключения» → «Добавление или удаление исключений» → «Добавить исключение» → «Папка» → выберите:$\r$\n$INSTDIR$\r$\n$\r$\nПотом запустите установщик Кати ещё раз: он вернёт убранные файлы." /SD IDOK
   selfcheck_done:
 FunctionEnd
 
-Section "YaPro Katya_3 Осмысление" SecMain
+Section "Катя" SecMain
   SectionIn RO
   System::Call 'kernel32::GetTickCount()i .s'
   Pop $StepT0
@@ -270,28 +270,28 @@ Section "YaPro Katya_3 Осмысление" SecMain
   Call SelfCheck
 
   ; меню «Пуск»
-  CreateShortcut "$SMPROGRAMS\YaPro Katya_3 Осмысление.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
-  ; 27.10: «у меня три такие иконки висят, зачем и в чём разница» — в «Пуске» один YaPro Katya_3 Осмысление, студия и диагностика — в папке
-  Delete "$SMPROGRAMS\YaPro Katya_3 Осмысление — студия.lnk"
-  Delete "$SMPROGRAMS\YaPro Katya_3 Осмысление — диагностика.lnk"
-  CreateDirectory "$SMPROGRAMS\YaPro Katya_3 Осмысление — инструменты"
-  CreateShortcut "$SMPROGRAMS\YaPro Katya_3 Осмысление — инструменты\Студия — настройки YaPro Katya_3 Осмысление.lnk" "${PYW}" '-X utf8 "${APPPY}" --settings' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Настройки YaPro Katya_3 Осмысление: персонажи, голос, мозг"
-  CreateShortcut "$SMPROGRAMS\YaPro Katya_3 Осмысление — инструменты\Диагностика — если YaPro Katya_3 Осмысление не запускается.lnk" "${PYW}" '-X utf8 "$INSTDIR\app\ui\doctor.py"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Если YaPro Katya_3 Осмысление не запускается: отчёт на рабочий стол"
+  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
+  ; 27.10: «у меня три такие иконки висят, зачем и в чём разница» — в «Пуске» один Катя, студия и диагностика — в папке
+  Delete "$SMPROGRAMS\YaPro_Katya_3 — студия.lnk"
+  Delete "$SMPROGRAMS\YaPro_Katya_3 — диагностика.lnk"
+  CreateDirectory "$SMPROGRAMS\YaPro_Katya_3 — инструменты"
+  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3 — инструменты\Студия — настройки Кати.lnk" "${PYW}" '-X utf8 "${APPPY}" --settings' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Настройки Кати: персонажи, голос, мозг"
+  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3 — инструменты\Диагностика — если Катя не запускается.lnk" "${PYW}" '-X utf8 "$INSTDIR\app\ui\doctor.py"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Если Катя не запускается: отчёт на рабочий стол"
 
-  ; ссылки katya3:// и файлы .katya3 открываются в YaPro Katya_3 Осмысление
-  WriteRegStr HKCU "Software\Classes\katya3" "" "URL:YaPro Katya_3 Осмысление"
+  ; ссылки katya3:// и файлы .katya3 открываются в Катю
+  WriteRegStr HKCU "Software\Classes\katya3" "" "URL:YaPro_Katya_3"
   WriteRegStr HKCU "Software\Classes\katya3" "URL Protocol" ""
   WriteRegStr HKCU "Software\Classes\katya3\DefaultIcon" "" "$INSTDIR\katya3.ico"
   WriteRegStr HKCU "Software\Classes\katya3\shell\open\command" "" '"${PYW}" -X utf8 "${APPPY}" "%1"'
   WriteRegStr HKCU "Software\Classes\.katya3" "" "Katya3.Settings"
-  WriteRegStr HKCU "Software\Classes\YaPro Katya_3 Осмысление.Settings" "" "Настройки YaPro Katya_3 Осмысление"
-  WriteRegStr HKCU "Software\Classes\YaPro Katya_3 Осмысление.Settings\DefaultIcon" "" "$INSTDIR\katya3.ico"
-  WriteRegStr HKCU "Software\Classes\YaPro Katya_3 Осмысление.Settings\shell\open\command" "" '"${PYW}" -X utf8 "${APPPY}" "%1"'
+  WriteRegStr HKCU "Software\Classes\YaPro_Katya_3.Settings" "" "Настройки Кати"
+  WriteRegStr HKCU "Software\Classes\YaPro_Katya_3.Settings\DefaultIcon" "" "$INSTDIR\katya3.ico"
+  WriteRegStr HKCU "Software\Classes\YaPro_Katya_3.Settings\shell\open\command" "" '"${PYW}" -X utf8 "${APPPY}" "%1"'
 
   ; «Приложения и возможности»
-  WriteRegStr HKCU "${UNKEY}" "DisplayName" "YaPro Katya_3 Осмысление"
+  WriteRegStr HKCU "${UNKEY}" "DisplayName" "Катя"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNKEY}" "Publisher" "YaPro Katya_3 Осмысление"
+  WriteRegStr HKCU "${UNKEY}" "Publisher" "Катя"
   WriteRegStr HKCU "${UNKEY}" "URLInfoAbout" "https://katya3.local"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\katya3.ico"
   WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
@@ -309,25 +309,25 @@ Section "YaPro Katya_3 Осмысление" SecMain
 SectionEnd
 
 Section "Запускать вместе с Windows" SecAuto
-  WriteRegStr HKCU "${RUNKEY}" "YaPro Katya_3 Осмысление" '"${PYW}" -X utf8 "${APPPY}" --autostart'
+  WriteRegStr HKCU "${RUNKEY}" "Катя" '"${PYW}" -X utf8 "${APPPY}" --autostart'
 SectionEnd
 
 Section "Ярлык на рабочем столе" SecDesk
-  CreateShortcut "$DESKTOP\YaPro Katya_3 Осмысление.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
+  CreateShortcut "$DESKTOP\YaPro_Katya_3.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
 SectionEnd
 
 Section "-Завершение"
   ${IfNot} ${SectionIsSelected} ${SecAuto}
-    DeleteRegValue HKCU "${RUNKEY}" "YaPro Katya_3 Осмысление"
+    DeleteRegValue HKCU "${RUNKEY}" "Катя"
   ${EndIf}
   ${IfNot} ${SectionIsSelected} ${SecDesk}
-    Delete "$DESKTOP\YaPro Katya_3 Осмысление.lnk"
+    Delete "$DESKTOP\YaPro_Katya_3.lnk"
   ${EndIf}
-  Delete "$LOCALAPPDATA\YaPro Katya_3 Осмысление\update.run"       ; метка «идёт установка» для сторожа обновления (ui/app.py relaunch_script)
+  Delete "$LOCALAPPDATA\YaPro_Katya_3\update.run"       ; метка «идёт установка» для сторожа обновления (ui/app.py relaunch_script)
   ${If} $IsUpdate == "1"                          ; №1270: шаги — ядро прочтёт после запуска (updater._check_pending)
     !insertmacro STEP "done"
     ClearErrors
-    FileOpen $R6 "$LOCALAPPDATA\YaPro Katya_3 Осмысление\update-steps.txt" w
+    FileOpen $R6 "$LOCALAPPDATA\YaPro_Katya_3\update-steps.txt" w
     ${IfNot} ${Errors}
       FileWrite $R6 "v=${VERSION} keep=$PyKeep$StepTxt"
       FileClose $R6
@@ -346,8 +346,8 @@ SectionEnd
   System::Call 'kernel32::WideCharToMultiByte(i 20127, i 0, w "${PATH}", i -1, p 0, i 0, p 0, *i 0 R9) i .R8'
 !macroend
 
-; №537 (04.11, «ругается на путь»): человек обновлялся установщиком с сайта поверх YaPro Katya_3 Осмысление, который давно стоит и работает
-; в папке профиля с русским именем, — и получал страшный вопрос. YaPro Katya_3 Осмысление уже здесь — не спрашиваем: ставим поверх, как обновление.
+; №537 (04.11, «ругается на путь»): человек обновлялся установщиком с сайта поверх Катя, который давно стоит и работает
+; в папке профиля с русским именем, — и получал страшный вопрос. Катя уже здесь — не спрашиваем: ставим поверх, как обновление.
 ; Новая папка с русскими буквами — вопрос понятнее: что будет, что нажать.
 Function DirLeave
   ${If} ${FileExists} "$INSTDIR\app\ui\app.py"
@@ -355,7 +355,7 @@ Function DirLeave
   ${EndIf}
   !insertmacro NONASCII "$INSTDIR"
   ${If} $R9 <> 0
-    MessageBox MB_YESNO|MB_ICONQUESTION "В пути к папке есть русские буквы:$\r$\n$INSTDIR$\r$\n$\r$\nYaPro Katya_3 Осмысление будет работать, но надёжнее папка латиницей — например, C:\YaPro Katya_3 Осмысление или D:\YaPro Katya_3 Осмысление: часть библиотек речи не открывает файлы по пути с русскими буквами; YaPro Katya_3 Осмысление это обходит, но с латиницей надёжнее.$\r$\n$\r$\n«Да» — ставить сюда.$\r$\n«Нет» — выбрать другую папку." /SD IDYES IDYES +2
+    MessageBox MB_YESNO|MB_ICONQUESTION "В пути к папке есть русские буквы:$\r$\n$INSTDIR$\r$\n$\r$\nКатя будет работать, но надёжнее папка латиницей — например, C:\YaPro_Katya_3 или D:\YaPro_Katya_3: часть библиотек речи не открывает файлы по пути с русскими буквами; Катя это обходит, но с латиницей надёжнее.$\r$\n$\r$\n«Да» — ставить сюда.$\r$\n«Нет» — выбрать другую папку." /SD IDYES IDYES +2
     Abort
   ${EndIf}
 FunctionEnd
@@ -364,7 +364,7 @@ Function .onInit
   System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Katya3Setup") p .r1 ?e'
   Pop $0
   ${If} $0 == 183
-    MessageBox MB_OK|MB_ICONINFORMATION "Установщик YaPro Katya_3 Осмысление уже запущен." /SD IDOK
+    MessageBox MB_OK|MB_ICONINFORMATION "Установщик Кати уже запущен." /SD IDOK
     Abort
   ${EndIf}
   ${GetParameters} $R0
@@ -383,7 +383,7 @@ Function .onInit
     StrCpy $NoLaunch "1"
   ${EndIf}
   ; новая установка, а папка по умолчанию — с русскими буквами (C:\Users\Иван\…): та же папка коротким именем 8.3
-  ; (C:\Users\B03C~1\…), а если коротких имён на диске нет — C:\YaPro Katya_3 Осмысление. Обновление ставится туда, где стоит (/D=)
+  ; (C:\Users\B03C~1\…), а если коротких имён на диске нет — C:\YaPro_Katya_3. Обновление ставится туда, где стоит (/D=)
   ${If} $IsUpdate == "0"
   ${AndIfNot} ${FileExists} "$INSTDIR\app\ui\app.py"
     !insertmacro NONASCII "$INSTDIR"
@@ -392,19 +392,19 @@ Function .onInit
       !insertmacro NONASCII "$R7"
       ${If} $R7 != ""
       ${AndIf} $R9 == 0
-        StrCpy $INSTDIR "$R7\Programs\YaPro Katya_3 Осмысление"
+        StrCpy $INSTDIR "$R7\Programs\YaPro_Katya_3"
       ${Else}
-        StrCpy $INSTDIR "C:\YaPro Katya_3 Осмысление"
+        StrCpy $INSTDIR "C:\YaPro_Katya_3"
       ${EndIf}
     ${EndIf}
   ${EndIf}
   ; обновление или переустановка — сохраняем прежний выбор автозапуска и ярлыка на рабочем столе
   ${If} ${FileExists} "$INSTDIR\app\ui\app.py"
-    ReadRegStr $R2 HKCU "${RUNKEY}" "YaPro Katya_3 Осмысление"
+    ReadRegStr $R2 HKCU "${RUNKEY}" "Катя"
     ${If} $R2 == ""
       !insertmacro UnselectSection ${SecAuto}
     ${EndIf}
-    ${IfNot} ${FileExists} "$DESKTOP\YaPro Katya_3 Осмысление.lnk"
+    ${IfNot} ${FileExists} "$DESKTOP\YaPro_Katya_3.lnk"
       !insertmacro UnselectSection ${SecDesk}
     ${EndIf}
   ${EndIf}
@@ -412,7 +412,7 @@ FunctionEnd
 
 ; установка не удалась — метку сторожа убираем: пусть он вернёт прежнюю версию, а не ждёт 10 минут
 Function .onInstFailed
-  Delete "$LOCALAPPDATA\YaPro Katya_3 Осмысление\update.run"
+  Delete "$LOCALAPPDATA\YaPro_Katya_3\update.run"
 FunctionEnd
 
 ; ---------- WebView2 (окно виджета и студии). В Windows 11 есть всегда, в Windows 10 — почти всегда ----------
@@ -437,23 +437,23 @@ FunctionEnd
 ; ---------- удаление ----------
 Section "Uninstall"
   !insertmacro STOP_KATYA3
-  Delete "$SMPROGRAMS\YaPro Katya_3 Осмысление.lnk"
-  Delete "$SMPROGRAMS\YaPro Katya_3 Осмысление — студия.lnk"
-  Delete "$SMPROGRAMS\YaPro Katya_3 Осмысление — диагностика.lnk"
-  RMDir /r "$SMPROGRAMS\YaPro Katya_3 Осмысление — инструменты"
-  Delete "$DESKTOP\YaPro Katya_3 Осмысление.lnk"
-  DeleteRegValue HKCU "${RUNKEY}" "YaPro Katya_3 Осмысление"
+  Delete "$SMPROGRAMS\YaPro_Katya_3.lnk"
+  Delete "$SMPROGRAMS\YaPro_Katya_3 — студия.lnk"
+  Delete "$SMPROGRAMS\YaPro_Katya_3 — диагностика.lnk"
+  RMDir /r "$SMPROGRAMS\YaPro_Katya_3 — инструменты"
+  Delete "$DESKTOP\YaPro_Katya_3.lnk"
+  DeleteRegValue HKCU "${RUNKEY}" "Катя"
   DeleteRegKey HKCU "Software\Classes\katya3"
   DeleteRegKey HKCU "Software\Classes\.katya3"
-  DeleteRegKey HKCU "Software\Classes\YaPro Katya_3 Осмысление.Settings"
+  DeleteRegKey HKCU "Software\Classes\YaPro_Katya_3.Settings"
   DeleteRegKey HKCU "${UNKEY}"
   RMDir /r "$INSTDIR\python"
   RMDir /r "$INSTDIR\app"
   Delete "$INSTDIR\katya3.ico"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
-  MessageBox MB_YESNO|MB_ICONQUESTION "Удалить также настройки, вход в аккаунт и скачанные модели и голоса (около 0,5 ГБ)?$\r$\n$\r$\nПапка «Документы\YaPro Katya_3 Осмысление» с заметками и памятью ассистента останется в любом случае." /SD IDNO IDNO +3
-    RMDir /r "$APPDATA\YaPro Katya_3 Осмысление"
-    RMDir /r "$LOCALAPPDATA\YaPro Katya_3 Осмысление"
+  MessageBox MB_YESNO|MB_ICONQUESTION "Удалить также настройки, вход в аккаунт и скачанные модели и голоса (около 0,5 ГБ)?$\r$\n$\r$\nПапка «Документы\YaPro_Katya_3» с заметками и памятью ассистента останется в любом случае." /SD IDNO IDNO +3
+    RMDir /r "$APPDATA\YaPro_Katya_3"
+    RMDir /r "$LOCALAPPDATA\YaPro_Katya_3"
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 SectionEnd

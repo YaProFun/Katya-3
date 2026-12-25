@@ -256,7 +256,7 @@ def stt_error_text(stt, e, spare=None):
         elif st and st >= 500:
             what = f"Ваш сервер распознавания {host} ответил ошибкой {st} — на нём сбой"
             fix = ("проверьте службу на сервере (журнал: sudo journalctl -u katya3-speech -n 50); если сервер переустанавливали — "
-                   "поставьте службу заново (sudo ./install-server.sh из архива YaPro Katya_3 Осмысление Server)")
+                   "поставьте службу заново (sudo ./install-server.sh из архива Катя Server)")
         elif st in (401, 403):
             what, fix = f"Сервер распознавания {host} не принял ключ (ошибка {st})", "проверьте ключ в студии → «Слух»"
         elif st:

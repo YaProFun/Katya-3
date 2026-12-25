@@ -70,7 +70,7 @@ async function annCheck(open) {
 function annShow(n) {
   const when = new Date(n.ts * 1000), esc = (t) => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   $("#ann-body").innerHTML = (n.img ? `<img class="nw-img" src="${esc(annBase() + "?p=" + n.img)}" alt="">` : "")
-    + `<p class="nw-k${n.level === "warn" ? " warn" : ""}">${n.level === "warn" ? "Предупреждение" : "Новость YaPro Katya_3 Осмысление"} · ${when.getDate()} ${MON_G[when.getMonth()]}</p>`
+    + `<p class="nw-k${n.level === "warn" ? " warn" : ""}">${n.level === "warn" ? "Предупреждение" : "Новость Катя"} · ${when.getDate()} ${MON_G[when.getMonth()]}</p>`
     + (n.title ? `<h2 id="an-h">${esc(n.title)}</h2>` : "") + (n.text ? `<p class="nw-t">${esc(n.text)}</p>` : "")
     + `<div class="nw-row">${n.link ? `<button class="btn pri" id="an-go">${esc(n.link_label || "Смотреть")}</button>` : ""}<button class="btn" id="an-ok">Понятно</button></div>`;
   const img = $("#ann-body .nw-img"); if (img) img.onerror = () => img.remove();
@@ -95,7 +95,7 @@ function mdLite(t) {          // Markdown дневника → HTML: снача�
 }
 /* №586 (06.11): «возьми задачу» — «передана компьютеру, он уже берётся», а в «Задачах» пусто, и человек решил, что Катя
    врёт. Отправленная задача теперь видна сразу («ждёт, когда компьютер возьмёт»), пока её запись не пришла синхронизацией;
-   не взяли за 10 минут — честно: компьютер выключен или YaPro Katya_3 Осмысление на нём не запущен; можно отдать облаку или убрать. */
+   не взяли за 10 минут — честно: компьютер выключен или Катя на нём не запущен; можно отдать облаку или убрать. */
 const TASK_WAIT_MS = 10 * 60000;
 function taskSentList() {
   const ts = Object.values(mind().tasks || {}), now = Date.now(), norm = (t) => String(t || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 40);
@@ -106,7 +106,7 @@ function taskSentList() {
 function taskSentHtml(x) {
   const late = Date.now() - (x.sent || 0) > TASK_WAIT_MS;
   return `<div class="it tksent${late ? " late" : ""}"><div class="bd"><b>${esc(x.title)}</b><small>${late
-    ? "Компьютер пока не взял задачу — он выключен или YaPro Katya_3 Осмысление на нём не запущен. Включите его — задача начнётся сама, или отдайте облаку YaPro Katya_3 Осмысление."
+    ? "Компьютер пока не взял задачу — он выключен или Катя на нём не запущен. Включите его — задача начнётся сама, или отдайте облаку Кати."
     : "⏳ Отправлена — ждёт, когда компьютер возьмёт (обычно меньше минуты)"}</small>${late ? `<div class="start"><button class="btn" data-tks-cloud="${esc(x.id)}">Сделать в облаке</button><button class="btn" data-tks-del="${esc(x.id)}">Убрать</button></div>` : ""}</div></div>`;
 }
 /* Задачи (большая работа на компьютере или в облаке) — в «Мой день» → «Сделанное»: там их и ищут, рядом со сделанным
@@ -114,9 +114,9 @@ function taskSentHtml(x) {
 function tasksHtml() {
   const m = mind(), on = !!(S.sync.on && syncChan());
   const ts = Object.entries(m.tasks).sort((a, b) => String(b[1].updated).localeCompare(String(a[1].updated))), q = qGet("taskq");
-  if (!on) return `<div class="card"><b>Большие задачи</b><p class="hint">Презентации, отчёты, исследования делает компьютер с YaPro Katya_3 Осмысление или облако YaPro Katya_3 Осмысление — нужна синхронизация: тот же ключ YaPro Katya_3 Осмысление или вход аккаунтом, что на компьютере.</p><button class="btn p" id="so-sync">Открыть настройки</button></div>`;
+  if (!on) return `<div class="card"><b>Большие задачи</b><p class="hint">Презентации, отчёты, исследования делает компьютер с Катей или облако Кати — нужна синхронизация: тот же ключ Кати или вход аккаунтом, что на компьютере.</p><button class="btn p" id="so-sync">Открыть настройки</button></div>`;
   return `<div class="card"><label class="f"><span>Поручить большую задачу</span><textarea id="tk-goal" rows="4" placeholder="Например: «сделай презентацию о погоде на завтра» или «сравни 5 ноутбуков до 1500 рублей»"></textarea></label>
-      <button class="btn p w" id="tk-go">Передать</button><p class="hint">${pcOnline() ? "Компьютер на связи — сделает он." : "Компьютер не на связи — сделает облако YaPro Katya_3 Осмысление: найдёт, напишет, соберёт файл. Программы на компьютере облако не запускает."}</p></div>`
+      <button class="btn p w" id="tk-go">Передать</button><p class="hint">${pcOnline() ? "Компьютер на связи — сделает он." : "Компьютер не на связи — сделает облако Кати: найдёт, напишет, соберёт файл. Программы на компьютере облако не запускает."}</p></div>`
     + q.map(x => `<div class="it"><div class="bd"><b>${esc(x.title)}</b><small>⏳ отправляю…</small></div></div>`).join("")
     + taskSentList().map(taskSentHtml).join("")
     + (ts.length ? `<div class="bugh">Задачи</div>` + ts.map(([id, t]) => `<details class="dday task ${esc(t.status || "")}"${t.status === "done" && (t.files || []).length ? " open" : ""}><summary><div class="bd"><b>${esc(t.title)}</b><small><span class="tst">${esc(TASK_RU[t.status] || t.status || "")}</span>${t.where === "cloud" ? " · в облаке" : ""}${t.activity && t.status === "running" ? " · " + esc(t.activity) : ""}</small></div></summary>
@@ -152,7 +152,7 @@ function wireTasks(box, again) {
   // поле задачи — выше и растёт с текстом (владелец 29.10: «всё время хочется растянуть по высоте»)
   const tkG = $("#tk-goal");
   if (tkG) tkG.oninput = () => { tkG.style.height = "auto"; tkG.style.height = Math.min(Math.max(tkG.scrollHeight + 2, 120), innerHeight * 0.45) + "px"; };
-  if ($("#tk-go")) $("#tk-go").onclick = () => { const g = $("#tk-goal").value.trim(); if (!g) return; try { taskToPc(g.slice(0, 60), g); toast(pcOnline() ? "Передано компьютеру" : "Делаю в облаке YaPro Katya_3 Осмысление — пришлю, когда будет готово", 3000); again(); } catch (e) { toast(e.message); } };
+  if ($("#tk-go")) $("#tk-go").onclick = () => { const g = $("#tk-goal").value.trim(); if (!g) return; try { taskToPc(g.slice(0, 60), g); toast(pcOnline() ? "Передано компьютеру" : "Делаю в облаке Кати — пришлю, когда будет готово", 3000); again(); } catch (e) { toast(e.message); } };
   if ($("#so-sync")) $("#so-sync").onclick = () => openSettings("more");
   $$("[data-tks-del]", box).forEach(b => b.onclick = () => { qSet("tasksent", qGet("tasksent").filter(x => x.id !== b.dataset.tksDel)); again(); });
   $$("[data-tks-cloud]", box).forEach(b => b.onclick = () => {      // компьютер так и не взял — облаку (новой заявкой только для облака)
@@ -160,14 +160,14 @@ function wireTasks(box, again) {
     qSet("tasksent", qGet("tasksent").filter(y => y.id !== x.id));
     // to «pc-cloud» — компьютеры её не берут (core/sync.py: чужой to), берёт исполнитель в облаке (cloud.php runner/pending)
     const q = qGet("taskq"); q.push({ id: "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), title: x.title, goal: x.goal, ts: Date.now(), cloud: true, to: "pc-cloud", from: devMyName() });
-    qSet("taskq", q); syncSoon(); toast("Делаю в облаке YaPro Katya_3 Осмысление — пришлю, когда будет готово", 3000); again(); });
+    qSet("taskq", q); syncSoon(); toast("Делаю в облаке Кати — пришлю, когда будет готово", 3000); again(); });
   wireFiles(box);
 }
 function renderSoul() {
   if (!["diary", "soul", "const"].includes(soulTab)) soulTab = "diary";      // «Задачи» переехали в «Мой день» → «Сделанное»
   const box = $("#soul-body"), m = mind(), on = !!(S.sync.on && syncChan());
   $$("#soul-tabs button").forEach(x => x.classList.toggle("on", x.dataset.t === soulTab));
-  const off = on ? "" : `<div class="card"><b>Нужна синхронизация</b><p class="hint">Дневник и душу персонажей ведёт компьютер с YaPro Katya_3 Осмысление — они приходят сюда через синхронизацию. Нужен тот же ключ YaPro Katya_3 Осмысление или вход аккаунтом, что на компьютере.</p><button class="btn p" id="so-sync">Открыть настройки</button></div>`;
+  const off = on ? "" : `<div class="card"><b>Нужна синхронизация</b><p class="hint">Дневник и душу Кати ведёт компьютер с Катей — они приходят сюда через синхронизацию. Нужен тот же ключ Кати или вход аккаунтом, что на компьютере.</p><button class="btn p" id="so-sync">Открыть настройки</button></div>`;
   if (soulTab === "diary") {
     // №904 (19.11, «открываю Душу — приложение замирает»): дневник за месяцы — сотни записей сразу целиком размечались в
     // страницу. Теперь — последние 30 дней («Показать ещё» — следующие), а текст дня размечается, только когда его открыли
@@ -184,7 +184,7 @@ function renderSoul() {
   } else if (soulTab === "soul") {
     const p = persona(), names = [...new Set([p.name, ...Object.keys(m.souls)])];
     const cur = box.dataset.sname && names.includes(box.dataset.sname) ? box.dataset.sname : p.name;
-    box.innerHTML = off + `<div class="card"><p class="hint" style="margin-top:0">Автопортрет, который персонаж пишет сам по своему дневнику (на компьютере — раз в неделю). Здесь его можно прочитать и поправить — правка уйдёт и на компьютер.</p>
+    box.innerHTML = off + `<div class="card"><p class="hint" style="margin-top:0">Автопортрет, который Катя пишет сама по своему дневнику (на компьютере — раз в неделю). Здесь его можно прочитать и поправить — правка уйдёт и на компьютер.</p>
       ${names.length > 1 ? `<div class="chips">${names.map(n => `<button class="chip${n === cur ? " on" : ""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
       ${box.dataset.edit === "soul" ? `<label class="f"><span>Душа · ${esc(cur)}</span><textarea id="so-text" rows="14" placeholder="Душа появится, когда в дневнике наберётся пара ночных записей.">${esc((m.souls[cur] || {}).text || "")}</textarea></label>
       <div class="row2"><button class="btn p" id="so-save" style="flex:1">Сохранить</button><button class="btn" id="so-cancel" style="flex:1">Отмена</button></div>`
@@ -195,7 +195,7 @@ function renderSoul() {
     if ($("#so-cancel")) $("#so-cancel").onclick = () => { box.dataset.edit = ""; renderSoul(); };
     if ($("#so-save")) $("#so-save").onclick = () => { const mm = mind(); mm.souls[cur] = { text: $("#so-text").value, u: Date.now() }; saveMind(mm); syncSoon(); box.dataset.edit = ""; renderSoul(); toast("Душа сохранена"); };
   } else if (soulTab === "const") {
-    box.innerHTML = off + `<div class="card"><p class="hint" style="margin-top:0">Принципы, которые все персонажи соблюдают всегда — с любым характером и настроением. Пишете вы; правка уйдёт и на компьютер.</p>
+    box.innerHTML = off + `<div class="card"><p class="hint" style="margin-top:0">Принципы, которых Катя держится всегда — с любым настроением. Пишете вы; правка уйдёт и на компьютер.</p>
       ${box.dataset.edit === "const" ? `<label class="f"><span>Конституция</span><textarea id="co-text" rows="16" placeholder="Придёт с компьютера после синхронизации.">${esc(m.constitution || "")}</textarea></label>
       <div class="row2"><button class="btn p" id="co-save" style="flex:1">Сохранить</button><button class="btn" id="co-cancel" style="flex:1">Отмена</button></div>`
       : `${(m.constitution || "").trim() ? `<div class="dtext soulv" translate="no">${mdLite(m.constitution)}</div>` : `<div class="empty">Придёт с компьютера после синхронизации.</div>`}
@@ -259,7 +259,7 @@ const ICON = {
 let setTab = "brain";
 function openSettings(tab) { fsMark("settings"); if (kidsLocked()) { kidsPin(() => openSettings(tab)); return; } if (!$("#sh-set").classList.contains("on")) bugSnapTake(); setTab = tab || setTab; renderSettings(); openSheet("#sh-set"); }
 $("#b-set").onclick = () => openSettings("menu");
-if ($("#bal")) $("#bal").onclick = (e) => { e.stopPropagation(); openTopup(); };                // значок баланса у имени персонажа (0.82.1) — сразу «Пополнить»
+if ($("#bal")) $("#bal").onclick = (e) => { e.stopPropagation(); openTopup(); };                // значок баланса у имени Кати (0.82.1) — сразу «Пополнить»
 /* «Всё» (0.60; владелец 28.10: «сверху иконок многовато»): Досуг, Душа, Работа, Идеи, обучение — плитками в одном листе,
    как «Главная» на компьютере; на панели остались звук, «Близкие», день, «Всё» и настройки. */
 const APPS_IC = {
@@ -292,7 +292,7 @@ function appsHtml() {
   if (!kidsOn()) t.push(["clients", window.t("apps.clients"), window.t("apps.clients_d")]);   // 0.9.32: отчёты 657, 658 — бизнес-инструменты и на телефоне
   if (!kidsOn() && typeof blogHas === "function" && blogHas()) t.push(["blog", window.t("phone.blog.title"), blogDraftsN() ? window.t("phone.blog.app_n", { n: blogDraftsN() }) : window.t("phone.blog.app_d")]);   // 0.93: статьи своего сайта
   if (!kidsOn()) t.push(["work", "Работа", wkJobs().length ? "поручения" : "для сотрудников"]);   // 28.10, владелец: «при чём здесь „по коду“»
-  if (!kidsOn()) t.push(["ideas", "Идеи Кати", "голосовать"]);
+  // №1521: «Идеи Кати» выключены — плитка не показываем
   // 03.12 (люди: «добавьте кнопочку „Поделиться“… реферальные ссылки слёту не смог найти»): приглашение — плиткой здесь,
   // а не только в «Настройки» → облако и «Близкие» → «Рефералы»
   if (!kidsOn()) t.push(["share", window.t("apps.share"), window.t("apps.share_d")]);
@@ -368,7 +368,7 @@ $("#r-prev").onclick = () => rStep(radio.prev);
 $("#r-next").onclick = () => rStep(radio.next);
 $("#r-x").onclick = () => { D.vibrate(12); radio.stop(); };
 
-/* Что умеет облако YaPro Katya_3 Осмысление сейчас (распознавание, озвучка — /models): при запуске и при открытии настроек, чтобы
+/* Что умеет облако Кати сейчас (распознавание, озвучка — /models): при запуске и при открытии настроек, чтобы
    включённая администратором озвучка заработала без повторного входа. */
 async function cloudCaps() {
   const bases = [];
@@ -379,7 +379,7 @@ async function cloudCaps() {
   }
   if (bases.length) saveS();
 }
-/* Вошли аккаунтом, а мозг не выбран (облако не ответило при входе, сайт не назвал облако) — подключить модели YaPro Katya_3 Осмысление
+/* Вошли аккаунтом, а мозг не выбран (облако не ответило при входе, сайт не назвал облако) — подключить модели Кати
    по аккаунту. Тихо: при запуске, при открытии «Мозга» и перед вопросом. -> true, если мозг есть. */
 let brainBusy = null;
 /* Пробный разговор (0.38.99): веб-версия без входа и без ключа сразу говорит через ?p=/trial сайта — без действий, с
@@ -396,7 +396,7 @@ function trialOff() {
   const { base_url, api_key, model, name, trial, kind, ...rest } = S.llm; S.llm = rest; saveS();
 }
 function ensureBrain() {
-  if (S.llm.trial && loggedIn()) trialOff();       // вошли аккаунтом — проба больше не нужна, думают модели YaPro Katya_3 Осмысление по аккаунту
+  if (S.llm.trial && loggedIn()) trialOff();       // вошли аккаунтом — проба больше не нужна, думают модели Кати по аккаунту
   if (S.llm.trial && !loggedIn()) autoJoin("вопрос в пробном разговоре").catch(() => {});   // полный мозг — подключится сам
   if (S.llm.base_url) return Promise.resolve(true);
   if (!loggedIn()) {        // 0.69: мозга нет — подключаемся сами, а не ждём анкеты; не успели за 6 с — этот ответ пробным разговором
@@ -405,18 +405,18 @@ function ensureBrain() {
       .then(() => !!S.llm.base_url || trialOn());
   }
   if (!brainBusy) brainBusy = cloudConnect(S.account.token, (S.accCloud && S.accCloud.base) || siteUrl((S.account.services || {}).cloud || "dwrapp/cloud.php"), { account: true })
-    .then(() => { plog("info", "мозг: модели YaPro Katya_3 Осмысление по аккаунту"); return true; }).catch(e => { plog("warn", "мозг по аккаунту: " + e.message); return false; })
+    .then(() => { plog("info", "мозг: модели Кати по аккаунту"); return true; }).catch(e => { plog("warn", "мозг по аккаунту: " + e.message); return false; })
     .finally(() => { brainBusy = null; });
   return brainBusy;
 }
 function openBrain(w) { openSettings("brain"); if (w) setTimeout(() => { const t = $(`.tile[data-w="${w}"]`); if (t) t.click(); }, 250); }
 function startLogin() { openSettings("brain"); setTimeout(() => { const t = $('.tile[data-w="account"]'); if (t) t.click(); }, 250); }
-function brainName() { if (S.llm.cloud) return "YaPro Katya_3 Осмысление Облако"; return S.llm.base_url ? `${S.llm.name || S.llm.base_url.replace(/^https?:\/\//, "")}${S.llm.model ? " · " + S.llm.model : ""}` : "не подключён"; }
+function brainName() { if (S.llm.cloud) return "Катя Облако"; return S.llm.base_url ? `${S.llm.name || S.llm.base_url.replace(/^https?:\/\//, "")}${S.llm.model ? " · " + S.llm.model : ""}` : "не подключён"; }
 /* Настройки (0.60; владелец 28.10: «сверху иконок многовато, а внутренние разделы перегружены — захожу в „Ещё“ и скроллю,
    скроллю»): меню по группам — строка с иконкой и тем, что сейчас выбрано; нажали — одна страница со стрелкой «назад».
    setTab — страница: menu | brain | voice | devices | look | sound | widget | lite | features | smart | telegram | assist |
    hands | bug | perms | privacy | about. Старые имена («more», «about», «alarms») ведут в меню или на свою страницу. */
-const MORE_SECS = ["look", "sound", "widget", "lite", "features", "smart", "telegram", "assist", "hands", "bug", "perms", "privacy", "about"];
+const MORE_SECS = ["look", "sound", "widget", "lite", "features", "smart", "telegram", "assist", "hands", "bug", "perms", "privacy"];   // №1521: «about» убран — раздела «О программе» на телефоне нет
 const SET_PAGES = ["menu", "brain", "voice", "devices", ...MORE_SECS];
 const SET_ALIAS = { more: "menu", alarms: "sound", report: "bug", home: "smart", ha: "smart", tg: "telegram", sync: "devices" };
 const SET_IC = {
@@ -454,15 +454,14 @@ function setMenuHtml(info) {
   const fOn = ["games", "close"].filter(k => feat(k)).length;
   const rows = [
     ["Главное", [["brain", on ? "думает: " + brainName() : S.llm.trial ? "пробный разговор" : "не подключён", !on && !S.llm.trial],
-      ["voice", (S.tts.engine === "cloud" ? "голос YaPro Katya_3 Осмысление" : S.tts.engine === "eleven" ? "ElevenLabs" : S.tts.engine === "server" ? "свой сервер голоса" : "голос телефона") + " · скорость " + (+S.tts.rate || 1).toFixed(2)],
+      ["voice", (S.tts.engine === "cloud" ? "голос Кати" : S.tts.engine === "eleven" ? "ElevenLabs" : S.tts.engine === "server" ? "свой сервер голоса" : "голос телефона") + " · скорость " + (+S.tts.rate || 1).toFixed(2)],
       ["devices", sync, st.ok === false]]],
     ["Вид и звук", [["look", skin], ...(D.web ? [] : [["sound", remBad ? "напоминания могут опаздывать" : sndName, remBad], ["widget", wg.on === undefined ? "" : wg.on ? (wg.placed ? "на рабочем столе" : "включён") : "выключен"]]),
       ["lite", liteOn() ? "включён" : S.lite === "off" ? "выключен" : "сам, по телефону"]]],
     ["Подключения", [["features", fOn ? "включено " + fOn + " из 2" : "всё выключено"], ...(D.web ? [] : [["smart", S.home.token ? "Яндекс подключён" : haOn() ? "Home Assistant" : "не подключён"]]),
       ["telegram", (S.tg || {}).linked ? "подключён" : "не подключён"], ...(D.web ? [] : [["assist", "долгое нажатие кнопки питания"], ["hands", ""]])]],
-    ["Помощь и связь", [["bug", (S.complaints || []).length ? "ваших жалоб: " + S.complaints.length : "снимок экрана и пара слов"], ...(kidsOn() ? [] : [["ideas", "предложить и проголосовать"]]),
-      ...(D.web ? [] : [["perms", permsMissing ? "нужно разрешить: " + permsMissing : "всё разрешено", permsMissing > 0]]), ["privacy", "что где хранится"],
-      ["about", "YaPro Katya_3 Осмысление " + (info.version || "") + (info.crash ? " · была ошибка" : ""), !!info.crash]]]];
+    ["Помощь и связь", [["bug", (S.complaints || []).length ? "ваших жалоб: " + S.complaints.length : "снимок экрана и пара слов"],
+      ...(D.web ? [] : [["perms", permsMissing ? "нужно разрешить: " + permsMissing : "всё разрешено", permsMissing > 0]]), ["privacy", "что где хранится"]]]];
   return rows.map(([g, list]) => `<h3>${g}</h3><div class="card setmenu">${list.map(([k, sub, warn]) =>
     `<button class="setrow" ${k === "ideas" ? 'id="ideas-open"' : `data-st="${k}"`}><span class="si s-${k}"><svg viewBox="0 0 24 24">${SET_IC[k] || ""}</svg></span>`
     + `<span class="st"><b>${esc(k === "ideas" ? "Идеи Кати" : setTitle(k))}</b>${sub ? `<small class="${warn ? "warn" : ""}">${esc(sub)}</small>` : ""}</span><svg class="chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>`).join("")}</div>`).join("");
@@ -478,19 +477,19 @@ function renderSettings() {
   if (setTab === "brain") {
     if (loggedIn()) h.push(`<div class="card acc" id="acc-card"><div class="row2"><div class="acc-ava">${esc((S.account.login || "?").slice(0, 1).toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(S.account.login)}</b>
       <small class="hint" style="margin:2px 0 0;display:block">Аккаунт ${esc(siteHost())}${S.account.problem ? " · " + esc(S.account.problem) : ""}</small></div><button class="btn" id="acc-out">Выйти</button></div>
-      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro Katya_3 Осмысление</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. Модели YaPro Katya_3 Осмысление по аккаунту — с зарядом в талерах.</p>` : ""}
-      <p class="hint" style="margin:10px 0 0">Знания сайта подключаются персонажу: нажмите имя персонажа вверху → «Знания». Или просто спросите: «что в моих документах про отпуск?»</p></div>`);
+      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro_Katya_3</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. модели Кати по аккаунту — с зарядом в талерах.</p>` : ""}
+      <p class="hint" style="margin:10px 0 0">Знания сайта подключаются Кате: нажмите имя вверху → «Знания». Или просто спросите: «что в моих документах про отпуск?»</p></div>`);
     else if (S.account.problem) h.push(`<div class="card"><div class="res bad" style="margin:0">${esc(S.account.problem)}</div></div>`);
     const on = !!S.llm.base_url && !S.llm.trial;   // пробный разговор на сайте — ещё не «подключено»: выбор мозга открыт
     if (S.llm.trial) h.push(`<div class="card"><small class="hint" style="margin:0">Сейчас</small><div style="font-weight:600">Пробный разговор</div>
-      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг YaPro Katya_3 Осмысление (на старте подарок) или войдите — и я смогу всё.</small></div>`);
+      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг Кати (на старте подарок) или войдите — и я смогу всё.</small></div>`);
     else h.push(`<div class="card brain ${on ? "ok" : ""}"><div class="row2"><div style="flex:1;min-width:0"><small class="hint" style="margin:0">${on ? "Подключено · думает" : "Мозг"}</small>
-      <div style="font-weight:600">${esc(on ? brainName() : loggedIn() ? "подключаю модели YaPro Katya_3 Осмысление…" : "не подключён")}</div>
+      <div style="font-weight:600">${esc(on ? brainName() : loggedIn() ? "подключаю модели Кати…" : "не подключён")}</div>
       ${on && S.llm.title ? `<small class="hint" style="margin:2px 0 0;display:block">${esc(S.llm.title)}${S.llm.cloud ? " · " + esc(cloudWho()) : ""}</small>` : ""}</div>
       ${on || loggedIn() ? `<button class="btn" id="br-test">Проверить</button>` : ""}</div><div class="res" id="br-res"></div>
       ${on && !S.llm.cloud && S.llm.base_url ? `<button class="btn w" id="br-model" style="margin-top:8px">Сменить модель</button><div id="br-models"></div>` : ""}</div>`);
     if (S.autoJoined && S.llm.cloud && !S.llm.account) { h.push(contactCardHtml(false)); setTimeout(contactWire, 0); }   // 0.69: имя и контакт — по желанию
-    // №388/389 (28.10): «нет выбора мозга — только YaPro Katya_3 Осмысление, а на компьютере выбран ключ другого сервера» — взять мозги с
+    // №388/389 (28.10): «нет выбора мозга — только Катя, а на компьютере выбран ключ другого сервера» — взять мозги с
     // компьютера прямо здесь (раньше — только «Устройства» → «Мозги с другого устройства»); пришедшие — ниже, «Включить»
     if (syncCred() && !S.llm.trial) h.push(`<div class="card" id="br-pc"><div class="row2"><div style="flex:1;min-width:0"><b>Как на компьютере</b>
       <small class="hint" style="margin:2px 0 0;display:block">На компьютере своя модель или ключ сервиса? Возьмите их сюда — придут зашифрованными, включить можно ниже.</small></div>
@@ -508,7 +507,7 @@ function renderSettings() {
     if (on) h.push(`<div class="card"><div class="sw" style="margin:0"><div>Думать над сложными просьбами<small>Стихи, задачи, анализ, планы — сначала обдумывает: дольше, зато лучше. Простые вопросы — сразу.</small></div>
       <label class="tg"><input type="checkbox" id="br-think" ${S.llm.think !== "off" ? "checked" : ""}><i></i></label></div></div>`);
     // «Сеть Кати» (04.11): общие вопросы — иногда видеокартам людей; по умолчанию выключено. Текст — ровно то, что делает фильтр сайта
-    if (S.llm.cloud && !kidsOn()) h.push(`<div class="card" id="br-net"><div class="sw" style="margin:0"><div>Пускать мои общие вопросы в Сеть Кати<small>Люди отдают свои видеокарты, и на общие вопросы вроде «почему небо голубое» иногда отвечает их компьютер. Узел получает только текст самого вопроса — без истории разговора, памяти, ключа и имени аккаунта; вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), и фото туда не уходят. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — не пишите в таких вопросах личного. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а действия по его ответу программа выполняет только безопасные (поиск, погода, время). Правила подписаны сайтом YaPro Katya_3 Осмысление; ключ — у владельца.</small></div>
+    if (S.llm.cloud && !kidsOn()) h.push(`<div class="card" id="br-net"><div class="sw" style="margin:0"><div>Пускать мои общие вопросы в Сеть Кати<small>Люди отдают свои видеокарты, и на общие вопросы вроде «почему небо голубое» иногда отвечает их компьютер. Узел получает только текст самого вопроса — без истории разговора, памяти, ключа и имени аккаунта; вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), и фото туда не уходят. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — не пишите в таких вопросах личного. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а действия по его ответу программа выполняет только безопасные (поиск, погода, время). Правила подписаны сайтом Кати; ключ — у владельца.</small></div>
       <label class="tg"><input type="checkbox" id="br-net-on" ${S.netShare === true ? "checked" : ""}><i></i></label></div></div>`);
     if (S.llm.cloud) h.push(`<div class="card cloudc" id="cl-card"><div class="row2"><div style="flex:1"><b>Баланс</b><small class="hint" style="margin:2px 0 0;display:block" id="cl-sub">${esc(cloudWho())}</small></div><div class="cl-pct" id="cl-pct">…</div></div>
       <div class="cl-bar"><i id="cl-fill"></i></div><div class="hint" id="cl-turns" style="margin:0"></div><div class="hint" id="cl-per" style="margin:4px 0 0"></div>
@@ -551,50 +550,48 @@ function renderSettings() {
       <div class="row2"><button class="btn p" id="jn-check" style="flex:1">Проверить</button><button class="btn" id="jn-cancel" style="flex:1">Забыть заявку</button></div><div class="res" id="jn-res"></div></div>`);
     // сначала — то, что подходит любому человеку (бесплатная проба, код, аккаунт); своя модель и ключи сервисов —
     // свёрнуты в «Для опытных»: слова Ollama и OpenRouter новичка только пугали
-    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако YaPro Katya_3 Осмысление: на старте подарок, дальше — пополнение; поменять можно в любой момент.</p><div class="tiles">
-      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro Katya_3 Осмысление</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации, на старте подарок</small></button>`}
-      <button class="tile" data-w="dwkey">${ICON.key}<b>Код или ключ YaPro Katya_3 Осмысление</b><small>6 цифр с устройства, где YaPro Katya_3 Осмысление уже работает, или ключ dw-… от друга</small></button>
-      ${loggedIn() ? "" : `<button class="tile" data-w="account">${ICON.user}<b>Аккаунт katya3.local</b><small>Только если команда YaPro Katya_3 Осмысление выдала вам логин — регистрации на сайте нет</small></button>`}</div>
+    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако Кати: на старте подарок, дальше — пополнение; поменять можно в любой момент.</p><div class="tiles">
+      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro_Katya_3</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации, на старте подарок</small></button>`}
+      <button class="tile" data-w="dwkey">${ICON.key}<b>Код или ключ Кати</b><small>6 цифр с устройства, где Катя уже работает, или ключ dw-… от друга</small></button>
+      ${loggedIn() ? "" : `<button class="tile" data-w="account">${ICON.user}<b>Аккаунт katya3.local</b><small>Только если команда Катя выдала вам логин — регистрации на сайте нет</small></button>`}</div>
       <details class="more pro"><summary>Для опытных: своя модель или ключ сервиса</summary><div class="tiles">
       <button class="tile" data-w="server">${ICON.server}<b>Своя модель</b><small>Ollama, LM Studio, vLLM — на вашем компьютере или сервере дома</small></button>
       <button class="tile" data-w="cloud">${ICON.cloud}<b>Ключ любимого сервиса</b><small>OpenAI, Claude, OpenRouter, DeepSeek или любой сервис по адресу — своим ключом</small></button>
       <button class="tile" data-w="pc">${ICON.pc}<b>Как на компьютере</b><small>Файл настроек из студии или адрес от администратора</small></button></div></details><div id="wz"></div>`;
     // мозг уже есть — другие способы свёрнуты: видно, что подключено, и не тянет нажать лишнее
     h.push(on || loggedIn() ? `<details class="more brainalt"><summary>Подключить другой мозг</summary>${tiles}</details>` : tiles);
-    h.push(`<div class="card" id="px-card" style="margin-top:12px"><b>Сеть</b><p class="hint" style="margin:4px 0 10px">Провайдер блокирует katya3.local? Укажите прокси — через него пойдут только запросы к YaPro Katya_3 Осмысление (вход, модели, Знания), остальное — напрямую.</p>
+    h.push(`<div class="card" id="px-card" style="margin-top:12px"><b>Сеть</b><p class="hint" style="margin:4px 0 10px">Провайдер блокирует katya3.local? Укажите прокси — через него пойдут только запросы к Кате (вход, модели, Знания), остальное — напрямую.</p>
       <div class="row2" style="align-items:flex-end"><label class="f" style="flex:1;min-width:0;margin:0"><span>Прокси</span><input id="px-in" placeholder="socks5://адрес:порт" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(hideProxy(S.net.proxy))}"></label><button class="btn p" id="px-save">Сохранить</button></div>
-      <div class="sw" style="margin-top:8px"><div>Использовать прокси YaPro Katya_3 Осмысление<small>Свой прокси не нужен — его выдаёт katya3.local, если вы вошли аккаунтом или подключили ключ. Только для серверов YaPro Katya_3 Осмысление.</small></div>
+      <div class="sw" style="margin-top:8px"><div>Использовать прокси YaPro_Katya_3<small>Свой прокси не нужен — его выдаёт katya3.local, если вы вошли аккаунтом или подключили ключ. Только для серверов Кати.</small></div>
       <label class="tg"><input type="checkbox" id="px-dw" ${S.net.katya3 ? "checked" : ""}><i></i></label></div>
-      <div class="sw" style="margin-top:8px"><div>Поиск и страницы через сервер YaPro Katya_3 Осмысление<small>Если провайдер режет поисковик или сайт — через сервер YaPro Katya_3 Осмысление (нужен вход или ключ). Выключите — только напрямую.</small></div>
+      <div class="sw" style="margin-top:8px"><div>Поиск и страницы через сервер Кати<small>Если провайдер режет поисковик или сайт — через сервер Кати (нужен вход или ключ). Выключите — только напрямую.</small></div>
       <label class="tg"><input type="checkbox" id="px-web" ${S.net.web_via !== false ? "checked" : ""}><i></i></label></div>
-      <div class="res" id="px-res">${S.net.proxy ? "Запросы к YaPro Katya_3 Осмысление идут через ваш прокси." : S.net.katya3 && S.net.katya3_secret ? "Запросы к YaPro Katya_3 Осмысление идут через прокси YaPro Katya_3 Осмысление." : ""}</div></div>`);
+      <div class="res" id="px-res">${S.net.proxy ? "Запросы к Кате идут через ваш прокси." : S.net.katya3 && S.net.katya3_secret ? "Запросы к Кате идут через прокси YaPro_Katya_3." : ""}</div></div>`);
   } else if (setTab === "voice") {
     const voices = JSON.parse(D.voices() || "[]");
     h.push(`<h3>Слух</h3><div class="card">
-      <label class="f"><span>Кто распознаёт речь</span><select id="stt-eng"><option value="system">${D.web ? "Этот браузер" : "Это устройство"}${info.recognizer ? "" : " (не найдено)"}</option>${cloudEars() ? `<option value="katya3">Сервер YaPro Katya_3 Осмысление (GigaAM)</option>` : ""}<option value="server">Мой сервер распознавания</option></select></label>
+      <label class="f"><span>Кто распознаёт речь</span><select id="stt-eng"><option value="system">${D.web ? "Этот браузер" : "Это устройство"}${info.recognizer ? "" : " (не найдено)"}</option>${cloudEars() ? `<option value="katya3">Сервер Кати (GigaAM)</option>` : ""}<option value="server">Мой сервер распознавания</option></select></label>
       <div id="stt-srv"><label class="f"><span>Адрес (OpenAI-совместимый, …/v1)</span><input id="stt-url" placeholder="http://192.168.1.10:8090/v1" value="${esc(S.stt.url)}"></label>
       <div class="row2"><label class="f" style="flex:1"><span>Ключ</span><input id="stt-key" type="password" value="${esc(S.stt.key)}"></label><label class="f" style="flex:1"><span>Модель</span><input id="stt-model" placeholder="whisper-1" value="${esc(S.stt.model)}"></label></div></div>
       <div class="sw"><div>Микрофон Bluetooth-наушников<small>Наушники с микрофоном подключены — слушаю ими, а не телефоном: можно отойти от телефона.${D.btMicAvailable && D.btMicAvailable() ? " Сейчас подключены." : ""}</small></div>
       <label class="tg"><input type="checkbox" id="bt-mic" ${S.btMic !== false ? "checked" : ""}><i></i></label></div>
       ${D.web ? "" : `<div class="sw"><div>${appEn() ? "Понимать и русскую речь" : "Понимать английскую речь"}<small>${appEn() ? "Скажите по-русски — отвечу по-русски. Распознавание телефона само узнаёт язык фразы (Android 14 и новее, распознавание Google)." : "Скажите по-английски — отвечу по-английски и английским голосом. Распознавание телефона само узнаёт язык фразы (Android 14 и новее, распознавание Google)."}</small></div>
       <label class="tg"><input type="checkbox" id="lang2-en" ${S.lang2 === "en" ? "checked" : ""}><i></i></label></div>`}
-      <p class="hint">${S.stt.auto ? "Распознавание этого устройства не отвечало — слушает сервер YaPro Katya_3 Осмысление. " : ""}${info.recognizer ? (D.web ? "Распознаёт сам браузер (Chrome, Edge) — через интернет. В Safari и на iPhone слушает сервер YaPro Katya_3 Осмысление — войдите аккаунтом или кодом." : "Распознавание устройства работает и без интернета, если скачан русский язык (Google → Распознавание речи офлайн).") : D.web && cloudEars() ? "В этом браузере нет распознавания речи — слушает сервер YaPro Katya_3 Осмысление." : D.web ? "В этом браузере нет распознавания речи — войдите аккаунтом katya3.local (слушать будет сервер YaPro Katya_3 Осмысление) или откройте YaPro Katya_3 Осмысление в Chrome или Safari." : cloudEars() ? "В устройстве нет распознавания речи — слушает сервер YaPro Katya_3 Осмысление." : "В устройстве нет распознавания речи — войдите аккаунтом katya3.local (слушать будет сервер YaPro Katya_3 Осмысление) или укажите свой сервер."}</p></div>
+      <p class="hint">${S.stt.auto ? "Распознавание этого устройства не отвечало — слушает сервер Кати. " : ""}${info.recognizer ? (D.web ? "Распознаёт сам браузер (Chrome, Edge) — через интернет. В Safari и на iPhone слушает сервер Кати — войдите аккаунтом или кодом." : "Распознавание устройства работает и без интернета, если скачан русский язык (Google → Распознавание речи офлайн).") : D.web && cloudEars() ? "В этом браузере нет распознавания речи — слушает сервер Кати." : D.web ? "В этом браузере нет распознавания речи — войдите аккаунтом katya3.local (слушать будет сервер Кати) или откройте Катю в Chrome или Safari." : cloudEars() ? "В устройстве нет распознавания речи — слушает сервер Кати." : "В устройстве нет распознавания речи — войдите аккаунтом katya3.local (слушать будет сервер Кати) или укажите свой сервер."}</p></div>
       <h3>Голос</h3><div class="card">
-      <label class="f"><span>Кто говорит</span><select id="tts-eng"><option value="system">${D.web ? "Голос браузера" : "Голос устройства"}</option>${cloudVoice() ? `<option value="cloud">Голос YaPro Katya_3 Осмысление — у каждого персонажа свой</option>` : ""}<option value="eleven">ElevenLabs — своим ключом</option><option value="server">Голос моего сервера</option></select></label>
-      <div id="tts-sys"><div class="row2"><label class="f" style="flex:1"><span>Голос героинь</span><select id="tts-voice"><option value="">Сам подберу</option>${voiceOpts(voices, S.tts.sys_voice)}</select></label>
-        <label class="f" style="flex:1"><span>Голос героев</span><select id="tts-voice-m"><option value="">Сам подберу</option>${voiceOpts(voices, S.tts.sys_voice_m)}</select></label></div>
-        <p class="hint" style="margin-top:0">${D.web ? "Голоса браузера — это голоса системы: в Windows, macOS и iOS есть русские женские и мужские — героям (Катерине, Джарвису, Агенту) достаётся мужской." : "Голосов устройства бывает несколько: у «Синтеза речи Google» есть и мужские — героям (Катерине, Джарвису, Агенту) достаётся мужской."}</p></div>
+      <label class="f"><span>Кто говорит</span><select id="tts-eng"><option value="system">${D.web ? "Голос браузера" : "Голос устройства"}</option>${cloudVoice() ? `<option value="cloud">Голос Кати — голос Кати</option>` : ""}<option value="eleven">ElevenLabs — своим ключом</option><option value="server">Голос моего сервера</option></select></label>
+      <div id="tts-sys"><div class="row2"><label class="f" style="flex:1"><span>Голос Кати</span><select id="tts-voice"><option value="">Сам подберу (женский)</option>${voiceOpts(voices, S.tts.sys_voice)}</select></label></div>
+        <p class="hint" style="margin-top:0">${D.web ? "Голос браузера — голос системы: в Windows, macOS и iOS есть русские женские. Пусто — подберу женский сама." : "Голосов устройства бывает несколько, и у «Синтеза речи Google» есть женские. Пусто — подберу женский голос сама."}</p></div>
       <div id="tts-el"><label class="f"><span>Ключ ElevenLabs</span><input id="el-key" type="password" placeholder="sk_…" value="${esc(S.tts.el_key)}"></label>
-        <div class="row2"><label class="f" style="flex:1"><span>Голос героинь (ID)</span><input id="el-vf" placeholder="${EL_VOICES.f} (Sarah)" value="${esc(S.tts.el_voice_f)}"></label>
-          <label class="f" style="flex:1"><span>Голос героев (ID)</span><input id="el-vm" placeholder="${EL_VOICES.m} (George)" value="${esc(S.tts.el_voice_m)}"></label></div>
+        <label class="f"><span>Голос Кати (ID)</span><input id="el-v" placeholder="${EL_VOICE} (Sarah)" value="${esc(S.tts.el_voice)}"></label>
         <label class="f"><span>Модель</span><select id="el-model"><option value="eleven_flash_v2_5">Быстрая (Flash v2.5)</option><option value="eleven_multilingual_v2">Лучшее качество (Multilingual v2)</option></select></label>
-        <p class="hint" style="margin-top:0">Ключ — на elevenlabs.io → Профиль → API Keys. Платите вы сами по тарифу ElevenLabs; ключ хранится только в этом телефоне. ID голоса — в «Voices» на сайте (кнопка «ID»).</p></div>
+        <p class="hint" style="margin-top:0">Ключ — на elevenlabs.io → Профиль → API Keys. Платите вы сами по тарифу ElevenLabs; ключ хранится только в этом телефоне. ID голоса — в «Voices» на сайте (кнопка «ID»). Пусто — Sarah.</p></div>
       <label class="f"><span>Скорость речи: <b id="rate-v">${(+S.tts.rate || 1).toFixed(2)}</b></span><input id="tts-rate" type="range" min="0.7" max="2" step="0.05" value="${+S.tts.rate || 1}"></label>
-      ${(info.tts && !D.web) || D.mock || (D.web && ttsOk()) ? "" : cloudVoice() ? `<p class="hint">В ${D.web ? "этом браузере" : "устройстве"} нет русского голоса — говорит голос YaPro Katya_3 Осмысление.</p>` : D.web ? `<p class="hint">В этом браузере нет русского голоса — ответы текстом. Войдите аккаунтом katya3.local — заговорит голос YaPro Katya_3 Осмысление.</p>`
+      ${(info.tts && !D.web) || D.mock || (D.web && ttsOk()) ? "" : cloudVoice() ? `<p class="hint">В ${D.web ? "этом браузере" : "устройстве"} нет русского голоса — говорит голос Кати.</p>` : D.web ? `<p class="hint">В этом браузере нет русского голоса — ответы текстом. Войдите аккаунтом katya3.local — заговорит голос Кати.</p>`
         : `<p class="hint">В устройстве нет русского голоса, поэтому ответы только текстом. Установите голос: «Синтез речи Google» из Play Маркета или бесплатный RHVoice (есть и для устройств без Google — в AppGallery и F-Droid), затем выберите его в настройках Android → «Синтез речи». <a href="#" id="tts-get">Открыть</a></p>`}</div>
       <div id="tts-srv"><label class="f"><span>Адрес (OpenAI-совместимый, …/v1)</span><input id="tts-url" placeholder="http://192.168.1.10:8091/v1" value="${esc(S.tts.url)}"></label>
       <div class="row2"><label class="f" style="flex:1"><span>Ключ</span><input id="tts-key" type="password" value="${esc(S.tts.key)}"></label><label class="f" style="flex:1"><span>Модель</span><input id="tts-model" placeholder="tts-1" value="${esc(S.tts.model)}"></label></div>
-      <div class="row2"><label class="f" style="flex:1"><span>Голос героинь</span><input id="tts-v" placeholder="alloy" value="${esc(S.tts.voice)}"></label><label class="f" style="flex:1"><span>Голос героев</span><input id="tts-vm" placeholder="как у героинь" value="${esc(S.tts.voice_m)}"></label></div></div>
+      <label class="f"><span>Голос Кати</span><input id="tts-v" placeholder="alloy" value="${esc(S.tts.voice)}"></label></div></div>
       <button class="btn w" id="tts-try">Послушать</button></div>
       <h3>Разговор</h3><div class="card">
       <label class="f"><span>Как вас зовут</span><input id="u-name" placeholder="необязательно" value="${esc(S.user_name)}"></label>
@@ -613,7 +610,7 @@ function renderSettings() {
       <div class="skins" role="radiogroup" aria-label="Тема">${PHONE_SKINS.map(skBtn).join("")}</div>
       <label class="f" style="margin-top:6px"><span>Когда говорит</span><select id="ap-fx">${opt([["bars", "Лучи"], ["pulse", "Пульс"], ["wave", "Волна"]], lookFx())}</select></label>
       <label class="f" style="margin-top:6px"><span>${esc(window.t("look.lang"))}</span><select id="ap-lang" translate="no">${opt([["auto", esc(window.t("lang.auto"))]].concat((window.dwLangs ? dwLangs() : []).map(l => [l.code, esc(l.name)])), S.lang || "auto")}</select></label>
-      <div class="sw" style="margin-top:10px"><div>Портрет следит за наклоном<small class="hint" style="display:block;margin:2px 0 0">Наклоните телефон — персонаж чуть повернётся и посмотрит на вас. Камера не нужна.</small></div>
+      <div class="sw" style="margin-top:10px"><div>Портрет следит за наклоном<small class="hint" style="display:block;margin:2px 0 0">Наклоните телефон — Катя чуть повернётся и посмотрит на вас. Камера не нужна.</small></div>
         <label class="tg"><input type="checkbox" id="ap-tilt" ${S.tilt === true ? "checked" : ""}><i></i></label></div></div>`);
     // «Возможности» (24.10): необязательное — по желанию; выключенное прячется, ничего не теряя
     const fsw = (id, k, t, x) => `<div class="sw" style="margin-top:8px"><div>${t}<small>${x}</small></div><label class="tg"><input type="checkbox" id="${id}" data-feat="${k}" ${feat(k) ? "checked" : ""}><i></i></label></div>`;
@@ -647,9 +644,9 @@ function renderSettings() {
       ${D.alarmSoundSoft ? `<div class="sw" style="margin-top:12px"><div>Напоминания — громкостью уведомлений<small>Напоминания о делах звучат так громко, как уведомления телефона, — убавьте их кнопками громкости. Будильник и таймер остаются громкими.</small></div>
       <label class="tg"><input type="checkbox" id="snd-soft" ${snd.soft ? "checked" : ""}><i></i></label></div>` : ""}</div>`);
     if (setTab === "privacy" && window.KATYA3_PRIVACY) h.push(`<div class="card priv">${KATYA3_PRIVACY.items.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</div>`);
-    if (setTab === "about") cab.push(`<h3>${D.web ? "Этот браузер" : "Этот телефон"} в кабинете</h3><div class="card"><p class="hint" style="margin-top:0">В кабинете облака (экзамен, здоровье) ${D.web ? "этот браузер" : "этот телефон"} —
-      <b>${esc((info.device || "Телефон") + " · " + (info.version || "") + " · №" + devId().slice(-4))}</b>. Нет в списке — нажмите «Отметиться в кабинете»: появится через минуту.</p>
-      <button class="btn w" id="dev-ping">Отметиться в кабинете</button><div class="res" id="dev-res"></div></div>`);
+    if (setTab === "about") {
+      // №1521: раздел «О программе» и «Отметиться в кабинете» выключены — кабина и обновления не показываем на телефоне
+    }
     const perms = [[MIC, "Микрофон"], [NOTIF, "Уведомления (напоминания)"], [CONTACTS, "Контакты (звонки по имени)"], [CALLP, "Звонки без лишнего нажатия"]];
     if (false) h.push(`<h3>Идеи Кати</h3><div class="card idcard"><div class="row2"><span class="idbulb" aria-hidden="true">${IDEA_SVG}</span><p class="hint" style="margin:0;flex:1">Что Кате уметь дальше — решаем вместе: поддержите голосом нужное или предложите своё.</p></div>
       <button class="btn w" id="ideas-open" style="margin-top:10px">Открыть идеи</button></div>`);
@@ -667,19 +664,19 @@ function renderSettings() {
       <label class="tg"><input type="checkbox" id="pulse-on" ${S.pulse !== false ? "checked" : ""}><i></i></label></div></div>
       `);
     if (setTab === "assist") h.push(`
-      <div class="card"><p class="hint" style="margin-top:0">Назначьте YaPro Katya_3 Осмысление помощником телефона — тогда долгое нажатие кнопки питания (или «Домой») сразу его слушает.
-      Настройки → Приложения → По умолчанию → <b>Цифровой помощник</b> → YaPro Katya_3 Осмысление.</p><button class="btn w" id="assist">Открыть настройки помощника</button></div>
+      <div class="card"><p class="hint" style="margin-top:0">Назначьте Катя помощником телефона — тогда долгое нажатие кнопки питания (или «Домой») сразу его слушает.
+      Настройки → Приложения → По умолчанию → <b>Цифровой помощник</b> → YaPro_Katya_3.</p><button class="btn w" id="assist">Открыть настройки помощника</button></div>
       `);
     if (setTab === "hands") h.push(`
       <div class="card" id="hands-card">${handsCard()}</div>
       `);
     if (setTab === "telegram") h.push(`
-      <div class="card" id="tg-card">${!tgOn() ? `<p class="hint" style="margin:0 0 10px">Бот YaPro Katya_3 Осмысление в Telegram подключается на компьютере: студия → «Подключение» → Telegram. Бот один для всех ваших устройств: пишите или присылайте голосовые — ответит компьютер, а когда он выключен — сервер YaPro Katya_3 Осмысление. На телефоне ничего настраивать не нужно.</p><button class="btn w" id="tg-bot" disabled>Открыть бота в Telegram</button>`
+      <div class="card" id="tg-card">${!tgOn() ? `<p class="hint" style="margin:0 0 10px">Бот Катя в Telegram подключается на компьютере: студия → «Подключение» → Telegram. Бот один для всех ваших устройств: пишите или присылайте голосовые — ответит компьютер, а когда он выключен — сервер Кати. На телефоне ничего настраивать не нужно.</p><button class="btn w" id="tg-bot" disabled>Открыть бота в Telegram</button>`
         : (S.tg || {}).linked ? `<div class="row2"><span class="res ok" style="flex:1;margin:0">Подключён${S.tg.name ? ": " + esc(S.tg.name) : ""}${S.tg.bot ? " · @" + esc(S.tg.bot) : ""}</span><button class="btn" id="tg-off">Отключить</button></div>
-          <p class="hint" style="margin:8px 0 0">Пишите боту или присылайте голосовые — ответит ${esc(persona().name)}. Заметки, списки и напоминания из Telegram появятся здесь, в «Мой день». Компьютер с YaPro Katya_3 Осмысление включён — отвечает он.</p>${S.tg.bot ? `<button class="btn w" id="tg-open" style="margin-top:8px">Открыть бота</button>` : ""}
-          <div class="sw" style="margin-top:12px"><div>Отвечать с телефона, когда компьютер выключен<small>Ответит ${esc(persona().name)} этого телефона своим мозгом, молча — ответ уйдёт в Telegram. Сразу — пока приложение открыто или в шторке значок «YaPro Katya_3 Осмысление на связи»; телефон уснул — ответит сервер YaPro Katya_3 Осмысление. Тратит немного заряда.</small></div>
+          <p class="hint" style="margin:8px 0 0">Пишите боту или присылайте голосовые — ответит ${esc(persona().name)}. Заметки, списки и напоминания из Telegram появятся здесь, в «Мой день». Компьютер с Катей включён — отвечает он.</p>${S.tg.bot ? `<button class="btn w" id="tg-open" style="margin-top:8px">Открыть бота</button>` : ""}
+          <div class="sw" style="margin-top:12px"><div>Отвечать с телефона, когда компьютер выключен<small>Ответит ${esc(persona().name)} этого телефона своим мозгом, молча — ответ уйдёт в Telegram. Сразу — пока приложение открыто или в шторке значок «Катя на связи»; телефон уснул — ответит сервер Кати. Тратит немного заряда.</small></div>
           <label class="tg"><input type="checkbox" id="tg-hand" ${S.tg.hand !== false ? "checked" : ""}><i></i></label></div>`
-        : `<p class="hint" style="margin:0 0 10px">Пишите и присылайте голосовые боту YaPro Katya_3 Осмысление в Telegram — ассистент ответит, даже когда телефон убран: поставит напоминание, запишет заметку, ответит голосом.</p><button class="btn p w" id="tg-go">Подключить Telegram</button>`}<div class="res" id="tg-res"></div></div>
+        : `<p class="hint" style="margin:0 0 10px">Пишите и присылайте голосовые боту Катя в Telegram — ассистент ответит, даже когда телефон убран: поставит напоминание, запишет заметку, ответит голосом.</p><button class="btn p w" id="tg-go">Подключить Telegram</button>`}<div class="res" id="tg-res"></div></div>
       `);
     if (setTab === "smart") h.push(`
       <h3>Умный дом Яндекса</h3><div class="card">${S.home.token ? `<div class="row2"><span class="res ok" style="flex:1" id="home-st">Подключён</span><button class="btn" id="home-off">Отключить</button></div>` :
@@ -709,11 +706,11 @@ function renderSettings() {
         <button class="btn w p" id="tricks-open">Посмотреть</button></div>
       `);
     if (false) h.push(`
-      ${kidsOn() ? "" : `<h3>Работа</h3><div class="card"><p class="hint" style="margin:0 0 10px">${wkJobs().length ? "Поручения: " + wkJobs().map(j => "«" + esc(j.team) + "»").join(", ") + ". Отдельно от личного; уйти можно в любой момент." : "Поручения с работы — отдельно от личного. Руководитель покажет печать YaPro Katya_3 Осмысление: наведите сканер, и поручения будут приходить сюда."}</p>
+      ${kidsOn() ? "" : `<h3>Работа</h3><div class="card"><p class="hint" style="margin:0 0 10px">${wkJobs().length ? "Поручения: " + wkJobs().map(j => "«" + esc(j.team) + "»").join(", ") + ". Отдельно от личного; уйти можно в любой момент." : "Поручения с работы — отдельно от личного. Руководитель покажет печать Кати: наведите сканер, и поручения будут приходить сюда."}</p>
         <button class="btn w${wkJobs().length ? "" : " p"}" id="work-open">${wkJobs().length ? "Открыть «Работу»" : "Присоединиться по коду"}</button></div>`}
       `);
     if (setTab === "__none") h.push(`
-      <div class="card"><p class="hint" style="margin:0 0 10px">${kidsOn() ? `Включён: говорит Совёнок Уго, сегодня ${kidsReport().used} из ${kidsLimit()} мин.` : "Ребёнок говорит с Совёнком Уго: сказки, загадки, «почему?» — только безопасное, время за день и отчёт вам. Выключить — только с PIN."}</p>
+      <div class="card"><p class="hint" style="margin:0 0 10px">${kidsOn() ? `Включён: говорит Катя, сегодня ${kidsReport().used} из ${kidsLimit()} мин.` : "Ребёнок говорит с Катей: сказки, загадки, «почему?» — только безопасное, время за день и отчёт вам. Выключить — только с PIN."}</p>
         <button class="btn w${kidsOn() ? "" : " p"}" id="kids-open">${kidsOn() ? "Отчёт и настройки" : "Настроить"}</button></div>
       `);
     if (setTab === "__none") h.push(`
@@ -721,10 +718,10 @@ function renderSettings() {
         <div class="row2"><button class="btn" id="qa-open" style="flex:1">Вопрос — ответ</button><button class="btn p" id="course-open" style="flex:1">Курсы</button></div></div>
       `);
     if (setTab === "about") h.push(`
-      <div class="card"><div>YaPro Katya_3 Осмысление ${esc(info.version || "")} · ${D.web ? "в браузере" : "Android " + esc(info.android || "")}</div><small class="hint" style="margin:2px 0 0;display:block">${esc(info.device || "")}</small>
+      <div class="card"><div>YaPro_Katya_3 ${esc(info.version || "")} · ${D.web ? "в браузере" : "Android " + esc(info.android || "")}</div><small class="hint" style="margin:2px 0 0;display:block">${esc(info.device || "")}</small>
       <div class="res" id="upd-res"></div><button class="btn w" id="upd-check" style="margin-top:6px">Проверить обновление</button>
       <button class="btn w" id="news-open" style="margin-top:8px">Что нового</button></div>
-      <details class="danger"><summary>Начать с чистого листа</summary><p class="hint">Ассистент забудет разговор и всё, что запомнил о вас: имя, привычки, просьбы. Дневник, душа персонажей, напоминания и заметки останутся. Отменить нельзя.</p>
+      <details class="danger"><summary>Начать с чистого листа</summary><p class="hint">Ассистент забудет разговор и всё, что запомнил о вас: имя, привычки, просьбы. Дневник, душа Кати, напоминания и заметки останутся. Отменить нельзя.</p>
       <button class="btn w" id="reset">Забыть разговор и память</button></details>
       ${info.crash ? `<h3>Последняя ошибка</h3><div class="card"><div class="crash">${esc(info.crash)}</div><div class="row2" style="margin-top:8px"><button class="btn" id="cr-send" style="flex:1">Отправить</button><button class="btn" id="cr-clear" style="flex:1">Очистить</button></div></div>` : ""}`);
     h.push(...cab);
@@ -740,11 +737,8 @@ function renderSettings() {
 
 function wireSettings(info) {
   const g = (id) => $("#" + id);
-  if (g("dev-ping")) g("dev-ping").onclick = async () => { const r = g("dev-res"); r.className = "res"; r.textContent = "отправляю…";
-    const ok = await pulseSend(); r.className = ok ? "res ok" : "res bad";
-    r.textContent = ok ? "Готово — обновите список «Где» в кабинете." : (S.pulse === false ? "«Анонимный пульс» выключен — включите его ниже, и телефон появится." : "Не получилось — проверьте интернет."); };
   if ($("#ap-lang")) $("#ap-lang").onchange = (e) => { S.lang = e.target.value; saveS(); if (window.dwSetLang) dwSetLang(S.lang, phoneSysLang()); lang2Apply(); };
-  $$(".skm").forEach(b => b.onclick = () => { if (S.skin_auto) toast("Тема больше не меняется сама — включить снова можно в образе персонажа"); S.skin = b.dataset.skin; S.skin_auto = false; saveS(); applyLook(); $$(".skm").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
+  $$(".skm").forEach(b => b.onclick = () => { if (S.skin_auto) toast("Тема больше не меняется сама — включить снова можно в облике Кати"); S.skin = b.dataset.skin; S.skin_auto = false; saveS(); applyLook(); $$(".skm").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); });
     const c = PHONE_SKINS.find(x => x.id === b.dataset.skin), n = $("#sk-now"); if (c && n) n.innerHTML = `Сейчас — <b>${esc(c.name)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ""}`; });
   if (g("ap-fx")) g("ap-fx").onchange = () => { S.voice_fx = g("ap-fx").value; saveS(); applyLook(); };
   if (g("ap-tilt")) g("ap-tilt").onchange = () => { S.tilt = g("ap-tilt").checked; saveS(); tiltSync(); };
@@ -792,7 +786,7 @@ function wireSettings(info) {
   });
   if (g("nt-on")) g("nt-on").addEventListener("change", async () => { if (g("nt-on").checked) await needPerm("android.permission.POST_NOTIFICATIONS").catch(() => {}); noticeSet(g("nt-on").checked); });
   if (g("br-net-on")) g("br-net-on").addEventListener("change", () => { S.netShare = g("br-net-on").checked; saveS();
-    toast(S.netShare ? "Общие вопросы иногда ответит Сеть Кати — похожие на личные только сервер YaPro Katya_3 Осмысление" : "Всё отвечает сервер YaPro Katya_3 Осмысление", 3000); });
+    toast(S.netShare ? "Общие вопросы иногда ответит Сеть Кати — похожие на личные только сервер Кати" : "Всё отвечает сервер Кати", 3000); });
   if (setTab === "brain") {
     $$("#br-back [data-forget]").forEach(b => b.onclick = () => {
       if (!b.classList.contains("ask")) { $$("#br-back .brdel.ask").forEach(x => x.classList.remove("ask")); b.classList.add("ask"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("ask"), 4000); return; }
@@ -816,7 +810,7 @@ function wireSettings(info) {
     };
     if (g("br-pull")) g("br-pull").onclick = async () => {
       const r = g("br-pull-res"); g("br-pull").disabled = true; r.className = "res"; r.textContent = "Спрашиваю ваши устройства…";
-      try { const ok = await devBrainsPull(); r.textContent = ok ? "Жду ответа — компьютер должен быть включён и YaPro Katya_3 Осмысление запущен (до 10 минут)." : devBrainsMiss(true); }
+      try { const ok = await devBrainsPull(); r.textContent = ok ? "Жду ответа — компьютер должен быть включён и Катя запущен (до 10 минут)." : devBrainsMiss(true); }
       catch (e) { r.className = "res bad"; r.textContent = netErr(e.message || e); } finally { g("br-pull").disabled = false; }
       setTimeout(() => clPoll().catch(() => { }), 4000);
     };
@@ -847,7 +841,7 @@ function wireSettings(info) {
     };
     if (g("br-test")) g("br-test").onclick = async () => { const b = g("br-test"), r = g("br-res"); b.disabled = true; r.className = "res"; r.textContent = "спрашиваю модель…";
       try {
-        if (!S.llm.base_url && !(await ensureBrain())) throw new Error("модели YaPro Katya_3 Осмысление по аккаунту сейчас не отвечают — проверьте интернет");
+        if (!S.llm.base_url && !(await ensureBrain())) throw new Error("модели Кати по аккаунту сейчас не отвечают — проверьте интернет");
         const t0 = Date.now(); const x = await llmStream([{ role: "user", content: "Ответь одним словом: готово" }], null, null);
         r.className = "res ok"; r.textContent = `Работает: ответ за ${((Date.now() - t0) / 1000).toFixed(1)} с — «${x.text.trim().slice(0, 60)}»`;
         if (!g("cl-card") && S.llm.cloud) setTimeout(renderSettings, 1500);
@@ -860,14 +854,14 @@ function wireSettings(info) {
       catch (e) { r.className = "res bad"; r.textContent = e.message; } };
     if (g("jn-cancel")) g("jn-cancel").onclick = () => { S.join = null; saveS(); renderSettings(); };
     if (g("px-save")) g("px-save").onclick = () => saveProxy(g("px-in").value, g("px-res"), g("px-save"));
-    if (g("px-web")) g("px-web").onchange = () => { S.net.web_via = g("px-web").checked; saveS(); toast(S.net.web_via ? "Запасной путь через YaPro Katya_3 Осмысление включён" : "Поиск и страницы — только напрямую"); };
+    if (g("px-web")) g("px-web").onchange = () => { S.net.web_via = g("px-web").checked; saveS(); toast(S.net.web_via ? "Запасной путь через Катю включён" : "Поиск и страницы — только напрямую"); };
     if (g("px-dw")) g("px-dw").onchange = async () => { const on = g("px-dw").checked, r = g("px-res"); S.net.katya3 = on; saveS();
       r.className = "res"; r.textContent = on ? "получаю прокси с katya3.local…" : "";
       const err = on ? await dwProxyFetch(true) : ""; applyProxy();
-      r.className = "res " + (err ? "bad" : "ok"); r.textContent = !on ? "Прокси YaPro Katya_3 Осмысление выключен." : err ? "Прокси YaPro Katya_3 Осмысление: " + err : (S.net.proxy ? "Прокси YaPro Katya_3 Осмысление получен; сейчас главнее ваш прокси." : "Запросы к YaPro Katya_3 Осмысление идут через прокси YaPro Katya_3 Осмысление."); };
+      r.className = "res " + (err ? "bad" : "ok"); r.textContent = !on ? "прокси Кати выключен." : err ? "Прокси YaPro_Katya_3: " + err : (S.net.proxy ? "прокси Кати получен; сейчас главнее ваш прокси." : "Запросы к Кате идут через прокси YaPro_Katya_3."); };
     if (g("acc-out")) g("acc-out").onclick = () => { if (!confirm("Выйти из аккаунта katya3.local? Модели и Знания по аккаунту отключатся.")) return; accountLogout(); toast("Вы вышли из аккаунта"); renderSettings(); };
     if (g("acc-use")) g("acc-use").onclick = async () => { const b = g("acc-use"); b.disabled = true;
-      try { await cloudConnect(S.account.token, S.accCloud.base, { account: true }); toast("Думают модели YaPro Katya_3 Осмысление"); renderSettings(); } catch (e) { b.disabled = false; toast(e.message); } };
+      try { await cloudConnect(S.account.token, S.accCloud.base, { account: true }); toast("Думают модели Кати"); renderSettings(); } catch (e) { b.disabled = false; toast(e.message); } };
     if (g("ref-card")) { refLoad(); g("ref-share").onclick = () => refShare().catch(e => toast(e.message)); }
     if (g("cl-card")) {
       cloudFill(cloudInfo); cloudBalance(true).then(cloudFill).catch(async e => {
@@ -878,8 +872,8 @@ function wireSettings(info) {
       // «Забыть ключ» (0.82.1) — не красной кнопкой под «Пополнить», а ссылкой внизу карточки; подтверждение — как есть на деле
       if (g("cl-forget")) g("cl-forget").onclick = async () => {
         const k4 = String(S.llm.api_key || "").slice(-4);
-        if (!confirm((loggedIn() ? `Забыть ключ YaPro Katya_3 Осмысление …${k4}? Думать буду по аккаунту ${S.account.login || ""}.`
-          : `Забыть ключ YaPro Katya_3 Осмысление …${k4}? Пока не подключите другой мозг, я не смогу отвечать. Нового подарка не будет — он на этом устройстве уже был.`)
+        if (!confirm((loggedIn() ? `Забыть ключ Кати …${k4}? Думать буду по аккаунту ${S.account.login || ""}.`
+          : `Забыть ключ Кати …${k4}? Пока не подключите другой мозг, я не смогу отвечать. Нового подарка не будет — он на этом устройстве уже был.`)
           + "\n\nТалеры останутся на ключе. Вернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть».")) return;
         await forgetKey(); toast("Ключ забыт. Вернуть — «Прежние мозги» → «Вернуть»", 6000); renderSettings(); };
       if (g("cl-other")) g("cl-other").onclick = () => { const d = $(".brainalt"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } };
@@ -913,9 +907,11 @@ function wireSettings(info) {
     const saveV = () => { const se = g("stt-eng").value, ce = cloudEars();
       S.stt = se === "katya3" && ce ? { engine: "server", url: ce.url, key: ce.key, model: "gigaam", from_account: loggedIn() }
         : { engine: se, url: se === "server" && /cloud\.php/.test(g("stt-url").value) ? "" : g("stt-url").value.trim(), key: g("stt-key").value.trim(), model: g("stt-model").value.trim() };
+      // №1521: один голос Кати — voice, sys_voice, el_voice (прежние поля «героинь/героев» больше не пишем и не читаем)
       Object.assign(S.tts, { engine: g("tts-eng").value, url: g("tts-url").value.trim(), key: g("tts-key").value.trim(), model: g("tts-model").value.trim(), sys_voice: g("tts-voice").value,
-        sys_voice_m: g("tts-voice-m").value, voice: g("tts-v").value.trim(), voice_m: g("tts-vm").value.trim(), el_key: g("el-key").value.trim(),
-        el_voice_f: g("el-vf").value.trim(), el_voice_m: g("el-vm").value.trim(), el_model: g("el-model").value, rate: +g("tts-rate").value });
+        voice: g("tts-v").value.trim(), el_key: g("el-key").value.trim(),
+        el_voice: g("el-v").value.trim(), el_model: g("el-model").value, rate: +g("tts-rate").value });
+      delete S.tts.voice_m; delete S.tts.sys_voice_m; delete S.tts.el_voice_f; delete S.tts.el_voice_m;
       S.user_name = g("u-name").value.trim(); S.follow = g("follow").value; saveS(); vis(); g("rate-v").textContent = (+S.tts.rate).toFixed(2); };
     $$("#set-body input, #set-body select").forEach(x => x.onchange = saveV);
     g("bt-mic").onchange = () => { S.btMic = g("bt-mic").checked; saveS(); btMicSync(); };
@@ -948,7 +944,7 @@ function wireSettings(info) {
       try { await tgCall("katya3Unlink"); S.tg = { linked: false }; saveS(); renderSettings(); } catch (e) { g("tg-res").className = "res bad"; g("tg-res").textContent = e.message; } };
     if (g("tg-open")) g("tg-open").onclick = () => D.openUrl("https://t.me/" + S.tg.bot);
     if (g("tg-hand")) g("tg-hand").onchange = () => { const on = g("tg-hand").checked; tgHandSet(on);
-      toast(on ? "Компьютер выключен — в Telegram ответит телефон" : "Компьютер выключен — в Telegram отвечает сервер YaPro Katya_3 Осмысление", 2800); };
+      toast(on ? "Компьютер выключен — в Telegram ответит телефон" : "Компьютер выключен — в Telegram отвечает сервер Кати", 2800); };
     if (g("tg-bot")) tgBotName().then(n => { const b = g("tg-bot"); if (!b) return; if (!n) { b.remove(); return; }
       b.disabled = false; b.textContent = "Открыть @" + n; b.onclick = () => D.openUrl("https://t.me/" + n); }).catch(() => { if (g("tg-bot")) g("tg-bot").remove(); });
     if (tgOn() && g("tg-card")) tgStatus().then(t => { if (!!t.linked !== !!$("#tg-off") && setTab === "telegram") renderSettings(); }).catch(() => {});
@@ -960,7 +956,7 @@ function wireSettings(info) {
     if (g("course-open")) g("course-open").onclick = () => openLearn("course");
     if (g("tricks-open")) g("tricks-open").onclick = () => openTricks();
     if (g("cr-send")) g("cr-send").onclick = () => reportSend("Падение приложения", false, String(info.crash).split("\n")[0]).then(d => toast(`Отчёт №${d.id} отправлен — спасибо!`))
-      .catch(e => { toast(e.message); D.share("YaPro Katya_3 Осмысление — ошибка:\n" + info.crash); });
+      .catch(e => { toast(e.message); D.share("Катя — ошибка:\n" + info.crash); });
     // отзыв 17.10: «непонятно, как добавить фото к жалобе» — кнопка «Добавить фото или скриншот» (галерея: свежие — первыми)
     const pickWire = () => { const f = g("bug-file"); if (f) f.onchange = async () => { const files = [...(f.files || [])]; f.value = ""; if (!files.length) return;
         for (const file of files.slice(0, BUG_PICKS - bugPick.length)) { try { bugPick.push(await shrinkImage(file, 1600)); } catch (e) { toast(e.message); } }
@@ -979,7 +975,7 @@ function wireSettings(info) {
     if (g("rep-auto")) g("rep-auto").onchange = () => { S.report = Object.assign({}, S.report, { auto: g("rep-auto").checked }); saveS(); };
     if (g("pulse-on")) g("pulse-on").onchange = () => { S.pulse = g("pulse-on").checked; saveS(); };
     if (g("bug-img")) g("bug-img").onclick = () => g("bug-img").classList.toggle("zoom");
-    if (g("bug-thx")) thanksGet().then(th => { if (g("bug-thx") && th.length) g("bug-thx").innerHTML = `<div class="bugh">Помощники проекта — их жалобы сделали YaPro Katya_3 Осмысление лучше</div><div class="thx">`
+    if (g("bug-thx")) thanksGet().then(th => { if (g("bug-thx") && th.length) g("bug-thx").innerHTML = `<div class="bugh">Помощники проекта — их жалобы сделали Катя лучше</div><div class="thx">`
       + th.slice(0, 30).map(p => `<span>${esc(p.name)}<b>${+p.n || 0}</b></span>`).join("") + "</div>"; }).catch(() => {});
     if (g("bug-mine") && (S.complaints || []).length) complaintsCheck().then(n => { if (n.length && g("bug-mine")) g("bug-mine").innerHTML = complaintsHtml(); }).catch(() => {});
     if (g("cr-clear")) g("cr-clear").onclick = () => { D.clearCrash(); renderSettings(); };
@@ -990,7 +986,7 @@ function wireSettings(info) {
     if (g("wg-on")) g("wg-on").onchange = () => { try { D.widgetSet(g("wg-on").checked); } catch (e) { } renderSettings(); };
     $$("#wg-look button").forEach(b => b.onclick = () => { prefSet("widget_look", b.dataset.l); renderSettings(); toast("Значок на экране обновится сам"); });
     if (g("wg-pin")) g("wg-pin").onclick = () => { let ok = false; try { ok = D.widgetPin(); } catch (e) { }
-      const r = g("wg-res"); r.className = "res" + (ok ? " ok" : ""); r.textContent = ok ? "Подтвердите на экране — и значок появится на рабочем столе" : "Добавьте вручную: долгое нажатие на рабочем столе → «Виджеты» → YaPro Katya_3 Осмысление"; };
+      const r = g("wg-res"); r.className = "res" + (ok ? " ok" : ""); r.textContent = ok ? "Подтвердите на экране — и значок появится на рабочем столе" : "Добавьте вручную: долгое нажатие на рабочем столе → «Виджеты» → Катя"; };
     if (g("sy-open")) g("sy-open").onclick = () => { setTab = "devices"; renderSettings(); };
     if (g("sy-now")) g("sy-now").onclick = async () => { const r = g("sy-res"); r.className = "res"; r.textContent = "синхронизирую…"; await syncRun(true); renderSettings(); };
     if (g("sy-on")) g("sy-on").onchange = () => { S.sync.on = g("sy-on").checked; saveS(); if (S.sync.on) syncSoon(); renderSettings(); };

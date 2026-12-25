@@ -664,7 +664,7 @@ class HealthMixin:
                 kb.setdefault(b, []).append(x["hdr"])
         if kb:
             out["kb_by"] = {b: [len(v), _med(v)] for b, v in kb.items()}
-        # 30.11: Legasy Brain 🧠 — заголовки ответа делим на «внутри PHP» (сайт сказал X-YaPro Katya_3 Осмысление-Php) и всё остальное: сеть,
+        # 30.11: Legasy Brain 🧠 — заголовки ответа делим на «внутри PHP» (сайт сказал X-YaPro_Katya_3-Php) и всё остальное: сеть,
         # входной nginx, очередь PHP-FPM. Без поправки на часы: оба отрезка меряет одна сторона
         # 06.12 (голос): живое соединение (llm._pooled) — заголовки, когда соединение уже было открыто, и когда открывали новое
         dw = [x for x in xs if x.get("how") == "katya3" and "hdr" in x and "sent" in x]
@@ -1010,7 +1010,7 @@ class HealthMixin:
             self.emit("complaints", **self.complaints_view())
             c = news[-1]
             try:
-                self.announce(f"Вам ответил разработчик YaPro Katya_3 Осмысление — на жалобу номер {c['id']}." + (" " + c["reply"].strip()[:240] if c.get("reply") else "")
+                self.announce(f"Вам ответил разработчик Катя — на жалобу номер {c['id']}." + (" " + c["reply"].strip()[:240] if c.get("reply") else "")
                               + (" Подробности — в студии, «О программе»." if len(news) == 1 else f" И ещё ответов: {len(news) - 1}. Всё — в студии, «О программе»."))
             except Exception as e:  # noqa: BLE001
                 log.info("🐞 ответ вслух: %s", e)
@@ -1049,7 +1049,7 @@ class HealthMixin:
         if c["status"] == "fixed":
             return (f"Ваша жалоба №{c['id']} исправлена",
                     f"{what} — исправлено{(' в версии ' + c['fixed']) if c.get('fixed') else ''}.{reply}{reward} "
-                    "Спасибо, что помогаете делать YaPro Katya_3 Осмысление лучше!")
+                    "Спасибо, что помогаете делать Катя лучше!")
         if c["status"] == "work":
             return f"Жалоба №{c['id']} — в работе", f"{what}: разработчик подтвердил и чинит.{reply}{reward} Спасибо!"
         if c["status"] == "no":

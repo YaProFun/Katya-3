@@ -107,7 +107,7 @@ def get(cfg, path, query=None, timeout=40):
     url = cfg["url"] + path + ("?" + urllib.parse.urlencode(query) if query else "")
     tok = cfg["token"]
     auth = "Basic " + base64.b64encode(tok.encode()).decode() if ":" in tok else "Bearer " + tok   # облако: почта:токен
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "Authorization": auth, "User-Agent": "YaPro Katya_3 Осмысление-Jira/1.0"})
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "Authorization": auth, "User-Agent": "YaPro_Katya_3-Jira/1.0"})
     err = ""
     for attempt in range(3):
         try:

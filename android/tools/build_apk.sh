@@ -1,5 +1,5 @@
 #!/bin/bash
-# Сборка YaPro Katya_3 Осмысление для Android без Gradle и Google Maven: инструменты из пакетов Ubuntu
+# Сборка Катя для Android без Gradle и Google Maven: инструменты из пакетов Ubuntu
 #   sudo apt install android-sdk android-sdk-platform-23 android-framework-res dalvik-exchange
 # Ресурсы линкуются с framework-res из пакетов (атрибуты манифеста до Android 11; новее — fgs_type.py), Java — против android.jar API 23
 # (новые API — отражением, см. Compat.java). Подпись — ключом KATYA3_KEYSTORE (по умолчанию ~/katya3-keys).

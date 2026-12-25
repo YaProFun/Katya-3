@@ -5,7 +5,7 @@ const nwEsc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": 
 function newsShow(r) {
   const rels = (r && r.releases) || [];
   if (!rels.length) return false;
-  $("#nw-sub").textContent = r.all ? `Все выпуски — ${rels.length}, новые сверху` : `YaPro Katya_3 Осмысление ${rels[0].version} — вот что появилось`;
+  $("#nw-sub").textContent = r.all ? `Все выпуски — ${rels.length}, новые сверху` : `YaPro_Katya_3 ${rels[0].version} — вот что появилось`;
   // идея №57 (29.10: «всего не запомнил — „Что нового“ по всем версиям перед глазами»): все выпуски — с заголовком версии
   const vh = (x) => r.all ? `<h3 class="nwv">${nwEsc(x.version)}${x.date ? ` <small>${nwEsc(new Date(x.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "";
   $("#nw-list").innerHTML = rels.map(x => vh(x) + x.items.map(i => `<div class="nwi"><i aria-hidden="true">${nwEsc(i.icon || "✨")}</i><div><b>${nwEsc(i.title)}</b>
@@ -31,7 +31,7 @@ function annShow(it) {
   if (!it || $("#news-dlg").open) return false;
   const d = $("#ann-dlg"), when = new Date((it.ts || 0) * 1000), img = $("#an-img");
   img.hidden = !it.img; if (it.img) { img.src = it.img; img.onerror = () => { img.hidden = true; }; } else img.removeAttribute("src");
-  $("#an-k").textContent = (it.level === "warn" ? "Предупреждение" : "Новость YaPro Katya_3 Осмысление") + (it.ts ? ` · ${when.getDate()} ${MON_A[when.getMonth()]}` : "");
+  $("#an-k").textContent = (it.level === "warn" ? "Предупреждение" : "Новость Катя") + (it.ts ? ` · ${when.getDate()} ${MON_A[when.getMonth()]}` : "");
   $("#an-k").classList.toggle("warn", it.level === "warn");
   $("#an-title").textContent = it.title || ""; $("#an-title").hidden = !it.title;
   $("#an-text").textContent = it.text || "";

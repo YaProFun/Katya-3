@@ -1,4 +1,4 @@
-"""Движок YaPro Katya_3 Осмысление: быстрые команды без модели — дела по расписанию и утренняя сводка, музыка и радио, умный дом,
+"""Движок Кати: быстрые команды без модели — дела по расписанию и утренняя сводка, музыка и радио, умный дом,
 сейф, громкость и питание компьютера; плюс фоновые циклы ночного дневника и проверки радиостанций.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Команды *_cmd(text) разбирают фразу своим парсером (jobs.py, music.py, smarthome.py, vault.py, pc.py) и возвращают
@@ -117,7 +117,7 @@ class MusicMixin:
                 c = W.parse(f"погода {city} {m.group('day') or ''}".strip())
         if not c:
             return False
-        web = (getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("katya3_web")   # запасной путь через сервер YaPro Katya_3 Осмысление
+        web = (getattr(getattr(self, "toolbox", None), "hooks", None) or {}).get("katya3_web")   # запасной путь через сервер Кати
         mine = str((self.s.get("morning") or {}).get("city") or "").strip()
         phrase, pre = c["city"], c.get("pre", False)
         if not phrase:

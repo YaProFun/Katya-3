@@ -14,7 +14,7 @@ async function loadIdeas(keep) {
   const list = $("#id-list");
   if (!ID.d) list.innerHTML = `<li class="id-empty">Загружаю идеи…</li>`;
   try { ID.d = await core.call("ideas_list", { tab: ID.tab, q: ID.q, page: ID.page }); }
-  catch (e) { list.innerHTML = `<li class="id-empty bad">Идеи не загрузились: ${idEsc(e.message)}. Они живут на сайте YaPro Katya_3 Осмысление — нужен интернет.</li>`; $("#id-pager").innerHTML = ""; return; }
+  catch (e) { list.innerHTML = `<li class="id-empty bad">Идеи не загрузились: ${idEsc(e.message)}. Они живут на сайте Кати — нужен интернет.</li>`; $("#id-pager").innerHTML = ""; return; }
   idRender();
 }
 window.loadIdeas = loadIdeas;

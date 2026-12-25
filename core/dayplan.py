@@ -141,7 +141,7 @@ def _hm(d):
 
 
 def plan_say(p, now=None):
-    """Подтверждение плана одной-двумя фразами (мужской род — engine._g переводит для героинь)."""
+    """Подтверждение плана одной-двумя фразами (мужской род — engine._g переводит для Кати; №1521)."""
     now = now or datetime.now()
     loose = [x for x in p["items"] if x.get("untimed")]
     items = sorted((x for x in p["items"] if not x.get("untimed")), key=lambda x: x["at"])

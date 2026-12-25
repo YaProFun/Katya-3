@@ -107,7 +107,7 @@ def nav():
                    f'<span{" class=on" if x[2] else ""}><i>{x[0]}</i>{x[1]}{"<u id=ndot></u>" if x[2] else ""}</span>' for x in NAV)
 
 
-CHECK = [("Аккаунт katya3.local", "вход выполнен"), ("Правила сети", "подписаны ключом YaPro Katya_3 Осмысление"),
+CHECK = [("Аккаунт katya3.local", "вход выполнен"), ("Правила сети", "подписаны ключом Кати"),
          ("Своя модель", "Ollama: qwen3:8b"), ("Видеокарта", "RTX 4060, 8 ГБ"), ("Питание", "от сети"),
          ("Скорость", "ответ за 2,4 с — быстро")]
 
@@ -162,7 +162,7 @@ HTML = """
             <p class="ph">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, пока вы говорите с Катей.</p></div>
         </div>
       </div></div>
-    <div class="toast" id="bal"><i>🪙</i><div><small>ИИ-БАЛАНС · <b>РАЗ В СУТКИ</b></small><b>Модели YaPro Katya_3 Осмысление, голоса, задачи в облаке</b><small>тратятся внутри YaPro Katya_3 Осмысление, в деньги не выводятся</small></div></div>
+    <div class="toast" id="bal"><i>🪙</i><div><small>ИИ-БАЛАНС · <b>РАЗ В СУТКИ</b></small><b>Модели Катя, голоса, задачи в облаке</b><small>тратятся внутри Кати, в деньги не выводятся</small></div></div>
     <div class="card" id="gone"><small>НОДЕ УХОДИТ — ТОЛЬКО ОБЩИЙ ВОПРОС</small>
       <div class="q">💬 «Почему небо голубое?»<br><em>без имени, истории и адреса</em></div>
       <div class="wall"><small>НЕ УХОДИТ НИКОГДА</small><div class="chips"><span>🔒 Память</span><span>🔒 Заметки</span><span>🔒 Письма</span><span>🔒 Деньги</span><span>🔒 Здоровье</span><span>🔒 Детский режим</span><span>🔒 Имя и адрес</span></div></div></div>
@@ -213,7 +213,7 @@ JS = CURSOR_JS + """
   const go = $("#go"); tap(go, tJoin);
   go.textContent = joined ? "Выключить" : "Стать нодой";
   go.className = "btn " + (joined ? "" : checked ? "pri" : "off");
-  $("#goh").textContent = joined ? "сразу — вопросы ответят серверы YaPro Katya_3 Осмысление" : checked ? "ничего не начнётся без этой кнопки" : "сначала — «Проверить компьютер»";
+  $("#goh").textContent = joined ? "сразу — вопросы ответят серверы Кати" : checked ? "ничего не начнётся без этой кнопки" : "сначала — «Проверить компьютер»";
   $("#hero").classList.toggle("work", work);
   $("#nst").textContent = joined ? "Работает" : "Пока не нода";
   $("#nwhy").textContent = joined ? "На связи — ваша модель отвечает на общие вопросы людей." : checked ? "Компьютер подходит — выберите, когда работать, и нажмите «Стать нодой»." : "Проверьте компьютер — и одной кнопкой станьте нодой.";
@@ -252,7 +252,7 @@ JS = CURSOR_JS + """
   const on2 = T < tOff; tap($("#off"), tOff);
   $("#mini").classList.toggle("work", on2); $("#mst").textContent = on2 ? "Работает" : "Выключена";
   $("#off").textContent = on2 ? "Выключить" : "Включить"; $("#off").className = "btn" + (on2 ? "" : " pri");
-  $("#offc").textContent = on2 ? "" : "сразу — вопросы ответят серверы YaPro Katya_3 Осмысление";
+  $("#offc").textContent = on2 ? "" : "сразу — вопросы ответят серверы Кати";
   orbit($("#morb"), on2 ? 1 : clamp(1 - (T - tOff) / 0.4));
   vis($("#p1"), out((T - at("s6a") - LN.s6a.dur * 0.62) / 0.4), 12); vis($("#p2"), out((T - at("s6a") - LN.s6a.dur * 0.76) / 0.4), 12);
   // одна Катя: сеть загорается от центра волной

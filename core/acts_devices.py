@@ -6,7 +6,7 @@ from engine_base import *  # noqa: F401,F403 — общие импорты и п
 class DevicesMixin:
     def credentials(self):
         """Чем входить в облако. -> (токен, ключ_для_связки, базовый адрес cloud.php).
-        Токен — вход в аккаунт katya3.local, иначе ключ YaPro Katya_3 Осмысление. Если есть и то и другое, ключ отдаётся вторым, чтобы
+        Токен — вход в аккаунт katya3.local, иначе ключ Кати. Если есть и то и другое, ключ отдаётся вторым, чтобы
         сервер связал его с аккаунтом. Адрес — из настроек, иначе из данных аккаунта (services.cloud)."""
         from cloud import base_of
         acc = self.account.token() if self.account.logged_in() else ""
@@ -20,13 +20,13 @@ class DevicesMixin:
 
     def _katya3_web(self, kind, value):
         """Поиск (kind="search"), картинки (kind="images") или текст страницы (kind="fetch") через cloud.php — когда провайдер режет поисковик или сайт.
-        Нужен вход в аккаунт katya3.local или ключ YaPro Katya_3 Осмысление, иначе RuntimeError. -> список результатов / текст."""
+        Нужен вход в аккаунт katya3.local или ключ Кати, иначе RuntimeError. -> список результатов / текст."""
         import httpx
         if self.s.get("net", "web_via") is False:      # человек выключил запасной путь (письмо 19.10: рабочие данные — только напрямую)
-            raise RuntimeError("запасной путь через сервер YaPro Katya_3 Осмысление выключен в настройках")
+            raise RuntimeError("запасной путь через сервер Кати выключен в настройках")
         token, _, url = self.credentials()
         if not token:
-            raise RuntimeError("нет входа в аккаунт katya3.local и ключа YaPro Katya_3 Осмысление")
+            raise RuntimeError("нет входа в аккаунт katya3.local и ключа Кати")
         p = {"p": "/" + kind, "q": value} if kind in ("search", "images") else {"p": "/fetch", "url": value}
         r = httpx.get(url, params=p, headers={"Authorization": "Bearer " + token}, timeout=40)
         try:
@@ -410,7 +410,7 @@ class DevicesMixin:
         return out
 
     def _talers_for_tokens(self, tokens):
-        """Примерная цена задачи в талерах облака YaPro Katya_3 Осмысление (HARNESS 7: «план, срок, цена — начинаю?»): токены задачи — в
+        """Примерная цена задачи в талерах облака Кати (HARNESS 7: «план, срок, цена — начинаю?»): токены задачи — в
         основном вход (большая часть — из кэша), цены — те же, что у «Подкастов». Своя модель или цен нет — 0."""
         pc = getattr(self, "podcasts", None)
         if pc is None:
@@ -436,7 +436,7 @@ class DevicesMixin:
         if not c["on"] and if_off not in ("wait", "cloud"):
             ago = int((time.time() - c["seen"]) // 3600) if c["seen"] else 0
             return (f"Компьютер «{c['name']}» сейчас не на связи" + (f" (был {ago} ч назад)" if ago else "") + ". Спроси коротко: сделать, когда он "
-                    "включится, или сейчас в облаке YaPro Katya_3 Осмысление? Ответ — снова start_task с тем же on и if_off: wait (когда включится) или cloud.")
+                    "включится, или сейчас в облаке Кати? Ответ — снова start_task с тем же on и if_off: wait (когда включится) или cloud.")
         data = {"title": (title or goal[:50])[:80], "goal": goal[:4000]}
         if if_off == "cloud" and not c["on"]:
             data["cloud"] = True
@@ -508,14 +508,14 @@ class DevicesMixin:
         import httpx
         tok, link, url = self.credentials()
         if not tok:
-            raise ValueError("здесь нет входа в YaPro Katya_3 Осмысление")
+            raise ValueError("здесь нет входа в Катю")
         h = {"Authorization": "Bearer " + tok}
         if link and link != tok:
             h["X-Sync-Link"] = link
         try:
             r = httpx.post(url, params={"p": path}, json=dict(body, device=self.sync.state.get("device", "")), headers=h, timeout=20)
         except httpx.HTTPError as e:
-            raise ValueError("сайт YaPro Katya_3 Осмысление не ответил — попробуйте через минуту") from e
+            raise ValueError("сайт Кати не ответил — попробуйте через минуту") from e
         try:
             d = r.json()
         except ValueError:
@@ -580,7 +580,7 @@ class DevicesMixin:
         st["available"] = bool(tok)
         st["on"] = self.s.get("sync", "enabled") is not False
         st["e2e"] = self.sync.e2e_status()
-        st["via"] = "аккаунту katya3.local" if self.account.logged_in() else ("ключу YaPro Katya_3 Осмысление …" + (self.s.get("cloud", "key") or "")[-4:] if tok else "")
+        st["via"] = "аккаунту katya3.local" if self.account.logged_in() else ("ключу Кати …" + (self.s.get("cloud", "key") or "")[-4:] if tok else "")
         hid = self.s.get("sync", "near_hide") or {}
         st["near"] = [x for x in st.get("near") or [] if x.get("id") not in hid]
         return st

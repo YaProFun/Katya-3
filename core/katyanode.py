@@ -1,6 +1,6 @@
 """«Нода Кати» (0.87, владелец 11.11: «децентрализация спрятана далеко — нужен простой отдельный раздел»): компьютер
 человека сам отвечает на часть общих вопросов Сети Кати своей моделью (Ollama, LM Studio, llama.cpp) — прямо внутри
-YaPro Katya_3 Осмысление, без katya-node.py, sudo и Ubuntu. За принятые ответы — талеры на ИИ-баланс (правила — в подписанных правилах сети,
+Катя, без katya-node.py, sudo и Ubuntu. За принятые ответы — талеры на ИИ-баланс (правила — в подписанных правилах сети,
 блок pay; считает только сайт, net_settle).
 
 Как работает: «Стать нодой» → приглашение (/net/invite, ключ человека) → /net/register {kind: app} — сайт выдаёт ключ ноды
@@ -15,7 +15,7 @@ YaPro Katya_3 Осмысление, без katya-node.py, sudo и Ubuntu. За �
 • «Когда работать»: idle — компьютер простаивает (мышь и клавиатура не тронуты IDLE_AFTER с), night — с 0 до 7, always;
 • никогда: от батареи, в игре и полноэкранном режиме (Windows — SHQueryUserNotificationState; X11 — _NET_WM_STATE_FULLSCREEN),
   пока человек говорит с Катей (и 90 с после), видеокарта горячая (≥ GPU_HOT °C) или занята не нами (≥ GPU_BUSY %),
-  процессор занят (≥ CPU_BUSY %), сеть выключена владельцем YaPro Katya_3 Осмысление или правила не подписаны;
+  процессор занят (≥ CPU_BUSY %), сеть выключена владельцем Кати или правила не подписаны;
 • «Сколько отдавать»: SHARE — не больше N ответов в час и отдых между ответами.
 
 Узел видит только текст общего вопроса (сайт отрезает историю, память, справки; имена и телефоны — метками). Журнал
@@ -40,7 +40,7 @@ CPU_BUSY = 80               # % процессора
 TALK_REST = 90              # с после разговора с Катей — модель нужна ей
 POLL_WAIT = 10              # длинный опрос — 10 с: ушли условия — узнаём быстро
 JOURNAL_MAX = 80
-WHEN = {"idle": "пока компьютер простаивает", "night": "ночью, с 0 до 7", "always": "всегда, пока YaPro Katya_3 Осмысление открыт"}
+WHEN = {"idle": "пока компьютер простаивает", "night": "ночью, с 0 до 7", "always": "всегда, пока Катя открыт"}
 # сколько отдавать: (ответов в час, отдых между ответами, с)
 SHARE = {"low": (20, 20), "half": (60, 5), "all": (0, 0)}
 SHARE_TEXT = {"low": "немного — до 20 ответов в час", "half": "побольше — до 60 в час", "all": "сколько попросят"}
@@ -662,17 +662,17 @@ class Node:
             if ok is False:
                 ok_all = False
         acc = bool(self.e.cloud.key)
-        add("account", acc, "Аккаунт katya3.local", "есть — талеры придут на ваш ИИ-баланс" if acc else "нужен вход: «YaPro Katya_3 Осмысление.pro» → войти или ключ")
+        add("account", acc, "Аккаунт katya3.local", "есть — талеры придут на ваш ИИ-баланс" if acc else "нужен вход: «YaPro_Katya_3.pro» → войти или ключ")
         rr, err = self.rules()
         app = (rr.get("app") or {}) if rr else {}
         if err:
             add("rules", False, "Правила сети", err)
         elif not rr.get("on"):
-            add("rules", False, "Правила сети", "подписаны, но сеть пока закрыта владельцем YaPro Katya_3 Осмысление")
+            add("rules", False, "Правила сети", "подписаны, но сеть пока закрыта владельцем Кати")
         elif app and app.get("on") is False:
-            add("rules", False, "Правила сети", "ноды в программе пока закрыты владельцем YaPro Katya_3 Осмысление")
+            add("rules", False, "Правила сети", "ноды в программе пока закрыты владельцем Кати")
         else:
-            add("rules", True, "Правила сети", "подписаны ключом YaPro Katya_3 Осмысление, сеть открыта")
+            add("rules", True, "Правила сети", "подписаны ключом Кати, сеть открыта")
         found = models_here(self.e)
         pick = None
         if not model:                                 # №866: без выбора — та модель, которой Катя уже думает (она загружена;
@@ -744,7 +744,7 @@ class Node:
         if when not in WHEN or share not in SHARE:
             raise NodeError("не тот режим")
         if not self.e.cloud.key:
-            raise NodeError("сначала войдите в YaPro Katya_3 Осмысление.pro: аккаунт или ключ")
+            raise NodeError("сначала войдите в YaPro_Katya_3.pro: аккаунт или ключ")
         if not base or not model:
             raise NodeError("сначала нажмите «Подходит ли мой компьютер» — выберу модель")
         if not is_own(base):
@@ -753,12 +753,12 @@ class Node:
         if err:
             raise NodeError(err)
         if not rr.get("on") or (rr.get("app") or {}).get("on") is False:
-            raise NodeError("сеть пока закрыта владельцем YaPro Katya_3 Осмысление")
+            raise NodeError("сеть пока закрыта владельцем Кати")
         port = int((re.search(r":(\d+)", base.split("//", 1)[-1]) or [0, 80])[1])
         g = {} if is_lan(base) else (SYS.gpu() or {})          # модель на сервере в сети — не своя видеокарта
         if g and not node_vram_ok(g):
             raise NodeError(f"ноде нужна видеокарта от {MIN_VRAM_GB} ГБ памяти (Mac — от 24 ГБ общей): на меньших модели не справляются с вопросами людей")
-        reg = {"name": "Нода в YaPro Katya_3 Осмысление" + (" · " + g["name"][:40] if g.get("name") else ""), "kind": "app", "link": "pull",
+        reg = {"name": "Нода в Катю" + (" · " + g["name"][:40] if g.get("name") else ""), "kind": "app", "link": "pull",
                "ports": [{"port": port, "model": model[:160], "gpu_name": (g.get("name") or "")[:120],
                           **({"gpu_mem": float(g["mem_gb"])} if g.get("mem_gb") and not g.get("apple") else {})}]}
         try:
@@ -892,13 +892,13 @@ class Node:
         from cloud import CloudError
         kids = getattr(self.e, "kids", None)
         if not self.e.cloud.key or (kids is not None and callable(getattr(kids, "on", None)) and kids.on()):
-            self._set("wait", "детский режим или нет входа в YaPro Katya_3 Осмысление.pro")
+            self._set("wait", "детский режим или нет входа в YaPro_Katya_3.pro")
             self._go_away()
             self._sleep(30)
             return "blocked"
         rr, err = self._rules_cached()
-        why = err or ("сеть сейчас закрыта владельцем YaPro Katya_3 Осмысление" if not rr.get("on") else "") or \
-            ("ноды в программе закрыты владельцем YaPro Katya_3 Осмысление" if (rr.get("app") or {}).get("on") is False else "") or blocked(self.cfg(), self.e)
+        why = err or ("сеть сейчас закрыта владельцем Кати" if not rr.get("on") else "") or \
+            ("ноды в программе закрыты владельцем Кати" if (rr.get("app") or {}).get("on") is False else "") or blocked(self.cfg(), self.e)
         if why:
             self._set("wait", why)
             self.note("skip", "пауза: " + why)
@@ -964,7 +964,7 @@ class Node:
         except Exception:  # noqa: BLE001
             ctx = None
         try:
-            ws = wsmini.Client(self._ws_url, {"Authorization": "Bearer " + (self.st.get("key") or ""), "User-Agent": "YaPro Katya_3 Осмысление-node"}, timeout=10, ctx=ctx)
+            ws = wsmini.Client(self._ws_url, {"Authorization": "Bearer " + (self.st.get("key") or ""), "User-Agent": "YaPro_Katya_3-node"}, timeout=10, ctx=ctx)
             hello = (ws.recv(15) or {}).get("hello") or {}
         except wsmini.WSError as e:
             self._ws_fail(str(e))
@@ -1075,7 +1075,7 @@ class Node:
             self._count(len(q), len(out), ms)
         else:
             self.note("err", (f"вопрос не взят: {raw}" if code == 0 and not raw.startswith("своя модель") else
-                              f"своя модель не ответила за {ms / 1000:.1f} с — вопрос ответил сервер YaPro Katya_3 Осмысление".replace(".", ","))[:200])
+                              f"своя модель не ответила за {ms / 1000:.1f} с — вопрос ответил сервер Кати".replace(".", ","))[:200])
         self._set("ready", "")
 
     # --- для студии

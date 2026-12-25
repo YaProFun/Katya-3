@@ -151,7 +151,7 @@ class TasksMixin:
             why = drv.ready() if drv is not None else "nokey"          # "" — можно; иначе почему нельзя
             if why:
                 raise ValueError("на компьютере не подключено «Облако Кати» — " + ("включите шифрование синхронизации" if why == "e2e"
-                                                                              else "нужен вход в YaPro Katya_3 Осмысление"))
+                                                                              else "нужен вход в Катю"))
             rem, _ = drv.remote()
             info = rem.get(str(pr["id"]))
             if not info:
@@ -206,7 +206,7 @@ class TasksMixin:
         компьютер, облако её не перепишет (lost), и второй раз он не возьмётся. -> id"""
         token, link, url = self.host.credentials()
         if not token:
-            raise SyncError("нет входа в YaPro Katya_3 Осмысление — задачу другому устройству не передать")
+            raise SyncError("нет входа в Катю — задачу другому устройству не передать")
         iid = iid or "p" + uuid.uuid4().hex[:12]
         upd = int(updated or SB._now_ms())
         d = dict(data, ts=upd, **{"from": str(sender or self.host.device_name())[:40]})   # sender — пересылаем чужую (телефона по Wi-Fi)

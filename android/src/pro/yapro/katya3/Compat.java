@@ -48,7 +48,7 @@ public final class Compat {
             } catch (Throwable ignored) { }
         }
         if (b == null) b = new Notification.Builder(c);
-        // знак YaPro Katya_3 Осмысление в уведомлениях — чёрно-белый, как логотип (без цвета система красила его в синий акцент темы)
+        // знак Катя в уведомлениях — чёрно-белый, как логотип (без цвета система красила его в синий акцент темы)
         b.setColor(BRAND);
         if (Build.VERSION.SDK_INT < 26 && CH_INFO.equals(channel)) b.setSound(note(c));   // до Android 8 звук — у уведомления
         return b;
@@ -59,7 +59,7 @@ public final class Compat {
         return Uri.parse("android.resource://" + c.getPackageName() + "/raw/katya3_note");
     }
 
-    /** Знак YaPro Katya_3 Осмысление крупно — справа в уведомлении (новости, сообщения ассистента): маленький значок система красит в свой
+    /** Знак Катя крупно — справа в уведомлении (новости, сообщения ассистента): маленький значок система красит в свой
      *  цвет (на части телефонов — в синий, что бы мы ни просили), а крупная картинка остаётся как есть. */
     public static android.graphics.Bitmap logo(Context c) {
         try {
@@ -79,7 +79,7 @@ public final class Compat {
     }
 
     /** Можно ли показывать окно напоминания поверх блокировки (полноэкранное уведомление). Android 14+ спрашивает
-     *  разрешение USE_FULL_SCREEN_INTENT отдельно (Настройки → Приложения → YaPro Katya_3 Осмысление → «Полноэкранные уведомления»);
+     *  разрешение USE_FULL_SCREEN_INTENT отдельно (Настройки → Приложения → Катя → «Полноэкранные уведомления»);
      *  без него вместо окна — только всплывающее уведомление. До 14 — можно. Не удалось спросить — считаем, что можно. */
     public static boolean canFullScreen(Context c) {
         if (Build.VERSION.SDK_INT < 34) return true;

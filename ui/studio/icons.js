@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление: значки разделов и справка «?» у заголовков.
+/* Студия YaPro_Katya_3: значки разделов и справка «?» у заголовков.
    ICONS — свой набор контуров SVG 24×24 (в духе Lucide), встроен в код: студия работает без интернета. Ключ — data-p
    кнопки меню и id раздела без «p-»; при загрузке значки вставляются в меню и заголовки разделов.
    Справка берётся из window.KATYA3_HELP (assets/help.js); «▶» у примера шлёт фразу ассистенту командой say.
@@ -132,7 +132,7 @@ $$("main section[id^='p-']").forEach(s => {
    идея №98 — «лампочка идеи и жучок возле вопросика на каждой странице»): у заголовка каждого раздела — «жучок» (снимает
    экран с этим разделом и открывает «Сообщить о проблеме» с названием раздела) и «лампочка» (к «Идеям Кати»). */
 const HB_BUG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a4 4 0 0 1 8 0"/><rect x="7" y="8.5" width="10" height="11" rx="5"/><path d="M12 11.5v8M3.5 13H7M17 13h3.5M4.5 8.5 7.4 10M19.5 8.5 16.6 10M4.5 18.5l2.9-1.6M19.5 18.5l-2.9-1.6M9.5 5 8 3M14.5 5 16 3"/></svg>';
-const HB_IDEA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+const HB_IDEA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';   // раздел «Идеи Кати» в этой сборке скрыт — значок не выводим
 async function hbBug(name) {
   let pv = "";
   try { const x = await core.shot(); if (x && x.ok) pv = x.preview; } catch (e) { /* без снимка — тоже можно */ }
@@ -151,7 +151,6 @@ $$("main section[id^='p-']").forEach(s => {
   const mk = (cls, svg, title, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "hbtn hb-x " + cls; b.innerHTML = svg; b.title = title;
     b.setAttribute("aria-label", title); b.onclick = (e) => { e.stopPropagation(); fn(); }; h.appendChild(b); };
   mk("hb-bug", HB_BUG, "Сообщить о проблеме в этом разделе — со снимком экрана", () => hbBug(name));
-  mk("hb-idea", HB_IDEA, "Предложить идею", () => { const b = $('nav button[data-p="ideas"]'); if (b) b.click(); setTimeout(() => { const q = $("#id-q"); if (q) q.focus(); }, 150); });
 });
 /* то же для заголовка, который рисуется позже (страница плагина, 1.1.50): k — ключ справки, name — раздел для жучка */
 function hbAdd(h, k, name) {
@@ -162,7 +161,6 @@ function hbAdd(h, k, name) {
   const mk = (cls, svg, title, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "hbtn hb-x " + cls; b.innerHTML = svg; b.title = title;
     b.setAttribute("aria-label", title); b.onclick = (e) => { e.stopPropagation(); fn(); }; h.appendChild(b); };
   mk("hb-bug", HB_BUG, "Сообщить о проблеме в этом разделе — со снимком экрана", () => hbBug(name));
-  mk("hb-idea", HB_IDEA, "Предложить идею", () => { const b = $('nav button[data-p="ideas"]'); if (b) b.click(); setTimeout(() => { const q = $("#id-q"); if (q) q.focus(); }, 150); });
 }
 window.hbAdd = hbAdd;
 $("#help-x").onclick = () => $("#help").classList.remove("open");

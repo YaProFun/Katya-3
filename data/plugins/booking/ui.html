@@ -156,7 +156,7 @@
     D = P.draft; V = P.place;
     document.documentElement.style.setProperty("--c", D.color || "#7a4a8c");
     if (!keepTab || !tab) tab = V && done().length >= 4 ? "sched" : (STEPS.find(([k]) => !stepOk(k)) || STEPS[0])[0];
-    if (!P.cloud) msg("Нужен вход в облако YaPro Katya_3 Осмысление: запись живёт на сервере, чтобы клиенты записывались, даже когда компьютер выключен. Студия → «Мозг» → «YaPro Katya_3 Осмысление Облако».", "bad");
+    if (!P.cloud) msg("Нужен вход в облако Кати: запись живёт на сервере, чтобы клиенты записывались, даже когда компьютер выключен. Студия → «Мозг» → «Катя Облако».", "bad");
     else if (P.error) msg(P.error, "bad");
     head(); render();
   }
@@ -338,7 +338,7 @@
     v.innerHTML = `<section class="card"><h2>Услуги</h2><p class="lead">Вставьте прайс текстом (с сайта, из Instagram, из Word) или перетащите файл — PDF, Word или фото. Катя разложит по услугам, цене и длительности; вы поправите и сохраните.</p>
       <div class="grid2"><textarea id="v-text" placeholder="Стрижки&#10;Мужская стрижка — 1500, 45 мин&#10;Женская стрижка — от 2200&#10;&#10;Маникюр&#10;Маникюр с покрытием — 2500, 1,5 часа" style="min-height:120px"></textarea>
         <label class="drop" id="v-drop"><input type="file" id="v-file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" hidden><b>Файл прайса</b>перетащите сюда или нажмите — PDF, Word, фото</label></div>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="v-parse">Разобрать</button><span class="hint">${S.length ? `Сейчас ${S.length} ${plural(S.length, "услуга", "услуги", "услуг")} — новый разбор заменит список.` : "Разбирает модель облака YaPro Katya_3 Осмысление: обычно полминуты."}</span></div></section>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="v-parse">Разобрать</button><span class="hint">${S.length ? `Сейчас ${S.length} ${plural(S.length, "услуга", "услуги", "услуг")} — новый разбор заменит список.` : "Разбирает модель облака Кати: обычно полминуты."}</span></div></section>
       <section class="card" id="v-ed">${S.length ? `${est ? `<p class="hint" style="margin:0 0 8px">Длительность, подсвеченную жёлтым, Катя поставила сама — в прайсе её не было. Проверьте.</p>` : ""}
         <div class="shead"><span>Услуга</span><span class="p2">Раздел</span><span>Цена</span><span>Длится</span><span></span></div>${S.map((x, i) => `<div class="svc ${x.est ? "est" : ""}" data-i="${i}">
           <input type="text" data-f="n" value="${esc(x.n)}" placeholder="Услуга" aria-label="Услуга"><input type="text" class="p2" data-f="cat" value="${esc(x.cat)}" placeholder="раздел" aria-label="Раздел">
@@ -438,7 +438,7 @@
           <li><span>В Telegram откройте <b>@BotFather</b> → <b>/newbot</b> → имя («Лаванда — запись») и адрес бота (например, <b>lavanda_book_bot</b>).</span></li>
           <li><span>BotFather пришлёт <b>токен</b> — строку вида <b>123456789:AA…</b>. Скопируйте её сюда:</span></li></ol>
         <div class="row" style="margin-top:10px"><input type="text" id="t-tok" class="grow" placeholder="123456789:AA…" autocomplete="off" style="max-width:460px"><button class="btn primary" id="t-con">Подключить бота</button></div>
-        <p class="hint" style="margin-top:6px">Токен хранится только на сервере YaPro Katya_3 Осмысление и никому не показывается. Без бота записи приходят вам в общий бот YaPro Katya_3 Осмысление, если он привязан.</p>`
+        <p class="hint" style="margin-top:6px">Токен хранится только на сервере Кати и никому не показывается. Без бота записи приходят вам в общий бот Катя, если он привязан.</p>`
       : `<div class="qrs"><span class="qr" data-qr="${esc(V.staff_link)}"></span><div><h3>Мастеру — отсканировать этот QR</h3>
           <p class="muted" style="font-size:13.5px">Камерой телефона → откроется бот @${esc(bot)} → «Старт» → выбрать себя. Записи к нему будут приходить туда. Администратор выбирает «Все записи».</p>
           <div class="staff">${(V.staff || []).map(s => `<span>${esc(s.name || "мастер")} <small>${s.m ? "→ " + esc(mn(s.m) || "мастер") : "· все записи"}</small><button data-rm="${esc(s.chat)}" title="Убрать">×</button></span>`).join("") || `<span style="padding-right:12px">Пока никого — отсканируйте QR</span>`}</div>
@@ -447,7 +447,7 @@
       try { V = await run("book_tg", { token: $("#t-tok").value.trim() }); msg(`Бот @${V.bot} подключён. Теперь — QR мастерам.`, "ok"); head(); render(); } catch (x) { msg(x.message, "bad"); } finally { busy(e.target, false); } };
     $$("[data-rm]").forEach(b => b.onclick = async () => { try { V = await run("book_staff", { remove: b.dataset.rm }); head(); render(); } catch (x) { msg(x.message, "bad"); } });
     if ($("#t-code")) $("#t-code").onclick = async () => { try { V = await run("book_staff", { new_code: true }); msg("Новый QR готов — старый больше не подключает.", "ok"); render(); } catch (x) { msg(x.message, "bad"); } };
-    if ($("#t-off")) $("#t-off").onclick = async () => { try { V = await run("book_tg", { token: "" }); msg("Бот отключён — записи будут приходить вам в общий бот YaPro Katya_3 Осмысление, если он привязан."); head(); render(); } catch (x) { msg(x.message, "bad"); } };
+    if ($("#t-off")) $("#t-off").onclick = async () => { try { V = await run("book_tg", { token: "" }); msg("Бот отключён — записи будут приходить вам в общий бот Катя, если он привязан."); head(); render(); } catch (x) { msg(x.message, "bad"); } };
     if ($("#t-re")) $("#t-re").onclick = () => load(true);
   }
 

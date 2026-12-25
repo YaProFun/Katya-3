@@ -1,4 +1,4 @@
-"""Распознавание речи GigaAM на видеокарте — для приложений YaPro Katya_3 Осмысление (и всего, что понимает API OpenAI).
+"""Распознавание речи GigaAM на видеокарте — для приложений Кати (и всего, что понимает API OpenAI).
 
     POST /v1/audio/transcriptions   (multipart: file=<wav/mp3/ogg…>, response_format)  → {"text": "…", "duration": с}
                                     language=en — английская модель (STT_MODEL_EN, Parakeet), иначе GigaAM; model не влияет

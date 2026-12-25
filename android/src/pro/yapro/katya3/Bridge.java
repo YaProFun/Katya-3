@@ -43,7 +43,7 @@ public final class Bridge {
         } catch (Exception e) { return "{}"; }
     }
 
-    /** Сборка для магазинов (YaPro Katya_3 Осмысление-X-store.apk, build_apk.sh): метка pro.katya3.store в манифесте — обновляет магазин,
+    /** Сборка для магазинов (YaPro_Katya_3-X-store.apk, build_apk.sh): метка pro.katya3.store в манифесте — обновляет магазин,
      *  приложение само обновлений не ищет (в этой сборке нет и разрешения ставить пакеты). */
     private boolean store() {
         try {
@@ -70,13 +70,13 @@ public final class Bridge {
     @JavascriptInterface public String updateInstall() { return Update.install(a); }
     @JavascriptInterface public boolean updateCanInstall() { return Update.canInstall(a); }
     @JavascriptInterface public boolean updateReady() { return Update.apk(a).isFile(); }
-    /** «Загрузки» системы — убрать старые YaPro Katya_3 Осмысление-….apk, скачанные раньше браузером. */
+    /** «Загрузки» системы — убрать старые YaPro_Katya_3-….apk, скачанные раньше браузером. */
     @JavascriptInterface public boolean openDownloads() {
         try { a.startActivity(new Intent("android.intent.action.VIEW_DOWNLOADS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true; }
         catch (Exception e) { return false; }
     }
 
-    // ---------- «освободи место» (18.10): системное «Хранилище», размер YaPro Katya_3 Осмысление и свой кэш ----------
+    // ---------- «освободи место» (18.10): системное «Хранилище», размер Катя и свой кэш ----------
     private static long du(File f) {
         if (f == null || !f.exists()) return 0;
         if (f.isFile()) return f.length();
@@ -84,7 +84,7 @@ public final class Bridge {
         if (l != null) for (File x : l) n += du(x);
         return n;
     }
-    /** Сколько занимает YaPro Katya_3 Осмысление: {cache, data} в байтах (кэш — голоса, страницы, скачанное обновление; данные — заметки,
+    /** Сколько занимает YaPro_Katya_3: {cache, data} в байтах (кэш — голоса, страницы, скачанное обновление; данные — заметки,
      *  настройки, журнал). */
     @JavascriptInterface public String appSize() {
         try {
@@ -238,7 +238,7 @@ public final class Bridge {
         try { return a.getResources().getConfiguration().fontScale; } catch (Throwable e) { return 1f; }
     }
 
-    /** Не усыпляет ли система YaPro Katya_3 Осмысление в фоне (экономия батареи). До Android 6 — не усыпляет. */
+    /** Не усыпляет ли система Катя в фоне (экономия батареи). До Android 6 — не усыпляет. */
     @JavascriptInterface public boolean batteryOk() {
         if (Build.VERSION.SDK_INT < 23) return true;
         try {
@@ -247,7 +247,7 @@ public final class Bridge {
         } catch (Throwable e) { return true; }
     }
 
-    /** Попросить систему не усыплять YaPro Katya_3 Осмысление: окно Android «Разрешить работу в фоне?». Не вышло — настройки батареи. */
+    /** Попросить систему не усыплять YaPro_Katya_3: окно Android «Разрешить работу в фоне?». Не вышло — настройки батареи. */
     @JavascriptInterface public void askBattery() {
         a.runOnUiThread(new Runnable() { @Override public void run() {
             try {
@@ -330,7 +330,7 @@ public final class Bridge {
         a.runOnUiThread(new Runnable() { @Override public void run() {
             try {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager) a.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-                cm.setPrimaryClip(android.content.ClipData.newPlainText("YaPro Katya_3 Осмысление", text));
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("Катя", text));
                 ok[0] = true;
             } catch (Throwable e) { ok[0] = false; }
             done.countDown();
@@ -349,7 +349,7 @@ public final class Bridge {
         a.runOnUiThread(new Runnable() { @Override public void run() {
             try {
                 final android.content.ClipboardManager cm = (android.content.ClipboardManager) a.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-                android.content.ClipData clip = android.content.ClipData.newPlainText("YaPro Katya_3 Осмысление", text);
+                android.content.ClipData clip = android.content.ClipData.newPlainText("Катя", text);
                 try {                                          // ClipDescription.setExtras — API 24, сборка — против API 23
                     android.os.PersistableBundle ex = new android.os.PersistableBundle();
                     ex.putBoolean("android.content.extra.IS_SENSITIVE", true);
@@ -514,8 +514,8 @@ public final class Bridge {
 
     /** "on" — служба подключена; "pending" — включена в настройках, Android её ещё подключает; "" — выключена. */
     /** "on" — руки работают; "pending" — включены в настройках, подключаются; "" — выключены; "none" — в этой сборке их нет
-     *  (основной YaPro Katya_3 Осмысление.apk без службы специальных возможностей: такие приложения Android при установке не с магазина
-     *  блокирует или пугает предупреждением; руки — в YaPro Katya_3 Осмысление-hands.apk, см. android/tools/build_apk.sh). */
+     *  (основной YaPro_Katya_3.apk без службы специальных возможностей: такие приложения Android при установке не с магазина
+     *  блокирует или пугает предупреждением; руки — в YaPro_Katya_3-hands.apk, см. android/tools/build_apk.sh). */
     @JavascriptInterface public String handsState() {
         try {
             a.getPackageManager().getServiceInfo(new android.content.ComponentName(a, Hands.class), 0);
@@ -535,7 +535,7 @@ public final class Bridge {
 
     @JavascriptInterface public String handsNav(String what) { return Hands.nav(what); }
 
-    /** Вернуть YaPro Katya_3 Осмысление на экран (после работы в другом приложении). */
+    /** Вернуть Катя на экран (после работы в другом приложении). */
     @JavascriptInterface public void toFront() {
         try {
             a.startActivity(new Intent(a, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
@@ -579,7 +579,7 @@ public final class Bridge {
 
     @JavascriptInterface public void abort(String id) { Net.abort(id); }
 
-    /** Прокси для серверов YaPro Katya_3 Осмысление — на случай, если провайдер блокирует katya3.local (NetProxy.java). "" — принят,
+    /** Прокси для серверов Кати — на случай, если провайдер блокирует katya3.local (NetProxy.java). "" — принят,
      *  иначе текст ошибки для человека. */
     @JavascriptInterface public String setProxy(String spec, String hostsCsv) {
         try { NetProxy.set(spec, hostsCsv); return ""; } catch (Throwable e) { return String.valueOf(e.getMessage()); }
@@ -826,7 +826,7 @@ public final class Bridge {
         } catch (Exception e) { return false; }
     }
 
-    /** Сохранить сделанное ассистентом (страница, мини-программа) в «Загрузки/YaPro Katya_3 Осмысление» — его видно в «Файлах» телефона.
+    /** Сохранить сделанное ассистентом (страница, мини-программа) в «Загрузки/YaPro_Katya_3» — его видно в «Файлах» телефона.
      *  Android 10+: через MediaStore без разрешений; старее — в папку приложения на карте памяти (Android/data/…/Download).
      *  -> путь для показа человеку или "" при ошибке. */
     /** Показать чужой HTML (сделанное моделью, файлы задач) в отдельном окне без моста — см. HtmlView. */
@@ -923,14 +923,14 @@ public final class Bridge {
         return out[0];
     }
 
-    /** Двоичный файл (base64) — в «Загрузки/YaPro Katya_3 Осмысление»: файлы результатов задач (PDF, PPTX, картинки). -> путь или "". */
+    /** Двоичный файл (base64) — в «Загрузки/YaPro_Katya_3»: файлы результатов задач (PDF, PPTX, картинки). -> путь или "". */
     @JavascriptInterface public String saveDownloadB64(String name, String mime, String b64) {
         try {
             return saveBytes(name, mime, android.util.Base64.decode(b64, android.util.Base64.DEFAULT));
         } catch (Exception e) { return ""; }
     }
 
-    /** «Облако Кати» (1.0.23): файл из облака — в «Загрузки/YaPro Katya_3 Осмысление» и сразу открыть приложением телефона (PDF — читалкой,
+    /** «Облако Кати» (1.0.23): файл из облака — в «Загрузки/YaPro_Katya_3» и сразу открыть приложением телефона (PDF — читалкой,
      *  Word — редактором). Открыть не вышло (нет приложения для этого вида, Android 9 и старше) — файл всё равно сохранён. */
     @JavascriptInterface public String saveOpenB64(String name, String mime, String b64) {
         String w = saveDownloadB64(name, mime, b64);
@@ -955,21 +955,21 @@ public final class Bridge {
                 android.content.ContentValues v = new android.content.ContentValues();
                 v.put("_display_name", n);
                 v.put("mime_type", mime);
-                v.put("relative_path", "Download/YaPro Katya_3 Осмысление");
+                v.put("relative_path", "Download/YaPro_Katya_3");
                 android.net.Uri u = a.getContentResolver().insert(android.net.Uri.parse("content://media/external/downloads"), v);
                 if (u == null) return "";
                 java.io.OutputStream o = a.getContentResolver().openOutputStream(u);
                 o.write(b);
                 o.close();
                 lastSaved = u;
-                return "Загрузки/YaPro Katya_3 Осмысление/" + n;
+                return "Загрузки/YaPro_Katya_3/" + n;
             }
-            File d = new File(a.getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS), "YaPro Katya_3 Осмысление");
+            File d = new File(a.getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS), "Катя");
             d.mkdirs();
             java.io.FileOutputStream o = new java.io.FileOutputStream(new File(d, n));
             o.write(b);
             o.close();
-            return "Android/data/" + a.getPackageName() + "/files/Download/YaPro Katya_3 Осмысление/" + n;
+            return "Android/data/" + a.getPackageName() + "/files/Download/YaPro_Katya_3/" + n;
         } catch (Exception e) { return ""; }
     }
 

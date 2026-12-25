@@ -280,8 +280,8 @@ async def run_stand(prof, jp, groups, A, B, repeat, log=print, partial=None, res
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Стенд гипотез YaPro Katya_3 Осмысление (см. начало файла)")
-    ap.add_argument("--key", help="ключ YaPro Katya_3 Осмысление (dw-…): модель облака YaPro Katya_3 Осмысление")
+    ap = argparse.ArgumentParser(description="Стенд гипотез Катя (см. начало файла)")
+    ap.add_argument("--key", help="ключ Кати (dw-…): модель облака Кати")
     ap.add_argument("--url", default="", help="адрес облака (по умолчанию katya3.local)")
     ap.add_argument("--model", default="", help="модель облака")
     ap.add_argument("--llm", help="профиль модели JSON: {kind, base_url, model, api_key}")

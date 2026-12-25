@@ -7,7 +7,7 @@
    {code}, sync_now, sync_set {on}, sync_e2e {on}. */
 let DV = null, DV_CODE = null, DV_TICK = 0, DV_POLL = 0;
 const DV_ONLINE = 180;                                   // на связи — синхронизировался за последние 3 минуты
-const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако YaPro Katya_3 Осмысление" };
+const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако Кати" };
 const DV_IC = {
   pc: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
   phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 18h2"/>',
@@ -55,7 +55,7 @@ function dvSyncHuman(msg) {
   const m = String(msg || "");
   if (/fetch|network|timeout|timed out|сеть|сети|ssl|соедин|unreachable|connect/i.test(m))
     return "Нет связи с katya3.pro — проверьте интернет на компьютере. Ничего не потеряется: правки уйдут сами, как только связь появится.";
-  if (/\b40[13]\b|ключ katya3|вход|token|авториз/i.test(m)) return "Вход в YaPro Katya_3 Осмысление на этом компьютере устарел — войдите снова в «Мозге». Всё, что здесь, сохранится.";
+  if (/\b40[13]\b|ключ katya3|вход|token|авториз/i.test(m)) return "Вход в Катю на этом компьютере устарел — войдите снова в «Мозге». Всё, что здесь, сохранится.";
   if (/\b5\d\d\b|занят|busy|перегруж/i.test(m)) return "katya3.pro сейчас занят — повторю сама через минуту.";
   if (/шифр|decrypt|расшифр/i.test(m)) return "Ключ шифрования здесь не совпадает с другими устройствами — подключите это устройство заново кодом.";
   return "Не синхронизировалось: " + m;
@@ -67,29 +67,29 @@ function dvRender() {
   $("#dv-myname").textContent = d.me.name || "Этот компьютер";
   const t = st.at ? new Date(st.at * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
   $("#dv-sync-st").className = "dv-st " + (!st.available || !st.on ? "" : st.ok === false ? "bad" : st.ok ? "ok" : "");
-  $("#dv-sync-st").textContent = !st.available ? "Синхронизации нет: здесь ещё нет входа в YaPro Katya_3 Осмысление — введите код с другого устройства или подключите YaPro Katya_3 Осмысление в «Мозге»."
+  $("#dv-sync-st").textContent = !st.available ? "Синхронизации нет: здесь ещё нет входа в Катю — введите код с другого устройства или подключите Катю в «Мозге»."
     : !st.on ? "Синхронизация выключена." : st.ok === false ? dvSyncHuman(st.error) : t ? `Синхронизировано в ${t}` : "Первая синхронизация — в течение минуты.";
   $("#dv-now").disabled = false; $("#dv-now").classList.toggle("ghost", !st.available || !st.on);   // не серая кнопка без объяснения: нажали — скажем, что сделать
   $("#dv-sync-on").checked = !!st.on; $("#dv-sync-on").disabled = !st.available;
   DV_LOGIN = d.mode === "account" ? String(d.login || "") : "";      // и под облаком на схеме — чей это аккаунт (отзыв 10.12)
-  $("#dv-via").textContent = st.available ? (d.mode === "account" ? `по аккаунту${d.login ? " " + d.login : ""} на katya3.pro` : "по ключу YaPro Katya_3 Осмысление") : "нужен вход в YaPro Katya_3 Осмысление";
+  $("#dv-via").textContent = st.available ? (d.mode === "account" ? `по аккаунту${d.login ? " " + d.login : ""} на katya3.pro` : "по ключу Кати") : "нужен вход в Катю";
   $("#dv-e2e").checked = !!(st.e2e || {}).on; $("#dv-e2e").disabled = !st.available || !st.on;
   // подключить ещё: есть вход — код; нет — подсказка
   $("#dv-give-go").disabled = false; $("#dv-give-go").classList.toggle("ghost", !d.can_pair);
   $("#dv-give-hint").textContent = d.can_pair ? "Покажите код другому компьютеру или телефону — он станет той же Катей: общая память, заметки и дела."
-    : "Здесь ещё нет входа в YaPro Katya_3 Осмысление. Если YaPro Katya_3 Осмысление уже работает на другом устройстве — введите его код справа. Если это первое устройство — подключите YaPro Katya_3 Осмысление в «Мозге».";
+    : "Здесь ещё нет входа в YaPro_Katya_3. Если Катя уже работает на другом устройстве — введите его код справа. Если это первое устройство — подключите Катю в «Мозге».";
   const others = devs.filter(x => !x.me), on = others.filter(dvOn).length;
   $("#dv-count").textContent = others.length ? `ещё ${others.length} · на связи сейчас: ${on}` : "пока только это";
   $("#dv-list").innerHTML = devs.map(x => {
     const live = dvOn(x), app = x.app || "pc";
     return `<li class="${live ? "on" : ""}${x.me ? " me" : ""}"><span class="dv-ic ${escH(app)}"><svg viewBox="0 0 24 24">${DV_IC[app] || DV_IC.pc}</svg></span>`
       + `<div class="dv-row"><b>${escH(x.name || DV_APP[app])}${x.me ? '<em class="dv-chip">это устройство</em>' : ""}</b>`
-      + `<small>${DV_APP[app] || "Устройство"}${x.home ? " · по Wi-Fi" : ""}${x.ver ? " · YaPro Katya_3 Осмысление " + escH(x.ver) : ""} · <span class="dv-dot"></span>${escH(dvState(x))}</small></div>`
+      + `<small>${DV_APP[app] || "Устройство"}${x.home ? " · по Wi-Fi" : ""}${x.ver ? " · Катя " + escH(x.ver) : ""} · <span class="dv-dot"></span>${escH(dvState(x))}</small></div>`
       + (x.me || app === "cloud" || x.home ? "" : `<button class="btn small" data-forget="${escH(x.id)}" type="button" title="Убрать из списка — выйдет на связь снова, появится снова">Убрать</button>`) + `</li>`;
   }).join("") || `<li class="dv-empty">Пока только это устройство. Подключите ещё одно кодом — и оно появится здесь.</li>`;
   $$("#dv-list [data-forget]").forEach(b => b.onclick = async () => {
     const x = devs.find(y => y.id === b.dataset.forget);
-    if (!await ask(`Убрать «${x ? x.name : "устройство"}» из списка? Если оно снова выйдет на связь, то снова появится. Чтобы отключить насовсем — выйдите из YaPro Katya_3 Осмысление на нём.`, { ok: "Убрать" })) return;
+    if (!await ask(`Убрать «${x ? x.name : "устройство"}» из списка? Если оно снова выйдет на связь, то снова появится. Чтобы отключить насовсем — выйдите из Кати на нём.`, { ok: "Убрать" })) return;
     try { DV = await core.call("device_forget", { id: b.dataset.forget }); dvRender(); toast("Убрано из списка"); } catch (e) { toast(e.message, 3500); }
   });
   dvMap(devs);
@@ -97,7 +97,7 @@ function dvRender() {
   if (d.home) dvHome(d.home);
   dvWay(DV_WAY || ((d.home && d.home.on) || !d.can_pair ? "home" : "cloud"));
   const h = d.home || {};
-  if (!st.available && h.on) {                             // входа в YaPro Katya_3 Осмысление нет, но телефон по Wi-Fi — синхронизация идёт
+  if (!st.available && h.on) {                             // входа в Катю нет, но телефон по Wi-Fi — синхронизация идёт
     const ht = h.at ? new Date(h.at * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
     $("#dv-sync-st").className = "dv-st " + (h.ok === false ? "bad" : h.ok ? "ok" : "");
     $("#dv-sync-st").textContent = h.ok === false ? "По Wi-Fi не синхронизировалось: " + h.error : (h.phones || []).length ? `Телефон по Wi-Fi${ht ? " · обмен в " + ht : ""}` : "Дома по Wi-Fi: включено — покажите телефону код ниже.";
@@ -189,11 +189,11 @@ function dvMap(devs) {
 }
 let DV_ENT = null;
 
-/* «Подключить ещё устройство»: код, QR (печать YaPro Katya_3 Осмысление или обычный), обратный отсчёт; подключилось — сразу видно */
+/* «Подключить ещё устройство»: код, QR (печать Кати или обычный), обратный отсчёт; подключилось — сразу видно */
 function dvCodeHide() { clearInterval(DV_TICK); DV_CODE = null; $("#dv-code").hidden = true; $("#dv-give-go").textContent = "Показать код"; loadMyDevices(false); }
 $("#dv-give-go").onclick = async (ev) => {
   const r = $("#dv-give-res");
-  if (DV && !DV.can_pair) { r.className = "res bad"; r.textContent = "Сначала нужен вход в YaPro Katya_3 Осмысление: введите код с другого устройства справа или подключите YaPro Katya_3 Осмысление в «Мозге»."; return; }
+  if (DV && !DV.can_pair) { r.className = "res bad"; r.textContent = "Сначала нужен вход в YaPro_Katya_3: введите код с другого устройства справа или подключите Катю в «Мозге»."; return; }
   ev.target.disabled = true; r.className = "res"; r.textContent = "";
   try {
     const d = await core.call("pair_new");
@@ -219,7 +219,7 @@ $("#dv-take-go").onclick = async (ev) => {
     const d = await core.call("pair_claim", { code });
     $("#dv-codein").value = "";
     r.className = "res ok"; r.textContent = (d.account ? "Готово — вход тем же аккаунтом. " : "Готово. ") + "Это устройство — та же Катя: память, заметки и дела придут в течение минуты."
-      + (d.brain_kept ? " Ваша модель осталась главной." : " Отвечают модели YaPro Katya_3 Осмысление.");
+      + (d.brain_kept ? " Ваша модель осталась главной." : " Отвечают модели YaPro_Katya_3.");
     setTimeout(() => loadMyDevices(true), 2500);
   } catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; }
 };
@@ -230,7 +230,7 @@ $("#dv-rename").onclick = async () => {
 };
 $("#dv-now").onclick = async (ev) => {
   const st = (DV && DV.sync) || {};
-  if (!st.available || !st.on) { toast(!st.available ? "Синхронизации пока нет: нужен вход в YaPro Katya_3 Осмысление — введите код с другого устройства" : "Синхронизация выключена — включите переключатель рядом", 4000); return; }
+  if (!st.available || !st.on) { toast(!st.available ? "Синхронизации пока нет: нужен вход в Катю — введите код с другого устройства" : "Синхронизация выключена — включите переключатель рядом", 4000); return; }
   ev.target.disabled = true; $("#dv-sync-st").textContent = "Синхронизирую…";
   try { await core.call("sync_now"); } catch (e) { toast(e.message); }
   await loadMyDevices(true);
@@ -260,7 +260,7 @@ function dvHome(h) {
     r.textContent = !h.on ? "" : !h.running ? "Не получилось слушать сеть — " + (h.error || "порт занят") : !h.ips.length ? "Этот компьютер сейчас не в домашней сети."
       : h.ok === false ? "Не синхронизировалось: " + h.error
       : `Включено${t ? " · обмен в " + t : ""} · адрес компьютера в сети: ${h.ips[0]}${h.win && !(h.phones || []).length ? ". Если Windows спросит про доступ к сети — разрешите для частной сети." : ""}`
-        + (dvHomeStale(h) ? `. Телефон давно не заходил — он не видит компьютер: выключите на телефоне VPN (значок ключа) или разрешите в нём доступ к локальной сети${h.win ? ", в брандмауэре Windows разрешите YaPro Katya_3 Осмысление для частной сети" : ""}; телефон и компьютер — в одной сети Wi-Fi.` : ""); }
+        + (dvHomeStale(h) ? `. Телефон давно не заходил — он не видит компьютер: выключите на телефоне VPN (значок ключа) или разрешите в нём доступ к локальной сети${h.win ? ", в брандмауэре Windows разрешите Катя для частной сети" : ""}; телефон и компьютер — в одной сети Wi-Fi.` : ""); }
   $("#dv-home-list").innerHTML = (h.phones || []).map(p => { const on = Date.now() / 1000 - (p.seen || 0) < DV_ONLINE;
     return `<li class="${on ? "on" : ""}"><span class="dv-ic phone"><svg viewBox="0 0 24 24">${DV_IC.phone}</svg></span><div class="dv-row"><b>${escH(p.name || "Телефон")}</b>`
       + `<small><span class="dv-dot"></span>${on ? "на связи сейчас" : dvAgo(p.seen)}</small></div><button class="btn small" type="button" data-hforget="${escH(p.tid)}">Отключить</button></li>`; }).join("");
@@ -270,7 +270,7 @@ function dvHome(h) {
     try { dvHome(await core.call("homelan_forget", { tid: b.dataset.hforget })); toast("Телефон отключён"); } catch (e) { toast(e.message); }
   });
 }
-/* способ связи: вкладки «Через katya3.pro» / «Дома по Wi-Fi»; по умолчанию — включённый (Wi-Fi включён или входа в YaPro Katya_3 Осмысление нет) */
+/* способ связи: вкладки «Через katya3.pro» / «Дома по Wi-Fi»; по умолчанию — включённый (Wi-Fi включён или входа в Катю нет) */
 let DV_WAY = null;
 try { DV_WAY = localStorage.getItem("dv-way"); } catch (e) { }
 function dvWay(w, user) {
@@ -317,7 +317,7 @@ $("#dv-brains-go").onclick = async (ev) => {
   const r = $("#dv-brains-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "Спрашиваю ваши устройства…";
   try {
     const d = await core.call("brains_pull");
-    if (!d.sent) { r.className = "res bad"; r.textContent = "Других ваших устройств с YaPro Katya_3 Осмысление пока не видно — подключите их кодом выше, и пусть одно из них будет включено."; ev.target.disabled = false; return; }
+    if (!d.sent) { r.className = "res bad"; r.textContent = "Других ваших устройств с Катей пока не видно — подключите их кодом выше, и пусть одно из них будет включено."; ev.target.disabled = false; return; }
     r.textContent = "Жду ответа — устройство с мозгами должно быть включено (до 10 минут)…";
     clearInterval(DV_BR); let n = 0;
     DV_BR = setInterval(async () => { if (++n > 120) { clearInterval(DV_BR); ev.target.disabled = false; if (!r.classList.contains("ok")) r.textContent = "Ответа не было — включите устройство с мозгами и попробуйте ещё раз."; return; }

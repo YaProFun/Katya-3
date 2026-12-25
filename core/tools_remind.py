@@ -21,7 +21,7 @@ class Reminders:
         self.on_change = None
         self.on_fire = on_fire
         self.skip_late = None          # ("id@время") -> True, если опоздавшее напоминание уже пришло в Telegram с сервера
-        self.on_wake = None            # компьютер проснулся или YaPro Katya_3 Осмысление запустился — сверить с телефоном (sync), прежде чем звенеть
+        self.on_wake = None            # компьютер проснулся или Катя запустился — сверить с телефоном (sync), прежде чем звенеть
         self.hold_until = 0.0          # до этого времени опоздавшие ждут: телефон мог уже прозвенеть и удалить их (28.10)
         self._lock = threading.Lock()
         try:

@@ -1,5 +1,5 @@
-/* Студия YaPro Katya_3 Осмысление, раздел «Персонажи»: карточки личностей, галерея специалистов, редактор (имя, слова вызова, характер,
-   облик или фото, голос, базы знаний сайта YaPro Katya_3 Осмысление).
+/* Студия Катя, раздел «Персонажи»: карточки личностей, галерея специалистов, редактор (имя, слова вызова, характер,
+   облик или фото, голос, базы знаний сайта Кати).
    Команды ядра: persona_set, persona_save, persona_delete, gallery, gallery_add, rag_scope, voice_test; список личностей
    приходит в hello и событии personas (katya3.js) и рисуется renderPersonas(). Облики — Katya3Entity (assets/entities.js);
    у каждого свой цикл анимации — перед перерисовкой старые destroy(), иначе циклы копятся.
@@ -173,7 +173,7 @@ function openEditor(p) {
    на Claude»): чипы — «Как у всех» и все модели из «Мозга»; выбор сохраняется сразу (llm.persona[id]). */
 function brainName(prof, id) {
   if (!prof) return "";
-  if (prof.cloud) return "YaPro Katya_3 Осмысление";                 // какая модель стоит на сервере YaPro Katya_3 Осмысление — не показываем (владелец 15.11)
+  if (prof.cloud) return "Катя";                 // какая модель стоит на сервере Кати — не показываем (владелец 15.11)
   return prof.name || prof.model || id;
 }
 function brainOf(pid) {
@@ -220,7 +220,7 @@ function renderBrain() {
   const ids = Object.keys(profs);
   box.innerHTML = `<button role="radio" data-b="" class="bp${cur ? "" : " on"}" aria-checked="${!cur}"><b>Как у всех</b><small>${escH(brainName(profs[act], act) || "общий мозг не выбран")}</small></button>`
     + ids.map(id => { const mm = cur === id && !profs[id].cloud ? (((S.llm || {}).persona_model || {})[ed.id] || "") : "";
-      return `<button role="radio" data-b="${escH(id)}" class="bp${cur === id ? " on" : ""}" aria-checked="${cur === id}"><b>${escH(cur === id ? brainLabel(ed.id) : brainName(profs[id], id))}</b><small>${escH(profs[id].cloud ? "облако YaPro Katya_3 Осмысление" : (mm || profs[id].model || "") + (profs[id].base_url ? " · " + profs[id].base_url.replace(/^https?:\/\//, "").split("/")[0] : ""))}</small></button>`; }).join("")
+      return `<button role="radio" data-b="${escH(id)}" class="bp${cur === id ? " on" : ""}" aria-checked="${cur === id}"><b>${escH(cur === id ? brainLabel(ed.id) : brainName(profs[id], id))}</b><small>${escH(profs[id].cloud ? "облако Кати" : (mm || profs[id].model || "") + (profs[id].base_url ? " · " + profs[id].base_url.replace(/^https?:\/\//, "").split("/")[0] : ""))}</small></button>`; }).join("")
     + `<button class="bp add" id="e-brain-add"><b>＋ Другая модель</b><small>добавить в «Мозге»: GPT, Claude, Gemini, своя</small></button>`
     // №403 (29.10: «не получается установить персонажам разные модели — слетает к последнему»): у сервера вроде Ollama много
     // моделей — персонажу своя модель того же сервера (llm.persona_model[id]), профиль у остальных не меняется
@@ -372,7 +372,7 @@ function renderKb(open) {
       list.appendChild(l);
     });
   }).catch(e => { list.innerHTML = ""; const p = document.createElement("p"); p.className = "hint"; p.style.padding = "8px";
-    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт YaPro Katya_3 Осмысление: «YaPro Katya_3 Осмысление.pro» → «Аккаунт katya3.pro». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
+    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт Кати: «YaPro_Katya_3.pro» → «Аккаунт katya3.pro». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
 }
 /* Какой голос на самом деле звучит (YouTube 27.10: «ставил голоса Денис, Руслан и Дмитрий — они одинаковые»): при
    голосах Vosk TTS выбор Piper ничего не менял — Piper звучал, только если Vosk недоступен. Теперь выбрали голос Piper —

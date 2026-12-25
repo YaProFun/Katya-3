@@ -3,7 +3,7 @@
 <head>
 <base href="snip.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>YaPro Katya_3 Осмысление — вырезать с экрана</title>
+<title>YaPro_Katya_3 — вырезать с экрана</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <style>
   /* «Вырезать кусок экрана» (идея №83, 03.11): окно на весь экран (ui/app.py snip_open / snip_show) со снимком экрана,
@@ -149,7 +149,7 @@ async function start() {
 let started = false;
 const go = () => { if (started) return; started = true; start(); };
 if (window.pywebview && window.pywebview.api) setTimeout(go, 50); else addEventListener("pywebviewready", go);
-setTimeout(go, 1500);                                       // открыли не в окне YaPro Katya_3 Осмысление (проверки) — всё равно начать
+setTimeout(go, 1500);                                       // открыли не в окне Катя (проверки) — всё равно начать
 </script>
 </body>
 </html>

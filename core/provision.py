@@ -1,9 +1,9 @@
 """Подключение одним адресом, импорт и экспорт настроек.
 
-Файл-описание (манифест) YaPro Katya_3 Осмысление — JSON:
+Файл-описание (манифест) Катя — JSON:
 {
   "katya3": 1,
-  "name": "YaPro Katya_3 Осмысление Cloud",                          # как показать пользователю
+  "name": "Катя Cloud",                          # как показать пользователю
   "url": "https://katya3.ru/.well-known/katya3.json",  # откуда обновлять (подставляется сам)
   "key": {"required": true, "hint": "Код из личного кабинета"},   # необязательно
   "llm": {"active": "katya3", "profiles": {"katya3": {"name": "...", "kind": "openai",
@@ -70,7 +70,7 @@ def fill_key(obj, key):
 def export_settings(snapshot, include_secrets=False, extra=None):
     """Снимок настроек -> содержимое файла .katya3 (разделы SECTIONS + extra). Ключи и пароли — только по явной
     просьбе (include_secrets): такой файл легко переслать."""
-    data ={"katya3": 1, "name": "Мои настройки YaPro Katya_3 Осмысление", "exported": time.strftime("%Y-%m-%d %H:%M")}
+    data ={"katya3": 1, "name": "Мои настройки Кати", "exported": time.strftime("%Y-%m-%d %H:%M")}
     for k in SECTIONS:
         if k in snapshot:
             data[k] = copy.deepcopy(snapshot[k])
@@ -116,13 +116,13 @@ def fetch_manifest(addr, timeout=8):
             last = f"{url}: HTTP {r.status_code}"
         except (httpx.HTTPError, ValueError) as e:
             last = f"{url}: {e}"
-    raise ProvisionError(f"не нашёл настройки YaPro Katya_3 Осмысление на {base} ({last})")
+    raise ProvisionError(f"не нашёл настройки Кати на {base} ({last})")
 
 
 def validate(data):
-    """Проверить, что это манифест YaPro Katya_3 Осмысление ("katya3": 1) и разделы-словари не испорчены -> data."""
+    """Проверить, что это манифест Катя ("katya3": 1) и разделы-словари не испорчены -> data."""
     if not isinstance(data, dict) or data.get("katya3") != 1:
-        raise ProvisionError("это не файл настроек YaPro Katya_3 Осмысление")
+        raise ProvisionError("это не файл настроек Кати")
     for k in ("llm", "stt", "tts", "audio", "tools", "mcp"):
         if k in data and not isinstance(data[k], dict):
             raise ProvisionError(f"раздел «{k}» повреждён")
@@ -162,7 +162,7 @@ def preview(data, current):
     if data.get("persona"):
         lines.append(f"Персонаж по умолчанию: {data['persona']}")
     need_key = bool((data.get("key") or {}).get("required")) and "${KEY}" in json.dumps(data)
-    return {"name": data.get("name") or "Настройки YaPro Katya_3 Осмысление", "lines": lines, "warnings": warnings,
+    return {"name": data.get("name") or "Настройки Кати", "lines": lines, "warnings": warnings,
             "need_key": need_key, "key_hint": (data.get("key") or {}).get("hint", ""), "source": data.get("url", "")}
 
 

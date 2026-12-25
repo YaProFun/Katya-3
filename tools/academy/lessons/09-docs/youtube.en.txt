@@ -2,7 +2,7 @@ TITLE
 Katya Cloud: your files on every device — and AI answers from them | Katya's AI Academy, lesson 9
 
 DESCRIPTION
-The clause you need is somewhere in forty files — and on your work computer. In YaPro Katya_3 Осмысление, files live in Katya Cloud: they're on all your devices, and Katya answers from them and shows which file the answer came from.
+The clause you need is somewhere in forty files — and on your work computer. In Катя, files live in Katya Cloud: they're on all your devices, and Katya answers from them and shows which file the answer came from.
 
 How it works:
 • Drag files into “My files” → “Katya Cloud”: contracts, manuals, price lists — PDF, Word, Excel, PowerPoint, text and images up to 25 MB.
@@ -17,14 +17,14 @@ How it works:
 0:32 Encrypted: only your devices can read them
 0:43 On every device — and where to find it
 
-YaPro Katya_3 Осмысление is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser). Free: https://katya3.local
+Катя is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser). Free: https://katya3.local
 
 All lessons — the “Katya's AI Academy” playlist.
 
-#YaPro Katya_3 Осмысление #AI #AIassistant #ChatWithPDF #CloudStorage #Productivity
+#Катя #AI #AIassistant #ChatWithPDF #CloudStorage #Productivity
 
 TAGS (comma-separated)
-YaPro Katya_3 Осмысление, Katya, Katya's AI Academy, AI assistant, Katya Cloud, cloud storage, files on all devices, file sync, chat with PDF, AI document search, ask your documents, encrypted cloud, voice assistant, AI for work, productivity
+Катя, Katya, Katya's AI Academy, AI assistant, Katya Cloud, cloud storage, files on all devices, file sync, chat with PDF, AI document search, ask your documents, encrypted cloud, voice assistant, AI for work, productivity
 
 COVER
 09-docs-youtube.en.jpg (1280×720)

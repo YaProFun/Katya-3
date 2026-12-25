@@ -1,5 +1,5 @@
 """«Идеи Кати» в программе (0.59): что сделать дальше — решаем вместе. Студия и виджет ходят сюда, отсюда — на сайт
-(cloud.php ?p=/ideas…). Голос — с устройства: X-YaPro Katya_3 Осмысление-Dev — номер этого компьютера в синхронизации (сайт хранит только
+(cloud.php ?p=/ideas…). Голос — с устройства: X-YaPro_Katya_3-Dev — номер этого компьютера в синхронизации (сайт хранит только
 отпечаток). Стоп-кран «Ничего не уходит в интернет» — не ходим."""
 import httpx
 
@@ -13,14 +13,14 @@ class IdeasError(Exception):
 def call(url, dev, path, params=None, body=None, timeout=15):
     import egress
     if egress.local_only():
-        raise IdeasError("включён режим «Ничего не уходит в интернет» — идеи живут на сайте YaPro Katya_3 Осмысление")
+        raise IdeasError("включён режим «Ничего не уходит в интернет» — идеи живут на сайте Кати")
     p = {"p": path, **{k: v for k, v in (params or {}).items() if v not in (None, "")}}
-    h = {"X-YaPro Katya_3 Осмысление-Dev": dev}
+    h = {"X-YaPro_Katya_3-Dev": dev}
     try:
         r = (httpx.post(base_of(url), params=p, json=body or {}, headers=h, timeout=timeout) if body is not None
              else httpx.get(base_of(url), params=p, headers=h, timeout=timeout))
     except httpx.HTTPError as e:
-        raise IdeasError(f"сайт YaPro Katya_3 Осмысление не ответил: {e}") from e
+        raise IdeasError(f"сайт Кати не ответил: {e}") from e
     try:
         d = r.json()
     except ValueError:

@@ -1,6 +1,6 @@
 """Не мешать компьютеру уснуть (идея №70, 29.10: «Windows 11 не уходит в сон — powercfg /requests показал: сон держит
 аудиопоток микрофона, открытый pythonw.exe»). Открытый микрофон — это «аудиопоток в работе», и Windows не засыпает,
-пока он открыт. YaPro Katya_3 Осмысление отпускает микрофон, когда компьютер и так вот-вот уснёт: человек не трогал мышь и клавиатуру
+пока он открыт. Катя отпускает микрофон, когда компьютер и так вот-вот уснёт: человек не трогал мышь и клавиатуру
 почти столько, сколько стоит «Сон» в параметрах питания, и голоса в микрофоне тоже не было. Тронули мышь — микрофон снова
 открыт. «Сон: никогда» — ничего не меняется. Только Windows: в Linux открытый микрофон сну не мешает."""
 
@@ -122,7 +122,7 @@ def keep_awake(on):
     p = _awake["proc"]
     if on and p is None:
         try:
-            _awake["proc"] = subprocess.Popen(["systemd-inhibit", "--what=sleep:idle", "--who=YaPro Katya_3 Осмысление", "--why=Идёт Дозор",
+            _awake["proc"] = subprocess.Popen(["systemd-inhibit", "--what=sleep:idle", "--who=Катя", "--why=Идёт Дозор",
                                                "--mode=block", "sleep", "infinity"],
                                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except (OSError, ValueError):

@@ -3,7 +3,7 @@
 <head>
 <base href="hud.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
-<title>YaPro Katya_3 Осмысление</title>
+<title>YaPro_Katya_3</title>
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/skins.css">
 <style>
@@ -802,11 +802,11 @@
     <button class="btn" id="b-rst" hidden title="Катя отдыхает: не слушает и не говорит, напоминания ждут. Нажмите — вернуть сейчас"><svg viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.6M8 3.5c-.6.9.6 1.6 0 2.5M11.5 3.5c-.6.9.6 1.6 0 2.5"/></svg><span id="b-rst-t">отдыхаю</span></button>
     <button class="btn" id="b-tm" hidden title="Текстовый режим: голос и микрофон выключены. Нажмите — включить голос"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5h1M10.5 10.5h1M14 10.5h1M17 10.5h0M7.5 14h9"/></svg><span>голос выключен</span></button>
     <button class="btn" id="b-lo" hidden title="Ничего не уходит в интернет: стоп-кран включён. Выключить — студия → «Безопасность»"><svg viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.6c0 4.2 2.9 7.7 7 9.2 4.1-1.5 7-5 7-9.2V6z"/><path d="m9 12 2.2 2.2L15.3 10"/></svg></button>
-    <button class="btn" id="b-bug" title="Сообщить о проблеме — сниму экран и открою форму жалобы"><svg viewBox="0 0 24 24"><rect x="6.5" y="7" width="11" height="14.5" rx="5.5"/><path d="M8.8 7.6a3.2 3.2 0 0 1 6.4 0M12 11.5v10M6.5 12.5H2.5M21.5 12.5h-4M6.8 17.5 3 19.8M17.2 17.5l3.8 2.3M7.5 9.2 4 6.5M16.5 9.2 20 6.5"/></svg></button>
-    <!-- обновление одним нажатием (24.10, владелец: «возле жучка не хватает значка обновления») -->
-    <button class="btn" id="b-upd" title="Обновления — проверить и обновить одним нажатием" aria-label="Обновления"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-    <!-- «Идеи Кати» (0.59, владелец 28.10: «возле жучка — прислать идею и проголосовать») -->
-    <button class="btn" id="b-idea" title="Идеи Кати — предложить свою и поддержать чужие"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+    <button class="btn" id="b-bug" hidden title="Сообщить о проблеме — сниму экран и открою форму жалобы"><svg viewBox="0 0 24 24"><rect x="6.5" y="7" width="11" height="14.5" rx="5.5"/><path d="M8.8 7.6a3.2 3.2 0 0 1 6.4 0M12 11.5v10M6.5 12.5H2.5M21.5 12.5h-4M6.8 17.5 3 19.8M17.2 17.5l3.8 2.3M7.5 9.2 4 6.5M16.5 9.2 20 6.5"/></svg></button>
+    <!-- обновление одним нажатием (№326): скрыто — раздел «О программе» выключен -->
+    <button class="btn" id="b-upd" hidden title="Обновления — проверить и обновить одним нажатием" aria-label="Обновления"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    <!-- «Идеи Кати» скрыто (раздел выключен) -->
+    <button class="btn" id="b-idea" hidden title="Идеи Кати — предложить свою и поддержать чужие"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
   </div>
   <div id="corner">
     <!-- блокнот у виджета (20.10): вкладки, ссылки, картинки, таблицы, задачи — выезжает рядом, синхронизируется (ui/pad.html) -->
@@ -821,7 +821,7 @@
     <button class="btn" id="b-mic" title="Выключить микрофон"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button class="btn" id="b-voice" title="Отвечать только текстом"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
     <button class="btn" id="b-type" title="Написать вопрос"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button>
-    <span class="sep"></span><button class="btn" id="b-team" title="Кто отвечает — выбрать персонажа"><i id="team-dot" class="gi"></i><svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><span class="sep"></span>
+    <span class="sep"></span><button class="btn" id="b-team" hidden title="Кто отвечает — выбрать персонажа"><i id="team-dot" class="gi"></i><svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><span class="sep"></span>
     <button class="btn" id="b-cal" title="Календарь: дела, деньги, напоминания"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></svg></button>
     <button class="btn" id="b-notes" title="Заметки: все записи, поиск, фото и файлы"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M14.5 3.5v4h4M9 12h6M9 15.5h6M9 9h2.5"/></svg></button>
     <!-- чат — рядом с настройками, значок «разговор» из двух облачков (20.10: «иконка чата не нравится, поставить у шестерёнки») -->
@@ -872,6 +872,7 @@ function applyLook(ui) {                      // тема карточки и о
   applyZoom(ui);
   lookOn = ui.cursor_look === true;
   if (!lookOn) { clearTimeout(lookT); entity.look(null); }   // выключено — сразу прямо
+  if (window.Katya3Face) Katya3Face.set((ui && ui.face) || null);   // «Формирование лица»: черты портрета (студия → Оформление)
 }
 /* Курсор над виджетом — персонаж смотрит на него: взгляд и лёгкий сдвиг лица (Katya3Entity.look, вдвое слабее, чем на
    телефоне). Только если включено в студии: «Оформление» → «Портрет смотрит на курсор» (ui.cursor_look; прежний ui.tilt был включён по умолчанию — не используем); по умолчанию — нет
@@ -1009,7 +1010,7 @@ function setState(s) {
   else if (LABEL[s]) { say.textContent = LABEL[s]; say.title = ""; }
   else if (radioNow && (s === "idle" || s === "muted")) { say.innerHTML = ""; const b = document.createElement("b"); b.textContent = "♪ " + radioNow; say.appendChild(b); say.title = "Играет радио. «Пауза», «дальше», «выключи музыку»"; }
   else {
-    say.innerHTML = ""; say.title = ""; const b = document.createElement("b"); b.textContent = current ? current.name : "YaPro Katya_3 Осмысление"; say.appendChild(b);
+    say.innerHTML = ""; say.title = ""; const b = document.createElement("b"); b.textContent = current ? current.name : "Катя"; say.appendChild(b);
     // имя образа у имени не пишем (владелец 21.11: «надпись не нужна… дизайн становится сложным и грязным»); образ виден
     // по лицу, а название — в кружках выбора (стрелка у имени)
     if (hasLooks()) { say.insertAdjacentHTML("beforeend", '<svg class="lkc" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>'); say.title = "Образ — нажмите, чтобы выбрать"; }
@@ -1355,7 +1356,7 @@ function topupBtn() {
 // автоподключение (0.69): после нескольких разговоров — один раз попросить контакт, по желанию (core _contact_maybe)
 function contactAsk() {
   if (mode !== "card" || state !== "idle" && state !== "listening") return;
-  showCap(null, "Мы подключили вас к мозгу YaPro Katya_3 Осмысление без анкеты. Оставите контакт? Если что-то сломается — разработчик сможет вам ответить. Это по желанию.", false);
+  showCap(null, "Мы подключили вас к мозгу Катя без анкеты. Оставите контакт? Если что-то сломается — разработчик сможет вам ответить. Это по желанию.", false);
   const row = document.createElement("div"); row.className = "repask";
   const yes = document.createElement("button"); yes.className = "rep"; yes.textContent = "Оставить контакт";
   const no = document.createElement("button"); no.className = "rep"; no.textContent = window.t("hud.not_now");
@@ -1560,8 +1561,8 @@ core.on("hello", d => {
   step(() => setLocal(d.settings.privacy && d.settings.privacy.local_only));
   step(() => { micBtn(muted); setTextOnly(d.settings.tts && d.settings.tts.text_only); });
   step(() => { setRadio(d.radio); setState(d.state); note(d.status); });
-  if (!d.settings.llm.active && (d.settings.ui || {}).intro !== "") { showCap("", d.settings.llm.trial === false ? "Чтобы я могла отвечать, меня нужно один раз подключить — без регистрации, на старте подарок: студия → «Мозг» → «Подключить мозг YaPro Katya_3 Осмысление»."
-    : "Спросите меня что-нибудь — отвечу и без настройки, пока коротко. Напоминания, поиск и дела — после подключения мозга (на старте подарок): студия → «Мозг» → «Подключить мозг YaPro Katya_3 Осмысление».", true); }
+  if (!d.settings.llm.active && (d.settings.ui || {}).intro !== "") { showCap("", d.settings.llm.trial === false ? "Чтобы я могла отвечать, меня нужно один раз подключить — без регистрации, на старте подарок: студия → «Мозг» → «Подключить мозг Кати»."
+    : "Спросите меня что-нибудь — отвечу и без настройки, пока коротко. Напоминания, поиск и дела — после подключения мозга (на старте подарок): студия → «Мозг» → «Подключить мозг Кати».", true); }
 })
 .on("offline", () => { setState("offline"); })
 .on("reminders", e => tmrSet(e.items))
@@ -1720,7 +1721,7 @@ setInterval(() => {
     const starting = Date.now() - pageAt < 150000 || Date.now() - restarting < 120000;
     if (sec <= 6) return health("");
     if (starting || sec < 90) return health(window.t("hud.st.starting"), false, false, true);
-    return health("YaPro Katya_3 Осмысление долго не запускается. Можно перезапустить — настройки и разговор сохранятся.", false, true);
+    return health("Катя долго не запускается. Можно перезапустить — настройки и разговор сохранятся.", false, true);
   }
   offlineSince = 0;
   const now = Date.now();
@@ -1751,11 +1752,11 @@ let cmpUntil = 0, cmpText = "";                          // «облако от�
 core.on("cloud_cmp", e => { cmpText = (e && e.text) || ""; cmpUntil = cmpText ? Date.now() + 40000 : 0; if (cmpText) health(cmpText); });
 let ownSlow = false;                                     // своя модель молчит дольше 40 с (ядро: own_slow)
 core.on("own_slow", e => { ownSlow = !!(e && e.on); });
-/* 30.11: «Ответить через YaPro Katya_3 Осмысление» — тот же вопрос один раз облаку; после ответа ядро скажет, кто был медленным */
+/* 30.11: «Ответить через Катю» — тот же вопрос один раз облаку; после ответа ядро скажет, кто был медленным */
 function cloudBtn() {
   const el = $("health"); if (el.querySelector("button.cloud")) return;
-  const b = document.createElement("button"); b.className = "stop cloud"; b.type = "button"; b.textContent = "Ответить через YaPro Katya_3 Осмысление";
-  b.title = "Этот вопрос — облаку YaPro Katya_3 Осмысление, один раз. Своя модель останется выбранной";
+  const b = document.createElement("button"); b.className = "stop cloud"; b.type = "button"; b.textContent = "Ответить через Катю";
+  b.title = "Этот вопрос — облаку Кати, один раз. Своя модель останется выбранной";
   b.onclick = (ev) => { ev.stopPropagation(); ownSlow = false; core.call("ask_cloud").catch(() => {}); health(""); };
   el.appendChild(b);
 }
@@ -1918,11 +1919,11 @@ $("b-mic").onclick = guard($("b-mic"), () => core.call("mute", { on: !muted }).t
 /* Кнопки разделов (30.10, пользователь): первое нажатие — студия на разделе, второе подряд — студия сворачивается */
 const studioToggle = (page) => { const a = api(); if (!a) return; if (a.toggle_settings) a.toggle_settings(page); else a.open_settings(page); };
 $("b-set").onclick = () => { const a = api(); if (a) a.open_settings(); };
-/* YaPro Katya_3 Осмысление Облако: заряд на исходе — мягкая строка в виджете (нажать — студия, «Мозг») */
+/* Катя Облако: заряд на исходе — мягкая строка в виджете (нажать — студия, «Мозг») */
 core.on("cloud", c => {
   const el = $("cloudlow"), show = c && c.connected && c.active && (c.low || c.empty || c.frozen);
   el.className = show ? "on" + (c.empty || c.frozen ? " empty" : "") : "";
-  el.textContent = !show ? "" : c.frozen ? (c.site ? "Доступ к ИИ на сайте приостановлен" : "Ключ YaPro Katya_3 Осмысление приостановлен")
+  el.textContent = !show ? "" : c.frozen ? (c.site ? "Доступ к ИИ на сайте приостановлен" : "Ключ Кати приостановлен")
     : c.empty ? (c.site ? window.t("hud.bal.empty_site") : window.t("hud.bal.empty"))
     : `ИИ-баланс: ${c.site ? (c.balance_text || c.balance + " тал.") : c.percent + "%"} — скоро пополнить`;
 });
@@ -1932,13 +1933,13 @@ let annHidden = 0;
 function annSet(it) {
   const el = $("annb"); if (!it || it.id <= annHidden) { el.className = ""; return; }
   el.dataset.id = it.id; el.dataset.upd = annUpd(it) ? "1" : ""; el.className = "on" + (it.level === "warn" ? " warn" : "");
-  $("annb-t").textContent = (it.level === "warn" ? "⚠️ " : "📣 ") + (it.title || it.text || "Новость YaPro Katya_3 Осмысление");
+  $("annb-t").textContent = (it.level === "warn" ? "⚠️ " : "📣 ") + (it.title || it.text || "Новость Катя");
 }
 core.on("ann", e => annSet(e.item));
 core.on("hello", () => setTimeout(() => core.call("ann").then(r => annSet((r.items || []).find(i => i.id > (r.seen || 0)))).catch(() => {}), 1500));
 /* владелец 04.12: «нажал на „Вышла новая версия“ — оказался в студии, там ещё раз „Обновить“, а значок у жучка ставит
    сразу». Объявление об обновлении — то же, что значок: ставит новую версию здесь же (Linux спросит пароль, как и у значка) */
-const annUpd = it => it && (it.kind === "update" || /^Вышла новая версия YaPro Katya_3 Осмысление/.test(it.title || ""));
+const annUpd = it => it && (it.kind === "update" || /^Вышла новая версия Кати/.test(it.title || ""));
 $("annb").onclick = () => {
   const el = $("annb"), id = +(el.dataset.id || 0);
   if (el.dataset.upd === "1") {
@@ -2167,9 +2168,9 @@ function showUpd(u) {
     $("upd").textContent = `Обновление до ${f.version} не установилось — нажмите, чтобы открыть установщик`;
     $("upd").onclick = async () => {
       const x = api(); if (!x) return;
-      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте YaPro Katya_3 Осмысление ${f.version} с katya3.pro и запустите установщик`; return; }
+      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте Катя ${f.version} с katya3.pro и запустите установщик`; return; }
       const r = await x.run_installer(f.path).catch(e => ({ ok: false, error: e.message }));
-      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте YaPro Katya_3 Осмысление ${f.version} с katya3.pro`;
+      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте Катя ${f.version} с katya3.pro`;
     };
     return;
   }
@@ -2183,8 +2184,8 @@ function showUpd(u) {
   $("upd").onclick = async () => {
     const x = api(); if (!x || !a) return;
     // страница новее запущенной программы (обновились, а интерфейс не перезапускали) — кнопки установки в ней нет
-    if (typeof x.install_update !== "function") { $("upd").textContent = "Закройте YaPro Katya_3 Осмысление и откройте снова — затем обновите"; return; }
-    $("upd").textContent = navigator.platform.startsWith("Win") ? "Устанавливаю… YaPro Katya_3 Осмысление перезапустится сам" : "Устанавливаю… система спросит пароль";
+    if (typeof x.install_update !== "function") { $("upd").textContent = "Закройте Катя и откройте снова — затем обновите"; return; }
+    $("upd").textContent = navigator.platform.startsWith("Win") ? "Устанавливаю… Катя перезапустится сам" : "Устанавливаю… система спросит пароль";
     updating = Date.now();
     const r = await x.install_update(a.path).catch(e => ({ ok: false, error: e.message }));
     if (!r.ok) { $("upd").textContent = `Не получилось: ${r.error} — нажмите, чтобы попробовать снова`; updating = 0; return; }
@@ -2297,10 +2298,10 @@ function setMode(m, auto = false) {
 }
 $("b-team").onclick = async (e) => {
   e.stopPropagation();
-  if (!personas.length) {                    // №587: списка нет — не открываем пустую полосу, а спрашиваем ядро заново
+  if (!personas.length) {
     try { const d = await core.call("hello"); if (Array.isArray(d.personas) && d.personas.length) { personas = d.personas; applyPersona(d.persona); } } catch (err) { }
-    if (!personas.length) { showErr(new Error("Список персонажей не загрузился — откройте студию → «Персонажи»")); return; }
   }
+  if (!personas.length) return;
   $("team").classList.toggle("show");
 };
 document.addEventListener("click", (e) => { if (!e.target.closest("#team")) $("team").classList.remove("show"); });

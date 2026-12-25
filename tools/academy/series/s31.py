@@ -187,7 +187,7 @@ HTML = PROBLEM + """
       <div class="chk" id="chk">""" + "".join(f'<span><i>✓</i>{t}</span>' for t in STEPS) + """</div>
       <div class="row"><i>📱</i>Гость: меню, заказ, официант, счёт, Катя<em>по QR, без приложения</em></div>
       <div class="row"><i>✋</i>Официант: вызов в Telegram, «Беру»<em>гость видит, кто идёт</em></div>
-      <div class="row"><i>☁️</i>Работает на сервере YaPro Katya_3 Осмысление<em class="ok">компьютер можно выключить</em></div></div>
+      <div class="row"><i>☁️</i>Работает на сервере Кати<em class="ok">компьютер можно выключить</em></div></div>
   </div>
   <div class="layer" id="Gp"><div class="phone gp"><div class="scr" id="gs">
     <div class="gh"><span class="tb">Стол 5</span><span class="ln2" id="lng">RU · EN</span></div>

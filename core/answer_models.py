@@ -14,7 +14,7 @@ class ModelsMixin:
         log.warning("Своя модель %s отвечает медленно: первые слова через %.0f с", prof.get("model") or url, sec)
         self.note(f"Модель на этом компьютере начала отвечать только через {round(sec)} с — ей не хватает мощности (нужна "
                   "видеокарта или модель полегче). Возьмите лёгкую (в Ollama: qwen3:1.7b или qwen2.5:3b) или подключите облако "
-                  "YaPro Katya_3 Осмысление — студия → «Мозг».")
+                  "Катя — студия → «Мозг».")
 
     def _coder_brain(self, prof):
         """№370 (28.10): «мозг» — модель для программирования (qwen2.5-coder:7b): по-русски отвечает плохо, сбивается на
@@ -66,7 +66,7 @@ class ModelsMixin:
 
     def _trial_llm(self):
         """Пробный разговор сайта (cloud.php ?p=/trial/chat/completions) — мозг на первые минуты, пока свой не подключён:
-        без ключа и настройки, без действий (напоминания, поиск — после «Подключить мозг YaPro Katya_3 Осмысление»), с пределами сайта (12 ответов
+        без ключа и настройки, без действий (напоминания, поиск — после «Подключить мозг Кати»), с пределами сайта (12 ответов
         в час с адреса). Выключатель — llm.trial: false. При вводе из wav (проверки) — только с KATYA3_TRIAL. -> профиль или None."""
         if self.s.get("llm", "trial") is False or (self.wav_input and not os.environ.get("KATYA3_TRIAL")):
             return None
@@ -74,10 +74,10 @@ class ModelsMixin:
         url = self.s.get("cloud", "url") or C.DEFAULT_URL
         if not getattr(self, "_trial_said", False):
             self._trial_said = True
-            log.info("🧠 Мозг не подключён — отвечаю пробным разговором YaPro Katya_3 Осмысление (без действий)")
+            log.info("🧠 Мозг не подключён — отвечаю пробным разговором Катя (без действий)")
             self.emit("trial", on=True)
         self.health_use("trial")
-        return {"name": "Пробный разговор YaPro Katya_3 Осмысление", "kind": "openai", "base_url": C.api_base(url) + "/trial", "api_key": "",
+        return {"name": "Пробный разговор Катя", "kind": "openai", "base_url": C.api_base(url) + "/trial", "api_key": "",
                 "model": "trial", "trial": True, "max_tokens": 450}
 
     def llm_profile(self):
@@ -97,7 +97,7 @@ class ModelsMixin:
         """Ошибка, которую Legasy Brain 🧠 объяснило само («заряд закончился», «лимит на сегодня») -> True.
         Такую ошибку говорим как есть и не повторяем запрос без инструментов. Тексты — от сервера облака (cloud.php)."""
         from cloud import is_cloud
-        return is_cloud(prof) and bool(re.match(r"(Заряд|Ключ) YaPro Katya_3 Осмысление|Талер|На счёте katya3\.pro|На сегодня лимит|Слишком много|Сейчас у YaPro Katya_3 Осмысление много людей|В пробном разговоре|Пробовать YaPro Katya_3 Осмысление сейчас", str(e)))
+        return is_cloud(prof) and bool(re.match(r"(Заряд|Ключ) Катя|Талер|На счёте katya3\.pro|На сегодня лимит|Слишком много|Сейчас у Кати много людей|В пробном разговоре|Пробовать Катя сейчас", str(e)))
 
     def _cloud_fallback(self, prof, e):
         """Запасной мозг для облака: «Мозг» → карточка облака → «Если облако не отвечает» -> профиль или None
@@ -118,14 +118,14 @@ class ModelsMixin:
     def _own_fallback(self, prof, e):
         """Своя модель (LM Studio, Ollama, свой сервер) не отвечает — не включена или сервер выключен (29.10, пакет:
         «своя модель · нет связи» — 107 за неделю; у 270 компьютеров из 820 мозг есть, а ответа не было ни разу).
-        Включено «Мозг» → «Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление» и мозг YaPro Katya_3 Осмысление подключён ->
+        Включено «Мозг» → «Если своя модель не отвечает — отвечать через Катю» и мозг Кати подключён ->
         его профиль; выключено — один раз за запуск подсказка, что сделать. Без согласия вопрос в облако не уходит:
         свою модель часто выбирают ради приватности."""
         from cloud import PROFILE_ID, is_cloud
         from health import brain_kind, why_kind
         fb = (self.s.get("llm", "profiles") or {}).get(PROFILE_ID)
         # 15.11 (владелец: «вставить ключ Gemini, потом Kimi или GLM… пусть Катя поработает на нём»): сервис по ключу не
-        # ответил — нет связи, кончились деньги, ключ отозван, сервис лёг — отвечает мозг YaPro Katya_3 Осмысление, и одной фразой — почему.
+        # ответил — нет связи, кончились деньги, ключ отозван, сервис лёг — отвечает мозг Кати, и одной фразой — почему.
         # Вопрос и так уходил в интернет чужому сервису; выключить — «Кто чем думает» → «Подстраховка» (llm.key_fallback)
         why = why_kind(e)
         if not is_cloud(prof) and fb and brain_kind(prof) == "cloud" and why in ("connect", "timeout", "key", "balance", "server", "busy") \
@@ -133,23 +133,23 @@ class ModelsMixin:
             svc = str(prof.get("name") or prof.get("model") or "сервис").split(" — ")[0]
             what = {"connect": "нет связи", "timeout": "не ответил вовремя", "key": "ключ не подошёл", "balance": "кончились деньги на ключе",
                     "server": "сбой у сервиса", "busy": "сервис перегружен"}[why]
-            log.warning("Сервис по ключу «%s» не ответил (%s) — отвечает мозг YaPro Katya_3 Осмысление", svc, e)
-            self.note(f"«{svc}» не ответил ({what}) — ответила через YaPro Katya_3 Осмысление.")
+            log.warning("Сервис по ключу «%s» не ответил (%s) — отвечает мозг Кати", svc, e)
+            self.note(f"«{svc}» не ответил ({what}) — ответила через YaPro_Katya_3.")
             threading.Timer(20, lambda: self.note("")).start()
             mode = (self.s.get("llm", "tools_modes") or {}).get(self._tools_key(fb))
             return dict(fb, tools_mode=mode) if mode in ("native", "prompt") else dict(fb)
         if is_cloud(prof) or brain_kind(prof) not in ("local", "server") or why != "connect":
             return None
         if self.s.get("llm", "own_fallback") and fb:
-            log.warning("Своя модель не отвечает (%s) — отвечает мозг YaPro Katya_3 Осмысление", e)
-            self.note("Своя модель не отвечает — ответила через YaPro Katya_3 Осмысление. Запустите LM Studio или Ollama, и я вернусь к ней.")
+            log.warning("Своя модель не отвечает (%s) — отвечает мозг Кати", e)
+            self.note("Своя модель не отвечает — ответила через YaPro_Katya_3. Запустите LM Studio или Ollama, и я вернусь к ней.")
             threading.Timer(20, lambda: self.note("")).start()
             mode = (self.s.get("llm", "tools_modes") or {}).get(self._tools_key(fb))
             return dict(fb, tools_mode=mode) if mode in ("native", "prompt") else dict(fb)
         if not getattr(self, "_own_fb_hinted", False):
             self._own_fb_hinted = True
             self.note("Своя модель не отвечает: запустите LM Studio или Ollama (модель должна быть загружена). Чтобы в такие "
-                      "минуты отвечал мозг YaPro Katya_3 Осмысление — студия → «Мозг» → «Если своя модель не отвечает».")
+                      "минуты отвечал мозг Кати — студия → «Мозг» → «Если своя модель не отвечает».")
         return None
 
     def _tools_key(self, prof):
@@ -195,7 +195,7 @@ class ModelsMixin:
                 self._probing.discard(key)
         threading.Thread(target=run, name="probe-tools", daemon=True).start()
 
-    CLOUD_OFFER_SEC = 40        # своя модель молчит дольше — «Ответить через YaPro Katya_3 Осмысление» в виджете (commands_brain ask_cloud)
+    CLOUD_OFFER_SEC = 40        # своя модель молчит дольше — «Ответить через Катю» в виджете (commands_brain ask_cloud)
 
     def _wait_watch(self, turn):
         """№446 (ПК 0.76, 31.10: «неимоверно долго отвечает, устал ждать, непонятно, что не так»): «Думаю…» висело 5 минут,
@@ -232,7 +232,7 @@ class ModelsMixin:
                     threading.Thread(target=ask_diag, args=(info["base"], info.get("model")), name="ollama-diag", daemon=True).start()
                 self.note(wait_hint(sec, info, getattr(turn, "think_auto", False), diag[0]))
                 if asked[0] and not offered[0] and sec >= self.CLOUD_OFFER_SEC and not getattr(turn, "cloud_cmp", None):
-                    from cloud import PROFILE_ID          # своя модель молчит долго — виджет предложит «Ответить через YaPro Katya_3 Осмысление»
+                    from cloud import PROFILE_ID          # своя модель молчит долго — виджет предложит «Ответить через Катю»
                     if (self.s.get("llm", "profiles") or {}).get(PROFILE_ID):
                         offered[0] = True
                         self.emit("own_slow", on=True)
@@ -249,7 +249,7 @@ class ModelsMixin:
                 self.emit("own_slow", on=False)
 
     def _net_closed(self):
-        """«Сеть Кати» не для этого разговора: детский режим или «Для старших» — только главный мозг YaPro Katya_3 Осмысление."""
+        """«Сеть Кати» не для этого разговора: детский режим или «Для старших» — только главный мозг YaPro_Katya_3."""
         try:
             kids = getattr(self, "kids", None)
             if kids and kids.on():

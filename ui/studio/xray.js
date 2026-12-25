@@ -7,7 +7,7 @@
    (core/xray.py: xray_get). */
 const XR = { cur: null, sel: "route" };
 const XR_PARTS = [["sys", "Правила и персонаж"], ["tools", "Описания действий"], ["prof", "О человеке"], ["hist", "Разговор"], ["ask", "Справка к вопросу"]];
-const XR_KIND = { katya3: "облако YaPro Katya_3 Осмысление", cloud: "сервис по ключу", local: "своя модель", server: "сервер YaPro Katya_3 Осмысление дома", none: "мозг не подключён" };
+const XR_KIND = { katya3: "облако Кати", cloud: "сервис по ключу", local: "своя модель", server: "сервер Кати дома", none: "мозг не подключён" };
 const XR_ST = { heard: "Услышала", route: "Поняла", prompt: "Собрала", model: "Модель", acts: "Сделала", checks: "Проверила", answer: "Ответила" };
 const XR_ICO = {
   heard: '<path d="M12 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5v3"/>',
@@ -143,7 +143,7 @@ function xrDetail(r, k) {
   if (k === "model") {
     if (!m) return `<h3>Модель</h3><p class="xr-mute">Не понадобилась — ответила быстрая команда.</p>`;
     return `<h3>Кто думал</h3><dl class="xr-dl"><dt>Модель</dt><dd><code>${escH(m.model || "")}</code></dd><dt>Профиль</dt><dd>${escH(m.name || "")}</dd>`
-      + (m.served ? `<dt>Ответил</dt><dd>${escH(m.served)}</dd>` : "")   // облако YaPro Katya_3 Осмысление: кто ответил на самом деле (21.11)
+      + (m.served ? `<dt>Ответил</dt><dd>${escH(m.served)}</dd>` : "")   // облако Кати: кто ответил на самом деле (21.11)
       + `<dt>Где думает</dt><dd>${escH(XR_KIND[m.kind] || m.kind || "")}</dd><dt>Окно</dt><dd>${m.window ? xrTok(m.window) + " токенов" : "неизвестно"}</dd>`
       + (r.answer && r.answer.tokens ? `<dt>Токены</dt><dd>${Object.entries(r.answer.tokens).map(([a, b]) => `${a} ${xrTok(b)}`).join(", ")}</dd>` : "") + `</dl>` + xrLog(r, "model");
   }

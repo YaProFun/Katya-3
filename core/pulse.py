@@ -70,7 +70,7 @@ class SimpleStream:
     """Один поток PCM s16le mono. record=True — запись с источника, иначе воспроизведение. device "" — по умолчанию.
     Вызовы блокирующие: read() ждёт, пока наберётся n байт, write() — пока есть место в буфере."""
 
-    def __init__(self, rate, record, device="", name="YaPro Katya_3 Осмысление", latency_ms=40, channels=1):
+    def __init__(self, rate, record, device="", name="Катя", latency_ms=40, channels=1):
         lib = _simple()
         spec = _Spec(PA_SAMPLE_S16LE, rate, channels)     # 2 — стерео: музыка и радио (№374), голос — моно
         bytes_ = int(rate * 2 * channels * latency_ms / 1000)

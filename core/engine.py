@@ -1,4 +1,4 @@
-"""Движок YaPro Katya_3 Осмысление: слушает, думает, говорит, действует. Класс Engine собран из частей-примесей по темам:
+"""Движок Кати: слушает, думает, говорит, действует. Класс Engine собран из частей-примесей по темам:
   engine_base.py — общие импорты и помощники; engine_audio.py — слух и голос; engine_answer.py — ответ и отчёты;
   engine_tools.py — инструменты, напоминания, синхронизация, деньги; engine_music.py — дела и музыка;
   engine_brain.py — лёгкий режим, сеть, облако, «мозг»; engine_remote.py — Telegram и MAX без компьютера;
@@ -238,7 +238,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.toolbox.hooks["persona_folders"] = lambda: [b["path"] for b in ((self.personas.get(self.s.get("persona")) or {})
                                                                             .get("knowledge") or [])
                                                          if b.get("kind") == "folder" and b.get("path")]
-        # поиск по документам: реранкер облака YaPro Katya_3 Осмысление, когда персонаж и так думает облаком (engine_brain._kb_rerank_ok)
+        # поиск по документам: реранкер облака Кати, когда персонаж и так думает облаком (engine_brain._kb_rerank_ok)
         self.toolbox.hooks["kb_rerank"] = lambda: self._kb_rerank if self._kb_rerank_ok() else None
         threading.Thread(target=self.knowledge.watch, name="knowledge-folders", daemon=True).start()
         from writing import Writing
@@ -379,7 +379,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         # запасной путь сработал (katya3.local напрямую не открылся) — сказать один раз, в чат: что случилось и что делать
         net.on_reserve = lambda h: self.chat.notify(
             f"{h} сейчас не открывается напрямую — похоже, его не пускает провайдер или сеть. Я перешёл на запасной путь "
-            "(прокси YaPro Katya_3 Осмысление): облако, вход и обновления работают как обычно. Выключить: студия → «YaPro Katya_3 Осмысление.pro» → «Сеть».")
+            "(прокси Кати): облако, вход и обновления работают как обычно. Выключить: студия → «YaPro_Katya_3.pro» → «Сеть».")
         net.on_proxy_auth = self._proxy_auth_stale
         lan = self.s.get("net", "lan") or {}
         net.set_lan(lan.get("public", ""), lan.get("base", ""), lan.get("id", ""))   # дома — напрямую с первого запроса
@@ -401,7 +401,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         self.cloud.on_paid = lambda pl, c: self.push(self._g("Счёт пополнен"), paid_text(pl, c, self._ui_lang()), telegram=False)
         self.cloud.on_key_gone = self._cloud_key_gone
         self.toolbox.hooks["calendars"] = self.calendars
-        self.toolbox.hooks["katya3_web"] = self._katya3_web          # поиск и страницы через сервер YaPro Katya_3 Осмысление, если сеть режет
+        self.toolbox.hooks["katya3_web"] = self._katya3_web          # поиск и страницы через сервер Кати, если сеть режет
         from backup import Backup
         from version import VERSION as _V
         self.backup = Backup(_CFG, STATE_DIR, self.workspace.root, self.vault, _V)
@@ -529,7 +529,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             self.sshlink.start()                                    # домен не отвечает — к сайту через SSH-туннель
 
     def _ensure_katya_look(self):
-        """Первый запуск: Катерина получает случайный образ, чтобы с самого начала выглядеть по-разному.
+        """Первый запуск: Катя получает случайный образ, чтобы с самого начала выглядеть по-разному.
         Выбор сохраняется в настройках; дальше пользователь меняет его вручную/авто в «Катиной косметичке»."""
         try:
             pid = "katya"
@@ -543,10 +543,10 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             ids = [x["id"] for x in cur["looks"] if x.get("id")] or [x["id"] for x in cur["looks"]]
             pick = random.choice(ids)
             self.s.update({"looks": {**all_, pid: {"look": pick, "auto": False, "generated": True}}})
-            log.info("Катерина: выбран стартовый образ %s", pick)
+            log.info("Катя: выбран стартовый образ %s", pick)
             self.emit("personas", personas=self.personas.public())
         except Exception:  # noqa: BLE001
-            log.debug("не удалось выбрать стартовый образ Катерины", exc_info=True)
+            log.debug("не удалось выбрать стартовый образ Кати", exc_info=True)
 
     def _look_loop(self):
         """Образы (владелец 21.11: «каждый час новый образ»): сменился час — окна получают персонажей заново, у кого «Сама»
@@ -719,7 +719,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         rev = int((m or {}).get("revision") or 0)
         done_rev = int((snap.get("provision") or {}).get("packaged_rev") or 0)
         if m and not provision.is_fresh(snap) and m.get("apply_on_upgrade") and rev > done_rev:
-            # Обновление пакета принесло сервер YaPro Katya_3 Осмысление. Уже настроенному пользователю включаем его,
+            # Обновление пакета принесло сервер Кати. Уже настроенному пользователю включаем его,
             # только если сервер реально отвечает, — иначе рабочая модель сменилась бы на недоступную.
             self.s.update({"provision": {"packaged_rev": rev}})
             threading.Thread(target=self._upgrade_provision, args=(m,), daemon=True).start()
@@ -760,7 +760,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             patch.pop("persona", None)
         provision.apply_patch(self.s, patch)
         self._install_skills(skills)
-        name = m.get("name", "сервер YaPro Katya_3 Осмысление")
+        name = m.get("name", "сервер Кати")
         self.note(f"Подключён {name}. Прежние модели — в студии, раздел «Мозг»." if reachable else
                   f"{name} сейчас недоступен — он добавлен в студию, раздел «Мозг»; включите, когда будет связь.")
         log.info("Обновление: %s %s", name, "подключён" if reachable else "добавлен, но не включён (не отвечает)")
@@ -846,7 +846,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         if len(idea.strip()) < 8:
             raise ValueError("опишите подробнее, что должен уметь навык")
         tools = ", ".join(f"{t['name']} ({t['description'][:60]})" for t in self.toolbox.specs() if not t["name"].startswith("mcp_"))
-        system = ("Ты составляешь навык для голосового ассистента YaPro Katya_3 Осмысление в формате Agent Skills (SKILL.md). "
+        system = ("Ты составляешь навык для голосового ассистента Катя в формате Agent Skills (SKILL.md). "
                   "Ответь ТОЛЬКО JSON-объектом без пояснений: {\"name\": \"латиница-через-дефис\", "
                   "\"description\": \"одна-две фразы: что делает и КОГДА применять (какими словами просят)\", "
                   "\"body\": \"пошаговые инструкции ассистенту на русском, markdown\"}. "
@@ -1089,7 +1089,7 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
             return ""
 
     def _g(self, text):
-        """«Выключил музыку» → «Выключила музыку» у Кати, Эвы и других героинь (только речь самого ассистента); программа
+        """«Выключил музыку» → «Выключила музыку» у Кати (только речь самого ассистента; №1521 — персонаж один); программа
         не по-русски — фраза на её языке (словарь перевода по тексту, core/i18n.tx)."""
         try:                                               # 0.96: программа по-английски — и быстрые ответы без модели;
             import i18n                                    # переводим фразу как она написана в коде, ДО рода персонажа:

@@ -36,5 +36,5 @@ if __name__ == "__main__":
     pc, ph = versions()
     items = notes(pc, ph)
     f = out_dir / f"katya3-notes-{pc}.txt"
-    f.write_text(f"YaPro Katya_3 Осмысление {pc} · телефон {ph}\n" + "\n".join(items) + "\n", encoding="utf-8")
+    f.write_text(f"Катя {pc} · телефон {ph}\n" + "\n".join(items) + "\n", encoding="utf-8")
     print(f)

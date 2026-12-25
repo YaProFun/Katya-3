@@ -1,5 +1,5 @@
 # =============================================================================
-#  KATYA3 STT — распознавание речи GigaAM на видеокарте для приложений YaPro Katya_3 Осмысление.
+#  KATYA3 STT — распознавание речи GigaAM на видеокарте для приложений YaPro_Katya_3.
 #  Положить в /var/www/dwr рядом с остальными compose-файлами, папку server/stt — в /var/www/dwr/src/katya3-stt.
 #  В .env дописать файл в COMPOSE_FILE:  ...:docker-compose.stt.yml
 #  Запуск:  docker compose up -d --build katya3-stt

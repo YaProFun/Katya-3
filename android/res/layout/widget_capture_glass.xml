@@ -16,7 +16,7 @@
         android:layout_height="46dp"
         android:scaleType="fitCenter"
         android:src="@drawable/w_brain"
-        android:contentDescription="YaPro Katya_3 Осмысление слушает"/>
+        android:contentDescription="Катя слушает"/>
     <LinearLayout
         android:layout_width="0dp"
         android:layout_weight="1"

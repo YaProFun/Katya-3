@@ -4,17 +4,18 @@
 const DEF = {
   sync: { on: true },
   persona: "katya", user_name: "", follow: "ask",
-  join: null,                                   // заявка на YaPro Katya_3 Осмысление из приложения: {id, secret, base} — ждём ключ (joinPoll)
+  join: null,                                   // заявка на Катя из приложения: {id, secret, base} — ждём ключ (joinPoll)
   welcome: { on: true, seen: 0, at: 0 },        // «сам замечает»: seen — когда приложение последний раз было на экране, at — когда здоровались
   llm: { kind: "openai", name: "", base_url: "", api_key: "", model: "", disable_thinking: true, temperature: 0.7, cloud: false, title: "", account: false },
   stt: { engine: "system", url: "", key: "", model: "" },
   account: { server: "", login: "", token: "", user: {}, rag_url: "", services: {}, problem: "" },
-  net: { proxy: "", katya3: false, katya3_secret: "", katya3_at: 0, web_via: true },   // прокси для серверов YaPro Katya_3 Осмысление: свой или «прокси YaPro Katya_3 Осмысление»
+  net: { proxy: "", katya3: false, katya3_secret: "", katya3_at: 0, web_via: true },   // прокси для серверов Кати: свой или «прокси Кати»
   kb: {}, accCloud: null, tg: { linked: false },
-  // голос: system — устройства (sys_voice — героинь и по умолчанию, sys_voice_m — героев; пусто — подберём сами), cloud — YaPro Katya_3 Осмысление,
-  // server — свой OpenAI-совместимый сервер (voice / voice_m), eleven — ElevenLabs своим ключом (el_*)
-  tts: { engine: "system", url: "", key: "", model: "", voice: "", voice_m: "", rate: 1.0, sys_voice: "", sys_voice_m: "",
-         el_key: "", el_model: "eleven_flash_v2_5", el_voice_f: "", el_voice_m: "" },
+  // №1521 (23.12): голос один — Катин. system — голос устройства (sys_voice; пусто — подберём женский сами), cloud — Катя,
+  // server — свой OpenAI-совместимый сервер (voice), eleven — ElevenLabs своим ключом (el_voice, el_model).
+  // Прежние пары «героини/герои» (voice_m, sys_voice_m, el_voice_f/el_voice_m) переносятся в один голос миграцией сразу после чтения настроек.
+  tts: { engine: "system", url: "", key: "", model: "", voice: "", rate: 1.0, sys_voice: "",
+         el_key: "", el_model: "eleven_flash_v2_5", el_voice: "" },
   home: { token: "", client_id: "", at: 0 },
   ha: { url: "", token: "", at: 0 },                  // Home Assistant: адрес и долгосрочный токен (только в телефоне и своим устройствам)
   tries: null,                   // «Попробуйте сказать» на пустом экране у новичка: {n — сколько раз спросил сам, off — скрыл}
@@ -29,6 +30,20 @@ const DEF = {
 };
 let S = (() => { try { return Object.assign({}, DEF, JSON.parse(prefGet("settings") || "{}")); } catch (e) { return Object.assign({}, DEF); } })();
 for (const k of ["llm", "stt", "tts", "home", "account", "net", "tg"]) S[k] = Object.assign({}, DEF[k], S[k] || {});
+// №1521: старые настройки с раздельными голосами «героинь» и «героев» → один голос Кати. Поля прошлых версий (voice_f/voice_m,
+// sys_voice_m, el_voice_f/el_voice_m) убираем из S.tts: они не из DEF и без этого остались бы в объекте навсегда
+// №1521: старые настройки с раздельными голосами «героинь» и «героев» → один голос Кати. Поля прошлых версий (voice_f/voice_m,
+// sys_voice_m, el_voice_f/el_voice_m) убираем из tts: они не из DEF и без этого остались бы в объекте навсегда. Вынесено
+// функцией, чтобы проверка tests/android_voice_test.py могла позвать её на старом объекте настроек.
+function migrateTts(t) {
+  if (!t || (t.voice_m === undefined && t.voice_f === undefined && t.sys_voice_m === undefined && t.el_voice_f === undefined && t.el_voice_m === undefined)) return t;
+  if (!t.voice) t.voice = String(t.voice_f || t.voice_m || "").trim();       // сервер голоса: женский (Катя) важнее
+  if (!t.sys_voice) t.sys_voice = t.sys_voice_m || "";                      // голос устройства: раньше sys_voice — героиням, он и Катин
+  if (!t.el_voice) t.el_voice = String(t.el_voice_f || t.el_voice_m || "").trim();
+  delete t.voice_f; delete t.voice_m; delete t.sys_voice_m; delete t.el_voice_f; delete t.el_voice_m;
+  return t;
+}
+migrateTts(S.tts);
 { let raw = {}; try { raw = JSON.parse(prefGet("settings") || "{}") || {}; } catch (e) { }
   if (!raw.features || typeof raw.features !== "object") S.features = Object.keys(raw).length ? { games: true, near: true, meet: true } : Object.assign({}, DEF.features); }
 /* «Сеть Кати» (владелец 14.11, вариант А: «на ноды ничего не приходит» — переключатель у всех был выключен): у НОВОЙ
@@ -66,9 +81,9 @@ const feat = (k) => { const v = (S.features || {})[k]; return v === undefined ? 
 // проверим заново: теперь сначала пробуется запрос без chat_template_kwargs, с функциями полем (так они работают лучше)
 // 22.10, вечер: настоящая причина — сайт превращал пустой {} в схеме функции в [] (cloud.php chat_schema_fix): ещё раз
 if (S.llm.tools_prompt && !S.llm.rej_v3) { delete S.llm.tools_prompt; S.llm.rej_v3 = 1; }
-applyProxy();                                      // прокси для серверов YaPro Katya_3 Осмысление — с первого запроса
+applyProxy();                                      // прокси для серверов Кати — с первого запроса
 function saveS() { llmRemember(); prefSet("settings", JSON.stringify(S)); applyProxy(); setTimeout(startCardCheck, 0); setTimeout(() => { try { noticeSync(); } catch (e) { } }, 0); }
-/* Прежние мозги (отчёт №117, 19.10: «отправил настройки с компьютера — телефон не подключается, и на YaPro Katya_3 Осмысление не вернуться; на
+/* Прежние мозги (отчёт №117, 19.10: «отправил настройки с компьютера — телефон не подключается, и на Катя не вернуться; на
    компьютере между моделями переключаюсь, на телефоне нет»). Подключили другой мозг — прежний запоминается (до 5) и в
    «Мозге» его можно вернуть одной кнопкой. Забыли ключ или вышли из аккаунта — облачные из списка уходят. */
 function llmId(l) { return l && l.base_url && !l.trial ? (l.cloud ? "cloud|" + (l.account ? "acc" : l.api_key || "") : l.base_url.replace(/\/+$/, "") + "|" + (l.model || "")) : ""; }
@@ -83,23 +98,23 @@ function llmRemember() {
   S.llmSaved = list.filter(x => llmId(x) && llmId(x) !== b).slice(0, 5);
   llmSeen = JSON.parse(JSON.stringify(S.llm || {}));
 }
-/* Что можно вернуть: прежние мозги, а для тех, кто подключался до этого списка, — YaPro Katya_3 Осмысление Облако по ключу, что остался у слуха. */
+/* Что можно вернуть: прежние мозги, а для тех, кто подключался до этого списка, — Катя Облако по ключу, что остался у слуха. */
 function llmBack() {
   const out = (S.llmSaved || []).filter(x => !(x.cloud && x.account && !loggedIn()) && !(x.forgot && Date.now() - x.forgot > 30 * 864e5));
   if (!S.llm.cloud && !out.some(x => x.cloud) && /^dw-/.test(S.stt.key || "") && /cloud\.php/.test(S.stt.url || ""))
-    out.push({ cloud: true, base_url: S.stt.url, api_key: S.stt.key, name: "YaPro Katya_3 Осмысление Облако", restore: "key" });
+    out.push({ cloud: true, base_url: S.stt.url, api_key: S.stt.key, name: "Катя Облако", restore: "key" });
   return out;
 }
-function brainNameOf(l) { return l.cloud ? "YaPro Katya_3 Осмысление Облако" + (l.account ? " · по аккаунту" : l.forgot ? ` · забытый ключ …${String(l.api_key || "").slice(-4)}` : "") : `${l.name || l.base_url.replace(/^https?:\/\//, "")}${l.model ? " · " + l.model : ""}${l.got ? ` · с «${l.got}»` : ""}`; }
+function brainNameOf(l) { return l.cloud ? "Катя Облако" + (l.account ? " · по аккаунту" : l.forgot ? ` · забытый ключ …${String(l.api_key || "").slice(-4)}` : "") : `${l.name || l.base_url.replace(/^https?:\/\//, "")}${l.model ? " · " + l.model : ""}${l.got ? ` · с «${l.got}»` : ""}`; }
 async function llmRestore(i) {
   const l = llmBack()[i]; if (!l) return;
   if (l.cloud) await cloudConnect(l.account ? S.account.token : l.api_key, l.base_url.split("?")[0], { account: !!l.account });
   else { S.llm = Object.assign({}, DEF.llm, l); delete S.llm.restore; delete S.llm.got; saveS(); }
   cloudInfo = l.cloud ? cloudInfo : null;
 }
-/* Первый запуск показывает «Подключить мозг YaPro Katya_3 Осмысление» / «У меня есть код». Подключились любым путём (вход аккаунтом, ключ,
+/* Первый запуск показывает «Подключить мозг Кати» / «У меня есть код». Подключились любым путём (вход аккаунтом, ключ,
    код с другого устройства, одобренная заявка) — карточка уходит, Катя говорит, что готова (отчёт №50, 13.10: вошёл
-   логином и паролем, а на экране всё ещё «Подключить мозг YaPro Katya_3 Осмысление» — человек решил, что не подключился). */
+   логином и паролем, а на экране всё ещё «Подключить мозг Кати» — человек решил, что не подключился). */
 /* №454 (01.11, телефон 0.9.16): «ИИ дописывает ответ — и его закрывает баннер „Готово, всё подключено…“». Искали любую
    .start в карточке, так же выглядят и карточки «Звук на нуле — включить и прочитать ответ» (volCard) и «В коде ссылка»:
    после ответа saveS() звал проверку, и она «убирала карточку первого запуска» — затирала ответ. Теперь только своя
@@ -261,7 +276,7 @@ async function reportSend(note, auto, summary, extra) {
   // 1.0.29 (Политика конфиденциальности): «без фраз разговора» — строки с текстом человека и ответами не уходят
   const plog = extra && extra.talk === false ? PLOG.filter(l => !TALK_LINE_RX.test(l)) : PLOG;
   note = String(note || "").trim().slice(0, 2000);
-  let text = [`YaPro Katya_3 Осмысление (телефон) ${info.version || ""} — отчёт ${new Date().toLocaleString("ru-RU")}`,
+  let text = [`YaPro_Katya_3 (телефон) ${info.version || ""} — отчёт ${new Date().toLocaleString("ru-RU")}`,
     `Android ${info.android || ""}; ${info.device || ""}; распознаватель: ${info.recognizer}; голос: ${info.tts}`,
     `TZ: ${(() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return "?"; } })()} (UTC${(() => { const o = -new Date().getTimezoneOffset(); return (o >= 0 ? "+" : "-") + String(Math.floor(Math.abs(o) / 60)).padStart(2, "0") + String(Math.abs(o) % 60).padStart(2, "0"); })()}); UTC ${new Date().toISOString().slice(11, 16)}`, "",
     ...(note ? ["== Со слов человека", note, ""] : []),

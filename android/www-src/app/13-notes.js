@@ -784,7 +784,7 @@ async function homeTool(a) {
    устройств Яндекса (haInfo: type, capabilities on_off/range, properties — показания датчиков; id «ha:<entity_id>»,
    src "ha"), комнаты — области HA (POST /api/template), сценарии — scene.* и script.*. Поэтому разбор фраз, поиск
    устройств и показаний (homeParse, homeMatch, homeRead) — общие; homeGet сливает оба дома, homeAct и запуск сценария
-   отправляют каждое устройство в свой дом. Адрес в своей сети (192.168.…, *.local) — напрямую (D.http без прокси YaPro Katya_3 Осмысление).
+   отправляют каждое устройство в свой дом. Адрес в своей сети (192.168.…, *.local) — напрямую (D.http без прокси Кати).
    Токен — только в телефоне и своим устройствам конвертом (ownShare, сквозное шифрование), в отчётах — «***». */
 const HA_TYPE = { light: "devices.types.light", switch: "devices.types.switch", input_boolean: "devices.types.switch", fan: "devices.types.fan",
   climate: "devices.types.thermostat", cover: "devices.types.openable", media_player: "devices.types.media_device", vacuum: "devices.types.vacuum_cleaner",

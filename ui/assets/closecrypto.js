@@ -130,7 +130,7 @@
     return { v: 1, fd: myDev, k: keys, c: b64e(seal(k, utf8(JSON.stringify(payload)))) };
   }
   function decryptFrom(env, priv, myDev, senderPub) {
-    if ((+env.v || 0) !== 1) throw new Error("сообщение новой версии — обновите YaPro Katya_3 Осмысление");
+    if ((+env.v || 0) !== 1) throw new Error("сообщение новой версии — обновите Катю");
     const w = (env.k || {})[myDev]; if (!w) throw new Error("сообщение не для этого устройства");
     const k = unseal(wrapKey(priv, senderPub, env.fd || "", myDev), b64d(w));
     return JSON.parse(fromUtf8(unseal(k, b64d(env.c || ""))));

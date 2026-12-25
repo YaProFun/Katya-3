@@ -122,7 +122,7 @@ class Drive:
         return token, link, url
 
     def ready(self):
-        """-> "" (можно) или почему нельзя: нет входа/ключа YaPro Katya_3 Осмысление, выключено шифрование."""
+        """-> "" (можно) или почему нельзя: нет входа/ключа Кати, выключено шифрование."""
         token, _, url = self._creds()
         if not token or not url:
             return "nokey"

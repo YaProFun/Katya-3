@@ -2,7 +2,7 @@ TITLE
 Katya at a restaurant: a QR code on every table — menu, order, waiter and the bill | Katya's AI Academy, lesson 31
 
 DESCRIPTION
-A packed hall: guests wave at the waiter, wait for the menu, ask what's vegetarian — and write the review at home? YaPro Katya_3 Осмысление has a business kit, “Café and restaurant”: a QR code on every table, and every guest gets their own Katya.
+A packed hall: guests wave at the waiter, wait for the menu, ask what's vegetarian — and write the review at home? Катя has a business kit, “Café and restaurant”: a QR code on every table, and every guest gets their own Katya.
 
 How it works:
 • A guest points the camera at the QR — the menu opens on their phone, nothing to install: sections, prices, portions, labels “popular”, “spicy”, “vegetarian”.
@@ -14,6 +14,6 @@ How it works:
 • The “Today” screen: the hall by table, waiter response time, orders and ratings. By voice: “Katya, how's the café doing?”
 • Guests from abroad: an English menu in one click.
 • Setup is five steps: studio → “Company” → “Business kits” → “Café and restaurant”. The menu — as text or a file (PDF, Word, photo): Katya sorts it herself. The QR sheet is ready to print.
-• It all runs on the YaPro Katya_3 Осмысление server — you can turn the computer off.
+• It all runs on the Катя server — you can turn the computer off.
 
-#YaPro Katya_3 Осмысление #Katya #restaurant #cafe #QRmenu #AI
+#Катя #Katya #restaurant #cafe #QRmenu #AI

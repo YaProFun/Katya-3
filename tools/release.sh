@@ -1,7 +1,7 @@
 #!/bin/bash
 # Выпуск новой версии ОДНОЙ командой на вашем сервере: собирает пакет Linux (.deb) и установщик Windows (.exe)
 # и сразу выкладывает оба в папку обновлений сайта. Клиенты увидят обновление сами, а установщик Windows
-# будет лежать по прямой ссылке  https://katya3.local/dwrapp/YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe  — целиком, без кусков.
+# будет лежать по прямой ссылке  https://katya3.local/dwrapp/YaPro_Katya_3-Setup-X.Y.Z.exe  — целиком, без кусков.
 #
 #   tar xzf katya3-source-0.13.0.tar.gz && cd katya3-source-0.13.0
 #   tools/release.sh /путь/к/сайту/dwrapp                 # всё сразу
@@ -19,7 +19,7 @@ for a in "$@"; do
 done
 mkdir -p "$DEST"; DEST="$(cd "$DEST" && pwd)"
 VERSION=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' "$ROOT/core/version.py")
-echo "== YaPro Katya_3 Осмысление $VERSION → $DEST"
+echo "== Катя $VERSION → $DEST"
 
 if [ "$DOCKER" = 1 ]; then
   command -v docker >/dev/null || { echo "Нет docker"; exit 1; }
@@ -43,13 +43,13 @@ else
 fi
 
 DEB="$ROOT/dist/katya3-assistant_${VERSION}_all.deb"
-EXE="$ROOT/dist/YaPro Katya_3 Осмысление-Setup-$VERSION.exe"
+EXE="$ROOT/dist/YaPro_Katya_3-Setup-$VERSION.exe"
 [ -f "$DEB" ] && [ -f "$EXE" ] || { echo "Сборка не получилась — пакетов нет в dist/"; exit 1; }
 NOTES=()
 [ -f "$ROOT/RELEASE_NOTES.md" ] && NOTES=(--notes "$(cat "$ROOT/RELEASE_NOTES.md")")
 echo "== Выкладываю на сайт"
 python3 "$ROOT/tools/publish_update.py" "$EXE" "$DEB" "$DEST" "${NOTES[@]}" "${EXTRA[@]}"
-ONL="$ROOT/dist/YaPro Katya_3 Осмысление-Setup-$VERSION-online.exe"
+ONL="$ROOT/dist/YaPro_Katya_3-Setup-$VERSION-online.exe"
 [ -f "$ONL" ] && cp "$ONL" "$DEST/" && echo "Компактный установщик: $(basename "$ONL")"
 echo
 echo "Готово. Ссылки для скачивания (если папка отдаётся как https://katya3.local/dwrapp/):"

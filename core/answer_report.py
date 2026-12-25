@@ -35,9 +35,9 @@ class ReportMixin:
         if self.cloud.key:
             c = self.cloud.refresh()
             if c.get("error") and c.get("percent") is None:
-                add("Заряд YaPro Katya_3 Осмысление Облака", False, c["error"], "Проверьте интернет или ключ в «Мозге».", "brain")
+                add("Заряд Катя Облака", False, c["error"], "Проверьте интернет или ключ в «Мозге».", "brain")
             else:
-                add("Заряд YaPro Katya_3 Осмысление Облака", not c.get("low") and not c.get("empty") and not c.get("frozen"),
+                add("Заряд Катя Облака", not c.get("low") and not c.get("empty") and not c.get("frozen"),
                     f"{c.get('percent', 0)}% · хватит примерно на {c.get('turns', 0)} ответов", c.get("topup") or "Пополните заряд.", "brain",
                     warn=not c.get("empty") and not c.get("frozen"))
         add("Распознавание речи", st.get("stt_ready"), (st.get("stt") or "—") + ("" if st.get("stt_ready") else " — ещё загружается"),
@@ -46,9 +46,9 @@ class ReportMixin:
         try:
             t0 = time.monotonic()
             r = httpx.get(self.updater.url, timeout=6)
-            add("Интернет и сайт YaPro Katya_3 Осмысление", r.status_code < 500, f"на связи, {int((time.monotonic() - t0) * 1000)} мс")
+            add("Интернет и сайт Кати", r.status_code < 500, f"на связи, {int((time.monotonic() - t0) * 1000)} мс")
         except Exception as e:  # noqa: BLE001
-            add("Интернет и сайт YaPro Katya_3 Осмысление", False, f"нет связи ({type(e).__name__})",
+            add("Интернет и сайт Кати", False, f"нет связи ({type(e).__name__})",
                 "Без интернета работают локальные модели; обновления и облако — нет.", "", warn=True)
         try:
             free = _sh.disk_usage(str(STATE_DIR)).free / 2 ** 30
@@ -56,7 +56,7 @@ class ReportMixin:
         except OSError:
             pass
         u = self.updater.public()
-        add("Версия", not u.get("available"), f"YaPro Katya_3 Осмысление {VERSION}" + (f" — есть {(u['available'] or {}).get('version', '') if isinstance(u['available'], dict) else u['available']}"   # №913: не весь словарь
+        add("Версия", not u.get("available"), f"Катя {VERSION}" + (f" — есть {(u['available'] or {}).get('version', '') if isinstance(u['available'], dict) else u['available']}"   # №913: не весь словарь
                                                if u.get("available") else " — последняя"),
             "Обновите: «О программе» → «Обновить».", "about", warn=True)
         if st.get("meeting"):
@@ -81,7 +81,7 @@ class ReportMixin:
             if isinstance(x, list):
                 return [clean(v) for v in x]
             return x
-        lines = [f"YaPro Katya_3 Осмысление {VERSION} — отчёт {datetime.now():%Y-%m-%d %H:%M}", f"Система: {OS_NAME}; Python {platform.python_version()}; "
+        lines = [f"Катя {VERSION} — отчёт {datetime.now():%Y-%m-%d %H:%M}", f"Система: {OS_NAME}; Python {platform.python_version()}; "
                  f"{platform.machine()}; ядер: {os.cpu_count()}",
                  # №937 (21.11: напоминание с Mac на 9:00 пришло на телефон на 6:00) — часовой пояс этого компьютера, как его
                  # видит программа: по нему время напоминаний переводится в общее для всех устройств
@@ -229,7 +229,7 @@ class ReportMixin:
                 pass
         if not desk.is_dir():
             desk = Path.home()
-        out = desk / f"YaPro Katya_3 Осмысление — отчёт {datetime.now():%Y-%m-%d %H-%M}.txt"
+        out = desk / f"Катя — отчёт {datetime.now():%Y-%m-%d %H-%M}.txt"
         out.write_text(text, encoding="utf-8")
         log.info("Отчёт сохранён: %s", out)
         return str(out)
@@ -242,7 +242,7 @@ class ReportMixin:
 
     def report_send(self, note="", auto=False, summary="", shot=None, who="", plain=False, talk=True):
         """«Отправить отчёт разработчику»: отчёт сразу появляется в управлении облаком (cloud.php → «Здоровье»).
-        Ключ YaPro Katya_3 Осмысление — если есть (по нему видно, чей отчёт); без него тоже принимается. shot — снимок экрана (JPEG) и
+        Ключ Кати — если есть (по нему видно, чей отчёт); без него тоже принимается. shot — снимок экрана (JPEG) и
         who — подпись автора: это жалоба (core/health.py). plain — только note и сведения о программе, без журнала
         (ночной разбор, night.py: в журнале есть реплики человека). KATYA3_REPORT_URL — адрес для тестов.
         -> {"id", "secret"}; ошибка связи или отказ сервера — ValueError с понятным текстом."""
@@ -250,7 +250,7 @@ class ReportMixin:
         import httpx
         from cloud import DEFAULT_URL, base_of, norm_key
         note = (note or "").strip()[:2000]
-        text = (f"YaPro Katya_3 Осмысление {VERSION} — {OS_NAME} {platform.machine()}\n\n{note}" if plain
+        text = (f"Катя {VERSION} — {OS_NAME} {platform.machine()}\n\n{note}" if plain
                 else self.build_report(note, tail_lines=600 if auto else 1500, fresh=not shot and not who, **({} if talk else {"talk": False})))
         url = os.environ.get("KATYA3_REPORT_URL") or base_of(self.s.get("cloud", "url") or DEFAULT_URL)
         key = (self.s.get("cloud", "key") or "").strip()

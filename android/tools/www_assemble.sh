@@ -20,7 +20,7 @@ cp "$ROOT/ui/assets/secretpage.js" "$W/"                 # «Сейф»: сек�
 cp "$ROOT/ui/assets/closecrypto.js" "$W/"                # «Близкие»: шифрование — то же, что у компьютера (core/closecrypto.py)
 cp "$ROOT/ui/assets/qrcode.js" "$W/"                     # QR-код приглашения в «Близкие»
 cp "$ROOT/ui/assets/call.js" "$W/"                       # звонки «Близким» (WebRTC) — тот же код, что у компьютера
-cp "$ROOT/ui/assets/codes.js" "$ROOT/ui/assets/vendor/zxing.min.js" "$W/"   # печать YaPro Katya_3 Осмысление (Aztec) и сканер кодов
+cp "$ROOT/ui/assets/codes.js" "$ROOT/ui/assets/vendor/zxing.min.js" "$W/"   # печать Кати (Aztec) и сканер кодов
 cp "$ROOT/ui/assets/refnet.js" "$W/"                     # «Моё созвездие» — приглашённые друзья картиной
 cp "$ROOT/ui/assets/i18n.data.js" "$ROOT/ui/assets/i18n.tx.js" "$ROOT/ui/assets/i18n.js" "$W/"   # языки (0.89): те же словари data/i18n, что у студии
 cp "$ROOT/ui/assets/speechnorm.js" "$W/"                 # числа словами для голоса сервера — как core/speechnorm.py

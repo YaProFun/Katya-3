@@ -39,8 +39,8 @@
 Катя: Guests from abroad? The English menu is one button away, and I answer in the guest's language.
 
 ## how
-Катя: Studio, “Company”, “Business kits” — “Café and restaurant”. You can turn the computer off: it all runs on the YaPro Katya_3 Осмысление server.
+Катя: Studio, “Company”, “Business kits” — “Café and restaurant”. You can turn the computer off: it all runs on the Катя server.
 
 ## end
-Катя: YaPro Katya_3 Осмысление — at katya3.local. | YaPro Katya_3 Осмысление — at katya3 dot pro.
+Катя: Катя — at katya3.local. | Катя — at katya3 dot pro.
 Катя: See you in the next lesson!

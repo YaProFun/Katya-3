@@ -32,7 +32,7 @@ _FF = {}                 # проверенный ffmpeg: {"path"} и слома
 
 
 def _bundled_ffmpeg():
-    """ffmpeg из пакета imageio-ffmpeg (едет с YaPro Katya_3 Осмысление) или None."""
+    """ffmpeg из пакета imageio-ffmpeg (едет с Катей) или None."""
     try:
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
@@ -236,7 +236,7 @@ def capture_camera(device="/dev/video0", timeout=20):
         src = ["-f", "v4l2", "-i", device]
     ff = ffmpeg_path()
     if not ff:
-        raise EyesError("для камеры нужен ffmpeg — переустановите YaPro Katya_3 Осмысление или поставьте: sudo apt install ffmpeg")
+        raise EyesError("для камеры нужен ffmpeg — переустановите Катя или поставьте: sudo apt install ffmpeg")
     # идея №165 (08.11): ffmpeg, убитый по тайм-ауту посреди съёмки, не закрывал камеру — у камеры с микрофоном на одном
     # USB «зависал» общий драйвер. Не успел — сперва просим закончить по-хорошему («q»), и только потом — убить
     p = subprocess.Popen([ff, "-loglevel", "error"] + src + ["-vf", "select=gte(n\\,8)", "-frames:v", "1",

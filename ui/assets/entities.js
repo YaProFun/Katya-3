@@ -34,12 +34,12 @@
   // lv — громкость, k — яркость состояния}, e — сама сущность (состояние и кэш стиля в e._…).
   // Начало координат — центр canvas.
 
-  // Знак YaPro Katya_3 Осмысление из живой нейросети: кольцо с прорезью, собранное из нейронов;
+  // Знак Катя из живой нейросети: кольцо с прорезью, собранное из нейронов;
   // по связям бегут импульсы, срабатывание иногда цепочкой зажигает соседей,
   // вокруг плавают свободные нейроны и подключаются, оказавшись рядом.
   // rng — повторяемый генератор по зерну: сеть у знака всегда одна и та же.
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  const BM = { OUT: 0.62, IN: 0.31, SLOT: 0.078 };   // пропорции фавикона YaPro Katya_3 Осмысление: внутренний квадрат вдвое меньше внешнего
+  const BM = { OUT: 0.62, IN: 0.31, SLOT: 0.078 };   // пропорции фавикона YaPro_Katya_3: внутренний квадрат вдвое меньше внешнего
   function inMark(x, y, pad = 0) {
     const ax = Math.abs(x), ay = Math.abs(y);
     if (ax > BM.OUT - pad || ay > BM.OUT - pad) return false;
@@ -153,7 +153,7 @@
     });
   }
 
-  // Мозг со связями по мотивам фирменной картинки YaPro Katya_3 Осмысление: контур мозга, поверх него сеть нейронов;
+  // Мозг со связями по мотивам фирменной картинки YaPro_Katya_3: контур мозга, поверх него сеть нейронов;
   // по связям бегут импульсы, узлы вспыхивают, вокруг дрейфуют свободные нейроны и подключаются,
   // оказавшись рядом. Голос усиливает импульсы и свечение. В выборе студии (STYLE_NAMES) его нет, как и brandmark.
   const BRAIN = (() => {
@@ -874,13 +874,71 @@
     x.fillStyle = "rgba(255,255,255,0.4)"; x.beginPath(); x.arc(24, 23, 5, 0, TAU); x.fill();
     return c;
   }
+  /* «Формирование лица» (студия → Оформление, ui.face): черты живого портрета настраиваются ползунками.
+     Поправки — множители к исходной геометрии образа (1 = как в оригинале) и сдвиги в единицах лица
+     (шкала портрета 360×360): iris — размер радужки, gap — расстояние между глазами, eyeY — поднять/опустить
+     глаза, mouthW/mouthH — ширина и высота рта, mouthX/mouthY — сдвиг рта, tint — свой цвет радужки
+     (только у образов без собственных файлов радужки). Исходная геометрия не портится: apply() возвращает копию. */
+  const FACE_DEF = { iris: 1, gap: 1, eyeY: 0, mouthW: 1, mouthH: 1, mouthX: 0, mouthY: 0, tint: "" };
+  const FACE_LIM = { iris: [0.7, 1.4], gap: [0.8, 1.25], eyeY: [-10, 10], mouthW: [0.8, 1.25], mouthH: [0.75, 1.35], mouthX: [-14, 14], mouthY: [-14, 14] };
+  const FACE_MUL = { iris: 1, gap: 1, mouthW: 1, mouthH: 1 };
+  let FACE = Object.assign({}, FACE_DEF);
+  function faceRound(v) { return Math.round(v * 1000) / 1000; }
+  const Katya3Face = {
+    DEF: FACE_DEF, LIM: FACE_LIM,
+    get() { return Object.assign({}, FACE); },
+    norm(cfg) {                                   // чужие/битые значения — к обычному виду и в разумные пределы
+      cfg = cfg || {};
+      const o = Object.assign({}, FACE_DEF);
+      for (const k in FACE_LIM) {
+        let v = +cfg[k];
+        if (FACE_MUL[k]) { if (!isFinite(v) || v <= 0) v = FACE_DEF[k]; }
+        else if (!isFinite(v)) v = FACE_DEF[k];
+        o[k] = faceRound(Math.max(FACE_LIM[k][0], Math.min(FACE_LIM[k][1], v)));
+      }
+      const t = String(cfg.tint || "").trim();
+      o.tint = /^#[0-9a-fA-F]{6}$/.test(t) ? t.toLowerCase() : "";
+      return o;
+    },
+    set(cfg) {                                    // сохранить поправки и заставить все портреты перерисоваться
+      const n = this.norm(cfg);
+      let same = true; for (const k in FACE_DEF) if (n[k] !== FACE[k]) { same = false; break; }
+      if (same) return false;
+      FACE = n;
+      this.refresh();
+      return true;
+    },
+    refresh() {                                   // слои перечитать: в кэше LIVE_SETS лежит готовая (старая) геометрия
+      for (const k in LIVE_SETS) delete LIVE_SETS[k];
+      LIVE.forEach(e => { e._live = null; e._paintedReady = false; e._stillAt = 0; e._wake(); });
+    },
+    apply(geo) {                                  // геометрия образа + поправки → новая геометрия (копия)
+      const g = Object.assign({}, geo || {}), Z = FACE;
+      const iris0 = +g.iris || 0;
+      if (Array.isArray(g.eyes) && g.eyes.length && iris0 > 0) {
+        const h = iris0 / 2;
+        let midX = 0, midY = 0;
+        g.eyes.forEach(p => { midX += p[0] + h; midY += p[1] + h; });
+        midX /= g.eyes.length; midY /= g.eyes.length;
+        const size = iris0 * Z.iris;
+        g.eyes = g.eyes.map(p => { const cx = midX + (p[0] + h - midX) * Z.gap, cy = p[1] + h + Z.eyeY; return [faceRound(cx - size / 2), faceRound(cy - size / 2)]; });
+        g.iris = faceRound(size);
+      }
+      const box = (b) => { if (!Array.isArray(b) || b.length !== 4) return b;
+        const w = b[2] * Z.mouthW, hh = b[3] * Z.mouthH;
+        return [faceRound(b[0] + b[2] / 2 + Z.mouthX - w / 2), faceRound(b[1] + b[3] / 2 + Z.mouthY - hh / 2), faceRound(w), faceRound(hh)]; };
+      if (g.mouth) g.mouth = box(g.mouth);
+      if (g.smile) g.smile = box(g.smile);
+      return g;
+    }
+  };
   const LIVE_SETS = {};
   function liveSet(name) {                        // слои загружаются один раз на всё окно
     if (LIVE_SETS[name]) return LIVE_SETS[name];
     const C = LIVE_CONF[name] || {}, pre = C.own ? name + "-" : "";
-    const L = LIVE_SETS[name] = { ready: false, failed: false, soft: !!C.soft, geo: Object.assign({}, LIVE_GEO, C.geo || {}) };
+    const L = LIVE_SETS[name] = { ready: false, failed: false, soft: !!C.soft, geo: Katya3Face.apply(Object.assign({}, LIVE_GEO, C.geo || {})) };
     const load = (f) => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = LIVE_DIR + f; });
-    const cols = C.eyes || LIVE_EYES[name];
+    const cols = C.eyes || LIVE_EYES[name] || (FACE.tint ? [FACE.tint, FACE.tint] : null);   // свой цвет радужки — если у образа нет готовых файлов
     // образы с кадром улыбки (geo.smile): обычная улыбка — тёплая (smile), изредка — широкая (smile-big; владелец 07.12)
     const bigOf = C.own && C.geo && C.geo.smile ? load(pre + "smile-big.webp").catch(() => null) : Promise.resolve(null);
     Promise.all([load(name + ".webp"), load("iris.png"), load(pre + "smile.webp"), C.mask ? load(name + "-eyes.png") : Promise.resolve(null),
@@ -1086,7 +1144,7 @@
     ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, TAU); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
   }
 
-  /* «Лучи»: голос отзывается полосками вокруг портрета (как в первых версиях YaPro Katya_3 Осмысление). Уровня звука один, поэтому
+  /* «Лучи»: голос отзывается полосками вокруг портрета (как в первых версиях Кати). Уровня звука один, поэтому
      «спектр» складывается из медленных волн по кругу, а каждая полоска плавно догоняет свою длину. Слушает — короткие
      и тихие (откликаются на ваш голос), говорит — длинные. Один путь и одно свечение на кадр — дёшево. */
   function voiceBars(g, e) {
@@ -1519,4 +1577,5 @@
 
   window.Katya3Entity = Entity;
   window.Katya3Styles = Object.keys(STYLES);
+window.Katya3Face = Katya3Face;                   // «Формирование лица»: студия (studio/look.js) и виджет (hud.html applyLook)
 })();

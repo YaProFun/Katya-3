@@ -1,4 +1,4 @@
-"""Движок YaPro Katya_3 Осмысление: команды из интерфейса (студия, виджет, телефон).
+"""Движок Кати: команды из интерфейса (студия, виджет, телефон).
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 command(cmd, a) — единый разбор: bridge.py вызывает его по WebSocket в пуле потоков (одновременно может идти
 несколько команд); ответ уходит окну как данные, ValueError — как текст ошибки для человека. Имена команд
@@ -72,13 +72,15 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
         c = k.conf()
         ok, why = k.allowed_now()
         from kids import ALLOW
-        from personas import GALLERY
+        # №1521: друг ребёнка — Катя (conf() уже сводит старый «ugo» к katya)
+        pid = c.get("persona") or "katya"
+        p = self.personas.items.get(pid) or self.personas.items.get("katya") or {}
         return {"on": k.on(), "has_pin": k.has_pin(), "locked": k.locked(), "unlocked": k.unlocked(),
-                "child": c.get("child") or {}, "persona": c.get("persona"), "allow": c.get("allow"), "allow_names": ALLOW,
+                "child": c.get("child") or {}, "persona": pid, "allow": c.get("allow"), "allow_names": ALLOW,
                 "min_weekday": c.get("min_weekday"), "min_weekend": c.get("min_weekend"), "bedtime": c.get("bedtime"),
                 "morning": c.get("morning"), "used": k.used_today(), "limit": k.limit_today(), "left": k.left_today(),
-                "can_talk": ok, "why": why} | ({} if light else {"friend": self.personas.avatar_data_url({"id": c.get("persona") or "ugo"}),
-                "friend_name": (self.personas.items.get(c.get("persona")) or GALLERY.get(c.get("persona") or "") or {}).get("name") or "Совёнок Уго"})
+                "can_talk": ok, "why": why} | ({} if light else {"friend": self.personas.avatar_data_url({"id": pid}),
+                "friend_name": p.get("name") or "Катя"})
 
     def kids_cmd(self, cmd, a):
         """kids_get — состояние и отчёт; kids_pin {pin, old}; kids_unlock {pin}; kids_lock; kids_on {on, pin};
@@ -94,10 +96,10 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
             k.set_pin(a.get("pin"), a.get("old", ""))
         elif cmd == "kids_on":
             if a.get("on"):
-                pid = k.conf().get("persona") or "ugo"
+                # №1521: раньше здесь gallery_add(pid) поднимал Уго; теперь друг ребёнка — только Катя из BUILTIN
+                pid = k.conf().get("persona") or "katya"
                 if pid not in {p["id"] for p in self.personas.all()}:
-                    self.personas.gallery_add(pid)          # друг ребёнка ставится сам, в общей галерее его нет
-                    self.emit("personas", personas=self.personas.public())
+                    pid = "katya"
                 k.set_on(True)
                 self.switch_persona(pid)
                 self.build_spotter()                        # слушаем только его имя
@@ -141,8 +143,8 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
         log.info("🧸 Вне правил: %s", redact(text[:80]))
         if tg is not None and getattr(tg, "paired", lambda: False)():
             try:
-                tg.send(f"🧸 Детский режим: {name} попросил(а) то, что нельзя: «{text[:120]}». Совёнок отказал и "
-                        "предложил спросить вас. Весь разговор — студия → «Для ребёнка».")
+                tg.send(f"🧸 Детский режим: {name} попросил(а) то, что нельзя: «{text[:120]}». Катя отказалась и "
+                        "предложила спросить вас. Весь разговор — студия → «Для ребёнка».")
             except Exception:  # noqa: BLE001
                 log.debug("детский режим: Telegram", exc_info=True)
 
@@ -255,7 +257,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
             if (self.s.get("features") or {}).get("games") is False:
                 self._say_quick("Игры сейчас выключены. Включить — в студии, раздел «Возможности» → «Досуг».", text)
             elif not ui:
-                self._say_quick("Игры открываются в окне YaPro Katya_3 Осмысление, а его сейчас нет на экране. Скажите «покажись» — и снова «давай поиграем».", text)
+                self._say_quick("Игры открываются в окне Катя, а его сейчас нет на экране. Скажите «покажись» — и снова «давай поиграем».", text)
             else:
                 game = play_game(text)
                 names = {"snake": "Змейку", "racer": "Гонку", "bricks": "Кирпичики", "plane": "Небесного пилота", "bip": "Бипа",
@@ -267,7 +269,7 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
                 self._say_quick(say, text)
         elif kind == "snip":                             # «вырежи кусок экрана» (идея №83) — окно выделения у интерфейса
             if not ui:
-                self._say_quick("Вырезать кусок экрана можно, когда YaPro Katya_3 Осмысление на экране. Скажите «покажись» — и ещё раз.", text)
+                self._say_quick("Вырезать кусок экрана можно, когда Катя на экране. Скажите «покажись» — и ещё раз.", text)
             else:
                 self.emit("window", do="snip")
                 self._say_quick("Выделите мышкой нужный кусок экрана.", text)
@@ -277,15 +279,15 @@ class CommandsMixin(WorkCommands, SyncCommands, ServicesCommands, AccountCommand
             else:
                 self._say_quick("Открываю.", text, then=self._ui_launch)
         else:
-            where = "значок YaPro Katya_3 Осмысление в меню «Пуск»" if os.name == "nt" else "YaPro Katya_3 Осмысление в меню приложений"
-            log.info("⏻ «%s» — выхожу из YaPro Katya_3 Осмысление", redact(text))
+            where = "значок Катя в меню «Пуск»" if os.name == "nt" else "Катя в меню приложений"
+            log.info("⏻ «%s» — выхожу из Кати", redact(text))
             self._say_quick(f"Отключаюсь. Включить снова — {where}.", text, then=self._voice_quit)
         return True
 
     def _voice_quit(self):
         """«Отключись» сказано: интерфейс получает «window: quit» и завершает всё сам. Интерфейса нет или он не
         справился за 4 с — ядро завершается само (служба systemd с Restart=on-failure после обычного выхода не
-        поднимается; при следующем входе в систему или запуске YaPro Katya_3 Осмысление из меню — снова работает)."""
+        поднимается; при следующем входе в систему или запуске Кати из меню — снова работает)."""
         self.emit("window", do="quit")
         if self.on_quit:
             threading.Timer(0.3 if not self.bridge.clients else 4.0, self.on_quit).start()

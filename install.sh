@@ -1,5 +1,5 @@
 #!/bin/bash
-# YaPro Katya_3 Осмысление на любом Linux — не только Ubuntu: Arch, Manjaro, Omarchy, EndeavourOS, Fedora, openSUSE, ALT, Void, Debian, Mint…
+# Катя на любом Linux — не только Ubuntu: Arch, Manjaro, Omarchy, EndeavourOS, Fedora, openSUSE, ALT, Void, Debian, Mint…
 # (вопросы 19.10: «На линуксе только на Ubuntu встаёт? У меня Omarchy на арче», «install on altlinux»).
 #
 #   curl -fsSL https://raw.githubusercontent.com/dwr-git/katya3-app/main/install.sh | bash
@@ -10,7 +10,7 @@
 # с katya3.local с проверкой sha256, запасной — GitHub) и раскладывает его файлы по тем же местам (/opt/katya3, меню
 # приложений, значки); 3) готовит окружение Python (/opt/katya3/katya3-env — библиотеки качает uv) и модель имён.
 # На Debian, Ubuntu, Mint и других с dpkg — просто ставит пакет через apt (зависимости и обновления — как обычно).
-# Удалить: bash install.sh --remove (ваши настройки и заметки остаются в ~/.config/katya3 и ~/Документы/YaPro Katya_3 Осмысление).
+# Удалить: bash install.sh --remove (ваши настройки и заметки остаются в ~/.config/katya3 и ~/Документы/YaPro_Katya_3).
 set -euo pipefail
 
 YES=0; DEPS=1; DEB=""; REMOVE=0; DRY=0; POST=1
@@ -32,9 +32,9 @@ ROOTDIR="${KATYA3_ROOT_DIR:-}"            # проверки: ставить н�
 OSREL="${KATYA3_OS_RELEASE:-/etc/os-release}"
 LATEST="${KATYA3_LATEST:-https://katya3.local/dwrapp/latest.json}"
 GH="https://github.com/dwr-git/katya3-app/releases/latest/download/katya3-assistant_all.deb"
-say()  { printf '\033[1;35mYaPro Katya_3 Осмысление:\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33mYaPro Katya_3 Осмысление:\033[0m %s\n' "$*" >&2; }
-die()  { printf '\033[1;31mYaPro Katya_3 Осмысление:\033[0m %s\n' "$*" >&2; exit 1; }
+say()  { printf '\033[1;35mYaPro_Katya_3:\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33mYaPro_Katya_3:\033[0m %s\n' "$*" >&2; }
+die()  { printf '\033[1;31mYaPro_Katya_3:\033[0m %s\n' "$*" >&2; exit 1; }
 
 if [ "$(id -u)" -eq 0 ] || [ -n "$ROOTDIR" ]; then SUDO=""; else
   command -v sudo >/dev/null 2>&1 && SUDO="sudo" || { command -v doas >/dev/null 2>&1 && SUDO="doas" || die "нужны права администратора: запустите от root или поставьте sudo"; }
@@ -69,12 +69,12 @@ if [ "$REMOVE" = 1 ]; then
     say "удаляю пакет katya3-assistant (настройки и заметки остаются)"; [ "$DRY" = 1 ] || $SUDO apt-get remove -y katya3-assistant; exit 0
   fi
   LIST="$ROOTDIR/opt/katya3/.installed-files"
-  [ -f "$LIST" ] || die "YaPro Katya_3 Осмысление, поставленный этим скриптом, не найден (нет $LIST)"
+  [ -f "$LIST" ] || die "Катя, поставленный этим скриптом, не найден (нет $LIST)"
   if [ -z "$ROOTDIR" ]; then                       # проверка (папка вместо /) — службу пользователя не трогаем
     systemctl --user disable --now katya3-core.service >/dev/null 2>&1 || true
     rm -f "$HOME/.config/systemd/user/katya3-core.service" 2>/dev/null || true
   fi
-  say "удаляю файлы YaPro Katya_3 Осмысление (настройки ~/.config/katya3 и заметки остаются)"
+  say "удаляю файлы Катя (настройки ~/.config/katya3 и заметки остаются)"
   if [ "$DRY" = 0 ]; then
     $SUDO python3 - "$LIST" "$ROOTDIR" <<'PY'
 import os, shutil, sys
@@ -92,7 +92,7 @@ for f in sorted(files, key=len, reverse=True):
 shutil.rmtree(root + "/opt/katya3", ignore_errors=True)
 PY
   fi
-  say "готово — YaPro Katya_3 Осмысление удалён"; exit 0
+  say "готово — Катя удалён"; exit 0
 fi
 
 say "система: ${PRETTY_NAME:-$NAME} (пакеты: $PM)"
@@ -111,16 +111,16 @@ case "$PM" in
   xbps)   PKGS="python3 python3-gobject gtk+3 webkit2gtk libpulseaudio libnotify"; OPT="playerctl ffmpeg espeak-ng"
           CMD="xbps-install -Sy" ;;
   deb)    PKGS=""; OPT=""; CMD="" ;;
-  apk)    die "Alpine (musl) не поддерживается: библиотеки Python для YaPro Katya_3 Осмысление собраны под glibc. Подойдёт любой дистрибутив на glibc." ;;
+  apk)    die "Alpine (musl) не поддерживается: библиотеки Python для Кати собраны под glibc. Подойдёт любой дистрибутив на glibc." ;;
   *)      PKGS=""; OPT=""; CMD="" ;;
 esac
 if [ "$DEPS" = 1 ] && [ -n "$CMD" ]; then
   say "нужны системные библиотеки окна и звука:"
   echo "    $SUDO $CMD $PKGS"
   if [ "$DRY" = 0 ]; then
-    if [ "$YES" = 0 ] && [ -t 0 ]; then read -r -p "Поставить? [Y/n] " a; case "$a" in [nN]*) die "без них окно YaPro Katya_3 Осмысление не откроется — остановился" ;; esac; fi
+    if [ "$YES" = 0 ] && [ -t 0 ]; then read -r -p "Поставить? [Y/n] " a; case "$a" in [nN]*) die "без них окно Катя не откроется — остановился" ;; esac; fi
     $SUDO $CMD $PKGS || warn "часть пакетов не поставилась — проверю, хватает ли того, что есть"
-    $SUDO $CMD $OPT >/dev/null 2>&1 || warn "необязательные (playerctl, ffmpeg, espeak-ng, значок в трее) поставились не все — YaPro Katya_3 Осмысление работает и без них"
+    $SUDO $CMD $OPT >/dev/null 2>&1 || warn "необязательные (playerctl, ffmpeg, espeak-ng, значок в трее) поставились не все — Катя работает и без них"
   fi
 elif [ "$PM" = unknown ] && [ "$DEPS" = 1 ]; then
   warn "не узнал менеджер пакетов. Поставьте сами: Python 3.10+, PyGObject, GTK 3, WebKit2GTK 4.1 (или 4.0), libpulse — и запустите снова с --no-deps"
@@ -128,7 +128,7 @@ fi
 
 # ---------- проверка: есть ли окно ----------
 if [ "$PM" != deb ] && [ "$DRY" = 0 ] && [ -z "$ROOTDIR" ]; then
-  python3 - <<'PY' || die "нет GTK/WebKit для Python (PyGObject + WebKit2GTK 4.1 или 4.0) — без них окно YaPro Katya_3 Осмысление не откроется. Поставьте их менеджером пакетов и запустите снова."
+  python3 - <<'PY' || die "нет GTK/WebKit для Python (PyGObject + WebKit2GTK 4.1 или 4.0) — без них окно Катя не откроется. Поставьте их менеджером пакетов и запустите снова."
 import gi
 gi.require_version("Gtk", "3.0")
 for v in ("4.1", "4.0"):
@@ -144,9 +144,9 @@ fi
 # ---------- пакет ----------
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 if [ -z "$DEB" ]; then
-  say "скачиваю YaPro Katya_3 Осмысление…"
+  say "скачиваю Катя…"
   [ "$DRY" = 1 ] && { say "(проверка: дальше — скачать, разложить, подготовить окружение)"; exit 0; }
-  python3 - "$LATEST" "$GH" "$TMP" <<'PY' || die "не скачался пакет YaPro Katya_3 Осмысление — проверьте интернет (нужны katya3.local или github.com)"
+  python3 - "$LATEST" "$GH" "$TMP" <<'PY' || die "не скачался пакет Катя — проверьте интернет (нужны katya3.local или github.com)"
 import hashlib, json, os, sys, urllib.parse, urllib.request
 latest, gh, tmp = sys.argv[1:4]
 want, name, url = "", "katya3-assistant_all.deb", gh
@@ -185,7 +185,7 @@ fi
 if [ "$PM" = deb ] && [ -z "$ROOTDIR" ]; then
   say "ставлю пакет через apt (зависимости — как обычно)"
   [ "$DRY" = 1 ] || { cp "$DEB" "$TMP/katya3-assistant.deb"; $SUDO apt-get install -y "$TMP/katya3-assistant.deb"; }
-  say "готово. Откройте «YaPro Katya_3 Осмысление» в меню приложений или выполните: katya3"; exit 0
+  say "готово. Откройте «Катя» в меню приложений или выполните: katya3"; exit 0
 fi
 
 # ---------- разложить файлы пакета (без dpkg: формат ar + tar) ----------
@@ -236,5 +236,5 @@ if [ "$POST" = 1 ] && [ -f "$TMP/postinst" ]; then
   say "готовлю окружение Python и модель имён (библиотеки ~400 МБ — несколько минут)…"
   $SUDO bash "$TMP/postinst" configure || warn "подготовка закончилась с ошибкой — запустите ещё раз: sudo /usr/bin/python3 /opt/katya3/katya3-env"
 fi
-say "готово. Откройте «YaPro Katya_3 Осмысление» в меню приложений или выполните: katya3"
+say "готово. Откройте «Катя» в меню приложений или выполните: katya3"
 say "обновить — запустить этот скрипт ещё раз; удалить — bash install.sh --remove"

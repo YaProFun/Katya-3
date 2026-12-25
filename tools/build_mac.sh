@@ -1,8 +1,8 @@
 #!/bin/bash
-# Сборка YaPro Katya_3 Осмысление для Mac (запускать на macOS — в GitHub Actions это задание mac, .github/workflows/mac.yml):
-#   tools/build_mac.sh            → dist/YaPro Katya_3 Осмысление-X.Y.Z-mac.dmg        Apple Silicon (M1 и новее)
-#   KATYA3_MAC_ARCH=x86_64 …      → dist/YaPro Katya_3 Осмысление-X.Y.Z-mac-intel.dmg  Mac на Intel (собирать на Mac с Intel)
-# Внутри образа — YaPro Katya_3 Осмысление.app (свой Python из python-build-standalone + библиотеки по requirements-mac.lock + программа)
+# Сборка Катя для Mac (запускать на macOS — в GitHub Actions это задание mac, .github/workflows/mac.yml):
+#   tools/build_mac.sh            → dist/YaPro_Katya_3-X.Y.Z-mac.dmg        Apple Silicon (M1 и новее)
+#   KATYA3_MAC_ARCH=x86_64 …      → dist/YaPro_Katya_3-X.Y.Z-mac-intel.dmg  Mac на Intel (собирать на Mac с Intel)
+# Внутри образа — YaPro_Katya_3.app (свой Python из python-build-standalone + библиотеки по requirements-mac.lock + программа)
 # и ярлык «Программы». Подпись: есть сертификат Apple в окружении (MAC_CERT_P12_B64, MAC_CERT_PASS; для нотаризации —
 # APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD) — подписываем и нотаризуем; нет — подпись «для себя» (ad-hoc), и
 # при первом запуске Mac попросит «Всё равно открыть» в настройках.
@@ -38,7 +38,7 @@ if [ ! -f "$CACHE/$TAR" ]; then
 fi
 [ "$(sha "$CACHE/$TAR")" = "$PYSHA" ] || { echo "Архив Python в кэше ($CACHE/$TAR) не совпал с контрольной суммой — удалите его" >&2; exit 1; }
 
-APPD="$STAGE/YaPro Katya_3 Осмысление.app"
+APPD="$STAGE/YaPro_Katya_3.app"
 C="$APPD/Contents"
 RES="$C/Resources"
 mkdir -p "$C/MacOS" "$RES"
@@ -63,22 +63,22 @@ L="$RES/python/lib/python${PYVER%.*}"
 rm -rf "$L/test" "$L/idlelib" "$L/tkinter" "$L/turtledemo" "$L/ensurepip" "$RES/python/lib/"tcl* "$RES/python/lib/"tk* \
        "$RES/python/lib/"itcl* "$RES/python/share" "$RES/python/include" 2>/dev/null || true
 rm -f "$RES/app/ui/winshell.py" "$RES/app/ui/selfcheck.py" "$RES/app/ui/stop_katya3.py"      # только для Windows
-# процесс интерфейса называется «YaPro Katya_3 Осмысление» (Док, «Мониторинг системы») — копия python3 под этим именем рядом с ним:
+# процесс интерфейса называется «Катя» (Док, «Мониторинг системы») — копия python3 под этим именем рядом с ним:
 # @executable_path/../lib у неё тот же, Python находит себя так же
-cp -p "$(cd "$RES/python/bin" && "$PY" -c 'import os,sys; print(os.path.realpath(sys.executable))')" "$RES/python/bin/YaPro Katya_3 Осмысление"
+cp -p "$(cd "$RES/python/bin" && "$PY" -c 'import os,sys; print(os.path.realpath(sys.executable))')" "$RES/python/bin/YaPro_Katya_3"
 
 echo "Пускач, Info.plist, значок…"
-clang -O2 -Wall -fobjc-arc -arch "$ARCH" -mmacosx-version-min=11.0 -framework Cocoa -o "$C/MacOS/YaPro Katya_3 Осмысление" "$ROOT/packaging/macos/launcher.m"
+clang -O2 -Wall -fobjc-arc -arch "$ARCH" -mmacosx-version-min=11.0 -framework Cocoa -o "$C/MacOS/YaPro_Katya_3" "$ROOT/packaging/macos/launcher.m"
 sed "s/@VERSION@/$VERSION/g" "$ROOT/packaging/macos/Info.plist" > "$C/Info.plist"
 plutil -lint "$C/Info.plist" >/dev/null
 printf 'APPL????' > "$C/PkgInfo"
-ICONSET="$STAGE/YaPro Katya_3 Осмысление.iconset"
+ICONSET="$STAGE/YaPro_Katya_3.iconset"
 mkdir -p "$ICONSET"
 for s in 16 32 128 256 512; do
   sips -z $s $s "$ROOT/icons/katya3-512.png" --out "$ICONSET/icon_${s}x${s}.png" >/dev/null
   d=$((s * 2)); [ $d -le 512 ] && sips -z $d $d "$ROOT/icons/katya3-512.png" --out "$ICONSET/icon_${s}x${s}@2x.png" >/dev/null
 done
-iconutil -c icns -o "$RES/YaPro Katya_3 Осмысление.icns" "$ICONSET"
+iconutil -c icns -o "$RES/YaPro_Katya_3.icns" "$ICONSET"
 rm -rf "$ICONSET"
 
 echo "Размер приложения: $(du -sh "$APPD" | cut -f1); крупнее всего:"
@@ -106,7 +106,7 @@ if [ -n "${MAC_CERT_P12_B64:-}" ] && [ -n "${MAC_CERT_PASS:-}" ]; then
       codesign --force --timestamp --options runtime --entitlements "$ENT" -s "$IDENT" "$f"
     fi
   done
-  codesign --force --timestamp --options runtime --entitlements "$ENT" -s "$IDENT" "$C/MacOS/YaPro Katya_3 Осмысление"
+  codesign --force --timestamp --options runtime --entitlements "$ENT" -s "$IDENT" "$C/MacOS/YaPro_Katya_3"
   codesign --force --timestamp --options runtime --entitlements "$ENT" -s "$IDENT" "$APPD"
   SIGNED=1
 else
@@ -124,25 +124,25 @@ codesign --verify --deep --strict "$APPD" || { echo "Проверка что-т�
 echo "Образ диска…"
 DMGROOT="$STAGE/dmg"
 mkdir -p "$DMGROOT"
-ditto "$APPD" "$DMGROOT/YaPro Katya_3 Осмысление.app"
+ditto "$APPD" "$DMGROOT/YaPro_Katya_3.app"
 ln -s /Applications "$DMGROOT/Программы"
-cat > "$DMGROOT/Если Mac не открывает YaPro Katya_3 Осмысление.txt" <<'TXT'
-Как установить YaPro Katya_3 Осмысление на Mac
+cat > "$DMGROOT/Если Mac не открывает YaPro_Katya_3.txt" <<'TXT'
+Как установить Катю на Mac
 
-1. Перетащите YaPro Katya_3 Осмысление в папку «Программы» (ярлык рядом).
-2. Откройте YaPro Katya_3 Осмысление из «Программ».
+1. Перетащите Катя в папку «Программы» (ярлык рядом).
+2. Откройте Катя из «Программ».
 
-Mac пишет «Не удалось проверить разработчика» или «Apple не может проверить YaPro Katya_3 Осмысление»?
-Это потому, что YaPro Katya_3 Осмысление пока не подписан сертификатом Apple. Нажмите «Готово» (или «Отменить»), затем:
-Системные настройки → Конфиденциальность и безопасность → внизу «YaPro Katya_3 Осмысление заблокирован…» → «Всё равно открыть».
+Mac пишет «Не удалось проверить разработчика» или «Apple не может проверить Катя»?
+Это потому, что Катя пока не подписан сертификатом Apple. Нажмите «Готово» (или «Отменить»), затем:
+Системные настройки → Конфиденциальность и безопасность → внизу «Катя заблокирован…» → «Всё равно открыть».
 Введите пароль Mac — и больше Mac об этом не спросит.
 
 При первом разговоре Mac спросит доступ к микрофону — разрешите: так Катя услышит своё имя.
-Обновления YaPro Katya_3 Осмысление ставит сам: «Доступна версия…» → «Обновить».
+Обновления Кати ставит сам: «Доступна версия…» → «Обновить».
 
 katya3.local/dwrapp/download
 TXT
-OUT="$OUTDIR/YaPro Katya_3 Осмысление-$VERSION-mac$SUFFIX.dmg"
+OUT="$OUTDIR/YaPro_Katya_3-$VERSION-mac$SUFFIX.dmg"
 rm -f "$OUT"
 # Образ. На раннерах GitHub hdiutil капризен (04.11): на Intel «create -srcfolder» виснет намертво, на Apple Silicon
 # подключённый диск не отключается («timeout for DiskArbitration»). Поэтому два способа по очереди, каждый шаг — не
@@ -169,13 +169,13 @@ off() {                                                     # отключить
 }
 way_a() {
   rm -f "$OUT"
-  lim 300 $SUDO hdiutil create -volname "YaPro Katya_3 Осмысление" -srcfolder "$DMGROOT" -ov -format ULMO -fs HFS+ "$OUT" >/dev/null
+  lim 300 $SUDO hdiutil create -volname "Катя" -srcfolder "$DMGROOT" -ov -format ULMO -fs HFS+ "$OUT" >/dev/null
 }
 way_b() {
   local raw="$STAGE/raw.dmg" mnt="$STAGE/mnt" mb
   mb=$(( $(du -sm "$DMGROOT" | cut -f1) * 12 / 10 + 40 ))
   rm -f "$raw" "$OUT"; mkdir -p "$mnt"
-  lim 300 $SUDO hdiutil create -size "${mb}m" -fs HFS+ -volname "YaPro Katya_3 Осмысление" -type UDIF -layout SPUD "$raw" >/dev/null || return 1
+  lim 300 $SUDO hdiutil create -size "${mb}m" -fs HFS+ -volname "Катя" -type UDIF -layout SPUD "$raw" >/dev/null || return 1
   lim 300 $SUDO hdiutil attach -nobrowse -noautoopen -noverify -mountpoint "$mnt" "$raw" >/dev/null || return 1
   $SUDO touch "$mnt/.metadata_never_index"; $SUDO mdutil -i off "$mnt" >/dev/null 2>&1 || true
   $SUDO ditto "$DMGROOT" "$mnt" || { off "$mnt"; return 1; }

@@ -1,6 +1,6 @@
 """«Подкасты» (0.87; владелец 11.11, ориентир — Audio Overview в Google NotebookLM). Человек даёт материал — файлы (PDF,
 Word, текст, книга EPUB/FB2), ссылку на страницу или видео YouTube, или просто тему словами — и через несколько минут
-получает выпуск: двое ведущих (по умолчанию Катя и Катерина, их голосами) живо обсуждают тему, плюс текст выпуска.
+получает выпуск: Катя обсуждает тему своим голосом, плюс текст выпуска.
 
 Путь выпуска (поток «podcast», один выпуск за раз; ход — событием «podcast» {id, stage, pct, note, status}):
   read    — материал → текст (knowledge.extract с его пределами, EPUB/FB2/RTF — здесь; ссылки — httpx с пределом размера,
@@ -184,7 +184,8 @@ class Podcasts(MakeMixin, VoiceMixin):
     # ---------- кто ведёт ----------
 
     def hosts(self, pick=None):
-        """-> [{id, name, gender, color}, …] ×2: выбранные, иначе Катя и Катерина; нет их — первая героиня и первый герой."""
+        """-> [{id, name, gender, color}, …]: выбранные; если выбора нет — Катя, а при нехватке — другие из personas.all().
+        №1521: в сборке только Катя, поэтому по умолчанию — один ведущий; список по-прежнему не длиннее 2."""
         ps = [p for p in self.host.personas.all() if not p.get("kids")]
         by = {p["id"]: p for p in ps}
         want = [x for x in (pick or []) if x in by][:2]
@@ -236,7 +237,7 @@ class Podcasts(MakeMixin, VoiceMixin):
         return pin, pout, got.get("tts", 0.002)
 
     def _voice_cloud(self):
-        """Голос облака YaPro Katya_3 Осмысление для выпуска -> RemoteTTS или None (облако не подключено, стоп-кран, голос выбран свой)."""
+        """Голос облака Кати для выпуска -> RemoteTTS или None (облако не подключено, стоп-кран, голос выбран свой)."""
         tt = self.host.s.get("tts") or {}
         if (self.host.s.get("privacy") or {}).get("local_only"):
             return None
@@ -248,7 +249,8 @@ class Podcasts(MakeMixin, VoiceMixin):
             return None
         from cloud import api_base
         from tts import RemoteTTS
-        return RemoteTTS({"base_url": api_base(c.url), "api_key": key, "model": "tts-1", "sample_rate": 24000, "voice_f": "", "voice_m": "",
+        # №1521: один голос Кати (voice) вместо пары voice_f/voice_m
+        return RemoteTTS({"base_url": api_base(c.url), "api_key": key, "model": "tts-1", "sample_rate": 24000, "voice": "",
                           "extra": {"response_format": "wav", "stream": False}, "cloud": True, "from_account": True})
 
     def estimate(self, minutes=10, text_chars=0, files=(), urls=0, topic=""):
@@ -273,7 +275,7 @@ class Podcasts(MakeMixin, VoiceMixin):
         pr = self._price(prof)
         cloud_voice = self._voice_cloud() is not None
         eng = (self.host.s.get("tts") or {}).get("engine")
-        out["voice"] = "голоса YaPro Katya_3 Осмысление" if cloud_voice else "голоса ElevenLabs" if eng == "elevenlabs" else \
+        out["voice"] = "голоса Кати" if cloud_voice else "голоса ElevenLabs" if eng == "elevenlabs" else \
             "голоса вашего сервера голоса" if eng == "remote" else "голоса этого компьютера"
         tal = 0.0
         if pr:
@@ -338,7 +340,7 @@ class Podcasts(MakeMixin, VoiceMixin):
             info = getattr(self._cloud(), "info", None) or {}
             from cloud import is_cloud
             if is_cloud(prof) and info.get("empty"):
-                raise PodcastError("на ИИ-балансе пусто — пополните его (студия → «YaPro Katya_3 Осмысление.pro»), и подкаст получится")
+                raise PodcastError("на ИИ-балансе пусто — пополните его (студия → «YaPro_Katya_3.pro»), и подкаст получится")
             if resume:
                 d = self._find(resume)
                 meta = self._meta(d)

@@ -4,18 +4,16 @@
    окна обновления и приветствия, своя рамка окна на Linux.
    Многие классы ставит код студии (cur, on, open, done…) — прежде чем переименовать, ищите их в ui/studio/*.js.
    Только тёмная тема (color-scheme: dark). */
-:root { --accent: #8B8CF7; --brand: linear-gradient(135deg, #667eea 0%, #764ba2 100%); --bg: #0a0a0f; --glass2: rgba(255,255,255,.06);
-  /* «Матовое стекло»: панели рисуют под собой ту же сцену (fixed — совпадает с фоном окна) плюс белую дымку.
-     Выглядит как размытие, но работает везде: в Linux отрисовка программная и backdrop-filter там не размывает.
-     Сцена гладкая, поэтому настоящее размытие выглядело бы так же. */
-  --scene: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%) fixed, radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%) fixed, radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%) fixed, linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%) fixed;
-  --glass: linear-gradient(rgba(255,255,255,.075), rgba(255,255,255,.075)), var(--scene);
-  --frost: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,.05)), var(--scene);
-  --frost-hi: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)), var(--scene);
-  --frost-on: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)), var(--scene); --panel: rgba(255,255,255,.06); --panel2: rgba(255,255,255,.1); --ink: #F4F4F6; --muted: rgba(255,255,255,.64); --dim: rgba(255,255,255,.44); --line: rgba(255,255,255,.06); --field: rgba(0,0,0,.26); --bad: #FF6B8A; --good: #4BE3A1; }
+:root { --accent: #FF8FA3; --brand: linear-gradient(135deg, #FFB5A7 0%, #FCD5CE 50%, #F8EDEB 100%); --bg: #FFF8F6; --glass2: rgba(255,255,255,.06);
+  /* «Мягкий уют»: тёплые и добрые сияния взамен холодного космоса */
+  --scene: radial-gradient(circle at 20% 80%, rgba(255, 183, 178, 0.4) 0%, transparent 50%) fixed, radial-gradient(circle at 80% 20%, rgba(255, 218, 185, 0.4) 0%, transparent 50%) fixed, radial-gradient(circle at 40% 40%, rgba(181, 234, 215, 0.3) 0%, transparent 50%) fixed, linear-gradient(135deg, #FFF8F6 0%, #FFF1ED 50%, #FFE8E1 100%) fixed;
+  --glass: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)), var(--scene);
+  --frost: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)), var(--scene);
+  --frost-hi: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.95)), var(--scene);
+  --frost-on: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)), var(--scene); --panel: rgba(255,255,255,.7); --panel2: rgba(255,255,255,.85); --ink: #2D3142; --muted: rgba(45,49,66,.64); --dim: rgba(45,49,66,.44); --line: rgba(255,183,178,.3); --field: rgba(255,255,255,.8); --bad: #FF6B8B; --good: #4E878C; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-/* фирменный фон YaPro Katya_3 Осмысление (--scene): три цветных сияния на глубоком сине-фиолетовом */
+/* фирменный фон Катя (--scene): три цветных сияния на глубоком сине-фиолетовом */
 body { font: 14.5px/1.55 "Manrope", "Ubuntu", "Noto Sans", sans-serif; color: var(--ink); display: grid; grid-template-columns: 240px 1fr; overflow: hidden;
   background-color: #0a0a0f;
   background: var(--scene); }
@@ -108,7 +106,7 @@ section.wide { max-width: none; }                 /* календарь, зад�
 /* №1219: на широком окне (QHD, 4K, UltraWide) страница не жмётся влево с пустой половиной справа — встаёт посередине;
    «Главная» — шире (больше значков в ряд). Мельче или крупнее всё — «Оформление» → «Масштаб интерфейса» (Ctrl + / Ctrl −). */
 @media (min-width: 1500px) { main > section:not(.wide), #hm-body { margin-inline: auto; } }
-/* YaPro Katya_3 Осмысление.pro: всё о сервисе на одной странице */
+/* YaPro_Katya_3.pro: всё о сервисе на одной странице */
 nav .ndot { display: none; width: 7px; height: 7px; border-radius: 50%; background: #FFB86B; margin-left: auto; box-shadow: 0 0 10px #FFB86B; }
 nav .ndot.on { display: inline-block; }
 .dw-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 18px; }
@@ -521,7 +519,7 @@ html.st-light .br-fold > summary:hover, html.st-light .cc-more > summary:hover {
 .steps { margin: 10px 0 8px 20px; color: var(--ink); font-size: 13.5px; line-height: 1.7; } .steps code, .wpanel code { background: var(--field); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; user-select: all; }
 .wdone { background: rgba(75,227,161,.12); border: 0; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; line-height: 1.55; }
 .wdone.bad { background: rgba(255,107,138,.12); } .wdone .warn { color: var(--warn, #c98a1a); font-weight: 600; }
-/* «Модели YaPro Katya_3 Осмысление»: вход аккаунтом — главный путь, ключ dw- — запасной */
+/* «модели Кати»: вход аккаунтом — главный путь, ключ dw- — запасной */
 .dk-acc { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
 .dk-acc > div { flex: 1; min-width: 220px; } .dk-acc b { color: var(--ink); } .dk-acc .res { display: block; margin-top: 4px; }
 .dk-acc.ok { background: rgba(75,227,161,.10); }
@@ -1873,7 +1871,7 @@ html.st-light .sfchip { background: var(--soft2); }
 @media (max-width: 720px) { .mt-form { grid-template-columns: 1fr; } .mt-here { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .mt-pin, .mt-tag.in header { animation: none; } .mt-tag, .mt-tag:hover { transition: none; } }
 .mt-tag button:focus-visible, .mt-here button:focus-visible, .mt-hours button:focus-visible { outline: 2px solid var(--c, var(--accent)); outline-offset: 2px; }
-/* «YaPro Katya_3 Осмысление уже есть на другом устройстве?» над заявкой «Подключить бесплатно» (№216) */
+/* «Катя уже есть на другом устройстве?» над заявкой «Подключить бесплатно» (№216) */
 .dk-have { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 14px; margin: 0 0 14px; border-radius: 14px; background: var(--panel); }
 .dk-have b { flex: 1 1 100%; font-size: 14px; } .dk-have span { flex: 1 1 320px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 html.st-light .dk-have { background: var(--soft2); }
@@ -3078,7 +3076,7 @@ html:not(.st-light) .vs-pill.ok { color: var(--good); } html:not(.st-light) .vs-
 .tm-chs { margin: 4px 0 2px; align-self: flex-start; }
 .tm-link em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); align-self: center; min-width: 64px; }
 .tm-photo { padding: 14px; max-width: min(92vw, 900px); }
-/* приложение YaPro Katya_3 Осмысление (0.55): печать сотруднику — маленькая в карточке, крупная в окне, чтобы навести камеру с телефона */
+/* приложение Кати (0.55): печать сотруднику — маленькая в карточке, крупная в окне, чтобы навести камеру с телефона */
 .tm-applink { align-items: center; }
 .tm-seal { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9px; background: #fff; cursor: zoom-in; overflow: hidden; box-shadow: 0 4px 12px -6px rgba(0,0,0,.45); }
 .tm-seal svg { width: 100%; height: 100%; display: block; }

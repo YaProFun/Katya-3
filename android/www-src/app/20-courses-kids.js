@@ -31,10 +31,10 @@ const LN_COURSES = [
       ["Включи радио с джазом", "«дальше», «тише», «пауза» — голосом", "радио|джаз"],
       ["Чуть тише", "громкость шагом или числом", "тише|громче|громкость"],
       ["Давай поиграем", "«Досуг» — милые игры", "поиграем|сыграем|поиграть|игр"]]),
-    LN_L(6, "Персонажи и душа", "persona", "Катя — не одна: у каждого персонажа свой характер и голос. А в «Душе» — дневник и то, какой персонаж есть.", [
-      ["Нажмите имя персонажа вверху", "выбрать, кто отвечает, или создать своего", "open:persona"],
-      ["Позови Катерины", "ответит Катерина своим голосом", "катерина|позови|бип|нова"],
-      ["Нажмите «Всё» вверху → «Душа»", "дневник и характер персонажа", "open:soul"]]),
+    LN_L(6, "Душа и память Кати", "soul", "У Кати одна душа и одна память: дневник, важные даты и то, что вы просили запомнить. Всё — на этом телефоне и компьютере.", [
+      ["Нажмите «Душа» вверху", "дневник Кати, важные даты, то, что она запомнила о вас", "open:soul"],
+      ["Запомни: у мамы день рождения 14 ноября", "Катя запишет и напомнит заранее", "запомни|день рождения"],
+      ["«Говори помедленнее»", "скорость и голос Кати — словами или в настройках", "медленн|быстрее|потише|погромче"]]),
     LN_L(7, "Деньги и итоги дня", "money", "Траты — одной фразой, итоги — по вопросу. Вечером — что сделано за день.", [
       ["Потратил 25 рублей на кофе", "расход запишется сам, по категории", "потратил|расход|купил"],
       ["Сколько я потратил за неделю?", "итог по категориям", "сколько .*потратил|траты за|расходы за"],
@@ -145,7 +145,7 @@ function lnQA() {
     h = back(LN.hits ? "К найденному" : LN.group || "Все разделы")
       + `<article class="ln-art"><small class="ln-meta">${esc(s.group || "")} · ${(s.where || []).map(w => w === "pc" ? "компьютер" : "телефон").join(" и ")}</small>`
       + `<h3>${esc(s.title)}</h3><p class="ln-lead">${esc(s.lead || "")}</p>`
-      + (!here ? `<p class="ln-pc">Это — на компьютере, в студии YaPro Katya_3 Осмысление. На телефоне можно спросить Катю голосом.</p>` : "")
+      + (!here ? `<p class="ln-pc">Это — на компьютере, в студии YaPro_Katya_3. На телефоне можно спросить Катю голосом.</p>` : "")
       + ((s.how || []).length ? `<h4>Как сделать</h4><ul class="ln-how">${li(s.how)}</ul>` : "")
       + ((s.say || []).length ? `<h4>Попробуйте сказать</h4><div class="ln-says">${s.say.slice(0, 6).map((x, i) => `<button class="ln-try" data-i="${i}"><span>«${esc(x)}»</span>`
           + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>`).join("")}</div>` : "")
@@ -237,10 +237,10 @@ function lnOffer() {                             // раз в день: урок
   return true;
 }
 /* ---------- Детский режим на телефоне (28.10, как core/kids.py на компьютере) ----------
-   Ребёнок говорит с Совёнком Уго (window.KATYA3_KIDS_PERSONA из personas.js): своя короткая подсказка с правилами
-   (kidsSystemPrompt), только безопасные умения (KIDS_TOOLS; runTool не выполнит другое), быстрые команды выключены.
+   Ребёнок говорит с Катей (только Катя в сборке, №1521): своя короткая подсказка с правилами (kidsSystemPrompt),
+   только безопасные умения (KIDS_TOOLS; runTool не выполнит другое), быстрые команды выключены.
    Время: минуты за день (будни и выходные свои; минута считается, если в ней был вопрос), «спать» после bedtime до
-   morning — тогда Уго говорит об этом и не отвечает. Отчёт родителю: о чём спрашивал и что было вне правил (KIDS_OFF_RX).
+   morning — тогда Катя говорит об этом и не отвечает. Отчёт родителю: о чём спрашивал и что было вне правил (KIDS_OFF_RX).
    Настройки, смена персонажа, «Близкие» и «Душа» — только с PIN родителя (PBKDF2 с солью, pref kids_pin — не в S: S
    уходит в отчёты); PIN открывает на 15 минут. Состояние дня — файл kids.json ({days: {день: {min, asked, off}}}, 30 дней).
    S.kids: on, prev_persona, child {name, age}, allow [...], min_weekday, min_weekend, bedtime, morning. */
@@ -266,7 +266,7 @@ function kidsToday(data) {
 }
 function kidsLimit() { const c = kidsConf(), wd = new Date().getDay(); return +(wd === 0 || wd === 6 ? c.min_weekend : c.min_weekday) || 0; }
 function kidsUsed() { return new Set(kidsToday(kidsData()).min).size; }
-function kidsAllowed() {                               // -> [можно ли, фраза Уго, если нельзя]
+function kidsAllowed() {                               // -> [можно ли, фраза Кати, если нельзя]
   if (!kidsOn()) return [true, ""];
   const c = kidsConf(), d = new Date(), hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
   if (c.bedtime && c.morning && (hm >= c.bedtime || hm < c.morning))
@@ -283,10 +283,10 @@ function kidsTouch(text) {                             // вопрос: мину
   fileSave("kids.json", JSON.stringify(data));
   if (off) {
     plog("info", "🧒 детский режим: просьба вне правил — в отчёт родителю");
-    // и сразу родителю в Telegram — если бот YaPro Katya_3 Осмысление привязан (как на компьютере); отправить можно только себе
+    // и сразу родителю в Telegram — если бот Катя привязан (как на компьютере); отправить можно только себе
     if (typeof tgOn === "function" && tgOn() && (S.tg || {}).linked) {
       const who = (kidsConf().child || {}).name || "Ребёнок";
-      tgCall("sendMessage", { text: `🦉 Детский режим: ${who} попросил(а) то, что вне правил, — «${q}» (в ${m}). Уго не выполнил и посоветовал спросить вас.` })
+      tgCall("sendMessage", { text: `🦉 Детский режим: ${who} попросил(а) то, что вне правил, — «${q}» (в ${m}). Катя не выполнила и посоветовала спросить вас.` })
         .catch(e => plog("info", "детский режим → Telegram: " + e.message));
     }
   }
@@ -344,7 +344,7 @@ async function kidsCheckPin(pin) {
 let kidsAfterPin = null;
 function kidsPin(then) {                               // родитель вводит PIN — открыто на 15 минут, затем then()
   kidsAfterPin = then || null;
-  $("#kpin-body").innerHTML = `<p class="hint" style="margin:0 2px 12px">Детский режим включён. Настройки, персонажи и «Близкие» — только для взрослых.</p>
+  $("#kpin-body").innerHTML = `<p class="hint" style="margin:0 2px 12px">Детский режим включён. Настройки и «Близкие» — только для взрослых.</p>
     <label class="f"><span>PIN родителя</span><input id="kpin-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>
     <button class="btn p w" id="kpin-go">Открыть</button><div class="res" id="kpin-res"></div>`;
   const go = async () => {
@@ -380,13 +380,13 @@ function openKids() { kidsRender(); setTimeout(() => openSheet("#sh-kids"), 30);
 function kidsRender() {
   const c = kidsConf(), ch = c.child || {}, on = kidsOn(), rep = kidsReport(), hasPin = kidsHasPin();
   const chips = Object.entries(KIDS_ALLOW).map(([k, n]) => `<button class="kd-chip${(c.allow || []).includes(k) ? " on" : ""}" data-k="${k}" aria-pressed="${(c.allow || []).includes(k)}">${esc(n)}</button>`).join("");
-  const ugo = window.KATYA3_KIDS_PERSONA || {};
-  $("#kids-body").innerHTML = (on ? `<div class="card kd-on"><div class="kd-st"><i style="${ugo.avatar ? `background-image:url('${ugo.avatar}')` : ""}"></i><div><b>Включён — говорит ${esc(ugo.name || "Совёнок Уго")}</b>`
+  const katya = window.KATYA3_KIDS_PERSONA || {};
+  $("#kids-body").innerHTML = (on ? `<div class="card kd-on"><div class="kd-st"><i style="${katya.avatar ? `background-image:url('${katya.avatar}')` : ""}"></i><div><b>Включён — говорит ${esc(katya.name || "Катя")}</b>`
       + `<small>Сегодня ${rep.used} из ${rep.limit} мин${c.bedtime ? ` · спать в ${esc(c.bedtime)}` : ""}</small></div></div>`
       + `<div class="ln-bar"><i style="width:${Math.min(100, Math.round(rep.used / Math.max(1, rep.limit) * 100))}%"></i></div></div>`
       + `<h3>Сегодня спрашивал</h3><div class="card kd-rep">${rep.asked.length ? rep.asked.slice().reverse().map(a => `<div class="kd-q${rep.off.some(o => o.t === a.t && o.q === a.q) ? " off" : ""}"><span>${esc(a.t)}</span>${esc(a.q)}</div>`).join("")
-        : `<p class="hint" style="margin:0">Пока ни одного вопроса.</p>`}${rep.off.length ? `<p class="hint kd-offn">Вне правил: ${rep.off.length} — отмечены. Уго такие просьбы не выполняет и советует спросить вас.</p>` : ""}</div>`
-    : `<div class="card kd-intro"><div class="kd-st"><i style="${ugo.avatar ? `background-image:url('${ugo.avatar}')` : ""}"></i><div><b>${esc(ugo.name || "Совёнок Уго")} — друг ребёнка</b>`
+        : `<p class="hint" style="margin:0">Пока ни одного вопроса.</p>`}${rep.off.length ? `<p class="hint kd-offn">Вне правил: ${rep.off.length} — отмечены. Катя такие просьбы не выполняет и советует спросить вас.</p>` : ""}</div>`
+    : `<div class="card kd-intro"><div class="kd-st"><i style="${katya.avatar ? `background-image:url('${katya.avatar}')` : ""}"></i><div><b>${esc(katya.name || "Катя")} — друг ребёнка</b>`
       + `<small>Сказки, загадки и «почему?» — только безопасное. Время за день, «пора спать» и отчёт вам. Выключить — только с PIN.</small></div></div></div>`)
     + `<h3>Ребёнок</h3><div class="card"><div class="row2"><label class="f" style="flex:2"><span>Имя</span><input id="kd-name" value="${esc(ch.name || "")}" placeholder="Миша"></label>`
     + `<label class="f" style="flex:1"><span>Возраст</span><input id="kd-age" type="number" min="3" max="17" value="${esc(ch.age || "")}" placeholder="7"></label></div></div>`
@@ -413,7 +413,7 @@ function kidsRender() {
   };
   if ($("#kd-on")) $("#kd-on").onclick = async () => {
     try { await save(); if (!kidsHasPin()) throw new Error("Сначала задайте PIN родителя"); kidsSetOn(true); closeSheets();
-      toast("Детский режим включён — говорит Совёнок Уго", 3500); } catch (e) { res(e.message, true); }
+      toast("Детский режим включён — говорит Катя", 3500); } catch (e) { res(e.message, true); }
   };
   if ($("#kd-save")) $("#kd-save").onclick = async () => { try { await save(); res("Сохранено"); } catch (e) { res(e.message, true); } };
   if ($("#kd-off")) $("#kd-off").onclick = () => { kidsSetOn(false); closeSheets(); toast("Детский режим выключен", 2500); };
@@ -467,7 +467,7 @@ async function clMeSave(patch, okMsg) {
 }
 const clKb = (n) => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.max(1, Math.round(n / 1024)) + " КБ";
 /* Вкладки листа «Близкие»: «Близкие» | «Рефералы». Зовут в «Близкие» из «Рефералов» (offers) — карточка с согласием. */
-/* «Семья» — общий бюджет с близкими (27.10, по макету «YaPro Katya_3 Осмысление — новые режимы», экран Budget). То же, что core/family.py
+/* «Семья» — общий бюджет с близкими (27.10, по макету «Катя — новые режимы», экран Budget). То же, что core/family.py
    на компьютере, и тот же протокол: сообщения вида fam через «Близкие» со сквозным шифрованием — {fam: {op: invite |
    join | leave | spend | del | bill | limit}}. Траты: money_add (голосом «продукты 46,20») уходит семье; удалили в
    «Моём дне» — удаляется и у семьи. Платежи и лимит — «последнее изменение главнее». Хранится в family.json. */
@@ -502,7 +502,7 @@ async function famInvite(pid) {
   if (m.st === "joined") return;
   if (m.st === "asked") return famAccept(p.pid);
   FAM.members[p.pid] = { name: p.name, st: "invited", at: Math.floor(Date.now() / 1000) }; famSave();
-  await clSend(p.pid, "Приглашаю вести общий семейный бюджет в YaPro Katya_3 Осмысление: траты и общие платежи у всех вместе. Принять: на телефоне — «Близкие» → вкладка «Семья» (обновите приложение YaPro Katya_3 Осмысление, если её нет), на компьютере — студия → «Семья».", null, "fam", { fam: { op: "invite" } });
+  await clSend(p.pid, "Приглашаю вести общий семейный бюджет в YaPro_Katya_3: траты и общие платежи у всех вместе. Принять: на телефоне — «Близкие» → вкладка «Семья» (обновите приложение Кати, если её нет), на компьютере — студия → «Семья».", null, "fam", { fam: { op: "invite" } });
 }
 async function famAccept(pid) {
   const m = famLoad().members[pid];
@@ -682,7 +682,7 @@ const CL_TABIC = {
 let clTab = "close";
 function clTabs() { $$("#cl-tabs button").forEach(b => b.onclick = () => { clTab = b.dataset.t; clRender(); }); }
 const clOffers = (st) => (st.offers || []).map(o => `<div class="card clof"><b>${esc(o.name)} зовёт вас в «Близкие»</b>
-  <p class="hint" style="margin:4px 0 10px">Вы связаны приглашением в YaPro Katya_3 Осмысление. Согласитесь — и ваши помощники смогут передавать друг другу сообщения, можно будет созваниваться.</p>
+  <p class="hint" style="margin:4px 0 10px">Вы связаны приглашением в YaPro_Katya_3. Согласитесь — и ваши помощники смогут передавать друг другу сообщения, можно будет созваниваться.</p>
   <div class="row2"><button class="btn p" data-y="${esc(o.pid)}" style="flex:1">Принять</button><button class="btn" data-n="${esc(o.pid)}" style="flex:1">Не сейчас</button></div></div>`).join("");
 function clOfferBind() {
   $$(".clof [data-y], .clof [data-n]").forEach(b => b.onclick = async () => { const pid = b.dataset.y || b.dataset.n, yes = !!b.dataset.y; b.disabled = true;
@@ -699,13 +699,13 @@ function clRender() {
   }
   $("#cl-h").firstChild.textContent = p ? "" : clTab === "ref" ? "Рефералы" : "Близкие";
   $("#cl-inv").style.display = p ? "none" : "";
-  if (!syncCred()) { box.innerHTML = `<div class="card"><b>Нужен YaPro Katya_3 Осмысление</b><p class="hint" style="margin:6px 0 10px">«Близкие» работают через облако YaPro Katya_3 Осмысление: подключите мозг YaPro Katya_3 Осмысление или войдите аккаунтом katya3.local.</p><button class="btn p w" id="cl-brain">Подключить</button></div>`;
+  if (!syncCred()) { box.innerHTML = `<div class="card"><b>Нужен YaPro_Katya_3</b><p class="hint" style="margin:6px 0 10px">«Близкие» работают через облако Кати: подключите мозг Кати или войдите аккаунтом katya3.local.</p><button class="btn p w" id="cl-brain">Подключить</button></div>`;
     $("#cl-brain").onclick = () => openSettings("brain"); return; }
   if (p) {
     delete st.unread[p.pid]; clSave(); clBadge(); clSeen(p.pid);
     const h = st.hist[p.pid] || [];
     box.innerHTML = `<div class="clh"><button class="ib soft" id="cl-back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>${clAvaH(p.pid, p.name, p.face)}
-        <div style="flex:1;min-width:0"><b>${esc(p.name)}</b><small>${p.about ? esc(p.about) + " · " : ""}${(p.devs || []).length ? "сообщения шифруются" : "ещё не открывал YaPro Katya_3 Осмысление"}</small></div>
+        <div style="flex:1;min-width:0"><b>${esc(p.name)}</b><small>${p.about ? esc(p.about) + " · " : ""}${(p.devs || []).length ? "сообщения шифруются" : "ещё не открывал Катя"}</small></div>
         ${(p.devs || []).length && window.Katya3Call ? `<button class="ib soft" id="cl-call" title="Позвонить"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
           <button class="ib soft" id="cl-vcall" title="Видеозвонок"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>` : ""}
         <button class="ib soft" id="cl-album" title="Фото и файлы" aria-label="Фото и файлы">${AL_IC.album}</button>
@@ -762,7 +762,7 @@ function clRender() {
     + (st.people.length ? st.people.map(x => `<div class="clp" data-pid="${esc(x.pid)}">${clAvaH(x.pid, x.name, x.face)}
         <span><b>${esc(x.name)}</b><small>${last(x)}</small></span>${st.unread[x.pid] ? `<em>${st.unread[x.pid]}</em>` : ""}
         ${(x.devs || []).length && window.Katya3Call ? `<button class="ib soft" data-call="${esc(x.pid)}" title="Позвонить">${PH}</button><button class="ib soft" data-vcall="${esc(x.pid)}" title="Видеозвонок">${VI}</button>` : ""}</div>`).join("")
-      : `<div class="card"><b>Пока никого</b><p class="hint" style="margin:4px 0 0">Нажмите «Пригласить» — покажите близкому печать YaPro Katya_3 Осмысление или отправьте ссылку. Потом говорите: «напиши маме, что я задержусь», «позвони маме по видео».</p></div>`)
+      : `<div class="card"><b>Пока никого</b><p class="hint" style="margin:4px 0 0">Нажмите «Пригласить» — покажите близкому печать Кати или отправьте ссылку. Потом говорите: «напиши маме, что я задержусь», «позвони маме по видео».</p></div>`)
     + (typeof grListHtml === "function" ? grListHtml(st) : "")
     + `<div id="cl-invbox"></div>`
     + (inv && !clInvOpen ? `<button class="btn w clinvrow" id="cl-inv-show">Ссылка-приглашение действует до ${new Date(inv.expires * 1000).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} — показать печать</button>` : "")
@@ -849,11 +849,11 @@ const clLiveOn = () => clLiveWanted() && !liteOn();      // лёгкий реж�
 function clLiveCard() {
   if (!D.closeLive || !clLoad().people.length) return "";
   const batt = clLiveOn() && D.batteryOk && !D.batteryOk();
-  return `<h3>Когда приложение закрыто</h3><div class="card"><div class="sw"><div>Сообщения и звонки — сразу<small>В шторке — тихий значок «YaPro Katya_3 Осмысление на связи»; звонок близкого — на весь экран, даже на заблокированном</small></div>
+  return `<h3>Когда приложение закрыто</h3><div class="card"><div class="sw"><div>Сообщения и звонки — сразу<small>В шторке — тихий значок «Катя на связи»; звонок близкого — на весь экран, даже на заблокированном</small></div>
     <label class="tg"><input type="checkbox" id="cl-live" ${clLiveWanted() ? "checked" : ""}><i></i></label></div>
-    ${!clLiveWanted() ? `<p class="hint" style="margin:8px 2px 0">Сейчас новые сообщения — проверкой раз в 15 минут: так бережнее к батарее. Включите, если близкие часто звонят через YaPro Katya_3 Осмысление.</p>` : ""}
+    ${!clLiveWanted() ? `<p class="hint" style="margin:8px 2px 0">Сейчас новые сообщения — проверкой раз в 15 минут: так бережнее к батарее. Включите, если близкие часто звонят через YaPro_Katya_3.</p>` : ""}
     ${clLiveWanted() && liteOn() ? `<p class="hint" style="margin:8px 2px 0">Сейчас лёгкий режим (${esc(liteWhyNow)}): новые сообщения — проверка раз в 15 минут, без постоянной связи.</p>` : ""}
-    ${batt ? `<button class="btn w" id="cl-batt" style="margin-top:10px">Разрешить работу в фоне</button><p class="hint" style="margin:6px 2px 0">Иначе телефон может усыплять YaPro Katya_3 Осмысление, и звонки будут доходить с опозданием.</p>` : ""}</div>`;
+    ${batt ? `<button class="btn w" id="cl-batt" style="margin-top:10px">Разрешить работу в фоне</button><p class="hint" style="margin:6px 2px 0">Иначе телефон может усыплять Катя, и звонки будут доходить с опозданием.</p>` : ""}</div>`;
 }
 function clLiveBind() {
   if ($("#cl-live")) $("#cl-live").onchange = async () => { const on = $("#cl-live").checked; S.close = Object.assign({}, S.close, { live: on }); saveS();
@@ -870,12 +870,12 @@ function clInvShow(d) {
   const code = String(d.link || "").split("&from=")[0];          // в коде — короткая ссылка (без имени): код чище и легче читается
   const seal = window.Katya3Codes && window.ZXing ? Katya3Codes.seal(code) : "";
   box.innerHTML = `<div class="card clinv"><div class="clqr ${seal ? "seal" : ""}" id="cl-code">${seal || (typeof qrcode === "function" ? clQr(code) : "")}</div>
-    <p class="hint" style="margin:8px 0">Покажите печать близкому: в YaPro Katya_3 Осмысление — «Сканер» в «Близких», без YaPro Katya_3 Осмысление — Google Lens. Или отправьте ссылку. Одна ссылка — для всех, кого зовёте, 7 дней; поэтому отправляйте её только своим.</p><p class="hint cllinks">${seal ? `<a href="#" id="cl-code-qr">Обычный QR</a>` : ""}<a href="#" id="cl-renew">Новая ссылка</a></p>
+    <p class="hint" style="margin:8px 0">Покажите печать близкому: в Катю — «Сканер» в «Близких», без Кати — Google Lens. Или отправьте ссылку. Одна ссылка — для всех, кого зовёте, 7 дней; поэтому отправляйте её только своим.</p><p class="hint cllinks">${seal ? `<a href="#" id="cl-code-qr">Обычный QR</a>` : ""}<a href="#" id="cl-renew">Новая ссылка</a></p>
     <div class="row2"><button class="btn p" id="cl-share" style="flex:1">Отправить</button><button class="btn" id="cl-copy" style="flex:1">Копировать</button><button class="btn" id="cl-inv-hide" style="flex:1">Скрыть</button></div></div>`;
   $("#cl-inv-hide").onclick = () => { clInvOpen = false; clRender(); };
   if ($("#cl-code-qr")) $("#cl-code-qr").onclick = (e) => { e.preventDefault(); const c = $("#cl-code"), isSeal = c.classList.contains("seal");
-    c.innerHTML = isSeal ? clQr(code) : seal; c.classList.toggle("seal", !isSeal); e.target.textContent = isSeal ? "Печать YaPro Katya_3 Осмысление" : "Обычный QR"; };
-  $("#cl-share").onclick = () => D.share(`Добавь меня в «Близкие» в YaPro Katya_3 Осмысление — наши помощники смогут передавать друг другу сообщения: ${d.link}`);
+    c.innerHTML = isSeal ? clQr(code) : seal; c.classList.toggle("seal", !isSeal); e.target.textContent = isSeal ? "Печать Кати" : "Обычный QR"; };
+  $("#cl-share").onclick = () => D.share(`Добавь меня в «Близкие» в Катю — наши помощники смогут передавать друг другу сообщения: ${d.link}`);
   $("#cl-copy").onclick = () => { D.copy(d.link); toast("Ссылка скопирована"); };
   $("#cl-renew").onclick = (e) => { e.preventDefault();                        // попала не туда — прежняя перестаёт действовать
     if (confirm("Сделать новую ссылку? Старая перестанет действовать — те, кто уже добавился, останутся в близких.")) clInvite(true).then(clInvShow, (x) => toast(x.message, 4000)); };

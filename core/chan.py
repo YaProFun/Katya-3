@@ -142,7 +142,7 @@ class Channel:
             except Exception:  # noqa: BLE001
                 VERSION = "?"
             try:
-                ws = wsmini.Client(self.url, {"X-Chan": ",".join(topics), "User-Agent": "YaPro Katya_3 Осмысление-PC/" + VERSION + " chan"},
+                ws = wsmini.Client(self.url, {"X-Chan": ",".join(topics), "User-Agent": "YaPro_Katya_3-PC/" + VERSION + " chan"},
                                    timeout=10, ctx=self._ctx())
                 hello = (ws.recv(15) or {}).get("hello") or {}
                 if not hello.get("ok"):

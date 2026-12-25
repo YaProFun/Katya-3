@@ -76,7 +76,7 @@ MODULES = [
      "need": ("Сначала добавьте документы в «Знания» — «Обо мне» → «Мои документы»", "me")},
     {"id": "account", "title": "Облачные знания", "words": r"знани|базе|компани", "tools": ("ask_knowledge",),
      "ready": lambda h, s: bool(h.get("account") and h["account"].logged_in()),
-     "need": ("Нужен вход аккаунтом katya3.local — «YaPro Katya_3 Осмысление.pro»", "dw")},
+     "need": ("Нужен вход аккаунтом katya3.local — «YaPro_Katya_3.pro»", "dw")},
     {"id": "maker", "title": "Плагин словами", "words": r"плагин|расширени", "tools": ("plugin_create", "plugin_change"), "ready": _maker,
      "tool_ready": {"plugin_change": _maker_change}},
     # модули без условий подключения — в двери ради предохранителя и единого счёта (пилот 1.0)
@@ -143,7 +143,7 @@ PACKS = [
     {"id": "web", "title": "Картинки, ссылки, страницы", "tools": ("show_images", "save_link", "show_page"),
      "words": r"картин|фото|изображен|как выгляд|покажи|ссылк|https?://|www\.|\.(?:ru|com|org|net|by|io)\b|сохрани|закладк|"
               r"посмотрю потом|страниц|таблиц|схем|диаграм|график|в браузере|красиво|оформи|выведи|нарису|сгенериру|рецепт|видео"},
-    {"id": "ideas", "title": "Идеи для YaPro Katya_3 Осмысление и «Пишу»", "tools": ("suggest_idea", "writing_today"),
+    {"id": "ideas", "title": "Идеи для Кати и «Пишу»", "tools": ("suggest_idea", "writing_today"),
      "words": r"иде[яиюей]|предлож|хорошо бы|было бы (?:здорово|удобно|круто|хорошо)|не хватает|добавьте|разработчик|"
               r"пишу|написал|написала|текст|глав[ауые]?\b|книг|рукопис|роман|слов за|сколько (?:я )?напис"},
     {"id": "lab", "title": "Лаборатория: код и расчёты", "tools": ("lab_write", "lab_run"),

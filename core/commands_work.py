@@ -54,7 +54,7 @@ class WorkCommands:
             n = self._senior_send(f"Это Катя, помощница. {self.senior.who()} включила режим «Для старших» — сюда я буду "
                                   "писать, если что-то не так, и вечером — как прошёл день.")
             if not n:
-                raise ValueError("не отправилось — у выбранных близких YaPro Katya_3 Осмысление ещё не открывался после приглашения")
+                raise ValueError("не отправилось — у выбранных близких Катя ещё не открывался после приглашения")
             return {"sent": n}
         if cmd.startswith("team_"):
             return self.team_cmd(cmd, a)
@@ -301,7 +301,7 @@ class WorkCommands:
                 return T.message(str(a.get("id") or a.get("who") or ""), str(a.get("text") or ""))
             if cmd == "team_hire":                      # «Компания»: одно приглашение — «Поручения» в приложении и место в компании
                 return T.hire(a.get("name"), a.get("role") or "")
-            if cmd == "team_app_invite":                # приложение YaPro Katya_3 Осмысление: печать и ссылка сотруднику (renew — новые)
+            if cmd == "team_app_invite":                # приложение YaPro_Katya_3: печать и ссылка сотруднику (renew — новые)
                 return T.app_invite(str(a.get("id") or ""), bool(a.get("renew")))
             if cmd == "team_repeat_del":
                 return T.repeat_del(str(a.get("id") or ""))

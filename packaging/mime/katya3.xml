@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-katya3">
-    <comment>YaPro Katya_3 Осмысление settings</comment>
-    <comment xml:lang="ru">Настройки YaPro Katya_3 Осмысление</comment>
+    <comment>YaPro_Katya_3 settings</comment>
+    <comment xml:lang="ru">Настройки Кати</comment>
     <glob pattern="*.katya3"/>
     <icon name="katya3"/>
   </mime-type>

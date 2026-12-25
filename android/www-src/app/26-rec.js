@@ -49,7 +49,7 @@ function recUi() {
 }
 function recEnd() { RCX.on = false; if (RCX.ui) RCX.ui.hide(); document.body.classList.remove("recording"); }
 async function recStart() {
-  if (!D.recStart) { showBot("Запись звука есть в приложении YaPro Katya_3 Осмысление для Android — обновите его.", "err"); return; }
+  if (!D.recStart) { showBot("Запись звука есть в приложении Кати для Android — обновите его.", "err"); return; }
   if (state === "listening") { try { stopListen(); } catch (e) { } setState("idle"); }
   stopVoice();
   let r = D.recStart();
@@ -89,7 +89,7 @@ setTimeout(recCatchUp, 1500);
 
 /* ---------- аудиофайл из скрепки ---------- */
 function recPick() {
-  if (!D.pickAudio) { showBot("Выбор аудиофайла есть в приложении YaPro Katya_3 Осмысление для Android — обновите его.", "err"); return; }
+  if (!D.pickAudio) { showBot("Выбор аудиофайла есть в приложении Кати для Android — обновите его.", "err"); return; }
   RCX.pick = uid("p"); D.pickAudio(RCX.pick);
 }
 N.on("audio_picked", (e) => {

@@ -89,7 +89,7 @@ def _doc_read(kn, a, q, mine):
 
 
 def t_ask_knowledge(a, ctx):
-    """Вопрос к Знаниям на сайте YaPro Katya_3 Осмысление (account.py); base — база или раздел библиотеки по названию."""
+    """Вопрос к Знаниям на сайте Кати (account.py); base — база или раздел библиотеки по названию."""
     acc = ctx.get("account")
     if not acc:
         raise ToolError("аккаунт недоступен")

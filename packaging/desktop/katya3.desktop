@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=YaPro Katya_3 Осмысление
+Name=Катя
 GenericName=Голосовой ассистент
 Comment=Голосовой ИИ-ассистент с персонажами
 Exec=/usr/bin/katya3 %U
@@ -10,4 +10,4 @@ Terminal=false
 Categories=Utility;AudioVideo;
 Keywords=assistant;voice;ai;ассистент;голос;
 StartupNotify=false
-StartupWMClass=YaPro Katya_3 Осмысление
+StartupWMClass=Катя

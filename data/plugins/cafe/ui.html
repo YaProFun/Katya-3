@@ -119,7 +119,7 @@
     D = P.draft; V = P.venue;
     document.documentElement.style.setProperty("--c", D.color || "#2f6b5a");
     if (!keepTab || !tab) tab = V && done().length >= 3 ? "today" : (STEPS.find(([k]) => !stepOk(k)) || STEPS[0])[0];
-    if (!P.cloud) msg("Нужен вход в облако YaPro Katya_3 Осмысление: заведение живёт на сервере, чтобы гости могли сканировать QR, даже когда компьютер выключен. Студия → «Мозг» → «YaPro Katya_3 Осмысление Облако».", "bad");
+    if (!P.cloud) msg("Нужен вход в облако Кати: заведение живёт на сервере, чтобы гости могли сканировать QR, даже когда компьютер выключен. Студия → «Мозг» → «Катя Облако».", "bad");
     else if (P.error) msg(P.error, "bad");
     head(); render();
   }
@@ -202,7 +202,7 @@
       <label class="f" style="margin-top:12px">Что важно знать Кате (акции, бизнес-ланч, правила)<textarea id="p-note" maxlength="3000" placeholder="Бизнес-ланч с 12 до 16 — суп, горячее и морс за 590 ₽. По пятницам живая музыка с 20:00. Пицца готовится 25 минут.">${esc(D.note)}</textarea></label>
       <div class="row" style="margin-top:12px"><label class="f" style="width:130px">Валюта<input type="text" id="p-currency" maxlength="6" value="${esc(D.currency || "₽")}"></label>
         <label class="f" style="width:130px">Цвет страницы<input type="color" id="p-color" value="${esc(D.color || "#2f6b5a")}" style="height:40px;padding:4px;border-radius:12px;border:0;background:var(--field)"></label></div>
-      <div class="row" style="margin-top:14px"><button class="btn primary" id="p-save">${V ? "Сохранить" : "Сохранить и дальше — меню"}</button><span class="hint">Сохраняется на сервере YaPro Katya_3 Осмысление — гости видят сразу.</span></div></section>`;
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="p-save">${V ? "Сохранить" : "Сохранить и дальше — меню"}</button><span class="hint">Сохраняется на сервере Кати — гости видят сразу.</span></div></section>`;
     $("#p-save").onclick = async (e) => {
       const g = (k) => $("#p-" + k).value.trim();
       const was = !!V;
@@ -220,7 +220,7 @@
     v.innerHTML = `<section class="card"><h2>Меню</h2><p class="lead">Вставьте меню текстом (с сайта, из Word, из доставки) или перетащите файл — PDF, Word или фото. Катя разложит по разделам, ценам и меткам; вы поправите и сохраните. Блюдо закончилось — 🚫, и гости увидят «Сегодня нет».</p>
       <div class="grid2"><textarea id="m-text" placeholder="Супы&#10;Борщ с говядиной, 350 г — 420&#10;Том ям с креветками, острый — 590&#10;&#10;Десерты&#10;Медовик — 310" style="min-height:120px"></textarea>
         <label class="drop" id="m-drop"><input type="file" id="m-file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" hidden><b>Файл меню</b>перетащите сюда или нажмите — PDF, Word, фото</label></div>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="m-parse">Разобрать</button><span class="hint">${n ? `Сейчас в меню ${n} ${n % 10 === 1 && n % 100 !== 11 ? "блюдо" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "блюда" : "блюд"} — новый разбор заменит его.` : "Разбирает модель облака YaPro Katya_3 Осмысление: обычно полминуты."}</span></div></section>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="m-parse">Разобрать</button><span class="hint">${n ? `Сейчас в меню ${n} ${n % 10 === 1 && n % 100 !== 11 ? "блюдо" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "блюда" : "блюд"} — новый разбор заменит его.` : "Разбирает модель облака Кати: обычно полминуты."}</span></div></section>
       <section class="card" id="m-ed">${M.length ? editor() : `<div class="empty">Меню пока нет — вставьте текст или файл выше. Можно и вручную: «+ Раздел».</div>`}
         <div class="row" style="margin-top:10px"><button class="btn ghost small" id="m-addsec">+ Раздел</button></div>
         <div class="stick" id="m-bar" ${dirty ? "" : "hidden"}><span class="grow">Есть несохранённые правки</span><button class="btn ghost" id="m-undo">Отменить</button><button class="btn primary" id="m-save">Сохранить меню</button></div></section>`;
@@ -302,7 +302,7 @@
           <li><span>В Telegram откройте <b>@BotFather</b> → <b>/newbot</b> → придумайте имя («Кафе Сад») и адрес бота (например, <b>sad_cafe_bot</b>).</span></li>
           <li><span>BotFather пришлёт <b>токен</b> — строку вида <b>123456789:AA…</b>. Скопируйте её сюда:</span></li></ol>
         <div class="row" style="margin-top:10px"><input type="text" id="s-tok" class="grow" placeholder="123456789:AA…" autocomplete="off" style="max-width:460px"><button class="btn primary" id="s-con">Подключить бота</button></div>
-        <p class="hint" style="margin-top:6px">Токен хранится только на сервере YaPro Katya_3 Осмысление и никому не показывается. Тот же бот — для гостей: «Оставаться на связи».</p>`
+        <p class="hint" style="margin-top:6px">Токен хранится только на сервере Кати и никому не показывается. Тот же бот — для гостей: «Оставаться на связи».</p>`
       : `<div class="qrs"><span class="qr" data-qr="${esc(V.staff_link)}"></span><div><h3>Официанту — отсканировать этот QR</h3>
           <p class="muted" style="font-size:13.5px">Камерой телефона → откроется бот @${esc(bot)} → «Старт». Всё: вызовы будут приходить ему. Уходит со смены — пишет боту /off.</p>
           <div class="staff">${(V.staff || []).map(s => `<span>${esc(s.name || "официант")}<button data-rm="${esc(s.chat)}" title="Убрать">×</button></span>`).join("") || `<span style="padding-right:12px">Пока никого — отсканируйте QR</span>`}</div>
@@ -311,7 +311,7 @@
       try { V = await run("cafe_tg", { token: $("#s-tok").value.trim() }); msg(`Бот @${V.bot} подключён. Теперь — QR официантам.`, "ok"); head(); render(); } catch (x) { msg(x.message, "bad"); } finally { busy(e.target, false); } };
     $$("[data-rm]").forEach(b => b.onclick = async () => { try { V = await run("cafe_staff", { remove: b.dataset.rm }); head(); render(); } catch (x) { msg(x.message, "bad"); } });
     if ($("#s-code")) $("#s-code").onclick = async () => { try { V = await run("cafe_staff", { new_code: true }); msg("Новый QR готов — старый больше не подключает.", "ok"); render(); } catch (x) { msg(x.message, "bad"); } };
-    if ($("#s-off")) $("#s-off").onclick = async () => { try { V = await run("cafe_tg", { token: "" }); msg("Бот отключён — вызовы будут приходить вам в общий бот YaPro Katya_3 Осмысление, если он привязан.", ""); head(); render(); } catch (x) { msg(x.message, "bad"); } };
+    if ($("#s-off")) $("#s-off").onclick = async () => { try { V = await run("cafe_tg", { token: "" }); msg("Бот отключён — вызовы будут приходить вам в общий бот Катя, если он привязан.", ""); head(); render(); } catch (x) { msg(x.message, "bad"); } };
     if ($("#s-re")) $("#s-re").onclick = () => load(true);
   }
 

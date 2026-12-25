@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление: раздел «Календарь» (месяц, деньги, лента), окно установки обновления, «YaPro Katya_3 Осмысление на телефоне» (QR-коды),
+/* Студия YaPro_Katya_3: раздел «Календарь» (месяц, деньги, лента), окно установки обновления, «Катя на телефоне» (QR-коды),
    умный дом Яндекса, Home Assistant и подключённые календари Google/Яндекс (ссылки iCal).
    Команды ядра: calendar_month, money_summary/list/add/delete, reminder_add/cancel, phone_config,
    home_connect/refresh/forget, ha_get/connect/refresh/forget, cal_add/remove/toggle; события money_saved, reminders,
@@ -423,7 +423,7 @@ core.on("money_saved", calRefresh); core.on("reminders", calRefresh); core.on("n
 let updTimer = null, updShown = 0, updStart = 0;
 function updShow(ver, stage, err, u) {
   const o = $("#upd");
-  o.classList.add("on"); $("#upd-ver").textContent = ver ? `YaPro Katya_3 Осмысление ${ver}` : "YaPro Katya_3 Осмысление";
+  o.classList.add("on"); $("#upd-ver").textContent = ver ? `YaPro_Katya_3 ${ver}` : "Катя";
   if (!updStart) updStart = Date.now();
   const win = navigator.platform.startsWith("Win");
   const steps = { auth: 0, install: 1, restart: 2, error: -1 }, k = steps[stage] ?? 1;
@@ -454,7 +454,7 @@ function updPoll(ver) {
 }
 $("#upd-x").onclick = () => { clearInterval(updTimer); updStart = 0; updShown = 0; $("#upd").classList.remove("on"); };
 
-/* ---------- YaPro Katya_3 Осмысление на телефоне ---------- */
+/* ---------- Катя на телефоне ---------- */
 /* QR-код поаккуратнее: скруглённые точки и «глазки» (сканируется так же — тёмное на белом).
    ec — уровень коррекции ошибок: для длинного текста "L", иначе точек столько, что телефон не разберёт код с экрана.
    -> строка SVG; "" если библиотека assets/qrcode.js не загрузилась. */
@@ -481,9 +481,9 @@ function qrPretty(text, ec) {
 function qrSvg(text) {
   let s = "";
   try { s = qrPretty(String(text || "")); } catch (e) { console.warn("QR:", e); }
-  return s || `<div class="qr-fail">Код не нарисовался. Обновите студию (Ctrl+R) или перезапустите YaPro Katya_3 Осмысление.</div>`;
+  return s || `<div class="qr-fail">Код не нарисовался. Обновите студию (Ctrl+R) или перезапустите Катю.</div>`;
 }
-/* Первый код — ссылка на YaPro Katya_3 Осмысление.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
+/* Первый код — ссылка на YaPro_Katya_3.apk; второй (c.url) переносит настройки и содержит ключи API открытым текстом,
    поэтому рисуется только по кнопке «Показать код». */
 async function phFill() {
   try {
@@ -500,7 +500,7 @@ const SH_ICON = { light: "💡", socket: "🔌", "thermostat": "🌡", cooking: 
 function shFill(h) {
   if (!h) return;
   $("#sh-setup").style.display = h.connected ? "none" : ""; $("#sh-on").style.display = h.connected ? "" : "none";
-  // вход в Яндекс — через общее приложение YaPro Katya_3 Осмысление (или своё, если ClientID задан в «Своё приложение»)
+  // вход в Яндекс — через общее приложение Кати (или своё, если ClientID задан в «Своё приложение»)
   const a = $("#sh-auth"); a.href = h.auth_url || "https://oauth.yandex.ru/client/new/";
   a.textContent = h.auth_url ? "Получить ключ" : "Создать приложение Яндекса"; if (!h.auth_url) $("#sh-own").open = true;
   if (document.activeElement !== $("#sh-cid")) $("#sh-cid").value = (S.smarthome && S.smarthome.client_id) || "";
@@ -520,11 +520,11 @@ $("#sh-go").onclick = async (ev) => { const r = $("#sh-res"); ev.target.disabled
   catch (e) { r.className = "res bad"; r.textContent = e.message; } finally { ev.target.disabled = false; } };
 $("#sh-token").onkeydown = (e) => { if (e.key === "Enter") $("#sh-go").click(); };
 $("#sh-auth").addEventListener("click", () => setTimeout(() => $("#sh-token").focus(), 400));
-// своё приложение Яндекса: ClientID — 32 знака; пусто — общее приложение YaPro Katya_3 Осмысление
+// своё приложение Яндекса: ClientID — 32 знака; пусто — общее приложение Кати
 $("#sh-cid").onchange = async () => { const v = $("#sh-cid").value.trim().toLowerCase(), r = $("#sh-res");
   if (v && !/^[0-9a-f]{32}$/.test(v)) { r.className = "res bad"; r.textContent = "ClientID — 32 латинские буквы и цифры, как на странице приложения Яндекса"; return; }
   await save({ smarthome: { client_id: v } }, true); S.smarthome = Object.assign({}, S.smarthome, { client_id: v });
-  shFill(await core.call("home_get")); r.className = "res ok"; r.textContent = v ? "ClientID сохранён — теперь «Получить ключ»." : "Используется общее приложение YaPro Katya_3 Осмысление."; };
+  shFill(await core.call("home_get")); r.className = "res ok"; r.textContent = v ? "ClientID сохранён — теперь «Получить ключ»." : "Используется общее приложение YaPro_Katya_3."; };
 $("#sh-refresh").onclick = () => core.call("home_refresh").then(shFill).catch(e => toast(e.message));
 // умный дом — на телефон QR-кодом (только ключ дома; через сервер ключ не ходит): katya3://import?c=… с одним «home»
 $("#sh-phone").onclick = async () => { const box = $("#sh-qrbox"); if (box.style.display !== "none") { box.style.display = "none"; $("#sh-qr").innerHTML = ""; return; }

@@ -153,7 +153,7 @@ def _sd_fallback():
 def win_default_input():
     """Windows: какой микрофон сейчас «по умолчанию» -> (сколько микрофонов, имя по умолчанию) или None (не Windows, ошибка).
     Через winmm (waveIn*, без COM — можно из любого потока, дёшево). Идея №134 (04.11): Bluetooth-гарнитура — выбрано
-    «Системный по умолчанию», гарнитуру переподключили, Windows снова сделала её главной, а YaPro Katya_3 Осмысление «не слышит, пока не
+    «Системный по умолчанию», гарнитуру переподключили, Windows снова сделала её главной, а Катя «не слышит, пока не
     поменяешь микрофон туда-обратно»: поток остался на прежнем устройстве. По смене этого отпечатка слух переоткрывается.
     KATYA3_FAKE_DEFMIC — «число|имя» для проверок не в Windows."""
     fake = os.environ.get("KATYA3_FAKE_DEFMIC")
@@ -305,7 +305,7 @@ class EchoCancel:
 
     def _keep_defaults(self, was):
         """№339 (19.11, Debian, Bluetooth): после загрузки модуля эхоподавления сервер звука иногда делает его выход и вход
-        «по умолчанию» (module-switch-on-connect) — весь звук компьютера шёл через YaPro Katya_3 Осмысление и пропадал, когда наушники меняли
+        «по умолчанию» (module-switch-on-connect) — весь звук компьютера шёл через Катю и пропадал, когда наушники меняли
         профиль. Катя играет в свой выход по имени, поэтому общий выход и вход возвращаем как были."""
         sink0, src0 = was
         sink1, src1 = self._defaults()
@@ -344,7 +344,7 @@ class EchoCancel:
                     self.active = True
                     return True
                 args = (f"aec_method=webrtc source_name={AEC_SOURCE} sink_name={AEC_SINK} "
-                        "source_properties=device.description=YaPro Katya_3 Осмысление-mic sink_properties=device.description=YaPro Katya_3 Осмысление-voice")
+                        "source_properties=device.description=YaPro_Katya_3-mic sink_properties=device.description=YaPro_Katya_3-voice")
                 if source_master:
                     args += f" source_master={source_master}"
                 if sink_master:
@@ -370,8 +370,8 @@ class EchoCancel:
             return True
         args = ["pactl", "load-module", "module-echo-cancel", "aec_method=webrtc",
                 f"source_name={AEC_SOURCE}", f"sink_name={AEC_SINK}",
-                "source_properties=device.description=YaPro Katya_3 Осмысление-микрофон",
-                "sink_properties=device.description=YaPro Katya_3 Осмысление-голос"]
+                "source_properties=device.description=YaPro_Katya_3-микрофон",
+                "sink_properties=device.description=YaPro_Katya_3-голос"]
         if source_master:
             args.append(f"source_master={source_master}")
         if sink_master:
@@ -503,7 +503,7 @@ class Capture:
         backend = _backend()
         if backend == "libpulse":
             try:
-                self.pa = pulse.SimpleStream(RATE, True, device=self.device, name="YaPro Katya_3 Осмысление: слушаю", latency_ms=30)
+                self.pa = pulse.SimpleStream(RATE, True, device=self.device, name="YaPro_Katya_3: слушаю", latency_ms=30)
                 return self.device or "микрофон по умолчанию"
             except (OSError, pulse.PulseError) as e:
                 log.warning("libpulse: микрофон не открылся (%s), пробую запасные способы", e)
@@ -511,7 +511,7 @@ class Capture:
                     raise
         if backend in ("libpulse", "cli") and shutil.which("parec"):
             cmd = ["parec", "--raw", "--format=s16le", f"--rate={RATE}", "--channels=1",
-                   "--latency-msec=30", "--client-name=YaPro Katya_3 Осмысление"]
+                   "--latency-msec=30", "--client-name=Катя"]
             if self.device:
                 cmd.append(f"--device={self.device}")
             self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
@@ -695,7 +695,7 @@ class LoopbackCapture:
         try:
             import soundcard as sc
         except Exception as e:  # noqa: BLE001
-            raise RuntimeError("для звука компьютера нужна библиотека soundcard — обновите YaPro Katya_3 Осмысление") from e
+            raise RuntimeError("для звука компьютера нужна библиотека soundcard — обновите Катю") from e
         spk = sc.default_speaker()
         mic = sc.get_microphone(id=str(spk.name), include_loopback=True)
         self._ctx = mic.recorder(samplerate=RATE, channels=1, blocksize=FRAME)
@@ -808,7 +808,7 @@ class Player:
                     log.warning("libpulse: вывод звука не открылся (%s), пробую запасные способы", e)
             if backend in ("libpulse", "cli") and shutil.which("pacat"):
                 cmd = ["pacat", "--playback", "--raw", "--format=s16le", f"--rate={rate}", f"--channels={self.ch}",
-                       "--latency-msec=80", "--client-name=YaPro Katya_3 Осмысление"]
+                       "--latency-msec=80", "--client-name=Катя"]
                 if self.device:
                     cmd.append(f"--device={self.device}")
                 self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -929,7 +929,7 @@ class _PulseOut:
     def __init__(self, rate, device, channels=1):
         # Буфер сервера (2×200 мс) больше, чем Player пишет наперёд (0.25 с), — запись никогда не
         # блокируется, поэтому «стоп» из другого потока не ждёт; незвучавший хвост сбрасывается при закрытии.
-        self.s = pulse.SimpleStream(rate, False, device=device, name="YaPro Katya_3 Осмысление: музыка" if channels > 1 else "YaPro Katya_3 Осмысление: голос",
+        self.s = pulse.SimpleStream(rate, False, device=device, name="YaPro_Katya_3: музыка" if channels > 1 else "YaPro_Katya_3: голос",
                                     latency_ms=200, channels=channels)
         self.lock = threading.Lock()
 
@@ -979,7 +979,7 @@ def _room(x, rate, seconds=1.4, decay=0.5, wet=0.24):
 
 
 def signature_tone(rate=22050):
-    """«Фирменный» звонок YaPro Katya_3 Осмысление — тот же мотив, что на телефоне (android/res/raw/alarm_signature.ogg):
+    """«Фирменный» звонок Катя — тот же мотив, что на телефоне (android/res/raw/alarm_signature.ogg):
     вверх на квинту, мягко вниз на терцию, искра; затем ответ выше."""
     hz = {"G5": 783.99, "D6": 1174.66, "B5": 987.77, "D7": 2349.32, "G6": 1567.98}
     out = np.zeros(int(rate * 3.4), dtype=np.float32)

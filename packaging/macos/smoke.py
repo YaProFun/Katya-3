@@ -1,7 +1,7 @@
-"""Проверка собранного YaPro Katya_3 Осмысление.app (tools/build_mac.sh, задание mac в GitHub Actions): библиотеки грузятся, ядро
+"""Проверка собранного YaPro_Katya_3.app (tools/build_mac.sh, задание mac в GitHub Actions): библиотеки грузятся, ядро
 запускается и отвечает по WebSocket, окна Cocoa открываются. Падает (код 1), если ядро не поднялось.
 
-    YaPro Katya_3 Осмысление.app/Contents/Resources/python/bin/python3 smoke.py YaPro Katya_3 Осмысление.app [--ui]
+    YaPro_Katya_3.app/Contents/Resources/python/bin/python3 smoke.py YaPro_Katya_3.app [--ui]
 
 Ядро — с выдуманным микрофоном (--wav, тишина) и без звука (--null-audio), во временных папках настроек и данных,
 на свободном порту. Журнал ядра печатается в конце — по нему видно, что на Mac пошло не так, даже если ядро живо.
@@ -129,7 +129,7 @@ def ui_check(tmp):
                                                        encoding="utf-8")
     out_f = tmp / "ui-out.txt"
     with open(out_f, "wb") as fo:                       # в файл, а не в трубу: зависший потомок не повесит проверку
-        p = subprocess.Popen([str(APP / "Contents" / "MacOS" / "YaPro Katya_3 Осмысление")], env=env, stdout=fo, stderr=subprocess.STDOUT,
+        p = subprocess.Popen([str(APP / "Contents" / "MacOS" / "Катя")], env=env, stdout=fo, stderr=subprocess.STDOUT,
                              start_new_session=True)
     t = time.monotonic()
     while time.monotonic() - t < 120 and not mark.exists() and p.poll() is None:

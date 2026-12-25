@@ -131,13 +131,13 @@ async function refresh() {
     P.tabs = r.tabs; if (!P.active || !P.tabs.some(t => t.name === P.active)) P.active = r.active;
     drawTabs();
     if (!P.loaded) await openTab(P.active, true);
-  } catch (e) { status("Нет связи с YaPro Katya_3 Осмысление — " + e.message, "bad"); }
+  } catch (e) { status("Нет связи с Катей — " + e.message, "bad"); }
 }
 /* GitHub №34: несохранённую правку ничто не затирает. Перед сменой вкладки (и перед перечитыванием после
    переподключения) — сначала записать; не записалось — остаёмся на месте с текстом и ошибкой. Ответ чтения, пришедший
    после того, как человек продолжил печатать или открыл другую вкладку, — выбрасываем. */
 function unsaved() {
-  return `правка во вкладке «${P.active}» ${P.failed === "lost" ? "— не знаю, сохранилась ли: нет связи с YaPro Katya_3 Осмысление" : "не сохранилась"}. Текст на месте; Ctrl+S — повторить`;
+  return `правка во вкладке «${P.active}» ${P.failed === "lost" ? "— не знаю, сохранилась ли: нет связи с Катей" : "не сохранилась"}. Текст на месте; Ctrl+S — повторить`;
 }
 async function openTab(name, first) {
   if ((P.dirty || P.saveP) && !(await saveNow())) { P.loaded = true; status((name === P.active ? "Не перечитываю: " : "Не переключаю: ") + unsaved(), "bad"); return false; }
@@ -177,7 +177,7 @@ function rename(el, name) {
 }
 let askFn = null;
 function askDelete(name) {
-  $("#ask-t").textContent = P.tabs.length > 1 ? `Удалить вкладку «${name}»? Она уйдёт в корзину YaPro Katya_3 Осмысление.` : `Очистить «${name}»? Последнюю вкладку не удаляю.`;
+  $("#ask-t").textContent = P.tabs.length > 1 ? `Удалить вкладку «${name}»? Она уйдёт в корзину YaPro_Katya_3.` : `Очистить «${name}»? Последнюю вкладку не удаляю.`;
   $("#ask").classList.add("on"); $("#ask-yes").focus();
   askFn = async () => { $("#ask").classList.remove("on");
     try { const r = await core.call("pad_delete", { name }); P.tabs = r.tabs;
@@ -292,7 +292,7 @@ async function saveNow() {
       else if (!P.dirty) status("Сохранено · " + await syncLine());
     } catch (e) {
       P.dirty = true; P.failed = e && e.lost ? "lost" : "no";
-      status(P.failed === "lost" ? "Связь с YaPro Katya_3 Осмысление оборвалась во время записи — не знаю, сохранилось ли. Текст на месте: запишу ещё раз, когда связь вернётся (Ctrl+S — сейчас)"
+      status(P.failed === "lost" ? "Связь с Катей оборвалась во время записи — не знаю, сохранилось ли. Текст на месте: запишу ещё раз, когда связь вернётся (Ctrl+S — сейчас)"
         : `Не сохранилось: ${e && e.message || "ошибка"}. Текст на месте — Ctrl+S или следующая правка повторит запись`, "bad");
     }
     P.saving = false;
@@ -317,7 +317,7 @@ core.on("pad_changed", async (e) => {                 // правка с дру�
 });
 core.on("hello", (d) => { try { const u = (d && d.settings && d.settings.ui) || {}; if (u.skin || u.skin_auto) skin(u.skin, u.skin_auto === true); textSize(u.pad_text, true); colorScheme(u.pad_colors, true); gamesOn((d.settings || {}).features); } catch (e) { }
   // ядро перезапустилось — перечитать; и если первое чтение не удалось (окно застало прежнее ядро на выходе — обновление
-  // 08.12: Пульт оставался пустым с «Нет связи с YaPro Katya_3 Осмысление», хотя новое ядро уже работало)
+  // 08.12: Пульт оставался пустым с «Нет связи с Катей», хотя новое ядро уже работало)
   P.loaded = false; refresh(); });
 core.on("settings", (e) => { try { const st = (e && e.settings) || e || {}, u = st.ui || {}; if (u.skin || "skin_auto" in u) skin(u.skin || padSkinId, u.skin_auto === true); textSize(u.pad_text, true); colorScheme(u.pad_colors, true); gamesOn(st.features); } catch (x) { } });   // тему сменили в студии        // ядро перезапустилось — перечитать
 
@@ -1040,7 +1040,7 @@ textSize(1, true);
   g.addEventListener("dblclick", (ev) => { ev.stopPropagation(); const a = api(); if (a && a.pad_resize) a.pad_resize(0, 0, true).then(save).catch(() => { }); });
 })();
 
-/* ---------- потянуть блокнот за пустое место наверху (вкладки, панель) — едет весь YaPro Katya_3 Осмысление ----------
+/* ---------- потянуть блокнот за пустое место наверху (вкладки, панель) — едет весь Катя ----------
    22.10, владелец: «можно всё перетягивать за виджет, но не за окошко блокнота, а интуитивно хочется». Двигаем карточку
    виджета (Api.move_to / на Windows drag_step — окно за курсором), блокнот едет за ней сам (_pad_follow_at). */
 (() => {

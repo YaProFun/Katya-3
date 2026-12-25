@@ -1,7 +1,7 @@
 """Telegram: писать ассистенту с телефона и получать от него итоги задач и уведомления.
 
-Два режима. Свой бот (токен от @BotFather): YaPro Katya_3 Осмысление сам опрашивает Bot API (long polling) — работает за NAT, порты
-открывать не нужно. Общий бот YaPro Katya_3 Осмысление (mode="katya3"): те же методы Bot API через шлюз — server/tg (с долгим ожиданием)
+Два режима. Свой бот (токен от @BotFather): Катя сама опрашивает Bot API (long polling) — работает за NAT, порты
+открывать не нужно. Общий бот Кати (mode="katya3"): те же методы Bot API через шлюз — server/tg (с долгим ожиданием)
 или dwrapp/tg.php на сайте (метод в ?m=, ответ сразу; умеет отвечать, пока компьютер выключен — sync()).
 Принимает текст, голосовые (тот же слух, что дома), фото и документы, кнопки «Да/Нет», /stop, /status;
 наружу — send(), send_file(), send_voice(). Класс Telegram — основа и для MAX (maxbot.py).
@@ -35,11 +35,11 @@ def _ver():
         return "0"
 
 
-SHARED_URL = "https://katya3.local/dwrapp/tg.php"     # общий бот YaPro Katya_3 Осмысление на сайте (без аккаунта — по ключу компьютера)
+SHARED_URL = "https://katya3.local/dwrapp/tg.php"     # общий бот Кати на сайте (без аккаунта — по ключу компьютера)
 LIMIT = 4000                       # Telegram принимает до 4096 символов в сообщении
 MAX_FILE = 20 * 1024 * 1024        # Bot API отдаёт ботам файлы до 20 МБ
 TOKEN_RX = re.compile(r"^\d{5,15}:[A-Za-z0-9_-]{30,60}$")
-HELP = ("Я — ваш ассистент YaPro Katya_3 Осмысление. Пишите или присылайте голосовые — отвечу как дома. Можно прислать фото или документ "
+HELP = ("Я — ваш ассистент YaPro_Katya_3. Пишите или присылайте голосовые — отвечу как дома. Можно прислать фото или документ "
         "с вопросом.\n\n/stop — остановить ответ\n/status — что я сейчас делаю\n/help — эта подсказка")
 
 
@@ -152,7 +152,7 @@ class Telegram:
         return (os.environ.get("KATYA3_TG_API") or self.data.get("api") or DEFAULT_API).rstrip("/")
 
     def shared(self):
-        """Общий бот YaPro Katya_3 Осмысление (через шлюз server/tg или dwrapp/tg.php), а не свой бот пользователя."""
+        """Общий бот Кати (через шлюз server/tg или dwrapp/tg.php), а не свой бот пользователя."""
         return self.data.get("mode") == "katya3"
 
     def _php(self):
@@ -167,13 +167,13 @@ class Telegram:
 
     def _hdr(self):
         # «Экран» сервера помечал эти запросы как «бот» (python-httpx) — называемся, как остальная программа
-        return {"Authorization": "Bearer " + self.data.get("token", ""), "User-Agent": "YaPro Katya_3 Осмысление-PC/" + _ver() + " telegram"} if self.shared() else {}
+        return {"Authorization": "Bearer " + self.data.get("token", ""), "User-Agent": "YaPro_Katya_3-PC/" + _ver() + " telegram"} if self.shared() else {}
 
     def _hdr_dev(self):
-        """Заголовки с прежним ключом компьютера (X-YaPro Katya_3 Осмысление-Dev) — когда сервер должен знать, что он прикреплён к аккаунту."""
+        """Заголовки с прежним ключом компьютера (X-YaPro_Katya_3-Dev) — когда сервер должен знать, что он прикреплён к аккаунту."""
         h = self._hdr()
         if self.uses_account() and str(self.data.get("dev", "")).startswith("dev:"):
-            h["X-YaPro Katya_3 Осмысление-Dev"] = self.data["dev"]
+            h["X-YaPro_Katya_3-Dev"] = self.data["dev"]
         return h
 
     def uses_account(self):
@@ -209,7 +209,7 @@ class Telegram:
 
     def who(self):
         """Кто сейчас отвечает в боте и кто подхватит -> строка для студии и /status («Отвечает: Ноутбук (этот компьютер) ·
-        запасные: Домашний ПК, телефон, сервер YaPro Katya_3 Осмысление») или "" — сервер не сообщил (старый tg.php) или бот не привязан."""
+        запасные: Домашний ПК, телефон, сервер Кати») или "" — сервер не сообщил (старый tg.php) или бот не привязан."""
         dw = self.nodes or {}
         if not dw or not self.paired():
             return ""
@@ -224,8 +224,8 @@ class Telegram:
         if ph.get("on"):
             spare.append("телефон" if ph.get("live") else "телефон (когда приложение открыто)")
         if dw.get("server"):
-            spare.append("сервер YaPro Katya_3 Осмысление")
-        return "Отвечает: " + (name(main) if main else "сервер YaPro Katya_3 Осмысление") + (" · запасные: " + ", ".join(spare) if spare else "")
+            spare.append("сервер Кати")
+        return "Отвечает: " + (name(main) if main else "сервер Кати") + (" · запасные: " + ", ".join(spare) if spare else "")
 
     # ---------- запросы к Telegram ----------
 
@@ -239,7 +239,7 @@ class Telegram:
         try:
             r = httpx.request(method, url, proxy=px, **kw) if px else httpx.request(method, url, **kw)
         except ImportError as e:
-            raise TelegramError("для SOCKS-прокси нужна библиотека socksio — обновите YaPro Katya_3 Осмысление или возьмите HTTP-прокси") from e
+            raise TelegramError("для SOCKS-прокси нужна библиотека socksio — обновите Катю или возьмите HTTP-прокси") from e
         except httpx.ProxyError as e:
             if "407" not in str(e):
                 raise TelegramError(f"прокси не отвечает или не пускает: {e}") from e
@@ -272,7 +272,7 @@ class Telegram:
         """Ответ не JSON -> понятный текст. №778 (16.11, Mac): «Telegram ответил 302» десяток раз — это перенаправление
         (шлюз общего бота на сайте обновлялся / провайдер подменил ответ), а человек видел голый код."""
         if code in (301, 302, 303, 307, 308):
-            return ("сайт YaPro Katya_3 Осмысление сейчас перенаправляет запросы (обновляется или временно недоступен) — попробуйте через минуту; "
+            return ("сайт Кати сейчас перенаправляет запросы (обновляется или временно недоступен) — попробуйте через минуту; "
                     "не помогает — «Отменить — подключить иначе»: свой бот или прокси" if self.shared() else
                     "запрос к Telegram перенаправили — похоже, провайдер подменяет ответ: укажите прокси ниже")
         return f"Telegram ответил {code}"
@@ -300,15 +300,15 @@ class Telegram:
             if r.status_code == 401:
                 raise TelegramAuthError(self._e401())
             if r.status_code == 409 and not self.shared():
-                raise TelegramConflict("этого бота уже слушает другая программа (или второй YaPro Katya_3 Осмысление)")
+                raise TelegramConflict("этого бота уже слушает другая программа (или вторая Катя)")
             raise TelegramError(d.get("description") or f"ошибка {r.status_code}")
         return d.get("result")
 
     def _e401(self):
         if self.uses_account():
-            return "вход в аккаунт YaPro Katya_3 Осмысление устарел — войдите заново"
+            return "вход в аккаунт Кати устарел — войдите заново"
         if self.shared():
-            return "бот YaPro Katya_3 Осмысление на сайте не принял ключ — обновите dwrapp/tg.php на сайте"
+            return "бот Кати на сайте не принял ключ — обновите dwrapp/tg.php на сайте"
         return "токен бота не подходит (его отозвали в @BotFather?)"
 
     # ---------- подключение ----------
@@ -343,7 +343,7 @@ class Telegram:
         return self.public()
 
     def connect_shared(self, api="", account_token=""):
-        """Общий бот YaPro Katya_3 Осмысление -> public(). Аккаунт не нужен: YaPro Katya_3 Осмысление придумывает ключ этого компьютера (dev:…, при
+        """Общий бот Кати -> public(). Аккаунт не нужен: Катя придумывает ключ этого компьютера (dev:…, при
         повторном подключении — прежний) и регистрирует на сайте одноразовый код; человек открывает ссылку
         t.me/<бот>?start=<код>, жмёт «Запустить» — бот его. Если передан account_token — вместо ключа компьютера
         используется вход в аккаунт сайта (uses_account)."""
@@ -446,7 +446,7 @@ class Telegram:
             self.data["owner"] = {"id": own["id"], "chat": own["chat"], "name": own.get("name") or st.get("name", ""), "username": ""}
             self.data.pop("code", None)
             if st.get("bot") and not (self.data.get("bot") or {}).get("username"):
-                self.data["bot"] = {"username": st["bot"], "name": "YaPro Katya_3 Осмысление"}
+                self.data["bot"] = {"username": st["bot"], "name": "Катя"}
             self._save()
         log.info("Telegram: бот аккаунта подхвачен — владелец %s", self.data["owner"]["name"])
         return True
@@ -455,7 +455,7 @@ class Telegram:
         """Компьютер вошёл в аккаунт — бот аккаунта отвечает и отсюда, без повторной активации (03.11; «включаю второй
         комп, синхронизированный с первым, — отвечает сервер»). Раз в минуту (Engine._tg_join):
         - бот здесь не подключён, а у аккаунта он есть — подхватить (владелец с сервера);
-        - бот здесь по ключу этого компьютера (dev:) — перенести его в аккаунт: ключ уходит заголовком X-YaPro Katya_3 Осмысление-Dev, сервер
+        - бот здесь по ключу этого компьютера (dev:) — перенести его в аккаунт: ключ уходит заголовком X-YaPro_Katya_3-Dev, сервер
           переводит привязку и данные (если у аккаунта своей привязки к другому человеку нет);
         - бот аккаунта отключили на другом устройстве — здесь тоже отключить.
         Свой бот (@BotFather) не трогаем. -> True, если что-то поменялось."""
@@ -468,7 +468,7 @@ class Telegram:
         dev = tok if self.shared() and tok.startswith("dev:") else str(self.data.get("dev", ""))
         hdr = {"Authorization": "Bearer " + account_token}
         if dev.startswith("dev:") and tok != account_token:
-            hdr["X-YaPro Katya_3 Осмысление-Dev"] = dev
+            hdr["X-YaPro_Katya_3-Dev"] = dev
         try:
             r = self._http("POST", f"{api}?m=katya3Status", json=self._node_params(), timeout=15, headers=hdr)
             d = r.json()
@@ -494,7 +494,7 @@ class Telegram:
         with self._lock:
             old = dict(self.data)
             self.data = {"mode": "katya3", "token": account_token, "api": api, "proxy": old.get("proxy", ""),
-                         "bot": old.get("bot") or {"username": st.get("bot", ""), "name": "YaPro Katya_3 Осмысление"},
+                         "bot": old.get("bot") or {"username": st.get("bot", ""), "name": "Катя"},
                          "notify": old.get("notify", True), "voice_home": old.get("voice_home", False),
                          "voice_reply": old.get("voice_reply", True), "offline": old.get("offline", True),
                          "offset": 0, "inbox_ack": old.get("inbox_ack", 0) if moved else 0}
@@ -531,7 +531,7 @@ class Telegram:
         return self.public()
 
     def can_sync(self):
-        """Бот YaPro Katya_3 Осмысление на сайте (dwrapp/tg.php) и он привязан — сервер может отвечать, пока компьютер выключен."""
+        """Бот Кати на сайте (dwrapp/tg.php) и он привязан — сервер может отвечать, пока компьютер выключен."""
         return self._php() and self.paired()
 
     def sync(self, payload):
@@ -759,7 +759,7 @@ class Telegram:
             if r.status_code == 401:
                 raise TelegramAuthError(self._e401())
             if r.status_code == 409 and not self.shared():
-                raise TelegramConflict("этого бота уже слушает другая программа (или второй YaPro Katya_3 Осмысление)")
+                raise TelegramConflict("этого бота уже слушает другая программа (или вторая Катя)")
             raise TelegramError(d.get("description") or f"ошибка {r.status_code}")
         dw = d.get("katya3")
         if isinstance(dw, dict) and dw.get("chan"):
@@ -818,7 +818,7 @@ class Telegram:
                 self.send("Готово! Теперь я ваш. " + self.HELP)
                 self.on_message("paired", {"name": name})
             else:
-                self._reply(chat["id"], f"Откройте ссылку из студии YaPro Katya_3 Осмысление («Подключение» → «{self.TITLE}» → «Открыть {self.TITLE}») "
+                self._reply(chat["id"], f"Откройте ссылку из студии Кати («Подключение» → «{self.TITLE}» → «Открыть {self.TITLE}») "
                                         "или пришлите код оттуда, например: /start 123456")
             return
         if not self._is_owner(user.get("id")):
@@ -928,7 +928,7 @@ class Telegram:
 
     def _lost_link(self):
         """№874 (18.11: «пишет „подключён… владелец“ и тут же „Telegram ещё не привязан“; из телеги — компьютеры не на
-        связи»): сервер бота YaPro Katya_3 Осмысление не знает привязки этого компьютера (ключ сменился, вошли в аккаунт или вышли), а здесь
+        связи»): сервер бота Кати не знает привязки этого компьютера (ключ сменился, вошли в аккаунт или вышли), а здесь
         владелец остался записанным. Привязка есть у аккаунта — подхватить; нет — забыть устаревшего владельца и показать
         свежий код: студия сама покажет «отправьте боту код», а не два противоречащих статуса. -> подхвачен ли."""
         if self._adopt():
@@ -992,6 +992,6 @@ class Telegram:
     def test(self):
         if not self.paired():
             raise TelegramError("сначала пришлите боту код из студии")
-        if not self.send("Проверка связи: YaPro Katya_3 Осмысление на связи ✅"):
+        if not self.send("Проверка связи: Катя на связи ✅"):
             raise TelegramError(self.problem or "сообщение не отправилось")
         return True

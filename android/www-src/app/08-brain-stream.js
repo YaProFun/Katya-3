@@ -14,15 +14,15 @@ function wellFormed(o) {
   if (o && typeof o === "object") { const r = {}; for (const k of Object.keys(o)) r[k] = wellFormed(o[k]); return r; }
   return o;
 }
-let NO_GZ = "";                         // адрес облака YaPro Katya_3 Осмысление, не принявший сжатый запрос (сайт старше 1.0.67)
+let NO_GZ = "";                         // адрес облака Кати, не принявший сжатый запрос (сайт старше 1.0.67)
 let NO_FORCE = "";                      // 1.1.88: сервер, не принявший tool_choice=required (до перезапуска, как _no_force в llm.py)
 /* «Голос без пауз», 1.0.94 (как core/llm.py _pre_pack): правила и описания действий — 90 % запроса, одинаковые от хода к
-   ходу; облаку, которое это умеет (X-YaPro Katya_3 Осмысление-Pre-On), — один раз (katya3_pre_put), дальше — отпечаток (katya3_pre) и новое.
+   ходу; облаку, которое это умеет (X-YaPro_Katya_3-Pre-On), — один раз (katya3_pre_put), дальше — отпечаток (katya3_pre) и новое.
    Сайт забыл — 409 pre_unknown, тогда целиком. Отпечаток — не криптография: хранится под ключом этого человека. */
 let PRE_ON = "";
 const PRE_OK = new Set();
 /* 1.1.3 — «только новое» по кусочкам (как core/llm.py _pre_pack2; владелец 29.11: «давай сделаем всё, что можно»): набор
-   действий от вопроса к вопросу разный, один отпечаток на всё срабатывал у 7 запросов из 17. Сайт с X-YaPro Katya_3 Осмысление-Pre-On: 2
+   действий от вопроса к вопросу разный, один отпечаток на всё срабатывал у 7 запросов из 17. Сайт с X-YaPro_Katya_3-Pre-On: 2
    хранит правила и каждое действие отдельно — шлём отпечатки по порядку (katya3_pre2) и только новые куски (katya3_pre2_put). */
 let PRE_V2 = "";
 const PRE_PIECES = new Set();
@@ -261,9 +261,9 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
   };
   // idle — сколько поток может молчать: программа (make_app) — целый HTML в одном вызове, и сервер модели нередко отдаёт
   // вызов целиком в конце (экзамен 0.9.18: «Сделай программу: 3D-модель атома» — 322 с и «сервер замолчал посреди ответа»)
-  const hdr = llmHeaders(); if (opt.net && netHeaderOk()) hdr["X-YaPro Katya_3 Осмысление-Net"] = "1";
-  if (opt.voice && S.llm.cloud) hdr["X-YaPro Katya_3 Осмысление-Voice"] = "1";   // сказано голосом: простой вопрос — лёгкому мозгу (сайт решает сам)
-  // 1.0.67: облаку YaPro Katya_3 Осмысление — тело сжатым (сжимает Net.java): запрос 60–150 КБ, а сети по пути «замирают» на больших запросах.
+  const hdr = llmHeaders(); if (opt.net && netHeaderOk()) hdr["X-YaPro_Katya_3-Net"] = "1";
+  if (opt.voice && S.llm.cloud) hdr["X-YaPro_Katya_3-Voice"] = "1";   // сказано голосом: простой вопрос — лёгкому мозгу (сайт решает сам)
+  // 1.0.67: облаку Кати — тело сжатым (сжимает Net.java): запрос 60–150 КБ, а сети по пути «замирают» на больших запросах.
   // Сайт старше 1.0.67 ответит 400 — этому адресу дальше как раньше (NO_GZ). Веб-версия и браузерные проверки (D.mock: fetch,
   // заголовок сжатия требует CORS-предзапроса) шлют как раньше
   const gz = !D.web && !D.mock && !ollama && brainKind() === "katya3" && NO_GZ !== llmBase();
@@ -294,12 +294,12 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
     if (preH && ph === preH) PRE_OK.add(llmBase() + "|" + preH); }
   if (r.status === 409 && (preMode === "use" || preMode === "part") && /pre_unknown/.test(String(r.body || ""))) {
     if (preList) preList.forEach(h => PRE_PIECES.delete(llmBase() + "|" + h));
-    PRE_OK.delete(llmBase() + "|" + preH); plog("info", "YaPro Katya_3 Осмысление cloud: the site forgot the request start — sending it whole");
+    PRE_OK.delete(llmBase() + "|" + preH); plog("info", "Катя cloud: the site forgot the request start — sending it whole");
     return llmStream(messages, tools, onText, signal, Object.assign({}, opt, { preFull: true }));
   }
   if (!err) { gateEnd(); feedInner("", true); }      // остаток, придержанный на случай разрезанного тега
   if (r.status >= 400 && gz && (r.status === 400 || r.status === 415) && /bad_request|Нужен JSON|gzip/i.test(String(r.body || ""))) {
-    NO_GZ = llmBase(); plog("info", "YaPro Katya_3 Осмысление cloud: gzip request rejected (old site) — sending uncompressed");
+    NO_GZ = llmBase(); plog("info", "Катя cloud: gzip request rejected (old site) — sending uncompressed");
     return llmStream(messages, tools, onText, signal, opt);
   }
   if (r.status >= 400) {
@@ -309,7 +309,7 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
       throw Object.assign(new Error(`${brainName()}: Gemini недоступен из вашей страны. Включите VPN, подключите Gemini через OpenRouter или выберите другой мозг: Настройки → Мозг.`), { human: true });
     if (/insufficient (balance|quota|funds)|no resource package|exceeded your current quota/i.test(String(msg)))
       throw Object.assign(new Error(`${brainName()}: на ключе нет оплаченного пакета или закончились деньги — пополните баланс у сервиса или выберите другой мозг.`), { human: true });
-    /* Сервер модели отклонил сам запрос (400/422; через облако YaPro Katya_3 Осмысление или шлюз — 502 с текстом «…400…», «отклонил»).
+    /* Сервер модели отклонил сам запрос (400/422; через облако Кати или шлюз — 502 с текстом «…400…», «отклонил»).
        Обычно виноваты функции полем tools или chat_template_kwargs: «Проверить» (без них) проходит, а разговор — нет. */
     const rejected = !ollama && (r.status === 400 || r.status === 422 || (r.status >= 500 && REJECT_RX.test(String(msg))));
     // №529: «нет такой модели» — сказать словами, что поправить, а не перебирать поля запроса
@@ -475,7 +475,7 @@ function turnTime(stage) {
   if (stage === "sound" && t.said) {
     t.logged = true;
     const f = (a, b) => ((b - a) / 1000).toFixed(1).replace(".", ",");
-    const via = S.tts.engine === "cloud" ? "голос YaPro Katya_3 Осмысление" : S.tts.engine === "server" ? "свой сервер голоса" : S.tts.engine === "eleven" ? "ElevenLabs" : "голос телефона";
+    const via = S.tts.engine === "cloud" ? "голос Кати" : S.tts.engine === "server" ? "свой сервер голоса" : S.tts.engine === "eleven" ? "ElevenLabs" : "голос телефона";
     plog("info", `⏱ до звука ${f(t.t0, Date.now())} с: модель начала отвечать за ${f(t.t0, t.word || t.said)} с, первая фраза в голос +${f(t.word || t.said, t.said)} с, синтез и доставка (${via}) +${f(t.said, Date.now())} с`);
   }
 }

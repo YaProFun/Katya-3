@@ -8,13 +8,13 @@ import android.os.ParcelFileDescriptor;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Отдаёт установщику Android скачанное обновление (Update.java) — и только его: cache/update/YaPro Katya_3 Осмысление.apk, только
+/** Отдаёт установщику Android скачанное обновление (Update.java) — и только его: cache/update/YaPro_Katya_3.apk, только
  *  чтение. Наружу не открыт: доступ получает лишь тот, кому выдали разрешение на этот адрес (FLAG_GRANT_READ_URI_PERMISSION). */
 public class UpdateProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
 
     @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        if (!"/YaPro Katya_3 Осмысление.apk".equals(uri.getPath()) || (mode != null && mode.contains("w"))) throw new FileNotFoundException(uri.toString());
+        if (!"/YaPro_Katya_3.apk".equals(uri.getPath()) || (mode != null && mode.contains("w"))) throw new FileNotFoundException(uri.toString());
         File f = Update.apk(getContext());
         if (!f.isFile()) throw new FileNotFoundException(uri.toString());
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);

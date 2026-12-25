@@ -1,4 +1,4 @@
-"""Движок YaPro Katya_3 Осмысление — ответ: ask() (быстрые пути без модели, передача специалисту), ход разговора с моделью
+"""Движок Кати — ответ: ask() (быстрые пути без модели, передача специалисту), ход разговора с моделью
 (_run_turn: поток событий модели → фразы → озвучка, вызовы инструментов, запасные пути при ошибках), история
 и системная подсказка, «Проверить всё», отчёты разработчику, связь с фоновыми задачами (TaskManager.host).
 Часть класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
@@ -609,17 +609,17 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         -> (prof, msgs, specs, system, ask0, ctx, econ_main, pmsg, slim_text)."""
         try:
             if not prof and (self.account.logged_in() or self.s.get("cloud", "key")):
-                try:                                   # модели нет, а вход katya3.local (или ключ) есть — подключаем модели YaPro Katya_3 Осмысление сами
+                try:                                   # модели нет, а вход katya3.local (или ключ) есть — подключаем модели Кати сами
                     self._cloud_use()
                     prof = self.persona_llm()
                 except Exception as e:  # noqa: BLE001
-                    log.info("🧠 Модели YaPro Katya_3 Осмысление сами не подключились: %s", e)
+                    log.info("🧠 модели Кати сами не подключились: %s", e)
             if not prof:                               # 29.10 (пакет: 28% компьютеров так и не подключили мозг и молчат)
                 threading.Thread(target=self.auto_join, args=("вопрос без мозга",), daemon=True).start()   # подключится — дальше полный
                 prof = self._trial_llm()               # а этот ответ — сразу, пробным разговором сайта, без настройки
             if not prof:
                 raise LLMError("я пока не подключён к языковой модели — откройте настройки, раздел «Мозг»"
-                               + (": войдите в аккаунт katya3.local — модели YaPro Katya_3 Осмысление подключатся сами" if not self.account.logged_in() else ""))
+                               + (": войдите в аккаунт katya3.local — модели Кати подключатся сами" if not self.account.logged_in() else ""))
             msgs = self._messages(text, images, prof)
             if prof.get("cloud") and prof.get("net") and not images and not self._net_closed() and self._net_rules_ok():
                 prof = dict(prof, _net_turn=True)       # «Сеть Кати»: заголовок — только к основному ходу разговора (llm._headers)
@@ -806,7 +806,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             if getattr(turn, "img_edit", False) and "photo" not in {x.get("name") for x in specs or []}:
                 # «что я умею здесь» — по настоящему: рисовать сейчас нечем — так и сказать, а не писать скрипт
                 ctx.append("Если просят нарисовать или изменить саму картинку: рисовать и править картинки сейчас нечем — генератор "
-                           "картинок YaPro Katya_3 Осмысление недоступен (нужен вход в аккаунт katya3.local и заряд). Тогда скажи это прямо одной-двумя "
+                           "картинок Катя недоступен (нужен вход в аккаунт katya3.local и заряд). Тогда скажи это прямо одной-двумя "
                            "фразами; не пиши скриптов и не создавай плагинов. О другом по картинке — отвечай как обычно.")
             if getattr(turn, "expert_state", ""):
                 ctx.append(turn.expert_state)          # эксперт: настоящее состояние направления (domains.state_line)
@@ -1127,7 +1127,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                                  and getattr(turn, "blank_nudged", False))
                     fb = self._cloud_fallback(prof, e) if step == 0 and not turn.full and not turn.cancel.is_set() else None
                     if not fb and step == 0 and not turn.full and not turn.cancel.is_set():
-                        fb = self._own_fallback(prof, e)    # своя модель выключена — мозг YaPro Katya_3 Осмысление (если человек согласился)
+                        fb = self._own_fallback(prof, e)    # своя модель выключена — мозг Кати (если человек согласился)
                     kbt = getattr(turn, "kb_text", "")
                     if quiet:
                         log.warning("Модель замолчала после действий (%s) — попрошу ответить по сделанному", e)
@@ -1174,7 +1174,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                                 self._tools_slow[slow_key] = time.monotonic()
                                 self.note("Модель на этом компьютере не успевает отвечать с действиями — 20 минут отвечаю без "
                                           "них, так быстрее. Действия (музыка, программы, напоминания) — с моделью полегче "
-                                          "или облаком YaPro Katya_3 Осмысление (студия → «Мозг»).")
+                                          "или облаком Кати (студия → «Мозг»).")
                             from llm import CTX_TEXT, _ctx_cut, ctx_full
                             if ctx_full(e) or CTX_TEXT in str(e):  # окно контекста мало (LM Studio 4096): короче и без функций
                                 msgs = _ctx_cut(msgs)
@@ -1979,7 +1979,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         В конце: ответ в мессенджер (turn.via["done"]), история, «продолжение разговора», возврат к главному
         персонажу после специалиста и передача слова, если её попросил инструмент. Отменённый ход в историю не идёт."""
         prof = self.persona_llm()
-        nc = getattr(self, "_next_cloud", None)        # «Ответить через YaPro Katya_3 Осмысление» (commands_brain ask_cloud) — этот вопрос облаку
+        nc = getattr(self, "_next_cloud", None)        # «Ответить через Катю» (commands_brain ask_cloud) — этот вопрос облаку
         if nc and time.monotonic() - nc["t"] < 30 and nc["text"] == text:
             self._next_cloud = None
             from cloud import PROFILE_ID
@@ -2009,7 +2009,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             msg = f"{e}." if self._cloud_said(prof, e) else f"Не получилось: {e}."   # облако объясняет само
             from cloud import is_cloud, key_gone
             if is_cloud(prof) and key_gone(e) and self._cloud_key_gone():
-                msg = "Ключ YaPro Katya_3 Осмысление удалён на сайте — теперь думаю по аккаунту katya3.local. Повторите, пожалуйста, вопрос."
+                msg = "Ключ Кати удалён на сайте — теперь думаю по аккаунту katya3.local. Повторите, пожалуйста, вопрос."
             turn.error = msg
             from health import why_kind
             if getattr(turn, "greet", False) and why_kind(e) in ("connect", "timeout"):

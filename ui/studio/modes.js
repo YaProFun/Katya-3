@@ -106,7 +106,7 @@ function srRender() {
   $("#sr-noon").checked = c.noon !== false; $("#sr-scam").checked = c.scam !== false;
   const W = new Set(c.watchers || []), people = st.people || [];
   $("#sr-who").innerHTML = people.length ? people.map(p => `<label class="sr-p"><input type="checkbox" data-pid="${escH(p.pid)}"${W.has(p.pid) ? " checked" : ""}>
-      <b>${escH(p.name)}</b><small>${p.ready ? "получит сообщения" : "ещё не открывал YaPro Katya_3 Осмысление после приглашения"}</small></label>`).join("")
+      <b>${escH(p.name)}</b><small>${p.ready ? "получит сообщения" : "ещё не открывал Катя после приглашения"}</small></label>`).join("")
     : `<p class="hint" style="margin:0">В «Близких» пока никого. Пригласите сына или дочь — им будут приходить сообщения. <button class="linkbtn" type="button" data-goto="close">Открыть «Близкие»</button></p>`;
   $$("#sr-who input[data-pid]").forEach(i => i.onchange = () => core.call("senior_set", { watchers: $$("#sr-who input[data-pid]:checked").map(x => x.dataset.pid) })
     .then(r => { MD.st = r; }).catch(e => toast(e.message)));

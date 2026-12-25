@@ -286,7 +286,7 @@ class Box:
                 except (OSError, smtplib.SMTPException):
                     pass
             raise MailError(f"не удалось подключиться к {host}:{port} — {e}. Похоже, порт закрыт антивирусом или сетью: "
-                            "в антивирусе отключите «проверку почты» или добавьте YaPro Katya_3 Осмысление в исключения") from e
+                            "в антивирусе отключите «проверку почты» или добавьте Катя в исключения") from e
 
     def _imap(self):
         """Вход в IMAP. Порт 993 — TLS сразу; другой порт — STARTTLS, и без него не входим: пароль открытым текстом
@@ -361,9 +361,9 @@ class Box:
                 raise MailError(f"неверный адрес: {x}")
         msg = EmailMessage()
         me = self.data["address"]
-        msg["From"] = email.utils.formataddr((self.data.get("name") or "YaPro Katya_3 Осмысление", me))
+        msg["From"] = email.utils.formataddr((self.data.get("name") or "Катя", me))
         msg["To"] = ", ".join(to)
-        msg["Subject"] = (subject or "Сообщение от YaPro Katya_3 Осмысление").strip()[:200]
+        msg["Subject"] = (subject or "Сообщение от Кати").strip()[:200]
         msg["Date"] = email.utils.formatdate(localtime=True)
         msg["Message-ID"] = email.utils.make_msgid(domain=me.split("@")[-1])
         for k, v in (headers or {}).items():

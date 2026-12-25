@@ -4,12 +4,12 @@
 
 Файл where.txt (корень dwr-git/katya3-app, исходник — where.txt этого репозитория, подписывает tools/where_sign.py):
 
-    YaPro Katya_3 Осмысление · где сейчас Катя
+    Катя · где сейчас Катя
     host=katya3.local
     since=2026-12-03
     sig=<base64 RSA-SHA256 (PKCS#1 v1.5) по строкам выше, каждая с переводом строки>
 
-Подпись проверяется открытой частью ключа подписи Android (RSA 3072, сертификат CN=YaPro Katya_3 Осмысление — тот же, что в каждом APK);
+Подпись проверяется открытой частью ключа подписи Android (RSA 3072, сертификат CN=Катя — тот же, что в каждом APK);
 не сошлась — файл не значит ничего, поэтому подменить адрес чужим нельзя. Закрытый ключ — только у владельца.
 Здесь — только разбор и проверка (без сети и без сторонних библиотек: проверка RSA — одно возведение в степень)."""
 import base64
@@ -20,7 +20,7 @@ import re
 BASE = "katya3.local"
 URLS = ("https://raw.githubusercontent.com/dwr-git/katya3-app/main/where.txt",
         "https://github.com/dwr-git/katya3-app/raw/main/where.txt")
-HEAD = "YaPro Katya_3 Осмысление · где сейчас Катя"
+HEAD = "Катя · где сейчас Катя"
 # открытая часть ключа подписи Android (keytool -exportcert -alias katya3; e = 65537)
 PUB_E = 65537
 PUB_N = int(

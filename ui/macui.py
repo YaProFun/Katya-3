@@ -1,4 +1,4 @@
-"""Интерфейс YaPro Katya_3 Осмысление на Mac: окна pywebview на Cocoa (WKWebView), значок в строке меню, ядро своим процессом, обновление
+"""Интерфейс Катя на Mac: окна pywebview на Cocoa (WKWebView), значок в строке меню, ядро своим процессом, обновление
 приложения на месте.
 
 Общая логика окон — в ui/app.py (класс Api). Там, где Linux работает с окнами через GTK, а Windows — через winshell,
@@ -37,7 +37,7 @@ def bundle_path(root=None):
     b = os.environ.get("KATYA3_APP_BUNDLE")
     if b and b.endswith(".app"):
         return Path(b)
-    root = Path(root or Path(__file__).resolve().parent.parent)     # …/YaPro Katya_3 Осмысление.app/Contents/Resources/app
+    root = Path(root or Path(__file__).resolve().parent.parent)     # …/YaPro_Katya_3.app/Contents/Resources/app
     try:
         cand = root.parents[2]
         return cand if cand.suffix == ".app" else None
@@ -52,7 +52,7 @@ def log(text):
 def notify(text):
     """Уведомление Центра уведомлений (osascript; в Windows — сообщение от значка в трее)."""
     try:
-        subprocess.Popen(["osascript", "-e", "on run argv\n display notification (item 1 of argv) with title \"YaPro Katya_3 Осмысление\"\nend run",
+        subprocess.Popen(["osascript", "-e", "on run argv\n display notification (item 1 of argv) with title \"YaPro_Katya_3\"\nend run",
                           str(text)[:400]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         pass
@@ -114,7 +114,7 @@ def stop_stale_core():
 
 def ensure_core():
     """Ядро не отвечает на своём порту — запустить и подождать (первый запуск — несколько секунд). Отвечает ядро другой
-    версии (осталось от прежнего YaPro Katya_3 Осмысление.app) — сначала остановить его (№889)."""
+    версии (осталось от прежнего YaPro_Katya_3.app) — сначала остановить его (№889)."""
     if A.core_alive() and not stop_stale_core():
         return
     start_core()
@@ -152,7 +152,7 @@ def core_watch(limit=240, tries=2):
         pass
     why = A.core_fail_reason(lines, STATE_DIR / "core.fail")
     log(f"ядро не запустилось: {why or 'без ошибки в журнале'}")
-    notify("Ядро YaPro Katya_3 Осмысление не запустилось" + (f": {why[:160]}" if why else "") + ". Значок YaPro Katya_3 Осмысление в строке меню → «Перезапустить ядро».")
+    notify("Ядро Катя не запустилось" + (f": {why[:160]}" if why else "") + ". Значок Катя в строке меню → «Перезапустить ядро».")
     return False
 
 
@@ -570,7 +570,7 @@ def _no_insets(win, root, bg=None):
 
 def _tcc_fresh():
     """Новая сборка (подпись без сертификата Apple меняется) — старое разрешение «Запись экрана» к ней не относится, хотя в
-    настройках YaPro Katya_3 Осмысление «включён» (№1455). Раз на выпуск, при запуске и только если разрешения нет — сбросить (macsys)."""
+    настройках Кати «включён» (№1455). Раз на выпуск, при запуске и только если разрешения нет — сбросить (macsys)."""
     try:
         import macsys
         if macsys.tcc_refresh("ScreenCapture"):
@@ -757,7 +757,7 @@ class MacWindows:
 
     def hide(self):
         self.wins[self.mode].hide()
-        notify("YaPro Katya_3 Осмысление продолжает слушать. Вернуть виджет — значок YaPro Katya_3 Осмысление в строке меню.")
+        notify("Катя продолжает слушать. Вернуть виджет — значок Катя в строке меню.")
 
     def tray_state(self):
         return {"in_tray": self.in_tray, "icon": bool(STATUS)}
@@ -816,9 +816,9 @@ class MacWindows:
             return False
 
     def screen_png(self):
-        """Снимок экрана для жалобы — из процесса окон (№1454, 12.12, Mac: «Запись экрана» для YaPro Katya_3 Осмысление включена, а «жучок»
-        всё равно пишет «нужно разрешение»). Разрешение macOS даёт приложению — YaPro Katya_3 Осмысление.app, у которого окна; ядро — отдельный
-        процесс в своей сессии (переживает перезапуск окон), и система может не считать его «YaPro Katya_3 Осмысление», а ответ о разрешении
+        """Снимок экрана для жалобы — из процесса окон (№1454, 12.12, Mac: «Запись экрана» для Кати включена, а «жучок»
+        всё равно пишет «нужно разрешение»). Разрешение macOS даёт приложению — YaPro_Katya_3.app, у которого окна; ядро — отдельный
+        процесс в своей сессии (переживает перезапуск окон), и система может не считать его «Катя», а ответ о разрешении
         у него остаётся старым, пока ядро не перезапустят. Снимаем здесь, ядро получает готовую картинку.
         -> data:image/png;base64,… или "" (не вышло — ядро попробует само и скажет, почему)."""
         import base64
@@ -905,7 +905,7 @@ class MacWindows:
         import hotkey
         uis = A.ui_settings()
         return {"on": uis.get("capture", True) is not False, "key": uis.get("capture_key") or hotkey.DEFAULT, "works": False,
-                "how": "на Mac одной клавишей пока нет — окно «Закинуть идею» открывается из значка YaPro Katya_3 Осмысление в строке меню",
+                "how": "на Mac одной клавишей пока нет — окно «Закинуть идею» открывается из значка Кати в строке меню",
                 "command": ""}
 
     def capture_set(self, on=True, key=""):
@@ -1192,7 +1192,7 @@ class MacWindows:
                     pass
         os._exit(0)
 
-    def restart(self, note="YaPro Katya_3 Осмысление обновлён."):
+    def restart(self, note="Катя обновлён."):
         notify(note)
         b = bundle_path(A.ROOT)
         if b is not None:
@@ -1204,14 +1204,14 @@ class MacWindows:
             log(f"перезапуск не удался: {e}")
 
     def install_update(self, path):
-        """«Обновить»: скачанный и проверенный (sha256) образ YaPro Katya_3 Осмысление-…-mac.dmg из STATE_DIR/updates — открыть, новое
+        """«Обновить»: скачанный и проверенный (sha256) образ YaPro_Katya_3-…-mac.dmg из STATE_DIR/updates — открыть, новое
         приложение скопировать рядом с нынешним, затем (отдельным сценарием, когда мы вышли) подменить и запустить.
         Ход — в update_progress, как на Linux."""
         from settings import STATE_DIR
         p = Path(path or "").resolve()
         allowed = STATE_DIR.resolve() / "updates"
         if allowed not in p.parents or p.suffix.lower() != ".dmg" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
+            return {"ok": False, "error": "это не скачанное обновление Кати"}
         b = bundle_path(A.ROOT)
         why = update_blocker(b)
         if why:
@@ -1247,21 +1247,21 @@ class MacWindows:
 def update_blocker(bundle):
     """Почему обновить на месте нельзя (словами) или ""."""
     if bundle is None:
-        return "YaPro Katya_3 Осмысление запущен из исходников — обновите их (git pull), а приложение для Mac — с katya3.pro"
+        return "Катя запущен из исходников — обновите их (git pull), а приложение для Mac — с katya3.pro"
     if str(bundle).startswith("/Volumes/"):
-        return ("YaPro Katya_3 Осмысление запущен прямо из образа диска. Перетащите YaPro Katya_3 Осмысление в «Программы», откройте оттуда — "
+        return ("Катя запущен прямо из образа диска. Перетащите Катя в «Программы», откройте оттуда — "
                 "и обновления будут ставиться сами")
     if "/AppTranslocation/" in str(bundle):
-        return ("macOS запустила YaPro Katya_3 Осмысление из временной папки (так бывает с приложениями из «Загрузок»). Перетащите YaPro Katya_3 Осмысление "
+        return ("macOS запустила Катя из временной папки (так бывает с приложениями из «Загрузок»). Перетащите Катя "
                 "в «Программы» и откройте оттуда — тогда обновления будут ставиться сами")
     if not os.access(bundle.parent, os.W_OK):
-        return (f"нет прав на папку «{bundle.parent}» — скачайте YaPro Katya_3 Осмысление-mac.dmg с katya3.pro и перетащите YaPro Katya_3 Осмысление "
+        return (f"нет прав на папку «{bundle.parent}» — скачайте Катю-mac.dmg с katya3.pro и перетащите Катю "
                 "в «Программы» заново (Mac спросит пароль администратора)")
     return ""
 
 
 def stage_update(dmg, bundle, progress=lambda pct, line: None, run=subprocess.run):
-    """Открыть образ (без окна Finder, только чтение), скопировать оттуда YaPro Katya_3 Осмысление.app рядом с нынешним
+    """Открыть образ (без окна Finder, только чтение), скопировать оттуда YaPro_Katya_3.app рядом с нынешним
     («.Katya3-new.app» — та же папка, значит, подмена потом — мгновенное переименование) и закрыть образ.
     -> путь к новой копии. Ошибки — RuntimeError словами."""
     import tempfile
@@ -1273,8 +1273,8 @@ def stage_update(dmg, bundle, progress=lambda pct, line: None, run=subprocess.ru
         raise RuntimeError("образ не открылся: " + ((r.stderr or r.stdout or "").strip()[-200:] or f"код {r.returncode}"))
     try:
         src = mnt / "Katya3.app"
-        if not (src / "Contents" / "MacOS" / "YaPro Katya_3 Осмысление").exists():
-            raise RuntimeError("в образе нет YaPro Katya_3 Осмысление.app")
+        if not (src / "Contents" / "MacOS" / "Катя").exists():
+            raise RuntimeError("в образе нет YaPro_Katya_3.app")
         progress(30, "копирую новую версию…")
         if new.exists():
             run(["rm", "-rf", str(new)], capture_output=True, timeout=120)
@@ -1285,7 +1285,7 @@ def stage_update(dmg, bundle, progress=lambda pct, line: None, run=subprocess.ru
         r = run(["codesign", "--verify", "--deep", "--strict", str(new)], capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
             run(["rm", "-rf", str(new)], capture_output=True, timeout=120)
-            raise RuntimeError("подпись новой версии не сошлась — скачайте YaPro Katya_3 Осмысление-mac.dmg с katya3.pro заново")
+            raise RuntimeError("подпись новой версии не сошлась — скачайте Катю-mac.dmg с katya3.pro заново")
         run(["xattr", "-dr", "com.apple.quarantine", str(new)], capture_output=True, timeout=60)
     finally:
         run(["hdiutil", "detach", str(mnt), "-force"], capture_output=True, timeout=60)
@@ -1304,7 +1304,7 @@ def swap_script(bundle, new, pids):
     old = bundle.parent / ".Katya3-old.app"
     waits = "".join(f"  kill -0 {int(p)} 2>/dev/null && alive=1\n" for p in pids)
     return ("#!/bin/sh\n"
-            "# YaPro Katya_3 Осмысление: подмена приложения новой версией (ui/macui.py swap_script)\n"
+            "# YaPro_Katya_3: подмена приложения новой версией (ui/macui.py swap_script)\n"
             "i=0\n"
             "while [ $i -lt 120 ]; do\n"
             "  alive=0\n" + waits +
@@ -1336,13 +1336,13 @@ def swap_and_relaunch(bundle, new, *pid_lists):
 
 
 def our_pids():
-    """Кого ждать перед новым запуском: этот процесс и пускач (родитель — YaPro Katya_3 Осмысление.app/Contents/MacOS/YaPro Katya_3 Осмысление): пока пускач
+    """Кого ждать перед новым запуском: этот процесс и пускач (родитель — YaPro_Katya_3.app/Contents/MacOS/YaPro_Katya_3): пока пускач
     жив, macOS на `open` просто «будит» его, а не запускает приложение заново."""
     pids = [os.getpid()]
     try:
         pp = os.getppid()
         r = subprocess.run(["ps", "-o", "comm=", "-p", str(pp)], capture_output=True, text=True, timeout=3)
-        if r.stdout.strip().endswith("/Contents/MacOS/YaPro Katya_3 Осмысление"):
+        if r.stdout.strip().endswith("/Contents/MacOS/YaPro_Katya_3"):
             pids.append(pp)
     except (OSError, subprocess.SubprocessError):
         pass
@@ -1361,7 +1361,7 @@ def relaunch(bundle, wait_pid):
 # ---------- значок в строке меню ----------
 
 def status_item(api, items):
-    """Значок YaPro Katya_3 Осмысление в строке меню (справа, у часов) с меню; пункты выполняются в своих потоках. Вызывать в главном
+    """Значок Катя в строке меню (справа, у часов) с меню; пункты выполняются в своих потоках. Вызывать в главном
     потоке Cocoa. Шаблонная картинка: macOS сама красит её под светлую и тёмную строку меню."""
     import AppKit
     import objc
@@ -1384,8 +1384,8 @@ def status_item(api, items):
         img.setTemplate_(True)
         item.button().setImage_(img)
     else:
-        item.button().setTitle_("YaPro Katya_3 Осмысление")
-    item.button().setToolTip_("YaPro Katya_3 Осмысление — голосовой ассистент")
+        item.button().setTitle_("Катя")
+    item.button().setToolTip_("Катя — голосовой ассистент")
     target = KatyaStatusTarget.alloc().init()
     menu = AppKit.NSMenu.alloc().init()
     for i, (title, fn) in enumerate(items):
@@ -1413,7 +1413,7 @@ def status_item(api, items):
 
 def autostart(uis):
     """Запуск вместе с Mac: включён по умолчанию (как галочка в установщике Windows); ui.autostart = false — выключен.
-    Путь к приложению в LaunchAgent поправляется при каждом запуске (YaPro Katya_3 Осмысление могли перенести)."""
+    Путь к приложению в LaunchAgent поправляется при каждом запуске (Катя могли перенести)."""
     b = bundle_path(A.ROOT)
     if b is None or str(b).startswith("/Volumes/") or "/AppTranslocation/" in str(b) or SMOKE:
         return
@@ -1487,9 +1487,9 @@ def main_mac(args, extra):
                 api.to_tray(quiet=True)
         except Exception as e:  # noqa: BLE001
             log(f"виджет не показан: {e}")
-        items = [("Показать YaPro Katya_3 Осмысление", api.from_tray), ("Студия", lambda: api.open_settings()),
+        items = [("Показать Катя", api.from_tray), ("Студия", lambda: api.open_settings()),
                  ("Закинуть идею", api.show_capture), ("Убрать в трей", api.to_tray), (None, None),
-                 ("Перезапустить ядро", api.restart_core), (None, None), ("Выйти из YaPro Katya_3 Осмысление", api.quit_all)]
+                 ("Перезапустить ядро", api.restart_core), (None, None), ("Выйти из Кати", api.quit_all)]
         _main(lambda: _status(api, items))
         _main(lambda: _on_terminate(api))
         if args.settings:
@@ -1534,16 +1534,16 @@ def main_mac(args, extra):
     icon = A.ROOT / "icons" / "katya3-512.png"
     A.harden_webview("cocoa")                          # без XHR к file://, мост — только своей странице (рецензия выпуска 5)
     webview.start(on_start, debug=bool(os.environ.get("KATYA3_UI_DEBUG")), icon=str(icon) if icon.exists() else None)
-    # окна закрыты (выход из меню программы, Cmd+Q) — завершаем и ядро, как «Выйти из YaPro Katya_3 Осмысление»
+    # окна закрыты (выход из меню программы, Cmd+Q) — завершаем и ядро, как «Выйти из Кати»
     api.quit_all()
     del held
 
 
-LAUNCHER_SIGNAL = Path.home() / "Library" / "Caches" / "YaPro Katya_3 Осмысление" / "launcher.signal"
+LAUNCHER_SIGNAL = Path.home() / "Library" / "Caches" / "Катя" / "launcher.signal"
 
 
 def launcher_lines(path=None):
-    """Строки от пускача (packaging/macos/launcher.m): «hud» — YaPro Katya_3 Осмысление открыли ещё раз; «open <ссылка или файл>»."""
+    """Строки от пускача (packaging/macos/launcher.m): «hud» — Катя открыли ещё раз; «open <ссылка или файл>»."""
     f = Path(path or LAUNCHER_SIGNAL)
     try:
         if not f.exists():
@@ -1605,7 +1605,7 @@ def _on_terminate(api):
 
 
 def dock_hooks(api, items):
-    """№847 (17.11, Mac mini, macOS 27): «значок в строке меню не виден, клик по YaPro Katya_3 Осмысление в Доке — никакой реакции».
+    """№847 (17.11, Mac mini, macOS 27): «значок в строке меню не виден, клик по Катя в Доке — никакой реакции».
     Значок в Доке — у процесса интерфейса (у пускача его нет, launcher.m), а делегат приложения здесь — pywebview: ни
     повторного открытия, ни меню Дока он не знает. Добавляем: клик в Доке — виджет убран в трей → показать его, виден →
     открыть студию; правый клик по значку в Доке — те же пункты, что у значка в строке меню (его может скрыть вырез

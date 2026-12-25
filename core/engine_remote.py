@@ -1,4 +1,4 @@
-"""Движок YaPro Katya_3 Осмысление: Telegram и MAX (в том числе обмен с сервером, который отвечает, пока компьютер выключен),
+"""Движок Кати: Telegram и MAX (в том числе обмен с сервером, который отвечает, пока компьютер выключен),
 уведомления и речь — озвучка ответа (_speak_worker), выбор голоса, перебивание.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
 Связи: telegram.py (бот и обмен с сервером), server/dwrapp/tg.php (поля _tg_sync_payload и ответа tg_sync —
@@ -340,7 +340,7 @@ class RemoteMixin:
         if getattr(self, "server", False) or getattr(getattr(self, "prompter", None), "on", False):
             # сервер: сказать некому; идёт встреча с суфлёром — вслух нельзя: текстом в окна, телефон и Telegram
             self.emit("answer", text=text, done=True)
-            self.push("YaPro Katya_3 Осмысление", text)
+            self.push("Катя", text)
             return
         def run():
             for _ in range(120):
@@ -655,7 +655,7 @@ class RemoteMixin:
                             tn = _tone.tone_of(text, mood) if self.s.get("tts", "tone") is not False else None
                             v_t, sp_t = voice, speed
                             if tn:
-                                v_t = dict(voice, _tone=tn)          # голос YaPro Katya_3 Осмысление — манера на фразу (RemoteTTS)
+                                v_t = dict(voice, _tone=tn)          # голос Кати — манера на фразу (RemoteTTS)
                                 sp_t = speed * _tone.speed_of(tn)    # и чуть темп — всем голосам (свои голоса-образцы
                                                                      # на сервере манеру не понимают, темп — да)
                                 if tn != getattr(turn, "_tone_said", None):

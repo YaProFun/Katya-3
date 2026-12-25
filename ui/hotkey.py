@@ -25,9 +25,9 @@ DEFAULT_MIC = "Ctrl+Alt+Space"
 GN_SCHEMA = "org.gnome.settings-daemon.plugins.media-keys"
 GN_ONE = "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding"
 GN_PATH = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/katya3-capture/"
-NAME = "YaPro Katya_3 Осмысление — закинуть идею"
+NAME = "Катя — закинуть идею"
 KINDS = {"capture": (GN_PATH, NAME, "--capture"),
-         "mic": ("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/katya3-mic/", "YaPro Katya_3 Осмысление — позвать Катю", "--mic")}
+         "mic": ("/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/katya3-mic/", "Катя — позвать Катю", "--mic")}
 _MODS = {"ctrl": ("<Control>", 0x2), "control": ("<Control>", 0x2), "alt": ("<Alt>", 0x1), "shift": ("<Shift>", 0x4),
          "super": ("<Super>", 0x8), "win": ("<Super>", 0x8)}
 _KEYS = {"space": ("space", 0x20), "пробел": ("space", 0x20), "enter": ("Return", 0x0D)}

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=YaPro Katya_3 Осмысление
+Name=Катя
 Comment=Голосовой ассистент — виджет на рабочем столе
 Exec=/usr/bin/katya3 --autostart
 Icon=katya3

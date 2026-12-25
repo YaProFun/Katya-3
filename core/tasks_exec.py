@@ -256,7 +256,7 @@ class ExecMixin:
         v = guard.check_command(cmd, cwd=str(t.dir))
         if v["level"] == "block":
             t.journal(f"🛡 Защита не дала: {cmd} — {v['reason']}")
-            return f"Защита YaPro Katya_3 Осмысление запретила эту команду: {v['reason']}. Найди другой путь."
+            return f"Защита Катя запретила эту команду: {v['reason']}. Найди другой путь."
         if not SBX.real_sandbox(m):
             # под охраной команда оболочки ничем не заперта — спрашиваем всегда, даже при автозапуске кода (N3)
             warn = guard.describe_warn(v) + " " if v["level"] == "warn" else ""
@@ -327,7 +327,7 @@ class ExecMixin:
 
     def _git_check(self, t, was):
         """После кода: «рабочая копия/.git» — как был (код мог направить его на свой gitdir с core.fsmonitor — а git по копии
-        YaPro Katya_3 Осмысление и code_run запускают вне песочницы)."""
+        Катя и code_run запускают вне песочницы)."""
         if was is None:
             return
         g = t.dir / "рабочая копия" / ".git"
@@ -403,7 +403,7 @@ class ExecMixin:
     def _relink_work(self, t, links):
         """Ссылки рабочей копии, которые были в проекте ещё до задачи (проект/shared → ../ext), sandbox.purge_links убрал как
         «ведущие наружу» — возвращаем их как в проекте, иначе они выглядели бы удалёнными, и «Принять» удалил бы их в проекте
-        (вторая рецензия). Код и YaPro Katya_3 Осмысление по ним не ходят: codework.path() — только внутри копии. -> остальные пути (для журнала)."""
+        (вторая рецензия). Код и Катя по ним не ходят: codework.path() — только внутри копии. -> остальные пути (для журнала)."""
         code = t.code()
         rest = []
         for rel in links:
@@ -439,10 +439,10 @@ class ExecMixin:
             p = t.dir / n
             try:
                 if p.is_symlink() or (os.path.lexists(p) and not p.is_dir() and not _regular(p)):
-                    p.unlink()                             # служебное — ссылкой или FIFO/сокетом: YaPro Katya_3 Осмысление по нему не пойдёт
+                    p.unlink()                             # служебное — ссылкой или FIFO/сокетом: Катя по нему не пойдёт
                     fixed.append(n)
                     continue
-                if was is None and p.exists():             # создал код (YaPro Katya_3 Осмысление в это время их не пишет), в том числе _snap
+                if was is None and p.exists():             # создал код (Катя в это время их не пишет), в том числе _snap
                     (p.unlink() if not p.is_dir() else __import__("shutil").rmtree(p, ignore_errors=True))
                     fixed.append(n)
                 elif isinstance(was, bytes) and (not p.is_file() or p.read_bytes() != was):

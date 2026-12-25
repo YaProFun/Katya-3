@@ -247,7 +247,7 @@ class TasksCommands:
             out.update(self._phone_homes())
             raw = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             return {"url": "katya3://import?c=" + base64.urlsafe_b64encode(raw).decode().rstrip("="),
-                    "apk": (self.s.get("updates", "url") or "https://katya3.local/dwrapp/latest.json").rsplit("/", 1)[0] + "/YaPro Katya_3 Осмысление.apk",
+                    "apk": (self.s.get("updates", "url") or "https://katya3.local/dwrapp/latest.json").rsplit("/", 1)[0] + "/YaPro_Katya_3.apk",
                     "brain": keep.get("name") or keep.get("base_url", ""), "local_note": local_note, "lan": was_local or bool(re.match(r"https?://(192\.168|10\.|172\.(1[6-9]|2\d|3[01])|localhost|127\.)", keep.get("base_url", "")))}
         if cmd == "config_export":
             return provision.export_settings(self.s.snapshot(), bool(a.get("secrets")),
@@ -591,7 +591,7 @@ class TasksCommands:
     def _plugin_page_cmd(self, cmd, a):
         """Страница плагина в студии (core/plugin_pages.py, ui/studio/plugpage.js): plugin_page {id} — всё для страницы;
         plugin_run {id, tool, args} — действие плагина напрямую, без модели (только свои действия плагина);
-        plugin_restart {id}; plugin_files {id}; plugin_open {id, path} — только внутри папок плагина и папки YaPro Katya_3 Осмысление;
+        plugin_restart {id}; plugin_files {id}; plugin_open {id, path} — только внутри папок плагина и папки Кати;
         plugin_ui {id} — своя страница плагина (ui.html) для фрейма-песочницы."""
         import plugin_pages as PP
         from tools import ToolError

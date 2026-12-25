@@ -1,5 +1,5 @@
 #!/bin/bash
-# Веб-версия YaPro Katya_3 Осмысление (19.10: «у меня iPhone», «MacBook», «не хочу ставить программу») — тот же интерфейс телефона
+# Веб-версия Кати (19.10: «у меня iPhone», «MacBook», «не хочу ставить программу») — тот же интерфейс телефона
 # (android/assets/www + общие файлы, android/tools/www_assemble.sh), но вместо Bridge.java — android/web/webbridge.js
 # (слух, голос, напоминания, радио средствами браузера). Ставится на сайт в dwrapp/web/ (tools/build_server_zip.sh
 # кладёт её в архив сервера): вход, облако и голоса — тот же адрес, без CORS. Можно «На экран Домой» (manifest.json, sw.js).
@@ -21,7 +21,7 @@ web = f"{ver}-web"
 # значки: «На экран Домой» (iPhone — apple-touch-icon 180, Android и компьютер — 192 и 512)
 try:
     from PIL import Image
-    src = Image.open(root / "android/web/icon.png").convert("RGBA")          # значок YaPro Katya_3 Осмысление — тот же, что на сайте
+    src = Image.open(root / "android/web/icon.png").convert("RGBA")          # значок Катя — тот же, что на сайте
     for n in (180, 192, 512):
         bg = Image.new("RGBA", (n, n), (10, 10, 15, 255))
         ic = src.resize((int(n * .84), int(n * .84)), Image.LANCZOS)
@@ -33,7 +33,7 @@ except Exception:
     for n in (180, 192, 512):
         (out / f"icon-{n}.png").write_bytes(src.read_bytes())
 (out / "manifest.json").write_text(json.dumps({
-    "name": "YaPro Katya_3 Осмысление", "short_name": "YaPro Katya_3 Осмысление", "lang": "ru", "dir": "ltr",
+    "name": "Катя", "short_name": "Катя", "lang": "ru", "dir": "ltr",
     "description": "Голосовой ассистент с персонажами — в браузере, без установки",
     "start_url": "./index.html", "scope": "./", "display": "standalone", "orientation": "portrait",
     "background_color": "#0a0a0f", "theme_color": "#0a0a0f",
@@ -61,7 +61,7 @@ BOOT = r"""<script>(function () {
     if (!errs.length) send("start", "не запустилась, без ошибки");
     var d = document.createElement("div"); d.id = "dwr-boot";
     d.setAttribute("style", "position:fixed;left:16px;right:16px;bottom:24px;z-index:99;padding:16px 18px;border-radius:16px;background:#1d1b2e;color:#fff;font:15px/1.45 -apple-system,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4)");
-    d.innerHTML = "<b>YaPro Katya_3 Осмысление не запустился в этом браузере.</b><br>Обновите iOS или Safari до свежей версии — или откройте страницу в Chrome. Отчёт об ошибке уже ушёл нам.";
+    d.innerHTML = "<b>YaPro_Katya_3 не запустился в этом браузере.</b><br>Обновите iOS или Safari до свежей версии — или откройте страницу в Chrome. Отчёт об ошибке уже ушёл нам.";
     document.body.appendChild(d);
   }, 5000); });
 })();</script>
@@ -73,21 +73,21 @@ html = html.replace(f'<script src="app.js?v={web}"></script>', f'<script src="we
 assert "webbridge.js" in html, "не нашёл app.js в index.html"
 head = ('<meta name="theme-color" content="#0a0a0f">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
         '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
-        '<meta name="apple-mobile-web-app-title" content="YaPro Katya_3 Осмысление">\n<meta name="description" content="YaPro Katya_3 Осмысление — голосовой ассистент с персонажами, в браузере без установки">\n'
+        '<meta name="apple-mobile-web-app-title" content="Катя">\n<meta name="description" content="Катя — голосовой ассистент с персонажами, в браузере без установки">\n'
         '<link rel="manifest" href="manifest.json">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n'
         '<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>\n' + BOOT.replace("{web}", web))
 html = html.replace("</head>", head + "</head>", 1)
 html = html.replace('<html lang="ru">', '<html lang="ru" class="web">', 1)
 (out / "index.html").write_text(html, encoding="utf-8")
 # сайт с PHP, где папка открывается через index.php, а не index.html, — тоже откроет страницу
-(out / "index.php").write_text("<?php\n// Веб-версия YaPro Katya_3 Осмысление: та же страница, что index.html (на сайтах, где папку открывает index.php)\n"
+(out / "index.php").write_text("<?php\n// Веб-версия Кати: та же страница, что index.html (на сайтах, где папку открывает index.php)\n"
                                "header('Content-Type: text/html; charset=utf-8');\nheader('Cache-Control: no-cache');\nreadfile(__DIR__ . '/index.html');\n", encoding="utf-8")
 # офлайн-оболочка: страница и её файлы — в кэше (без mermaid и обликов — они догружаются по ходу)
 files = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file() and p.name not in ("sw.js", "index.php")
                and not str(p.relative_to(out)).startswith(("vendor/", "skins/", "live/")) and p.suffix in (".html", ".js", ".css", ".png", ".json", ".webp", ".svg"))
 shell = ["./"] + [f + (f"?v={web}" if f.endswith((".js", ".css")) and "/" not in f else "") for f in files]
 key = hashlib.sha1(("\n".join(shell) + web).encode()).hexdigest()[:10]
-(out / "sw.js").write_text(f"""/* YaPro Katya_3 Осмысление в браузере: оболочка работает и без связи (страница, стили, код); разговор и облако — только по сети.
+(out / "sw.js").write_text(f"""/* Катя в браузере: оболочка работает и без связи (страница, стили, код); разговор и облако — только по сети.
    Перехватываем только свои файлы (папка web/) — cloud.php, вход и голоса идут мимо кэша. Новый выпуск — новый кэш. */
 const CACHE = "katya3-web-{key}", SHELL = {json.dumps(shell, ensure_ascii=False)};
 self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); }});

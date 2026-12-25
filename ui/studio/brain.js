@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление: «Мозг» (профили моделей), простые поля настроек data-k, «Послушать» голос, звук и состояние,
+/* Студия YaPro_Katya_3: «Мозг» (профили моделей), простые поля настроек data-k, «Послушать» голос, звук и состояние,
    «Руки» (инструменты), «Напоминания» и готовые дела по расписанию.
    Поля с data-k="a.b.c" сохраняются сами (bindFields) и заполняются из S (refreshStatic — её зовёт save() после
    каждого сохранения). Команды ядра: llm_test, llm_models, discover, voice_test, vosk_voices, devices, tools,
@@ -71,13 +71,13 @@ function renderProfiles() {
       <label class="f">Максимум токенов в ответе<input type="number" data-f="max_tokens" placeholder="600"></label>
       <label class="f">Температура<input type="number" step="0.1" min="0" max="2" data-f="temperature" placeholder="0.7"></label>
       <label class="f" style="justify-content:end"><span><input type="checkbox" data-f="disable_thinking"> отключать «размышления» (Qwen3 и подобные в vLLM)</span></label>
-    </div><div class="actions"><button class="btn primary" data-a="test">Проверить</button><button class="btn" data-a="models">Список моделей</button>${p.cloud ? `<button class="btn" data-a="cloud-reset" title="Адрес, модель и ключ — как при подключении YaPro Katya_3 Осмысление">Вернуть настройки YaPro Katya_3 Осмысление</button>` : ""}<span style="flex:1"></span><button class="btn danger" data-a="del">Удалить</button></div></div>`;
+    </div><div class="actions"><button class="btn primary" data-a="test">Проверить</button><button class="btn" data-a="models">Список моделей</button>${p.cloud ? `<button class="btn" data-a="cloud-reset" title="Адрес, модель и ключ — как при подключении Катя">Вернуть настройки Кати</button>` : ""}<span style="flex:1"></span><button class="btn danger" data-a="del">Удалить</button></div></div>`;
     $("b", el).textContent = p.name || "Без названия";
     if (p.economy && !p.cloud) $("b", el).insertAdjacentHTML("afterend", `<em class="econ-tag" title="Простые вопросы — ${escH(p.economy)}">экономно</em>`);
     $("small", el).textContent = p.cloud ? `${S.cloud && S.cloud.account ? "по аккаунту katya3.pro" : "по ключу …" + (p.api_key || "").slice(-4)} · ${p.title || p.model || ""}` : `${p.base_url || ""}${p.model ? " · " + p.model : ""}`;
     $$("[data-f]", el).forEach(inp => {
       const k = inp.dataset.f; if (inp.type === "checkbox") inp.checked = !!p[k]; else inp.value = p[k] ?? "";
-      if (p.cloud && k === "kind") { inp.value = "openai"; inp.disabled = true; inp.title = "Облако YaPro Katya_3 Осмысление отвечает по OpenAI-протоколу"; }   // №706
+      if (p.cloud && k === "kind") { inp.value = "openai"; inp.disabled = true; inp.title = "Облако Кати отвечает по OpenAI-протоколу"; }   // №706
       inp.onchange = () => { let v = inp.type === "checkbox" ? inp.checked : inp.value; if (inp.type === "number") v = v === "" ? null : +v; S.llm.profiles[id][k] = v; save({ llm: { profiles: S.llm.profiles } }, true).then(renderProfiles); };
     });
     const pxb = el.querySelector("[data-pxbox]");
@@ -85,12 +85,12 @@ function renderProfiles() {
     $(".head input", el).onclick = (ev) => { ev.stopPropagation(); save({ llm: { active: id } }).then(renderProfiles); };
     $(".head .btn", el).onclick = (ev) => { ev.stopPropagation(); openProf = openProf === id ? null : id; renderProfiles(); };
     const res = $(".head .res", el);
-    // №770 (16.11): «подключил сервис через API и убрал настройки внутреннего сервиса YaPro Katya_3 Осмысление — где их взять? пусть будут по
-    // кнопке» — в профиле моделей YaPro Katya_3 Осмысление поменяли адрес и модель; вернуть — тем же ключом или входом, что был
+    // №770 (16.11): «подключил сервис через API и убрал настройки внутреннего сервиса Катя — где их взять? пусть будут по
+    // кнопке» — в профиле моделей Кати поменяли адрес и модель; вернуть — тем же ключом или входом, что был
     const cr = $('[data-a="cloud-reset"]', el);
     if (cr) cr.onclick = async (ev) => {
       ev.target.disabled = true; res.className = "res"; res.textContent = "возвращаю…";
-      try { await core.call("cloud_connect", { use: true }); res.className = "res ok"; res.textContent = "настройки YaPro Katya_3 Осмысление возвращены"; }
+      try { await core.call("cloud_connect", { use: true }); res.className = "res ok"; res.textContent = "настройки Кати возвращены"; }
       catch (e) { res.className = "res bad"; res.textContent = e.message; } finally { ev.target.disabled = false; } };
     $('[data-a="test"]', el).onclick = async (ev) => {
       ev.target.disabled = true; res.className = "res"; res.textContent = "проверяю…";
@@ -146,18 +146,18 @@ function brNow() {
   let name, sub, warn = "", fix = "", act = null, cls = "ok";
   if (!p) { name = "Не подключён"; sub = "Без мозга персонажи не ответят."; cls = "bad"; }
   else if (p.cloud) {
-    name = "Модели YaPro Katya_3 Осмысление" + (p.title ? " · " + p.title : "");
+    name = "модели Кати" + (p.title ? " · " + p.title : "");
     sub = !c.connected ? "" : (c.site ? "счёт katya3.pro" : c.account ? "по аккаунту katya3.pro" : "по ключу …" + c.tail)
       + (c.balance_text || c.balance != null ? " · " + (c.site || c.account ? (c.balance_text || String(c.balance).replace(".", ",") + " тал.") : (c.percent ?? 0) + "%") : "");
   } else { name = p.name || p.model || "Своя модель"; sub = [p.model, bnHost(p.base_url)].filter(Boolean).join(" · "); }
   const top = () => { const t = $("#cc-top"); if (t && $("#cc-pay").style.display === "none") t.click(); $("#cloud-card").scrollIntoView({ behavior: "smooth", block: "start" }); };
-  if (!p) { warn = "Выберите ниже, где он будет думать. Проще всего — модели YaPro Katya_3 Осмысление, без регистрации."; fix = "Подключить"; act = () => { BN.open = true; brNowShow(); const t = $('#wz [data-w="dwkey"]'); if (t && !t.classList.contains("cur")) t.click(); }; }
-  else if (on && c.frozen) { warn = "Доступ к моделям YaPro Katya_3 Осмысление приостановлен — напишите администратору."; cls = "bad"; }
+  if (!p) { warn = "Выберите ниже, где он будет думать. Проще всего — модели Кати, без регистрации."; fix = "Подключить"; act = () => { BN.open = true; brNowShow(); const t = $('#wz [data-w="dwkey"]'); if (t && !t.classList.contains("cur")) t.click(); }; }
+  else if (on && c.frozen) { warn = "Доступ к моделям Кати приостановлен — напишите администратору."; cls = "bad"; }
   else if (on && c.empty) { warn = "Талеры закончились — персонажи не ответят, пока не пополните."; fix = "Пополнить"; act = top; cls = "bad"; }
   else if (byKey && a.logged_in && !(S.cloud && S.cloud.keep_key)) {   // «Оставить ключ» — свой купленный ключ, не напоминать
     warn = `Вы вошли в аккаунт katya3.pro, а модели работают по ключу …${c.tail} этого компьютера — поэтому заряд в процентах, а не талеры.`;
     fix = "Перейти на аккаунт"; cls = "warn";
-    act = async (ev) => { ev.target.disabled = true; try { await cloudUse("account"); toast("Модели YaPro Katya_3 Осмысление — по аккаунту, баланс в талерах"); } catch (e) { toast(e.message); } ev.target.disabled = false; };
+    act = async (ev) => { ev.target.disabled = true; try { await cloudUse("account"); toast("модели Кати — по аккаунту, баланс в талерах"); } catch (e) { toast(e.message); } ev.target.disabled = false; };
   } else if (on && c.error && c.percent === undefined) { warn = "Облако сейчас не отвечает: " + c.error; fix = "Проверить"; act = () => $("#bn-test").click(); cls = "warn"; }
   else if (on && c.low) { warn = "Заряд скоро кончится."; fix = "Пополнить"; act = top; cls = "warn"; }
   else if (BN.test && BN.test.id === id && !BN.test.ok) { warn = "Модель не ответила: " + BN.test.text; fix = "Сменить мозг"; act = () => { BN.open = true; brNowShow(); }; cls = "bad"; }
@@ -190,11 +190,11 @@ if ($("#bn-change")) {
     catch (e) { BN.test = { id, ok: false, text: e.message }; }
     ev.target.disabled = false; brNow();
   };
-  $("#bn-keep").onclick = async () => { try { await save({ cloud: { keep_key: true } }, true); S.cloud = Object.assign({}, S.cloud, { keep_key: true }); brNow(); toast("Модели YaPro Katya_3 Осмысление — по ключу этого компьютера, как сейчас"); } catch (e) { toast(e.message); } };
+  $("#bn-keep").onclick = async () => { try { await save({ cloud: { keep_key: true } }, true); S.cloud = Object.assign({}, S.cloud, { keep_key: true }); brNow(); toast("модели Кати — по ключу этого компьютера, как сейчас"); } catch (e) { toast(e.message); } };
   core.on("hello", () => setTimeout(brNow, 0)).on("settings", () => setTimeout(brNow, 0)).on("cloud", () => setTimeout(brNow, 0));
 }
 
-/* «Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление» (29.10): виден, когда главная — своя модель (этот компьютер или
+/* «Если своя модель не отвечает — отвечать через Катю» (29.10): виден, когда главная — своя модель (этот компьютер или
    сервер в своей сети); включили, а бесплатного мозга нет — ядро подключит его запасным (своя модель остаётся главной). */
 function ownFbRender() {
   const w = $("#own-fb-w"); if (!w || !S || !S.llm) return;
@@ -208,7 +208,7 @@ if ($("#own-fb")) $("#own-fb").onchange = async (ev) => {
   const on = ev.target.checked, r = $("#own-fb-res"); ev.target.disabled = true; r.className = "res"; r.textContent = on ? "подключаю…" : "";
   try { const d = await core.call("own_fallback", { on }); S.llm.own_fallback = d.on;
         r.className = "res " + (d.error ? "bad" : "ok");
-        r.textContent = d.error || (!on ? "" : d.ready ? "готово: если своя модель не ответит, ответит YaPro Katya_3 Осмысление" : "заявка отправлена — подключится сам, как только сайт одобрит"); }
+        r.textContent = d.error || (!on ? "" : d.ready ? "готово: если своя модель не ответит, ответит Катя" : "заявка отправлена — подключится сам, как только сайт одобрит"); }
   catch (e) { r.className = "res bad"; r.textContent = e.message; ev.target.checked = !on; }
   ev.target.disabled = false;
 };
@@ -249,7 +249,7 @@ $("#discover").onclick = async () => {
   } catch (e) { r.className = "res bad"; r.textContent = e.message; }
 };
 
-/* №513: речь временно распознаёт сервер YaPro Katya_3 Осмысление, пока своя модель не загрузилась -> выбор человека ("gigaam" | "vosk") или "" */
+/* №513: речь временно распознаёт сервер Кати, пока своя модель не загрузилась -> выбор человека ("gigaam" | "vosk") или "" */
 const sttTemp = () => (S && S.stt && S.stt.auto_from && S.stt.engine === "remote" && S.stt.remote && S.stt.remote.cloud) ? S.stt.auto_from : "";
 
 /* ---------- простые поля ---------- */
@@ -265,13 +265,13 @@ function bindFields() {
     };
   });
   $$("[data-eng]").forEach(o => $("input", o).onchange = () => {
-    if (o.dataset.eng === "katya3") return dwStt(true);             // «Сервер YaPro Katya_3 Осмысление» — облако или аккаунт (links.js)
-    if (dwSttOn()) return dwStt(false, o.dataset.eng);              // уходим с сервера YaPro Katya_3 Осмысление — сразу на выбранное
+    if (o.dataset.eng === "katya3") return dwStt(true);             // «Сервер Кати» — облако или аккаунт (links.js)
+    if (dwSttOn()) return dwStt(false, o.dataset.eng);              // уходим с сервера Кати — сразу на выбранное
     save({ stt: { engine: o.dataset.eng } });
   });
   $$("[data-tts]").forEach(o => $("input", o).onchange = () => {
-    if (o.dataset.tts === "katya3") return dwVoice(true);           // «Голос YaPro Katya_3 Осмысление» — облако или аккаунт (links.js)
-    if (dwVoiceOn()) return dwVoice(false, o.dataset.tts);           // уходим с голоса YaPro Katya_3 Осмысление — сразу на выбранный
+    if (o.dataset.tts === "katya3") return dwVoice(true);           // «Голос Кати» — облако или аккаунт (links.js)
+    if (dwVoiceOn()) return dwVoice(false, o.dataset.tts);           // уходим с голоса Кати — сразу на выбранный
     save({ tts: { engine: o.dataset.tts } });
   });
   // «Язык Кати» (28.10, владелец: «думал, будет выбор языка в настройках, русский по умолчанию, английский — в списке»):
@@ -312,9 +312,9 @@ function refreshStatic() {
       pl.appendChild(r);
     }
   }
-  // «Сервер YaPro Katya_3 Осмысление» — отдельный вариант: адрес и ключ подставлены из аккаунта, поля «своего сервера» человеку не показываем
+  // «Сервер Кати» — отдельный вариант: адрес и ключ подставлены из аккаунта, поля «своего сервера» человеку не показываем
   // (отзыв 17.10: «зачем пользователю эти данные? Он должен их вносить руками?»)
-  // №513: сервер YaPro Katya_3 Осмысление распознаёт временно (своя модель не загрузилась) — отмечен выбор человека, а не сервер
+  // №513: сервер Кати распознаёт временно (своя модель не загрузилась) — отмечен выбор человека, а не сервер
   const tmp = sttTemp(), dws = !tmp && typeof dwSttOn === "function" && dwSttOn(), eng = tmp || (dws ? "katya3" : S.stt.engine);
   $$("[data-eng]").forEach(o => { const on = eng === o.dataset.eng; o.classList.toggle("on", on); $("input", o).checked = on; });
   $$('#p-ears .sub').forEach(s => s.style.display = eng === s.dataset.for ? "" : "none");
@@ -352,14 +352,15 @@ async function loadVosk() {
     const box = $("#vk-list");
     // модель голосов Vosk скачивается один раз; пока качается — спрашиваем снова каждые 5 с
     if (!r.ready) { box.textContent = r.error ? `Не загрузились: ${r.error}. Пока говорит Piper.` : "Голоса скачиваются (один раз) — прогресс виден под виджетом. Пока говорит Piper."; if (r.loading) setTimeout(loadVosk, 5000); return; }
-    box.innerHTML = `<p class="hint" style="margin-bottom:8px">Голоса модели — нажмите, чтобы послушать. Персонажам они раздаются по полу автоматически, поменять — в карточке персонажа.</p><div class="chips">` +
+    // №1521 (23.12): персонажей в интерфейсе нет — обработка «Как у Кати» (id оставлен persona, чтобы старые настройки не сбросились)
+    box.innerHTML = `<p class="hint" style="margin-bottom:8px">Голоса модели Vosk — нажмите, чтобы послушать. Катя говорит выбранным ниже голосом.</p><div class="chips">` +
       vkSpeakers.map(v => `<button class="chip" data-vk="${v.id}">▶ Голос ${v.id + 1} · ${v.gender === "male" ? "мужской" : "женский"}</button>`).join("") + `</div>`;
     $$("#vk-list [data-vk]").forEach(b => b.onclick = () => previewVoice(b, { text: "Здравствуйте! Я ваш голосовой помощник. Чем могу помочь?", voice: { vosk: +b.dataset.vk, prefer: "" } }));
   } catch (e) { $("#vk-list").textContent = e.message; }
 }
 function renderFx() {
   const cur = S.tts.fx || "persona";
-  const items = [{ id: "persona", name: "Как у персонажа", description: "у каждого своя обработка" }].concat(S_fx);
+  const items = [{ id: "persona", name: "Как у Кати", description: "её собственная обработка" }].concat(S_fx);   // №1521: без «Как у персонажа»
   // ▶ у каждого варианта — видно, что его можно послушать (отзыв 11.10: «как проверить звучание, непонятно»)
   $("#fxgrid").innerHTML = items.map(f => `<button data-fx="${f.id}" class="${f.id === cur ? "on" : ""}" title="Выбрать и послушать"><b><i class="fxp"></i>${f.name}</b><span>${f.description}</span></button>`).join("");
   $$("#fxgrid button").forEach(b => b.onclick = () => {
@@ -408,7 +409,7 @@ function renderStatus(st) {
   $("#status").innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd></dd>`).join("");
   $$("#status dd").forEach((d, i) => d.textContent = rows[i][1]);
   $("#aecst").textContent = st.headphones ? "Не нужно: включён режим наушников." : st.aec ? "Работает: ассистент не слышит сам себя, и его можно перебить голосом." : "Сейчас не работает — пока ассистент говорит, микрофон приглушается. В наушниках включите режим ниже.";
-  $("#sttstat").textContent = sttTemp() ? "Сейчас: временно — сервер YaPro Katya_3 Осмысление, пока своя модель не готова. Загрузится — вернусь к ней сам."
+  $("#sttstat").textContent = sttTemp() ? "Сейчас: временно — сервер Кати, пока своя модель не готова. Загрузится — вернусь к ней сам."
     : st.stt ? `Сейчас: ${st.stt}${st.stt_ready === false ? " — загружается, пока работает Vosk" : ""}` : "";
   if (mdlData && Object.keys(st.downloads || {}).some(k => k.startsWith("m:"))) mdlRender();   // ход скачивания — сразу в строке
 }
@@ -770,7 +771,7 @@ const BR_SVC = [["gemini", "Gemini", "Google"], ["kimi", "Kimi", "Moonshot"], ["
   ["qwen", "Qwen", "Alibaba"], ["openai", "OpenAI", "GPT"], ["anthropic", "Claude", "Anthropic"], ["openrouter", "OpenRouter", "сотни моделей"],
   ["mistral", "Mistral", ""], ["xai", "Grok", "xAI"], ["vsegpt", "VseGPT", "карта РФ"], ["proxyapi", "ProxyAPI", "карта РФ"], ["custom", "Свой адрес", "любой «как OpenAI»"]];
 const brProfs = () => (S && S.llm && S.llm.profiles) || {};
-/* облако YaPro Katya_3 Осмысление — просто «YaPro Katya_3 Осмысление»: какая модель стоит на сервере, людям знать не нужно (владелец 15.11: «внутреннюю кухню
+/* облако Кати — просто «Катя»: какая модель стоит на сервере, людям знать не нужно (владелец 15.11: «внутреннюю кухню
    не показывать»); у моделей по ключу и своих — их имя */
 const brShort = (prof, id) => brainName(prof, id) || "";
 function brOf(pid) { return pid ? brainOf(pid) : ((S.llm || {}).active || ""); }      // "" у персонажа — «как у всех»
@@ -790,7 +791,7 @@ function brRender() {
   const profs = brProfs(), all = S.llm.active || "";
   $("#br-fb").checked = S.llm.key_fallback !== false;
   if (BR.view === "list") {
-    $("#br-sub").textContent = "У каждого персонажа может быть своя модель";
+    $("#br-sub").textContent = "Одна Катя — один характер; модель общая для всех её ответов";
     const row = (pid, p) => { const own = brOf(pid), shown = own || all;
       return `<button type="button" class="br-row" data-who="${escH(pid)}">${brAva(p)}<span class="br-n"><b>${escH(p ? p.name : "Все")}</b>`
         + `<small>${p ? (p.id === active ? "говорит сейчас" : escH(p.tagline || p.role || "")) : "общий мозг — у кого нет своего"}</small></span>`
@@ -808,7 +809,7 @@ function brRender() {
     const cur = brOf(BR.who);
     const opts = (p ? [["", `Как у всех — ${brShort(profs[all], all) || "общий мозг"}`]] : []).concat(Object.keys(profs).map(id => [id, brShort(profs[id], id)]));
     body.innerHTML = back + `<div class="br-list">${opts.map(([id, n]) => `<button type="button" class="br-opt" role="radio" aria-checked="${id === cur}" data-id="${escH(id)}">`
-      + `<i aria-hidden="true"></i><b>${escH(n)}</b><small>${id ? escH(profs[id].cloud ? "облако YaPro Katya_3 Осмысление" : brKind(profs[id])) : ""}</small></button>`).join("")}</div>`
+      + `<i aria-hidden="true"></i><b>${escH(n)}</b><small>${id ? escH(profs[id].cloud ? "облако Кати" : brKind(profs[id])) : ""}</small></button>`).join("")}</div>`
       + `<button type="button" class="br-add" data-add="1"><span>＋</span><b>Подключить модель по ключу</b><small>новый сервис или другая модель того же</small></button>`;
     $("#br-back").onclick = () => { BR.view = "list"; brRender(); };
     $$("#br-body .br-opt").forEach(b => b.onclick = () => brAssign(b.dataset.id));

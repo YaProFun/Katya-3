@@ -53,7 +53,7 @@ def geocode(q, get=None):
         import httpx
         get = lambda u, h: httpx.get(u, headers=h, timeout=10).json()  # noqa: E731
     try:
-        d = get(url, {"User-Agent": "YaPro Katya_3 Осмысление/1 (https://katya3.local)"})
+        d = get(url, {"User-Agent": "YaPro_Katya_3/1 (https://katya3.local)"})
     except Exception:  # noqa: BLE001
         return None
     if not d:

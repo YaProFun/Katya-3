@@ -82,7 +82,7 @@ class Council:
         m = ((llm.get("persona_model") or {}).get(pid) or "").strip() if own in profs else ""
         if m and not p.get("cloud"):                       # своя модель того же сервера (№403)
             p["model"] = m
-        label = "YaPro Katya_3 Осмысление" if p.get("cloud") else (str(p.get("model") or "").split("/")[-1] or p.get("name") or "")
+        label = "Катя" if p.get("cloud") else (str(p.get("model") or "").split("/")[-1] or p.get("name") or "")
         return p, label
 
     def members(self):

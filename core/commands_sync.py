@@ -21,7 +21,7 @@ class SyncCommands:
             import httpx
             tok, link, url = self.credentials()
             if not tok:
-                raise ValueError("здесь нет входа в YaPro Katya_3 Осмысление")
+                raise ValueError("здесь нет входа в Катю")
             h = {"Authorization": "Bearer " + tok}
             if link and link != tok:
                 h["X-Sync-Link"] = link

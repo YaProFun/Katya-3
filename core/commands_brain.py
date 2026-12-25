@@ -61,8 +61,8 @@ class BrainCommands:
             return r
         if cmd == "ask_cloud":
             # 30.11 (владелец: «было бы удобно, если бы пользователь не сам догадывался и такие тесты делал, а система
-            # сама подсказывала»): своя модель долго молчит — в виджете «Ответить через YaPro Katya_3 Осмысление». Одно нажатие — согласие
-            # отдать облаку только этот вопрос: тот же вопрос — мозгу YaPro Katya_3 Осмысление, а после ответа — сравнение «облако за N с,
+            # сама подсказывала»): своя модель долго молчит — в виджете «Ответить через Катю». Одно нажатие — согласие
+            # отдать облаку только этот вопрос: тот же вопрос — мозгу Катя, а после ответа — сравнение «облако за N с,
             # своя модель молчала M с» и причина от Ollama, если она её назвала. Своя модель остаётся выбранной
             from cloud import PROFILE_ID
             t = getattr(self, "turn", None)
@@ -74,10 +74,10 @@ class BrainCommands:
             diag = ollama_diag(own.get("base_url") or "", own.get("model") or "") if str(own.get("base_url") or "").startswith("http://") else ""
             self._next_cloud = {"t": time.monotonic(), "text": q, "waited": int(time.monotonic() - t.t0),
                                 "own": str(own.get("model") or own.get("name") or "своя модель"), "diag": diag}
-            log.info("☁ «Ответить через YaPro Katya_3 Осмысление»: своя модель молчала %d с — тот же вопрос облаку", self._next_cloud["waited"])
+            log.info("☁ «Ответить через Катю»: своя модель молчала %d с — тот же вопрос облаку", self._next_cloud["waited"])
             threading.Thread(target=self.ask, args=(q,), name="ask-cloud", daemon=True).start()
             return {"ok": True}
-        if cmd == "own_fallback":                         # «Если своя модель не отвечает — отвечать через YaPro Katya_3 Осмысление» (29.10)
+        if cmd == "own_fallback":                         # «Если своя модель не отвечает — отвечать через Катю» (29.10)
             on = bool(a.get("on"))
             self.s.update({"llm": {"own_fallback": on}})
             ready = bool((self.s.get("llm", "profiles") or {}).get("katya3-cloud"))
@@ -85,7 +85,7 @@ class BrainCommands:
                 try:
                     ready = self.standby_join()
                 except Exception as e:  # noqa: BLE001 — нет сети: настройка остаётся, подключим, когда спросят снова
-                    return {"on": on, "ready": False, "error": f"не получилось подключить мозг YaPro Katya_3 Осмысление: {e}"}
+                    return {"on": on, "ready": False, "error": f"не получилось подключить мозг YaPro_Katya_3: {e}"}
             return {"on": on, "ready": ready}
         if cmd == "llm_models":
             import net
@@ -130,7 +130,7 @@ class BrainCommands:
                         self.s.update({"stt": {"engine": self._stt_local()}})
                         r = self.s.get("stt")
                     self.apply_engines()
-                elif cmd == "cloud_tts":                  # «Голос YaPro Katya_3 Осмысление» — тот же, что на телефоне
+                elif cmd == "cloud_tts":                  # «Голос Кати» — тот же, что на телефоне
                     r = self.cloud.set_tts(bool(a.get("on")), self._tts_local())
                     self.apply_engines()
                 else:
@@ -234,7 +234,7 @@ class BrainCommands:
             from cloud import CloudError, fetch
             token, _, base = self.credentials()
             if not token:
-                raise ValueError("сначала подключите YaPro Katya_3 Осмысление: вход аккаунтом katya3.local или ключ")
+                raise ValueError("сначала подключите YaPro_Katya_3: вход аккаунтом katya3.local или ключ")
             try:
                 if cmd == "ref_info":
                     return fetch(base, token, "/ref")
@@ -249,7 +249,7 @@ class BrainCommands:
                 return r
             except CloudError as e:
                 raise ValueError(str(e)) from e
-        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):   # YaPro Katya_3 Осмысление по заявке и перенос кодом
+        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):   # Катя по заявке и перенос кодом
             from cloud import CloudError
             try:
                 if cmd == "contact_get":            # автоподключение (0.69): как к вам обращаться и как связаться — дополнить позже
@@ -282,20 +282,20 @@ class BrainCommands:
             from cloud import CloudError
             try:
                 if cmd == "cloud_connect" and (a.get("use") or not (a.get("key") or "").strip()):
-                    return self._cloud_use(account=a.get("use") == "account")   # «Отвечать моделями YaPro Katya_3 Осмысление»: ключом или по аккаунту
+                    return self._cloud_use(account=a.get("use") == "account")   # «Отвечать моделями Кати»: ключом или по аккаунту
                 if cmd == "cloud_connect":
                     key = (a.get("key") or "").strip()
                     if re.fullmatch(r"\d[\d\s-]{4,8}\d", key):          # 6 цифр — код с другого устройства
                         return self.pair_claim(key, a.get("url", ""))
                     r = self.cloud.connect(key, a.get("url", ""))
-                    return self._cloud_connected(r, "ключ YaPro Katya_3 Осмысление")      # студия сразу видит новый профиль
+                    return self._cloud_connected(r, "ключ Кати")      # студия сразу видит новый профиль
                 if cmd == "cloud_forget":
                     own_key = not self.s.get("cloud", "account")
                     was_active = self.s.get("llm", "active") == "katya3-cloud"
                     r = self.cloud.forget()
                     if own_key:                          # 0.82.1: сами больше не подключаемся (раньше — новый ключ с новым подарком)
                         self.s.update({"cloud": {"forgot": time.time()}})
-                    if own_key and self.account.logged_in():   # убрали свой ключ, а вход аккаунтом есть — модели YaPro Katya_3 Осмысление по аккаунту
+                    if own_key and self.account.logged_in():   # убрали свой ключ, а вход аккаунтом есть — модели Кати по аккаунту
                         self._account_cloud(force_active=was_active, quiet=True)
                         r = self.cloud.status()
                     if self.s.get("stt", "engine") == "remote" and self.s.get("stt", "remote", "cloud"):
@@ -324,7 +324,7 @@ class BrainCommands:
             if a.get("fresh"):                         # раздел «Голос» открыт — что умеет облако сейчас (озвучку могли включить)
                 self._cloud_caps()
             return self.device_status()
-        if cmd in ("av_status", "av_exclude", "av_copy"):     # Windows: антивирус и исключения для YaPro Katya_3 Осмысление
+        if cmd in ("av_status", "av_exclude", "av_copy"):     # Windows: антивирус и исключения для Кати
             import winav
             root = Path(__file__).resolve().parent.parent
             if cmd == "av_status":
@@ -358,7 +358,7 @@ class BrainCommands:
         return NotImplemented
 
     def _max_shared_ok(self):
-        """Бот YaPro Katya_3 Осмысление в MAX настроен на сайте? (№748, 15.11: «пишет, что MAX не подключён к сервису» — на сайте нет токена
+        """Бот Катя в MAX настроен на сайте? (№748, 15.11: «пишет, что MAX не подключён к сервису» — на сайте нет токена
         бота, а студия предлагала «Подключить MAX»). Сайт без токена отвечает 503 «MAX пока не подключён». Кэш 30 минут;
         не узнали (нет связи) — None: студия показывает кнопку как раньше. -> {"ok": True | False | None}"""
         c = getattr(self, "_max_shared_c", None)

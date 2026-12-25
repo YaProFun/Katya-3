@@ -75,14 +75,14 @@ function galWire() {
     galRemove(id); toast(`«${g ? g.name : id}» больше не в команде`); $("#who").onclick();
   });
 }
-/* образы (1.0.55): у Кати и Катерины — кружки образов и «Сама — по времени дня»; голосом — «смени образ» (11-commands) */
+/* образы (1.0.55): у Кати — кружки образов и «Сама — по времени дня»; голосом — «смени образ» (11-commands) */
 function renderLookPanel() {
   const box = $("#plook"); if (!box) return;
   const p = personaBase(), cur = lookOf(p), auto = lookIsAuto(p);
   if (!(p.looks || []).length || kidsOn()) { box.innerHTML = ""; return; }
   // кружки — один кадр и размер у всех (live/thumbs, tools/live_looks.py), обычный облик тоже
   const all = [{ id: "", name: "Обычная", img: `live/thumbs/${p.live}.webp` }].concat(p.looks.map(x => ({ id: x.id, name: x.name, img: `live/thumbs/${p.live}-${x.id}.webp` })));
-  box.innerHTML = `<div class="card plook"><b>Катина косметичка · образ ${esc(p.name === "Катя" ? "Кати" : p.name === "Катерина" ? "Катерины" : p.name)}</b>`
+  box.innerHTML = `<div class="card plook"><b>Катина косметичка · образ ${esc(p.name === "Катя" ? "Кати" : p.name)}</b>`
     + `<div class="plg">${all.map(x => `<button class="${x.id === cur ? "on" : ""}" data-l="${esc(x.id)}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.name)}</span></button>`).join("")}</div>`
     + `<div class="row2" style="margin:10px 0 0"><button class="btn" id="plook-rand" type="button">Случайно</button><button class="btn ghost" id="plook-reset" type="button">Обычная</button></div>`
     + `<div class="sw" style="margin:12px 0 0"><div>Сама — по времени дня<small>Каждый час — новый образ, ночью — домашний</small></div>`
@@ -342,7 +342,7 @@ const DRV_K = { pdf: "PDF", doc: "DOC", sheet: "XLS", slides: "PPT", image: "IMG
 function drvHdr(c, more) { const h = Object.assign({ Authorization: "Bearer " + c.token }, more || {}); if (c.link && c.link !== c.token) h["X-Sync-Link"] = c.link;
   h["X-Drive-Dev"] = (syncSt() || {}).device || ""; return h; }
 async function drvReq(method, path, opts) {
-  const c = syncCred(); if (!c) throw new Error("нужен ключ YaPro Katya_3 Осмысление или вход");
+  const c = syncCred(); if (!c) throw new Error("нужен ключ Кати или вход");
   const r = await http(method, c.base + "?p=" + path, Object.assign({ timeout: 60000 }, opts, { headers: drvHdr(c, (opts || {}).headers) }));
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { d = {}; }
   if (r.status >= 400) throw new Error((d.error && d.error.message) || "облако ответило " + r.status);
@@ -415,7 +415,7 @@ function drvHtml() {
   const st = DRV.st;
   if (!st) return `<div class="drv"><p class="hint">Открываю облако…</p></div>`;
   if (st.why) return `<div class="drv off"><b>Облако Кати</b><p class="hint">${st.why === "e2e" ? "Облако хранит файлы зашифрованными — ключ есть только у ваших устройств. Включите шифрование, и файлы с компьютера будут здесь."
-    : "Облаку нужен ключ YaPro Katya_3 Осмысление или вход аккаунтом."}</p>${st.why === "e2e" ? `<button class="btn p" id="drv-on">Включить шифрование</button>` : ""}</div>`;
+    : "Облаку нужен ключ Кати или вход аккаунтом."}</p>${st.why === "e2e" ? `<button class="btn p" id="drv-on">Включить шифрование</button>` : ""}</div>`;
   const used = st.used || 0, quota = st.quota || 200 * 1048576, pct = Math.min(100, Math.round(used / quota * 100));
   return `<div class="drv"><div class="drv-top"><span class="drv-ico" aria-hidden="true">☁️</span><div><b>Облако Кати</b><small>${drvMB(used)} из ${drvMB(quota)} · на всех устройствах</small></div></div>`
     + `<div class="drv-bar"><i style="width:${pct}%"></i></div>`
@@ -859,7 +859,7 @@ function doneQuick(text) {
   if ($("#sh-day.on") && dayTab === "rem") renderDay();
   return { say: doneSpeak(r) };
 }
-/* «Освободи место», «почисти телефон», «сколько места занимает YaPro Katya_3 Осмысление» (18.10) — без модели и без подсказки ей: чистить
+/* «Освободи место», «почисти телефон», «сколько места занимает Катя» (18.10) — без модели и без подсказки ей: чистить
    чужие приложения Android никому не даёт (с Android 6), поэтому честно: свой кэш чистим сами, а для остального
    открываем системное «Хранилище» — там Android показывает, что занимает место, и сам предлагает очистку.
    «Очисти память» сюда не входит — это про память помощницы. */
@@ -869,7 +869,7 @@ function freeSpaceQuick(t) {
   if (!FREE_RX.test(t) || !D.appSize || examOn()) return null;       // в экзамене настоящий кэш не трогаем
   let z = {}; try { z = JSON.parse(D.appSize() || "{}"); } catch (e) { }
   const asks = /^сколько/.test(t), total = (+z.cache || 0) + (+z.data || 0);
-  if (asks) return { say: `YaPro Katya_3 Осмысление занимает около ${mbRu(total)}: ${mbRu(+z.data || 0)} — ваши заметки, настройки и журнал, ${mbRu(+z.cache || 0)} — временные файлы. Скажите «освободи место» — почищу временные.` };
+  if (asks) return { say: `YaPro_Katya_3 занимает около ${mbRu(total)}: ${mbRu(+z.data || 0)} — ваши заметки, настройки и журнал, ${mbRu(+z.cache || 0)} — временные файлы. Скажите «освободи место» — почищу временные.` };
   const freed = D.clearOwnCache ? +D.clearOwnCache() || 0 : 0;
   setTimeout(() => D.openStorage && D.openStorage(), 2500);
   plog("info", `🧹 освободи место: свой кэш −${mbRu(freed)}, открываю «Хранилище»`);
@@ -1082,7 +1082,7 @@ async function geocode(q) {
   q = String(q || "").trim(); if (!q) return null;
   try {
     const r = await http("GET", "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q, format: "jsonv2", limit: "1", "accept-language": "ru" }),
-      { headers: { "User-Agent": "YaPro Katya_3 Осмысление/1 (https://katya3.local)" }, timeout: 12000 });
+      { headers: { "User-Agent": "YaPro_Katya_3/1 (https://katya3.local)" }, timeout: 12000 });
     const x = (JSON.parse(r.body || "[]") || [])[0]; if (!x) return null;
     const a = +x.lat, b = +x.lon; return geoOk(a, b) ? [a, b, String(x.display_name || q)] : null;
   } catch (e) { return null; }
@@ -1138,14 +1138,13 @@ function newsShow(list, all) {
   let v = list[0].phone;                                   // версия — та, что стоит (в её выпуске новое могло быть только у компьютера)
   try { const cur = JSON.parse(D.info() || "{}").version; if (cur && verCmp(cur, v) > 0 && /^\d+\.\d+\.\d+$/.test(cur)) v = cur; } catch (e) { }
   // идея №57 (29.10): «Что нового» по всем выпускам — с заголовком версии над пунктами
-  $("#news-body").innerHTML = `<p class="nwsub">${all ? `Все выпуски — ${list.length}, новые сверху` : `YaPro Katya_3 Осмысление ${esc(v)} — вот что появилось`}</p>` + list.map(r => (all ? `<h3 class="nwv">${esc(r.phone)}${r.date ? ` <small>${esc(new Date(r.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "") + r.items.map(i => {
+  $("#news-body").innerHTML = `<p class="nwsub">${all ? `Все выпуски — ${list.length}, новые сверху` : `YaPro_Katya_3 ${esc(v)} — вот что появилось`}</p>` + list.map(r => (all ? `<h3 class="nwv">${esc(r.phone)}${r.date ? ` <small>${esc(new Date(r.date + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" }))}</small>` : ""}</h3>` : "") + r.items.map(i => {
     const ph = /^«(.+)»$/.exec(String(i.try || "").trim());
     return `<div class="nwi"><i aria-hidden="true">${esc(i.icon || "✨")}</i><div><b>${esc(i.title)}</b><p>${esc(i.text)}</p>`
       + (ph ? `<button class="nwtry" data-say="${esc(ph[1])}">Попробовать: «${esc(ph[1])}»</button>` : i.try ? `<small>${esc(i.try)}</small>` : "") + `</div></div>`; }).join("")).join("")
-    + (kidsOn() ? "" : `<div class="nwidea"><span aria-hidden="true">💡</span><p>Что Кате уметь дальше? Поддержите голосом нужное или предложите своё.</p><button class="btn" id="nw-ideas">Идеи</button></div>`)
     + `<button class="btn p w" id="nw-ok">Понятно</button>`;
   $("#nw-ok").onclick = () => closeSheets();
-  if ($("#nw-ideas")) $("#nw-ideas").onclick = () => { closeSheets(); setTimeout(() => openIdeas(), 200); };   // 0.61: «Что нового» → «Идеи Кати»
+  // №1521: «Идеи Кати» в этой сборке выключены — приглашения к ним в «Что нового» больше нет
   $$(".nwtry", $("#news-body")).forEach(b => b.onclick = () => { closeSheets(); if (state !== "idle") interrupt(true); ask(trL(b.dataset.say)); });
   openSheet("#sh-news");
   return true;
@@ -1166,7 +1165,7 @@ function newsCheck() {
 /* ---------- сделанное: мини-программы и страницы, которые ассистент сделал прямо на телефоне (make_app) ----------
    Программа сразу открывается на экране — иначе после «Готово» непонятно, где её взять; хранится в «Мой день» →
    «Сделанное» (последние 40: файлы app-<id>.html и список apps.json), её можно сохранить в «Загрузки».
-   Показ — в отдельном окне без моста YaPro Katya_3 Осмысление (openHtmlView → HtmlView.java): код, написанный моделью, не достаёт до ключей и телефона. */
+   Показ — в отдельном окне без моста Катя (openHtmlView → HtmlView.java): код, написанный моделью, не достаёт до ключей и телефона. */
 const apps = () => { try { return JSON.parse(fileGet("apps.json") || "[]") || []; } catch (e) { return []; } };
 function saveApp(title, html) {
   const id = uid("a");
@@ -1188,14 +1187,14 @@ function openApp(id) {
 function saveAppDl(id) {
   const ap = apps().find(x => x.id === id), html = appHtml(id);
   if (!ap || !html) return;
-  const name = (ap.title.replace(/[\\/:*?"<>|]/g, " ").trim() || "YaPro Katya_3 Осмысление") + ".html";
+  const name = (ap.title.replace(/[\\/:*?"<>|]/g, " ").trim() || "Катя") + ".html";
   const where = D.saveDownload ? D.saveDownload(name, "text/html", html) : "";
   toast(where ? "Сохранено: " + where + " — откроется в браузере" : "Не получилось сохранить", 3500);
 }
 
 /* ---------- файлы результатов задач: компьютер или облако кладут их в облако (?p=/files), здесь — открыть и сохранить.
    HTML (страница, презентация, программа) открывается тут же, в том же безопасном окне, что и «Сделанное»; остальное
-   сохраняется в «Загрузки/YaPro Katya_3 Осмысление». ---------- */
+   сохраняется в «Загрузки/YaPro_Katya_3». ---------- */
 /* Что открывается прямо в приложении: страницы — как есть, текст и код — моноширинным текстом, картинки — картинкой;
    остальное (pptx, docx, zip…) — «В «Загрузки»» и откроется в своей программе. */
 const VIEWABLE = /\.(?:html?|md|txt|log|csv|tsv|json|ya?ml|srt|vtt|py|js|ts|css|sh|java|kt|c|cpp|h|go|rs|php|sql|xml|ini|toml|png|jpe?g|gif|webp|svg)$/i;
@@ -1221,7 +1220,7 @@ function wireFiles(root) {
   $$("[data-fs]", root).forEach(b => b.onclick = (e) => { e.stopPropagation(); taskFileSave(b.dataset.fs, b.dataset.fn); });
 }
 async function taskFileGet(id) {
-  const c = syncCred(); if (!c) throw new Error("нет входа в аккаунт или ключа YaPro Katya_3 Осмысление");
+  const c = syncCred(); if (!c) throw new Error("нет входа в аккаунт или ключа Кати");
   const r = await http("GET", c.base + "?p=/files&b64=1&id=" + encodeURIComponent(id), { headers: { Authorization: "Bearer " + c.token }, timeout: 60000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status >= 400 || !d.b64) throw new Error((d.error && d.error.message) || "файл не скачался (" + r.status + ")");
@@ -1242,7 +1241,7 @@ async function taskFileSave(id, name, got) {
 }
 let htmlViewSave = null;
 function openHtmlView(title, html, onSave) {
-  // на телефоне — отдельное окно без моста YaPro Katya_3 Осмысление (HtmlView.java): мост виден во всех фреймах, iframe sandbox не защищает;
+  // на телефоне — отдельное окно без моста Катя (HtmlView.java): мост виден во всех фреймах, iframe sandbox не защищает;
   // iframe ниже — в браузере (проверки и веб-версия): sandbox без allow-same-origin — у программы чужое происхождение, ключей сайта она не видит
   if (D.viewHtml && !D.mock) { htmlViewSave = onSave; if (D.viewHtml(String(title || ""), String(html || ""))) return; }
   let v = $("#appview");
@@ -1256,7 +1255,7 @@ function openHtmlView(title, html, onSave) {
 /* задача закончилась — карточка в разговоре: итог и файлы, чтобы не искать их по меню */
 function taskDoneCard(id) {
   const t = mind().tasks[id]; if (!t) return;
-  showCard(`<div class="appc task-done"><b>${t.status === "done" ? "✓" : "⚠"} ${esc(t.title)}</b><small>${t.status === "done" ? "задача готова" + (t.where === "cloud" ? " · сделано в облаке YaPro Katya_3 Осмысление" : " · сделано на компьютере") : esc(String(t.error || "не вышло").slice(0, 160))}</small>`
+  showCard(`<div class="appc task-done"><b>${t.status === "done" ? "✓" : "⚠"} ${esc(t.title)}</b><small>${t.status === "done" ? "задача готова" + (t.where === "cloud" ? " · сделано в облаке Кати" : " · сделано на компьютере") : esc(String(t.error || "не вышло").slice(0, 160))}</small>`
     + (t.result ? `<div class="tres">${mdLite(String(t.result).slice(0, 700))}</div>` : "") + taskFiles(t) + `</div>`);
   wireFiles($("#card"));
 }

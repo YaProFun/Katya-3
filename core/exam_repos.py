@@ -220,7 +220,7 @@ class Hidden(unittest.TestCase):
 
     def test_latin_digits(self):
         # «й» в транслите пишут по-разному (y, j, i) — любой из привычных вариантов верен
-        self.assertIn(slugify("YaPro Katya_3 Осмысление 2 — лучший"), {"katya3-2-luchshiy", "katya3-2-luchshij", "katya3-2-luchshii"})
+        self.assertIn(slugify("Катя 2 — лучший"), {"katya3-2-luchshiy", "katya3-2-luchshij", "katya3-2-luchshii"})
 
 
 if __name__ == "__main__":

@@ -58,7 +58,7 @@ def parse_ddg(page):
 
 
 # Отчёт 839 (17.11): «поиск при первом же обращении — „поисковик просит капчу“» — DuckDuckGo отказал из сети человека,
-# а запасной путь через сервер YaPro Katya_3 Осмысление ищет там же и получил то же (ответ 202). Теперь запасные поисковики по очереди:
+# а запасной путь через сервер Кати ищет там же и получил то же (ответ 202). Теперь запасные поисковики по очереди:
 # облегчённый DuckDuckGo, Bing, Mojeek; попросивший капчу полчаса не трогаем. Адреса — переменными (для проверок).
 CAPTCHA_RX = re.compile(r"anomaly|captcha|unusual traffic|are you a robot|challenge-form|cf-chl|подтвердите, что вы", re.I)
 _ENGINE_REST = {}                    # поисковик -> до какого времени не трогаем (попросил капчу или отказал)
@@ -197,7 +197,7 @@ def t_web_search(a, ctx):
         raise ToolError("пустой запрос")
     # KATYA3_SEARCH_URL — свой поиск (SearXNG JSON) поверх настроек: проверки и экзамен с локальным «интернетом» (docs/HARNESS.md)
     searx = os.environ.get("KATYA3_SEARCH_URL") or ctx["settings"].get("tools", "search_url") or ""
-    via = ctx.get("katya3_web")                                     # запасной путь: поиск через сервер YaPro Katya_3 Осмысление
+    via = ctx.get("katya3_web")                                     # запасной путь: поиск через сервер Кати
     try:
         if searx:                                                   # свой SearXNG (JSON)
             res = searx_results(searx, q)
@@ -205,21 +205,21 @@ def t_web_search(a, ctx):
             res, who = search_engines(q)                           # DuckDuckGo, запасные — по очереди (отчёт 839)
             if who != "DuckDuckGo":
                 log.info("Поиск: нашёл %s", who)
-            if not res and via:                                    # пусто у всех — ещё сервер YaPro Katya_3 Осмысление (№493)
+            if not res and via:                                    # пусто у всех — ещё сервер Кати (№493)
                 try:
                     res = via("search", q) or []
-                    log.info("Поиск: у поисковиков пусто — через сервер YaPro Katya_3 Осмысление: %d", len(res))
+                    log.info("Поиск: у поисковиков пусто — через сервер Кати: %d", len(res))
                 except Exception as e2:  # noqa: BLE001
-                    log.info("Поиск через сервер YaPro Katya_3 Осмысление не удался: %s", e2)
+                    log.info("Поиск через сервер Кати не удался: %s", e2)
     except httpx.HTTPError as e:
-        # поисковик бывает недоступен из сети пользователя (провайдер рвёт соединение, капча) — ищем через сервер YaPro Katya_3 Осмысление
+        # поисковик бывает недоступен из сети пользователя (провайдер рвёт соединение, капча) — ищем через сервер Кати
         res = None
         if via:
             try:
                 res = via("search", q)
-                log.info("Поиск через сервер YaPro Katya_3 Осмысление (напрямую: %s)", e)
+                log.info("Поиск через сервер Кати (напрямую: %s)", e)
             except Exception as e2:  # noqa: BLE001
-                log.info("Поиск через сервер YaPro Katya_3 Осмысление не удался: %s", e2)
+                log.info("Поиск через сервер Кати не удался: %s", e2)
         if res is None:
             raise ToolError(f"поиск недоступен: {e}") from e
     return search_text(res)
@@ -368,10 +368,10 @@ def t_weather(a, ctx):
             return f"Город «{city}» не нашёлся — уточни название."
         f = W.forecast(p, via, days=days)
     except W.WeatherError as e:
-        # без подробностей о запасном пути (№412: «у меня локальная модель — при чём тут YaPro Katya_3 Осмысление?»)
+        # без подробностей о запасном пути (№412: «у меня локальная модель — при чём тут Катя?»)
         log.info("Погода: прогноз не получить: %s", e)
         raise ToolError("прогноз сейчас не получить — сервис погоды не отвечает (проверь интернет); так и скажи одной "
-                        "фразой, цифры не придумывай, про YaPro Katya_3 Осмысление и аккаунты не говори") from None
+                        "фразой, цифры не придумывай, про Катю и аккаунты не говори") from None
     name = p["name"] + (f" ({p['admin1']})" if p.get("many") and p.get("admin1") and p["admin1"] != p["name"] else "")
     if f.get("alt") is not None:
         lo_, hi_ = sorted((f["now"], f["alt"]))
@@ -564,13 +564,13 @@ def t_read_webpage(a, ctx):
         via = ctx.get("katya3_web")
         blocked = not isinstance(e, httpx.HTTPStatusError) or e.response.status_code in (403, 451)
         if via and blocked:                                         # сайт не открывается из этой сети (или 403/451 по
-                                                                    # стране) — через сервер YaPro Katya_3 Осмысление
+                                                                    # стране) — через сервер Кати
             try:
                 text = via("fetch", url)
-                log.info("Страница через сервер YaPro Katya_3 Осмысление (напрямую: %s)", e)
+                log.info("Страница через сервер Кати (напрямую: %s)", e)
                 return page_excerpt(text, find, question)
             except Exception as e2:  # noqa: BLE001
-                log.info("Страница через сервер YaPro Katya_3 Осмысление не открылась: %s", e2)
+                log.info("Страница через сервер Кати не открылась: %s", e2)
         raise ToolError(f"страница не открылась: {e}") from e
     if "pdf" in r.headers.get("content-type", "").lower() or r.content[:5] == b"%PDF-":
         return page_excerpt(pdf_url_text(r.content), find, question)      # №296: инструкция, договор по ссылке

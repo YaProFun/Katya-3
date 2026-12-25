@@ -93,7 +93,7 @@ img{max-width:100%;border-radius:14px}a{color:var(--acc)}footer{color:var(--mut)
 
 
 def page_html(title, html):
-    """Готовая страница: полный HTML — как есть; кусок (секции, списки) — в оформление YaPro Katya_3 Осмысление с заголовком."""
+    """Готовая страница: полный HTML — как есть; кусок (секции, списки) — в оформление Катя с заголовком."""
     import html as _h
     body = str(html or "").strip()
     body = re.sub(r"^```(?:html)?\s*|\s*```$", "", body)
@@ -102,7 +102,7 @@ def page_html(title, html):
     t = _h.escape(title)
     return (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{t}</title><style>{PAGE_CSS}</style></head><body><main><h1>{t}</h1>{body}"
-            f"<footer>Собрала Катя · YaPro Katya_3 Осмысление · {datetime.now().strftime('%d.%m.%Y')}</footer></main></body></html>")
+            f"<footer>Собрала Катя · Катя · {datetime.now().strftime('%d.%m.%Y')}</footer></main></body></html>")
 
 
 def md_html(text):
@@ -204,11 +204,11 @@ def t_show_page(a, ctx):
     f.write_text(page_html(title, html), encoding="utf-8")
     if ctx.get("server") and not (base.DRY or base.EXAM_LAUNCH):
         # сервер без окна (main.py --server): открыть некому — честно отдаём файл, а не «открыла в браузере»
-        return (f"Страница «{title}» готова и сохранена файлом «Страницы/{f.name}» в папке YaPro Katya_3 Осмысление; браузера здесь нет (YaPro Katya_3 Осмысление "
+        return (f"Страница «{title}» готова и сохранена файлом «Страницы/{f.name}» в папке Кати; браузера здесь нет (Катя "
                 "работает на сервере без экрана), поэтому открыть её некому. Скажи одной фразой, что страница сохранена и где "
                 "файл; не говори, что открыла. HTML в ответе не повторяй.")
     base.launch_browser(f)                 # в браузере, а не в программе, которой отдан .html (26.11: редактор кода)
-    return (f"Страница «{title}» открыта в браузере (файл — «Страницы/{f.name}» в папке YaPro Katya_3 Осмысление). Скажи одной фразой, что "
+    return (f"Страница «{title}» открыта в браузере (файл — «Страницы/{f.name}» в папке Кати). Скажи одной фразой, что "
             "открыла. HTML в ответе не повторяй.")
 
 
@@ -217,7 +217,7 @@ def t_debate(a, ctx):
     import debate as DB
     s = ctx.get("settings")
     if s is None:
-        raise ToolError("спор моделей — в программе YaPro Katya_3 Осмысление")
+        raise ToolError("спор моделей — в программе Кати")
     try:
         a_, b_ = DB.pick_pair(s)
         return DB.context(DB.run(a.get("question") or "", a_, b_))
@@ -230,7 +230,7 @@ def t_council(a, ctx):
     открывается сама). Ждать минуту-две молча нельзя: отвечаем сразу, итог Катя скажет сама, когда совет закончит."""
     eng = ctx.get("engine")
     if eng is None or not hasattr(eng, "council"):
-        raise ToolError("«Совет ИИ» — в программе YaPro Katya_3 Осмысление на компьютере")
+        raise ToolError("«Совет ИИ» — в программе Кати на компьютере")
     from council import CouncilError
     try:
         r = eng.council.start(a.get("question") or "", None, announce=True)
@@ -247,7 +247,7 @@ def t_make_podcast(a, ctx):
     отвечаем сразу, о готовности Катя скажет сама; выпуск — в студии «Подкасты» (открывается)."""
     eng = ctx.get("engine")
     if eng is None or not hasattr(eng, "podcasts"):
-        raise ToolError("подкасты — в программе YaPro Katya_3 Осмысление на компьютере")
+        raise ToolError("подкасты — в программе Кати на компьютере")
     from podcast import PodcastError, STYLES
     files = a.get("files") or []
     if isinstance(files, str):
@@ -264,7 +264,7 @@ def t_make_podcast(a, ctx):
     if base.EXAM_LAUNCH:                                   # экзамен: вызов записан, выпуск не делается (облако не тратится)
         base.launch(["make_podcast", json.dumps({"topic": str(a.get("topic") or "")[:200], "urls": urls[:5], "files": files[:10],
                                             "minutes": mins, "style": style}, ensure_ascii=False)])
-        return (f"Подкаст начат: ведут Катя и Катерина, около {mins} минут, подача — {STYLES[style].lower()}. Готовится в фоне — "
+        return (f"Подкаст начат: ведёт Катя, около {mins} минут, подача — {STYLES[style].lower()}. Готовится в фоне — "
                 f"ход виден в студии «Подкасты»; когда будет готов, скажу сама. Скажи об этом одной-двумя фразами.")
     try:
         r = eng.podcasts.start({"topic": str(a.get("topic") or "")[:3000], "urls": [str(u) for u in urls][:5], "paths": [str(f) for f in files][:10]},
@@ -284,7 +284,7 @@ def t_writing_today(a, ctx):
     """«Сколько я написал сегодня?» (0.68, writing.py): прирост слов в своих текстах из папок «Документов»."""
     w = ctx.get("writing")
     if w is None:
-        raise ToolError("«Пишу» — в программе YaPro Katya_3 Осмысление на компьютере")
+        raise ToolError("«Пишу» — в программе Кати на компьютере")
     return w.text()
 
 
@@ -292,7 +292,7 @@ def t_month_summary(a, ctx):
     """«Как прошёл мой месяц?», «итоги октября» (0.61, month.py): данные месяца — модели, рассказать тепло."""
     eng = ctx.get("engine")
     if eng is None:
-        raise ToolError("итоги месяца — в программе YaPro Katya_3 Осмысление")
+        raise ToolError("итоги месяца — в программе Кати")
     import month as M
     ym = str(a.get("month") or "").strip()
     if ym in ("", "this", "текущий", "этот"):
@@ -312,7 +312,7 @@ def t_suggest_idea(a, ctx):
     """«Предложи идею разработчику» (0.61): через ядро (ideas.suggest) — похожая есть: голос за неё; нет — новая."""
     eng = ctx.get("engine")
     if eng is None:
-        raise ToolError("идеи — только в программе YaPro Katya_3 Осмысление")
+        raise ToolError("идеи — только в программе Кати")
     try:                                        # идеи №360/361: «совет агентов» ушёл разработчику идеей — только по просьбе
         said = str((ctx.get("turn_text") or (lambda: ""))() or "")
     except Exception:  # noqa: BLE001
@@ -347,7 +347,7 @@ def t_save_note(a, ctx):
         from outcome import Done as _D
         return _D(f"Такая заметка уже есть: {rel} — вторую не завожу. Скажи коротко, что она уже записана.", cap="notes", op="exists",
                   say=f"Такая заметка уже есть: «{Path(rel).stem}».")
-    return Done(f"Записал в папку YaPro Katya_3 Осмысление: {rel}", **_note_out("new", rel))
+    return Done(f"Записал в папку YaPro_Katya_3: {rel}", **_note_out("new", rel))
 
 
 def _note_out(op, rel, size=None, top=False):

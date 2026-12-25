@@ -4,7 +4,7 @@
 
   • «Опубликовать» — персонаж (имя, характер, портрет 128 px), заголовок, приветствие, «О чём», знания (что вписано вручную
     + по желанию текст документов из папок персонажа, всего до 60 тыс. знаков) уходят на сервер (/sitechat/save); в ответ —
-    ссылка и строка для сайта. Нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — с него и платится.
+    ссылка и строка для сайта. Нужен вход аккаунтом katya3.local или ключ Кати — с него и платится.
   • Заявки посетителей («Оставить контакт») раз в 2 минуты забираются (/sitechat/leads) и становятся клиентами в «Клиентах»
     (есть такой по телефону или почте — запись в его историю) с разговором; уведомление владельцу; CRM — как у любого нового
     клиента (crm.py: «новых — сразу»), у знакомого — новые записи комментарием.
@@ -161,7 +161,7 @@ class SiteChat:
     def _fetch(self, path, body=None):
         from cloud import CloudError, fetch
         if not self._key():
-            raise SiteChatError("нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — студия → «Мозг»")
+            raise SiteChatError("нужен вход аккаунтом katya3.local или ключ Кати — студия → «Мозг»")
         try:
             return fetch(self.host.cloud.url, self._key(), path, timeout=180 if (body or {}).get("docs") else 25, body=body)   # книги целиком — сервер режет их не сразу
         except CloudError as e:
@@ -266,7 +266,7 @@ class SiteChat:
             r = self._fetch("/sitechat/save", body)
             self.fit = dict(self.fit or {}, old=True)
         if site and not r.get("per_site"):
-            raise SiteChatError("сервер YaPro Katya_3 Осмысление ещё не умеет отдельный чат для сайта — обновите сервер")
+            raise SiteChatError("сервер Кати ещё не умеет отдельный чат для сайта — обновите сервер")
         self.remotes[site] = r
         self.fits[site] = self.fit
         self.error = ""
@@ -375,7 +375,7 @@ class SiteChat:
     # ---------- свой бот в Telegram (18.11, пилот «Компания», часть А) ----------
     def tg(self, token, site=""):
         """Тот же консультант — ещё и в своём боте компании в Telegram; отвечает облако (компьютер может быть выключен).
-        token — из @BotFather; "" — отключить. Токен уходит на сервер YaPro Katya_3 Осмысление и здесь не хранится. -> public()."""
+        token — из @BotFather; "" — отключить. Токен уходит на сервер Кати и здесь не хранится. -> public()."""
         token = str(token or "").strip()
         if token:
             mine = []

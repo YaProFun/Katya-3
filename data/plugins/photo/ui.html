@@ -511,11 +511,11 @@ async function caps() {
   const box = $("#st");
   try {
     S.caps = S.caps || await katya3.run("photo_status", {}).then(r => {
-      if (!r.ok || !r.data) throw new Error(r.error || "облако YaPro Katya_3 Осмысление сейчас не ответило — попробуйте через минуту"); return r.data; });
+      if (!r.ok || !r.data) throw new Error(r.error || "облако Кати сейчас не ответило — попробуйте через минуту"); return r.data; });
     const c = S.caps, can = editing() ? c.edit : c.gen;
     box.className = "st " + (can ? "ok" : "bad");
     box.querySelector("span").textContent = can ? (editing() ? "облако правит картинку" : "облако рисует") + (c.left >= 0 ? ` · сегодня ещё ${c.left}` : "")
-      : (c.error || (editing() && c.gen ? "править облако пока не умеет — только рисовать" : "генератор картинок в облаке YaPro Katya_3 Осмысление пока не подключён"));
+      : (c.error || (editing() && c.gen ? "править облако пока не умеет — только рисовать" : "генератор картинок в облаке Кати пока не подключён"));
     $("#go").disabled = !can;
   } catch (e) { box.className = "st bad"; box.querySelector("span").textContent = e.message; }
 }

@@ -11,7 +11,7 @@ import org.json.JSONObject;
 /** Напоминания, будильники, таймеры: список — JSON в SharedPreferences "alarms" (items), каждое ставится в AlarmManager
  *  (звонит и при выключенном экране; после перезагрузки BootReceiver и запуск MainActivity ставят всё заново).
  *  Срабатывание приходит в AlarmReceiver → fired(): повтор переставляется, разовое убирается, всё пишется в журнал (log).
- *  Ставит и снимает интерфейс: YaPro Katya_3 Осмысление.alarmSet / alarmCancel (Bridge.java) по инструменту set_reminder в app.js.
+ *  Ставит и снимает интерфейс: YaPro_Katya_3.alarmSet / alarmCancel (Bridge.java) по инструменту set_reminder в app.js.
  *  Сигнал опознаётся по id: requestCode = id.hashCode() — тот же id заменяет прежний сигнал, а не добавляет второй. */
 public final class Alarms {
     private static final String P = "alarms";
@@ -188,7 +188,7 @@ public final class Alarms {
         return x;
     }
 
-    /** Журнал сработавших (последние 300) — для YaPro Katya_3 Осмысление.alarmHistory и подсказки «Напоминания вовремя»: due — на когда было
+    /** Журнал сработавших (последние 300) — для Кати.alarmHistory и подсказки «Напоминания вовремя»: due — на когда было
      *  поставлено, late — опоздание в мс (сон телефона, оболочка придержала сигнал), mode — как стоял сигнал (clock |
      *  inexact), how — "" сработало само, missed — показали после перезагрузки/запуска, dropped — пропущено больше суток. */
     static void log(Context c, JSONObject x, long due, String how) {

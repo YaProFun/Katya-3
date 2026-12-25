@@ -1,4 +1,4 @@
-"""Экзамен способностей YaPro Katya_3 Осмысление: настоящее ядро, настоящая модель, сценарии из data/exam/scenarios.json.
+"""Экзамен способностей YaPro_Katya_3: настоящее ядро, настоящая модель, сценарии из data/exam/scenarios.json.
 
 Зачем: от версии к версии видеть, что помощник умеет и где слабее, — не по ощущениям, а по одним и тем же задачам:
 восприятие (чек и стикер на фото), память (через новый разговор), многошаговые (если дождь — зонт; дни до Нового
@@ -6,7 +6,7 @@
 фоновые задачи и код (починить ошибку по тестам, добавить функцию — со скрытыми проверками).
 
 Как идёт: ядро запускается в режиме сервера (без микрофона и звука) в своих временных папках, с моделью, которую
-экзаменуем (--key — ключ YaPro Katya_3 Осмысление, или --llm — любой OpenAI-совместимый профиль JSON). Каждый сценарий — с чистого
+экзаменуем (--key — ключ Кати, или --llm — любой OpenAI-совместимый профиль JSON). Каждый сценарий — с чистого
 листа («начнём новый разговор»), фразы уходят командой say, ответ — событие answer. Проверки: слова и числа в ответе
 (expect), состояние программы (state: напоминание, расход, задача) и судья — та же или другая модель (--judge) по
 описанию хорошего ответа, 0–10. Сдан — проверки прошли и судья ≥ 6. Код — task_create с проектом, потом тесты в
@@ -14,7 +14,7 @@
 
 Обычный запуск — из кабинета: «Экзамен» → «Начать экзамен». Его ведёт исполнитель задач на сервере сайта
 (cloudrunner.ExamJob): сам ставит себе окружение, запускает этот файл с моделью облака (профиль — в KATYA3_EXAM_LLM,
-доверенность служебного ключа «Экзамен YaPro Katya_3 Осмысление»), шлёт ход и итог в кабинет. Ничего вводить на сервере не нужно.
+доверенность служебного ключа «Экзамен Катя»), шлёт ход и итог в кабинет. Ничего вводить на сервере не нужно.
 
 Вручную (для разработчика): exam-ГГГГММДД-ЧЧММ.json и .md в --out; --upload — в кабинет (cloud.php ?p=/exam, тем же
 ключом). Долгие сценарии (задачи, код) — только с --long.
@@ -159,7 +159,7 @@ from exam_big import BIG_CHECKS, make_fixture  # noqa: E402,F401
 # ---------- ядро ----------
 
 class Core:
-    """Ядро YaPro Katya_3 Осмысление в режиме сервера во временных папках; команды и события — по WebSocket, как у студии."""
+    """Ядро Катя в режиме сервера во временных папках; команды и события — по WebSocket, как у студии."""
 
     def __init__(self, profile, tmp, log=print, lean=False, scene=False, overrides=None):
         self.profile, self.tmp, self.log, self.lean, self.scene = profile, Path(tmp), log, bool(lean), bool(scene)
@@ -577,7 +577,7 @@ async def check_state(core, state, t_start):
         good = fresh and all(w in text for w in keep + want)
         out.append({"name": f"дописано в ту же заметку «{path}», прежний текст на месте", "ok": good,
                     "detail": ("изменена" if fresh else "не менялась") + f", {len(text)} знаков" + (f"; {r['error']}" if r.get("error") else "")})
-    elif "note" in state:                                 # заметка правда в папке YaPro Katya_3 Осмысление (а не «сохранила» на словах)
+    elif "note" in state:                                 # заметка правда в папке Кати (а не «сохранила» на словах)
         want = [w.lower() for w in state["note"].get("all", [])]
         tree = await core.call("ws_tree") or {}
         files = []
@@ -712,7 +712,7 @@ def tools_of(events):
                         "result": str(e.get("result") or "")[:1500], "error": "", "ok": True})
         elif e.get("type") == "window" and e.get("do") == "play":      # быстрая команда без модели — игра открылась в окне
             out.append({"name": "open_game", "args": json.dumps({"game": e.get("game") or ""}, ensure_ascii=False),
-                        "result": "игра открыта в окне YaPro Katya_3 Осмысление (лист «Досуг»)", "error": "", "ok": True})
+                        "result": "игра открыта в окне Катя (лист «Досуг»)", "error": "", "ok": True})
     return out[:20]
 
 
@@ -1225,7 +1225,7 @@ def summary(results):
 
 def markdown(rep):
     s = rep["summary"]
-    lines = [f"# Экзамен YaPro Katya_3 Осмысление {rep['version']} — {rep['started'][:16].replace('T', ' ')}", "",
+    lines = [f"# Экзамен Катя {rep['version']} — {rep['started'][:16].replace('T', ' ')}", "",
              f"Модель: **{rep['model']}**. Сдано **{s['passed']} из {s['total']}**"
              + (f" (и ещё {s['partial']} — не проверено до конца: нет браузера)" if s.get("partial") else "")
              + (f", средняя оценка судьи {s['avg_score']}" if s.get("avg_score") is not None else "") + f", {round(rep['duration_s'] / 60)} мин."
@@ -1266,7 +1266,7 @@ def markdown(rep):
 
 
 def access_revoked(profile, timeout=10):
-    """Модель облака YaPro Katya_3 Осмысление: доступ ещё есть? -> текст причины, если отозван (403: экзамен остановили в кабинете, ключ
+    """Модель облака Кати: доступ ещё есть? -> текст причины, если отозван (403: экзамен остановили в кабинете, ключ
     приостановлен), иначе "" (и когда облако просто не ответило — это не повод останавливаться)."""
     import httpx
     base = str(profile.get("base_url") or "")
@@ -1345,7 +1345,7 @@ async def run_exam(profile, judge_prof=None, only=None, long=False, log=print, k
         except ValueError:
             pass
     done = {r["id"] for r in results}
-    log(f"Экзамен YaPro Katya_3 Осмысление {VERSION}: {len(scs)} сценариев, модель {profile.get('title') or profile.get('model')}"
+    log(f"Экзамен Катя {VERSION}: {len(scs)} сценариев, модель {profile.get('title') or profile.get('model')}"
         + (f" — продолжаю: {len(done)} уже пройдены" if done else ""))
 
     def save_partial():
@@ -1448,8 +1448,8 @@ def upload(rep, url, key):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Экзамен способностей YaPro Katya_3 Осмысление (см. начало файла)")
-    ap.add_argument("--key", help="ключ YaPro Katya_3 Осмысление (dw-…): экзаменуем модель облака YaPro Katya_3 Осмысление")
+    ap = argparse.ArgumentParser(description="Экзамен способностей Катя (см. начало файла)")
+    ap.add_argument("--key", help="ключ Кати (dw-…): экзаменуем модель облака Кати")
     ap.add_argument("--url", default="", help="адрес облака (по умолчанию katya3.local)")
     ap.add_argument("--model", default="", help="модель облака (по умолчанию первая доступная ключу)")
     ap.add_argument("--llm", help="профиль модели JSON: {kind, base_url, model, api_key}")

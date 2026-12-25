@@ -1,5 +1,5 @@
 #!/bin/bash
-# YaPro Katya_3 Осмысление Server — ставится на ваш сервер (где уже работает vLLM).
+# Катя Server — ставится на ваш сервер (где уже работает vLLM).
 #   sudo ./install-server.sh                 — распознавание GigaAM и русские голоса Vosk TTS на CPU (порт 8090)
 #   sudo ./install-server.sh --with-tts      — плюс голоса Qwen3-TTS через vLLM-Omni на видеокарте (порт 8091)
 #   sudo ./install-server.sh --tts-only      — только голоса Qwen3-TTS (распознавание у вас уже есть своё, например в Docker)
@@ -14,13 +14,13 @@ case "${1:-}" in --with-tts) WITH_TTS=1 ;; --tts-only) WITH_TTS=1; TTS_ONLY=1 ;;
 
 apt-get install -y -q python3-venv ffmpeg >/dev/null
 mkdir -p "$DIR"; cp -r "$HERE/speech" "$HERE/tts" "$DIR/"
-# числа словами и латиница русскими буквами для голоса — тот же модуль, что у YaPro Katya_3 Осмысление на компьютере
+# числа словами и латиница русскими буквами для голоса — тот же модуль, что у Кати на компьютере
 for f in "$HERE/../core/speechnorm.py" "$HERE/core/speechnorm.py"; do [ -f "$f" ] && cp "$f" "$DIR/speech/"; done
 id katya3 >/dev/null 2>&1 || useradd --system --home "$DIR" --shell /usr/sbin/nologin katya3
 
 if [ ! -f /etc/katya3-server.env ]; then
   cat > /etc/katya3-server.env <<ENV
-# Ключ, который клиенты YaPro Katya_3 Осмысление указывают в настройках (пусто = без ключа, только для доверенной сети)
+# Ключ, который клиенты Катя указывают в настройках (пусто = без ключа, только для доверенной сети)
 KATYA3_SPEECH_KEY=$(head -c 18 /dev/urandom | base64 | tr -d '/+=')
 KATYA3_SPEECH_PORT=8090
 KATYA3_SPEECH_MODEL=gigaam-v3-e2e-rnnt
@@ -49,7 +49,7 @@ ORT=onnxruntime; command -v nvidia-smi >/dev/null && ORT=onnxruntime-gpu
 grep -q '^KATYA3_SPEECH_TTS=' /etc/katya3-server.env || echo 'KATYA3_SPEECH_TTS=vosk-model-tts-ru-0.9-multi' >> /etc/katya3-server.env
 cat > /etc/systemd/system/katya3-speech.service <<UNIT
 [Unit]
-Description=YaPro Katya_3 Осмысление Speech — распознавание речи GigaAM и голоса Vosk TTS (OpenAI API)
+Description=Катя Speech — распознавание речи GigaAM и голоса Vosk TTS (OpenAI API)
 After=network-online.target
 [Service]
 User=katya3
@@ -70,7 +70,7 @@ if [ $WITH_TTS = 1 ]; then
   "$DIR/tts-venv/bin/pip" install -q "git+https://github.com/vllm-project/vllm-omni.git"
   cat > /etc/systemd/system/katya3-tts.service <<UNIT
 [Unit]
-Description=YaPro Katya_3 Осмысление TTS — Qwen3-TTS через vLLM-Omni (OpenAI /v1/audio/speech)
+Description=Катя TTS — Qwen3-TTS через vLLM-Omni (OpenAI /v1/audio/speech)
 After=network-online.target
 [Service]
 User=katya3
@@ -95,9 +95,9 @@ python3 - "$HOST" "$VLLM_URL" "$WITH_TTS" > /etc/katya3-server/katya3.json <<'PY
 import json, os, socket, sys
 host, vllm, tts = sys.argv[1], sys.argv[2], sys.argv[3] == "1"
 key = bool(os.environ.get("KATYA3_SPEECH_KEY"))
-m = {"katya3": 1, "name": f"YaPro Katya_3 Осмысление Server ({socket.gethostname()})",
+m = {"katya3": 1, "name": f"Катя Server ({socket.gethostname()})",
      "llm": {"active": "katya3-server", "profiles": {"katya3-server": {
-         "name": "YaPro Katya_3 Осмысление Server — vLLM", "kind": "openai", "base_url": vllm,
+         "name": "Катя Server — vLLM", "kind": "openai", "base_url": vllm,
          "api_key": "${KEY}" if os.environ.get("KATYA3_VLLM_USES_KEY") == "1" else "", "model": "", "disable_thinking": True}}},
      "stt": {"engine": "remote", "remote": {"base_url": f"http://{host}:{os.environ.get('KATYA3_SPEECH_PORT', '8090')}/v1",
                                             "api_key": "${KEY}" if key else "", "model": "gigaam-v3", "language": "ru"}}}
@@ -125,7 +125,7 @@ if [ $TTS_ONLY = 1 ]; then
   exit 0
 fi
 echo
-echo "Готово. На компьютерах: студия YaPro Katya_3 Осмысление → «Подключение» → адрес  $HOST:$KATYA3_SPEECH_PORT"
+echo "Готово. На компьютерах: студия Катя → «Подключение» → адрес  $HOST:$KATYA3_SPEECH_PORT"
 echo "  (код доступа: $KATYA3_SPEECH_KEY). Описание сервера: /etc/katya3-server/katya3.json — его можно править."
 echo "  Своё доменное имя: KATYA3_PUBLIC_HOST=katya3.ru в /etc/katya3-server.env и повторите установку."
 echo "  Ссылка для сайта: katya3://connect?server=$HOST:$KATYA3_SPEECH_PORT"
@@ -134,6 +134,6 @@ echo "Или вручную:"
 echo "  Слух  → «Сервер распознавания»: адрес http://$IP:$KATYA3_SPEECH_PORT/v1  ключ $KATYA3_SPEECH_KEY"
 echo "  Голос → «Сервер синтеза»: адрес http://$IP:$KATYA3_SPEECH_PORT/v1  ключ $KATYA3_SPEECH_KEY  (голоса Vosk TTS)"
 echo "  Сайт katya3.local (облако): в .env  KATYA3_CLOUD_TTS=http://$IP:$KATYA3_SPEECH_PORT/v1  KATYA3_CLOUD_TTS_KEY=$KATYA3_SPEECH_KEY"
-echo "    — и телефоны без русского голоса заговорят голосом YaPro Katya_3 Осмысление"
+echo "    — и телефоны без русского голоса заговорят голосом Кати"
 [ $WITH_TTS = 1 ] && echo "  Голос Qwen3 → «Сервер синтеза»: адрес http://$IP:$KATYA3_TTS_PORT/v1  модель $KATYA3_TTS_MODEL  частота 24000"
 echo "Первый запуск скачивает модели — следите: journalctl -u katya3-speech -u katya3-tts -f"

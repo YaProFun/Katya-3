@@ -78,12 +78,12 @@ public class MainActivity extends Activity implements Net.Sink {
         // отладка WebView (chrome://inspect) — только в отладочной сборке: в обычной через USB достали бы ключи и токены
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         web.setWebChromeClient(new WebChromeClient() {
-            @Override public boolean onConsoleMessage(ConsoleMessage m) {     // console.log интерфейса — в logcat (тег YaPro Katya_3 Осмысление)
-                android.util.Log.i("YaPro Katya_3 Осмысление", m.message() + " (" + m.sourceId() + ":" + m.lineNumber() + ")");
+            @Override public boolean onConsoleMessage(ConsoleMessage m) {     // console.log интерфейса — в logcat (тег Катя)
+                android.util.Log.i("Катя", m.message() + " (" + m.sourceId() + ":" + m.lineNumber() + ")");
                 return true;
             }
             // «сфотографируй меня»: камера в интерфейсе (getUserMedia) — только если разрешение камеры уже дано;
-            // само разрешение Android интерфейс спрашивает заранее через YaPro Katya_3 Осмысление.perm, здесь не спрашиваем
+            // само разрешение Android интерфейс спрашивает заранее через YaPro_Katya_3.perm, здесь не спрашиваем
             @Override public void onPermissionRequest(final android.webkit.PermissionRequest r) {
                 runOnUiThread(new Runnable() { @Override public void run() {
                     // камера — для «сфотографируй» и видеозвонков, микрофон — для звонков «Близким»; даём то, на что разрешение уже есть
@@ -139,7 +139,7 @@ public class MainActivity extends Activity implements Net.Sink {
         speech = new Speech(this, this);
         tts = new Tts(this, this);
         radio = Radio.get(this, this);
-        web.addJavascriptInterface(new Bridge(this), "YaPro Katya_3 Осмысление");
+        web.addJavascriptInterface(new Bridge(this), "Katya3");
         root = new android.widget.FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#0B0B10"));       // за строкой состояния и жестами на Android 15+
         root.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));

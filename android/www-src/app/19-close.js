@@ -25,7 +25,7 @@ function clKeys() {
 }
 const clToken = (s) => { s = String(s || "").trim(); const m = /[?&](?:close|t)=([A-Za-z0-9_-]+)/.exec(s); if (m) s = m[1]; s = s.replace(/[^A-Za-z0-9_-]/g, ""); return s.length >= 8 && s.length <= 64 ? s : ""; };
 async function clReq(method, path, body, query) {
-  const c = syncCred(); if (!c) throw new Error("«Близкие» работают через YaPro Katya_3 Осмысление: войдите аккаунтом katya3.local или подключите мозг YaPro Katya_3 Осмысление.");
+  const c = syncCred(); if (!c) throw new Error("«Близкие» работают через YaPro_Katya_3: войдите аккаунтом katya3.local или подключите мозг YaPro_Katya_3.");
   const h = { Authorization: "Bearer " + c.token, "Content-Type": "application/json" }; if (c.link && c.link !== c.token) h["X-Sync-Link"] = c.link;
   const r = await http(method, c.base + "?p=" + path + (query || ""), { headers: h, body: body == null ? null : body, timeout: 60000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
@@ -152,7 +152,7 @@ function pcWatchQuick(t) {
     const pg = devs.map(d => Object.assign({ dev: d }, all[d].ping || {})).filter(x => x.at).sort((a, b) => b.at - a.at)[0];
     return { say: "С телефона я не вижу, что сейчас делает Дозор на компьютере: компьютер присылает сюда только «готово», когда дозор сработал."
       + (pg ? ` Последнее такое — ${ago(pg.at)}${devs.length > 1 ? ` с «${pg.dev}»` : ""}: ${clip(pg.what || "дозор", 80)} — ${clip(pg.note || "готово", 120)}.` : " Сегодня таких сообщений не было — значит, дозор пока не сработал или не запущен.")
-      + " Посмотреть сейчас — на компьютере: студия → «Дозор» или спросите Катю там. Обновите YaPro Katya_3 Осмысление на компьютере — и я буду видеть дозоры отсюда." };
+      + " Посмотреть сейчас — на компьютере: студия → «Дозор» или спросите Катю там. Обновите Катя на компьютере — и я буду видеть дозоры отсюда." };
   }
   const ST = { active: "смотрит", done: "сработал", stopped: "остановлен", expired: "закончился по сроку", failed: "не смог проверять" };
   const qt = (x) => { const c = clip(x, 70); return /^[«"]/.test(c) ? c : `«${c}»`; };     // название уже в кавычках — не двоим
@@ -176,7 +176,7 @@ function ownApply(body) {
   try { bsTake(body); } catch (e) { plog("warn", "сотрудники: " + e.message); }   // доска «Поручений» с компьютера (boss.js)
   if (body && body.morning && typeof body.morning === "object") mornTake(body.morning);   // «Утро с Катей» с компьютера
   if (body && body.ping && typeof body.ping === "object" && Date.now() - (+body.ts || Date.now()) < 6 * 3600e3) {   // «Дозор» с компьютера: готово
-    const t = String(body.ping.title || "YaPro Katya_3 Осмысление").slice(0, 80), x = String(body.ping.text || "").slice(0, 300);
+    const t = String(body.ping.title || "Катя").slice(0, 80), x = String(body.ping.text || "").slice(0, 300);
     try { D.notify(t, x); } catch (e) { } toast(`${t}: ${x}`, 6000); plog("info", "👁 с компьютера: " + x.slice(0, 80));
     if (body.ping.wid) { watchCard(body.ping); pcWatchPing(body.ping, +body.ts || Date.now()); }
   }
@@ -217,7 +217,7 @@ const clNick = (w) => { const m = CL_NICK_RX.exec(w); return m ? CL_NICK[m[1]] :
    Андрею» — «Готово, открыто в SMS», а что его нет в «Близких», человек так и не узнал). */
 function notCloseHint(who) {
   try { const ps = clLoad().people || []; if (!who || !ps.length || /^[\d+\s()-]+$/.test(who) || clMatch(who, ps)) return "";
-    return ` Скажи ещё одной фразой, что «${String(who).slice(0, 40)}» нет в «Близких» YaPro Katya_3 Осмысление: чтобы переписываться через помощников, его можно пригласить («Близкие» → «Пригласить»).`; }
+    return ` Скажи ещё одной фразой, что «${String(who).slice(0, 40)}» нет в «Близких» YaPro_Katya_3: чтобы переписываться через помощников, его можно пригласить («Близкие» → «Пригласить»).`; }
   catch (e) { return ""; }
 }
 function clMatch(name, people, all) {                 // «Андрею», «маме», «Исаевой Людмиле» -> человек (по общему началу слов), как match_name в close.py
@@ -251,7 +251,7 @@ async function clSend(who, text, files, kind, extra) {
   if ((kind || "msg") === "msg" && !extra && typeof grMatch === "function") { const g = String(who || "")[0] === "g" && grOf(who) || (!clMatch(who, CLS.people) && grMatch(who));
     if (g) return grSend(g.gid, text, files); }   // «напиши в группу Семья: …»
   const p = clPerson(who), k = clKeys();
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался после приглашения — сообщение дойдёт, когда откроет.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} Катя ещё не открывался после приглашения — сообщение дойдёт, когда откроет.`);
   const fl = [];
   for (const f of files || []) {                // {name, type, bytes: Uint8Array}
     if (f.bytes.length > 10 * 1024 * 1024) throw new Error(`«${f.name}» больше 10 МБ — такие пока не отправить.`);
@@ -356,7 +356,7 @@ function clReAt(pid, mid, who, e) {
 async function clReact(pid, mid, e) {
   clLoad(); if (!CLS.me.pid || Date.now() - (CLS.hello || 0) > 600000) await clHello();
   const p = clPerson(pid), k = clKeys();
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался — реакция не дойдёт.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} Катя ещё не открывался — реакция не дойдёт.`);
   const was = (((clLoad().hist[p.pid] || []).find(x => x.mid === mid) || {}).rx || {}).me || "";
   clReAt(p.pid, mid, "me", e);
   try {
@@ -452,11 +452,11 @@ function clSchedule() {
 function clPrompt() {
   const st = clLoad(); if (!st.people.length) return "";
   // вычитание (1.1.83, как на компьютере): с крупным «Близкие» — только имена; как писать, звать, искать, махать — в его описании
-  if (leanRules()) return "БЛИЗКИЕ (через YaPro Katya_3 Осмысление — действием close): " + st.people.map(p => p.name).join(", ")
+  if (leanRules()) return "БЛИЗКИЕ (через Катю — действием close): " + st.people.map(p => p.name).join(", ")
     + ((st.groups || []).length ? "; группы: " + st.groups.map(g => `«${g.name}»`).join(", ") : "")
-    + ". Им — всегда через YaPro Katya_3 Осмысление, в первую очередь; людям НЕ из этого списка — телефон (call) и мессенджеры.";
-  return bigView("БЛИЗКИЕ (переписка с их помощниками YaPro Katya_3 Осмысление, сообщения шифруются): " + st.people.map(p => p.name).join(", ")
-    + ". Кто-то из них (в любой форме имени: «Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — СНАЧАЛА через YaPro Katya_3 Осмысление: «напиши/передай/скажи» — close_send (дойдёт в его YaPro Katya_3 Осмысление, он услышит вслух), «позвони» — close_call (video true — «по видео»); «что мне писали», «что ответила мама» — close_read; «где мама?», «далеко ли Андрей?» — close_where (по радару «Рядом»; адресов не называй); «помаши маме» — close_wave. Только людям НЕ из этого списка — телефон (call) и мессенджеры."
+    + ". Им — всегда через Катю, в первую очередь; людям НЕ из этого списка — телефон (call) и мессенджеры.";
+  return bigView("БЛИЗКИЕ (переписка с их помощниками Катя, сообщения шифруются): " + st.people.map(p => p.name).join(", ")
+    + ". Кто-то из них (в любой форме имени: «Люде» = Людмила, «Исаевой Людмиле» = Людмила Исаева) — СНАЧАЛА через YaPro_Katya_3: «напиши/передай/скажи» — close_send (дойдёт в его Катя, он услышит вслух), «позвони» — close_call (video true — «по видео»); «что мне писали», «что ответила мама» — close_read; «где мама?», «далеко ли Андрей?» — close_where (по радару «Рядом»; адресов не называй); «помаши маме» — close_wave. Только людям НЕ из этого списка — телефон (call) и мессенджеры."
     + ((st.groups || []).length ? " ГРУППЫ: " + st.groups.map(g => `«${g.name}»`).join(", ") + " — «напиши в группу …» / «напиши семье» (если так называется группа): close_send, to — название группы, письмо получат все." : ""));
 }
 /* «Отправлено» ✓, «Доставлено» ✓✓, «Прочитано» ✓✓ мятным (24.10, владелец: «не понятно, прочитал ли человек сообщение,
@@ -469,7 +469,7 @@ function clMark(m, pid) {
 }
 const CL_TICK = { pend: ["Отправляю…", "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"], sent: ["Отправлено", "M5 12.5l4 4 9-9"], dlv: ["Доставлено", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"], read: ["Прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"] };
 const clTick = (m, pid) => { const k = clMark(m, pid); return k ? `<i class="clck ${k}" aria-label="${CL_TICK[k][0]}"><svg viewBox="0 0 24 24"><path d="${CL_TICK[k][1]}"/></svg></i>` : ""; };
-const CL_MARK_RU = { read: " [прочитано]", dlv: " [доставлено, ещё не прочитано]", sent: " [ещё не доставлено — его YaPro Katya_3 Осмысление не забирал почту]" };
+const CL_MARK_RU = { read: " [прочитано]", dlv: " [доставлено, ещё не прочитано]", sent: " [ещё не доставлено — его Катя не забирал почту]" };
 /* переписку открыли (или помощница прочитала её вслух) — близкому «прочитано»: его письма до последнего номера */
 function clSeen(pid) {
   const st = clLoad(), top = Math.max(0, ...(st.hist[pid] || []).filter(m => !m.out).map(m => +m.sid || 0));
@@ -494,7 +494,7 @@ async function clInvite(renew) {
 }
 async function clAcceptLink(link) {
   const t = clToken(link); if (!t) { showBot("Это не ссылка-приглашение в «Близкие».", "err"); return; }
-  if (!syncCred()) { S.closePending = t; saveS(); showBot("Приглашение в «Близкие» сохранено. Подключите YaPro Katya_3 Осмысление (Настройки → Мозг → «Подключить мозг YaPro Katya_3 Осмысление») — и я его приму.", ""); return; }
+  if (!syncCred()) { S.closePending = t; saveS(); showBot("Приглашение в «Близкие» сохранено. Подключите Катю (Настройки → Мозг → «Подключить мозг Кати») — и я его приму.", ""); return; }
   try {
     const who = await clReq("GET", "/close/peek", null, "&t=" + encodeURIComponent(t));
     if (!confirm(`Принять приглашение в «Близкие» от «${who.name}»? Ваши помощники смогут передавать друг другу сообщения.`)) return;
@@ -523,7 +523,7 @@ function clTransport(p) {
 async function clCall(who, video) {
   if (!window.Katya3Call) throw new Error("звонки здесь не поддерживаются");
   const p = clPerson(who);
-  if (!(p.devs || []).length) throw new Error(`У ${p.name} YaPro Katya_3 Осмысление ещё не открывался — позвонить пока нельзя.`);
+  if (!(p.devs || []).length) throw new Error(`У ${p.name} Катя ещё не открывался — позвонить пока нельзя.`);
   if (!(await needPerm("android.permission.RECORD_AUDIO"))) throw new Error("нужен доступ к микрофону");
   if (video && !(await needPerm("android.permission.CAMERA"))) video = false;
   clCallPrep();
@@ -540,7 +540,7 @@ function clSig(peer, name, s) {
   const p = clLoad().people.find(x => x.pid === peer); if (!p) return;
   Katya3Call.signal(peer, s, {
     ring: async (r) => {
-      if (document.hidden) D.notify("📞 " + p.name + (r.video ? " — видеозвонок" : " звонит"), "Откройте YaPro Katya_3 Осмысление, чтобы ответить");
+      if (document.hidden) D.notify("📞 " + p.name + (r.video ? " — видеозвонок" : " звонит"), "Откройте Катя, чтобы ответить");
       clCallPrep(); closeSheets();
       if (r.video && !D.has("android.permission.CAMERA")) await needPerm("android.permission.CAMERA");
       if (!D.has("android.permission.RECORD_AUDIO")) await needPerm("android.permission.RECORD_AUDIO");
@@ -551,7 +551,7 @@ function clSig(peer, name, s) {
     busy: (r) => clSend(peer, "", [], "sig", { s: { type: "busy", call: r.call } }).catch(() => { }),
   });
 }
-/* сканер кодов (assets/codes.js): QR, Aztec и печать YaPro Katya_3 Осмысление. Нашёлся код — фирменный звук, дальше по смыслу:
+/* сканер кодов (assets/codes.js): QR, Aztec и печать Кати. Нашёлся код — фирменный звук, дальше по смыслу:
    приглашение в «Близкие» или от друга, ссылка katya3:// (настройки с компьютера), обычная ссылка — открыть, текст — показать. */
 function scanChime() {                            // «нашёл!»: искра вверх — две стеклянные ноты и мерцание
   try {
@@ -571,7 +571,7 @@ async function scanCode() {
   if (!window.Katya3Codes || !window.ZXing) { toast("Сканер здесь недоступен"); return; }
   if (!(await needPerm("android.permission.CAMERA"))) { showBot("Для сканера нужен доступ к камере.", "err"); return; }
   closeSheets(); try { stopListen(); } catch (e) { }
-  Katya3Codes.scan({ title: "Наведите на код", sub: "QR, чек, штрихкод, Data Matrix, печать YaPro Katya_3 Осмысление", onError: (m) => showBot("Сканер: " + m, "err"),
+  Katya3Codes.scan({ title: "Наведите на код", sub: "QR, чек, штрихкод, Data Matrix, печать Кати", onError: (m) => showBot("Сканер: " + m, "err"),
     onResult: (txt, fmt) => { scanChime(); scanResult(txt, fmt); } });
 }
 /* №650 (11.11, McDuck: «сканер QR-кода чеков — и бухгалтерия расходов»): QR кассового чека России
@@ -607,7 +607,7 @@ function ereceiptParse(html) {
 async function ereceiptFlow(url, er) {
   showBot(window.t("scan.ereceipt.reading"));
   let rc = null;
-  try { rc = ereceiptParse((await http("GET", url, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14) YaPro Katya_3 Осмысление" }, timeout: 15000 })).body); }
+  try { rc = ereceiptParse((await http("GET", url, { headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Катя" }, timeout: 15000 })).body); }
   catch (e) { plog("warn", "e-receipt: " + e.message); }
   if (!rc) {
     const msg = window.t("scan.ereceipt.nosum");
@@ -700,7 +700,7 @@ function guideFind(query, n = 2) {
   }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
 }
 /* Приложить руководство к вопросу о приложении — только если слово вопроса есть в ключевых словах или заголовке найденного
-   раздела (как core/guide.py attach; 1.1.94): совпало лишь где-то в тексте — не уверены, что это про YaPro Katya_3 Осмысление. Короткая основа
+   раздела (как core/guide.py attach; 1.1.94): совпало лишь где-то в тексте — не уверены, что это про Катю. Короткая основа
    («брат» → «бра») — только целым словом. -> разделы или [] */
 function guideSure(query) {
   const found = guideFind(query); if (!found.length) return [];

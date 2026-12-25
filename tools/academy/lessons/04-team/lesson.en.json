@@ -40,7 +40,7 @@
    "id": "s3b",
    "scene": "assign",
    "who": "katya",
-   "sub": "Olga gets the assignment — in Telegram, MAX or the YaPro Katya_3 Осмысление app.",
+   "sub": "Olga gets the assignment — in Telegram, MAX or the Катя app.",
    "tts": "Olga gets the assignment — in Telegram, MAX or the Deviar app."
   },
   {
@@ -96,7 +96,7 @@
    "id": "s8a",
    "scene": "end",
    "who": "katya",
-   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
+   "sub": "Катя is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {

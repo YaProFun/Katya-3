@@ -70,7 +70,7 @@ def parse_ui(u):
     """Блок ui из plugin.json -> проверенный словарь (страница плагина в студии, 03.11: «у каждого плагина своя страничка»).
     tools — человеческие названия действий и их полей (иначе на странице сырые art_draw / query), hidden — действие только
     для помощницы (код svg, оценка по критериям); labels — подписи ключей ответа; asks — формы «попросить Катю» для
-    плагинов без своего кода: say с {поле} уходит в чат; folder — папка плагина в папке YaPro Katya_3 Осмысление («Рисунки»)."""
+    плагинов без своего кода: say с {поле} уходит в чат; folder — папка плагина в папке Кати («Рисунки»)."""
     u = u if isinstance(u, dict) else {}
     tools = {}
     for name, t in (u.get("tools") or {}).items() if isinstance(u.get("tools"), dict) else []:
@@ -160,14 +160,14 @@ def parse_plugin(d: Path, builtin: bool):
             "business": bool(m.get("business")),
             "description": str(m.get("description") or "")[:1200], "version": str(m.get("version") or "1.0")[:20],
             "author": str(m.get("author") or "")[:60], "phrases": [str(x)[:120] for x in (m.get("phrases") or [])][:10],
-            # слова, по которым просьба — к этому плагину («нарисуй кота» — «Художник», 03.11: «на локальной модели Катя
+            # слова, по которым просьба — к этому плагину («нарисуй кота» — «Художник», 03.11: «на локальной модели Кати
             # говорит, что не умеет рисовать и такого плагина у неё нет»)
             "words": [str(x)[:30] for x in (m.get("words") or [])][:24],
             "uses": [str(x)[:40] for x in (m.get("uses") or [])][:12], "settings": sets, "jobs": jobs, "mcp": mcp,
             "skill_dirs": skills, "dir": d, "builtin": builtin,
             # витрина на «Главной» (31.10): фраза «попробуйте сразу» и ролик — id урока Академии («15-plugins») или адрес
             "try": str(m.get("try") or (m.get("phrases") or [""])[0])[:120],
-            # ссылки панели плагина на его файлы в папке YaPro Katya_3 Осмысление: [{"label": "Открыть галерею", "path": "Рисунки/Галерея.html"}]
+            # ссылки панели плагина на его файлы в папке YaPro_Katya_3: [{"label": "Открыть галерею", "path": "Рисунки/Галерея.html"}]
             "links": [{"label": str(x.get("label"))[:40], "path": str(x.get("path"))[:120]} for x in (m.get("links") or [])
                       if isinstance(x, dict) and x.get("label") and x.get("path") and ".." not in str(x.get("path"))
                       and not str(x.get("path")).startswith(("/", "\\")) and ":" not in str(x.get("path"))][:3],

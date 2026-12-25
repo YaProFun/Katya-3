@@ -66,16 +66,16 @@ def draft():
 # ---------------- облако ----------------
 
 def cloud(path, body=None, timeout=30):
-    """Запрос к облаку YaPro Katya_3 Осмысление от имени владельца -> dict; ошибка облака — BookError словами. Путь — общий с ядром
+    """Запрос к облаку Кати от имени владельца -> dict; ошибка облака — BookError словами. Путь — общий с ядром
     (core/sitecall.py: дома — напрямую, как ядро; №1377)."""
     import sitecall
     if not sitecall.ready():
-        raise BookError("нужен вход в облако YaPro Katya_3 Осмысление — студия → «Мозг» → «YaPro Katya_3 Осмысление Облако» (аккаунт katya3.local или ключ). "
+        raise BookError("нужен вход в облако Кати — студия → «Мозг» → «Катя Облако» (аккаунт katya3.local или ключ). "
                         "Запись живёт на сервере: клиент записывается, даже когда компьютер выключен")
     try:
         return sitecall.call(path, body, timeout)
     except sitecall.SiteError as e:
-        raise BookError(str(e) if e.code else "нет связи с облаком YaPro Katya_3 Осмысление — проверьте интернет") from e
+        raise BookError(str(e) if e.code else "нет связи с облаком Кати — проверьте интернет") from e
 
 
 def ask_model(system, user, max_tokens=5000):

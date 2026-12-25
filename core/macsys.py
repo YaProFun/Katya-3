@@ -22,16 +22,16 @@ APP_DIRS = ("/Applications", "/Applications/Utilities", "/System/Applications", 
 FOLDERS = {"Downloads": "Downloads", "Documents": "Documents", "Desktop": "Desktop", "Music": "Music",
            "Pictures": "Pictures", "Videos": "Movies", "Movies": "Movies"}
 SCREEN_HELP = ("на Mac нужно разрешение «Запись экрана»: Системные настройки → Конфиденциальность и безопасность → "
-               "Запись экрана и системного аудио. Если YaPro Katya_3 Осмысление там уже включён, macOS не узнала его после обновления: "
-               "выделите YaPro Katya_3 Осмысление, нажмите «−», затем «+» → Программы → YaPro Katya_3 Осмысление (или разрешите в окне, которое macOS "
-               "покажет сама), и перезапустите YaPro Katya_3 Осмысление целиком — значок в строке меню → «Выйти», затем откройте снова")
+               "Запись экрана и системного аудио. Если Катя там уже включён, macOS не узнала его после обновления: "
+               "выделите Катя, нажмите «−», затем «+» → Программы → Катя (или разрешите в окне, которое macOS "
+               "покажет сама), и перезапустите Катю целиком — значок в строке меню → «Выйти», затем откройте снова")
 BUNDLE_ID = "pro.yapro.katya3"
 
 
 def tcc_refresh(service="ScreenCapture"):
-    """№1455 (12.12): «Запись экрана» у YaPro Katya_3 Осмысление включена, а снимок не выходит. Подпись приложения без сертификата Apple
+    """№1455 (12.12): «Запись экрана» у Кати включена, а снимок не выходит. Подпись приложения без сертификата Apple
     (ad-hoc) меняется с каждым выпуском, и macOS держит старое разрешение за старой сборкой: в настройках «включено», а
-    новой не действует. Раз на выпуск, при запуске окон и только если разрешения нет, сбрасываем запись YaPro Katya_3 Осмысление (tccutil
+    новой не действует. Раз на выпуск, при запуске окон и только если разрешения нет, сбрасываем запись Катя (tccutil
     reset — только своё, без пароля): macOS спросит заново уже про эту сборку, когда снимок понадобится. При запуске — чтобы
     не стереть разрешение, которое человек даст уже в этой сборке (до перезапуска процесс видит старое «нет»).
     Только из приложения (KATYA3_APP_BUNDLE). -> True, если сбросили сейчас."""
@@ -47,7 +47,7 @@ def tcc_refresh(service="ScreenCapture"):
         from version import VERSION
     except Exception:  # noqa: BLE001
         VERSION = "?"
-    mark = os.path.expanduser(f"~/Library/Caches/YaPro Katya_3 Осмысление/tcc-{service}-{VERSION}")
+    mark = os.path.expanduser(f"~/Library/Caches/YaPro_Katya_3/tcc-{service}-{VERSION}")
     if os.path.exists(mark):
         return False
     try:
@@ -191,7 +191,7 @@ def media(action, prefer=""):
 
 # ---------- уведомления, система ----------
 
-def notify(text, title="YaPro Katya_3 Осмысление"):
+def notify(text, title="Катя"):
     """Всплывающее уведомление (Центр уведомлений). -> показано ли."""
     rc, _ = osa("on run argv\n display notification (item 1 of argv) with title (item 2 of argv)\nend run",
                 str(text)[:400], title, timeout=5)
@@ -258,7 +258,7 @@ def screen_allowed(ask=True):
 
 
 def windows_named_fresh():
-    """То же, что windows_named, но в новом процессе (№1457, 12.12, macOS 27: разрешение включили после запуска YaPro Katya_3 Осмысление —
+    """То же, что windows_named, но в новом процессе (№1457, 12.12, macOS 27: разрешение включили после запуска Кати —
     у уже запущенного процесса ответ остаётся «нет» до перезапуска, а screencapture (новый процесс) снимает как надо).
     -> True / False / None."""
     import sys
@@ -292,7 +292,7 @@ def windows_named():
 def screenshot():
     """Снимок всего экрана -> байты PNG (screencapture -x: без звука затвора). Нет разрешения — RuntimeError со словами,
     где его включить."""
-    # №1447 (12.12, macOS 27): «Запись экрана» для YaPro Katya_3 Осмысление включена, а CGPreflightScreenCaptureAccess всё равно «нет» (ответ
+    # №1447 (12.12, macOS 27): «Запись экрана» для Кати включена, а CGPreflightScreenCaptureAccess всё равно «нет» (ответ
     # кэшируется до перезапуска и не всегда видит разрешение приложения, из которого запущен Python) — и снимок не делали
     # вовсе. Проверка — только подсказка: снимаем всегда; не вышло — тогда подсказка, где включить
     allowed = screen_allowed(ask=False)               # окно macOS «запрашивает разрешение» — только если правда не вышло
@@ -364,7 +364,7 @@ def agent_path(home=None):
 
 
 def agent_plist(bundle):
-    """LaunchAgent: при входе в систему открыть YaPro Katya_3 Осмысление.app с --autostart (убранный в трей — останется в трее).
+    """LaunchAgent: при входе в систему открыть Катю.app с --autostart (убранный в трей — останется в трее).
     Через `open -a`: macOS запускает приложение как приложение — разрешения микрофона и экрана остаются его."""
     return plistlib.dumps({"Label": AGENT_ID, "ProgramArguments": ["/usr/bin/open", "-g", "-a", str(bundle), "--args", "--autostart"],
                            "RunAtLoad": True, "ProcessType": "Interactive", "LimitLoadToSessionType": "Aqua"})
@@ -396,6 +396,6 @@ def autostart_set(on, bundle, home=None):
 # ---------- пароль администратора для sudo ----------
 
 ASKPASS = """#!/bin/sh
-# YaPro Katya_3 Осмысление: окно пароля администратора для «sudo -A» на Mac (пароль идёт прямо в sudo, ассистент его не видит)
-exec /usr/bin/osascript -e 'display dialog "Команде нужен пароль администратора этого Mac." default answer "" with hidden answer with title "YaPro Katya_3 Осмысление — пароль администратора" with icon caution' -e 'text returned of result'
+# YaPro_Katya_3: окно пароля администратора для «sudo -A» на Mac (пароль идёт прямо в sudo, ассистент его не видит)
+exec /usr/bin/osascript -e 'display dialog "Команде нужен пароль администратора этого Mac." default answer "" with hidden answer with title "Катя — пароль администратора" with icon caution' -e 'text returned of result'
 """

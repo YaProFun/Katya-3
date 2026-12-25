@@ -1,6 +1,6 @@
-"""Диагностика YaPro Katya_3 Осмысление для Windows: «Пуск» → «YaPro Katya_3 Осмысление — диагностика».
+"""Диагностика Катя для Windows: «Пуск» → «Катя — диагностика».
 
-Работает, даже если сам YaPro Katya_3 Осмысление не запускается: только стандартная библиотека Python (и core/winsys.py, core/winav.py,
+Работает, даже если сам Катя не запускается: только стандартная библиотека Python (и core/winsys.py, core/winav.py,
 написанные так же). Собирает систему, библиотеки (каждую — в отдельном процессе, чтобы ошибка загрузки DLL не уронила
 проверку), WebView2, антивирус и целость файлов, core.fail, доступ к сайту и источникам моделей, процессы,
 ui.pid/core.pid и хвосты журналов. Итог — текстовый файл на рабочем столе (ключи и токены скрыты), он сразу
@@ -16,9 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-APP = Path(__file__).resolve().parent.parent                      # …\Programs\YaPro Katya_3 Осмысление\app
-LOCAL = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "YaPro Katya_3 Осмысление"
-ROAM = Path(os.environ.get("APPDATA") or Path.home() / "AppData/Roaming") / "YaPro Katya_3 Осмысление"
+APP = Path(__file__).resolve().parent.parent                      # …\Programs\YaPro_Katya_3\app
+LOCAL = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "Катя"
+ROAM = Path(os.environ.get("APPDATA") or Path.home() / "AppData/Roaming") / "Катя"
 MODS = ["numpy", "onnxruntime", "vosk", "sounddevice", "webview", "websockets", "onnx_asr", "vosk_tts", "clr", "pulsectl"]
 NO_WIN = {"pulsectl"}                                            # нужен только на Linux (PulseAudio)
 # ключ, токен, пароль в журналах и настройках: имя оставляем, значение заменяем на *** перед записью отчёта;
@@ -93,7 +93,7 @@ def crash_blocks(text):
 
 
 def core_crash_lines(logs):
-    """№521 (04.11): «YaPro Katya_3 Осмысление не запускается (диагностика)» — ядро обрывалось, а в диагностике не было ни где оно упало
+    """№521 (04.11): «Катя не запускается (диагностика)» — ядро обрывалось, а в диагностике не было ни где оно упало
     (core.crash), ни с каким кодом (ui.log: «ядро упало (…)»). -> строки раздела или []."""
     try:
         blocks = crash_blocks((logs / "core.crash").read_text(encoding="utf-8", errors="replace"))
@@ -163,16 +163,16 @@ def net_note(core_log):
     ответил вовремя». Это и есть беда — в ИТОГ, чтобы не искать её среди 400 строк."""
     last = core_log[-300:]
     # №1047 (24.11): своя модель (LM Studio) отвечала, а ИТОГ звал проверить интернет — считались строки студии «Команда
-    # academy_list: нет связи с облаком YaPro Katya_3 Осмысление» (каталог курсов). Это не модель: команды студии (katya3.bridge) не считаем
+    # academy_list: нет связи с облаком Кати» (каталог курсов). Это не модель: команды студии (katya3.bridge) не считаем
     n = sum(1 for x in last if "katya3.bridge" not in x
-            and ("нет связи с облаком YaPro Katya_3 Осмысление" in x or "соединение не установилось" in x or "не ответил вовремя" in x))
+            and ("нет связи с облаком Кати" in x or "соединение не установилось" in x or "не ответил вовремя" in x))
     if n < 3:
         return ""
     return ("; в журнале ядра модель не отвечает: нет связи с сервером модели (" + str(n) + " раз) — проверьте интернет; "
-            "если katya3.pro блокирует провайдер — прокси: студия → «YaPro Katya_3 Осмысление.pro» → «Компьютер, сеть…» → «Сеть»")
+            "если katya3.pro блокирует провайдер — прокси: студия → «YaPro_Katya_3.pro» → «Компьютер, сеть…» → «Сеть»")
 
 
-# №509 (03.11): «YaPro Katya_3 Осмысление не запускается» — библиотеки в порядке, папки настроек и журналов пустые (ядро ни разу не
+# №509 (03.11): «Катя не запускается» — библиотеки в порядке, папки настроек и журналов пустые (ядро ни разу не
 # стартовало), включён Kaspersky. ИТОГ должен говорить это сам, а не «библиотеки в порядке».
 AV_WHERE = {"kaspersky": "Настройки → Угрозы и исключения → Исключения",
             "eset": "Настройка → Расширенные параметры → Обнаружение → Исключения",
@@ -182,11 +182,11 @@ AV_NAME = {"kaspersky": "Kaspersky", "eset": "ESET", "avast": "Avast", "avg": "A
 
 
 def never_started_note(started, prods):
-    """started — есть ли хоть один журнал YaPro Katya_3 Осмысление; prods — антивирусы (winav.products). Ни разу не запустился ->
+    """started — есть ли хоть один журнал Катя; prods — антивирусы (winav.products). Ни разу не запустился ->
     начало ИТОГа: что случилось и что сделать (включён Kaspersky, ESET, Avast, AVG или Dr.Web — как добавить в исключения)."""
     if started:
         return ""
-    out = "YaPro Katya_3 Осмысление ни разу не запустился: журналов нет."
+    out = "Катя ни разу не запустился: журналов нет."
     av = next((p for p in prods or () if p.get("on") and p.get("kind") in AV_WHERE), None)
     if av:
         k = av["kind"]
@@ -210,7 +210,7 @@ def blocked_note(ui_log, core_log, prods):
         out += f" ({AV_WHERE[av['kind']]})"
         if av["kind"] == "drweb":
             out += ", а в «SpIDer Gate» (проверка интернет-трафика) — исключите python.exe и pythonw.exe из папки программы"
-    return out + ", и перезапустите YaPro Katya_3 Осмысление."
+    return out + ", и перезапустите Катю."
 
 
 def works_in_core(mod, core_log):
@@ -253,7 +253,7 @@ def main():
         ver = re.search(r'^VERSION = "([^"]+)"', (APP / "core" / "version.py").read_text(encoding="utf-8"), re.M).group(1)
     except (OSError, AttributeError):
         pass
-    L = [f"YaPro Katya_3 Осмысление {ver} — диагностика {dt.datetime.now():%Y-%m-%d %H:%M}", ""]
+    L = [f"Катя {ver} — диагностика {dt.datetime.now():%Y-%m-%d %H:%M}", ""]
     L.append(f"Система: {platform.platform()} ({platform.version()}); {platform.machine()}")
     L.append(f"Процессор: {platform.processor() or '?'}; ядер: {os.cpu_count()}; {cpu_avx()}")
     L.append(f"Память: {ram_gb()}")
@@ -308,7 +308,7 @@ def main():
     models = LOCAL / "models"
     if models.is_dir():
         L.append("модели: " + ", ".join(sorted(x.name for x in models.iterdir())))
-    L += ["", "== Запущенный YaPro Katya_3 Осмысление (процессы Python)"]
+    L += ["", "== Запущенный Катя (процессы Python)"]
     if os.name == "nt":
         try:
             r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
@@ -338,7 +338,7 @@ def main():
     blk = blocked_note(tail(LOCAL / "logs" / "ui.log", 400), core_log, prods)
     L.insert(2, "ИТОГ: " + (first + " " + libs[0].upper() + libs[1:] if first else libs) + av_note + (blk or net_note(core_log)))
     text = SECRET.sub(lambda m: m.group(1) + "***", "\n".join(L))
-    out = desktop() / f"YaPro Katya_3 Осмысление — диагностика {dt.datetime.now():%Y-%m-%d %H-%M}.txt"
+    out = desktop() / f"Катя — диагностика {dt.datetime.now():%Y-%m-%d %H-%M}.txt"
     out.write_text(text, encoding="utf-8-sig")                 # с BOM: старый Блокнот иначе читает как ANSI
     sent = offer_send(text, ver, bad)
     if sent:
@@ -355,7 +355,7 @@ def send_report(text, ver, note, url="https://katya3.pro/dwrapp/cloud.php"):
     import json
     import urllib.request
     body = json.dumps({"kind": "manual", "app": "pc", "version": ver, "os": platform.platform()[:80],
-                       "summary": "Диагностика: YaPro Katya_3 Осмысление не запускается", "note": note, "text": text[-900_000:]}, ensure_ascii=False).encode("utf-8")
+                       "summary": "Диагностика: Катя не запускается", "note": note, "text": text[-900_000:]}, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url + "?p=/report", data=body, method="POST", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=40) as r:
         d = json.loads(r.read().decode("utf-8") or "{}")
@@ -369,17 +369,17 @@ def offer_send(text, ver, bad):
         return ""
     try:
         MB_YESNO, MB_ICONQ, IDYES = 0x4, 0x20, 6
-        ask = ("Отчёт сохранён на рабочем столе.\n\nОтправить его разработчику YaPro Katya_3 Осмысление? Он увидит систему, видеокарту и журналы "
+        ask = ("Отчёт сохранён на рабочем столе.\n\nОтправить его разработчику Катя? Он увидит систему, видеокарту и журналы "
                "(ключи и пароли в них скрыты) и ответит в программе, когда починит.")
-        if ctypes.windll.user32.MessageBoxW(0, ask, "YaPro Katya_3 Осмысление — диагностика", MB_YESNO | MB_ICONQ) != IDYES:
+        if ctypes.windll.user32.MessageBoxW(0, ask, "Катя — диагностика", MB_YESNO | MB_ICONQ) != IDYES:
             return ""
-        n = send_report(text, ver, "YaPro Katya_3 Осмысление не запускается (диагностика)" + (": не загружаются " + ", ".join(bad) if bad else ""))
-        ctypes.windll.user32.MessageBoxW(0, f"Отправлено разработчику — отчёт {n}. Спасибо!", "YaPro Katya_3 Осмысление — диагностика", 0x40)
+        n = send_report(text, ver, "Катя не запускается (диагностика)" + (": не загружаются " + ", ".join(bad) if bad else ""))
+        ctypes.windll.user32.MessageBoxW(0, f"Отправлено разработчику — отчёт {n}. Спасибо!", "Катя — диагностика", 0x40)
         return n
     except Exception as e:  # noqa: BLE001 — нет сети и т. п.: отчёт остаётся на рабочем столе
         try:
             ctypes.windll.user32.MessageBoxW(0, f"Не отправилось: {e}\n\nПришлите файл с рабочего стола разработчику любым способом.",
-                                             "YaPro Katya_3 Осмысление — диагностика", 0x30)
+                                             "Катя — диагностика", 0x30)
         except Exception:  # noqa: BLE001
             pass
         return ""

@@ -240,7 +240,7 @@ $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell
 """
 
 
-def notify(text, title="YaPro Katya_3 Осмысление"):
+def notify(text, title="Катя"):
     """Всплывающее уведомление Windows 10/11 (без сторонних библиотек). Не ждёт PowerShell: True — только что
     процесс запущен."""
     try:

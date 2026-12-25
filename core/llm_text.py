@@ -136,7 +136,7 @@ _BARE_CALL = re.compile(r'\{\s*"(?:name|tool_name|function_name|tool)"\s*:\s*"[A
 # №348 (пакет 27.10, DeepSeek v4.1 через polza.ai): «<DSML calls><DSML invoke name="lab_write"><DSML parameter name="arguments"
 # string="false">{json}» — без «｜», «calls» вместо «function_calls», все аргументы одним JSON — модель читала это вслух.
 # №448, №460 (ПК 0.76, DeepSeek напрямую, 31.10–01.11): фоновая задача «повторяла одно и то же» и вставала через пару
-# шагов — модель звала действия, а YaPro Katya_3 Осмысление их не узнавал. У №448 «｜» стояли и перед «>» («<｜DSML calls｜>» — в журнале
+# шагов — модель звала действия, а Катя их не узнавал. У №448 «｜» стояли и перед «>» («<｜DSML calls｜>» — в журнале
 # после drop_cjk это выглядело как «<DSML calls>»), у №460 сервер выбросил служебное «｜DSML｜» целиком:
 # «<tool_calls><invoke name="remember"><parameter name="fact">…</parameter></invoke></tool_calls>». Поэтому «｜», «|»
 # и «▁» допускаются в любом месте тега, а «DSML» — необязателен (без него — только function_calls/tool_calls и

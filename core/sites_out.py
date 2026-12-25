@@ -55,7 +55,7 @@ class OutMixin:
     def export_zip(self, sid, folder=None):
         """Сайт архивом для своего сервера и домена (15.11, люди: «можно ли сайты из Кати ставить на свой сервер под свой
         домен?»): те же файлы, что «Открыть с диска» (ссылки на .html — работает на любом хостинге без настроек), zip в
-        «Загрузки». Заявки с формы идут в YaPro Katya_3 Осмысление, пока сайт опубликован и здесь. -> путь к .zip."""
+        «Загрузки». Заявки с формы идут в Катю, пока сайт опубликован и здесь. -> путь к .zip."""
         import zipfile
         import export as X
         s = self.get(sid)
@@ -69,14 +69,14 @@ class OutMixin:
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for k, v in sorted(files.items()):
                 z.writestr(k, v)
-            z.writestr("КАК-ПОСТАВИТЬ.txt", ("Сайт «" + str(s.get("name") or "") + "» из YaPro Katya_3 Осмысление.\n\nПоложите все файлы архива в корень сайта на своём "
+            z.writestr("КАК-ПОСТАВИТЬ.txt", ("Сайт «" + str(s.get("name") or "") + "» из YaPro_Katya_3.\n\nПоложите все файлы архива в корень сайта на своём "
                        "хостинге (папка public_html, www или htdocs) — так, чтобы index.html лежал сверху. Свой домен направьте на этот "
                        "хостинг у регистратора. Больше ничего настраивать не нужно.\n\n"
-                       + ("Кнопка заявки ведёт к форме сайта на katya3.local — заявки приходят в YaPro Katya_3 Осмысление («Клиенты»), пока сайт там опубликован.\n"
+                       + ("Кнопка заявки ведёт к форме сайта на katya3.local — заявки приходят в Катю («Клиенты»), пока сайт там опубликован.\n"
                           if (s.get("published") or {}).get("url") else
-                          "Форма заявки работает только у сайта, опубликованного в YaPro Katya_3 Осмысление: опубликуйте его и скачайте архив снова — "
+                          "Форма заявки работает только у сайта, опубликованного в YaPro_Katya_3: опубликуйте его и скачайте архив снова — "
                           "кнопка заявки поведёт к форме, а заявки придут в «Клиенты».\n")
-                       + "\nИзменили сайт в YaPro Katya_3 Осмысление — скачайте архив снова и замените файлы.\n").encode("utf-8"))
+                       + "\nИзменили сайт в Катю — скачайте архив снова и замените файлы.\n").encode("utf-8"))
         return out
 
     # ---------- продвижение ----------
@@ -182,7 +182,7 @@ class OutMixin:
     def _fetch(self, path, body=None, timeout=40):
         from cloud import CloudError, fetch
         if not self._key():
-            raise SiteError("нужен вход аккаунтом katya3.local или ключ YaPro Katya_3 Осмысление — студия → «Мозг»")
+            raise SiteError("нужен вход аккаунтом katya3.local или ключ Кати — студия → «Мозг»")
         try:
             return fetch(self.host.cloud.url, self._key(), path, timeout=timeout, body=body)
         except CloudError as e:

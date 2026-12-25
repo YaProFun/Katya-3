@@ -46,7 +46,7 @@ final class Radio implements AudioManager.OnAudioFocusChangeListener {
     private AudioManager am() { return (AudioManager) c.getSystemService(Context.AUDIO_SERVICE); }
 
     private void emit() {
-        android.util.Log.i("YaPro Katya_3 Осмысление", "радио: " + state + " «" + name + "» " + error + " " + url);
+        android.util.Log.i("Катя", "радио: " + state + " «" + name + "» " + error + " " + url);
         try { sink.event("radio", new JSONObject().put("state", state).put("name", name).put("error", error).put("by", by)); } catch (Exception ignored) { }
         RadioService.sync(c, state, name, by);           // 30.10: играет — служба переднего плана, иначе с погасшим экраном звук обрывается
     }
@@ -124,7 +124,7 @@ final class Radio implements AudioManager.OnAudioFocusChangeListener {
         state = "error";
         // №815 (пакет 17.11): «не работает большинство радиостанций» — на снимке включён VPN: российские станции часто не
         // отдают поток на зарубежные адреса. Подсказать, что делать, а не только «попробуйте другую»
-        error = vpnOn() ? why + " — похоже, мешает VPN: выключите его или добавьте YaPro Katya_3 Осмысление в исключения" : why;
+        error = vpnOn() ? why + " — похоже, мешает VPN: выключите его или добавьте Катя в исключения" : why;
         emit();
     }
 

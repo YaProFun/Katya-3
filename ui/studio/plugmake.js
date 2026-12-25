@@ -49,7 +49,7 @@ function pmkRender() {
       </div>
     </header>
     <div class="pmk-cat" id="pmk-cat">
-      <div><b>Готовые плагины YaPro Katya_3 Осмысление</b><small id="pmk-cat-names">Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — уже собраны и проверены, ставятся одним нажатием.</small></div>
+      <div><b>Готовые плагины YaPro_Katya_3</b><small id="pmk-cat-names">Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — уже собраны и проверены, ставятся одним нажатием.</small></div>
       <button class="btn" id="pmk-cat-go" type="button">🧩 Все плагины</button>
     </div>
     <div class="pmk-sec">

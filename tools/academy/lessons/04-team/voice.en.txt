@@ -8,7 +8,7 @@
 
 ## assign
 Катя: Tell me: “Assign Olga to update the price list by Friday.” | Tell me: Assign Olga to update the price list by Friday.
-Катя: Olga gets the assignment — in Telegram, MAX or the YaPro Katya_3 Осмысление app. | Olga gets the assignment — in Telegram, MAX or the Deviar app.
+Катя: Olga gets the assignment — in Telegram, MAX or the Катя app. | Olga gets the assignment — in Telegram, MAX or the Deviar app.
 
 ## work
 Катя: Olga taps “I'll take it”. Done — “Done”, with a photo. | Olga taps I'll take it. Done — Done, with a photo.
@@ -26,5 +26,5 @@
 Катя: To turn it on — in the studio: “Work” → “Assignments”. | To turn it on — in the studio: Work, Assignments.
 
 ## end
-Катя: YaPro Katya_3 Осмысление is free, at katya3.local. | Deviar is free, at deviar dot pro.
+Катя: Катя is free, at katya3.local. | Deviar is free, at deviar dot pro.
 Катя: See you in the next lesson!

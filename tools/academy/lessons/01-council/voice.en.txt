@@ -9,7 +9,7 @@
 Катя: Should you switch to remote work? Buy an apartment — or keep saving?
 
 ## table
-Катя: In YaPro Katya_3 Осмысление, every character can have a brain of its own. | In Deviar, every character can have a brain of its own.
+Катя: In Катя, every character can have a brain of its own. | In Deviar, every character can have a brain of its own.
 Катя: For example, I think with ChatGPT, and Patrick — with Claude.
 Катя: Gather us at one table.
 
@@ -31,5 +31,5 @@
 Катя: Or open “AI Council” in the studio. The minutes are saved in the “Council” folder. | Or open AI Council in the studio. The minutes are saved in the Council folder.
 
 ## end
-Катя: YaPro Katya_3 Осмысление is free, at katya3.local. | Deviar is free, at deviar dot pro.
+Катя: Катя is free, at katya3.local. | Deviar is free, at deviar dot pro.
 Катя: See you in the next lesson!

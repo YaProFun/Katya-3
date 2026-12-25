@@ -4,7 +4,7 @@
 Катя: This is Katya's Academy, lesson twenty-six — “Katya's node”. | This is Katya's Academy, lesson twenty-six — Katya's node.
 
 ## problem
-Катерина: The YaPro Katya_3 Осмысление server carries thousands of people. How can I help? | The Deviar server carries thousands of people. How can I help?
+Катерина: The Катя server carries thousands of people. How can I help? | The Deviar server carries thousands of people. How can I help?
 Катя: A check — and “Become a node”. That's it: your computer answers people and earns thalers. | A check — and Become a node. That's it: your computer answers people and earns thalers.
 
 ## check
@@ -27,5 +27,5 @@
 Катя: All of this is in the studio, “Katya's node”. You need a graphics card with 8 GB or more and your own model. | All of this is in the studio, Katya's node. You need a graphics card with 8 GB or more and your own model.
 
 ## end
-Катя: YaPro Katya_3 Осмысление is free, at katya3.local. | Deviar is free, at deviar dot pro.
+Катя: Катя is free, at katya3.local. | Deviar is free, at deviar dot pro.
 Катя: See you in the next lesson!

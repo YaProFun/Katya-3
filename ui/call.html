@@ -4,7 +4,7 @@
 <base href="call.html"><script src="assets/boot.js"></script><script src="assets/i18n.data.js"></script><script src="assets/i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Звонок — YaPro Katya_3 Осмысление</title>
+<title>Звонок — YaPro_Katya_3</title>
 <link rel="icon" href="assets/logo-white.png">
 <style>
   html, body { margin: 0; height: 100%; background: #0a0b10; color: #fff; font: 15px/1.4 "Manrope", "Ubuntu", system-ui, sans-serif; }
@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<div id="wait">Подключаюсь к YaPro Katya_3 Осмысление…</div>
+<div id="wait">Подключаюсь к Кате…</div>
 <script src="assets/katya3.js"></script>
 <script src="assets/call.js"></script>
 <script>
@@ -26,7 +26,7 @@ core.on("hello", async () => {
   let info;
   try { info = await core.call("call_info", { call: CALL }); } catch (e) { document.getElementById("wait").textContent = "Звонок не найден — " + e.message; return; }
   document.getElementById("wait").remove();
-  document.title = (info.role === "caller" ? "Звонок: " : "Звонит: ") + info.peer.name + " — YaPro Katya_3 Осмысление";
+  document.title = (info.role === "caller" ? "Звонок: " : "Звонит: ") + info.peer.name + " — Катя";
   Katya3Call.start({ role: info.role, peer: info.peer, video: !!info.video, call: info.call, offer: info.offer || "",
     transport: {
       face: async () => { const st = await core.call("close_state"), p = ((st || {}).people || []).find(x => x.pid === info.peer.pid);   // фото близкого на экране звонка
@@ -42,7 +42,7 @@ core.on("hello", async () => {
 // перестаёт опрашивать сервер каждую секунду и снова принимает звонки
 setInterval(() => { if (Katya3Call.active()) core.call("call_fast", { call: CALL, on: true }).catch(() => {}); }, 20000);
 core.on("close_sig", e => { if (e.sig && e.sig.s) Katya3Call.signal(e.peer, e.sig.s, {}); });
-core.on("offline", () => { if (!Katya3Call.active()) document.title = "YaPro Katya_3 Осмысление — нет связи"; });
+core.on("offline", () => { if (!Katya3Call.active()) document.title = "Катя — нет связи"; });
 </script>
 </body>
 </html>

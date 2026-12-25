@@ -42,7 +42,7 @@ def plugin_expand(cfg):
     if not pid or ("{plugin_dir}" not in text and "{python}" not in text):
         return cfg
     # и ещё серверу плагина: KATYA3_PLUGIN_DATA — его папка данных (рядом с настройками, переживает переустановку),
-    # KATYA3_PLUGIN_SETTINGS — его настройки из карточки плагина (JSON), ядро YaPro Katya_3 Осмысление — в пути модулей (knowledge.extract
+    # KATYA3_PLUGIN_SETTINGS — его настройки из карточки плагина (JSON), ядро Катя — в пути модулей (knowledge.extract
     # и др.: текст из PDF и Word без своих библиотек)
     import sys
     from plugins import BUILTIN_DIR, USER_DIR
@@ -59,7 +59,7 @@ def plugin_expand(cfg):
     data.mkdir(parents=True, exist_ok=True)
     env.setdefault("KATYA3_PLUGIN_DATA", str(data))
     env["KATYA3_PLUGIN_SETTINGS"] = json.dumps(cfg.get("_values") or {}, ensure_ascii=False)
-    if cfg.get("_ws"):                                  # папка ассистента («Документы/YaPro Katya_3 Осмысление») — плагину, который сохраняет работы
+    if cfg.get("_ws"):                                  # папка ассистента («Документы/YaPro_Katya_3») — плагину, который сохраняет работы
         env.setdefault("KATYA3_WORKSPACE", str(cfg["_ws"]))
     cl = cfg.get("_cloud") or {}
     if cl.get("base") and cl.get("key") and d.parent == BUILTIN_DIR:    # Legasy Brain 🧠 — только встроенным плагинам
@@ -352,7 +352,7 @@ class MCPManager:
         cloud = {}
         for pr in ((self.s.get("llm", "profiles") or {}).values() if any(c.get("plugin") for c in want.values()) else []):
             if isinstance(pr, dict) and pr.get("cloud") and pr.get("api_key") and pr.get("base_url"):
-                cloud = {"base": pr["base_url"], "key": pr["api_key"]}   # «Художник»: картинки генератором облака YaPro Katya_3 Осмысление
+                cloud = {"base": pr["base_url"], "key": pr["api_key"]}   # «Художник»: картинки генератором облака Кати
                 break
         # «Кафе и ресторан» (1.1.11): заведение живёт на сервере katya3.local — плагину нужен вход в облако (ключ или аккаунт),
         # даже если отвечает своя модель; нет входа — облако профиля, как у «Художника»

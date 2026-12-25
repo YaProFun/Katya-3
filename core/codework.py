@@ -26,7 +26,7 @@ MAX_COPY = 400 * 1024 * 1024        # проект без git крупнее н�
 # мусор от запусков (кэши, байткод) в изменения не попадает: исключается из git add
 JUNK = ["__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", "node_modules", ".ruff_cache", ".coverage"]
 GIT_ADD = ["add", "-A", "--", "."] + [f":(exclude,glob)**/{j}" for j in JUNK] + [f":(exclude,glob)**/{j}/**" for j in JUNK]
-GIT_ENV = {"GIT_AUTHOR_NAME": "YaPro Katya_3 Осмысление", "GIT_AUTHOR_EMAIL": "katya3@localhost", "GIT_COMMITTER_NAME": "YaPro Katya_3 Осмысление",
+GIT_ENV = {"GIT_AUTHOR_NAME": "Катя", "GIT_AUTHOR_EMAIL": "katya3@localhost", "GIT_COMMITTER_NAME": "Катя",
            "GIT_COMMITTER_EMAIL": "katya3@localhost"}
 
 
@@ -37,7 +37,7 @@ class CodeError(Exception):
 
 def _git(cwd, *args, check=True, input_=None):
     """Запустить git в cwd -> stdout строкой. input_ байтами — для двоичных патчей. check: при ошибке CodeError.
-    Автор коммитов — YaPro Katya_3 Осмысление (GIT_ENV), чтобы не зависеть от настроек git пользователя; 0x08000000 — CREATE_NO_WINDOW
+    Автор коммитов — Катя (GIT_ENV), чтобы не зависеть от настроек git пользователя; 0x08000000 — CREATE_NO_WINDOW
     (Windows: без мелькающего окна консоли)."""
     txt = input_ is None or isinstance(input_, str)
     r = subprocess.run(["git", "-C", str(cwd)] + list(args), capture_output=True, text=txt,
@@ -49,7 +49,7 @@ def _git(cwd, *args, check=True, input_=None):
     return r.stdout if isinstance(r.stdout, str) else r.stdout.decode(errors="replace")
 
 
-# Рабочую копию правит код задачи в песочнице (выпуск 5), а git по ней YaPro Katya_3 Осмысление запускает вне песочницы. Поэтому git
+# Рабочую копию правит код задачи в песочнице (выпуск 5), а git по ней Катя запускает вне песочницы. Поэтому git
 # рабочей копии — только с явным GIT_DIR (служебная папка worktree в .git проекта, куда песочница писать не может; файл
 # «.git» рабочей копии не читается вовсе), без fsmonitor, хуков, внешнего diff, пейджера, подмодулей, и с выключенными
 # драйверами filter/diff/merge, которые назвали .gitattributes рабочей копии (B3, рецензия выпуска 5).

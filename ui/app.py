@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Интерфейс YaPro Katya_3 Осмысление: плавающий виджет (hud.html), студия (settings.html), окно напоминания (alarm.html), трей.
+"""Интерфейс YaPro_Katya_3: плавающий виджет (hud.html), студия (settings.html), окно напоминания (alarm.html), трей.
 
     python3 ui/app.py              # виджет
     python3 ui/app.py --settings   # сразу открыть студию
@@ -37,7 +37,7 @@ CRASH_NAME = "katya3-ui-crash.txt"     # %TEMP%: сбой интерфейса �
 
 
 def fatal_box(e, where="запуск"):
-    """№471, №472 (02.11, Windows 10, «YaPro Katya_3 Осмысление не запускается», журналов нет вовсе): интерфейс — pythonw без консоли;
+    """№471, №472 (02.11, Windows 10, «Катя не запускается», журналов нет вовсе): интерфейс — pythonw без консоли;
     упади он до своего журнала — человек не видит ничего. Теперь: текст ошибки — в %TEMP%\\katya3-ui-crash.txt (его
     кладёт в отчёт диагностика) и окно Windows с подсказкой, что делать. Не Windows — только печать в stderr."""
     import traceback
@@ -54,9 +54,9 @@ def fatal_box(e, where="запуск"):
     try:
         import ctypes
         ctypes.WinDLL("user32").MessageBoxW(
-            None, f"YaPro Katya_3 Осмысление не запустился: {e}\n\nЧто делать: меню «Пуск» → «YaPro Katya_3 Осмысление — инструменты» → «Диагностика — если приложение "
+            None, f"Катя не запустился: {e}\n\nЧто делать: меню «Пуск» → «Катя — инструменты» → «Диагностика — если приложение "
                   "не запускается» — она соберёт отчёт для разработчика. Часто помогает переустановка; если стоит "
-                  "антивирус — добавьте папку приложения в его исключения.", "YaPro Katya_3 Осмысление", 0x10 | 0x40000 | 0x10000)
+                  "антивирус — добавьте папку приложения в его исключения.", "Катя", 0x10 | 0x40000 | 0x10000)
     except Exception:  # noqa: BLE001
         pass
     return txt
@@ -82,7 +82,7 @@ except Exception as _e:  # noqa: BLE001
 # безвредными, но окно значка не создаётся (минус один WebKit — быстрее запуск и меньше памяти).
 BASE_SIZES = {"card": (300, 420)}
 SIZES = dict(BASE_SIZES)                # под масштаб интерфейса (ui.zoom) — set_zoom_sizes; меняется на месте
-TITLES = {"card": "YaPro Katya_3 Осмысление", "mini": "YaPro Katya_3 Осмысление — значок"}
+TITLES = {"card": "Катя", "mini": "Катя — значок"}
 CARD_RADIUS = 28
 ZOOM = [1.0]                            # масштаб интерфейса: студия «Оформление» → «Масштаб», Ctrl + / Ctrl −
 CARD_DEFAULT = (300, 420)               # карточка виджета по умолчанию (логические px при масштабе 100 %)
@@ -139,10 +139,10 @@ def file_type(kind):
 
 
 def relaunch_script(installer_pid, wait_s=10):
-    """Сторож обновления (cmd): дождаться конца установщика, подождать wait_s и, если YaPro Katya_3 Осмысление так и не запущен заново
+    """Сторож обновления (cmd): дождаться конца установщика, подождать wait_s и, если Катя так и не запущен заново
     (номер в ui.pid не сменился), запустить его. Установщик сам запускает новую версию (NSIS LaunchApp), но у тестировщика
     14.10 после «Обновить» программа не открылась — сторож страхует. Раньше это был скрытый PowerShell с
-    -EncodedCommand — антивирусы (Kaspersky, PDM:Trojan.Win32.Generic) видели в нём вирус и убирали YaPro Katya_3 Осмысление (20.10).
+    -EncodedCommand — антивирусы (Kaspersky, PDM:Trojan.Win32.Generic) видели в нём вирус и убирали Катя (20.10).
     №225 (24.10): и tasklist.exe Kaspersky останавливал вопросом «пытается прочитать защищённый файл»; откажи человек —
     сторож считал установщик законченным и запускал старую версию посреди установки. Теперь без списка процессов:
     перед установщиком программа кладёт метку DW_FLAG (update.run рядом с ui.pid), установщик убирает её в конце
@@ -171,7 +171,7 @@ def relaunch_script(installer_pid, wait_s=10):
 
 def _update_cmd(p, here=None):
     r"""Командная строка тихого обновления Windows. №226 (24.10): «Обновить» ставил новую версию в
-    %LOCALAPPDATA%\Programs\YaPro Katya_3 Осмысление, даже если YaPro Katya_3 Осмысление стоит в другой папке, — передаём установщику ту папку, где
+    %LOCALAPPDATA%\Programs\YaPro_Katya_3, даже если Катя стоит в другой папке, — передаём установщику ту папку, где
     работаем сейчас (/D=…: у NSIS это последний ключ и без кавычек, даже с пробелами; поэтому строка, а не список)."""
     try:
         here = Path(here) if here else Path(winshell.pythonw()).resolve().parent.parent
@@ -343,7 +343,7 @@ def wayland_blur_hint(scale):
             return False
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(str(scale))
-        subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление: текст может быть размытым",
+        subprocess.Popen(["notify-send", "-a", "Катя", "YaPro_Katya_3: текст может быть размытым",
                           f"У экрана масштаб {round(scale * 100)} %, и GNOME растягивает окно. Чёткий текст: студия → "
                           "«Оформление» → «Чёткий текст на Wayland»."], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
@@ -354,7 +354,7 @@ def wayland_blur_hint(scale):
 # №576 (Omarchy, Hyprland): плиточный менеджер окон растянул виджет в «плитку» — тёмная рамка на весь экран, а сам виджет
 # маленьким квадратом посередине. Свои окна-карточки просим держать плавающими, без рамки и тени (правила живут до выхода
 # из сеанса; синтаксис у Hyprland менялся — пробуем по очереди, что приняли — в ui.log)
-HYPR_FLOAT = r"^(YaPro Katya_3 Осмысление|YaPro Katya_3 Осмысление — значок|YaPro Katya_3 Осмысление — напоминание|YaPro Katya_3 Осмысление — закинуть идею|YaPro Katya_3 Осмысление — вырезать с экрана|YaPro Katya_3 Осмысление — суфлёр)$"
+HYPR_FLOAT = r"^(Катя|Катя — значок|Катя — напоминание|Катя — закинуть идею|Катя — вырезать с экрана|Катя — суфлёр)$"
 
 
 def webkit_version():
@@ -391,16 +391,16 @@ def webkit_env(ver, gpu=False, legacy=None, wayland=False, nvidia=False):
 
 
 def hypr_rules(run=None):
-    """Hyprland: окна-карточки YaPro Katya_3 Осмысление — плавающие, без рамки и тени, виджет — на всех рабочих столах. -> принятый вариант или ""."""
+    """Hyprland: окна-карточки Катя — плавающие, без рамки и тени, виджет — на всех рабочих столах. -> принятый вариант или ""."""
     if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") or not (run or shutil.which("hyprctl")):
         return ""
     run = run or (lambda args: subprocess.run(["hyprctl", *args], capture_output=True, text=True, timeout=5).stdout)
     t = HYPR_FLOAT
     tries = {
-        "windowrulev2": [f"{r}, class:^(YaPro Katya_3 Осмысление)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(YaPro Katya_3 Осмысление)$, title:^(YaPro Katya_3 Осмысление)$"],
-        "windowrule": [f"{r}, class:^(YaPro Katya_3 Осмысление)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(YaPro Katya_3 Осмысление)$, title:^(YaPro Katya_3 Осмысление)$"],
-        "windowrule ": [f"match:class ^(YaPro Katya_3 Осмысление)$, match:title {t}, float on, border_size 0, no_shadow on",
-                        "match:class ^(YaPro Katya_3 Осмысление)$, match:title ^(YaPro Katya_3 Осмысление)$, pin on"],
+        "windowrulev2": [f"{r}, class:^(Катя)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(Катя)$, title:^(Катя)$"],
+        "windowrule": [f"{r}, class:^(Катя)$, title:{t}" for r in ("float", "noborder", "noshadow")] + ["pin, class:^(Катя)$, title:^(Катя)$"],
+        "windowrule ": [f"match:class ^(Катя)$, match:title {t}, float on, border_size 0, no_shadow on",
+                        "match:class ^(Катя)$, match:title ^(Катя)$, pin on"],
     }
     for kw, rules in tries.items():
         try:
@@ -434,14 +434,14 @@ def gtk_missing():
 
 
 def gtk_tip():
-    """Как поставить GTK/WebKit — командой своего дистрибутива; потом пересобрать окружение YaPro Katya_3 Осмысление."""
+    """Как поставить GTK/WebKit — командой своего дистрибутива; потом пересобрать окружение YaPro_Katya_3."""
     cmd = next((c for exe, c in (("pacman", "sudo pacman -S --needed python-gobject gtk3 webkit2gtk-4.1"),
                                   ("apt-get", "sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1"),
                                   ("dnf", "sudo dnf install python3-gobject gtk3 webkit2gtk4.1"),
                                   ("zypper", "sudo zypper install python3-gobject typelib-1_0-WebKit2-4_1"))
                 if shutil.which(exe)), "поставьте PyGObject, GTK 3 и WebKit2GTK 4.1")
     env = "/opt/katya3/katya3-env"
-    return cmd + (f", затем sudo {env} (пересоберёт окружение приложения) и перезапустите YaPro Katya_3 Осмысление" if os.path.exists(env) else "")
+    return cmd + (f", затем sudo {env} (пересоберёт окружение приложения) и перезапустите Катю" if os.path.exists(env) else "")
 
 
 def set_zoom_sizes(z):
@@ -456,14 +456,14 @@ def set_zoom_sizes(z):
 def card_r():
     """Скругление карточки под масштаб — как в странице (border-radius × zoom)."""
     return int(round(CARD_RADIUS * ZOOM[0]))
-ALARM_TITLE = "YaPro Katya_3 Осмысление — напоминание"
-CAPTURE_TITLE = "YaPro Katya_3 Осмысление — закинуть идею"
+ALARM_TITLE = "Катя — напоминание"
+CAPTURE_TITLE = "Катя — закинуть идею"
 CAPTURE_RADIUS = 24
 CAPTURE_BAR, CAPTURE_BTNS = 58, 60       # заголовок окна идеи (capture.html, header): высота и место под крестик справа
 ALARM_RADIUS = 26
-SNIP_TITLE = "YaPro Katya_3 Осмысление — вырезать с экрана"
-SCENE_TITLE = "YaPro Katya_3 Осмысление — образы"
-PAD_TITLE = "YaPro Katya_3 Осмысление — блокнот"
+SNIP_TITLE = "Катя — вырезать с экрана"
+SCENE_TITLE = "Катя — образы"
+PAD_TITLE = "Катя — блокнот"
 PAD_W, PAD_MIN_H, PAD_GAP, PAD_RADIUS = 440, 520, 14, 22   # блокнот у виджета (pad.html): ширина, высота не меньше, зазор
 PAD_W_MIN, PAD_W_MAX, PAD_H_MIN = 320, 1100, 300   # пределы своего размера листа (растягивают за нижний уголок), px при 100 %
 PAD_CLIP = 16                           # «крепления» блокнота к виджету (просьба 20.10: «соединить условными крепежами»): высота
@@ -477,11 +477,11 @@ def pad_rects(side, w, h, gap, clips, radius):
     out = [(x + x0, y, ww, hh) for x, y, ww, hh in _shape_rects("pad", w, h, radius, exact=True)]
     cx = w if side == "left" else 0
     return out + [(cx, int(y), gap, int(ch)) for y, ch in clips]
-PROMPTER_TITLE = "YaPro Katya_3 Осмысление — суфлёр"
+PROMPTER_TITLE = "Катя — суфлёр"
 PROMPTER_RADIUS = 24
 PROMPTER_WH, PROMPTER_MIN = (440, 680), (360, 420)   # №364: размер по умолчанию и наименьший (уголок внизу справа)
 PROMPTER_BAR, PROMPTER_BTNS = 56, 180   # заголовок суфлёра (prompter.html, header): высота и место под кнопки справа
-STUDIO_TITLE = "YaPro Katya_3 Осмысление — студия"
+STUDIO_TITLE = "Катя — студия"
 STUDIO_RADIUS = 12              # скругление углов студии (своя рамка в Linux)
 STUDIO_BAR = 38                 # высота своей полосы заголовка, px — как в settings.html
 STUDIO_BTNS = 132               # ширина кнопок «свернуть/развернуть/закрыть» справа на полосе
@@ -583,7 +583,7 @@ def ensure_core():
         # без службы — те же предосторожности, что у службы: потолок памяти (memcap) и уступчивость (nice 5)
         import memcap
         log = open(Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "katya3-core.log", "a")
-        subprocess.Popen(memcap.scope_cmd([sys.executable, str(ROOT / "core/main.py")], "core", "YaPro Katya_3 Осмысление — ядро"),
+        subprocess.Popen(memcap.scope_cmd([sys.executable, str(ROOT / "core/main.py")], "core", "Катя — ядро"),
                          stdout=log, stderr=log, start_new_session=True, preexec_fn=lambda: os.nice(5),
                          env={k: v for k, v in os.environ.items() if k != "KATYA3_BOX"})
 
@@ -600,7 +600,7 @@ def _core_call(token, cmd, timeout=4):
 
 def core_version(token, timeout=3):
     """Версия ядра, которое сейчас отвечает на порту ("" — не узнали). Нужна, чтобы новые окна не прицепились к ядру
-    прежней версии: на Mac ядро живёт в своей сессии и переживает закрытие окон и замену YaPro Katya_3 Осмысление.app (№889, 19.11:
+    прежней версии: на Mac ядро живёт в своей сессии и переживает закрытие окон и замену YaPro_Katya_3.app (№889, 19.11:
     «в „Программах“ 1.0.34, а запускается 1.0.32»)."""
     try:
         from wslocal import connect   # №1477: без системного прокси
@@ -705,21 +705,21 @@ def core_watch(api=None, limit=240, tries=2):
         st = {}
     if st and winav.looks_blocked(error, st.get("missing")):
         winav.copy_text(st["paths"][0])
-        text = "YaPro Katya_3 Осмысление не смог запуститься.\n\n" + winav.message(st, error)
+        text = "Катя не смог запуститься.\n\n" + winav.message(st, error)
         if (st.get("main") or {}).get("kind") == "defender":
-            if winshell.ask_yes_no(text + "\n\nДобавить YaPro Katya_3 Осмысление в исключения Защитника Windows сейчас?"):
+            if winshell.ask_yes_no(text + "\n\nДобавить Катя в исключения Защитника Windows сейчас?"):
                 winav.defender_exclude(st["paths"])
                 time.sleep(8)
                 if st.get("missing"):
-                    winshell.message_box("Готово. Теперь запустите установщик YaPro Katya_3 Осмысление ещё раз — он вернёт убранные файлы.")
+                    winshell.message_box("Готово. Теперь запустите установщик Кати ещё раз — он вернёт убранные файлы.")
                 else:
                     start_core_win()
                     return core_watch(api, 120, 0) if limit > 120 else False
         else:
-            winshell.message_box(text + "\n\nПотом запустите YaPro Katya_3 Осмысление снова.", wait=True)
+            winshell.message_box(text + "\n\nПотом запустите Катю снова.", wait=True)
         return False
-    winshell.message_box("Ядро YaPro Katya_3 Осмысление не запустилось" + (f": {error[:300]}" if error else "") + ".\n\nСделайте, пожалуйста: "
-                         "меню «Пуск» → «YaPro Katya_3 Осмысление — диагностика» — на рабочем столе появится файл отчёта, пришлите его разработчику.")
+    winshell.message_box("Ядро Катя не запустилось" + (f": {error[:300]}" if error else "") + ".\n\nСделайте, пожалуйста: "
+                         "меню «Пуск» → «Катя — диагностика» — на рабочем столе появится файл отчёта, пришлите его разработчику.")
     return False
 
 
@@ -1211,7 +1211,7 @@ class Api:
                 from gi.repository import Gdk, Gtk
                 cb = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
                 cb.set_text(text, -1)
-                cb.store()                                   # текст остаётся в буфере и после закрытия YaPro Katya_3 Осмысление
+                cb.store()                                   # текст остаётся в буфере и после закрытия Катя
                 return True
             return bool(self._gtk(put, timeout=3))
         except Exception as e:  # noqa: BLE001
@@ -1862,9 +1862,9 @@ class Api:
         self.in_tray, self.popped = True, False
         self._hide_now()
         if first and not quiet:
-            where = "значок YaPro Katya_3 Осмысление возле часов" if WIN or self._tray else "«YaPro Katya_3 Осмысление» в меню приложений"
-            _notify(f"YaPro Katya_3 Осмысление в трее и слушает. Появится сам, когда позовёте по имени или придёт напоминание. "
-                    f"Вернуть — {where} или скажите «покажись»; выключить совсем — «Выйти из YaPro Katya_3 Осмысление» там же.")
+            where = "значок Катя возле часов" if WIN or self._tray else "«Катя» в меню приложений"
+            _notify(f"Катя в трее и слушает. Появится сам, когда позовёте по имени или придёт напоминание. "
+                    f"Вернуть — {where} или скажите «покажись»; выключить совсем — «Выйти из Кати» там же.")
         return True
 
     def tray_back(self):
@@ -1902,10 +1902,10 @@ class Api:
         return True
 
     def bring_back(self):
-        """Linux: YaPro Katya_3 Осмысление запустили ещё раз (меню приложений, `katya3`) — виджет поверх и целиком на экране этого
+        """Linux: Катя запустили ещё раз (меню приложений, `katya3`) — виджет поверх и целиком на экране этого
         монитора. GitHub #7 (Kubuntu, KDE): «после того как закрыл окно, больше никакими способами не появилось» —
         повторный запуск только «будил» уже запущенный интерфейс, а виджет мог остаться за краем экрана.
-        Windows (№512, 03.11): «YaPro Katya_3 Осмысление не запускается» — виджет работал, но его не было видно, а повторный запуск ярлыка
+        Windows (№512, 03.11): «Катя не запускается» — виджет работал, но его не было видно, а повторный запуск ярлыка
         только открывал студию. Теперь и там: виджет — целиком на видимом месте рабочей области и поверх окон."""
         if WIN:
             h = self._hwnd(self.mode)
@@ -1961,7 +1961,7 @@ class Api:
         """Видеокодек для уроков в окне программы (30.10, владелец, Ubuntu 0.70: «на убунте не открывается видео, только
         в браузере»): WebKitGTK играет MP4 (H.264) только с gstreamer1.0-libav — в Recommends пакета он есть, но при
         обновлении поверх старой версии или dpkg -i его не ставят. Одна кнопка: pkexec apt-get (система спросит пароль).
-        Новый кодек окно увидит после перезапуска YaPro Katya_3 Осмысление. KATYA3_CODEC_CMD — команда вместо pkexec apt-get, для проверок."""
+        Новый кодек окно увидит после перезапуска YaPro_Katya_3. KATYA3_CODEC_CMD — команда вместо pkexec apt-get, для проверок."""
         if WIN:
             return {"ok": False, "error": "на Windows кодек уже есть"}
         cmd = os.environ.get("KATYA3_CODEC_CMD")
@@ -2079,7 +2079,7 @@ class Api:
         if WIN:
             return self._install_update_win(p, allowed)
         if allowed not in p.parents or p.suffix != ".deb" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
+            return {"ok": False, "error": "это не скачанное обновление Кати"}
         cmd = os.environ.get("KATYA3_UPDATE_CMD")
         # APT::Status-Fd=1 — apt пишет в вывод строки «pmstatus:…:процент:…», по ним _run_update считает ход
         if cmd:
@@ -2101,7 +2101,7 @@ class Api:
     def _run_update(self, cmd):
         """Ставим пакет (поток update) и рассказываем студии, что происходит (update_progress):
         auth (ждём пароль) → install → restart или error. Проценты грубые: dpkg — до 60 %, шаги установщика
-        пакета (строки «YaPro Katya_3 Осмысление: …») — 62 и 85 %."""
+        пакета (строки «YaPro_Katya_3: …») — 62 и 85 %."""
         u = self._upd
         try:
             proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
@@ -2122,7 +2122,7 @@ class Api:
             if m:                                            # прогресс dpkg: распаковка → настройка
                 u["pct"] = max(u["pct"], min(95, int(float(m.group(1)) * 0.6)))
                 continue
-            if ln.startswith("YaPro Katya_3 Осмысление:"):                     # шаги нашего установщика (библиотеки, модель)
+            if ln.startswith("YaPro_Katya_3:"):                     # шаги нашего установщика (библиотеки, модель)
                 u["line"] = ln[7:].strip()
                 u["pct"] = max(u["pct"], 62 if "готовлю" in ln else 85 if "установлены" in ln or "модель" in ln else u["pct"])
             elif ln.startswith(("Unpacking", "Распаковывается", "Preparing", "Подготовка")):
@@ -2131,7 +2131,7 @@ class Api:
                 u["line"], u["pct"] = "настраиваю…", max(u["pct"], 55)
         rc = proc.wait()
         if rc and not WIN:
-            # apt мог «упасть» из-за чужого сломанного пакета (например, драйвер NVIDIA под новое ядро), а YaPro Katya_3 Осмысление
+            # apt мог «упасть» из-за чужого сломанного пакета (например, драйвер NVIDIA под новое ядро), а Катя
             # при этом поставился. Проверяем сам пакет: стоит нужная версия — значит, обновление удалось.
             m = re.search(r"_(\d+(?:\.\d+)+)_all\.deb$", cmd[-1])
             try:
@@ -2141,8 +2141,8 @@ class Api:
                 q = ""
             if m and q.startswith("install ok installed|") and q.split("|", 1)[1].strip() == m.group(1):
                 others = sorted({mm.group(1) for x in tail for mm in [re.search(r"dpkg: (?:ошибка при обработке пакета|error processing package) (\S+)", x)] if mm} - {"katya3-assistant"})
-                u["note"] = ("YaPro Katya_3 Осмысление обновлён. В системе есть другие недонастроенные пакеты"
-                             + (f" ({', '.join(others[:3])})" if others else "") + " — это не мешает YaPro Katya_3 Осмысление.")
+                u["note"] = ("Катя обновлён. В системе есть другие недонастроенные пакеты"
+                             + (f" ({', '.join(others[:3])})" if others else "") + " — это не мешает YaPro_Katya_3.")
                 rc = 0
         if rc:
             # настоящая причина — строки dpkg/E:, а не предупреждение dpkg-preconfigure про stdin
@@ -2189,8 +2189,8 @@ class Api:
         """Windows: остановить ядро (иначе его файлы заняты), запустить установщик тихо (/S /UPDATE) и выйти —
         установщик заменит файлы и сам запустит новую версию. Права администратора не нужны (установка в профиль)."""
         if allowed not in p.parents or p.suffix.lower() != ".exe" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
-        # №1196 (30.11): YaPro Katya_3 Осмысление поставили в «D:\Program Files\YaPro Katya_3 Осмысление» (первый раз — с правами администратора), а тихое
+            return {"ok": False, "error": "это не скачанное обновление Кати"}
+        # №1196 (30.11): Катя поставили в «D:\Program Files\YaPro_Katya_3» (первый раз — с правами администратора), а тихое
         # обновление идёт без них — «Невозможно открыть файл для записи … LICENSE.txt», и так при каждом обновлении.
         # Папка закрыта для записи — тот же установщик с правами администратора (Windows спросит один раз за обновление);
         # новую версию запускает сторож (без этих прав), а не установщик (/NOLAUNCH)
@@ -2213,14 +2213,14 @@ class Api:
                 except OSError:
                     pass
                 CORE_EXPECTED[0] = 0
-                return {"ok": False, "error": f"YaPro Katya_3 Осмысление стоит в папке {here}, куда без прав администратора не записать, а Windows их "
-                        "не дала. Нажмите «Обновить» ещё раз и ответьте «Да» — или переустановите YaPro Katya_3 Осмысление в папку по умолчанию"}
+                return {"ok": False, "error": f"Катя стоит в папке {here}, куда без прав администратора не записать, а Windows их "
+                        "не дала. Нажмите «Обновить» ещё раз и ответьте «Да» — или переустановите Катя в папку по умолчанию"}
             _ui_log(f"обновление — с правами администратора: папка {here} закрыта для записи")
         try:
             winshell.core_call(WS_PORT, self.token, "quit")
         except Exception:  # noqa: BLE001
             pass
-        _notify("YaPro Katya_3 Осмысление обновляется — через минуту-две откроется сам.")
+        _notify("Катя обновляется — через минуту-две откроется сам.")
         try:                                     # метка: после перезапуска ядро сверит версию (updater._check_pending)
             (allowed / "pending.json").write_text(json.dumps({"file": p.name, "ts": time.time()}), encoding="utf-8")
         except OSError:
@@ -2246,13 +2246,13 @@ class Api:
         return {"ok": True}
 
     def run_installer(self, path):
-        """Тихое обновление не встало — открыть скачанный установщик обычным окном (Windows): он сам остановит YaPro Katya_3 Осмысление,
+        """Тихое обновление не встало — открыть скачанный установщик обычным окном (Windows): он сам остановит Катя,
         покажет ход и ошибку, если что-то мешает, и запустит новую версию. Только файл из STATE_DIR/updates."""
         p = Path(path or "").resolve()
         from settings import STATE_DIR
         allowed = STATE_DIR.resolve() / "updates"
         if not WIN or allowed not in p.parents or p.suffix.lower() != ".exe" or not p.is_file():
-            return {"ok": False, "error": "это не скачанное обновление YaPro Katya_3 Осмысление"}
+            return {"ok": False, "error": "это не скачанное обновление Кати"}
         self._remember_pos("перед установщиком")             # №1270: установщик закроет окна — место виджета сохраним сейчас
         CORE_EXPECTED[0] = time.time() + 600                 # установщик остановит ядро — сторож не поднимает
         try:
@@ -2306,7 +2306,7 @@ class Api:
     def quit_all(self):
         """«Выход» из трея, голосом («отключись») или конец главного цикла окон (Windows) — завершить ядро и
         интерфейс. Linux: ядро — служба systemd --user; stop не отключает её автозапуск, так что при следующем
-        входе в систему или запуске YaPro Katya_3 Осмысление из меню всё снова работает. Без службы (из исходников) — команда quit."""
+        входе в систему или запуске Кати из меню всё снова работает. Без службы (из исходников) — команда quit."""
         _ui_log("выход: ядро и интерфейс завершаются")
         self._remember_pos()                          # идея №155: следующий запуск — на том же месте
         CORE_EXPECTED[0] = time.time()
@@ -2326,7 +2326,7 @@ class Api:
             self._tray.stop()
         os._exit(0)
 
-    def restart(self, note="YaPro Katya_3 Осмысление обновлён."):
+    def restart(self, note="Катя обновлён."):
         """Перезапустить интерфейс новой версией (после обновления) или с другой отрисовкой окон (note — что сказать)."""
         _notify(note)
         if WIN:
@@ -2344,10 +2344,10 @@ class Api:
     def hide(self):
         if WIN:
             self.wins[self.mode].hide()
-            _notify("YaPro Katya_3 Осмысление продолжает слушать. Вернуть виджет — значок YaPro Katya_3 Осмысление возле часов.")
+            _notify("Катя продолжает слушать. Вернуть виджет — значок Катя возле часов.")
             return
         self._gtk(lambda: self._gw(self.mode).hide())
-        _notify("YaPro Katya_3 Осмысление продолжает слушать. Вернуть виджет — «YaPro Katya_3 Осмысление» в меню приложений.")
+        _notify("Катя продолжает слушать. Вернуть виджет — «Катя» в меню приложений.")
 
     SHOT_WAIT = 0.35        # окну — погаснуть до снимка: у GNOME и Windows окно гаснет плавно, ~0,2 с
     SHOT_BACK = 15.0        # страница так и не вернула виджет (упала, закрыли) — вернём сами
@@ -2388,7 +2388,7 @@ class Api:
         import webview
         kind = getattr(getattr(webview, "FileDialog", None), "SAVE", None) or webview.SAVE_DIALOG
         res = self._file_dialog(kind, directory=str(Path.home()), save_filename=filename,
-                                                            file_types=("Настройки YaPro Katya_3 Осмысление (*.katya3)", "Все файлы (*.*)"))
+                                                            file_types=("Настройки Кати (*.katya3)", "Все файлы (*.*)"))
         if not res:
             return ""
         path = res if isinstance(res, str) else res[0]
@@ -2557,7 +2557,7 @@ class Api:
                 if hasattr(win.events, ev):
                     getattr(win.events, ev).__iadd__(lambda *a, m=m: __import__("threading").Thread(target=remember, args=(m,), daemon=True).start())
 
-            def icon():                                 # №260: на панели задач — знак YaPro Katya_3 Осмысление, а не значок Python
+            def icon():                                 # №260: на панели задач — знак Катя, а не значок Python
                 try:
                     winshell.set_icon(int(win.native.Handle.ToInt64()), ROOT / "icons" / "katya3.ico")
                 except Exception as e:  # noqa: BLE001
@@ -3899,7 +3899,7 @@ class Api:
         else:
             self._pad_tries = 0
             self._js("window.padFail && padFail('Блокнот не открылся: окно Windows не создало страницу. Нажмите ещё раз; "
-                     "не поможет — перезапустите YaPro Katya_3 Осмысление из трея')")
+                     "не поможет — перезапустите Катю из трея')")
 
     def pad_mode_mark(self, mode):
         """Страница блокнота сама сменила режим (кнопки 🎮 и «к блокноту» на листе) — отметить у виджета."""
@@ -4472,7 +4472,7 @@ def nowin_mark(on):
 
 
 def nowin_updates(api, every=3.0):
-    """№1349 (06.12, Windows без окон — виджет дважды не загрузился, студия в браузере): YaPro Katya_3 Осмысление 1.1.9 неделю не мог
+    """№1349 (06.12, Windows без окон — виджет дважды не загрузился, студия в браузере): Катя 1.1.9 неделю не мог
     обновиться — «Доступна версия… — нажмите» показывает только виджет, а его нет. Теперь интерфейс без окон сам ставит
     скачанное, когда ядро попросит (updates/install.want: «обнови» голосом или в чате, «Обновить» в студии, или вас 10 минут
     нет — как update_auto у виджета). Просьба свежая (15 мин) и файл на месте — тот же install_update, что у кнопки."""
@@ -4503,7 +4503,7 @@ def nowin_updates(api, every=3.0):
                 r = {"ok": False, "error": str(e)}
             if not (r or {}).get("ok"):
                 _ui_log(f"обновление без окон не встало: {(r or {}).get('error')}")
-                _notify(f"YaPro Katya_3 Осмысление: обновление не встало — {(r or {}).get('error') or 'ошибка'}")
+                _notify(f"YaPro_Katya_3: обновление не встало — {(r or {}).get('error') or 'ошибка'}")
     threading.Thread(target=loop, name="nowin-update", daemon=True).start()
 
 
@@ -4566,7 +4566,7 @@ def _loop_watchdog(api):
 
 
 def _ui_too_big(api, big):
-    """Окна YaPro Katya_3 Осмысление (этот процесс и его WebKit) заняли больше мягкого потолка (memcap.caps("ui")) две минуты подряд —
+    """Окна Катя (этот процесс и его WebKit) заняли больше мягкого потолка (memcap.caps("ui")) две минуты подряд —
     значит, память утекает: перезапустить окна (ядро и разговор не прерываются), пока не замедлился весь компьютер.
     Студия открыта — не трогаем (там может быть несохранённое), только запись в журнал."""
     try:
@@ -4601,7 +4601,7 @@ def _respawn():
 class LinuxTray:
     """Значок в области уведомлений Ubuntu (AppIndicator; Ayatana или старый). Нет библиотеки — значка нет, всё
     остальное работает. Создавать в главном потоке GTK; пункты меню выполняются в отдельных потоках.
-    «Убрать в трей» — виджет спрятан, ассистент слушает; «Выйти из YaPro Katya_3 Осмысление» — завершает и ядро (Api.quit_all),
+    «Убрать в трей» — виджет спрятан, ассистент слушает; «Выйти из Кати» — завершает и ядро (Api.quit_all),
     иначе служба ядра продолжала бы слушать и отвечать без окна."""
 
     def __init__(self, api):
@@ -4617,12 +4617,12 @@ class LinuxTray:
         if not icon.exists():
             icon = ROOT / "icons" / "katya3-64.png"
         self.ind = AI.Indicator.new("katya3", str(icon), AI.IndicatorCategory.APPLICATION_STATUS)
-        self.ind.set_title("YaPro Katya_3 Осмысление")
+        self.ind.set_title("Катя")
         menu = Gtk.Menu()
         self._rest_it = None
-        for title, fn in (("Показать YaPro Katya_3 Осмысление", api.from_tray), ("Закинуть идею", api.show_capture), ("Убрать в трей", api.to_tray),
+        for title, fn in (("Показать Катя", api.from_tray), ("Закинуть идею", api.show_capture), ("Убрать в трей", api.to_tray),
                           (api.rest_label(), api.rest_toggle), ("Студия", lambda: api.open_settings()), (None, None),
-                          ("Выйти из YaPro Katya_3 Осмысление", api.quit_all)):
+                          ("Выйти из Кати", api.quit_all)):
             if title is None:
                 menu.append(Gtk.SeparatorMenuItem())
                 continue
@@ -4631,7 +4631,7 @@ class LinuxTray:
                 self._rest_it = it                                  # «Отдых» (№540): подпись меняется — rest_label
             it.connect("activate", lambda _w, f=fn: __import__("threading").Thread(target=f, daemon=True).start())
             menu.append(it)
-            if title == "Показать YaPro Katya_3 Осмысление":
+            if title == "Показать Катя":
                 self.ind.set_secondary_activate_target(it)        # щелчок колёсиком/средней — сразу показать
         menu.show_all()
         self.ind.set_menu(menu)
@@ -4715,7 +4715,7 @@ def _fullscreen_like(gw, title):
 
 def _present(gw):
     """Окно — вперёд и в фокус. Сочетание клавиш нажато в чужой программе — GNOME не даёт фокус «просто так»: время
-    события берём у X-сервера (present_with_time), иначе окно лишь мигнёт «YaPro Katya_3 Осмысление готов»."""
+    события берём у X-сервера (present_with_time), иначе окно лишь мигнёт «Катя готов»."""
     try:
         import gi
         gi.require_version("GdkX11", "3.0")
@@ -4836,11 +4836,11 @@ def _notify(text):
         return
     try:
         if shutil.which("notify-send"):
-            subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление", text], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(["notify-send", "-a", "Катя", "Катя", text], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         elif shutil.which("gdbus"):
             subprocess.Popen(["gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications", "--object-path",
                               "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
-                              "YaPro Katya_3 Осмысление", "0", "katya3-assistant", "YaPro Katya_3 Осмысление", text, "[]", "{}", "-1"],
+                              "Катя", "0", "katya3-assistant", "Катя", text, "[]", "{}", "-1"],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         pass
@@ -4879,21 +4879,21 @@ def watch_version(api):
             except OSError:
                 pass
             time.sleep(5)                       # установщик мог ещё не дописать файлы
-            print(f"YaPro Katya_3 Осмысление обновлён до {v} — перезапускаю интерфейс", file=sys.stderr)
+            print(f"Катя обновлён до {v} — перезапускаю интерфейс", file=sys.stderr)
             api.restart()
             return
 
 
 def _own_box():
     """Linux: окна — в свою коробку systemd с потолком памяти (memcap): если WebKit начнёт разрастаться, замедлятся
-    или перезапустятся только окна YaPro Katya_3 Осмысление, а не весь рабочий стол. Запуск из меню, из ядра или после обновления —
+    или перезапустятся только окна Катя, а не весь рабочий стол. Запуск из меню, из ядра или после обновления —
     один раз перезапускаем себя через systemd-run (метка KATYA3_BOX); нельзя — работаем как раньше."""
     if os.environ.get("KATYA3_BOX"):
         return
     os.environ["KATYA3_BOX"] = "ui"
     try:
         import memcap
-        cmd = memcap.scope_cmd([sys.executable, str(Path(__file__).resolve())] + sys.argv[1:], "ui", "YaPro Katya_3 Осмысление — окна")
+        cmd = memcap.scope_cmd([sys.executable, str(Path(__file__).resolve())] + sys.argv[1:], "ui", "Катя — окна")
         if cmd[0] == "systemd-run":
             sys.stdout.flush()
             sys.stderr.flush()
@@ -4970,15 +4970,15 @@ def main():
         return
 
     ensure_core()
-    try:                                       # окна — «YaPro Katya_3 Осмысление» с нашим значком (а не «app.py» с шестерёнкой в доке)
+    try:                                       # окна — «Катя» с нашим значком (а не «app.py» с шестерёнкой в доке)
         import gi
         from gi.repository import GLib                 # имя программы — до запуска GTK (иначе окно-лидер «app.py»)
         GLib.set_prgname("katya3")
-        GLib.set_application_name("YaPro Katya_3 Осмысление")
+        GLib.set_application_name("Катя")
         gi.require_version("Gtk", "3.0")
         gi.require_version("Gdk", "3.0")
         from gi.repository import Gdk, Gtk
-        Gdk.set_program_class("YaPro Katya_3 Осмысление")
+        Gdk.set_program_class("Катя")
         Gtk.Window.set_default_icon_from_file(str(ROOT / "icons" / "katya3-256.png"))
     except Exception as e:  # noqa: BLE001
         print(f"Значок окна не задан: {e}", file=sys.stderr)
@@ -5068,7 +5068,7 @@ def main():
         tip = gtk_tip()
         _ui_log(f"виджет: нет окна GTK для Python ({why}) — {tip}")
         try:
-            subprocess.Popen(["notify-send", "-a", "YaPro Katya_3 Осмысление", "YaPro Katya_3 Осмысление: виджет не открылся",
+            subprocess.Popen(["notify-send", "-a", "Катя", "YaPro_Katya_3: виджет не открылся",
                               f"Нет GTK/WebKit для Python ({why}). {tip}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError:
             pass
@@ -5115,7 +5115,7 @@ def main_win(args, extra):
             sig.write_text("capture" if args.capture else "mic" if args.mic else ("settings" + extra) if args.settings else "hud", encoding="utf-8")
             if not hung_instance(sig, STATE_DIR):
                 return
-            # №555 (05.11): «YaPro Katya_3 Осмысление не запускается» — мьютекс держал осиротевший процесс прошлого запуска (с 04.11), а
+            # №555 (05.11): «Катя не запускается» — мьютекс держал осиротевший процесс прошлого запуска (с 04.11), а
             # номера из ui.pid уже нет в живых; сигнал «покажись» никто не брал, и каждый запуск молча выходил
             hung = True
             print("Прежний запуск не отвечает (сигнал не взят, его номера нет в живых) — завершаю его процессы", file=sys.stderr)
@@ -5183,8 +5183,8 @@ def main_win(args, extra):
             except (OSError, ValueError) as e:
                 print(f"Не сохранил отрисовку окон: {e}", file=sys.stderr)
         api.restart(note)
-    fix = ("Вернуть обычную отрисовку окон", lambda: soft_switch(False, "YaPro Katya_3 Осмысление: обычная отрисовка окон.")) if soft else \
-        ("Окна чёрные? Перерисовать проще", lambda: soft_switch(True, "YaPro Katya_3 Осмысление: окна перерисовываются попроще — через секунду."))
+    fix = ("Вернуть обычную отрисовку окон", lambda: soft_switch(False, "YaPro_Katya_3: обычная отрисовка окон.")) if soft else \
+        ("Окна чёрные? Перерисовать проще", lambda: soft_switch(True, "YaPro_Katya_3: окна перерисовываются попроще — через секунду."))
     api._tray = winshell.Tray(icon, on_show=lambda: api.from_tray() if started.is_set() else studio_in_browser(),
                              on_studio=lambda: api.open_settings() if started.is_set() else studio_in_browser(),
                              on_quit=api.quit_all, on_capture=lambda: api.show_capture() if started.is_set() else None, fix=fix,
@@ -5199,7 +5199,7 @@ def main_win(args, extra):
     except Exception as e:  # noqa: BLE001
         print(f"Окна недоступны ({e}) — студия откроется в браузере", file=sys.stderr)
         if "дважды" in str(e):
-            _notify("YaPro Katya_3 Осмысление работает без окна виджета (оно не загружалось). Ассистент слушает; студия — значок в трее.")
+            _notify("Катя работает без окна виджета (оно не загружалось). Ассистент слушает; студия — значок в трее.")
             if fresh or args.settings:
                 studio_in_browser()
         else:
@@ -5269,7 +5269,7 @@ def main_win(args, extra):
                     sig.unlink()
                 except OSError as e:
                     # №457 (журнал): временная папка на RAM-диске пропала — «WinError 1005», и сторож умирал: повторный
-                    # запуск YaPro Katya_3 Осмысление больше не показывал виджет («не запускается»). Ошибку пишем раз и ждём дальше.
+                    # запуск Кати больше не показывал виджет («не запускается»). Ошибку пишем раз и ждём дальше.
                     if not getattr(watch, "said", False):
                         watch.said = True
                         print(f"Сигнал «покажись»: {e}", file=sys.stderr)
@@ -5334,7 +5334,7 @@ def main_win(args, extra):
                         blank = False
                     if blank:
                         print("Виджет загружен, но окно пустое (чёрное) — включаю простую отрисовку", file=sys.stderr)
-                        soft_switch(True, "Окна YaPro Katya_3 Осмысление не отрисовались — перезапускаю их попроще. Ассистент слушает.")
+                        soft_switch(True, "Окна Катя не отрисовались — перезапускаю их попроще. Ассистент слушает.")
                 return
             print(f"Проверка виджета: {res[:200]}", file=sys.stderr)
         if not res.startswith("bad "):
@@ -5349,9 +5349,9 @@ def main_win(args, extra):
                 w.hide()
             except Exception:  # noqa: BLE001
                 pass
-        winshell.message_box("Окно виджета YaPro Katya_3 Осмысление не загрузилось, поэтому оно скрыто. Ассистент работает и слушает; "
-                             "настройки открываются в браузере.\n\nЕсли так повторяется — меню «Пуск» → «YaPro Katya_3 Осмысление — диагностика» "
-                             "и пришлите снимок отчёта. Выйти из YaPro Katya_3 Осмысление — значок в трее (возле часов) → «Выход».")
+        winshell.message_box("Окно виджета Катя не загрузилось, поэтому оно скрыто. Ассистент работает и слушает; "
+                             "настройки открываются в браузере.\n\nЕсли так повторяется — меню «Пуск» → «Катя — диагностика» "
+                             "и пришлите снимок отчёта. Выйти из Кати — значок в трее (возле часов) → «Выход».")
         nowin_updates(api)                             # №1349: окон нет — обновления ставит интерфейс сам
         studio_in_browser()
 
@@ -5359,7 +5359,7 @@ def main_win(args, extra):
         """№469 (02.11, Windows 10): WebView2 записан в реестре (150.0…), а запустить его нельзя — «Couldn't find a
         compatible Webview2 Runtime installation… FileNotFoundException» (файлы среды удалены, например программой
         «удаления Edge»). pywebview только пишет это в журнал: окна оставались пустыми, закрыть их было нечем, и через
-        минуту человек выходил — «YaPro Katya_3 Осмысление не запускается». Теперь окна убираем, говорим прямо, что сломано и как починить,
+        минуту человек выходил — «Катя не запускается». Теперь окна убираем, говорим прямо, что сломано и как починить,
         студия — в браузере, ассистент слушает."""
         print("WebView2 не запустился (среда повреждена или удалена) — окна скрыты, студия в браузере", file=sys.stderr)
         remember_fail(int(uis.get("widget_fail2") or 0) + 1)    # дважды — дальше без окна и без вопроса; в студии — почему
@@ -5369,7 +5369,7 @@ def main_win(args, extra):
                 w.hide()
             except Exception:  # noqa: BLE001
                 pass
-        if winshell.ask_yes_no(WV2_BROKEN_TEXT, "YaPro Katya_3 Осмысление — окно не открылось"):
+        if winshell.ask_yes_no(WV2_BROKEN_TEXT, "Катя — окно не открылось"):
             try:
                 os.startfile(WV2_URL)  # noqa: S606 — страница загрузки WebView2 у Microsoft
             except OSError:
@@ -5391,12 +5391,12 @@ def main_win(args, extra):
 
 
 WV2_URL = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"      # установщик среды WebView2 (Evergreen) у Microsoft
-WV2_BROKEN_TEXT = ("Окно YaPro Katya_3 Осмысление не открылось: компонента Windows «Microsoft Edge WebView2 Runtime», в котором рисуются окна, на "
+WV2_BROKEN_TEXT = ("Окно Катя не открылось: компонента Windows «Microsoft Edge WebView2 Runtime», в котором рисуются окна, на "
                    "этом компьютере нет или он повреждён. Это не сам браузер Edge — отдельный компонент, его ставят с сайта "
                    "Microsoft.\n\n"
                    "Ассистент работает и слушает, настройки откроются в браузере.\n\n"
                    "Установить WebView2 заново? Откроется страница Microsoft: скачайте установщик, запустите его, "
-                   "затем перезапустите YaPro Katya_3 Осмысление.")
+                   "затем перезапустите Катю.")
 WV2_FAIL = threading.Event()          # «WebView2 не запустился»: pywebview ошибку не поднимает, только пишет в журнал
 
 
@@ -5422,7 +5422,7 @@ def wv2_registry_fix():
     """№419 (30.10, Windows 11 сборки 28000, WebView2 156): pywebview ищет WebView2 в реестре только в ключе пользователя и
     в 32-битной части машины (WOW6432Node), а на новых сборках Windows среда бывает записана только в 64-битной части
     (SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{…}) — pywebview решал «WebView2 нет», открывал окна старым MSHTML (Internet
-    Explorer), страница виджета в нём не работает — окна прятались, «YaPro Katya_3 Осмысление не запускается». Наша диагностика (doctor.py)
+    Explorer), страница виджета в нём не работает — окна прятались, «Катя не запускается». Наша диагностика (doctor.py)
     смотрит все три места; здесь даём их и pywebview: не нашлось в WOW6432Node — ищем тот же ключ без него."""
     try:
         import winreg

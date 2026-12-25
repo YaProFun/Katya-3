@@ -41,5 +41,5 @@
 Катя: Studio, “Company”: name your company — and the ring walks you through five steps until it closes. | Studio, Company: name your company — and the ring walks you through five steps until it closes.
 
 ## end
-Катя: YaPro Katya_3 Осмысление — at katya3.local. | YaPro Katya_3 Осмысление — at katya3 dot pro.
+Катя: Катя — at katya3.local. | Катя — at katya3 dot pro.
 Катя: See you in the next lesson!

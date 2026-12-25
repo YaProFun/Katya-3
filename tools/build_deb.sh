@@ -12,7 +12,7 @@ cp -r "$ROOT/core" "$ROOT/ui" "$ROOT/data" "$ROOT/icons" "$APP/"
 cp "$ROOT/requirements.txt" "$ROOT/requirements-extra.txt" "$ROOT/packaging/katya3-setup" "$ROOT/packaging/katya3-env" "$APP/"
 cp "$ROOT/install.sh" "$APP/install.sh"                 # любой Linux без dpkg: им же ставится и обновляется (ui/app.py)
 cp "$ROOT/packaging/katya3" "$STAGE/usr/bin/katya3"
-cp "$ROOT/packaging/katya3-server" "$APP/katya3-server"; ln -s /opt/katya3/katya3-server "$STAGE/usr/bin/katya3-server"   # YaPro Katya_3 Осмысление на сервере
+cp "$ROOT/packaging/katya3-server" "$APP/katya3-server"; ln -s /opt/katya3/katya3-server "$STAGE/usr/bin/katya3-server"   # Катя на сервере
 cp "$ROOT/packaging/desktop/katya3.desktop" "$ROOT/packaging/desktop/katya3-studio.desktop" "$STAGE/usr/share/applications/"
 cp "$ROOT/packaging/desktop/katya3-autostart.desktop" "$STAGE/etc/xdg/autostart/katya3.desktop"
 for s in 48 64 128 256; do

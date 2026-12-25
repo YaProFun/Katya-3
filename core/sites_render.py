@@ -68,7 +68,7 @@ def footer(site, c):
     report = '<a href="/__report">Пожаловаться на сайт</a>' if c.mode == "publish" else '<a href="#">Пожаловаться на сайт</a>'
     return (f'<footer class="ftr"><div class="w"><div>{logo_html(site, href=c.page_file(0))}'
             f'</div><nav aria-label="Разделы">{links}</nav><div>{contact_list(c, ("phone", "email", "address", "telegram"))}</div>{legal_html(site, c)}'
-            f'<div class="bot"><span>© {year} {one(site.get("name"))}</span><span>{report}<a href="https://katya3.local" rel="noopener">Сайт сделан в YaPro Katya_3 Осмысление</a></span></div></div></footer>')
+            f'<div class="bot"><span>© {year} {one(site.get("name"))}</span><span>{report}<a href="https://katya3.local" rel="noopener">Сайт сделан в YaPro_Katya_3</a></span></div></div></footer>')
 
 
 def doc_text(text):

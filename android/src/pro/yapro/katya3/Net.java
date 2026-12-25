@@ -11,9 +11,9 @@ import java.util.Iterator;
 import java.util.concurrent.ConcurrentHashMap;
 import org.json.JSONObject;
 
-/** HTTP для интерфейса в обход ограничений CORS у WebView: app.js зовёт YaPro Katya_3 Осмысление.http(id, …) (Bridge.java), ответ приходит
+/** HTTP для интерфейса в обход ограничений CORS у WebView: app.js зовёт YaPro_Katya_3.http(id, …) (Bridge.java), ответ приходит
  *  событиями N.ev с тем же id — http_chunk (поток строк, SSE от модели), http_done {status, body}, http_error {error}.
- *  Все соединения открываются через NetProxy.open: адреса YaPro Katya_3 Осмысление — через прокси, если он задан.
+ *  Все соединения открываются через NetProxy.open: адреса Катя — через прокси, если он задан.
  *  Здесь же readAll и postMultipart (отправка записи голоса на сервер распознавания, Speech.java). */
 public final class Net {
     public interface Sink { void event(String type, JSONObject data); }
@@ -43,7 +43,7 @@ public final class Net {
                     c.setRequestMethod(method == null || method.isEmpty() ? "GET" : method);
                     c.setConnectTimeout(15000);
                     c.setReadTimeout(timeoutMs > 0 ? timeoutMs : 120000);
-                    c.setRequestProperty("User-Agent", "YaPro Katya_3 Осмысление-Android/" + BuildInfo.VERSION);
+                    c.setRequestProperty("User-Agent", "YaPro_Katya_3-Android/" + BuildInfo.VERSION);
                     boolean gz = false;
                     if (headers != null && !headers.isEmpty()) {
                         JSONObject h = new JSONObject(headers);
@@ -57,7 +57,7 @@ public final class Net {
                     if (body != null && !body.isEmpty()) {
                         c.setDoOutput(true);
                         byte[] b = body.getBytes("UTF-8");
-                        // 1.0.67: «Content-Encoding: gzip» от страницы — тело сжимаем здесь (запрос к облаку YaPro Katya_3 Осмысление: 60–150 КБ
+                        // 1.0.67: «Content-Encoding: gzip» от страницы — тело сжимаем здесь (запрос к облаку Кати: 60–150 КБ
                         // подсказки, а сети по пути «замирают» на больших запросах к зарубежным адресам)
                         if (gz) {
                             ByteArrayOutputStream zb = new ByteArrayOutputStream(b.length / 3 + 64);
@@ -173,7 +173,7 @@ public final class Net {
         int code = c.getResponseCode();
         String text = readAll(code >= 400 ? c.getErrorStream() : c.getInputStream());
         c.disconnect();
-        if (code >= 400) {                                  // и что сказал сервер («Заряд YaPro Katya_3 Осмысление Облака закончился…») — приложение решит, что делать
+        if (code >= 400) {                                  // и что сказал сервер («Заряд Катя Облака закончился…») — приложение решит, что делать
             String why = "";
             try { why = new JSONObject(text).getJSONObject("error").optString("message", ""); } catch (Exception ignored) { }
             throw new Exception("сервер распознавания ответил " + code + (why.isEmpty() ? "" : ": " + (why.length() > 200 ? why.substring(0, 200) : why)));
@@ -181,11 +181,11 @@ public final class Net {
         return text;
     }
 
-    /** 1.0.94 («присылать только новое»): облако YaPro Katya_3 Осмысление сообщает, что умеет (X-YaPro Katya_3 Осмысление-Pre-On) и что запомнило начало
-     *  запроса (X-YaPro Katya_3 Осмысление-Pre) -> «on|отпечаток» или "". 1.1.3 — по кусочкам: X-YaPro Katya_3 Осмысление-Pre-On: 2 -> «on2», а
-     *  X-YaPro Katya_3 Осмысление-Pre2: ok (куски сохранены) — третьим полем: «on2|отпечаток|ok». */
+    /** 1.0.94 («присылать только новое»): облако Кати сообщает, что умеет (X-YaPro_Katya_3-Pre-On) и что запомнило начало
+     *  запроса (X-YaPro_Katya_3-Pre) -> «on|отпечаток» или "". 1.1.3 — по кусочкам: X-YaPro_Katya_3-Pre-On: 2 -> «on2», а
+     *  X-YaPro_Katya_3-Pre2: ok (куски сохранены) — третьим полем: «on2|отпечаток|ok». */
     private static String pre(java.net.HttpURLConnection c) {
-        String on = c.getHeaderField("X-YaPro Katya_3 Осмысление-Pre-On"), h = c.getHeaderField("X-YaPro Katya_3 Осмысление-Pre"), p2 = c.getHeaderField("X-YaPro Katya_3 Осмысление-Pre2");
+        String on = c.getHeaderField("X-YaPro_Katya_3-Pre-On"), h = c.getHeaderField("X-YaPro_Katya_3-Pre"), p2 = c.getHeaderField("X-YaPro_Katya_3-Pre2");
         if (on == null && h == null && p2 == null) return "";
         String v = on == null ? "" : on.trim().matches("[2-9].*|\\d{2,}.*") ? "on2" : "on";
         return v + "|" + (h == null ? "" : h) + "|" + (p2 == null ? "" : p2.trim());

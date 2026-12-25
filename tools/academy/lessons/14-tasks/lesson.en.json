@@ -62,7 +62,7 @@
    "id": "s7a",
    "scene": "phone",
    "who": "katya",
-   "sub": "From the phone too: “My day” → “Done” → “Hand over”. Computer off — the YaPro Katya_3 Осмысление cloud will do it.",
+   "sub": "From the phone too: “My day” → “Done” → “Hand over”. Computer off — the Катя cloud will do it.",
    "tts": "From the phone too: My day, Done, Hand over. Computer off — the Deviar cloud will do it."
   },
   {
@@ -76,7 +76,7 @@
    "id": "s9a",
    "scene": "end",
    "who": "katya",
-   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
+   "sub": "Катя is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {

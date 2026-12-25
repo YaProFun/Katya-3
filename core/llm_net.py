@@ -8,7 +8,7 @@ from llm_base import log
 
 
 # «Сеть Кати» (рецензия 04.11, вторая): ответил узел человека (поток помечен «: katya3-server n…» или заголовок
-# X-YaPro Katya_3 Осмысление-Server: n…) — вызовы из ТЕКСТА не разбираем вовсе (<tool_call>, DSML, голый JSON: так узел мог бы запустить
+# X-YaPro_Katya_3-Server: n…) — вызовы из ТЕКСТА не разбираем вовсе (<tool_call>, DSML, голый JSON: так узел мог бы запустить
 # любое действие на компьютере), а вызовы из поля tool_calls — только безопасные (как NET_SAFE_TOOLS на сайте) и с
 # аргументами из самого вопроса (как net_args_bad в server/dwrapp/katyanet.php).
 NET_SAFE_TOOLS = frozenset({"web_search", "weather", "world_time", "calc", "get_time", "media_control", "set_volume", "app_help"})

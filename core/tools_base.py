@@ -31,8 +31,8 @@ DRY = os.environ.get("KATYA3_DRY_TOOLS")          # тесты: путь к фа
 EXAM_LAUNCH = os.environ.get("KATYA3_EXAM_LAUNCH")   # экзамен: программы и браузер не запускаем, а записываем (core/exam.py)
 
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) YaPro Katya_3 Осмысление/0.12" if WIN else
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) YaPro Katya_3 Осмысление/0.81" if MAC else "Mozilla/5.0 (X11; Linux x86_64) YaPro Katya_3 Осмысление/0.8"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) YaPro_Katya_3/0.12" if WIN else
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) YaPro_Katya_3/0.81" if MAC else "Mozilla/5.0 (X11; Linux x86_64) YaPro_Katya_3/0.8"}
 
 
 class ToolError(Exception):

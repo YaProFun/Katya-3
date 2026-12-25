@@ -386,11 +386,11 @@ class IntroMixin:
         auto_ok = self.s.get("llm", "trial") is not False and (not getattr(self, "wav_input", None) or bool(os.environ.get("KATYA3_TRIAL")))
         if not self.s.active_llm() and not auto_ok:
             self._intro_say("Чтобы думать и отвечать, мне нужен мозг. Выбери любой: модель на этом компьютере, ключ "
-                            "любимого сервиса — OpenAI или Claude — или мозг YaPro Katya_3 Осмысление — на старте подарок. Раздел «Мозг» в студии я открыл.",
+                            "любимого сервиса — OpenAI или Claude — или мозг Кати — на старте подарок. Раздел «Мозг» в студии я открыл.",
                             "brain", page="brain")
             return
-        if not self.s.active_llm():                # 0.69: мозг YaPro Katya_3 Осмысление подключается сам, а пока — пробный разговор
-            if not self._intro_say("Мой мозг YaPro Katya_3 Осмысление подключается сам — на старте подарок, а отвечать я могу уже сейчас. Захочешь свою "
+        if not self.s.active_llm():                # 0.69: мозг Кати подключается сам, а пока — пробный разговор
+            if not self._intro_say("Мой мозг Кати подключается сам — на старте подарок, а отвечать я могу уже сейчас. Захочешь свою "
                                    "модель или ключ сервиса — раздел «Мозг» в студии.", "brain_auto"):
                 return
         tries = [f"{name}, который час?", "Напомни через пять минут проверить чайник", f"{name}, что ты умеешь?"]

@@ -99,7 +99,7 @@ def t_play_radio(a, ctx):
         st = eng.radio_custom_save(q, url) if eng is not None and hasattr(eng, "radio_custom_save") else {"name": q or "Своя станция", "url": url}
         found, mine = [dict(st, tags="своя", own=True)], True
     else:
-        mine = ctx.get("music").match(q or "*") if ctx.get("music") else []     # сначала свой список станций (с сайта YaPro Katya_3 Осмысление)
+        mine = ctx.get("music").match(q or "*") if ctx.get("music") else []     # сначала свой список станций (с сайта Кати)
     if url.startswith(("http://", "https://")):
         st = found[0]
     elif mine:
@@ -366,7 +366,7 @@ def _catt(args, timeout=40, device=""):
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace",
                            creationflags=0x08000000 if base.WIN else 0)
     except FileNotFoundError as e:
-        raise ToolError("не установлен модуль трансляции (catt) — переустановите YaPro Katya_3 Осмысление") from e
+        raise ToolError("не установлен модуль трансляции (catt) — переустановите Катя") from e
     except subprocess.TimeoutExpired as e:
         raise ToolError("телевизор не ответил вовремя") from e
     return r.returncode, (r.stdout + r.stderr).strip()

@@ -142,7 +142,7 @@ class ModelsMixin:
         prof = self.s.active_llm()
         self.status.update(stt=self.stt.name, stt_ready=getattr(self.stt, "ready", True),
                            tts={"piper": "Piper", "vosk": "Vosk TTS" + ("" if self.vosk_tts.ready else " (загружается, пока Piper)"),
-                                "remote": "Голос YaPro Katya_3 Осмысление" if (tt.get("remote") or {}).get("cloud") else "Удалённый голос", "elevenlabs": "ElevenLabs", "espeak": "Голос Windows" if os.name == "nt" else "Голос Mac" if sys.platform == "darwin" else "eSpeak", "off": "Выключен"}.get(tt["engine"], tt["engine"]),
+                                "remote": "Голос Кати" if (tt.get("remote") or {}).get("cloud") else "Удалённый голос", "elevenlabs": "ElevenLabs", "espeak": "Голос Windows" if os.name == "nt" else "Голос Mac" if sys.platform == "darwin" else "eSpeak", "off": "Выключен"}.get(tt["engine"], tt["engine"]),
                            llm=(prof or {}).get("name", ""))
         self.emit("status", status=self.status)
 
@@ -152,7 +152,7 @@ class ModelsMixin:
         self._names_note()
         if self.s.get("tts", "engine") == "vosk":
             # №1334 (05.12, Windows): Hugging Face обрывался, GigaAM пытался скачаться 17 минут — и всё это время Катя
-            # говорила аварийным голосом, хотя её голос Vosk лежит на сайте YaPro Katya_3 Осмысление. Голос — первым (он грузится в своём
+            # говорила аварийным голосом, хотя её голос Vosk лежит на сайте Кати. Голос — первым (он грузится в своём
             # потоке), точное распознавание — следом; до него слушает запасная модель или сервер
             self.ensure_vosk_tts()
         text_only = bool(self.s.get("ui", "text_mode"))         # №876: микрофона нет — распознавание не нужно, запуск быстрее
@@ -172,7 +172,7 @@ class ModelsMixin:
             if not ok:
                 self._names_note()
                 try:
-                    if self._stt_temp_server():                # №513: временно — сервер YaPro Katya_3 Осмысление, выбор человека помним
+                    if self._stt_temp_server():                # №513: временно — сервер Кати, выбор человека помним
                         self.note("")
                 except Exception:  # noqa: BLE001
                     log.exception("распознавание: временная замена")

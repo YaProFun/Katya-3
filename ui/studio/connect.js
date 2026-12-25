@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление: «Подключение» (готовые настройки по адресу, ключу или файлу), «Навыки» и серверы MCP, «Научить имени»
+/* Студия YaPro_Katya_3: «Подключение» (готовые настройки по адресу, ключу или файлу), «Навыки» и серверы MCP, «Научить имени»
    и монитор услышанного, мастер «Мозг» (где думает ассистент), «Проверить всё».
    Команды ядра: config_preview/apply/export, skill_*, skills_catalog, skills_folder, mcp_status, calib_start/cancel/reset,
    llm_models, llm_test, self_check; события calib (шаги обучения имени) и hearing (что распознано и чьё имя услышано).
@@ -32,7 +32,7 @@ $("#c-apply").onclick = async () => {
 };
 $("#c-file").onchange = async (ev) => {
   const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
-  try { preview({ data: JSON.parse(await f.text()) }); } catch (e) { $("#c-res").className = "res bad"; $("#c-res").textContent = "Файл не читается: это не настройки YaPro Katya_3 Осмысление"; }
+  try { preview({ data: JSON.parse(await f.text()) }); } catch (e) { $("#c-res").className = "res bad"; $("#c-res").textContent = "Файл не читается: это не настройки Кати"; }
 };
 $("#c-export").onclick = async () => {
   try {

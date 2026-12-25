@@ -2,7 +2,7 @@ TITLE
 Katya for your company: staff, clients, website and leads in one place | Katya's AI Academy, lesson 30
 
 DESCRIPTION
-Can't see who's doing what, website leads get lost, clients wait for a call? In YaPro Katya_3 Осмысление it all comes together on one screen — “Company”: assignments to employees with photo reports, an assistant on your website and in Telegram, client cards, deals and a weekly summary. Half an hour of setup — and then your company runs itself.
+Can't see who's doing what, website leads get lost, clients wait for a call? In Катя it all comes together on one screen — “Company”: assignments to employees with photo reports, an assistant on your website and in Telegram, client cards, deals and a weekly summary. Half an hour of setup — and then your company runs itself.
 
 How it works:
 • Your company has its own section in the studio — “Company”: name it and you're the manager. One balance for everyone, you see what each person spends, and each employee can have a limit.
@@ -28,14 +28,14 @@ How it works:
 2:15 An assistant for everyone, every day
 2:31 How to start
 
-YaPro Katya_3 Осмысление is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser): https://katya3.local
+Катя is a voice AI assistant for your computer (Windows, Linux, Mac) and phone (Android, iPhone in the browser): https://katya3.local
 
 All lessons — the “Katya's AI Academy” playlist.
 
-#YaPro Katya_3 Осмысление #AI #AIforBusiness #CRM #BusinessAutomation #AIassistant #SmallBusiness
+#Катя #AI #AIforBusiness #CRM #BusinessAutomation #AIassistant #SmallBusiness
 
 TAGS (comma-separated)
-YaPro Katya_3 Осмысление, Katya, Katya's AI Academy, AI for business, AI assistant for teams, employee task management, assign tasks to employees, CRM for small business, website chatbot, Telegram bot for business, website leads, business automation, voice assistant, small business tools
+Катя, Katya, Katya's AI Academy, AI for business, AI assistant for teams, employee task management, assign tasks to employees, CRM for small business, website chatbot, Telegram bot for business, website leads, business automation, voice assistant, small business tools
 
 COVER
 30-company-youtube.en.jpg (1280×720)

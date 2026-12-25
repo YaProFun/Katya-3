@@ -4,7 +4,7 @@
    На радаре — близкие, которые сами решили показать, где они: ближе к центру — ближе к вам (шкала логарифмическая:
    300 м, 3 км, 30 км). Видно «сколько и в какую сторону», а не точку на карте. Своё место показываю только отмеченным
    близким и на срок (час, до вечера, всегда); оно шифруется здесь же, как сообщения (kind «geo»: сервер хранит одно
-   последнее и видит только, кому и когда) и обновляется, пока YaPro Katya_3 Осмысление открыт — в фоне за телефоном не следим.
+   последнее и видит только, кому и когда) и обновляется, пока Катя открыт — в фоне за телефоном не следим.
    «👋 Помахать» — сообщение {wave: 1, t: "👋"}: у близкого волны от вашего кружка, всплывающее «Андрей машет вам» и голос;
    старые программы покажут просто «👋». Место телефона — D.locate (Loc.java; в браузере — geolocation), ответ событием loc. */
 const RAD_STALE = 15 * 60000, RAD_PUSH = 4 * 60000;
@@ -70,7 +70,7 @@ function meetRender() {
       const b = $("#mt-go"), name = $("#mt-name").value.trim();
       if (!name) { toast("Как вас называть? Достаточно имени."); $("#mt-name").focus(); return; }
       b.disabled = true; b.textContent = "Определяю место…";
-      let g; try { g = await myPlace(60, true); } catch (e) { b.disabled = false; b.textContent = h ? "Сохранить" : "Отметиться"; toast(e.kind === "perm" ? "Разрешите YaPro Katya_3 Осмысление место — иначе не понять, кто рядом." : e.kind === "off" ? "Включите определение места в телефоне." : e.message, 5000); return; }
+      let g; try { g = await myPlace(60, true); } catch (e) { b.disabled = false; b.textContent = h ? "Сохранить" : "Отметиться"; toast(e.kind === "perm" ? "Разрешите Катя место — иначе не понять, кто рядом." : e.kind === "off" ? "Включите определение места в телефоне." : e.message, 5000); return; }
       // не через mtCall: при ошибке («без ссылок и номеров») анкета остаётся как есть — с тем, что человек вписал
       try { MT = await clReq("POST", "/meet/here", { lat: g.lat, lon: g.lon, name, about: $("#mt-about").value.trim(), place: $("#mt-place").value.trim(), hours: mtHours }); mtErr = ""; mtEdit = false; meetRender(); }
       catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = h ? "Сохранить" : "Отметиться"; }
@@ -104,7 +104,7 @@ function meetRender() {
   $$("[data-chat]").forEach(b => b.onclick = async () => { b.disabled = true; try { await clHello(); } catch (e) { } clTab = "close"; clCur = b.dataset.chat; clRender(); });
   $$("[data-block]").forEach(b => b.onclick = () => { if (!confirm("Заблокировать? Вы больше не увидите друг друга во Встречах, а если уже в «Близких» — он оттуда уйдёт.")) return;
     mtMenu = ""; mtCall("/meet/block", { mid: b.dataset.block }, b).then(() => toast("Заблокировано")).catch(() => { }); });
-  $$("[data-report]").forEach(b => b.onclick = () => { const why = prompt("Что случилось? Можно коротко — это увидит только администратор YaPro Katya_3 Осмысление.", ""); if (why === null) return;
+  $$("[data-report]").forEach(b => b.onclick = () => { const why = prompt("Что случилось? Можно коротко — это увидит только администратор YaPro_Katya_3.", ""); if (why === null) return;
     mtMenu = ""; mtCall("/meet/report", { mid: b.dataset.report, why }, b).then(() => toast("Спасибо. Жалоба отправлена, вы больше не увидите друг друга")).catch(() => { }); });
 }
 
@@ -144,7 +144,7 @@ async function myPlace(maxAgeSec, ask) {
   if (!radCan()) {
     if (!ask) throw Object.assign(new Error("нет разрешения на местоположение"), { kind: "perm" });
     const ok = await needPerm(RAD_FINE);
-    if (!ok && !D.has(RAD_COARSE)) throw Object.assign(new Error("YaPro Katya_3 Осмысление не разрешили определять место"), { kind: "perm" });
+    if (!ok && !D.has(RAD_COARSE)) throw Object.assign(new Error("Катя не разрешили определять место"), { kind: "perm" });
   }
   const e = await new Promise((res) => {
     const w = (x) => { clearTimeout(t); res(x); }, t = setTimeout(() => { const i = locWait.indexOf(w); if (i >= 0) locWait.splice(i, 1); res({ error: "место не определилось за полминуты" }); }, 30000);
@@ -300,7 +300,7 @@ function radRender() {
       <div class="rad-me" aria-label="Вы" data-face="${esc(st.me.pid || "me")}" data-v="${+st.me.face || 0}">Я</div><div id="rad-ppl"></div></div>
       <button class="ib soft rad-cmp${radCompass ? " on" : ""}" id="rad-cmp" aria-pressed="${radCompass}" aria-label="Повернуть радар по компасу" title="По компасу"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></button></div>
     <div id="rad-card"></div><div id="rad-rest"></div>
-    <p class="hint rad-priv">Место шифруется на телефоне — сервер YaPro Katya_3 Осмысление его не видит. Близкие видят только расстояние и сторону, пока вы разрешили; ваш компьютер с YaPro Katya_3 Осмысление — тоже, чтобы радар был и там. Обновляется, когда YaPro Katya_3 Осмысление открыт.</p>`;
+    <p class="hint rad-priv">Место шифруется на телефоне — сервер Кати его не видит. Близкие видят только расстояние и сторону, пока вы разрешили; ваш компьютер с Катей — тоже, чтобы радар был и там. Обновляется, когда Катя открыт.</p>`;
   $("#rad-edit").onclick = () => { radEdit = !radEdit; radEditSel = null; radEditMode = cfg.until === -1 ? "always" : "hour"; radRender(); };
   $("#rad-cmp").onclick = () => radCompassSet(!radCompass);
   if (radEdit) radEditBind();
@@ -319,14 +319,14 @@ function radRender() {
   const asked = cfg.asked || {};
   $("#rad-rest").innerHTML = rest.length ? `<h3>Ещё не на радаре</h3>` + rest.map(p => {
     const was = Date.now() - (asked[p.pid] || 0) < 3600e3, can = (p.devs || []).length;
-    return `<div class="clp rad-rp">${clAvaH(p.pid, p.name, p.face)}<span><b>${esc(p.name)}</b><small>${can ? "пока не показывает, где он" + (/а$|я$/i.test(radFirst(p.name)) ? "а" : "") : "ещё не открывал YaPro Katya_3 Осмысление"}</small></span>
+    return `<div class="clp rad-rp">${clAvaH(p.pid, p.name, p.face)}<span><b>${esc(p.name)}</b><small>${can ? "пока не показывает, где он" + (/а$|я$/i.test(radFirst(p.name)) ? "а" : "") : "ещё не открывал Катя"}</small></span>
       ${can ? `<button class="btn rad-ask" data-pid="${esc(p.pid)}" ${was ? "disabled" : ""}>${was ? "Позвали" : "Позвать"}</button>` : ""}</div>`;
   }).join("") : "";
   $$(".rad-ask").forEach(b => b.onclick = async () => {
     b.disabled = true;
     try {
       const p = clPerson(b.dataset.pid);
-      await clSend(p.pid, "📍 Покажешь мне, где ты? В YaPro Katya_3 Осмысление: «Близкие» → «Рядом» → «Показать себя». Я тебе тоже покажу.", []);
+      await clSend(p.pid, "📍 Покажешь мне, где ты? В YaPro_Katya_3: «Близкие» → «Рядом» → «Показать себя». Я тебе тоже покажу.", []);
       S.radar = Object.assign(radCfg(), { asked: Object.assign({}, radCfg().asked, { [p.pid]: Date.now() }) }); saveS();
       b.textContent = "Позвали"; toast(`Позвали ${radFirst(p.name)} на радар`);
     } catch (e) { b.disabled = false; toast(e.message, 4000); }

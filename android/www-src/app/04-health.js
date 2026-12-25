@@ -156,7 +156,7 @@ async function complaintSend(note, who, withShot, via, talk) {
 /* две картинки (фото из галереи и снимок экрана) — одной, рядом: в жалобе место для одного снимка */
 function complaintMessage(c) {
   const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "", reward = c.reward ? ` В благодарность — ${c.reward} тал. на ваш ключ.` : "";
-  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать YaPro Katya_3 Осмысление лучше!`];
+  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать Катя лучше!`];
   if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply}${reward} Спасибо!`];
   if (c.status === "no") return [`Ответ на жалобу №${c.id}`, `${what}.${reply || " Разработчик не нашёл тут ошибки."} Спасибо, что написали!`];
   return [`Ответ на жалобу №${c.id}`, `${what}.${reply}`];
@@ -265,7 +265,7 @@ async function cmpTick(min) {
 }
 setInterval(() => cmpTick(15 * 6e4 - 3e4), window.KATYA3_CMP_EVERY || 15 * 6e4);   // и в фоне: ответ разработчика — уведомлением (раз в 15 мин, только пока жалоба без ответа)   // сама решает, пора ли (cmpWait)
 document.addEventListener("visibilitychange", () => { if (!document.hidden) cmpTick(2 * 6e4); });
-/* Прокси только для серверов YaPro Katya_3 Осмысление: katya3.local, поддомены, свой сайт аккаунта и облака (Java: NetProxy). */
+/* Прокси только для серверов Кати: katya3.local, поддомены, свой сайт аккаунта и облака (Java: NetProxy). */
 function proxyHosts(extra) {
   return [S.account.server, S.accCloud && S.accCloud.base, S.llm.cloud && S.llm.base_url, S.stt.from_account && S.stt.url, whereHost].concat(extra || [])   // whereHost — сайт переехал (02)
     .filter(Boolean).join(",");
@@ -276,31 +276,31 @@ function applyProxy(extra) {
   if (err) console.warn("прокси:", err);
   return err;
 }
-/* Свой прокси главнее; нет своего, а включено «Использовать прокси YaPro Katya_3 Осмысление» — прокси, который выдал katya3.local (запомнен,
-   пока сайт открывался). Только для серверов YaPro Katya_3 Осмысление: Telegram и остальной интернет — напрямую (трафик прокси платный). */
+/* Свой прокси главнее; нет своего, а включено «Использовать прокси Кати» — прокси, который выдал katya3.local (запомнен,
+   пока сайт открывался). Только для серверов Кати: Telegram и остальной интернет — напрямую (трафик прокси платный). */
 function effProxy() { return S.net.proxy || (S.net.katya3 && S.net.katya3_secret) || ""; }
 function dwProxyCred() {
   if (loggedIn()) return { token: S.account.token, base: ((S.accCloud && S.accCloud.base) || siteUrl("dwrapp/cloud.php")).split("?")[0] };
   if (S.llm.cloud && S.llm.api_key) return { token: S.llm.api_key, base: cloudBase() };
   return null;
 }
-/* «Прокси YaPro Katya_3 Осмысление»: адрес выдаёт облако (cloud.php ?p=/netcfg) вошедшим аккаунтом или с ключом YaPro Katya_3 Осмысление; обновляем раз в 6 ч.
+/* «прокси Кати»: адрес выдаёт облако (cloud.php ?p=/netcfg) вошедшим аккаунтом или с ключом Кати; обновляем раз в 6 ч.
    -> "" — получили (или ещё свежий), иначе текст ошибки. */
 async function dwProxyFetch(force) {
   if (!S.net.katya3) return "";
   if (!force && S.net.katya3_secret && Date.now() - (S.net.katya3_at || 0) < 6 * 36e5) return "";
   const c = dwProxyCred();
-  if (!c) return "прокси YaPro Katya_3 Осмысление выдаётся тем, кто вошёл аккаунтом katya3.local или подключил ключ YaPro Katya_3 Осмысление";
+  if (!c) return "прокси Кати выдаётся тем, кто вошёл аккаунтом katya3.local или подключил ключ Кати";
   try {
     const d = await cloudGet(c.base, c.token, "/netcfg");
     S.net.katya3_secret = normProxy(d.proxy || ""); S.net.katya3_at = Date.now(); saveS();
-    console.log("прокси YaPro Katya_3 Осмысление получен: " + hideProxy(S.net.katya3_secret));
+    console.log("прокси Кати получен: " + hideProxy(S.net.katya3_secret));
     return "";
   } catch (e) {
     // №1113: сайт ответил, что прокси не раздаётся (выключен администратором, а не сбой связи), — старый адрес больше не
-    // годится: с ним все запросы к YaPro Katya_3 Осмысление шли в мёртвый прокси, и обновить его было некому (запрос шёл туда же)
+    // годится: с ним все запросы к Кате шли в мёртвый прокси, и обновить его было некому (запрос шёл туда же)
     if (!e.net && S.net.katya3_secret) { S.net.katya3_secret = ""; S.net.katya3_at = 0; saveS(); }
-    console.log("прокси YaPro Katya_3 Осмысление не получен: " + e.message); return e.message;
+    console.log("прокси Кати не получен: " + e.message); return e.message;
   }
 }
 setTimeout(() => dwProxyFetch(false).catch(() => {}), 4000);
@@ -341,11 +341,11 @@ async function saveProxy(text, res, btn) {
   }
   btn && (btn.disabled = false);
   if (!ok) { S.net.proxy = old; applyProxy(); res.className = "res bad"; res.textContent = `через этот прокси katya3.local не открывается (${why}) — не сохраняю`; return false; }
-  saveS(); res.className = "res ok"; res.textContent = px ? "Готово: запросы к YaPro Katya_3 Осмысление идут через прокси." : "Прокси выключен — напрямую.";
+  saveS(); res.className = "res ok"; res.textContent = px ? "Готово: запросы к Кате идут через прокси." : "Прокси выключен — напрямую.";
   const inp = $("#px-in"); if (inp) inp.value = hideProxy(px);
   return true;
 }
-const blockedHint = () => S.net.proxy ? " Сейчас запросы к YaPro Katya_3 Осмысление идут через прокси — проверьте его: Настройки → Мозг → «Сеть»."
+const blockedHint = () => S.net.proxy ? " Сейчас запросы к Кате идут через прокси — проверьте его: Настройки → Мозг → «Сеть»."
   : " Если katya3.local у вас заблокирован провайдером — укажите прокси: Настройки → Мозг → «Сеть».";
 // реплики разговора: pref "history", хранятся последние 40 (вместе со свёрнутыми f:1 — см. ниже)
 let history = (() => { try { return JSON.parse(prefGet("history") || "[]"); } catch (e) { return []; } })();

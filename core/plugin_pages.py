@@ -7,9 +7,9 @@
   run()       — действие плагина НАПРЯМУЮ, без модели (кнопка «Выполнить» и мост своей страницы ui.html): только среди
                 серверов этого плагина (MCPManager.plugin_call) — чужое действие не вызвать; ответ разобран для показа:
                 JSON — данными, текст — Markdown, картинки — data:, пути к файлам — кнопками «Открыть»;
-  files()     — последние файлы плагина: его папка данных (KATYA3_PLUGIN_DATA), его папка в папке YaPro Katya_3 Осмысление (ui.folder,
+  files()     — последние файлы плагина: его папка данных (KATYA3_PLUGIN_DATA), его папка в папке Кати (ui.folder,
                 «Рисунки») и папки из его настроек (тип folder: «Папка с резюме»);
-  open_path() — открыть файл только внутри этих папок или папки YaPro Katya_3 Осмысление;
+  open_path() — открыть файл только внутри этих папок или папки Кати;
   ui_html()   — текст своей страницы плагина (ui.html) для фрейма-песочницы.
 Ключи облака и чужие настройки сюда не попадают: страница получает только значения настроек своего плагина."""
 
@@ -72,7 +72,7 @@ def roots(P, pid, ws_root):
     if ws:
         if p["ui"]["folder"]:
             out.append((ws / p["ui"]["folder"], p["ui"]["folder"]))
-        out.append((ws, "Папка YaPro Katya_3 Осмысление"))
+        out.append((ws, "Папка Катя"))
     vals = P.values(pid)
     for s in p["settings"]:
         v = str(vals.get(s["key"]) or "").strip()
@@ -82,8 +82,8 @@ def roots(P, pid, ws_root):
 
 
 def safe_path(P, pid, ws_root, path):
-    """Путь внутри папок плагина или папки YaPro Katya_3 Осмысление -> Path; иначе PageError. resolve() раскрывает «..» и ссылки до
-    проверки. Относительный путь — от папки YaPro Katya_3 Осмысление (как у ws_open), затем от папки данных плагина."""
+    """Путь внутри папок плагина или папки Кати -> Path; иначе PageError. resolve() раскрывает «..» и ссылки до
+    проверки. Относительный путь — от папки Кати (как у ws_open), затем от папки данных плагина."""
     raw = str(path or "").strip()
     if not raw or "\x00" in raw:
         raise PageError("не указан файл")
@@ -120,8 +120,8 @@ def files(P, pid, ws_root, limit=12):
     _plugin(P, pid)
     seen, items, folders = set(), [], []
     for root, label in roots(P, pid, ws_root):
-        if label == "Папка YaPro Katya_3 Осмысление" or not root.is_dir():
-            continue                                  # вся папка YaPro Katya_3 Осмысление — не «файлы плагина»: только его подпапка
+        if label == "Папка Катя" or not root.is_dir():
+            continue                                  # вся папка Катя — не «файлы плагина»: только его подпапка
         folders.append({"path": str(root), "label": label})
         n = 0
         for dp, dns, fns in os.walk(root):

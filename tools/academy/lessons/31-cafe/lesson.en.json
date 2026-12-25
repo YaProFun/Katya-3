@@ -149,14 +149,14 @@
    "id": "s11a",
    "scene": "how",
    "who": "katya",
-   "sub": "Studio, “Company”, “Business kits” — “Café and restaurant”. You can turn the computer off: it all runs on the YaPro Katya_3 Осмысление server.",
+   "sub": "Studio, “Company”, “Business kits” — “Café and restaurant”. You can turn the computer off: it all runs on the Катя server.",
    "tts": "Studio, Company, Business kits — Café and restaurant. You can turn the computer off: it all runs on the Deviar server."
   },
   {
    "id": "s12a",
    "scene": "end",
    "who": "katya",
-   "sub": "YaPro Katya_3 Осмысление — at katya3.local.",
+   "sub": "Катя — at katya3.local.",
    "tts": "Deviar — at deviar dot pro."
   },
   {

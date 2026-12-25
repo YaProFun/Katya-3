@@ -99,11 +99,11 @@ class Radar:
                 r.raise_for_status()
                 return r.text[:3_000_000]
         except (httpx.TimeoutException, httpx.ConnectError) as e:
-            # №690: у провайдера не открывается t.me (timed out) — та же страница через сервер YaPro Katya_3 Осмысление, если есть вход
+            # №690: у провайдера не открывается t.me (timed out) — та же страница через сервер Кати, если есть вход
             html = self._via_katya3(url)
             if html is None:
                 raise
-            log.info("📡 Радар: %s — напрямую не открылся (%s), прочитан через сервер YaPro Katya_3 Осмысление", url, type(e).__name__)
+            log.info("📡 Радар: %s — напрямую не открылся (%s), прочитан через сервер Кати", url, type(e).__name__)
             return html
 
     def _cloud(self, params):
@@ -130,7 +130,7 @@ class Radar:
 
     def read_vk(self, src):
         """Сообщество VK: читаем только открытую мобильную страницу (m.vk.com — посты в самой разметке). Ключей VK и
-        запросов к VK через сервер YaPro Katya_3 Осмысление нет (владелец 13.11: «держаться от этого сервиса подальше»). Пусто — VK прячет
+        запросов к VK через сервер Кати нет (владелец 13.11: «держаться от этого сервиса подальше»). Пусто — VK прячет
         записи от тех, кто не вошёл: понятное объяснение. -> материалы или ValueError("@vk_…")."""
         name = I.vk_name(src.get("url") or "")
         if not name:
@@ -216,11 +216,11 @@ class Radar:
         except LLMError as e:
             # №1245 (01.12): «в очереди висит несколько часов под сотню материалов, на трёх компьютерах» — их мозг (GigaChat)
             # на разбор по теме «СВО, контрразведка» отвечал пустотой (фильтр поставщика). Пустой ответ — пробуем облако
-            # YaPro Katya_3 Осмысление, если оно подключено вторым мозгом; нет — ошибка как была (материал отметится, очередь пойдёт дальше)
+            # Катя, если оно подключено вторым мозгом; нет — ошибка как была (материал отметится, очередь пойдёт дальше)
             alt = self._alt_profile(prof) if "без текста" in str(e) or "content_filter" in str(e) else None
             if not alt:
                 raise
-            log.info("📡 Радар: «%s» ответил пустотой — разбираю облаком YaPro Katya_3 Осмысление", prof.get("name") or prof.get("model"))
+            log.info("📡 Радар: «%s» ответил пустотой — разбираю облаком Кати", prof.get("name") or prof.get("model"))
             return "".join(stream_chat(dict(alt, max_tokens=max_tokens, disable_thinking=True), system, [{"role": "user", "content": user}]))
 
     def _alt_profile(self, prof):

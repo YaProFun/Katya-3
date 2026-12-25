@@ -62,7 +62,7 @@ HTML = """
         f'<div class="pi todo" id="p{i}"><i>✓</i>{t}</div>' for i, t in enumerate(PLAN)) + """<div class="pb"><i id="pbar"></i></div></div></div>
   <div class="layer" id="L-phone"><div id="phone"><div class="scr"><h5>Мой день</h5><div class="tabs"><span>Дела</span><span>Заметки</span><span class="on">Сделанное</span></div>
     <div class="ta">Сделай презентацию о погоде на завтра</div><div class="go">Передать</div>
-    <div class="nt" id="pn">Компьютер выключен — делаю в облаке YaPro Katya_3 Осмысление, пришлю, когда будет готово</div></div></div></div>
+    <div class="nt" id="pn">Компьютер выключен — делаю в облаке Кати, пришлю, когда будет готово</div></div></div></div>
 """
 JS = """
   layer("L-left", T, s("problem").start + 0.2, s("end").start);

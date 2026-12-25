@@ -1,9 +1,9 @@
 //@ Телефон и веб-версия, часть 06: слух и голос (фразы по очереди, Tts.java).
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
 /* ---------- слух ----------
-   Распознаёт телефон (SpeechRecognizer) или сервер (свой или YaPro Katya_3 Осмысление Облако — GigaAM по ключу или аккаунту, cloudEars).
+   Распознаёт телефон (SpeechRecognizer) или сервер (свой или Катя Облако — GigaAM по ключу или аккаунту, cloudEars).
    Сторож sttGuard: распознаватель телефона бывает «есть, но молчит» (планшеты без сервисов Google — Huawei и др.):
-   не начал слушать за 4 с — переходим на сервер YaPro Katya_3 Осмысление насовсем (S.stt.auto) или честно говорим, что слуха нет;
+   не начал слушать за 4 с — переходим на сервер Кати насовсем (S.stt.auto) или честно говорим, что слуха нет;
    замолчал посреди (нет событий 15 с) или не отпускает после нажатия «стоп» — сами заканчиваем, кнопка не залипает. */
 let sttActive = false, heardPartial = "", sttWatch = null, sttStarted = false, sttVia = "", sttGen = 0, sttOnce = null, sttStartAgain = false;
 function sttGuard(ms, why) { clearTimeout(sttWatch); sttWatch = ms ? setTimeout(() => sttStall(why), ms) : null; }
@@ -12,7 +12,7 @@ function sttGuard(ms, why) { clearTimeout(sttWatch); sttWatch = ms ? setTimeout(
 let sttT0 = 0;                     // когда начали слушать — в журнал идёт, за сколько пришёл текст
 const clip = (t, n = 120) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
 const sttMine = (e) => e.g === undefined || e.g === sttGen;
-/* Распознавание YaPro Katya_3 Осмысление Облака: вход аккаунтом или ключ dw- и в облаке есть распознавание -> {url, key} или null. */
+/* Распознавание Катя Облака: вход аккаунтом или ключ dw- и в облаке есть распознавание -> {url, key} или null. */
 function cloudEars() {
   if (loggedIn() && S.accCloud && S.accCloud.stt) return { url: S.accCloud.base.split("?")[0] + "?p=", key: S.account.token };
   if (S.llm.cloud && S.llm.stt) return { url: cloudBase() + "?p=", key: S.llm.api_key };
@@ -24,7 +24,7 @@ function cloudEars() {
 let sttSysUntil = 0;
 /* Распознавание телефона (Google) — через интернет: на слабой мобильной сети (24.10, владелец: «не получилось услышать:
    нет сети для распознавания» через раз) оно обрывается, а сказанное пропадает. Теперь сбой сети — не ошибка на экране:
-   есть распознавание YaPro Katya_3 Осмысление — эту фразу слушает сервер (он ждёт дольше), два сбоя за 10 минут — сервер слушает 10 минут;
+   есть распознавание Катя — эту фразу слушает сервер (он ждёт дольше), два сбоя за 10 минут — сервер слушает 10 минут;
    нет — один тихий повтор «скажите ещё раз». */
 let sttNetUntil = 0, sttNetFails = [], sttNetRetryAt = 0;
 const STT_NET = [1, 2];                             // SpeechRecognizer.ERROR_NETWORK_TIMEOUT, ERROR_NETWORK
@@ -50,7 +50,7 @@ async function listen() {
   if (!server && !D.recognizer() && D.recognizerAny && D.recognizerAny()) D.useAnyRecognizer();   // №712: iPhone без входа — распознавание Safari
   if (!server && !D.recognizer()) {
     sttActive = false; setState("idle");
-    showBot("В этом устройстве нет распознавания речи. Войдите аккаунтом katya3.local (Настройки → Мозг): слушать будет сервер YaPro Katya_3 Осмысление, а ваша модель останется. Или напишите текстом.", "err"); return;
+    showBot("В этом устройстве нет распознавания речи. Войдите аккаунтом katya3.local (Настройки → Мозг): слушать будет сервер Кати, а ваша модель останется. Или напишите текстом.", "err"); return;
   }
   sttVia = server ? "server" : "system"; sttT0 = Date.now();
   plog("info", "слушаю: " + (server ? "сервер " + server.url.replace(/\?.*$/, "") : "распознавание телефона"));
@@ -84,7 +84,7 @@ function dictMore(t, cut) {
 }
 /* Сказанное голосом — с тем, что прикреплено в поле ввода (фото, файл): прикрепили скриншот и сказали «сохрани в
    заметки …» — он уходит вместе с фразой и попадает в заметку (отзыв 11.10: фото так и висело над полем). */
-// voice — сказано голосом (1.0.53, владелец 20.11 «скорость голоса»): облако отдаёт простой вопрос лёгкому мозгу (X-YaPro Katya_3 Осмысление-Voice)
+// voice — сказано голосом (1.0.53, владелец 20.11 «скорость голоса»): облако отдаёт простой вопрос лёгкому мозгу (X-YaPro_Katya_3-Voice)
 function askHeard(t) { if (gameVoice()) return gameHeard(t); const att = attached; attached = []; renderAtts(); return ask(t, att.length ? { attach: att, heard: true } : { voice: true, heard: true }); }   // heard — спросили голосом (№1340)
 const dictTake = (t) => { const all = ((dict ? dict + " " : "") + (t || "")).trim(); dict = ""; return all; };
 function sttStall(why) {
@@ -102,13 +102,13 @@ function sttStall(why) {
       S.stt.sysFails = (S.stt.sysFails || 0) + 1;
       if (S.stt.sysFails >= 2) {
         S.stt = { engine: "server", url: c.url, key: c.key, model: "gigaam", from_account: loggedIn(), auto: true };
-        toast("Распознавание этого устройства не отвечает — слушает сервер YaPro Katya_3 Осмысление", 4500);
+        toast("Распознавание этого устройства не отвечает — слушает сервер Кати", 4500);
       } else sttOnce = c;
       saveS();
       return listen();
     }
     setState("idle"); showYou("");
-    showBot("Распознавание речи этого устройства не отвечает. Войдите аккаунтом katya3.local (Настройки → Мозг): слушать будет сервер YaPro Katya_3 Осмысление, а ваша модель останется. Или напишите текстом.", "err");
+    showBot("Распознавание речи этого устройства не отвечает. Войдите аккаунтом katya3.local (Настройки → Мозг): слушать будет сервер Кати, а ваша модель останется. Или напишите текстом.", "err");
     return;
   }
   if (holdTalk) { dictMore(heardPartial, true); return; }
@@ -144,7 +144,7 @@ N.on("stt_result", e => {
 });
 /* Распознаватель телефона слышит не по-русски (№253: телефон без русской прошивки — «настойчиво пытается распознать
    английский и китайский»): иероглифы или несколько латинских слов без единой русской буквы. Такое Кате не отдаём:
-   первый раз — переспрашиваем, и этот вопрос слушает сервер YaPro Katya_3 Осмысление; второй раз подряд — сервер слушает насовсем
+   первый раз — переспрашиваем, и этот вопрос слушает сервер Кати; второй раз подряд — сервер слушает насовсем
    (как при «распознаватель не отвечает»). Сервера нет — честно говорим, что делать. Русское слово — счётчик к нулю. */
 const STT_CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 // английский в порядке, когда он второй язык («Понимать английскую речь») или язык самого приложения (0.96)
@@ -157,12 +157,12 @@ function sttForeign(t) {
   const c = Date.now() < sttSysUntil ? null : cloudEars();
   if (!c) {
     setState("idle"); showYou(t);
-    showBot("Распознавание этого телефона слышит не по-русски. Подключите YaPro Katya_3 Осмысление в «Мозге» (вход аккаунтом katya3.local или мозг YaPro Katya_3 Осмысление) — слушать будет сервер YaPro Katya_3 Осмысление. Или поставьте «Распознавание речи от Google» и выберите в нём русский.", "err");
+    showBot("Распознавание этого телефона слышит не по-русски. Подключите Катю в «Мозге» (вход аккаунтом katya3.local или мозг Кати) — слушать будет сервер Кати. Или поставьте «Распознавание речи от Google» и выберите в нём русский.", "err");
     return true;
   }
   if (S.stt.notRu >= 2) {
     S.stt = { engine: "server", url: c.url, key: c.key, model: "gigaam", from_account: loggedIn(), auto: true, notRu: 0 }; saveS();
-    toast("Распознавание телефона слышит не по-русски — теперь слушает сервер YaPro Katya_3 Осмысление. Скажите ещё раз.", 6000);
+    toast("Распознавание телефона слышит не по-русски — теперь слушает сервер Кати. Скажите ещё раз.", 6000);
   } else { sttOnce = c; toast("Не разобрала по-русски — скажите ещё раз", 3500); }
   setState("idle"); showYou("");
   setTimeout(() => { if (state === "idle" && !busy) listen(); }, 500);
@@ -184,18 +184,18 @@ N.on("stt_error", e => {
   }
   sttRetry = 0;
   // №974: 13 у Android — «язык распознавания недоступен» (Speech.java уже попробовал без выбора языка), а не веб-версия:
-  // ниже — как любой отказ распознавателя телефона (сервер YaPro Katya_3 Осмысление, если есть), с понятной причиной
+  // ниже — как любой отказ распознавателя телефона (сервер Кати, если есть), с понятной причиной
   if (sttVia === "system" && e.code === 13 && D.web) {          // браузер: своего распознавания на деле нет (веб-версия, webbridge.js)
     plog("warn", "распознавание браузера недоступно: " + (e.msg || ""));
     const c = Date.now() < sttSysUntil ? null : cloudEars();
     if (c) { S.stt = { engine: "server", url: c.url, key: c.key, model: "gigaam", from_account: loggedIn(), auto: true }; saveS();
-      toast("В этом браузере своего распознавания нет — слушает сервер YaPro Katya_3 Осмысление", 4500); setState("idle"); return listen(); }
+      toast("В этом браузере своего распознавания нет — слушает сервер Кати", 4500); setState("idle"); return listen(); }
     setState("idle"); showYou("");
-    showBot("В этом браузере распознавание речи не работает (так у Chrome и Chromium на Linux, у Firefox). Войдите аккаунтом katya3.local или подключите YaPro Katya_3 Осмысление Облако в «Мозге» — слушать будет сервер YaPro Katya_3 Осмысление. Или откройте в Edge, Яндекс Браузере, Safari. Пока можно писать текстом.", "err");
+    showBot("В этом браузере распознавание речи не работает (так у Chrome и Chromium на Linux, у Firefox). Войдите аккаунтом katya3.local или подключите Катю Облако в «Мозге» — слушать будет сервер Кати. Или откройте в Edge, Яндекс Браузере, Safari. Пока можно писать текстом.", "err");
     return;
   }
   plog([6, 7, 5].includes(e.code) ? "info" : "warn", `распознавание (${sttVia}): ${e.code === 6 ? "речи не было" + (/громкость/.test(e.msg || "") ? " — " + String(e.msg).replace(/^[^(]*/, "") : "") : e.code === 7 ? "не расслышал" : "ошибка " + (e.code ?? "") + " " + (e.msg || "")}`);
-  // распознаватель телефона сломался, не начав слушать (не запустился, нет сервиса, сеть) — слушает сервер YaPro Katya_3 Осмысление
+  // распознаватель телефона сломался, не начав слушать (не запустился, нет сервиса, сеть) — слушает сервер Кати
   if (sttVia === "system" && !sttStarted && ![6, 7].includes(e.code) && cloudEars() && Date.now() >= sttSysUntil) { sttActive = true; sttStartAgain = true; sttStall("start"); return; }   // ответил ошибкой — не завис: сразу сервер (№1128 — только для молчания)
   // сервер не пустил (кончились талеры, лимит, ключ) — слушает сам телефон; сказанное пропало, просим повторить
   if (sttVia === "server" && STT_DENIED.test(String(e.msg || ""))) {
@@ -225,9 +225,9 @@ N.on("stt_error", e => {
     const now = Date.now(); sttNetFails = sttNetFails.filter(t => now - t < 600e3).concat(now); vCount("stt_net");
     const c = Date.now() < sttSysUntil ? null : cloudEars();
     if (c) {
-      if (sttNetFails.length >= 2) { sttNetUntil = now + 600e3; plog("warn", "распознавание телефона: сеть сбоит — 10 минут слушает сервер YaPro Katya_3 Осмысление"); }
+      if (sttNetFails.length >= 2) { sttNetUntil = now + 600e3; plog("warn", "распознавание телефона: сеть сбоит — 10 минут слушает сервер Кати"); }
       else sttOnce = c;
-      toast("Распознавание телефона потеряло сеть — слушает сервер YaPro Katya_3 Осмысление. Скажите ещё раз.", 4000);
+      toast("Распознавание телефона потеряло сеть — слушает сервер Кати. Скажите ещё раз.", 4000);
       setState("idle"); showYou(""); setTimeout(() => { if (state === "idle" && !busy) listen(); }, 500);
       return;
     }
@@ -275,20 +275,21 @@ function voiceOpts(voices, cur) {
   return voices.map(v => { const m = voiceIsMale(v);
     return `<option value="${esc(v.name)}" ${v.name === cur ? "selected" : ""}>${esc(v.name.replace(/^ru-ru-x-|-local|-network/g, ""))}${m === true ? " · муж." : m === false ? " · жен." : ""}${v.offline ? "" : " · сеть"}</option>`; }).join("");
 }
-/* Голос YaPro Katya_3 Осмысление Облака (озвучка по аккаунту или ключу dw-, если она включена в облаке): {url, key} или null.
-   Говорит, когда выбран («Голос YaPro Katya_3 Осмысление») или когда в устройстве нет русского голоса. Голос — свой у каждого персонажа. */
+/* Голос Кати Облака (озвучка по аккаунту или ключу dw-, если она включена в облаке): {url, key} или null.
+   Говорит, когда выбран («Голос Кати») или когда в устройстве нет русского голоса. Голос один — Катин (№1521). */
 function cloudVoice() {
   if (loggedIn() && S.accCloud && S.accCloud.tts) return { url: S.accCloud.base.split("?")[0] + "?p=", key: S.account.token };
   if (S.llm.cloud && S.llm.tts) return { url: cloudBase() + "?p=", key: S.llm.api_key };
-  // №928/№363 (20.11): мозг — своя модель по API, а слух — облако YaPro Katya_3 Осмысление своим ключом: голос пропадал совсем, если в телефоне
+  // №928/№363 (20.11): мозг — своя модель по API, а слух — облако Кати своим ключом: голос пропадал совсем, если в телефоне
   // нет своего синтеза речи (помогала только установка «Синтеза речи Google»). Тот же ключ облака озвучит ответы
   if (S.stt.engine === "server" && S.stt.key && /cloud\.php/.test(S.stt.url || "")) return { url: String(S.stt.url).split("?")[0] + "?p=", key: S.stt.key };
   return null;
 }
-/* Голос устройства для героя или героини. Выбран в настройках — он. Иначе подбираем сами: признак пола у голоса (у части
-   движков он есть) или голоса Google по имени (ru-ru-x-rud/ruf — мужские, ruc/rue — женские). -> {name, pitch}: нашёлся
-   голос нужного пола — без подстройки высоты; нет — один голос на всех, героям чуть ниже, героиням чуть выше (как раньше). */
-const EL_VOICES = { f: "EXAVITQu4vr4xnSDxMaL", m: "JBFqnCBsd6RMkjVDRZzb" };   // ElevenLabs по умолчанию: Sarah и George
+/* Голос устройства — один, Катин (№1521: раньше был отдельный для героев и героинь). Выбран в настройках — он.
+   Иначе подбираем женский голос сами: признак пола у голоса (у части движков он есть) или голоса Google по имени
+   (ru-ru-x-ruf/ruc/rue — женские, rud — мужской; voiceIsMale). Нашёлся — без подстройки высоты; нет — единственный
+   голос чуть выше (1.12), как раньше для героинь. */
+const EL_VOICE = "EXAVITQu4vr4xnSDxMaL";   // ElevenLabs по умолчанию — Sarah, голос Кати (George больше не нужен: героев нет)
 let voicesCache = null;
 function deviceVoices() {
   if (!voicesCache) { try { voicesCache = JSON.parse(D.voices() || "[]"); } catch (e) { voicesCache = []; } }
@@ -302,14 +303,12 @@ function voiceIsMale(v) {
   if (/-x-ru[ce]-/i.test(v.name)) return false;
   return null;
 }
-function sysVoiceFor(gender) {
-  const male = gender !== "female";
-  const own = male ? S.tts.sys_voice_m : S.tts.sys_voice;
-  if (own) return { name: own, pitch: 1.0 };
+function sysVoiceFor() {
+  if (S.tts.sys_voice) return { name: S.tts.sys_voice, pitch: 1.0 };
   const vs = deviceVoices(), pick = (want) => (vs.find(v => voiceIsMale(v) === want && v.offline) || vs.find(v => voiceIsMale(v) === want));
-  if (male) { const v = pick(true); if (v) return { name: v.name, pitch: 1.0 }; }
-  else if (!S.tts.sys_voice) { const v = pick(false); if (v) return { name: v.name, pitch: 1.0 }; }
-  return { name: S.tts.sys_voice || "", pitch: male ? 0.92 : 1.12 };
+  const v = pick(false);                                   // женский голос устройства для Кати
+  if (v) return { name: v.name, pitch: 1.0 };
+  return { name: "", pitch: 1.12 };
 }
 let volWarned = false, volMuted = "", volMutedAt = 0;
 function volCard() {
@@ -348,15 +347,14 @@ function say(text, retry = 0) {
   }
   const id = "s" + (++sayN); sayLeft++;
   turnTime("said");
-  // эмоции (19.11, как core/tone.py): тон фразы — голосу YaPro Katya_3 Осмысление манерой, всем — чуть темп, лицу — улыбка или без
+  // эмоции (19.11, как core/tone.py): тон фразы — голосу Кати манерой, всем — чуть темп, лицу — улыбка или без
   const tn = window.Katya3Tone && S.tts.tone !== false ? Katya3Tone.toneOf(t, Katya3Tone.moodOf(typeof turnAsk === "string" ? turnAsk : "")) : null;
   const tsp = tn ? Katya3Tone.speedOf(tn) : 1;
   if (tn) window.KATYA3_TONE = { tone: tn, at: Date.now() };
   const cv = (S.tts.engine === "cloud" || (S.tts.engine === "system" && !ttsOk())) ? cloudVoice() : null;
   const srvDown = Date.now() - srvVoiceDownAt < 600e3 && ttsOk();   // голос сервера не ответил — 10 минут свой (1.0.95: было 2 — при отключении света каждая фраза ждала отказа)
-  const fem = persona().gender === "female";
-  if (S.tts.engine === "eleven" && S.tts.el_key) {           // ElevenLabs своим ключом: голос героя или героини
-    const vid = (fem ? S.tts.el_voice_f : S.tts.el_voice_m) || EL_VOICES[fem ? "f" : "m"];
+  if (S.tts.engine === "eleven" && S.tts.el_key) {           // ElevenLabs своим ключом: один голос Кати (№1521: без «героя/героини»)
+    const vid = String(S.tts.el_voice || "").trim() || EL_VOICE;
     D.speakRemote(id, `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vid)}?output_format=mp3_44100_128`, "xi-api-key:" + S.tts.el_key,
       JSON.stringify({ text: t, model_id: S.tts.el_model || "eleven_flash_v2_5", voice_settings: { speed: Math.max(0.7, Math.min(1.2, +S.tts.rate || 1)) } }));
   } else if (!srvDown && ((S.tts.engine === "server" && S.tts.url) || cv)) {
@@ -365,17 +363,18 @@ function say(text, retry = 0) {
     // старая служба голосов читала цифры странно («ствисе», отзыв 16.10), а новая сделает это сама — дважды не мешает
     const said = window.Katya3Speech && !isEnglish(t) ? (Katya3Speech.norm(t, false) || t) : t;   // английское — как есть: сервер сам узнаёт язык
     const u = cv ? cv.url : S.tts.url, url = u.replace(/\/+$/, "") + (/speech$/.test(u) ? "" : "/audio/speech");
-    const body = cv ? Object.assign({ model: "tts-1", input: said, voice: persona().voice_remote || (persona().gender === "female" ? "serena" : "aiden"), persona: persona().id || "", response_format: "wav", speed: (+S.tts.rate || 1) * tsp },
+    const body = cv ? Object.assign({ model: "tts-1", input: said, voice: persona().voice_remote || "serena", persona: persona().id || "", response_format: "wav", speed: (+S.tts.rate || 1) * tsp },
       tn ? { instruct: Katya3Tone.INSTRUCT[tn] } : {})
-      : { model: S.tts.model || "tts-1", input: said, voice: (fem ? S.tts.voice : (S.tts.voice_m || S.tts.voice)) || "alloy", persona: persona().id || "", response_format: "mp3" };
-    const sv0 = sysVoiceFor(persona().gender);
+      // №1521: один голос Кати — S.tts.voice (прежний voice_m/voice_f миграция уже свернула в него); пусто — «alloy», как было
+      : { model: S.tts.model || "tts-1", input: said, voice: String(S.tts.voice || "").trim() || "alloy", persona: persona().id || "", response_format: "mp3" };
+    const sv0 = sysVoiceFor();
     if (D.speakRemoteFb && ttsOk())     // запасной голос — в той же очереди, по порядку (отчёт №93: два голоса разом)
       D.speakRemoteFb(id, url, cv ? cv.key : (S.tts.key || ""), JSON.stringify(body), JSON.stringify({ text: t, rate: +S.tts.rate || 1.0, pitch: sv0.pitch, voice: sv0.name || "" }));
     else D.speakRemote(id, url, cv ? cv.key : (S.tts.key || ""), JSON.stringify(body));
   } else if (srvDown && sayTexts.size && D.speakRemoteFb) {
     // сервер голоса только что подвёл, а его фразы ещё звучат — эту голосом телефона, но в той же очереди, после них
     sayLeft++;                                               // придут два «готово»: запасной фразы и самой
-    const sv = sysVoiceFor(persona().gender);
+    const sv = sysVoiceFor();
     D.speakRemoteFb(id, "", "", "", JSON.stringify({ text: t, rate: +S.tts.rate || 1.0, pitch: sv.pitch, voice: sv.name || "" }));
   } else {
     if (!ttsOk()) {
@@ -383,7 +382,7 @@ function say(text, retry = 0) {
       if (!voiceWarned && !D.mock) { voiceWarned = true; plog("warn", "голоса нет: в устройстве нет русского синтеза речи, озвучка облака " + (cloudVoice() ? "есть, но не выбрана" : "не включена") + " — отвечаю текстом"); toast("В устройстве нет русского голоса — отвечаю текстом. Как включить голос — Настройки → Слух и голос.", 6000); }
       return;
     }
-    const sv = sysVoiceFor(persona().gender);                 // героям — мужской голос устройства, героиням — женский
+    const sv = sysVoiceFor();                                 // №1521: один голос устройства — Катин (женский)
     if ((isEnglish(t) || (appEn() && !/[а-яё]/i.test(t))) && D.speakLang) D.speakLang(id, t, S.tts.rate || 1.0, sv.pitch, "", true, "en-US");   // по-английски — английским голосом (приложение по-английски — и короткое «OK.»)
     else D.speak(id, t, (S.tts.rate || 1.0) * tsp, sv.pitch, sv.name, true);
   }
@@ -408,7 +407,7 @@ N.on("tts_error", e => {
   if (t && ttsOk()) {                                   // эта фраза — голосом телефона, а не тишина
     srvVoiceDownAt = Date.now(); sayLeft++;
     if (!e.fallback) {                                       // старое приложение: запасной голос говорим сами
-      const sv = sysVoiceFor(persona().gender);
+      const sv = sysVoiceFor();
       D.speak("f" + e.id, t, S.tts.rate || 1.0, sv.pitch, sv.name, true);
     }
     if (Date.now() - srvVoiceWarnAt > 600e3) { srvVoiceWarnAt = Date.now(); toast("Голос сервера сейчас недоступен — говорю голосом телефона", 5000); }

@@ -132,9 +132,9 @@ def ensure(module, on_status=None, run=subprocess.run):
 def fix_hint():
     """Как поставить библиотеки заново — словами для этой системы."""
     if os.name == "nt":
-        return "переустановите YaPro Katya_3 Осмысление поверх (установщик с katya3.local) — библиотеки поставятся заново"
+        return "переустановите Катя поверх (установщик с katya3.local) — библиотеки поставятся заново"
     if sys.platform == "darwin" and ".app/Contents/" in str(APP_DIR):
-        return "скачайте YaPro Katya_3 Осмысление для Mac с katya3.local заново и перетащите в «Программы» с заменой — библиотеки внутри приложения"
+        return "скачайте Катю для Mac с katya3.local заново и перетащите в «Программы» с заменой — библиотеки внутри приложения"
     if str(APP_DIR).startswith("/opt/katya3"):
         return "в терминале: sudo /opt/katya3/katya3-env — поставит библиотеки заново"
     return "в терминале: pip install -r requirements.txt"

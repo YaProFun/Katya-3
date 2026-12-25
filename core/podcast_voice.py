@@ -75,7 +75,7 @@ class VoiceMixin:
         speed = float((self.host.s.get("tts") or {}).get("speed") or 1.0)
         chains = {k: self._chain(v) for k, v in voices.items()}
         if not any(chains.values()):
-            raise PodcastError("нет голоса, чтобы озвучить: подключите «Голос YaPro Katya_3 Осмысление» (студия → «Голос») или скачайте голос Piper")
+            raise PodcastError("нет голоса, чтобы озвучить: подключите «Голос Кати» (студия → «Голос») или скачайте голос Piper")
         locked = {}
         res = [None] * len(lines)
         failed = []
@@ -190,7 +190,7 @@ class VoiceMixin:
         m = job["meta"]
         a, b = m["hosts"]["a"]["name"], m["hosts"]["b"]["name"]
         src = ", ".join(s.get("title") or s.get("name") for s in m.get("sources") or [] if not s.get("skipped"))
-        head = [f"# {m.get('title')}", "", f"Подкаст YaPro Katya_3 Осмысление · ведут {a} и {b} · {STYLES[m['style']].lower()} · "
+        head = [f"# {m.get('title')}", "", f"Подкаст Катя · ведут {a} и {b} · {STYLES[m['style']].lower()} · "
                 f"{fmt_dur(m.get('duration')) if m.get('duration') else str(m['minutes']) + ' мин'}"]
         if src:
             head += ["", f"Материал: {src}"]

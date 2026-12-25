@@ -1,6 +1,6 @@
 //@ Телефон и веб-версия, часть 16: синхронизация с компьютером через облако.
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
-/* ---------- синхронизация с компьютером через облако YaPro Katya_3 Осмысление (cloud.php ?p=/sync) ----------
+/* ---------- синхронизация с компьютером через облако Кати (cloud.php ?p=/sync) ----------
    Напоминания и будильники, заметки, расходы, память «Обо мне» — одинаковые на телефоне и компьютере. Раз в минуту, пока
    приложение открыто, при открытии и сразу после своих изменений: отправляем то, что поменялось с прошлого раза
    (отпечатки — в pref «sync»), и забираем чужое. Одну запись правили на двух устройствах — остаётся более поздняя правка.
@@ -36,12 +36,12 @@ function e2eEnable(on) {
   syncSoon();
 }
 let syncTimer = null, syncBusy = false, syncStatus = { ok: null, at: 0, error: "", devices: [], counts: {} };
-/* Чьи данные: аккаунт katya3.local (если вошли) или ключ YaPro Katya_3 Осмысление (dw-…). Есть и то и другое — ключ уходит в link
+/* Чьи данные: аккаунт katya3.local (если вошли) или ключ Кати (dw-…). Есть и то и другое — ключ уходит в link
    (X-Sync-Link): сервер связывает их в одно пространство. -> {token, link, base, via} или null — синхронизировать нечем. */
 function syncCred() {
   const key = S.llm.cloud && !S.llm.account && /^dw-/.test(S.llm.api_key || "") ? S.llm.api_key : (S.sync && S.sync.key) || "";
   if (loggedIn()) return { token: S.account.token, link: key, base: ((S.accCloud && S.accCloud.base) || siteUrl("dwrapp/cloud.php")).split("?")[0], via: "аккаунт " + (S.account.login || "") };
-  if (key) return { token: key, link: "", base: (S.llm.cloud ? cloudBase() : CLOUD_URL).split("?")[0], via: "ключ YaPro Katya_3 Осмысление …" + key.slice(-4) };
+  if (key) return { token: key, link: "", base: (S.llm.cloud ? cloudBase() : CLOUD_URL).split("?")[0], via: "ключ Кати …" + key.slice(-4) };
   return null;
 }
 const syncSt = () => { try { return JSON.parse(prefGet("sync") || "") || null; } catch (e) { return null; } };
@@ -58,7 +58,7 @@ function syncChans() {
   if (homeOn()) { const h = S.sync.home; out.push({ key: "sync_home:" + (h.h || h.t), home: true, token: "home:" + h.h + ":" + h.t, link: "", base: (h.u || [])[0] || "", via: `напрямую по Wi-Fi с «${h.n || "компьютер"}»` }); }
   return out;
 }
-/* Главный канал (04.11): вход в YaPro Katya_3 Осмысление есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
+/* Главный канал (04.11): вход в Катю есть — облако (Wi-Fi тогда запасной, см. syncRun), нет — Wi-Fi. via — оба словами. */
 function syncChan() {
   const cs = syncChans(); if (!cs.length) return null;
   return cs.length > 1 ? Object.assign({}, cs[0], { via: cs[0].via + ` · дома ещё и по Wi-Fi с «${S.sync.home.n || "компьютер"}»`, both: true }) : cs[0];
@@ -235,7 +235,7 @@ function dayTurn(you, bot) {
 }
 function taskToPc(title, goal, to, extra) {
   if (!syncChan() || !S.sync.on) throw new Error("передать задачу компьютеру можно, когда включена синхронизация (Настройки → Ещё)");
-  // cloud — компьютера нет на связи: задачу сделает облако YaPro Katya_3 Осмысление (исполнитель на сервере, см. core/cloudrunner.py)
+  // cloud — компьютера нет на связи: задачу сделает облако Кати (исполнитель на сервере, см. core/cloudrunner.py)
   const q = qGet("taskq"); q.push(Object.assign({ id: "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), title: String(title || goal).slice(0, 80), goal: String(goal || title).slice(0, 4000), ts: Date.now() },
     to ? { to, from: devMyName() } : { cloud: true }, extra || {}));       // to — названный компьютер (0.56): облако и другие компьютеры её не берут
   qSet("taskq", q); syncSoon();
@@ -250,7 +250,7 @@ function docTaskBusy() {
     && fresh(Date.parse(x.updated || x.created || "") || 0));
   return t ? { title: t.title, status: t.status, question: t.question } : null;
 }
-const pcOnline = () => (syncStatus.devices || []).some(x => x.pc && x.name !== "Облако YaPro Katya_3 Осмысление" && Date.now() / 1000 - (x.seen || 0) < 180);
+const pcOnline = () => (syncStatus.devices || []).some(x => x.pc && x.name !== "Облако Кати" && Date.now() / 1000 - (x.seen || 0) < 180);
 const pcSeen = () => (syncStatus.devices || []).some(x => x.pc && Date.now() / 1000 - (x.seen || 0) < 14 * 86400);   // компьютер на связи (за 2 недели)
 const mindBody = (t) => String(t || "").replace(/^\s*#[^\n]*\n+/, "").replace(/^_[^\n]*_\s*\n+/gm, "").trim();
 /* конституция — правила (честность, подтверждение необратимого, «не помогаю вредить»): в самой подсказке (systemStable) */
@@ -403,7 +403,7 @@ function syncApply(it) {
   return true;
 }
 /* Обмен по всем каналам (04.11, жалоба: «смартфон видит только тот компьютер, с которым синхронизировал по Wi-Fi»):
-   вход в YaPro Katya_3 Осмысление есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
+   вход в Катю есть — облако главный канал, «Дома по Wi-Fi» запасной; данные уходят во все доступные каналы, у каждого
    своё состояние (pref «sync» — облако, «sync_home:<узел>» — Wi-Fi: rev и отпечатки idx не сбрасываются при смене),
    а очереди (dayturn, taskreq, task) — только в первый удавшийся: их забирает компьютер, второй раз в дневнике не нужно.
    Облако — первым и под syncBusy; Wi-Fi — следом, под своим homeBusy: облако его не ждёт (рецензия 04.11). Облако живо —
@@ -491,7 +491,7 @@ function syncDevice() {
   cl.device = "phone-" + Math.random().toString(36).slice(2, 12); cl.rev = cl.rev || 0; cl.idx = cl.idx || {}; cl.who = cl.who || "";
   prefSet("sync", JSON.stringify(cl)); return cl.device;
 }
-/* Новый канал (вход в YaPro Katya_3 Осмысление у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
+/* Новый канал (вход в Катю у того, кто был «Дома по Wi-Fi», или наоборот; перенос из «sync») раньше начинал с пустых
    отпечатков: всё уходило заново со временем «сейчас», перебивало правки других устройств и воскрешало удалённое
    (рецензия 04.11: расход, удалённый на «Рабочем», вернулся). Теперь его состояние засевается отпечатками другого канала
    (seed): ушло только то, что и правда изменилось, а из облака пришло всё, включая удаления. Чего в канале после полного
@@ -704,13 +704,13 @@ const wgLook = (w) => { const p = String(prefGet("widget_look") || ""); return W
 function widgetCard() {
   let w = {}; try { w = JSON.parse(D.widgetState ? D.widgetState() : "{}") || {}; } catch (e) { }
   if (w.on === undefined) return `<p class="hint" style="margin:0">Обновите приложение — в этой версии значка ещё нет.</p>`;
-  return `<div class="sw"><div>Значок на рабочем столе<small class="hint" style="display:block;margin:2px 0 0">одно нажатие — YaPro Katya_3 Осмысление слушает и записывает мысль в «Идеи» или ставит напоминание («напомни завтра в 10…»), потом сам уходит</small></div>
+  return `<div class="sw"><div>Значок на рабочем столе<small class="hint" style="display:block;margin:2px 0 0">одно нажатие — Катя слушает и записывает мысль в «Идеи» или ставит напоминание («напомни завтра в 10…»), потом сам уходит</small></div>
     <label class="tg"><input type="checkbox" id="wg-on" ${w.on ? "checked" : ""}><i></i></label></div>`
     + (w.on && w.look ? `<div class="sw wglook"><div>Вид<small class="hint" style="display:block;margin:2px 0 0">${WG_LOOKS.find(l => l[0] === wgLook(w))[2]}</small></div>
     <div class="seg" id="wg-look" role="radiogroup" aria-label="Вид значка">${WG_LOOKS.map(([id, t]) => `<button role="radio" data-l="${id}" class="${wgLook(w) === id ? "on" : ""}" aria-checked="${wgLook(w) === id}">${t}</button>`).join("")}</div></div>` : "")
     + (w.on ? (w.placed ? `<div class="res ok">На рабочем столе: ${w.placed}</div>`
       : w.pin ? `<button class="btn w" id="wg-pin" style="margin-top:8px">Добавить на рабочий стол</button><div class="res" id="wg-res"></div>`
-      : `<p class="hint" style="margin:8px 0 0">Добавить: долгое нажатие на рабочем столе → «Виджеты» → YaPro Katya_3 Осмысление → «Записать».</p>`) : "");
+      : `<p class="hint" style="margin:8px 0 0">Добавить: долгое нажатие на рабочем столе → «Виджеты» → Катя → «Записать».</p>`) : "");
 }
 function syncCard() {                             // 0.56: синхронизация и подключение устройств — во вкладке «Устройства» (devices.js)
   const c = syncChan(), st = syncStatus, t = st.at ? new Date(st.at) : null;

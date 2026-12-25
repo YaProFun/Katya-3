@@ -1,6 +1,6 @@
 """Плагин «Художник» — MCP-сервер (stdio). Владелец 30.10: «генеративной модели у нас нет, а было бы интересно, если бы
 Катя умела красиво рисовать». Катя рисует кодом — так, как рисует Claude: векторная картинка (SVG) или анимация на
-холсте (canvas). Плагин проверяет и чистит рисунок, сохраняет в «Рисунки» папки YaPro Katya_3 Осмысление и открывает в браузере страницу
+холсте (canvas). Плагин проверяет и чистит рисунок, сохраняет в «Рисунки» папки Кати и открывает в браузере страницу
 просмотра: «Сохранить PNG» (в обычном и двойном размере) и у анимации — «Записать видео» (WebM). Все работы — в
 «Галерее» (Рисунки/Галерея.html).
 
@@ -50,7 +50,7 @@ def settings():
 
 
 def folder():
-    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "YaPro Katya_3 Осмысление")
+    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "Катя")
     d = Path(os.path.expanduser(base)) / "Рисунки"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -433,7 +433,7 @@ def draw(title, svg, size="", replace=False):
     opener(page)
     return {"saved": str(d / f"{stem}.svg"), "page": str(page), "size": f"{w}×{h}", "elements": n, "notes": notes, "shown": True,
             "say": f"Рисунок «{stem}» открыт в браузере: там «Сохранить PNG». Все работы — студия → «Рисунки» и «Галерея» в папке "
-                   "YaPro Katya_3 Осмысление → «Рисунки». Скажи коротко, что нарисовала."}
+                   "Катя → «Рисунки». Скажи коротко, что нарисовала."}
 
 
 def animate(title, code, seconds=6, size="", background="#101218", replace=False):
@@ -453,14 +453,14 @@ def animate(title, code, seconds=6, size="", background="#101218", replace=False
     add_index(d, {"title": stem, "kind": "animation", "file": page.name, "page": page.name, "at": datetime.now().isoformat(timespec="seconds")})
     opener(page)
     return {"page": str(page), "size": f"{w}×{h}", "seconds": sec,
-            "say": f"Анимация «{stem}» открыта в браузере: там «Записать видео» и «Кадр PNG». Файл — «Рисунки» в папке YaPro Katya_3 Осмысление."}
+            "say": f"Анимация «{stem}» открыта в браузере: там «Записать видео» и «Кадр PNG». Файл — «Рисунки» в папке YaPro_Katya_3."}
 
 
 def photo(title, prompt, size="", replace=False):
-    """Картинка «как фото» генератором облака YaPro Katya_3 Осмысление (сервер из «Мощностей» с IMAGES=on). Нет генератора — понятная
+    """Картинка «как фото» генератором облака Кати (сервер из «Мощностей» с IMAGES=on). Нет генератора — понятная
     ошибка: модель рисует векторную (art_draw)."""
     if not (os.environ.get("KATYA3_CLOUD_URL") and os.environ.get("KATYA3_CLOUD_KEY")):
-        raise ValueError("картинки «как фото» рисует облако YaPro Katya_3 Осмысление, а оно не подключено — нарисуй векторную картинку (art_draw)")
+        raise ValueError("картинки «как фото» рисует облако Кати, а оно не подключено — нарисуй векторную картинку (art_draw)")
     prompt = str(prompt or "").strip()
     if len(prompt) < 3:
         raise ValueError("нужно описание картинки по-английски (prompt)")
@@ -472,10 +472,10 @@ def photo(title, prompt, size="", replace=False):
         data = sitecall.call("/images/generations", {"prompt": prompt, "size": sz}, timeout=300)
     except sitecall.SiteError as e:
         msg = str(e)
-        # №502 (03.11: «Нет такого адреса: /images/generations») — сайт YaPro Katya_3 Осмысление старше 0.77 или генератор не подключён:
+        # №502 (03.11: «Нет такого адреса: /images/generations») — сайт Кати старше 0.77 или генератор не подключён:
         # не ошибка человеку, а честно — фото пока нет, рисую векторно
         if e.code in (404, 503) or "Нет такого адреса" in msg or "не подключён" in msg:
-            raise ValueError("картинки «как фото» на сервере YaPro Katya_3 Осмысление пока не включены — скажи об этом одной фразой и сразу "
+            raise ValueError("картинки «как фото» на сервере Кати пока не включены — скажи об этом одной фразой и сразу "
                              "нарисуй векторную картинку (art_draw) по тому же описанию") from e
         raise ValueError(msg if e.code else f"облако не ответило: {msg}") from e
     import base64
@@ -494,7 +494,7 @@ def photo(title, prompt, size="", replace=False):
     add_index(d, {"title": stem, "kind": "picture", "file": f"{stem}.png", "page": page.name, "at": datetime.now().isoformat(timespec="seconds")})
     opener(page)
     return {"saved": str(d / f"{stem}.png"), "page": str(page), "size": sz,
-            "say": f"Картинка «{stem}» открыта в браузере, файл — «Рисунки» в папке YaPro Katya_3 Осмысление. Скажи это одной фразой."}
+            "say": f"Картинка «{stem}» открыта в браузере, файл — «Рисунки» в папке YaPro_Katya_3. Скажи это одной фразой."}
 
 
 def gallery(open_it=True, q=""):
@@ -525,7 +525,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"title": {"type": "string"}, "code": {"type": "string"}, "seconds": {"type": "number"},
                                                       "size": {"type": "string"}, "background": {"type": "string"}, "replace": {"type": "boolean"}},
                      "required": ["title", "code"]}},
-    {"name": "art_photo", "description": "Картинка «как фото» (реалистичная, живопись, сложная сцена) генератором YaPro Katya_3 Осмысление: prompt — подробное "
+    {"name": "art_photo", "description": "Картинка «как фото» (реалистичная, живопись, сложная сцена) генератором YaPro_Katya_3: prompt — подробное "
      "описание ПО-АНГЛИЙСКИ (объект, обстановка, свет, стиль, ракурс). Без надписей. Генератора нет — рисуй art_draw.",
      "annotations": {"readOnlyHint": True, "title": "Фото-картинка"},
      "inputSchema": {"type": "object", "properties": {"title": {"type": "string"}, "prompt": {"type": "string"}, "size": {"type": "string"},

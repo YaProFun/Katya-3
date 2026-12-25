@@ -31,7 +31,7 @@ def _host(url):
 
 
 def _where(url, cloud=False):
-    """-> here (этот компьютер) | home (домашняя сеть) | katya3 (серверы YaPro Katya_3 Осмысление) | service (чужой сервис) | none."""
+    """-> here (этот компьютер) | home (домашняя сеть) | katya3 (серверы Кати) | service (чужой сервис) | none."""
     if cloud:
         return "katya3"
     h = _host(url)
@@ -75,7 +75,7 @@ def _stt(s, lo):
         w = _where(st["remote"]["base_url"])
         if lo and w in ("katya3", "service"):
             return {"where": "here", "name": "свой (на время стоп-крана)"}
-        return {"where": w, "name": "сервер YaPro Katya_3 Осмысление" if w == "katya3" else _host(st["remote"]["base_url"])}
+        return {"where": w, "name": "сервер Кати" if w == "katya3" else _host(st["remote"]["base_url"])}
     return {"where": "here", "name": "GigaAM" if st.get("engine") == "gigaam" else "Vosk"}
 
 
@@ -90,7 +90,7 @@ def _tts(s, lo):
         w = _where(tt["remote"]["base_url"])
         if lo and w in ("katya3", "service"):
             return {"where": "here", "name": "свой (на время стоп-крана)"}
-        return {"where": w, "name": "сервер YaPro Katya_3 Осмысление" if w == "katya3" else _host(tt["remote"]["base_url"])}
+        return {"where": w, "name": "сервер Кати" if w == "katya3" else _host(tt["remote"]["base_url"])}
     return {"where": "here", "name": {"piper": "Piper", "espeak": "eSpeak"}.get(e, "Vosk TTS")}
 
 

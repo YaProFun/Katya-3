@@ -2,14 +2,14 @@
    добавить, и повлиять на рейтинг голосом; сделанные — со страницами и поиском»). Лист #sh-ideas из «Всё» и «Настройки» → «Идеи Кати»:
    «Опишите идею» (похожие — сразу, поддержать голосом; нет — «Предложить»), вкладки «Будем делать» / «Сделано» / «Мои»,
    поиск, «Ещё» (страницы). Сайт: cloud.php ?p=/ideas, /ideas/similar, /ideas/vote, /ideas/new; голос — с устройства
-   (X-YaPro Katya_3 Осмысление-Dev — devId(), сайт хранит отпечаток). Новое в плане с прошлого раза — «новое» (pref idea_seen). */
+   (X-YaPro_Katya_3-Dev — devId(), сайт хранит отпечаток). Новое в плане с прошлого раза — «новое» (pref idea_seen). */
 "use strict";
 const IDEA_SVG = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 const IDV = { tab: "plan", q: "", page: 1, items: [], d: null, sim: [], seen: +(prefGet("idea_seen") || 0), simT: 0, findT: 0, busy: false };
 const ideaBase = () => CLOUD_URL.split("?")[0];
 async function ideaCall(path, params, body) {
   const qs = Object.entries(params || {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => "&" + k + "=" + encodeURIComponent(v)).join("");
-  const r = await http(body ? "POST" : "GET", ideaBase() + "?p=" + path + qs, { headers: { "X-YaPro Katya_3 Осмысление-Dev": devId(), "Content-Type": "application/json" }, body: body || null, timeout: 15000 });
+  const r = await http(body ? "POST" : "GET", ideaBase() + "?p=" + path + qs, { headers: { "X-YaPro_Katya_3-Dev": devId(), "Content-Type": "application/json" }, body: body || null, timeout: 15000 });
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status >= 400) throw new Error((d.error && d.error.message) || "сайт ответил " + r.status);
   return d;

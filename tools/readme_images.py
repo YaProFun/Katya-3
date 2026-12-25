@@ -165,7 +165,7 @@ def page(ps):
     web = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg>'
     banner = f"""<div class="scene" id="banner">
   <div class="left">
-    <h1>YaPro Katya_3 Осмысление</h1>
+    <h1>YaPro_Katya_3</h1>
     <div class="sub">Голосовая помощница, с которой просто разговаривают</div>
     <div class="talk"><span class="b you">Катя, что у меня в среду?</span><span class="b her">В 15:00 — встреча с подрядчиком. Напомнить за час?</span></div>
   </div>
@@ -206,8 +206,8 @@ def page(ps):
   {node(40, 122, "#78DBFF", "pc", "Компьютер", "Виджет и студия: слух, голос, руки, большие задачи и код.")}
   {node(40, 264, "#B78CFF", "phone", "Телефон", "Android: голос, напоминания, деньги, радио, руки в приложениях.")}
   {node(40, 406, "#4BE3A1", "server", "Свой сервер", "Тот же пакет — помощник на связи круглосуточно.")}
-  <div class="glass n hub" style="left:326px; top:252px; --c:#FF7AC6"><div class="t"><i>{ICON['cloud']}</i>katya3.local</div><p>Аккаунт и синхронизация. Модели YaPro Katya_3 Осмысление, если своей нет. Задачи с телефона, когда компьютер выключен.</p></div>
-  {node(612, 152, "#FFB547", "brain", "Любая модель", "Своя: vLLM, Ollama, LM Studio. Облачная: OpenAI, Claude, OpenRouter, YaPro Katya_3 Осмысление.")}
+  <div class="glass n hub" style="left:326px; top:252px; --c:#FF7AC6"><div class="t"><i>{ICON['cloud']}</i>katya3.local</div><p>Аккаунт и синхронизация. Модели Катя, если своей нет. Задачи с телефона, когда компьютер выключен.</p></div>
+  {node(612, 152, "#FFB547", "brain", "Любая модель", "Своя: vLLM, Ollama, LM Studio. Облачная: OpenAI, Claude, OpenRouter, YaPro_Katya_3.")}
   {node(612, 392, "#60A5FA", "chat", "Мессенджеры", "Telegram и MAX — ещё один способ поговорить с ней.")}
   <span class="lbl" style="left:250px; top:236px">синхронизация</span>
   <span class="lbl" style="left:556px; top:262px">думает</span>

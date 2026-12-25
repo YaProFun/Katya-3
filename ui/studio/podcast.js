@@ -116,7 +116,7 @@ function pdEstimate() {
     if (e.talers != null) {
       price = `Обойдётся примерно в ${pdNum(Math.max(e.talers, 0.001), 3)} талера`
         + (e.rub != null ? ` (≈ ${pdNum(Math.max(e.rub, 0.1), 1)} ₽)` : "") + (e.answers ? `, как ${e.answers} ${pdWord(e.answers, "обычный ответ", "обычных ответа", "обычных ответов")} Кати` : "") + ". ";
-    } else price = "Своя модель — облако YaPro Katya_3 Осмысление не тратится. ";
+    } else price = "Своя модель — облако Кати не тратится. ";
     el.className = "pd-cost" + (e.short ? " bad" : e.long ? " warn" : "");
     el.textContent = (e.short ? "На ИИ-балансе может не хватить. " : "") + price + wait + (e.long && !e.short ? " Длинный выпуск — можно заняться своими делами, я скажу, когда готово." : "");
   }, 350);

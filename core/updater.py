@@ -2,7 +2,7 @@
 
 latest.json (его делает tools/publish_update.py):
 {
-  "name": "YaPro Katya_3 Осмысление", "version": "0.10.11", "date": "2026-10-01",
+  "name": "Катя", "version": "0.10.11", "date": "2026-10-01",
   "deb": "katya3-assistant_0.10.11_all.deb", "sha256": "…", "size": 2200000,
   "notes": "Что нового — коротко, Markdown",
   "mirrors": {"vosk_tts": "models/vosk-model-tts-ru-0.9-multi.zip"},  # упрощённый вид (только строки) — для старых версий
@@ -12,7 +12,7 @@ latest.json (его делает tools/publish_update.py):
     "vosk_tts":   {"url": "models/vosk-model-tts-ru-0.9-multi.zip", "sha256": "…", "name": "vosk-model-tts-ru-0.9-multi"},
     "piper":      {"url": "models/piper/", "files": {"ru_RU-denis-medium.onnx": "sha256…", …}}
   },
-  "windows": {"version": "…", "exe": "YaPro Katya_3 Осмысление-Setup-….exe", "sha256": "…"},              # свой раздел для Windows
+  "windows": {"version": "…", "exe": "YaPro_Katya_3-Setup-….exe", "sha256": "…"},              # свой раздел для Windows
   "mac": {"version": "…", "arm64": {"dmg": "…", "sha256": "…"}, "x86_64": {…}}           # Mac — по желанию (зеркало)
 }
 Пути — относительно latest.json (или полные адреса). Всё это делает tools/publish_update.py (--models); формат менять
@@ -35,9 +35,9 @@ latest.json (его делает tools/publish_update.py):
   («Скачиваю 0.82.2 — 45 % (с katya3.local)»). Устанавливает интерфейс (ui/app.py, он в сеансе рабочего стола): на Linux — pkexec apt-get
 install, GNOME спросит пароль.
 
-Mac: раздела "mac" в latest.json нет — сведения с GitHub: YaPro Katya_3 Осмысление-mac.json последнего выпуска открытой копии (его кладёт
+Mac: раздела "mac" в latest.json нет — сведения с GitHub: YaPro_Katya_3-mac.json последнего выпуска открытой копии (его кладёт
 задание mac в .github/workflows/mac.yml — версия, имя образа и sha256 для Apple Silicon и Intel); образ — с того же
-выпуска. Ставит ui/macui.py (подмена YaPro Katya_3 Осмысление.app на месте).
+выпуска. Ставит ui/macui.py (подмена YaPro_Katya_3.app на месте).
 """
 
 import hashlib
@@ -55,10 +55,10 @@ from urllib.parse import urljoin, urlparse
 
 WIN = os.name == "nt"
 MAC = sys.platform == "darwin"
-MAC_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro Katya_3 Осмысление-mac.json"
+MAC_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro_Katya_3-mac.json"
 # 1.0.67 (№1005: «Версия не обновляется» — katya3.local из сети человека не открывается, а значит, и о новой версии программа
 # не узнавала): сведения о последнем выпуске открытой копии — их кладёт её release.yml; адреса файлов в нём полные
-GH_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro Katya_3 Осмысление-latest.json"
+GH_JSON = "https://github.com/dwr-git/katya3-app/releases/latest/download/YaPro_Katya_3-latest.json"
 MAC_DL = "https://github.com/dwr-git/katya3-app/releases/download/"
 
 log = logging.getLogger("katya3.update")
@@ -223,7 +223,7 @@ WANT = "install.want"          # №1349: просьба поставить ск
 
 def want_install(state_dir, available):
     """Попросить интерфейс поставить скачанное обновление (№1349, 06.12: Windows без окон — WebView2 нет или виджет дважды
-    не загрузился; студия в браузере, плашки «Доступна версия…» нет, и YaPro Katya_3 Осмысление 1.1.9 неделю не мог обновиться). Окна есть —
+    не загрузился; студия в браузере, плашки «Доступна версия…» нет, и Катя 1.1.9 неделю не мог обновиться). Окна есть —
     ставит виджет по событию update_auto; окон нет — интерфейс видит этот файл и ставит сам. -> True, если записали."""
     if not available or not available.get("path"):
         return False
@@ -595,7 +595,7 @@ class Updater:
         return at
 
     def _check_mac(self, m, base, download=True, manual=True, wait=True):
-        """Mac: раздел "mac" latest.json (если сайт его публикует) или YaPro Katya_3 Осмысление-mac.json с GitHub -> как check()."""
+        """Mac: раздел "mac" latest.json (если сайт его публикует) или YaPro_Katya_3-mac.json с GitHub -> как check()."""
         try:
             info = mac_info(m.get("mac") or {}, base, mac_arch())
             if info is None:
@@ -606,7 +606,7 @@ class Updater:
         except Exception as e:  # noqa: BLE001
             if getattr(getattr(e, "response", None), "status_code", 0) == 404:
                 # №1508 (16.12, Mac: «уже обновиться не может… глючная штука»): выпуск на GitHub появляется раньше, чем
-                # собрана программа для Mac (сборка — 15–40 мин), и «последний» выпуск без YaPro Katya_3 Осмысление-mac.json давал 404 —
+                # собрана программа для Mac (сборка — 15–40 мин), и «последний» выпуск без Кати-mac.json давал 404 —
                 # в виджете красное «Не получилось проверить». Это не ошибка: обновления для Mac просто ещё нет
                 self.last["error"] = ""                  # «available» не трогаем: скачанное прежде обновление ждёт перезапуска
                 log.info("Обновления (Mac): новый выпуск для Mac ещё собирается — проверю позже")

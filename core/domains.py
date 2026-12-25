@@ -322,7 +322,7 @@ CLOSE_REPLACES = frozenset({"close_send", "close_read", "close_call"})
 
 def with_close(sub, close_spec):
     """«Близкие» (вычитание, 1.1.83) вместо «написать», «прочитать» и «позвонить» близкому. Охраны — у узких: сообщение
-    близкому после чужого текста — с «Выполнить?», файлы — по замку «только папка YaPro Katya_3 Осмысление»."""
+    близкому после чужого текста — с «Выполнить?», файлы — по замку «только папка Катя»."""
     return [close_spec] + [x for x in sub if spec_name(x) not in CLOSE_REPLACES and spec_name(x) != "close"]
 
 
@@ -649,10 +649,10 @@ def state_line(engine, dom):
             names = [str(p.get("name") or "")[:30] for p in st.get("people") or [] if p.get("name")]
             groups = [str(g.get("name") or "")[:30] for g in st.get("groups") or [] if g.get("name")]
             if not names and not groups:
-                return ("В «Близких» никого нет: написать или позвонить через YaPro Katya_3 Осмысление некому. Скажи это прямо и предложи пригласить "
+                return ("В «Близких» никого нет: написать или позвонить через Катю некому. Скажи это прямо и предложи пригласить "
                         "(студия → «Близкие» → «Пригласить»); не говори «передала».")
             return ("В «Близких»: " + ", ".join(names[:20]) + (f"; группы: {', '.join(groups[:6])}" if groups else "")
-                    + ". Кого здесь нет — тому через YaPro Katya_3 Осмысление не написать: скажи прямо, не говори «передала».")
+                    + ". Кого здесь нет — тому через Катю не написать: скажи прямо, не говори «передала».")
     except Exception:  # noqa: BLE001 — состояние не узнать — эксперт работает и без него
         return ""
     return ""

@@ -1,4 +1,4 @@
-"""Аккаунт сайта YaPro Katya_3 Осмысление: вход логином и паролем, вопросы к Знаниям пользователя.
+"""Аккаунт сайта Кати: вход логином и паролем, вопросы к Знаниям пользователя.
 
 Сервер (см. server/dwrapp/login.php):
   POST {сервер}/dwrapp/login.php  {"login", "password"}  → {"ok", "token", "user", "rag_url", "services"}
@@ -6,7 +6,7 @@
 services — адреса сервисов сайта для этого входа (stt, tts, tg, cloud, rag). Знания — api_rag (Bearer = api_token
 пользователя), ответ в формате chat.completion + rag_meta; список баз — api_scope рядом с ним.
 
-Храним в ~/.config/katya3/account.json (%APPDATA%\\YaPro Katya_3 Осмысление на Windows, права 0600) только адрес, логин и токен;
+Храним в ~/.config/katya3/account.json (%APPDATA%\\YaPro_Katya_3 на Windows, права 0600) только адрес, логин и токен;
 пароль не сохраняется. Токен в студию не отдаётся. Если katya3.local блокирует провайдер — запросы идут через прокси net.py.
 """
 
@@ -251,7 +251,7 @@ class Account:
         """Что можно подключить: свои папки, публичные библиотеки целиком и их разделы →
         {"bases": [{kind, id, label, docs, group…}], "docs": число документов}. Кэш на 5 минут (force — обойти)."""
         if not self.logged_in():
-            raise AccountError("не выполнен вход в аккаунт YaPro Katya_3 Осмысление (студия → «YaPro Katya_3 Осмысление.pro» → «Аккаунт katya3.local»)")
+            raise AccountError("не выполнен вход в аккаунт Кати (студия → «YaPro_Katya_3.pro» → «Аккаунт katya3.local»)")
         c = getattr(self, "_scope_cache", None)
         if c and not force and time.time() - c[0] < 300:
             return c[1]
@@ -305,7 +305,7 @@ class Account:
         → {"context", "sources", "images": [{url, title}…], "found": bool}. Для уточняющих вопросов сайту уходят
         4 последние реплики. Ничего не найдено — сайт пишет в ответе «ДАННЫЕ_НЕ_НАЙДЕНЫ»."""
         if not self.logged_in():
-            raise AccountError("не выполнен вход в аккаунт YaPro Katya_3 Осмысление")
+            raise AccountError("не выполнен вход в аккаунт Кати")
         msgs = [m for m in (history or []) if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str)][-4:]
         msgs.append({"role": "user", "content": question})
         body = {"messages": msgs, "stream": False, "_sid": APP_ID,
@@ -377,7 +377,7 @@ class Account:
         """Вопрос к Знаниям пользователя на сайте → {"answer", "sources"}: здесь отвечает сам сайт (в отличие от retrieve).
         401 отмечается в problem, чтобы студия предложила войти заново."""
         if not self.logged_in():
-            raise AccountError("не выполнен вход в аккаунт YaPro Katya_3 Осмысление (студия → «Аккаунт»)")
+            raise AccountError("не выполнен вход в аккаунт Кати (студия → «Аккаунт»)")
         question = (question or "").strip()
         if not question:
             raise AccountError("пустой вопрос")

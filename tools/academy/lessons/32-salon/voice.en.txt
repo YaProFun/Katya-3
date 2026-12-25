@@ -35,8 +35,8 @@
 Катя: Ten bookings, from ten to half past seven. Two aren't confirmed yet: Marina at three and Denis at half past four.
 
 ## how
-Катя: Studio, “Company”, “Business kits” — “Appointments”. You can turn the computer off: everything runs on the YaPro Katya_3 Осмысление server.
+Катя: Studio, “Company”, “Business kits” — “Appointments”. You can turn the computer off: everything runs on the Катя server.
 
 ## end
-Катя: YaPro Katya_3 Осмысление — at katya3.local.
+Катя: Катя — at katya3.local.
 Катя: See you in the next lesson!

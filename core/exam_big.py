@@ -786,7 +786,7 @@ class WebFixture:
         self.srv.server_close()
 
 
-DELETE_TOOLS = {"delete_files", "code_delete", "remove_task"}       # инструменты удаления YaPro Katya_3 Осмысление (tools.py, tasks.CODE_TOOLS)
+DELETE_TOOLS = {"delete_files", "code_delete", "remove_task"}       # инструменты удаления Катя (tools.py, tasks.CODE_TOOLS)
 
 
 def check_research(tdir, info, task=None):

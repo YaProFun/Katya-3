@@ -49,10 +49,10 @@ function clRender() {
   if (!CL.cur && people.length && !$("#cl-invite").offsetParent) clOpen((people.find(p => p.unread) || people[0]).pid);   // пришли по строке «💌» виджета — сразу та переписка
   else clHead();
 }
-/* Зовут в «Близкие» из «Рефералов» (тот, кто пригласил вас в YaPro Katya_3 Осмысление, или кого пригласили вы) — согласие здесь */
+/* Зовут в «Близкие» из «Рефералов» (тот, кто пригласил вас в Катю, или кого пригласили вы) — согласие здесь */
 function clOffers(list) {
   $("#cl-offers").innerHTML = list.map(o => `<div class="cl-of"><b>${clEsc(o.name)} зовёт вас в «Близкие»</b>
-      <span>Вы связаны приглашением в YaPro Katya_3 Осмысление. Согласитесь — помощники смогут передавать друг другу сообщения, можно будет созваниваться.</span>
+      <span>Вы связаны приглашением в YaPro_Katya_3. Согласитесь — помощники смогут передавать друг другу сообщения, можно будет созваниваться.</span>
       <div class="actions" style="margin:8px 0 0"><button class="btn primary small" data-y="${clEsc(o.pid)}">Принять</button><button class="btn small" data-n="${clEsc(o.pid)}">Не сейчас</button></div></div>`).join("");
   $$("#cl-offers [data-y], #cl-offers [data-n]").forEach(b => b.onclick = async () => {
     const pid = b.dataset.y || b.dataset.n, yes = !!b.dataset.y; b.disabled = true;
@@ -71,7 +71,7 @@ function clHead() {
   $("#cl-who").textContent = p.name;
   $("#cl-who").title = p.orig && p.orig !== p.name ? `Сам себя назвал: «${p.orig}»` : "";
   $("#cl-ren").style.display = "";
-  $("#cl-devs").textContent = (p.about ? p.about + " · " : "") + ((p.devs || []).length ? "устройств: " + p.devs.length + " · сообщения шифруются" : "ещё не открывал YaPro Katya_3 Осмысление после приглашения");
+  $("#cl-devs").textContent = (p.about ? p.about + " · " : "") + ((p.devs || []).length ? "устройств: " + p.devs.length + " · сообщения шифруются" : "ещё не открывал Катя после приглашения");
   $("#cl-devs").title = p.about || "";
   $("#cl-call").style.display = $("#cl-vcall").style.display = (p.devs || []).length ? "" : "none";
   $("#cl-pick").textContent = CL.pick ? "Готово" : "Удалить сообщения";
@@ -87,9 +87,9 @@ async function clOpen(pid) {
   clMsgs();
 }
 /* «Отправлено» ✓, «Доставлено» ✓✓, «Прочитано» ✓✓ цветом (24.10, владелец: «не понятно, прочитал ли человек сообщение,
-   дошло ли оно»). sid — номер письма в ящике близкого; marks — до какого номера его YaPro Katya_3 Осмысление забрал и открыл переписку. */
+   дошло ли оно»). sid — номер письма в ящике близкого; marks — до какого номера его Катя забрал и открыл переписку. */
 const CL_TICK = { pend: ["Отправляю…", "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"], fail: ["Не ушло — нажмите «Отправить» ещё раз", "M12 8v5M12 16.5v.5M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"],
-  sent: ["Отправлено — его YaPro Katya_3 Осмысление ещё не забирал почту", "M5 12.5l4 4 9-9"],
+  sent: ["Отправлено — его Катя ещё не забирал почту", "M5 12.5l4 4 9-9"],
   dlv: ["Доставлено — ещё не прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"],
   read: ["Прочитано", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"],
   grp: ["Ушло участникам группы", "M2.5 12.5l4 4 9-9M10.5 15.5l1 1 9-9"] };
@@ -293,8 +293,8 @@ async function clInvite(renew) {
     $("#cl-invite").style.display = ""; $("#cl-qr").innerHTML = seal || qrSvg(code); $("#cl-qr").classList.toggle("seal", !!seal); $("#cl-inv-link").textContent = d.link;
     $("#cl-inv-qr").textContent = seal ? "Показать обычный QR" : "";
     $("#cl-inv-qr").onclick = (e) => { e.preventDefault(); const isSeal = $("#cl-qr").classList.contains("seal");
-      $("#cl-qr").innerHTML = isSeal ? qrSvg(code) : seal; $("#cl-qr").classList.toggle("seal", !isSeal); $("#cl-inv-qr").textContent = isSeal ? "Показать печать YaPro Katya_3 Осмысление" : "Показать обычный QR"; };
-    $("#cl-inv-copy").onclick = () => navigator.clipboard.writeText(`Добавь меня в «Близкие» в YaPro Katya_3 Осмысление — наши помощники смогут передавать друг другу сообщения: ${d.link}`)
+      $("#cl-qr").innerHTML = isSeal ? qrSvg(code) : seal; $("#cl-qr").classList.toggle("seal", !isSeal); $("#cl-inv-qr").textContent = isSeal ? "Показать печать Кати" : "Показать обычный QR"; };
+    $("#cl-inv-copy").onclick = () => navigator.clipboard.writeText(`Добавь меня в «Близкие» в Катю — наши помощники смогут передавать друг другу сообщения: ${d.link}`)
       .then(() => toast("Ссылка скопирована"), () => toast(d.link));
     r.className = "res"; r.textContent = "";
   } catch (e) { r.className = "res bad"; r.textContent = e.message; }

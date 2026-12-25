@@ -1,4 +1,4 @@
-"""Рабочая папка ассистента (~/YaPro Katya_3 Осмысление, в Windows — «Документы\\YaPro Katya_3 Осмысление»): всё, что он делает, лежит обычными файлами.
+"""Рабочая папка ассистента (~/YaPro_Katya_3, в Windows — «Документы\\YaPro_Katya_3»): всё, что он делает, лежит обычными файлами.
 
     Заметки/        — заметки и списки в Markdown (синхронизируются с телефоном — sync.py, и с Obsidian — obsidian.py)
     Знания/, Навыки/ — документы для поиска (knowledge.py) и навыки; Задачи/ — папки задач (tasks.py)
@@ -19,17 +19,17 @@ from pathlib import Path
 
 log = logging.getLogger("katya3.workspace")
 
-if os.name == "nt":          # Windows: «Документы\YaPro Katya_3 Осмысление» (с учётом переноса «Документов» в OneDrive)
+if os.name == "nt":          # Windows: «Документы\YaPro_Katya_3» (с учётом переноса «Документов» в OneDrive)
     try:
         import winsys
-        DEFAULT_DIR = winsys.known_folder("Documents") / "YaPro Katya_3 Осмысление"
+        DEFAULT_DIR = winsys.known_folder("Documents") / "Катя"
     except Exception:  # noqa: BLE001
-        DEFAULT_DIR = Path.home() / "Documents" / "YaPro Katya_3 Осмысление"
+        DEFAULT_DIR = Path.home() / "Documents" / "Катя"
 else:
-    DEFAULT_DIR = Path.home() / "YaPro Katya_3 Осмысление"
+    DEFAULT_DIR = Path.home() / "Катя"
 if os.environ.get("KATYA3_WORKSPACE_DIR"):     # проверки и переносные установки — своя папка по умолчанию
     DEFAULT_DIR = Path(os.environ["KATYA3_WORKSPACE_DIR"])
-FALLBACK_DIR = Path(os.environ.get("KATYA3_WORKSPACE_FALLBACK") or (Path.home() / "YaPro Katya_3 Осмысление"))
+FALLBACK_DIR = Path(os.environ.get("KATYA3_WORKSPACE_FALLBACK") or (Path.home() / "Катя"))
 FOLDERS = ("Заметки", "Знания", "Навыки", "Лаборатория", "Дневник", "Память")
 MEMORY = Path("Память") / "Обо мне.md"
 PERSONA_MEM = Path("Память") / "Персонажи"   # своя память персонажа (0.56, по желанию): «Память/Персонажи/Катерина.md»
@@ -51,7 +51,7 @@ TEXT_EXT = {".md", ".txt", ".py", ".sh", ".log", ".json", ".csv", ".yaml", ".yml
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября",
           "декабря"]
 
-README = """# Папка YaPro Katya_3 Осмысление
+README = """# Папка Катя
 
 Здесь ассистент хранит то, что делает для вас. Это обычные файлы — открывайте, правьте, удаляйте.
 
@@ -134,7 +134,7 @@ def user_dir(raw):
 def default_dir():
     """Папка по умолчанию, в которую правда можно писать. «Документы» бывают сломаны: перенесены на отключённый диск,
     удалены чистильщиком, ссылка в никуда — тогда FileNotFoundError на каждом шаге (19.10: 342 сбоя синхронизации
-    за сутки у одного человека, дневник не пишется). Тогда — ~/YaPro Katya_3 Осмысление; один раз сказать в журнале."""
+    за сутки у одного человека, дневник не пишется). Тогда — ~/YaPro_Katya_3; один раз сказать в журнале."""
     if _DEFAULT_OK:
         return _DEFAULT_OK[0]
     for i, cand in enumerate((DEFAULT_DIR, FALLBACK_DIR)):
@@ -142,7 +142,7 @@ def default_dir():
             cand.mkdir(parents=True, exist_ok=True)
             if cand.is_dir():
                 if i:
-                    log.warning("Папка «%s» недоступна — рабочая папка YaPro Katya_3 Осмысление: %s (сменить — студия → «Папка»)", DEFAULT_DIR, cand)
+                    log.warning("Папка «%s» недоступна — рабочая папка YaPro_Katya_3: %s (сменить — студия → «Папка»)", DEFAULT_DIR, cand)
                 _DEFAULT_OK.append(cand)
                 return cand
         except OSError as e:
@@ -356,7 +356,7 @@ class Workspace:
         r = self.root
         for f in FOLDERS:
             (r / f).mkdir(parents=True, exist_ok=True)
-        # пакет 02.12 («Синхронизация — PermissionError: … Documents\\YaPro Katya_3 Осмысление\\README.md»): «КонтроКатюемый доступ к
+        # пакет 02.12 («Синхронизация — PermissionError: … Documents\\YaPro_Katya_3\\README.md»): «КонтроКатюемый доступ к
         # папкам» Защитника не даёт писать в «Документы» — синхронизация падала целиком из-за подсказки README. Подсказка
         # не обязательна: не записалась — работаем дальше (сами заметки и память при этом сообщат об ошибке как раньше)
         for name, text in (("README.md", README), (MEMORY, MEMORY_HEAD)):
@@ -376,7 +376,7 @@ class Workspace:
 
     def move_to(self, target, on_progress=None):
         """Перенести папку ассистента в target с копированием (№538, 04.11: «поставил на диск F, а база — в „Документах“
-        на диске C»). Выбрали непустую чужую папку (например, корень диска F) — внутри неё «YaPro Katya_3 Осмысление». Там уже папка YaPro Katya_3 Осмысление — просто
+        на диске C»). Выбрали непустую чужую папку (например, корень диска F) — внутри неё «Катя». Там уже папка Катя — просто
         переключаемся на неё. Копия — во временную папку рядом, сверка числа файлов и размеров, затем переименование;
         места не хватает или копия не сошлась — ничего не меняется. Старая папка остаётся: удалить её — решает человек.
         -> {"path", "old", "files", "bytes", "switched"} (переключить настройку — дело вызывающего: ws_set_path)."""
@@ -391,7 +391,7 @@ class Workspace:
         except OSError:
             pass
         if dst.exists() and any(dst.iterdir()) and not self._is_katya3(dst):
-            dst = dst / "YaPro Katya_3 Осмысление"                        # корень диска или «Мои документы» — внутри неё своя папка
+            dst = dst / "Катя"                        # корень диска или «Мои документы» — внутри неё своя папка
         if dst == src:
             raise WorkspaceError("папка ассистента уже здесь")
         if src in dst.parents or dst in src.parents:
@@ -444,11 +444,11 @@ class Workspace:
         поэтому выйти наружу не помогает и символическая ссылка внутри папки."""
         root = self.ensure().resolve()
         raw = str(rel or "").strip()
-        if raw.startswith("file://"):                    # модель отдала адрес файла: file:///home/…/YaPro Katya_3 Осмысление/Память/…
+        if raw.startswith("file://"):                    # модель отдала адрес файла: file:///home/…/YaPro_Katya_3/Память/…
             from urllib.parse import unquote, urlparse
             raw = unquote(urlparse(raw).path)
-        # владелец 01.12: модель прочла заметку по полному пути (/home/…/YaPro Katya_3 Осмысление/Память/Разговоры/…md) — путь шёл
-        # «внутрь» папки ассистента ещё раз (root/home/…/YaPro Katya_3 Осмысление/…) и «файла нет». Полный путь внутри папки — как есть;
+        # владелец 01.12: модель прочла заметку по полному пути (/home/…/YaPro_Katya_3/Память/Разговоры/…md) — путь шёл
+        # «внутрь» папки ассистента ещё раз (root/home/…/YaPro_Katya_3/…) и «файла нет». Полный путь внутри папки — как есть;
         # полный путь, где встречается имя папки ассистента (другой компьютер, другой дом) — его хвост внутри нашей
         if raw.startswith("/") or re.match(r"^[A-Za-z]:[\\/]", raw):
             try:
@@ -763,7 +763,7 @@ class Workspace:
         return q.relative_to(self.ensure()).as_posix()
 
     def remove(self, rel):
-        """Заметку — в корзину (как всё удаление в YaPro Katya_3 Осмысление). «Обо мне» и README не удаляются: без них ломается память."""
+        """Заметку — в корзину (как всё удаление в Катю). «Обо мне» и README не удаляются: без них ломается память."""
         p = self.safe(rel)
         if not p.is_file():
             raise WorkspaceError("файла нет")
@@ -866,7 +866,7 @@ class Workspace:
         if not raw:
             raise WorkspaceError("не сказано, в какую заметку")
         if raw.startswith("obsidian:"):
-            raise WorkspaceError("заметки Obsidian YaPro Katya_3 Осмысление только читает — сохранить можно в новую заметку (save_note)")
+            raise WorkspaceError("заметки Obsidian Катя только читает — сохранить можно в новую заметку (save_note)")
         root = self.ensure().resolve()
         if "/" in raw or "\\" in raw or raw.lower().endswith(".md"):
             for rel in (raw, "Заметки/" + raw.lstrip("/\\")):

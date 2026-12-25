@@ -1,6 +1,6 @@
 """Obsidian: хранилище заметок пользователя и папка ассистента — вместе.
 
-  • Зеркало: в хранилище — папка «KATYA3» (имя настраивается; папка со старым именем «YaPro Katya_3 Осмысление» переименовывается,
+  • Зеркало: в хранилище — папка «KATYA3» (имя настраивается; папка со старым именем «Катя» переименовывается,
     _migrate) с FOLDERS из рабочей папки ассистента и оглавлением «KATYA3.md» (_write_index, пишется только туда).
     Сверка двусторонняя по отпечаткам прошлой сверки (obsidian-sync.json), раз в 20 секунд и по кнопке. Заметка,
     положенная прямо в «KATYA3» или в свою подпапку, у ассистента — в «Заметках» (alias), в хранилище остаётся на месте.
@@ -27,7 +27,7 @@ ONE_WAY = ("Напоминания.md",)                    # только из 
 LOOSE = "Заметки"                                # заметки, положенные в хранилище мимо этих папок, — у ассистента здесь
 PRIVATE = ("Память/Уроки задач.md",)             # служебное — в хранилище не выносим
 DEFAULT_FOLDER = "KATYA3"                        # заглавными — заметнее в списке файлов Obsidian
-OLD_FOLDER = "YaPro Katya_3 Осмысление"                            # старое имя папки — переименовывается в DEFAULT_FOLDER
+OLD_FOLDER = "Катя"                            # старое имя папки — переименовывается в DEFAULT_FOLDER
 MAX_FILE = 20 << 20                              # файлы больше 20 МБ не синхронизируем
 MAX_SEARCH_FILES = 8000
 SKIP_DIRS = {".obsidian", ".trash", ".git", "node_modules"}
@@ -35,7 +35,7 @@ SKIP_DIRS = {".obsidian", ".trash", ".git", "node_modules"}
 
 
 def _locked_note(p):
-    """Заметка YaPro Katya_3 Осмысление заперта (замок 05.11, workspace._locked)."""
+    """Заметка Катя заперта (замок 05.11, workspace._locked)."""
     if Path(p).suffix.lower() != ".md":
         return False
     from workspace import _locked
@@ -149,7 +149,7 @@ class Obsidian:
         return v / name
 
     def _migrate(self, v):
-        """Папка со старым именем «YaPro Katya_3 Осмысление» → «KATYA3», если имя не выбрано вручную и «KATYA3» ещё нет;
+        """Папка со старым именем «Катя» → «KATYA3», если имя не выбрано вручную и «KATYA3» ещё нет;
         сохранённое в настройках старое имя заменяем на новое."""
         c = (self.s.get("obsidian") if self.s else None) or {}
         if (c.get("folder") or "").strip() not in ("", OLD_FOLDER):
@@ -329,7 +329,7 @@ class Obsidian:
             pa, pb, known = a.get(rel), b.get(rel), state.get(rel)
             try:
                 if pa and pb and _hash(pa) != _hash(pb) and known != _hash(pb) and _locked_note(pa) and not _lock_only(pa, pb):
-                    # 05.11: заметка заперта в YaPro Katya_3 Осмысление — правка из Obsidian её не перетирает: ложится рядом, запертая — обратно
+                    # 05.11: заметка заперта в Катю — правка из Obsidian её не перетирает: ложится рядом, запертая — обратно
                     p = Path(rel)
                     alt = p.with_name(f"{p.stem} (правка из Obsidian — заметка заперта){p.suffix}").as_posix()
                     self._copy(pb, root / alt)
@@ -449,7 +449,7 @@ class Obsidian:
         if not obs.is_dir():
             return extra
         sel = f'.nav-folder-title[data-path="{mir.name}"]'
-        css = ("/* YaPro Katya_3 Осмысление: папка ассистента заметна в списке файлов. Файл создал YaPro Katya_3 Осмысление — можно удалить или выключить. */\n"
+        css = ("/* YaPro_Katya_3: папка ассистента заметна в списке файлов. Файл создал Катя — можно удалить или выключить. */\n"
                f"{sel} {{ font-weight: 700; color: #9C8CFF; }}\n"
                f"{sel} .nav-folder-title-content::before {{ content: \"✦ \"; color: #D07CFF; }}\n")
         try:

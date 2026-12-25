@@ -72,7 +72,7 @@ const radio = (() => {
     let last = "";
     for (const base of API) {
       try {
-        const r = await http("GET", base + "/json/stations/search?" + p, { headers: { "User-Agent": "YaPro Katya_3 Осмысление-Android (voice assistant)" }, timeout: 10000 });
+        const r = await http("GET", base + "/json/stations/search?" + p, { headers: { "User-Agent": "YaPro_Katya_3-Android (voice assistant)" }, timeout: 10000 });
         if (r.status !== 200) { last = "ответ " + r.status; continue; }
         return JSON.parse(r.body).filter(x => x.url_resolved || x.url).map(x => ({ name: String(x.name || "").trim(), url: x.url_resolved || x.url, tags: String(x.tags || ""), aliases: [],
           country: String(x.countrycode || ""), logo: /^https?:\/\//.test(String(x.favicon || "")) ? String(x.favicon) : "" }));
@@ -218,7 +218,7 @@ const radio = (() => {
   return { play, playOne, search, next, prev, pause, resume, stop, on, playing, recent, render, refresh, match, list, resumeAfterTalk, state: () => st, current: () => cur, back: () => back.slice() };
 })();
 
-/* HTTP через Java (Katya3.http → Net.java): без ограничений CORS, адреса YaPro Katya_3 Осмысление — через прокси (NetProxy.java).
+/* HTTP через Java (Katya3.http → Net.java): без ограничений CORS, адреса Катя — через прокси (NetProxy.java).
    Ответ приходит событиями http_chunk / http_done / http_error с тем же id; stream — построчно (SSE / NDJSON) в onChunk.
    Ответ 4xx/5xx — не ошибка: resolve со status и телом; reject — только сбой связи или отмена (signal). */
 let httpN = 0;
@@ -235,7 +235,7 @@ const uid = (p) => (p || "") + Date.now().toString(36) + Math.random().toString(
 /* «Где сейчас Катя» (как core/where.py, владелец 03.12): сайт переехал на другой домен — подписанный ключом Android файл
    where.txt в открытом репозитории называет новый; все запросы к katya3.local и его поддоменам идут туда. Проверка — раз в
    сутки (whereCheck, часть 17); адрес хранится в настройке телефона "where". */
-const WHERE_BASE = "katya3.local", WHERE_HEAD = "YaPro Katya_3 Осмысление · где сейчас Катя", WHERE_RX = /^(?=.{4,190}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+const WHERE_BASE = "katya3.local", WHERE_HEAD = "Катя · где сейчас Катя", WHERE_RX = /^(?=.{4,190}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 let whereHost = (() => { try { const w = JSON.parse(D.pref("where") || "{}"); return WHERE_RX.test(w.host || "") && w.host !== WHERE_BASE ? w.host : ""; } catch (e) { return ""; } })();
 function movedUrl(u) {
   if (!whereHost || !u) return u;
@@ -263,7 +263,7 @@ function http(method, url, { headers = {}, body = null, stream = false, onChunk 
   });
 }
 /* Понятная причина сетевой ошибки. «Не дома» — только когда адрес и правда домашний (10.*, 192.168.*, …): на мобильной
-   связи в городе ошибка облака YaPro Katya_3 Осмысление — это связь или сервер, а не «домашняя сеть». Таймаут проверяем раньше отказа:
+   связи в городе ошибка облака Кати — это связь или сервер, а не «домашняя сеть». Таймаут проверяем раньше отказа:
    у Android таймаут соединения звучит как «failed to connect … after 15000ms». */
 const HOME_URL = /^https?:\/\/(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|127\.|localhost\b|[\w-]+\.local\b)/i;
 /* №607 (07.11): «пришёл к другу — телефон в его Wi-Fi, интернет есть, а Катя не видит; на мобильном всё заработало». Адрес в
@@ -280,7 +280,7 @@ function awayText(url) {
   const w = lanAway(url), host = (/^https?:\/\/([^/]+)/.exec(url || "") || [])[1] || "";
   if (!w) return "";
   return `${host} — адрес в домашней сети, а телефон сейчас ${w === "wifi" ? "в другой сети Wi-Fi (в гостях, на работе)" : "на мобильном интернете"}. `
-    + "Так и задумано: напрямую телефон видит его только в той же сети Wi-Fi. Вне дома нужен путь через интернет — в «Мозге» выберите YaPro Katya_3 Осмысление Облако (или сервер с адресом в интернете)";
+    + "Так и задумано: напрямую телефон видит его только в той же сети Wi-Fi. Вне дома нужен путь через интернет — в «Мозге» выберите Катя Облако (или сервер с адресом в интернете)";
 }
 function netErr(e, url) {
   e = String(e || "");
@@ -294,16 +294,16 @@ function netErr(e, url) {
   // YouTube 27.10: свой сервер с самоподписанным сертификатом — «Trust anchor for certification path not found»
   if (/Trust anchor|CertPathValidator|certification path|SSLHandshake|self.signed|CERT_/i.test(e))
     return "сертификат сервера не подписан известным центром (свой или самоподписанный). Поставьте его в телефон: Настройки → Безопасность → "
-      + "Шифрование и учётные данные → Установить сертификат → «Сертификат ЦС» — и YaPro Katya_3 Осмысление будет ему доверять. Или откройте сервер по http в домашней сети";
+      + "Шифрование и учётные данные → Установить сертификат → «Сертификат ЦС» — и Катя будет ему доверять. Или откройте сервер по http в домашней сети";
   if (/Unable to resolve|UnknownHost|No address/i.test(e)) return home ? "домашний сервер не найден (возможно, вы не дома)" : "нет интернета или слабая связь";
-  if (/timeout|timed out|after \d+\s*ms/i.test(e)) return home ? "домашний сервер долго не отвечает (возможно, вы не дома)" : (/katya3\.pro/i.test(url || "") ? "сервер YaPro Katya_3 Осмысление долго не отвечает — слабая связь или сейчас много людей сразу" : "сервер долго не отвечает — похоже, слабая связь");
+  if (/timeout|timed out|after \d+\s*ms/i.test(e)) return home ? "домашний сервер долго не отвечает (возможно, вы не дома)" : (/katya3\.pro/i.test(url || "") ? "сервер Кати долго не отвечает — слабая связь или сейчас много людей сразу" : "сервер долго не отвечает — похоже, слабая связь");
   // веб-версия (пакет 30.10, iPhone: «связь с мозгом: Load failed») — так Safari называет любой обрыв запроса
   if (/^(?:TypeError:\s*)?(?:Load failed|Failed to fetch|NetworkError.*)$/i.test(e.trim()))
     return home ? "домашний сервер не отвечает (возможно, вы не в домашней сети)" : "связь с сервером оборвалась — слабая связь или страница была свёрнута";
   // №1113 (26.11): «Не проверилось: unexpected end of stream on null» — так Android называет прокси, молча закрывший связь
-  // (свой, прокси YaPro Katya_3 Осмысление, прокси из настроек Wi-Fi или VPN). Телефон уже попробовал и напрямую — не вышло и так
+  // (свой, прокси Кати, прокси из настроек Wi-Fi или VPN). Телефон уже попробовал и напрямую — не вышло и так
   if (/end of stream on null|response code for CONNECT|authenticate with proxy|SOCKS/i.test(e))
-    return "прокси на пути к серверу оборвал связь. Проверьте прокси в настройках Wi-Fi телефона (должно быть «Нет»), VPN-приложение и прокси в YaPro Katya_3 Осмысление: Настройки → Мозг → «Сеть»";
+    return "прокси на пути к серверу оборвал связь. Проверьте прокси в настройках Wi-Fi телефона (должно быть «Нет»), VPN-приложение и прокси в YaPro_Katya_3: Настройки → Мозг → «Сеть»";
   if (/ECONNREFUSED|Connection refused|failed to connect|reset|closed|EOF|end of stream|connection abort/i.test(e)) return home ? "домашний сервер не отвечает (возможно, вы не в домашней сети)" : "связь с сервером оборвалась";
   return e;
 }

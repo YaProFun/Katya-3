@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Значки YaPro Katya_3 Осмысление из брендового логотипа (brand/katya3-logo-original.png: чёрный знак на белом). Нужен Pillow.
+"""Значки Катя из брендового логотипа (brand/katya3-logo-original.png: чёрный знак на белом). Нужен Pillow.
 
     python3 tools/make_icons.py
 

@@ -356,7 +356,7 @@ class HomeHub:
 
 def _handler(hub):
     class H(BaseHTTPRequestHandler):
-        server_version = "YaPro Katya_3 Осмысление"
+        server_version = "Катя"
         sys_version = ""
 
         def log_message(self, *a):            # без строк о каждом запросе

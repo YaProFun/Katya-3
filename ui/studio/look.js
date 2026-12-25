@@ -41,8 +41,81 @@ function loadLook() {
     if (wasAuto) toast("Тема больше не меняется сама — включить снова можно в окне образов");
     if ((S.ui || {}).plugin_theme) { await lookPtReset(true); toast("Тема из плагина снята — теперь выбранный фон"); }   // выбрали фон — он и виден
     loadLook(); }); });
+  faceUi();
   lookPt();
   $$("#lk-fx .lk").forEach(b => b.onclick = () => save({ ui: { voice_fx: b.dataset.fx } }).then(loadLook));
+}
+
+/* «Формирование лица»: ползунки черт живого портрета (ui.face; сама геометрия — assets/entities.js, Katya3Face).
+   Разметка строится здесь, в JS, а не в settings.html. Каждая правка сразу перерисовывает портреты-образцы
+   (Katya3Face.set → refresh), а настройка тихо сохраняется через 350 мс, как «Размер» (zoomSave). */
+const FACE_ROWS = [
+  ["iris", "Размер глаз", "Крупнее или мельче радужка и зрачок. 100 % — как в оригинале."],
+  ["gap", "Расстояние между глазами", "Шире или уже посадка глаз. 100 % — как в оригинале."],
+  ["eyeY", "Глаза вверх-вниз", "Плюс — опустить оба глаза, минус — поднять."],
+  ["mouthW", "Ширина рта", "Ширина губ и улыбки при речи. 100 % — как в оригинале."],
+  ["mouthH", "Высота губ", "Насколько открываются губы, когда Катя говорит. 100 % — как в оригинале."],
+  ["mouthX", "Сдвиг рта влево-вправо", "Плюс — правее, минус — левее."],
+  ["mouthY", "Сдвиг рта вверх-вниз", "Плюс — ниже, минус — выше."],
+];
+const FACE_PX = { eyeY: 1, mouthX: 1, mouthY: 1 };
+const FACE_PRESETS = [
+  ["soft", "Мягче черты", { iris: 1.08, gap: 1.03, mouthW: 0.96, mouthH: 0.95 }],
+  ["wide", "Глаза пошире", { iris: 1.2, gap: 1.08 }],
+  ["warm", "Тёплый взгляд", { tint: "#ffd27a" }],
+];
+const FACE_TINT0 = "#9bd4ff";
+let faceT = 0, faceReady = false;
+function faceShow(k, v) { return FACE_PX[k] ? ((+v > 0 ? "+" : "") + (+v) + " px") : Math.round(v * 100) + " %"; }
+function faceSync() {
+  const F = window.Katya3Face, box = $("#lk-face"); if (!F || !box) return;
+  const f = F.get();
+  for (const [k] of FACE_ROWS) {
+    const r = $('input[data-f="' + k + '"]', box), o = $('output[data-v="' + k + '"]', box);
+    if (r && document.activeElement !== r) r.value = f[k];
+    if (o) o.textContent = faceShow(k, f[k]);
+  }
+  const c = $('input[data-f="tint"]', box);
+  if (c && document.activeElement !== c) c.value = f.tint || FACE_TINT0;
+}
+function faceStore(f, label) {
+  const F = window.Katya3Face; if (!F) return;
+  const n = F.norm(f);
+  if (S) { S.ui = S.ui || {}; S.ui.face = n; }
+  F.set(n);
+  faceSync();
+  clearTimeout(faceT);
+  faceT = setTimeout(() => save({ ui: { face: n } }, true).then(() => { if (label) toast(label); }), 350);
+}
+function faceUi() {
+  const F = window.Katya3Face; if (!F || !$("#p-look")) return;
+  if (faceReady) { faceSync(); return; }
+  const anchor = $("#zm") || $("#lk-pt"); if (!anchor) return;
+  const rows = FACE_ROWS.map(([k, name, hint]) => `<div class="zm-row"><div class="zm-l"><b>${name}</b><span>${hint}</span></div>
+    <div class="zm-ctl"><input type="range" data-f="${k}" min="${F.LIM[k][0]}" max="${F.LIM[k][1]}" step="${FACE_PX[k] ? 1 : 0.01}" aria-label="${name}"><output data-v="${k}"></output></div></div>`).join("");
+  const tint = `<div class="zm-row"><div class="zm-l"><b>Цвет глаз</b><span>Оттенок радужки для образов, у которых нет своих файлов глаз; у образов с готовыми глазами цвет остаётся их собственным.</span></div>
+    <div class="zm-ctl"><input type="color" data-f="tint" aria-label="Цвет радужки" style="width:46px;height:30px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer"><button class="btn small ghost" id="lk-face-tint-off">Без своего цвета</button></div></div>`;
+  const presets = FACE_PRESETS.map(([id, name]) => `<button class="btn small ghost" data-preset="${id}">${name}</button>`).join("");
+  anchor.insertAdjacentHTML("afterend", `<h2>Формирование лица</h2><div class="zm" id="lk-face">${rows}${tint}
+    <div class="zm-prev"><div class="cl-m"><div class="tx">Черты живого портрета: настройка сразу видна и здесь, и в виджете.</div></div>
+    <div class="zm-ctl">${presets}<button class="btn small ghost" id="lk-face-reset">Как в оригинале</button></div></div></div>`);
+  const box = $("#lk-face");
+  box.oninput = (e) => {
+    const k = e.target.dataset.f; if (!k) return;
+    const f = F.get();
+    if (k === "tint") f.tint = e.target.value; else f[k] = +e.target.value;
+    faceStore(f);
+  };
+  box.onclick = (e) => {
+    const b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
+    if (b.id === "lk-face-reset") { faceStore(null, "Лицо — как в оригинале"); return; }
+    if (b.id === "lk-face-tint-off") { const f = F.get(); f.tint = ""; faceStore(f, "Цвет глаз — как в оригинале"); return; }
+    const pre = FACE_PRESETS.find(x => x[0] === b.dataset.preset);
+    if (pre) faceStore(Object.assign({}, F.DEF, pre[2]), "Лицо: " + pre[1]);
+  };
+  faceReady = true;
+  F.set(((S && S.ui) || {}).face || null);      // в студии лицо подхватываем из настроек сразу
+  faceSync();
 }
 
 /* «Размер»: масштаб интерфейса (ui.zoom) и текста (ui.text) — assets/zoom.js. Текст меняется сразу, пока тянете

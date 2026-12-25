@@ -17,9 +17,9 @@ import java.net.URLConnection;
 import java.net.URLDecoder;
 import java.util.Locale;
 
-/** Прокси только для серверов YaPro Katya_3 Осмысление (katya3.local, поддомены, сайт аккаунта и облака): у части провайдеров katya3.local
+/** Прокси только для серверов Кати (katya3.local, поддомены, сайт аккаунта и облака): у части провайдеров katya3.local
  *  заблокирован. Всё остальное (свой сервер моделей, распознавание в домашней сети) идёт напрямую — трафик прокси платный.
- *  Настраивает app.js (applyProxy → YaPro Katya_3 Осмысление.setProxy в Bridge.java), соединения открывают Net.java и другие через open().
+ *  Настраивает app.js (applyProxy → YaPro_Katya_3.setProxy в Bridge.java), соединения открывают Net.java и другие через open().
  *  Части: set() — разбор адреса прокси; open() — выбор пути; relay/tunnel — свой мостик для HTTPS через HTTP-прокси с логином.
  *  Без зависимостей от Android — проверяется обычной Java (tests/android_proxy_test.py). */
 public final class NetProxy {
@@ -32,7 +32,7 @@ public final class NetProxy {
     private NetProxy() { }
 
     /** spec — socks5://user:pass@host:1080 | http://host:3128 | host:port (= http) | "" (выключить); hostsCsv — ещё адреса
-     *  YaPro Katya_3 Осмысление через запятую (katya3.local есть всегда; localhost и 127.* не берём — к себе через прокси не ходят).
+     *  Катя через запятую (katya3.local есть всегда; localhost и 127.* не берём — к себе через прокси не ходят).
      *  Неверный адрес → IllegalArgumentException с текстом для человека, прокси выключается. Логин — в общий Authenticator
      *  (он один на процесс, поэтому отдаёт логин только самому прокси, не сайтам). */
     public static synchronized void set(String spec, String hostsCsv) {
@@ -87,7 +87,7 @@ public final class NetProxy {
         } catch (Exception e) { return ""; }
     }
 
-    /** Пойдёт ли адрес через прокси: прокси задан и хост — один из адресов YaPro Katya_3 Осмысление или их поддомен. */
+    /** Пойдёт ли адрес через прокси: прокси задан и хост — один из адресов Катю или их поддомен. */
     public static boolean uses(URL u) {
         if (proxy == null || u == null || u.getHost() == null) return false;
         String h = u.getHost().toLowerCase(Locale.ROOT);
@@ -97,7 +97,7 @@ public final class NetProxy {
 
     /** №1113 (26.11): «Не проверилось: unexpected end of stream on null» — с 0.9.81 по 0.9.93 на одном телефоне, на
      *  мобильной связи и в Wi-Fi, а сайт в браузере открывается. «…on null» Android пишет, только когда прокси на пути
-     *  (свой, прокси YaPro Katya_3 Осмысление или прокси из настроек Wi-Fi/VPN) молча закрыл связь на CONNECT. Такой отказ — признак
+     *  (свой, прокси Кати или прокси из настроек Wi-Fi/VPN) молча закрыл связь на CONNECT. Такой отказ — признак
      *  прокси, а не сервера: следующий раз — напрямую, мимо любых прокси (Net.request), и, если так открылось, DIRECT_MS
      *  все запросы к этому адресу — напрямую. Повтор безопасен: до сервера запрос не дошёл. */
     static final long DIRECT_MS = 15 * 60 * 1000L;
@@ -110,7 +110,7 @@ public final class NetProxy {
             || m.contains("SOCKS") || m.contains("Proxy Authentication");
     }
 
-    /** Пошёл бы этот адрес через какой-нибудь прокси: свой/YaPro Katya_3 Осмысление (uses) или системный (настройки Wi-Fi, VPN). */
+    /** Пошёл бы этот адрес через какой-нибудь прокси: свой/YaPro_Katya_3 (uses) или системный (настройки Wi-Fi, VPN). */
     public static boolean viaAnyProxy(URL u) {
         if (uses(u)) return true;
         try {
@@ -131,14 +131,14 @@ public final class NetProxy {
         return t != null && System.currentTimeMillis() < t;
     }
 
-    /** Открыть соединение: адреса YaPro Katya_3 Осмысление — через прокси (если задан), остальное — напрямую. */
+    /** Открыть соединение: адреса Катя — через прокси (если задан), остальное — напрямую. */
     public static URLConnection open(URL u) throws IOException {
         if (directNow(u)) return openDirect(u);
         Proxy p = proxy;
         if (p != null && uses(u) && p.type() == Proxy.Type.HTTP && "https".equalsIgnoreCase(u.getProtocol())) {
             // HTTPS через HTTP-прокси. Android (OkHttp) шлёт CONNECT без логина и ждёт ответа 407, а платные
             // прокси просто рвут такую связь («unexpected end of stream»). Поэтому туннель строит свой мостик на
-            // 127.0.0.1: он сразу передаёт прокси логин (как браузеры и YaPro Katya_3 Осмысление на компьютере) и повторяет соединение,
+            // 127.0.0.1: он сразу передаёт прокси логин (как браузеры и Катя на компьютере) и повторяет соединение,
             // если прокси ответил 5xx или оборвал его — такие прокси нередко пропускают не с первого раза.
             return u.openConnection(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(InetAddress.getByName("127.0.0.1"), relayPort())));
         }
@@ -189,12 +189,12 @@ public final class NetProxy {
             String target = first[1];
             int colon = target.lastIndexOf(':');
             String th = colon > 0 ? target.substring(0, colon) : target;
-            if (!uses(new URL("https://" + th + "/"))) {      // мостик слушает 127.0.0.1, куда может постучаться любая программа телефона — пускаем только к адресам YaPro Katya_3 Осмысление
+            if (!uses(new URL("https://" + th + "/"))) {      // мостик слушает 127.0.0.1, куда может постучаться любая программа телефона — пускаем только к адресам Катя
                 cout.write("HTTP/1.1 403 Forbidden\r\n\r\n".getBytes("UTF-8"));
                 return;
             }
             // Платные и общие прокси нередко отвечают «502 Bad Gateway» или молча рвут связь, а со второго-третьего раза
-            // пропускают. До сервера YaPro Katya_3 Осмысление запрос ещё не дошёл — повторяем сами, человек ошибки не видит.
+            // пропускают. До сервера Кати запрос ещё не дошёл — повторяем сами, человек ошибки не видит.
             String resp = null;
             boolean closed = false;
             for (int attempt = 0; attempt < 4; attempt++) {

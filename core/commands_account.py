@@ -12,7 +12,7 @@ class AccountCommands:
             try:
                 if cmd == "tg_connect":
                     r = tg.connect(a.get("token", ""), a.get("api", ""))
-                elif cmd == "tg_connect_shared":            # общий бот YaPro Katya_3 Осмысление — через аккаунт сайта
+                elif cmd == "tg_connect_shared":            # общий бот Катя — через аккаунт сайта
                     # без аккаунта — по ключу этого компьютера; адреса пробуем по очереди: из настроек, с сайта
                     # аккаунта, общий katya3.local
                     # Вошли в аккаунт — бот аккаунта (один на все компьютеры и телефон; уже привязан — подхватывается без
@@ -147,7 +147,7 @@ class AccountCommands:
                         self.telegram.leave()
                         self.emit("telegram", **self.telegram.public())
                     r = self.account.logout()
-                elif cmd == "account_stt":                # «Распознавание на сервере YaPro Katya_3 Осмысление» — вкл/выкл
+                elif cmd == "account_stt":                # «Распознавание на сервере Кати» — вкл/выкл
                     self.s.update({"stt": {"auto_from": ""}})   # №513: выбрали сами — это уже не временная замена
                     if a.get("on"):
                         url = self.account.service_url("stt")
@@ -161,7 +161,7 @@ class AccountCommands:
                     self.apply_engines()
                     self.emit("settings", settings=self.s.snapshot())
                     r = self.account.status()
-                elif cmd == "account_tts":                # «Голос с сервера YaPro Katya_3 Осмысление» — вкл/выкл
+                elif cmd == "account_tts":                # «Голос с сервера Кати» — вкл/выкл
                     if a.get("on"):
                         url = self.account.service_url("tts")
                         if not url:

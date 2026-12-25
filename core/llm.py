@@ -26,11 +26,11 @@ import time
 
 import httpx
 
-_SERVED = threading.local()          # кто ответил на последний запрос в этом потоке (Legasy Brain 🧠: X-YaPro Katya_3 Осмысление-Server / -Model)
+_SERVED = threading.local()          # кто ответил на последний запрос в этом потоке (Legasy Brain 🧠: X-YaPro_Katya_3-Server / -Model)
 
 
 def last_served():
-    """-> {"srv": "main"|"lite"|"w3"|"n…", "model": "…"} последнего ответа облака YaPro Katya_3 Осмысление в этом потоке или None."""
+    """-> {"srv": "main"|"lite"|"w3"|"n…", "model": "…"} последнего ответа облака Кати в этом потоке или None."""
     return getattr(_SERVED, "v", None)
 
 
@@ -257,8 +257,8 @@ def _humanize(e, base_url, model=""):
                 "(Ollama, LM Studio) в «Мозге» или выключите режим: студия → «Безопасность»")
     if isinstance(e, httpx.ProxyError) and "407" in str(e):
         # владелец 12.11: «Не получилось: 407 Proxy Authentication Required» — по-английски и непонятно, что делать
-        return ("прокси не пустил: просит логин и пароль (407). Если это прокси YaPro Katya_3 Осмысление — я уже беру свежий, повторите через "
-                "минуту; если свой — проверьте логин в студии → «YaPro Katya_3 Осмысление.pro» → «Сеть»")
+        return ("прокси не пустил: просит логин и пароль (407). Если это прокси Кати — я уже беру свежий, повторите через "
+                "минуту; если свой — проверьте логин в студии → «YaPro_Katya_3.pro» → «Сеть»")
     if isinstance(e, httpx.ProxyError) and re.search(r"malformed|protocol", str(e), re.I):
         # владелец 22.11: Gemini через купленный прокси — «Не получилось: Malformed reply». Прокси ответил не на языке
         # выбранного типа, а другой тип (net._px_other) тоже не прошёл
@@ -301,7 +301,7 @@ def _humanize(e, base_url, model=""):
         if LOCATION_RX.search(body + " " + msg):
             return ("Gemini недоступен из вашей страны — Google не пускает к API отсюда. Включите VPN или прокси "
                     "(«Подключение» → «Прокси»), подключите Gemini через OpenRouter или выберите другой сервис")
-        if NO_MONEY_RX.search(body + " " + msg) and "YaPro Katya_3 Осмысление" not in msg:
+        if NO_MONEY_RX.search(body + " " + msg) and "Катя" not in msg:
             zai = "z.ai" in str(base_url or "")
             name, page = topup_page(base_url)
             if "ollama.com" in (body + " " + msg):
@@ -310,12 +310,12 @@ def _humanize(e, base_url, model=""):
             return (NO_MONEY_TEXT + (f" {name}" if name else "") + (f": {page}" if page else "")
                     + (". Подписка GLM Coding Plan работает по своему адресу (…/api/coding/paas/v4), и по правилам Z.ai — "
                        "только в программах для кода" if zai else "") + ". " + NO_MONEY_KATYA3)
-        if msg and code == 402 and (ej.get("topup") or "YaPro Katya_3 Осмысление" in msg or "Талер" in msg):
+        if msg and code == 402 and (ej.get("topup") or "Катя" in msg or "Талер" in msg):
             # Legasy Brain 🧠: талеры кончились (0.82.1) — на экран полный текст с номером DW-…, голосом — коротко, без ссылки
             t = HumanText(msg.rstrip("."))
             t.say, t.topup = str(ej.get("say") or "Талеры закончились. Пополнить — кнопкой на экране."), True
             return t
-        if msg and (code in (402, 429) or "YaPro Katya_3 Осмысление" in msg or "dw-" in msg):
+        if msg and (code in (402, 429) or "Катя" in msg or "dw-" in msg):
             return msg.rstrip(".")
         if code == 402:
             return "на ключе закончились средства — пополните баланс"
@@ -349,7 +349,7 @@ def _humanize(e, base_url, model=""):
                     "другую модель")
         if code in (401, 403):
             # пакет 27.10 (1437): «Задача: сервер отклонил ключ доступа» 8 раз — Legasy Brain 🧠 объясняет причину словами
-            # («Ключ YaPro Katya_3 Осмысление приостановлен…», «Пробный разговор выключен…») — её и показываем, а не общий совет про API-ключ
+            # («Ключ Кати приостановлен…», «Пробный разговор выключен…») — её и показываем, а не общий совет про API-ключ
             if re.search(r"[а-яё]{4}", msg, re.I):
                 return msg.strip().rstrip(".")
             return BAD_KEY_TEXT
@@ -389,7 +389,7 @@ def _headers(p):
     elif p.get("api_key"):
         h["Authorization"] = f"Bearer {p['api_key']}"
     if p.get("cloud"):
-        h["X-YaPro Katya_3 Осмысление-Pay"] = "2"          # Legasy Brain 🧠 (0.82.1): умеем кнопку «Пополнить» — 402 с номером DW-… и короткой фразой
+        h["X-YaPro_Katya_3-Pay"] = "2"          # Legasy Brain 🧠 (0.82.1): умеем кнопку «Пополнить» — 402 с номером DW-… и короткой фразой
     if "opencode.ai" in str(p.get("base_url") or "").lower():
         # №524 (04.11): OpenCode Go без заголовка сессии отвечает 400 MissingSessionID («cannot be routed efficiently»).
         # Постоянный id этой установки — один и тот же между запусками (сервис держит кэш разговора по сессии)
@@ -398,11 +398,11 @@ def _headers(p):
     # ставит engine_answer._run_turn (не в детском режиме и не «Для старших»); служебные вызовы (плагины, уроки из поправок,
     # перевод итога задачи, бот персонажа, экзамен) идут тем же профилем, но без флага — в сеть никогда (рецензия 04.11)
     if p.get("cloud") and p.get("net") and p.get("_net_turn"):
-        h["X-YaPro Katya_3 Осмысление-Net"] = "1"
+        h["X-YaPro_Katya_3-Net"] = "1"
     if p.get("cloud") and p.get("_voice"):
-        h["X-YaPro Katya_3 Осмысление-Voice"] = "1"        # сказано голосом: простой вопрос — лёгкому мозгу (sitechat.php lite_share)
+        h["X-YaPro_Katya_3-Voice"] = "1"        # сказано голосом: простой вопрос — лёгкому мозгу (sitechat.php lite_share)
     if p.get("cloud") and p.get("_bg"):
-        h["X-YaPro Katya_3 Осмысление-Bg"] = "1"           # служебное в фоне (сцена разговора): лёгкому мозгу, если он есть (sitechat.php lite_pick)
+        h["X-YaPro_Katya_3-Bg"] = "1"           # служебное в фоне (сцена разговора): лёгкому мозгу, если он есть (sitechat.php lite_pick)
     return h
 
 
@@ -480,7 +480,7 @@ def no_chat_help(base_url, models=None):
     if lms:
         names = ", ".join("«" + m + "»" for m in lms[:3])
         t += (f". А в LM Studio на этом компьютере модели для разговора уже есть: {names} — в «Мозге» нажмите «Добавить» → "
-              "«LM Studio», и YaPro Katya_3 Осмысление будет думать ими")
+              "«LM Studio», и Катя будет думать ими")
     return t
 
 
@@ -743,7 +743,7 @@ _LMS_WOKE = [0.0]
 
 
 def _lmstudio_wake(url):
-    """№344 (пакет 27.10): сервер LM Studio выключен (по умолчанию он выключен), а YaPro Katya_3 Осмысление включал его только кнопкой
+    """№344 (пакет 27.10): сервер LM Studio выключен (по умолчанию он выключен), а Катя включал его только кнопкой
     «Найти». Своя модель на этом компьютере не на порту Ollama и LM Studio установлена — `lms server start` (не чаще
     раза в 10 минут)."""
     try:
@@ -914,7 +914,7 @@ def _skip_echo(events, told):
             yield "text", out
 
 
-_NO_GZ = set()                       # хосты облака YaPro Katya_3 Осмысление, которые сжатый запрос не приняли (сайт старше 1.0.67)
+_NO_GZ = set()                       # хосты облака Кати, которые сжатый запрос не приняли (сайт старше 1.0.67)
 
 
 def _host_of(url):
@@ -923,8 +923,8 @@ def _host_of(url):
 
 def _gz_send(p, url, body):
     """1.0.67 (владелец 24.11: «каждый ответ неимоверно медленный»; сайт видел первое слово модели через 1,1 с, а компьютер
-    — заголовки через 10 с): запрос к облаку YaPro Katya_3 Осмысление — 60–150 КБ, а сети по пути (ТСПУ в РФ) «замирают» на соединениях к
-    зарубежным адресам после ~25 пакетов. Облаку YaPro Katya_3 Осмысление — тело в UTF-8 без \\u-кодов и сжатое gzip (в 4–5 раз меньше);
+    — заголовки через 10 с): запрос к облаку Кати — 60–150 КБ, а сети по пути (ТСПУ в РФ) «замирают» на соединениях к
+    зарубежным адресам после ~25 пакетов. Облаку Кати — тело в UTF-8 без \\u-кодов и сжатое gzip (в 4–5 раз меньше);
     сайт старше 1.0.67 откажет 400 — тогда этому серверу как раньше. Чужим серверам — как было: json=.
     -> (аргументы httpx, заголовки, сжато ли)."""
     hdrs = _headers(p)
@@ -938,9 +938,9 @@ def _gz_send(p, url, body):
     return {"content": gzip.compress(raw, 5)}, dict(hdrs, **{"Content-Encoding": "gzip"}), True
 
 
-_PRE_ON = set()                      # 1.0.94: хосты облака, которые умеют «только новое» (X-YaPro Katya_3 Осмысление-Pre-On)
+_PRE_ON = set()                      # 1.0.94: хосты облака, которые умеют «только новое» (X-YaPro_Katya_3-Pre-On)
 _PRE_KNOWN = set()                   # (хост, отпечаток) — начало запроса уже лежит на сайте
-_PRE_V2 = set()                      # 1.1.3: хосты, которые хранят правила и каждое действие отдельно (X-YaPro Katya_3 Осмысление-Pre-On: 2)
+_PRE_V2 = set()                      # 1.1.3: хосты, которые хранят правила и каждое действие отдельно (X-YaPro_Katya_3-Pre-On: 2)
 _PRE_PIECES = set()                  # (хост, отпечаток куска) — кусок (правила или одно действие) уже лежит на сайте
 
 
@@ -973,9 +973,9 @@ def _pre_pack2(host, msgs, body, full=False):
 
 
 def _pre_pack(p, url, body):
-    """«Голос без пауз», 1.0.94 — «присылать только новое». 90 % запроса к облаку YaPro Katya_3 Осмысление — правила (system) и описания
+    """«Голос без пауз», 1.0.94 — «присылать только новое». 90 % запроса к облаку Кати — правила (system) и описания
     действий (tools), одинаковые от хода к ходу; сжатые — 20–25 КБ, а сети по пути в РФ «замирают» после ~16 КБ. Сайт,
-    который это умеет (X-YaPro Katya_3 Осмысление-Pre-On), получает их один раз (katya3_pre_put = отпечаток), дальше — только отпечаток
+    который это умеет (X-YaPro_Katya_3-Pre-On), получает их один раз (katya3_pre_put = отпечаток), дальше — только отпечаток
     (katya3_pre) и новое. Нет на сайте — 409 pre_unknown, тогда целиком (_pre_full). Выключить — профиль "pre": false или
     KATYA3_NO_PRE. -> (тело, отпечаток, "use" | "put" | "")."""
     host = _host_of(url)
@@ -1071,7 +1071,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         model = resolve_model(p)
         native = p.get("kind") == "ollama" or base in _native    # ещё раз: resolve_model мог узнать, что тут только Ollama
         # своя модель на этом компьютере или в сети (YouTube 26.10: llama.cpp, 27B на встроенной графике — «долгий префил,
-        # YaPro Katya_3 Осмысление прерывал генерацию и не отвечал на часть вопросов»): первое слово ждём до 10 минут, облако — 3
+        # Катя прерывал генерацию и не отвечал на часть вопросов»): первое слово ждём до 10 минут, облако — 3
         # соединение: своя модель — 5 с; облако — 10 с (1.0 «без ответа»: «сервер модели не ответил вовремя» — 406 раз у 119
         # компьютеров за 30 дней, отчёт №69 — через 5 с; рукопожатие TLS через прокси, VPN, телефон-модем дольше 5 с)
         near = _local_base(base) or _ip_base(base)
@@ -1196,7 +1196,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                     # навсегда), а сразу к короткой истории (_ctx_retry) или к сжатию задачи (tasks: _ctx в профиле)
                     raise LLMError(CTX_TEXT)
                 if r.status_code == 407:
-                    # владелец 12.11: прокси между компьютером и моделью просит логин — понятным текстом; прокси YaPro Katya_3 Осмысление —
+                    # владелец 12.11: прокси между компьютером и моделью просит логин — понятным текстом; прокси Кати —
                     # сразу свежий логин (net.on_proxy_auth)
                     import net as net407
                     if net407.on_proxy_auth:
@@ -1215,7 +1215,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                         time.sleep(0.2)
                     yield from stream_events(dict(p, _busy=True), system, messages, cancel, tools, _retry)
                     return
-                # «много запросов» — подождать (денег нет — не ждать; свой лимит дня или месяца облака YaPro Katya_3 Осмысление — тоже: до завтра;
+                # «много запросов» — подождать (денег нет — не ждать; свой лимит дня или месяца облака Кати — тоже: до завтра;
                 # лимит пробного разговора — на час: №1451, 12.12 — «тупой» ждал ответа 245 с, четыре круга по 15+30+60 с,
                 # а каждый повтор ещё и съедал пробные ответы)
                 if r.status_code == 429 and n < len(RATE_WAIT) and not NO_MONEY_RX.search(err) \
@@ -1417,7 +1417,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
                 # №1245 (01.12): GigaChat на тему человека («СВО, контрразведка») отвечает finish_reason=content_filter —
                 # это отказ поставщика, а не сбой: три повтора давали те же три отказа. Сразу и словами человека
                 raise LLMError(f"модель «{model}» отказалась отвечать — сработал фильтр тем её поставщика (content_filter); "
-                               "такие вопросы задавайте другому мозгу, например облаку YaPro Katya_3 Осмысление")
+                               "такие вопросы задавайте другому мозгу, например облаку Кати")
             if _retry == 0 and (col.reasoning or col.finish in ("length", "max_tokens")):
                 log.info("Модель ушла в размышления — повторяю без них и с лимитом %d", max(4 * max_tokens, 4096))
                 yield from stream_events(dict(p, max_tokens=max(4 * max_tokens, 4096)), system, messages, cancel,
@@ -1467,7 +1467,7 @@ def stream_events(p, system, messages, cancel=None, tools=None, _retry=0):
         # 1) история вызовов — текстом; 2) и сами функции — текстом; 3) короче: начало и последние шаги.
         rejected = not locals().get("got_text") and p.get("kind") != "anthropic" and _REJECT.search(str(e))
         # Сначала — без chat_template_kwargs: облако Ollama за шлюзом отклоняет незнакомое поле, а функции полем tools
-        # принимает. Раньше сразу переходили на функции текстом — хуже для всех на облаке YaPro Katya_3 Осмысление (пакеты 21–22.10:
+        # принимает. Раньше сразу переходили на функции текстом — хуже для всех на облаке Кати (пакеты 21–22.10:
         # «Проверка инструментов (native): upstream returned HTTP 400» в каждом журнале).
         if rejected and "chat_template_kwargs" in (locals().get("body") or {}) and base not in _no_kw:
             log.info("Сервер %s отклонил запрос (%s) — повторяю без chat_template_kwargs", base, e)

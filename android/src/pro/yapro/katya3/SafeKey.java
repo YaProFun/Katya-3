@@ -87,7 +87,7 @@ final class SafeKey {
         } catch (UserNotAuthenticatedException e) {
             if (!mayAsk) { reply(a, op, false, null, "auth"); return; }
             KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
-            Intent i = km == null ? null : km.createConfirmDeviceCredentialIntent("Сейф YaPro Katya_3 Осмысление",
+            Intent i = km == null ? null : km.createConfirmDeviceCredentialIntent("Сейф Катя",
                     "save".equals(op) ? "Подтвердите, что это вы: дальше сейф будет открываться так же" : "Подтвердите, что это вы");
             if (i == null) { reply(a, op, false, null, "none"); return; }
             pendingOp = op; pendingKey = keyB64;

@@ -2,7 +2,7 @@
 в Катю как постоянный обязательный компонент… плагин сделать красивым и удобным», образец — его NeuroTouch: холст,
 пропорции и количество, подсказка, «Волшебные команды», кисть-маска, несколько образцов, плёнка результатов.
 
-Рисует и правит облако YaPro Katya_3 Осмысление (?p=/images/generations, ?p=/images/edits — генератор из «Мощностей», FLUX.2 [klein]).
+Рисует и правит облако Кати (?p=/images/generations, ?p=/images/edits — генератор из «Мощностей», FLUX.2 [klein]).
 В разговоре то же умеет действие ядра photo (core/tools_photo.py); здесь — страница для работы руками. Все действия —
 только для страницы (_meta katya3/page): помощнице их не показываем, у неё есть своё.
 
@@ -27,7 +27,7 @@ PAGE = {"katya3/page": True}
 
 
 def folder():
-    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "YaPro Katya_3 Осмысление")
+    base = os.environ.get("KATYA3_WORKSPACE") or str(Path.home() / "Катя")
     d = Path(base) / "Рисунки" / "Фото"
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -36,7 +36,7 @@ def folder():
 def cloud():
     import sitecall                                     # ядро — в PYTHONPATH плагина (core/mcp.py)
     if not sitecall.ready():
-        raise ValueError("рисует облако YaPro Katya_3 Осмысление, а оно не подключено — студия → «Мозг» → «Облако YaPro Katya_3 Осмысление»")
+        raise ValueError("рисует облако Кати, а оно не подключено — студия → «Мозг» → «Облако Кати»")
 
 
 def call(path, body=None, timeout=300):
@@ -80,7 +80,7 @@ def img_of(x):
     if s.startswith("data:image/"):
         raw = base64.b64decode(s.split(",", 1)[1])
     else:
-        root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление").resolve()
+        root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя").resolve()
         p = (root / s).resolve() if not Path(s).is_absolute() else Path(s).resolve()
         if not p.is_relative_to(root) or not p.is_file():
             raise ValueError("фото — только из папки ассистента или загруженное сюда")
@@ -137,7 +137,7 @@ def save(pics, title, meta):
 
 
 def item(f, im, meta=None, full=True):
-    root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление")
+    root = Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя")
     try:
         rel = f.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
@@ -196,7 +196,7 @@ def banner_mod():
     try:
         import banner
     except ImportError as e:
-        raise ValueError("обложки появятся после обновления YaPro Katya_3 Осмысление") from e
+        raise ValueError("обложки появятся после обновления Кати") from e
     return banner
 
 
@@ -207,7 +207,7 @@ def banner(fmt, prompt="", title="", sub="", font="bright", place="center", bg="
     B = banner_mod()
     if fmt not in B.FORMATS:
         raise ValueError("нет такого формата")
-    spec, root, t0, en = B.FORMATS[fmt], Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление").resolve(), time.time(), ""
+    spec, root, t0, en = B.FORMATS[fmt], Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя").resolve(), time.time(), ""
     d = folder()
     if bg:
         p = (root / str(bg)).resolve()
@@ -287,7 +287,7 @@ def get(path):
     """Одна картинка целиком (для просмотра и правки) — по нажатию в ленте."""
     from PIL import Image
     root = folder().resolve()
-    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя") / str(path or "")).resolve()
     if not f.is_relative_to(root) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("такой картинки в «Рисунки/Фото» нет")
     try:
@@ -302,7 +302,7 @@ def original(path):
     """Файл целиком, как лежит на диске (1.1.52, владелец 07.12: «не хватает иконки „Скачать“»): обложка — ровно своего
     размера (2560×1440 и т. п.), а не уменьшенная для показа копия."""
     root = folder().resolve()
-    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя") / str(path or "")).resolve()
     if not f.is_relative_to(root) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("такой картинки в «Рисунки/Фото» нет")
     return {"data": "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode("ascii"), "name": f.name}
@@ -310,7 +310,7 @@ def original(path):
 
 def remove(path):
     """Убрать картинку из ленты (и с диска): любую из «Рисунки/Фото» — нарисованную, правку, загруженное фото, обложку."""
-    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "YaPro Katya_3 Осмысление") / str(path or "")).resolve()
+    f = (Path(os.environ.get("KATYA3_WORKSPACE") or Path.home() / "Катя") / str(path or "")).resolve()
     if not f.is_relative_to(folder().resolve()) or f.suffix.lower() != ".png" or not f.is_file():
         raise ValueError("убрать можно только свои картинки из «Рисунков»")
     f.unlink()

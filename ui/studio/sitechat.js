@@ -56,7 +56,7 @@ function scFill() {
 function scFold() {
   const p = scPersonas().find(x => x.id === SC.persona) || {}, fold = (p.knowledge || []).filter(b => b.kind === "folder" && b.path);
   $("#sc-fold").disabled = !fold.length;
-  $("#sc-foldtip").textContent = fold.length ? `${fold.map(b => b.label || b.path.split(/[\\/]/).pop()).join(", ")} — текст файлов уйдёт на сервер YaPro Katya_3 Осмысление вместе со знаниями` : "у этого персонажа нет папок со знаниями";
+  $("#sc-foldtip").textContent = fold.length ? `${fold.map(b => b.label || b.path.split(/[\\/]/).pop()).join(", ")} — текст файлов уйдёт на сервер Кати вместе со знаниями` : "у этого персонажа нет папок со знаниями";
   scFit();
 }
 
@@ -68,7 +68,7 @@ function scFit() {
   const cut = fit.cut.length ? `, от «${fit.cut[0]}» — только начало` : "";
   // 19.11: документы уходят целиком (до 3 млн знаков — около 12 книг), сервер ищет по ним; старый сервер — по-старому, 60 000
   $("#sc-foldfit").textContent = fit.old
-    ? `Вошло ${fit.full} из ${fit.files} файлов${cut}: сервер YaPro Katya_3 Осмысление пока принимает только начало знаний (60 000 знаков). Как только он обновится — книги уйдут целиком.`
+    ? `Вошло ${fit.full} из ${fit.files} файлов${cut}: сервер Кати пока принимает только начало знаний (60 000 знаков). Как только он обновится — книги уйдут целиком.`
     : `Вошло ${fit.full} из ${fit.files} файлов${cut}: чат на сайте ищет по документам до 3 млн знаков — это около 12 книг. Остальное оставьте персонажу в программе: ему доступна вся папка.`;
 }
 
@@ -114,7 +114,7 @@ function scLive() {
   $("#sc-live").hidden = !r;
   $("#sc-pub").textContent = r ? "Обновить на сайте" : "Опубликовать"; delete $("#sc-pub").dataset.busy;   // новая надпись — не возвращать «was»
   $("#sc-err").hidden = !d.error; $("#sc-err").textContent = d.error ? "Сейчас: " + d.error : "";
-  if (!d.signed) { $("#sc-err").hidden = false; $("#sc-err").textContent = "Нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — студия → «Мозг». С него и платится за ответы."; }
+  if (!d.signed) { $("#sc-err").hidden = false; $("#sc-err").textContent = "Нужен вход аккаунтом katya3.pro или ключ Кати — студия → «Мозг». С него и платится за ответы."; }
   if (!r) return;
   if ($("#sc-link").value !== r.link) $("#sc-qr").innerHTML = typeof qrSvg === "function" ? qrSvg(r.link) : "";
   $("#sc-link").value = r.link; $("#sc-open").href = r.link; $("#sc-code").value = r.embed;

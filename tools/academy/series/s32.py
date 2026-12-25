@@ -231,7 +231,7 @@ HTML = PROBLEM + """
       <div class="chk" id="chk">""" + "".join(f'<span><i>✓</i>{t}</span>' for t in STEPS) + """</div>
       <div class="row"><i>📱</i>Клиент: услуга, мастер, свободное время<em>по ссылке или QR</em></div>
       <div class="row"><i>✂️</i>Мастер: запись в Telegram, «Подтвердить»<em>клиент сразу узнаёт</em></div>
-      <div class="row"><i>☁️</i>Работает на сервере YaPro Katya_3 Осмысление<em class="ok">компьютер можно выключить</em></div></div>
+      <div class="row"><i>☁️</i>Работает на сервере Кати<em class="ok">компьютер можно выключить</em></div></div>
   </div>
   <div class="layer" id="Cp"><div class="phone cp"><div class="scr">
     <span class="bd">📅 Онлайн-запись</span><h4>""" + V + """</h4><div class="ab">ул. Садовая, 12 · 10:00–20:00</div>

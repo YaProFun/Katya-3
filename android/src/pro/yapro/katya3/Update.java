@@ -18,9 +18,9 @@ import org.json.JSONObject;
 
 /** Обновление внутри приложения (18.10: «скачивая новые версии, в Загрузках много этих версий, и не каждый разберётся,
  *  куда зайти, чтобы удалить»). Новая версия качается не браузером в «Загрузки», а сюда — в кэш приложения
- *  (cache/update/YaPro Katya_3 Осмысление.apk), проверяется по sha256 из latest.json и отдаётся установщику Android через UpdateProvider.
+ *  (cache/update/YaPro_Katya_3.apk), проверяется по sha256 из latest.json и отдаётся установщику Android через UpdateProvider.
  *  После установки (или при следующем запуске) файл удаляется сам — мусора не остаётся. Android 8+ один раз спросит
- *  разрешение «Установка неизвестных приложений» — для YaPro Katya_3 Осмысление, а не для браузера.
+ *  разрешение «Установка неизвестных приложений» — для Кати, а не для браузера.
  *  События в интерфейс: upd_progress {pct}, upd_ready {size}, upd_error {error}. */
 public final class Update {
     static final String AUTH = "pro.yapro.katya3.update";
@@ -93,7 +93,7 @@ public final class Update {
         return got;
     }
 
-    /** Можно ли YaPro Katya_3 Осмысление открывать установщик (Android 8+: «Установка неизвестных приложений»). Сборка — против API 23,
+    /** Можно ли Катя открывать установщик (Android 8+: «Установка неизвестных приложений»). Сборка — против API 23,
      *  поэтому метод нового API — через отражение. */
     static boolean canInstall(Context c) {
         if (Build.VERSION.SDK_INT < 26) return true;
@@ -109,7 +109,7 @@ public final class Update {
             return "perm";
         }
         Intent i = new Intent(Intent.ACTION_VIEW);
-        i.setDataAndType(Uri.parse("content://" + AUTH + "/YaPro Katya_3 Осмысление.apk"), "application/vnd.android.package-archive");
+        i.setDataAndType(Uri.parse("content://" + AUTH + "/YaPro_Katya_3.apk"), "application/vnd.android.package-archive");
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         a.startActivity(i);
         return "ok";

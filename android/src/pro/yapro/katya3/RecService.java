@@ -204,7 +204,7 @@ public class RecService extends Service {
         PendingIntent st = PendingIntent.getService(this, 33, new Intent(this, RecService.class).setAction(ACT_STOP),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         b.setSmallIcon(R.drawable.ic_stat).setContentTitle(paused ? "Запись на паузе · " + t : "Идёт запись · " + t)
-                .setContentText("YaPro Katya_3 Осмысление записывает — нажмите, чтобы открыть").setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open)
+                .setContentText("Катя записывает — нажмите, чтобы открыть").setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open)
                 .addAction(0, paused ? "Продолжить" : "Пауза", pz).addAction(0, "Стоп", st);
         return b.build();
     }

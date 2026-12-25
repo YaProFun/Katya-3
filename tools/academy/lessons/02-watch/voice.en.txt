@@ -26,5 +26,5 @@
 Катя: To stop a watch — right there, or by voice: “Katya, stop watching.” | To stop a watch — right there, or by voice: Katya, stop watching.
 
 ## end
-Катя: YaPro Katya_3 Осмысление is free, at katya3.local. | Deviar is free, at deviar dot pro.
+Катя: Катя is free, at katya3.local. | Deviar is free, at deviar dot pro.
 Катя: See you in the next lesson!

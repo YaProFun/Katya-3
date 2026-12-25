@@ -1,14 +1,14 @@
-//@ Телефон и веб-версия, часть 17: YaPro Katya_3 Осмысление Облако, заявка и перенос, приглашения, аккаунт katya3.local, Telegram.
+//@ Телефон и веб-версия, часть 17: Катя Облако, заявка и перенос, приглашения, аккаунт katya3.local, Telegram.
 //@ Собирается в android/assets/www/app.js (tools/app_join.py) — порядок частей = порядок исполнения; шапка «//@» в app.js не попадает.
-/* ---------- YaPro Katya_3 Осмысление Облако (server/dwrapp/cloud.php): ключ dw-… или вход аккаунтом, заряд в талерах ----------
+/* ---------- Катя Облако (server/dwrapp/cloud.php): ключ dw-… или вход аккаунтом, заряд в талерах ----------
    Пути — параметром ?p=: /balance, /models, /usage, /topup, /netcfg, /report, /sync. Для модели base_url облака
    кончается на «?p=», и llmStream дописывает «/chat/completions» — выходит ?p=/chat/completions, как у OpenAI. */
 const CLOUD_URL = window.KATYA3_CLOUD_URL || "https://katya3.local/dwrapp/cloud.php";
 let cloudInfo = null, cloudAt = 0;
 const cloudBase = () => (S.llm.base_url || "").split("?")[0] || CLOUD_URL;
-/* ---------- заявка на YaPro Katya_3 Осмысление из приложения и перенос кодом ----------
+/* ---------- заявка на Катя из приложения и перенос кодом ----------
    joinSend — заявка без ключа (cloud.php ?p=/join); S.join {id, secret, base} хранит, чью заявку ждём; joinPoll — раз в
-   минуту, пока приложение открыто, и при каждом открытии: одобрили — cloudConnect(ключ) и «YaPro Katya_3 Осмысление подключён».
+   минуту, пока приложение открыто, и при каждом открытии: одобрили — cloudConnect(ключ) и «Катя подключён».
    pairClaim — код из 6 цифр с другого устройства → тот же ключ (одни данные и заряд). */
 async function joinSend(name, contact, note, opts = {}) {
   const base = CLOUD_URL.split("?")[0];
@@ -36,13 +36,13 @@ async function joinDone(key, d) {
   await cloudConnect(key, S.join && S.join.base);
   S.join = null; if (auto) S.autoJoined = true; saveS();
   if (auto) {                      // автоподключение — тихо: человек, может, уже разговаривает; голосом — только если ждёт
-    plog("info", `☁ автоподключение: мозг YaPro Katya_3 Осмысление подключён (${(d && d.gift) || "?"})`);
+    plog("info", `☁ автоподключение: мозг Кати подключён (${(d && d.gift) || "?"})`);
     toast(giftLine(d), 6000); netNote();
-    if (!busy && state === "idle") showBot(gfix(`Я подключена к мозгу YaPro Katya_3 Осмысление и готова. Спросите меня что-нибудь!`));
+    if (!busy && state === "idle") showBot(gfix(`Я подключена к мозгу Кати и готова. Спросите меня что-нибудь!`));
     startCardCheck(); return;
   }
-  const msg = gfix("Готово — YaPro Katya_3 Осмысление подключён" + (d && d.reply ? ` («${d.reply}»)` : "") + ". Спросите меня что-нибудь!");
-  showBot(msg); toast(d && d.gift ? giftLine(d) : "Мозг подключён: модели YaPro Katya_3 Осмысление", 5000); say(msg);
+  const msg = gfix("Готово — Катя подключён" + (d && d.reply ? ` («${d.reply}»)` : "") + ". Спросите меня что-нибудь!");
+  showBot(msg); toast(d && d.gift ? giftLine(d) : "Мозг подключён: модели Кати", 5000); say(msg);
   netNote();
 }
 /* «Сеть Кати» включена по умолчанию у новых (14.11, вариант А) — честно, один раз, сразу после подключения мозга */
@@ -78,10 +78,10 @@ function joinIds() {
    (владелец 24.11: «первый вход в Катю должен быть простой, лёгкий, приятный.. ничего от пользователей просить и требовать
    не желательно»); до 1.0.69 после пяти ответов всплывало «Оставите контакт?». */
 function contactCardHtml(ask) {
-  return `<div class="card ctc"><b>${ask ? "Оставите контакт?" : "Как к вам обращаться"}</b><p class="hint" style="margin:4px 0 10px">Мозг YaPro Katya_3 Осмысление подключился сам, без анкеты. Если что-то сломается — разработчик сможет вам ответить. По желанию.</p>
+  return `<div class="card ctc"><b>${ask ? "Оставите контакт?" : "Как к вам обращаться"}</b><p class="hint" style="margin:4px 0 10px">мозг Кати подключился сам, без анкеты. Если что-то сломается — разработчик сможет вам ответить. По желанию.</p>
     <input id="ct-name" class="grname" maxlength="80" placeholder="Имя"><input id="ct-contact" class="grname" maxlength="120" placeholder="Почта, Telegram или телефон" style="margin-top:8px">
     <div class="row2" style="margin-top:10px"><button class="btn p" id="ct-go" style="flex:1">Сохранить</button>${ask ? `<button class="btn" id="ct-x">Не сейчас</button>` : ""}</div>
-    <p class="hint" style="margin:10px 0 0">Контакт видит только команда YaPro Katya_3 Осмысление; удалить — «Настройки» → «Сообщить о проблеме» со словами «Мои данные». <a href="${siteUrl("dwrapp/privacy")}">Политика конфиденциальности</a></p></div>`;
+    <p class="hint" style="margin:10px 0 0">Контакт видит только команда Катя; удалить — «Настройки» → «Сообщить о проблеме» со словами «Мои данные». <a href="${siteUrl("dwrapp/privacy")}">Политика конфиденциальности</a></p></div>`;
 }
 function contactWire() {
   const go = $("#ct-go"); if (!go) return;
@@ -365,7 +365,7 @@ async function cloudBalance(force) {
   cloudInfo = await cloudGet(cloudBase(), S.llm.api_key, "/balance"); cloudAt = Date.now();
   if (prev && ((cloudInfo.low && !prev.low) || (cloudInfo.empty && !prev.empty)))          // один раз, когда стало мало; site — общий счёт с сайтом (вход аккаунтом)
     D.notify(cloudInfo.site ? (cloudInfo.empty ? "На счёте katya3.local закончились ИИ-талеры" : `На счёте katya3.local: ${cloudInfo.balance_text || cloudInfo.balance + " тал."}`)
-      : cloudInfo.empty ? "Заряд YaPro Katya_3 Осмысление Облака закончился" : `Заряд YaPro Katya_3 Осмысление Облака: ${cloudInfo.percent}%`, cloudInfo.site ? "Пополнить — в личном кабинете на сайте" : "Настройки → Мозг → Пополнить");
+      : cloudInfo.empty ? "Заряд Катя Облака закончился" : `Заряд Катя Облака: ${cloudInfo.percent}%`, cloudInfo.site ? "Пополнить — в личном кабинете на сайте" : "Настройки → Мозг → Пополнить");
   giftNote(cloudInfo); paidNote(cloudInfo); balBadge(cloudInfo); payWarnCheck(cloudInfo);
   return cloudInfo;
 }
@@ -390,14 +390,14 @@ function paidNote(c) {
   const n = (x) => String(Math.round(+x * 100) / 100).replace(".", ",");
   D.notify("Счёт пополнен: +" + n(pl.amount) + " тал.", "Теперь на счёте " + n(c.balance) + " тал." + (+c.turns > 0 ? ` — это примерно ${c.turns} ответов.` : ""));
 }
-/* Ключ YaPro Katya_3 Осмысление удалили или перевыпустили на сайте, а вход в аккаунт есть — не мучаем человека ошибкой: думаем по аккаунту. */
+/* Ключ Кати удалили или перевыпустили на сайте, а вход в аккаунт есть — не мучаем человека ошибкой: думаем по аккаунту. */
 const keyGone = (m) => /ключ katya3 не найден|invalid_api_key|ключ отозван/i.test(String(m || ""));
 async function fixDeadKey(msg) {
   if (!S.llm.cloud || S.llm.account || !loggedIn() || (msg !== undefined && !keyGone(msg))) return false;
   const sv = S.account.services || {};
   try { await cloudConnect(S.account.token, (S.accCloud && S.accCloud.base) || siteUrl(sv.cloud || "dwrapp/cloud.php"), { account: true }); }
   catch (e) { return false; }
-  toast("Ключ YaPro Katya_3 Осмысление больше не действует — думаю по аккаунту " + (S.account.login || "katya3.local"), 4500);
+  toast("Ключ Кати больше не действует — думаю по аккаунту " + (S.account.login || "katya3.local"), 4500);
   syncSoon();
   return true;
 }
@@ -444,13 +444,13 @@ function cloudFill(c) {
 /* key — ключ dw-… или (account) токен входа на сайт: его регистр не трогаем. activate:false — только запомнить, своя модель остаётся. */
 async function cloudConnect(key, base, opts = {}) {
   key = String(key || "").replace(/\s+/g, "").replace(/^[«"']|[»"']$/g, ""); base = (base || CLOUD_URL).split("?")[0];
-  if (!opts.account) { key = key.toLowerCase(); if (!/^dw-/.test(key)) throw new Error("это не ключ YaPro Katya_3 Осмысление: он начинается с dw-. Вошли аккаунтом katya3.local — ключ не нужен"); }
+  if (!opts.account) { key = key.toLowerCase(); if (!/^dw-/.test(key)) throw new Error("это не ключ Кати: он начинается с dw-. Вошли аккаунтом katya3.local — ключ не нужен"); }
   const info = await cloudGet(base, key, "/balance"), md = await cloudGet(base, key, "/models"), m = (md.data || [])[0];
   if (!m) throw new Error("в облаке пока нет доступных моделей — напишите администратору");
   if (opts.activate === false) { S.accCloud = { base, model: m.id, title: m.title || m.id, stt: !!md.stt, tts: !!md.tts }; saveS(); return info; }
   delete S.forgotKey;
   S.accCloud = opts.account ? { base, model: m.id, title: m.title || m.id, stt: !!md.stt, tts: !!md.tts } : null;
-  S.llm = Object.assign({}, DEF.llm, { kind: "openai", name: "YaPro Katya_3 Осмысление Облако", base_url: base + "?p=", api_key: key, model: m.id, cloud: true, title: m.title || m.id,
+  S.llm = Object.assign({}, DEF.llm, { kind: "openai", name: "Катя Облако", base_url: base + "?p=", api_key: key, model: m.id, cloud: true, title: m.title || m.id,
     disable_thinking: false, account: !!opts.account, stt: !!md.stt, tts: !!md.tts });
   if (md.stt && !D.recognizer()) S.stt = { engine: "server", url: base + "?p=", key, model: "gigaam" };      // в телефоне нет своего распознавания
   if (!opts.account) S.sync = Object.assign({}, S.sync, { key });              // ключ — и для синхронизации: сменят мозг — синхронизация не пропадёт
@@ -468,7 +468,7 @@ const talers = (x) => String(Math.round((+x || 0) * 100) / 100).replace(".", ","
 async function refLoad() {
   try { refInfo = await cloudGet(cloudBase(), S.llm.api_key, "/ref"); } catch (e) { return; }
   const d = refInfo, sub = $("#ref-sub"), more = $("#ref-more"); if (!sub || !more) return;
-  sub.textContent = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого, кто попользуется ${d.days} дн.` : "Поделитесь YaPro Katya_3 Осмысление с друзьями")
+  sub.textContent = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого, кто попользуется ${d.days} дн.` : "Поделитесь Катя с друзьями")
     + (d.bonus_new > 0 ? `, другу — +${talers(d.bonus_new)} сразу` : "") + ".";
   const list = d.invited || [];
   // всё о приглашённых — в «Близкие» → «Рефералы»; здесь — код, счёт и дорога туда
@@ -501,7 +501,7 @@ async function refImgs(d) {
 }
 async function refTab() {
   const box = $("#rf-body"); if (!box) return;
-  if (!S.llm.cloud && !syncCred()) { box.innerHTML = `<div class="card"><b>Нужен YaPro Katya_3 Осмысление</b><p class="hint" style="margin:6px 0 10px">Приглашения работают через облако YaPro Katya_3 Осмысление: подключите мозг YaPro Katya_3 Осмысление или войдите аккаунтом katya3.local.</p><button class="btn p w" id="rf-brain">Подключить</button></div>`;
+  if (!S.llm.cloud && !syncCred()) { box.innerHTML = `<div class="card"><b>Нужен YaPro_Katya_3</b><p class="hint" style="margin:6px 0 10px">Приглашения работают через облако Кати: подключите мозг Кати или войдите аккаунтом katya3.local.</p><button class="btn p w" id="rf-brain">Подключить</button></div>`;
     $("#rf-brain").onclick = () => openSettings("brain"); return; }
   if (refInfo) refDraw(); else box.innerHTML = `<p class="hint" style="text-align:center;margin:30px 0">Загружаю созвездие…</p>`;
   try { refInfo = await cloudGet(cloudBase(), S.llm.api_key, "/ref"); } catch (e) { if (!refInfo) box.innerHTML = `<div class="card"><b>Не получилось</b><p class="hint" style="margin:4px 0 0">${esc(e.message)}</p></div>`; return; }
@@ -514,7 +514,7 @@ function refPeer(x) {                         // друг в «Близких» 
   return { pid: p ? p.pid : "", name: p ? p.name : x.name, offered: !!m.offered, devs: p ? (p.devs || []).length : 0, face: p ? +p.face || 0 : 0 };
 }
 /* состояние приглашённого: засчитан; не засчитан (тот же интернет или устройство — защита от накруток); ждёт его
-   первого пополнения или нового месяца (лимит наград); пробует YaPro Katya_3 Осмысление N из M дней */
+   первого пополнения или нового месяца (лимит наград); пробует Катя N из M дней */
 const refState = (x) => x.paid ? "засчитан ✓" : x.why === "same" ? "не засчитан: тот же интернет или устройство" : x.why === "topup" ? "засчитается после его первого пополнения"
   : x.why === "cap" ? "засчитается в следующем месяце — лимит наград" : `пользуется ${+x.days || 0} из ${+x.need || 0} дн.`;
 function refRow(x, key, sub) {
@@ -529,14 +529,14 @@ function refDraw(calm) {
   const d = refInfo, box = $("#rf-body"); if (!d || !box) return;
   if (calm === undefined) calm = !!$("#rf-net .rn");              // уже нарисовано — звёзды не появляются заново
   const list = d.invited || [];
-  const rules = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого друга, который попользуется YaPro Katya_3 Осмысление ${d.days} дн.` : "Поделитесь YaPro Katya_3 Осмысление с друзьями.")
+  const rules = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого друга, который попользуется Катя ${d.days} дн.` : "Поделитесь Катя с друзьями.")
     + (d.bonus_new > 0 ? ` Другу — +${talers(d.bonus_new)} тал. сразу.` : "");
   box.innerHTML = `<div id="rf-net" class="rfnet"></div>
     <div class="card rfinv"><div class="row2 rfcb"><div style="flex:1;min-width:0"><small class="hint" style="margin:0">Ваш код</small><b class="rfcode">${esc(d.code)}</b></div>
       <button class="ib soft" id="rf-copy" title="Скопировать ссылку"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
       <button class="btn p w" id="rf-share" style="margin-top:10px">Пригласить</button>
       <p class="hint" style="margin:8px 0 0">${esc(rules)}</p></div>
-    ${d.by ? `<h3>Вас пригласил</h3>${refRow(d.by, "by", "с этого приглашения вы в YaPro Katya_3 Осмысление")}` : ""}
+    ${d.by ? `<h3>Вас пригласил</h3>${refRow(d.by, "by", "с этого приглашения вы в Катю")}` : ""}
     <h3>Приглашённые${list.length ? ` · ${list.length}` : ""}</h3>
     ${list.length ? list.map((x, i) => refRow(x, i, refState(x) + (x.sub ? ` · позвал ещё ${x.sub}` : ""))).join("")
       : `<div class="card"><b>Пока никого</b><p class="hint" style="margin:4px 0 0">${esc(refEmpty(d))}</p></div>`}
@@ -565,18 +565,18 @@ function refDraw(calm) {
     catch (e) { r.className = "res bad"; r.textContent = e.message; } };
 }
 /* «ссылку открыли» — сколько разных людей открыли страницу приглашения (сервер считает сам; превью мессенджеров — нет).
-   Друг, который ставит YaPro Katya_3 Осмысление с того же телефона и входит, засчитывается без кода (cloud.php ref_auto). */
-const refHow = (d) => `Кто поставит YaPro Katya_3 Осмысление с того же телефона и войдёт, появится здесь сам; ставят на компьютер или в другой сети — пусть введут код ${d.code}.`;
+   Друг, который ставит Катя с того же телефона и входит, засчитывается без кода (cloud.php ref_auto). */
+const refHow = (d) => `Кто поставит Катя с того же телефона и войдёт, появится здесь сам; ставят на компьютер или в другой сети — пусть введут код ${d.code}.`;
 const refPeople = (n) => n + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? " человека" : " человек");
 const refOpened = (d) => `Ссылку открыли ${refPeople(+d.opened || 0)}. ` + refHow(d);
-const refEmpty = (d) => d.opened > 0 ? `Ссылку открыли ${refPeople(+d.opened)}, но YaPro Katya_3 Осмысление по ней пока никто не подключил. ` + refHow(d)
-  : "Нажмите «Пригласить» — ссылка с вашим кодом уйдёт в любой мессенджер. Друг, который поставит YaPro Katya_3 Осмысление по ней, появится здесь сам; каждый засчитанный — новая звезда.";
-const refShareText = (d) => `Попробуй YaPro Katya_3 Осмысление — помощницу Катю для телефона и компьютера: слышит по имени, отвечает голосом, помнит и напоминает. ${d.link}\nКод приглашения: ${d.code}`;
+const refEmpty = (d) => d.opened > 0 ? `Ссылку открыли ${refPeople(+d.opened)}, но Катя по ней пока никто не подключил. ` + refHow(d)
+  : "Нажмите «Пригласить» — ссылка с вашим кодом уйдёт в любой мессенджер. Друг, который поставит Катя по ней, появится здесь сам; каждый засчитанный — новая звезда.";
+const refShareText = (d) => `Попробуй Катя — помощницу Катю для телефона и компьютера: слышит по имени, отвечает голосом, помнит и напоминает. ${d.link}\nКод приглашения: ${d.code}`;
 async function refShare() {
   let d = refInfo && refInfo.link && refInfo.code ? refInfo : await cloudGet(cloudBase(), S.llm.api_key, "/ref");
   // №1418 (10.12): сайт ответил без ссылки и кода (вход не прошёл, связь) — в мессенджер уходило «undefined Код приглашения:
   // undefined». Нет кода — не делимся, а говорим, что сделать
-  if (!d || !d.link || !d.code) { refInfo = null; throw new Error("Не получилось получить ваш код приглашения — проверьте вход в аккаунт YaPro Katya_3 Осмысление и связь, потом нажмите ещё раз."); }
+  if (!d || !d.link || !d.code) { refInfo = null; throw new Error("Не получилось получить ваш код приглашения — проверьте вход в аккаунт Кати и связь, потом нажмите ещё раз."); }
   refInfo = d;
   D.share(refShareText(d));
 }
@@ -595,7 +595,7 @@ async function refPendingUse() {
    Вход — dwrapp/login.php (выдаёт токен и список услуг services: cloud, stt…; приложение называет себя X-App-Id),
    Знания — synapbase/api_rag и api_scope. Пароль не хранится — только токен; 401 — вход устарел (accountExpired). */
 const SITE = window.KATYA3_SITE || "https://katya3.local", APP_ID = "katya3-app";
-const YANDEX_CID = "bd46169129964deea1f608cf45f7122a";   // приложение «YaPro Katya_3 Осмысление» на oauth.yandex.ru (iot:view, iot:control) — как в core/smarthome.py
+const YANDEX_CID = "bd46169129964deea1f608cf45f7122a";   // приложение «Катя» на oauth.yandex.ru (iot:view, iot:control) — как в core/smarthome.py
 const loggedIn = () => !!(S.account && S.account.token);
 const siteHost = () => (S.account.server || SITE).replace(/^https?:\/\//, "");
 function siteAddr(a) {
@@ -626,7 +626,7 @@ async function accountLogin(server, login, password) {
   catch (e) { throw new Error(e.message + "." + blockedHint()); }
   let d = {}; try { d = JSON.parse(r.body || "{}"); } catch (e) { }
   if (r.status === 403 && /API-токен/.test(d.error || ""))     // старый login.php сайта не выдаёт токен сам — есть путь без него
-    throw new Error("у этого аккаунта пока нет доступа для приложения (API-токена). Можно без него: «Мозг» → «Попробовать YaPro Katya_3 Осмысление» — "
+    throw new Error("у этого аккаунта пока нет доступа для приложения (API-токена). Можно без него: «Мозг» → «Попробовать Катя» — "
       + "заявка, ключ придёт сам. Или попросите администратора сайта выдать токен");
   if (r.status !== 200 || !d.ok || !d.token)
     throw new Error(d.error || ({ 401: "неверный логин или пароль", 404: "на сайте нет входа для приложения (dwrapp/login.php)", 429: "слишком много попыток — подождите 15 минут" }[r.status] || "сайт ответил " + r.status));
@@ -753,7 +753,7 @@ async function personaKnowledge(text) {
   if (images.length) showImages(images);
   let out = "";
   if (parts.length) {
-    out = "\n\nТВОЯ БАЗА ЗНАНИЙ (сайт YaPro Katya_3 Осмысление) — найдено по вопросу пользователя. Отвечай, опираясь на это: где уместно, приводи дословные цитаты "
+    out = "\n\nТВОЯ БАЗА ЗНАНИЙ (сайт Кати) — найдено по вопросу пользователя. Отвечай, опираясь на это: где уместно, приводи дословные цитаты "
       + "и называй источник (книга, глава и стих — или документ и страница). Не выдумывай того, чего в найденном нет; если найденное не отвечает "
       + "на вопрос — скажи об этом честно и бережно ответь от себя.\n\n" + parts.join("\n\n");
     if (srcs.length) out += "\n\nИсточники: " + [...new Set(srcs)].join("; ");
@@ -890,13 +890,13 @@ async function kbPicker(pid) {
   });
 }
 
-/* ---------- Telegram: общий бот YaPro Katya_3 Осмысление (dwrapp/tg.php на сайте, вход — аккаунтом) ----------
+/* ---------- Telegram: общий бот Катя (dwrapp/tg.php на сайте, вход — аккаунтом) ----------
    Подключение — как на компьютере: телефон регистрирует код (setLinkCode) и открывает ссылку t.me/<бот>?start=<код>;
-   кто нажал «Старт» — тот владелец. Компьютера нет — бот отвечает сам моделями YaPro Katya_3 Осмысление (заметки, списки, напоминания;
+   кто нажал «Старт» — тот владелец. Компьютера нет — бот отвечает сам моделями Кати (заметки, списки, напоминания;
    сделанное приходит на телефон синхронизацией): для этого телефон отдаёт ему ключ и персонажа (katya3Sync с
    device=phone — «компьютер на связи» он не отмечает). Есть компьютер — главный он, телефон его настройки не трогает. */
 const tgOn = () => loggedIn() && !!(S.account.services || {}).tg;
-/* Имя общего бота YaPro Katya_3 Осмысление — с сайта (dwrapp/tg.php?health, без входа): кнопка «Открыть бота» на телефоне. */
+/* Имя общего бота Кати — с сайта (dwrapp/tg.php?health, без входа): кнопка «Открыть бота» на телефоне. */
 let tgBotCache = null;
 async function tgBotName() {
   if (tgBotCache !== null) return tgBotCache;
@@ -944,7 +944,7 @@ async function tgLink(res) {
 
 /* Телефон отвечает в Telegram, пока компьютер выключен (30.10, идея №67; пользователь: «мобилка постоянно в сети и Катя на
    ней — почему бы ей не отвечать?»). Включено «Отвечать с телефона» — телефон опрашивает бота (katya3Phone): открыт — раз
-   в 5 с, свёрнут — раз в 15 с (пока Android не усыпил приложение; значок «YaPro Katya_3 Осмысление на связи» держит его живым). Сообщение,
+   в 5 с, свёрнут — раз в 15 с (пока Android не усыпил приложение; значок «Катя на связи» держит его живым). Сообщение,
    пришедшее при выключенном компьютере, сервер держит для телефона до 25 с: телефон свободен (не говорит, не слушает) —
    забирает и отвечает своим мозгом (ключ сервиса не уходит на сервер), молча — ответ уходит в Telegram; не забрал — как
    раньше, отвечает сервер. Детский режим и экзамен — не отвечаем. */
@@ -1010,7 +1010,7 @@ async function whereCheck() {
       if (d.since < (cur.since || "")) return;                       // кэш GitHub старее того, что уже знаем
       D.setPref("where", JSON.stringify(Object.assign(d, { at: Math.round(Date.now() / 1000) })));
       const was = whereHost; whereHost = d.host !== WHERE_BASE ? d.host : "";
-      if (was !== whereHost) try { applyProxy(); } catch (e) { }       // прокси YaPro Katya_3 Осмысление — и для нового адреса
+      if (was !== whereHost) try { applyProxy(); } catch (e) { }       // прокси Кати — и для нового адреса
       return;
     } catch (e) { }
   }

@@ -1,9 +1,9 @@
 """Серверы пользователя по SSH: «проверь место на сервере сайта», «почему не открывается сайт — посмотри nginx».
 
-Профиль сервера — имя («сайт»), адрес, порт, пользователь. Вход — по ключу YaPro Katya_3 Осмысление (ed25519, создаётся один раз и лежит
+Профиль сервера — имя («сайт»), адрес, порт, пользователь. Вход — по ключу Кати (ed25519, создаётся один раз и лежит
 в папке настроек, в копию без пароля не попадает). Пароль сервера спрашивается один раз — чтобы положить ключ на
 сервер, — и нигде не хранится. Отпечаток сервера запоминается при первом входе: если он потом сменится (подмена
-сервера), YaPro Katya_3 Осмысление откажется подключаться.
+сервера), Катя откажется подключаться.
 
 Каждая команда — только после «Выполнить?»; для сервера можно выбрать ask="changes" — тогда без вопроса идут команды,
 которые readonly() признал только смотрящими (df, free, systemctl status, journalctl…; решает tools.auto_ok).
@@ -253,7 +253,7 @@ def _slug(name):
 
 
 class Servers:
-    """Список серверов (servers.json: id, name, host, user, port, aliases, notes, ask, fingerprint…), ключ YaPro Katya_3 Осмысление
+    """Список серверов (servers.json: id, name, host, user, port, aliases, notes, ask, fingerprint…), ключ Кати
     и запуск команд. Паролей и закрытых ключей в servers.json нет."""
 
     def __init__(self, path=PATH, ssh_dir=SSH_DIR):
@@ -298,7 +298,7 @@ class Servers:
     def names(self):
         return ", ".join(f"«{x['name']}» ({x['user']}@{x['host']})" for x in self.items)
 
-    # ---------- ключ YaPro Katya_3 Осмысление ----------
+    # ---------- ключ Кати ----------
 
     @property
     def key_path(self):
@@ -311,7 +311,7 @@ class Servers:
             return ""
 
     def ensure_key(self):
-        """Ключ YaPro Katya_3 Осмысление (ed25519, без парольной фразы — ssh работает без человека) -> открытая часть.
+        """Ключ Кати (ed25519, без парольной фразы — ssh работает без человека) -> открытая часть.
         Создаётся один раз; папка ssh/ — 0700, закрытый ключ — только владельцу."""
         if self.key_path.exists() and self.pubkey():
             return self.pubkey()
@@ -329,7 +329,7 @@ class Servers:
         if r.returncode != 0:
             raise ServerError(f"ключ не создался: {(r.stderr or r.stdout).strip()[:300]}")
         self._protect(self.key_path)
-        log.info("🔑 Ключ YaPro Katya_3 Осмысление для серверов создан")
+        log.info("🔑 Ключ Кати для серверов создан")
         return self.pubkey()
 
     @staticmethod
@@ -385,7 +385,7 @@ class Servers:
             return ("отпечаток сервера изменился с прошлого раза — возможна подмена сервера. Если сервер переустанавливали, "
                     "удалите его в студии («Серверы») и добавьте заново")
         if "Permission denied" in e:
-            return "сервер не пустил по ключу YaPro Katya_3 Осмысление — поставьте ключ заново (студия → «Серверы» → «Поставить ключ»)"
+            return "сервер не пустил по ключу Кати — поставьте ключ заново (студия → «Серверы» → «Поставить ключ»)"
         if "Could not resolve hostname" in e or "Name or service not known" in e:
             return "не нашёл такой адрес сервера — проверьте имя"
         if "Connection refused" in e:
@@ -405,7 +405,7 @@ class Servers:
             raise ServerError("пустая команда")
         v = check(command)
         if v["level"] == "block":
-            raise ServerError(f"защита YaPro Katya_3 Осмысление не выполнит это на сервере: {v['reason']}")
+            raise ServerError(f"защита Катя не выполнит это на сервере: {v['reason']}")
         timeout = max(5, min(int(timeout or 60), 600))
         code, out, err = self._run(self._base(s) + [command], timeout)
         if code == 255 and not out:
@@ -422,7 +422,7 @@ class Servers:
     # ---------- добавить / проверить / убрать ----------
 
     def add(self, name, host, user, port=22, password="", keyfile="", aliases=None, notes=""):
-        """Добавить сервер -> его запись. Понимает «user@host» и «host:порт». С паролем — сначала кладёт ключ YaPro Katya_3 Осмысление
+        """Добавить сервер -> его запись. Понимает «user@host» и «host:порт». С паролем — сначала кладёт ключ Кати
         (install_key), затем проверяет вход по ключу и запоминает отпечаток. Тот же host+user+port заменяется.
         Адрес и пользователь проверяются строго: они попадают в командную строку ssh."""
         name, host, user = (name or "").strip(), (host or "").strip(), (user or "").strip()
@@ -460,7 +460,7 @@ class Servers:
         return s
 
     def install_key(self, s, password):
-        """Положить ключ YaPro Katya_3 Осмысление на сервер: один вход по паролю. Пароль передаётся ssh через SSH_ASKPASS: маленький
+        """Положить ключ Кати на сервер: один вход по паролю. Пароль передаётся ssh через SSH_ASKPASS: маленький
         скрипт во временной папке печатает его из переменной окружения; на диск пароль не пишется, папка удаляется.
         SSH_ASKPASS_REQUIRE=force и DISPLAY — иначе ssh без терминала не спросит askpass. Ключ дописывается
         в authorized_keys, только если его там ещё нет."""
@@ -492,7 +492,7 @@ class Servers:
                 raise ServerError("сервер не принял пароль (или вход по паролю на нём выключен — тогда добавьте ключ вручную: "
                                   "он показан в студии, строку нужно дописать в ~/.ssh/authorized_keys на сервере)")
             raise ServerError(self._human_err(err, code))
-        log.info("🔑 Ключ YaPro Katya_3 Осмысление поставлен на %s@%s", s["user"], s["host"])
+        log.info("🔑 Ключ Кати поставлен на %s@%s", s["user"], s["host"])
 
     def test(self, s):
         """Войти по ключу и узнать систему; отпечаток сервера запоминается при первом входе."""

@@ -2,7 +2,7 @@
 
 Думает модель на сервере (Legasy Brain 🧠 или свой сервер), а на компьютере — слух (GigaAM ≈ 0,5–0,8 ГБ памяти),
 голос (Vosk TTS ≈ 0,3–0,6 ГБ) и окна. На слабом компьютере (мало памяти или 2 ядра) включаем «лёгкий режим»:
-распознавание — на сервере YaPro Katya_3 Осмысление (если есть вход или ключ) или лёгкой моделью Vosk, голос — лёгкий Piper.
+распознавание — на сервере Кати (если есть вход или ключ) или лёгкой моделью Vosk, голос — лёгкий Piper.
 Решение и его применение — у вызывающего кода; здесь только замер (measure) и план (light_plan). Чтобы не включать
 режим снова после того, как его выключили, запоминается sig — «железо», для которого уже решали (settings device.sig).
 Для проверки: KATYA3_FAKE_RAM_GB, KATYA3_FAKE_CORES.
@@ -44,7 +44,7 @@ def ram_gb():
         return int(mem["MemTotal"]) / 1048576, int(mem.get("MemAvailable", 0)) / 1048576
     except (OSError, KeyError, ValueError):
         pass
-    try:                                              # macOS: psutil (есть в YaPro Katya_3 Осмысление.app) знает и свободную память
+    try:                                              # macOS: psutil (есть в YaPro_Katya_3.app) знает и свободную память
         import psutil
         vm = psutil.virtual_memory()
         return vm.total / 2**30, vm.available / 2**30
@@ -91,10 +91,10 @@ def light_plan(stt, tts, cloud_stt=False, account_stt=""):
     if (stt or {}).get("engine") == "gigaam":
         if cloud_stt:
             patch["stt"] = "cloud"
-            done.append("речь распознаёт сервер YaPro Katya_3 Осмысление")
+            done.append("речь распознаёт сервер Кати")
         elif account_stt:
             patch["stt"] = "account"
-            done.append("речь распознаёт сервер YaPro Katya_3 Осмысление")
+            done.append("речь распознаёт сервер Кати")
         else:
             patch["stt"] = "vosk"
             done.append("распознавание — лёгкой моделью (чуть менее точно)")
@@ -106,7 +106,7 @@ def light_plan(stt, tts, cloud_stt=False, account_stt=""):
 
 # ---------- нехватка памяти прямо сейчас (не «железо», а что открыто) ----------
 # Компьютер может быть и мощным, но память занята другими программами (браузер, Java, базы данных): тогда система
-# уходит в подкачку, окна YaPro Katya_3 Осмысление открываются чёрными и долго, голос запаздывает. pressure() — замер, top_memory() —
+# уходит в подкачку, окна Катя открываются чёрными и долго, голос запаздывает. pressure() — замер, top_memory() —
 # кто больше всех занимает, pressure_text() — понятный совет. Для проверки: KATYA3_FAKE_PRESSURE="свободно,всего,подкачка%".
 
 NAMES = {"chrome": "Chrome", "chromium": "Chromium", "chromium-browser": "Chromium", "msedge": "Edge", "firefox": "Firefox",
@@ -117,8 +117,8 @@ NAMES = {"chrome": "Chrome", "chromium": "Chromium", "chromium-browser": "Chromi
          "gnome-shell": "рабочий стол GNOME", "plasmashell": "рабочий стол KDE", "explorer": "Проводник"}
 
 
-# Java — это не одна программа: в её командной строке видно, какая (отзыв 11.10: «Java 1,7 ГБ — это наш YaPro Katya_3 Осмысление?» — нет,
-# YaPro Katya_3 Осмысление на Python; чаще это среда разработки, сборка Gradle, игра или сервер).
+# Java — это не одна программа: в её командной строке видно, какая (отзыв 11.10: «Java 1,7 ГБ — это наш Катя?» — нет,
+# Катя на Python; чаще это среда разработки, сборка Gradle, игра или сервер).
 JAVA_APPS = [(r"android-studio|android studio", "Android Studio"), (r"pycharm", "PyCharm"), (r"idea|intellij", "IntelliJ IDEA"),
              (r"webstorm", "WebStorm"), (r"clion", "CLion"), (r"goland", "GoLand"), (r"rider", "Rider"), (r"datagrip", "DataGrip"),
              (r"jetbrains-toolbox|toolbox", "JetBrains Toolbox"), (r"kotlin.*daemon|kotlincompiledaemon", "сборка Kotlin"),
@@ -223,7 +223,7 @@ def top_memory(n=3, skip=()):
                         k = "Java"
                 if k.lower().startswith("python"):
                     try:
-                        k = "YaPro Katya_3 Осмысление" if "katya3" in " ".join(p.cmdline()).lower() else k
+                        k = "Катя" if "katya3" in " ".join(p.cmdline()).lower() else k
                     except Exception:  # noqa: BLE001
                         pass
                 sums[k] = sums.get(k, 0) + p.info["memory_info"].rss
@@ -246,9 +246,9 @@ def top_memory(n=3, skip=()):
                         k = java_name((d / "cmdline").read_bytes())
                     except OSError:
                         pass
-                if k.lower().startswith("python"):           # сам YaPro Katya_3 Осмысление — тоже Python: называем его по имени
+                if k.lower().startswith("python"):           # сам Катя — тоже Python: называем его по имени
                     try:
-                        k = "YaPro Katya_3 Осмысление" if b"katya3" in (d / "cmdline").read_bytes().lower() else k
+                        k = "Катя" if b"katya3" in (d / "cmdline").read_bytes().lower() else k
                     except OSError:
                         pass
                 sums[k] = sums.get(k, 0) + int(rss.group(1)) * 1024
@@ -267,7 +267,7 @@ def pressure_text(p, top, light=False, advice=""):
         out.append("Больше всего занимают: " + ", ".join(f"{k} ({gb(v)} ГБ)" for k, v in top) + ".")
     tips = ["закройте то, чем сейчас не пользуетесь"]
     if not light:
-        tips.append("включите лёгкий режим (студия → «YaPro Katya_3 Осмысление.pro»)")
+        tips.append("включите лёгкий режим (студия → «YaPro_Katya_3.pro»)")
     out.append("Что сделать: " + ", или ".join(tips) + ".")
     if advice and "сервер" in advice and not advice.startswith("Речь распознаёт"):
         out.append(advice)

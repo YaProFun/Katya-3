@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление, раздел «Музыка» (27.10): своя папка с музыкой, подборки и ведущий между треками.
+/* Студия Катя, раздел «Музыка» (27.10): своя папка с музыкой, подборки и ведущий между треками.
    Команды ядра: mm_status, mm_list {what}, mm_play {what|path}, mm_ctl {act}, mm_folder {folder}, mm_scan, mm_fav {path,on};
    события: «mymusic» (что играет, сколько треков) и «radio» (играет / пауза). Голосом — engine_mymusic.py. */
 let mmWhat = "", mmData = null, mmList = [];

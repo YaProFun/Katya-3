@@ -1,4 +1,4 @@
-/* Студия YaPro Katya_3 Осмысление: окно «Первые шаги» и раздел «Безопасность» (сейф и резервные копии).
+/* Студия YaPro_Katya_3: окно «Первые шаги» и раздел «Безопасность» (сейф и резервные копии).
    Первые шаги (0.99) — одно окно: привет, три вопроса, ответ здесь же; llm_test, say и события answer, state, wake;
    выбор «потом / готово» хранится в настройке ui.welcome. Сейф: vault_list/put/delete/reveal; копии:
    backup_info/make/restore/inspect/open, папка копий — настройка backup.dir.
@@ -30,7 +30,7 @@ function wlcBrain(err) {
   const off = wlcBrainOk === false;
   $("#wlc-brain").hidden = !off; $("#wlc-qs").hidden = off; $("#wlc-sub").hidden = off;
   $("#wlc-brain-t").textContent = err && S.llm && S.llm.active ? "Модель не отвечает — выберите другую или проверьте сервер."
-    : "Бесплатно: облако YaPro Katya_3 Осмысление по входу или своя модель на компьютере (Ollama, LM Studio).";
+    : "Бесплатно: облако Кати по входу или своя модель на компьютере (Ollama, LM Studio).";
 }
 function wlcAsk(b) {
   if (wlcBrainOk === false) return wlcBrain();
@@ -141,5 +141,5 @@ $("#bk-open").onclick = () => core.call("backup_open").catch(e => toast(e.messag
 $("#bk-dir").onclick = async () => { const a = api(); if (!a) return toast("Выбор папки доступен в окне студии"); const p = await a.pick_folder(); if (!p) return;
   await save({ backup: { dir: p } }, true); loadBackups(); };
 $("#bk-file").onclick = async () => { const a = api(); if (!a || !a.pick_file) return toast("Выбор файла доступен в окне студии");
-  const p = await a.pick_file("Слепок YaPro Katya_3 Осмысление (*.dwr;*.zip;*.dwbak)"); if (!p) return;
+  const p = await a.pick_file("Слепок Катя (*.dwr;*.zip;*.dwbak)"); if (!p) return;
   try { const x = await core.call("backup_inspect", { path: p }); bkRestore(p, !!x.encrypted, x.time); } catch (e) { toast(e.message); } };

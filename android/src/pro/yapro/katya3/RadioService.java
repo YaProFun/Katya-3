@@ -116,7 +116,7 @@ public class RadioService extends Service {
                 setFlags(ms);
             }
             ms.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, name.isEmpty() ? "Радио" : name)
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, "Радио · YaPro Katya_3 Осмысление").build());
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, "Радио · Катя").build());
             int s = "playing".equals(st) ? PlaybackState.STATE_PLAYING : "preparing".equals(st) ? PlaybackState.STATE_BUFFERING
                     : "paused".equals(st) ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_STOPPED;
             ms.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE

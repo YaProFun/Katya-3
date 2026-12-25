@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Выложить YaPro Katya_3 Осмысление на свой сайт: новая версия и все модели — клиенты берут их оттуда сами.
+"""Выложить Катя на свой сайт: новая версия и все модели — клиенты берут их оттуда сами.
 
     # первый раз: скачать на сервер все модели (≈0,7 ГБ) и выложить пакет
     python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --models
@@ -8,11 +8,11 @@
     python3 publish_update.py katya3-assistant_X.Y.Z_all.deb /var/www/katya3.local/dwrapp --notes "Что нового"
 
     # установщик Windows — так же (можно вместе с .deb одной командой)
-    python3 publish_update.py YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe katya3-assistant_X.Y.Z_all.deb .
+    python3 publish_update.py YaPro_Katya_3-Setup-X.Y.Z.exe katya3-assistant_X.Y.Z_all.deb .
 
-    # приложение для Android — так же (YaPro Katya_3 Осмысление-X.Y.Z.apk); --notes к нему не меняет «что нового» на компьютере;
-    # рядом можно сборку с «руками» (YaPro Katya_3 Осмысление-X.Y.Z-hands.apk → постоянная ссылка …/dwrapp/YaPro Katya_3 Осмысление-hands.apk)
-    python3 publish_update.py YaPro Katya_3 Осмысление-X.Y.Z.apk YaPro Katya_3 Осмысление-X.Y.Z-hands.apk .
+    # приложение для Android — так же (YaPro_Katya_3-X.Y.Z.apk); --notes к нему не меняет «что нового» на компьютере;
+    # рядом можно сборку с «руками» (YaPro_Katya_3-X.Y.Z-hands.apk → постоянная ссылка …/dwrapp/YaPro_Katya_3-hands.apk)
+    python3 publish_update.py YaPro_Katya_3-X.Y.Z.apk YaPro_Katya_3-X.Y.Z-hands.apk .
 
     # уже находитесь в папке сайта и пакет лежит здесь же — папку можно не указывать
     python3 publish_update.py katya3-assistant_X.Y.Z_all.deb
@@ -27,7 +27,7 @@
                                         разделы "windows" и "android" — для установщика и телефона;
                                         "github" — запасной адрес того же файла (только если sha256 на GitHub тот же)
     katya3-assistant_X.Y.Z_all.deb      пакеты, установщики, .apk (старые не удаляются — можно откатиться)
-    YaPro Katya_3 Осмысление.apk                          копия последнего .apk — постоянная ссылка для телефона
+    YaPro_Katya_3.apk                          копия последнего .apk — постоянная ссылка для телефона
     models/                             распознавание имён (Vosk), GigaAM, голоса Vosk TTS и Piper
 
 Нужен только Python 3 (стандартная библиотека) и интернет на сервере — модели скачиваются с исходных сайтов
@@ -230,7 +230,7 @@ def main():
     a = ap.parse_args()
     exes = [Path(p) for p in a.paths if p.lower().endswith(".exe")]
     allapk = [Path(p) for p in a.paths if p.lower().endswith(".apk")]
-    hands = [p for p in allapk if p.stem.endswith("-hands")]           # YaPro Katya_3 Осмысление-X.Y.Z-hands.apk — сборка с «руками»
+    hands = [p for p in allapk if p.stem.endswith("-hands")]           # YaPro_Katya_3-X.Y.Z-hands.apk — сборка с «руками»
     apks = [p for p in allapk if p not in hands]
     debs = [Path(p) for p in a.paths if p.endswith(".deb")]
     rest = [Path(p) for p in a.paths if not p.endswith(".deb") and not p.lower().endswith((".exe", ".apk"))]
@@ -249,7 +249,7 @@ def main():
             data = json.loads((target / "latest.json").read_text(encoding="utf-8"))
         except ValueError:
             data = {}
-    data["name"] = "YaPro Katya_3 Осмысление"
+    data["name"] = "Катя"
     if debs:
         deb = debs[0]
         if not deb.is_file():
@@ -288,8 +288,8 @@ def main():
             sys.exit(f"нет файла {exe}")
         m = re.search(r"(\d+(?:\.\d+)+)", exe.name)
         if not m:
-            sys.exit("не понял версию из имени установщика (ожидается YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe)")
-        onl = exe.with_name(f"YaPro Katya_3 Осмысление-Setup-{m.group(1)}-online.exe")
+            sys.exit("не понял версию из имени установщика (ожидается YaPro_Katya_3-Setup-X.Y.Z.exe)")
+        onl = exe.with_name(f"YaPro_Katya_3-Setup-{m.group(1)}-online.exe")
         if not exe.name.endswith("-online.exe"):
             # обновление из программы — компактным: полный (~155 МБ) тихо не вставал (отчёты 19.10) — как upd_publish в cloud.php
             if onl.is_file():
@@ -312,10 +312,10 @@ def main():
             sys.exit(f"нет файла {apk}")
         m = re.search(r"(\d+(?:\.\d+)+)", apk.name)
         if not m:
-            sys.exit("не понял версию из имени (ожидается YaPro Katya_3 Осмысление-X.Y.Z.apk)")
+            sys.exit("не понял версию из имени (ожидается YaPro_Katya_3-X.Y.Z.apk)")
         if apk.resolve() != (target / apk.name).resolve():
             shutil.copy2(apk, target / apk.name)
-        shutil.copy2(target / apk.name, target / "Katya3.apk")       # постоянная ссылка: …/dwrapp/YaPro Katya_3 Осмысление.apk — всегда последняя
+        shutil.copy2(target / apk.name, target / "Katya3.apk")       # постоянная ссылка: …/dwrapp/YaPro_Katya_3.apk — всегда последняя
         data["android"] = {"version": m.group(1), "date": dt.date.today().isoformat(), "apk": apk.name,
                            "sha256": sha256(apk), "size": apk.stat().st_size, "notes": a.notes or ""}
         say(f"Android: {apk.name} ({apk.stat().st_size / 1e6:.1f} МБ) — ссылка для телефона: …/dwrapp/{apk.name}")
@@ -323,13 +323,13 @@ def main():
             hk = hands[0]
             if hk.resolve() != (target / hk.name).resolve():
                 shutil.copy2(hk, target / hk.name)
-            shutil.copy2(target / hk.name, target / "YaPro Katya_3 Осмысление-hands.apk")   # постоянная ссылка на версию с «руками»
+            shutil.copy2(target / hk.name, target / "YaPro_Katya_3-hands.apk")   # постоянная ссылка на версию с «руками»
             data["android"].update(hands_apk=hk.name, hands_sha256=sha256(hk), hands_size=hk.stat().st_size)
-            say(f"Android с «руками»: {hk.name} — постоянная ссылка …/dwrapp/YaPro Katya_3 Осмысление-hands.apk")
+            say(f"Android с «руками»: {hk.name} — постоянная ссылка …/dwrapp/YaPro_Katya_3-hands.apk")
     tmp = target / "latest.json.part"
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(target / "latest.json")
-    say(f"Опубликовано → {target}/latest.json" + (f" (YaPro Katya_3 Осмысление {data['version']})" if data.get("version") else ""))
+    say(f"Опубликовано → {target}/latest.json" + (f" (Катя {data['version']})" if data.get("version") else ""))
     if data.get("models"):
         say("Модели на сайте: " + ", ".join(sorted(data["models"])))
     say("Клиенты увидят обновление при следующей проверке (запуск программы или раз в 6 часов) и скачают его")

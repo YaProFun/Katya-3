@@ -29,7 +29,7 @@ CSS = KIT_CSS + """
 HTML = """
   <div class="layer" id="L-left">
     """ + mess(["📷 Фото — в мессенджер", "📎 Файл — на почту", "📞 Звонок — по телефону", "💬 Чат — в другом", "🔑 Пароль — от всех", "🗂 Ищи потом…"], "Всё в разных местах") + """
-    <div class="card" id="seal"><small>ПРИГЛАШЕНИЕ</small><div class="ring"><i>💗</i></div><p>Покажите печать YaPro Katya_3 Осмысление — или отправьте ссылку</p></div>
+    <div class="card" id="seal"><small>ПРИГЛАШЕНИЕ</small><div class="ring"><i>💗</i></div><p>Покажите печать Кати — или отправьте ссылку</p></div>
     <div class="card" id="chat"><small>МАМА</small>
       <div class="bub" id="c1">Как доехали? 😊</div><div class="bub me" id="c2">Отлично! Смотри 👇</div><div class="ph" id="c3" style="margin-left:auto"></div>
       <div class="bub me" id="c4">Я выезжаю, буду в семь</div></div>

@@ -1,10 +1,10 @@
 name: Mac
 
-# YaPro Katya_3 Осмысление для Mac: YaPro Katya_3 Осмысление.app в образе диска (.dmg) — Apple Silicon и Intel, каждый на своём раннере, параллельно с
+# Катя для Mac: YaPro_Katya_3.app в образе диска (.dmg) — Apple Silicon и Intel, каждый на своём раннере, параллельно с
 # остальными сборками выпуска (их не ждёт и не задерживает). Сборка и проверка — tools/build_mac.sh (ядро запускается и
 # отвечает, окна Cocoa открываются; не прошла — файла нет).
-#   - из release.yml (задание mac, после метки): прикладывает к выпуску YaPro Katya_3 Осмысление-X-mac.dmg, YaPro Katya_3 Осмысление-X-mac-intel.dmg и их
-#     постоянные имена YaPro Katya_3 Осмысление-mac.dmg, YaPro Katya_3 Осмысление-mac-intel.dmg + YaPro Katya_3 Осмысление-mac.json (версия и sha256 — по нему программа на Mac
+#   - из release.yml (задание mac, после метки): прикладывает к выпуску YaPro_Katya_3-X-mac.dmg, YaPro_Katya_3-X-mac-intel.dmg и их
+#     постоянные имена YaPro_Katya_3-mac.dmg, YaPro_Katya_3-mac-intel.dmg + YaPro_Katya_3-mac.json (версия и sha256 — по нему программа на Mac
 #     находит обновление: core/updater.py);
 #   - push в ветку mac-ci или запуск вручную — только сборка и проверка, файлы — в артефактах запуска, выпуск не трогаем.
 # Подпись Apple — если в секретах есть MAC_CERT_P12_B64 и MAC_CERT_PASS (нотаризация — ещё APPLE_ID, APPLE_TEAM_ID,
@@ -90,8 +90,8 @@ jobs:
           S=$([ "${{ matrix.arch }}" = x86_64 ] && echo -intel || true)
           cd dist
           shopt -s nullglob
-          cp "dist/YaPro Katya_3 Осмысление-$V-mac$S.dmg" "dist/YaPro Katya_3 Осмысление-mac$S.dmg"
-          gh release upload "v$V" "YaPro Katya_3 Осмысление-$V-mac$S.dmg" "YaPro Katya_3 Осмысление-mac$S.dmg" --clobber -R "$GITHUB_REPOSITORY"
+          cp "dist/YaPro_Katya_3-$V-mac$S.dmg" "dist/YaPro_Katya_3-mac$S.dmg"
+          gh release upload "v$V" "YaPro_Katya_3-$V-mac$S.dmg" "YaPro_Katya_3-mac$S.dmg" --clobber -R "$GITHUB_REPOSITORY"
 
   manifest:
     name: Mac — сведения для обновления
@@ -105,7 +105,7 @@ jobs:
           pattern: katya3-mac-*
           path: dist
           merge-multiple: true
-      - name: YaPro Katya_3 Осмысление-mac.json — версия и sha256 образов
+      - name: YaPro_Katya_3-mac.json — версия и sha256 образов
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -116,29 +116,29 @@ jobs:
           v = sys.argv[1]
           out = {"version": v, "date": time.strftime("%Y-%m-%d"), "tag": f"v{v}"}
           for key, suf in (("arm64", ""), ("x86_64", "-intel")):
-              f = Path("dist") / f"YaPro Katya_3 Осмысление-{v}-mac{suf}.dmg"
+              f = Path("dist") / f"YaPro_Katya_3-{v}-mac{suf}.dmg"
               if f.is_file():
                   out[key] = {"dmg": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "size": f.stat().st_size}
           if "arm64" not in out and "x86_64" not in out:
               sys.exit("нет ни одного образа Mac")
-          Path("dist/YaPro Katya_3 Осмысление-mac.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+          Path("dist/YaPro_Katya_3-mac.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
           print(json.dumps(out, ensure_ascii=False, indent=1))
           PY
-          gh release upload "v$V" "dist/YaPro Katya_3 Осмысление-mac.json" --clobber -R "$GITHUB_REPOSITORY"
+          gh release upload "v$V" "dist/YaPro_Katya_3-mac.json" --clobber -R "$GITHUB_REPOSITORY"
       # 17.12 (владелец: «на маке не скачивается… чрезвычайно медленно»): образы — ещё и в ветку dist-mac частями по 90 МБ
       # (у GitHub в ветке файл не больше 100 МБ). Сервер сайта берёт её одним архивом codeload («Взять с GitHub»), склеивает,
-      # сверяет sha256 с YaPro Katya_3 Осмысление-mac.json и отдаёт Mac обновление с сайта — как Windows (server/dwrapp/cloud/updates.php upd_mac_dist)
+      # сверяет sha256 с Катей-mac.json и отдаёт Mac обновление с сайта — как Windows (server/dwrapp/cloud/updates.php upd_mac_dist)
       - name: Быстрый путь для сервера сайта (ветка dist-mac)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           M="$RUNNER_TEMP/dist-mac"; rm -rf "$M"; mkdir -p "$M"
-          cp "dist/YaPro Katya_3 Осмысление-mac.json" "$M/"
-          for f in dist/YaPro\ Katya_3\ Осмысление-[0-9]*-mac*.dmg; do
+          cp "dist/YaPro_Katya_3-mac.json" "$M/"
+          for f in dist/YaPro_Katya_3-[0-9]*-mac*.dmg; do
             [ -f "$f" ] || continue
             split -b 90m -d -a 2 "$f" "$M/$(basename "$f").part"
           done
           cd "$M"
           git init -q -b dist-mac && git add -A
-          git -c user.name=katya3-release -c user.email=release@katya3.local commit -qm "Mac $(python3 -c 'import json;print(json.load(open("YaPro Katya_3 Осмысление-mac.json"))["version"])')"
+          git -c user.name=katya3-release -c user.email=release@katya3.local commit -qm "Mac $(python3 -c 'import json;print(json.load(open("YaPro_Katya_3-mac.json"))["version"])')"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" dist-mac || echo "::warning::ветка dist-mac не обновилась — Mac возьмёт образ с GitHub"

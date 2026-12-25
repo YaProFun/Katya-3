@@ -1,4 +1,4 @@
-"""Исполнитель задач в облаке YaPro Katya_3 Осмысление: служба на сервере сайта, которая делает задачи с телефона, когда компьютера нет.
+"""Исполнитель задач в облаке Кати: служба на сервере сайта, которая делает задачи с телефона, когда компьютера нет.
 
 Поток работы:
 1. Телефон кладёт задачу (taskreq с cloud=true) в синхронизацию; облако (cloud.php) запоминает доверенность — удостоверение
@@ -99,7 +99,7 @@ _skills = []
 
 
 def skills():
-    """Встроенные навыки YaPro Katya_3 Осмысление (data/skills) — одни на всех людей."""
+    """Встроенные навыки Катя (data/skills) — одни на всех людей."""
     if not _skills:
         from skills import Skills
         _skills.append(Skills(_NoSettings()))
@@ -445,7 +445,7 @@ class CloudToolbox:
 
 
 class SpaceWorkspace(Workspace):
-    """Папка ассистента одного человека на сервере: RUNNER_DIR/<пространство>/YaPro Katya_3 Осмысление."""
+    """Папка ассистента одного человека на сервере: RUNNER_DIR/<пространство>/YaPro_Katya_3."""
 
     def __init__(self, path):
         super().__init__(None)
@@ -492,7 +492,7 @@ class CloudTasks(TK.TaskManager):
 
     def _tool_raw(self, t, name, args):
         if name in cloud_skip():
-            return (f"Ошибка: {name} в облаке недоступен — задача идёт на сервере YaPro Katya_3 Осмысление, компьютер человека выключен. "
+            return (f"Ошибка: {name} в облаке недоступен — задача идёт на сервере Кати, компьютер человека выключен. "
                     "Как исправить: обойдись без него (файлы — write_file, сведения — web_search и read_webpage) и напиши в "
                     "итоге, что сделать не удалось.")
         return super()._tool_raw(t, name, args)
@@ -520,7 +520,7 @@ class Space:
         self.dir.mkdir(parents=True, exist_ok=True)
         (self.dir / "grant").write_text(grant, encoding="utf-8")
         os.chmod(self.dir / "grant", 0o600)
-        self.workspace = SpaceWorkspace(self.dir / "YaPro Katya_3 Осмысление")
+        self.workspace = SpaceWorkspace(self.dir / "Катя")
         self.toolbox = CloudToolbox(_cred(grant))
         self.s = _NoSettings()
         self.stopping = runner.stopping
@@ -766,7 +766,7 @@ class Runner:
             sp.flush()
 
     def run(self):
-        log.info("Исполнитель задач YaPro Katya_3 Осмысление: %s, папки %s, одновременно %d", URL, DIR, PARALLEL)
+        log.info("Исполнитель задач YaPro_Katya_3: %s, папки %s, одновременно %d", URL, DIR, PARALLEL)
         while not self.stopping.is_set():
             try:
                 self.once()

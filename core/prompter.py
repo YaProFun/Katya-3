@@ -746,7 +746,7 @@ class Prompter:
             log.info("🎬 Итог встречи не получился: %s", e)
         started = datetime.fromtimestamp(m.get("started") or time.time())
         mins = max(1, round(((lines[-1]["t"] if lines else 60)) / 60))
-        body = (f"# {m.get('title', 'Встреча')}\n\n*{started:%d.%m.%Y %H:%M} · {mins} мин · суфлёр YaPro Katya_3 Осмысление*\n\n"
+        body = (f"# {m.get('title', 'Встреча')}\n\n*{started:%d.%m.%Y %H:%M} · {mins} мин · суфлёр Катя*\n\n"
                 + (f"**Цель:** {m['goal']}\n\n" if m.get("goal") else "")
                 + (text or "_Итог не получился — модель не ответила._")
                 + ("\n\n## Материалы\n" + "\n".join(f"- {f['name']}" for f in self.files) if self.files else "")

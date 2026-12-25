@@ -809,7 +809,7 @@ class RemoteTTS:
         self.name = f"Удалённый ({cfg.get('base_url', '')})"
 
     def _own_server(self):
-        """Свой сервер человека (не служба голосов YaPro Katya_3 Осмысление) и частота в настройке не менялась — её стоит проверить."""
+        """Свой сервер человека (не служба голосов Кати) и частота в настройке не менялась — её стоит проверить."""
         c = self.cfg
         if c.get("cloud") or c.get("from_account") or "katya3.local" in str(c.get("base_url") or ""):
             return False
@@ -849,7 +849,8 @@ class RemoteTTS:
     def synth(self, text, voice_cfg, speed=1.0):
         c = self.cfg
         g = voice_gender(voice_cfg)
-        own = c.get("voice_f") if g == "female" else c.get("voice_m")   # голос героинь / героев с сервера
+        # №1521: голос один — Катин. Раньше было по полу: voice_f для героинь, voice_m для героев
+        own = c.get("voice")
         # русский (или одни цифры: ответ «14:10» целиком — без букв, отзыв 16.10 «ствисе»): числа словами и здесь — служба голосов старой
         if re.search(r"[А-Яа-яЁё]", text or "") or (re.search(r"\d", text or "") and not re.search(r"[A-Za-z]", text or "")):
             from speechnorm import speech_norm                   # версии читала цифры странными звуками (отзыв 15.10)
@@ -864,11 +865,11 @@ class RemoteTTS:
                 "response_format": "pcm", "stream": True, "speed": speed}
         if g in ("male", "female"):
             body["gender"] = g
-        if voice_cfg.get("_pid"):                         # служба голосов YaPro Katya_3 Осмысление даёт персонажу его собственный голос
+        if voice_cfg.get("_pid"):                         # служба голосов Кати даёт персонажу его собственный голос
             body["persona"] = voice_cfg["_pid"]
         tn = voice_cfg.get("_tone")
         if tn and (c.get("cloud") or c.get("from_account") or "katya3.local" in str(c.get("base_url") or "")):
-            from tone import INSTRUCT                     # эмоции (19.11): манера на эту фразу — только службе голосов YaPro Katya_3 Осмысление
+            from tone import INSTRUCT                     # эмоции (19.11): манера на эту фразу — только службе голосов Кати
             if tn in INSTRUCT:
                 body["instruct"] = INSTRUCT[tn]
         extra = dict(c.get("extra") or {})
@@ -950,10 +951,10 @@ class RemoteTTS:
 
 
 class ElevenTTS(RemoteTTS):
-    """ElevenLabs своим ключом: потоковый PCM 24 кГц (/v1/text-to-speech/{голос}/stream, заголовок xi-api-key). Голос — героини
-    или героя (cfg voice_f / voice_m, по умолчанию Sarah и George из стандартных голосов ElevenLabs). Платит человек сам по
+    """ElevenLabs своим ключом: потоковый PCM 24 кГц (/v1/text-to-speech/{голос}/stream, заголовок xi-api-key). Голос — Катин
+    (cfg voice, по умолчанию Sarah из стандартных голосов ElevenLabs). Платит человек сам по
     своему тарифу; не отвечает — цепочка переходит на Piper (engine_remote._engines_for_speech)."""
-    VOICES = {"female": "EXAVITQu4vr4xnSDxMaL", "male": "JBFqnCBsd6RMkjVDRZzb"}
+    VOICES = {"female": "EXAVITQu4vr4xnSDxMaL", "male": "JBFqnCBsd6RMkjVDRZzb"}   # №1521: из пары используется только Sarah (женский голос Кати)
     URL = "https://api.elevenlabs.io/v1/text-to-speech/{vid}/stream"
 
     def __init__(self, cfg: dict):
@@ -964,8 +965,8 @@ class ElevenTTS(RemoteTTS):
         import httpx
         from urllib.parse import quote
         c = self.cfg
-        fem = voice_cfg.get("_gender") == "female"
-        vid = (c.get("voice_f") if fem else c.get("voice_m")) or self.VOICES["female" if fem else "male"]
+        # №1521: один голос Кати — свой из настроек, иначе Sarah (женский голос по умолчанию), без выбора по полу персонажа
+        vid = c.get("voice") or self.VOICES["female"]
         from speechnorm import speech_clean                      # №561: кавычки, «!!!» и разметку голос не читает
         text = speech_clean(text) or text
         body = {"text": text, "model_id": c.get("model") or "eleven_flash_v2_5",

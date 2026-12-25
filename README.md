@@ -1,31 +1,16 @@
 <div align="center">
 
-<img src="docs/img/banner.webp" width="880" alt="YaPro Katya_3 Осмысление — Катерина">
-
-### YaPro Katya_3 Осмысление — голосовая помощница на компьютере, телефоне и вашем сервере
+### Катя — голосовая помощница на компьютере, телефоне и вашем сервере
 
 Зовёте по имени и разговариваете голосом. Перебиваете на полуслове, передаёте слово другому персонажу,
 поручаете большую задачу — и она делается в фоне, пока вы заняты своим. Думает любой моделью: вашей
 (vLLM, Ollama, llama.cpp, LM Studio) или облачной (Legasy Brain 🧠, OpenRouter, OpenAI, Claude).
 
-<a href="#"><img src="https://img.shields.io/badge/Windows-%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-667eea?style=for-the-badge&logo=windows&logoColor=white" alt="Windows — скачать"></a>
-<a href="#"><img src="https://img.shields.io/badge/Mac-%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-8b8cf7?style=for-the-badge&logo=apple&logoColor=white" alt="Mac — скачать"></a>
-<a href="#"><img src="https://img.shields.io/badge/Ubuntu-%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-764ba2?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu — скачать"></a>
-<a href="#"><img src="https://img.shields.io/badge/Android-RuStore-0077FF?style=for-the-badge&logo=android&logoColor=white" alt="Android — RuStore"></a>
-<a href="#"><img src="https://img.shields.io/badge/Android-%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="Android — скачать"></a>
-<a href="#"><img src="https://img.shields.io/badge/%D0%92%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B5-%D0%B1%D0%B5%D0%B7%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8-4BE3A1?style=for-the-badge&logo=safari&logoColor=white" alt="В браузере — без установки"></a>
-<a href="#"><img src="https://img.shields.io/badge/%D0%92%D1%81%D0%B5%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-katya3.local-FF7AC6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Все устройства — katya3.local"></a>
-
-[![версия](https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.0.0-7c5cff)](#)
-[![звёзды](https://img.shields.io/badge/YaProFun-®™-FFB547)](#)
-[![Проверки](https://img.shields.io/badge/build-local-lightgrey)](#)
-
-[Свой сервер](docs/self-hosting.md) ·
-[История версий](CHANGELOG.md) · [Для разработчика](CONTRIBUTING.md)
+Свой сервер · История версий · Для разработчика
 
 </div>
 
-> **In English.** YaPro Katya_3 Осмысление is a voice assistant for Windows, macOS, Ubuntu and Android. Call it
+> **In English.** Катя is a voice assistant for Windows, macOS, Ubuntu and Android. Call it
 > by name and talk — and when it explains something, tells a story, the weather or the news, the top of the widget
 > turns into a screen showing it in glowing particles. Katerina records meetings of any length
 > and turns them into a summary with decisions and tasks in one tap, keeps your files in her cloud on every device,
@@ -33,7 +18,7 @@
 > routes, reads receipts from a photo, remembers what you told it — and how that changed, runs big tasks (even code
 > fixes against tests) in the background. Risky actions need your "yes". Any model works: your own (vLLM, Ollama,
 > llama.cpp, LM Studio) or a cloud one. Every release passes a 50+ scenario exam judged by a separate model.
-> Developed by YaProFun ®™. Version 1.0.0.
+> Version 1.0.1.
 
 ## Что умеет
 
@@ -42,26 +27,14 @@
 обдумать решения; ещё дюжина персонажей добавляется одной кнопкой, и Катя сама передаёт им вопрос по их части.
 Свой персонаж — с любым именем, голосом и вашим фото.
 
-<div align="center">
-<img src="docs/img/team.webp" width="880" alt="Команда: Катя, Катерина и готовые персонажи">
-</div>
-
 **Одна Катя — много образов.** То же лицо, голос и характер — другая причёска, наряд и настроение: коса, каре,
 локоны, хвостики, худи, «Кибер»… Образ меняется кнопкой или словами «смени образ», а «Сама — по времени» вечером
 переодевает Катю в домашнее. У Катерины — свои образы.
-
-<div align="center">
-<img src="docs/img/looks.webp" width="880" alt="Катя в тринадцати образах и Катерина в шести">
-</div>
 
 **Катя показывает.** Объясняет, рассказывает сказку, погоду или новости — и верх виджета становится экраном с образом
 из частиц: Сатурн к «почему у Сатурна кольца?», кит в океане, гроза с температурой «+3°», лиса в лесу, значок к каждой
 новости. Пока звучит голос, образы сменяются по фразам, потом снова собираются в лицо. Без лишнего запроса к модели —
 из коллекции в 522 образа; на команды и дела не показывает. Компьютер и телефон; выключается в «Оформлении».
-
-<div align="center">
-<img src="docs/img/holo.webp" width="880" alt="Катя показывает: Сатурн, кит, погода и сказка — образы из частиц на экране виджета">
-</div>
 
 **Руки и глаза.** Открывает сайты и программы, ищет в интернете, ставит напоминания и будильники, управляет
 музыкой, телевизором и умным домом, пишет заметки и ведёт деньги, читает почту и календарь, видит экран и камеру.
@@ -90,14 +63,8 @@
 лекции или видео можно просто положить — Катя расшифрует её на этом компьютере. Все записи — в «Диктофоне» студии с
 поиском по тексту («где говорили про сроки?»), сами файлы — в «Облаке Кати».
 
-<div align="center">
-<img src="docs/img/recorder.webp" width="880" alt="Диктофон на телефоне: запись с кольцом волны вокруг Кати и выжимка — суть, договорённости, задачи">
-<br><br>
-<img src="docs/img/dictophone.webp" width="880" alt="«Диктофон» в студии: запись идёт, расшифровка файла, список записей с выжимкой">
-</div>
-
 **Везде одно.** Компьютер, телефон и сервер синхронизируются через аккаунт katya3.local; Telegram и MAX — ещё один
-способ поговорить. Компьютер выключен — отвечает телефон, а большие задачи делает облако YaPro Katya_3 Осмысление. «Облако Кати» —
+способ поговорить. Компьютер выключен — отвечает телефон, а большие задачи делает облако Кати. «Облако Кати» —
 ваши файлы на всех устройствах: документы, картинки, архивы и записи; Катя отвечает по любому из них.
 
 **Пульт Кати.** Первая вкладка блокнота у виджета: «Циферблат дня» — что Катя уже сделала, что нашла в Радаре и что
@@ -105,31 +72,16 @@
 встанет плашкой, несколько картинок — рядом миниатюр, щелчок — на весь экран; «Вставить файл» — с компьютера или из
 «Облака Кати», туда, где курсор.
 
-<div align="center">
-<img src="docs/img/pult.webp" width="880" alt="Пульт Кати: циферблат дня, Радар и «Дальше» рядом с виджетом">
-</div>
-
 **Ваше остаётся вашим.** Работает с моделью на вашем сервере без облака. Опасные действия — только после «да»,
 пароли — в сейфе, отчёт разработчику — без ключей и паролей.
-
-<div align="center">
-<img src="docs/img/phone-katya.webp" height="480" alt="Катя на телефоне">&nbsp;&nbsp;
-<img src="docs/img/phone-day.webp" height="480" alt="«Мой день» на телефоне">
-</div>
-
 
 ### Близкие
 
 Переписка между помощниками разных людей: «Катя, напиши маме, что я задержусь» — у мамы её помощница покажет
-сообщение и прочитает вслух. Файлы, аудио- и видеозвонки, приглашение печатью YaPro Katya_3 Осмысление (строгий чёрный Aztec — его
-читает сканер YaPro Katya_3 Осмысление и Google Lens), обычным QR или ссылкой. Сообщения и файлы шифруются на устройствах
+сообщение и прочитает вслух. Файлы, аудио- и видеозвонки, приглашение печатью Кати (строгий чёрный Aztec — его
+читает сканер Кати и Google Lens), обычным QR или ссылкой. Сообщения и файлы шифруются на устройствах
 (X25519 + HMAC-SHA256, `core/closecrypto.py` и `ui/assets/closecrypto.js`), звонки идут напрямую между устройствами
 (WebRTC).
-
-<div align="center">
-<img src="docs/img/close-phone.webp" height="460" alt="«Близкие» на телефоне: переписка с мамой">&nbsp;&nbsp;
-<img src="docs/img/close-studio.webp" height="460" alt="«Близкие» в студии на компьютере">
-</div>
 
 ### Консультант по ссылке
 
@@ -137,10 +89,6 @@
 отвечает вашим клиентам своим характером и по вашим знаниям — цены, адрес, доставка, — даже когда компьютер
 выключен; оставили контакт — заявка приходит вам. Тот же консультант — кнопкой в углу вашего сайта и в боте
 Telegram вашей компании.
-
-<div align="center">
-<img src="docs/img/consult.webp" width="880" alt="Консультант по ссылке: окно разговора у человека и ссылка с QR-кодом и заявками у вас">
-</div>
 
 ### Сканер, часы и ваши данные
 
@@ -151,7 +99,7 @@ Telegram вашей компании.
 сама спокойно ответит на «как защищены мои данные?».
 
 Всё по шагам, с примерами фраз и поиском «своими словами» — в
-**[руководстве на katya3.local](https://katya3.local/dwrapp/guide)**. Катя знает его сама: спросите «как добавить
+**руководстве на katya3.local**. Катя знает его сама: спросите «как добавить
 маму в близкие?» или «где поменять фон?».
 
 ### Стили
@@ -159,56 +107,48 @@ Telegram вашей компании.
 Виджет, студия и телефон — в любом стиле: фирменный, глассморфизм, неоморфизм, «Вижн», белоснежный и другие.
 Фон и анимация голоса выбираются отдельно — студия → «Оформление», на телефоне — «Ещё» → «Оформление».
 
-<p align="center">
-<img src="docs/img/styles.webp" width="880" alt="Виджет Кати в разных стилях: глассморфизм, неоморфизм, фирменный, «Вижн», белоснежный">
-</p>
-
 ## Что нужно и что бесплатно
 
 - **Программа — бесплатно**, целиком: без подписок и рекламы.
-- **Кто думает — выбираете вы.** Облако YaPro Katya_3 Осмысление (подключается само — кнопка «Подключить мозг YaPro Katya_3 Осмысление»; расход — в ИИ-талерах:
+- **Кто думает — выбираете вы.** Облако Кати (подключается само — кнопка «Подключить мозг Кати»; расход — в ИИ-талерах:
   на старте подарок, дальше — пополнение), ваш компьютер (Ollama или LM Studio — бесплатно и без интернета, нужна видеокарта) или ключ сервиса
   (OpenAI, DeepSeek, OpenRouter и другие — платите им по их тарифу).
 - **Компьютер.** С облаком или ключом — Windows 10–11, macOS 13 и новее или Linux, память от 8 ГБ (удобнее 16); слабому компьютеру
-  YaPro Katya_3 Осмысление сам включит лёгкий режим. Для своей модели — видеокарта от 8 ГБ для лёгких моделей, для моделей уровня
+  Катя сама включит лёгкий режим. Для своей модели — видеокарта от 8 ГБ для лёгких моделей, для моделей уровня
   Qwen 27B — от 24 ГБ или две по 16.
-- **Телефон** — Android 7 и новее. **iPhone и iPad** — [в браузере](#), без установки;
+- **Телефон** — Android 7 и новее. **iPhone и iPad** — в браузере, без установки;
   на iPhone: Safari → «Поделиться» → «На экран Домой».
 
 ## Скачать — всегда последняя версия
 
-Проще всего — страница **[katya3.local/dwrapp/download](#)**: сама узнаёт ваше
+Проще всего — страница **katya3.local/dwrapp/download**: сама узнаёт ваше
 устройство и даёт свежую версию, для телефона на компьютере — QR-код.
 
-Все файлы последнего выпуска — на странице [Releases → latest](#). Прямые
-ссылки ниже не меняются и всегда ведут на самое свежее:
+Все файлы последнего выпуска — на странице Releases → latest. Имена
+файлов ниже:
 
 | Где | Файл |
 |---|---|
-| **Windows 10 / 11** | [YaPro Katya_3 Осмысление-Setup-online.exe](#) |
-| **Ubuntu 22.04 / 24.04** | [katya3-assistant_all.deb](#) |
-| **macOS 13 и новее** | Apple Silicon (M1 и новее) — [YaPro Katya_3 Осмысление-mac.dmg](#) · Mac на Intel — [YaPro Katya_3 Осмысление-mac-intel.dmg](#/download/YaPro Katya_3 Осмысление-mac-intel.dmg) |
-| **Android** | [RuStore](#) — обновляется магазином · [YaPro Katya_3 Осмысление.apk](#) · с управлением приложениями — [YaPro Katya_3 Осмысление-hands.apk](https://katya3.local/dwrapp/YaPro Katya_3 Осмысление-hands.apk) — с сайта, подписаны ключом выпуска |
+| **Windows 10 / 11** | YaPro_Katya_3-Setup-online.exe |
+| **Ubuntu 22.04 / 24.04** | katya3-assistant_all.deb |
+| **macOS 13 и новее** | Apple Silicon (M1 и новее) — YaPro_Katya_3-mac.dmg · Mac на Intel — YaPro_Katya_3-mac-intel.dmg |
+| **Android** | RuStore — обновляется магазином · YaPro_Katya_3.apk · с управлением приложениями — YaPro_Katya_3-hands.apk — с сайта, подписаны ключом выпуска |
 
 ## Установка
 
 | Где | Как |
 |---|---|
 | **Ubuntu 22.04 / 24.04** | `sudo apt install ./katya3-assistant_X.Y.Z_all.deb` — дальше обновляется сам |
-| **Другой Linux** (Arch, Manjaro, Omarchy, Fedora, openSUSE, ALT, Void, Debian…) | `curl -fsSL https://raw.githubusercontent.com/dwr-git/katya3-app/main/install.sh \| bash` — поставит библиотеки окна и звука вашим менеджером пакетов и сам YaPro Katya_3 Осмысление; удалить — `bash install.sh --remove` |
-| **Windows 10 / 11** | `YaPro Katya_3 Осмысление-Setup-X.Y.Z-online.exe` (< 30 МБ) или полный `YaPro Katya_3 Осмысление-Setup-X.Y.Z.exe`; права администратора не нужны |
-| **macOS 13 и новее** | откройте `YaPro Katya_3 Осмысление-mac.dmg` и перетащите YaPro Katya_3 Осмысление в «Программы» — дальше обновляется сам. Mac пишет «Не удалось проверить разработчика» — нажмите «Готово», затем «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть» (один раз: YaPro Katya_3 Осмысление пока не подписан сертификатом Apple) |
-| **Android** | [RuStore](#), [`YaPro Katya_3 Осмысление.apk`](#) или QR-код в студии → «Подключение» → «YaPro Katya_3 Осмысление на телефоне» |
-| **Сервер, круглосуточно** | тот же `.deb`, затем `sudo katya3-server setup` — [подробнее](docs/self-hosting.md#ассистент-круглосуточно-katya3-server) |
+| **Другой Linux** (Arch, Manjaro, Omarchy, Fedora, openSUSE, ALT, Void, Debian…) | `curl -fsSL https://raw.githubusercontent.com/dwr-git/katya3-app/main/install.sh \| bash` — поставит библиотеки окна и звука вашим менеджером пакетов и саму Катю; удалить — `bash install.sh --remove` |
+| **Windows 10 / 11** | `YaPro_Katya_3-Setup-X.Y.Z-online.exe` (< 30 МБ) или полный `YaPro_Katya_3-Setup-X.Y.Z.exe`; права администратора не нужны |
+| **macOS 13 и новее** | откройте `YaPro_Katya_3-mac.dmg` и перетащите Катю в «Программы» — дальше обновляется сам. Mac пишет «Не удалось проверить разработчика» — нажмите «Готово», затем «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть» (один раз: сборка пока не подписана сертификатом Apple) |
+| **Android** | RuStore, `YaPro_Katya_3.apk` или QR-код в студии → «Подключение» → «Катя на телефоне» |
+| **Сервер, круглосуточно** | тот же `.deb`, затем `sudo katya3-server setup` |
 
 Первый запуск откроет студию на разделе «Мозг»: выберите, где думать ассистенту, — мастер найдёт сервер в сети,
-модель на этом компьютере или подключит облако по ключу. Дальше — [первые пять минут](https://katya3.local/dwrapp/guide#first-steps).
+модель на этом компьютере или подключит облако по ключу. Дальше — первые пять минут.
 
 ## Как устроено
-
-<div align="center">
-<img src="docs/img/how.webp" width="880" alt="Компьютер, телефон и сервер — через katya3.local; думает любой моделью">
-</div>
 
 <details>
 <summary><b>Для разработчика: из чего состоит программа</b></summary>
@@ -256,19 +196,19 @@ tests/run_all.sh                # все: нужны Playwright с Chromium, esp
 tools/build_deb.sh dist         # пакет Linux;  tools/build_win.sh — Windows;  android/tools/build_apk.sh — телефон
 ```
 
-Как сообщить об ошибке, предложить правку и правила кода — в [CONTRIBUTING.md](CONTRIBUTING.md). Нашли уязвимость — [SECURITY.md](SECURITY.md).
+Как сообщить об ошибке, предложить правку и правила кода — в CONTRIBUTING.md. Нашли уязвимость — SECURITY.md.
 
 ## Поддержать
 
-Понравилось — поставьте ⭐ репозиторию: так YaPro Katya_3 Осмысление находят другие. Нашли ошибку или есть идея —
-[откройте issue](https://github.com/dwr-git/katya3-app/issues/new/choose), отвечаем быстро.
+Понравилось — поставьте ⭐ репозиторию: так Катю находят другие. Нашли ошибку или есть идея —
+откройте issue, отвечаем быстро.
 
 ## Авторы
 
-YaPro Katya_3 Осмысление придумал и ведёт [katya3.local](https://katya3.local). Код пишется вместе с Claude (Anthropic) — соавтором
+Катя придумал и ведёт katya3.local. Код пишется вместе с Claude (Anthropic) — соавтором
 проекта: его записи в истории помечены строкой `Co-Authored-By: Claude`.
 
 ## Лицензия
 
-© 2026 YaPro Katya_3 Осмысление. Все права защищены — см. [LICENSE](LICENSE). Сторонние библиотеки, модели и шрифты —
-на условиях своих лицензий; звонки будильника — из Android Open Source Project (Apache 2.0), см. [NOTICE](NOTICE).
+© 2026 Катя. Все права защищены — см. LICENSE. Сторонние библиотеки, модели и шрифты —
+на условиях своих лицензий; звонки будильника — из Android Open Source Project (Apache 2.0), см. NOTICE.

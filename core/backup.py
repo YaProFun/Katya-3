@@ -2,7 +2,7 @@
 часть STATE_DIR (напоминания, знания, отпечатки голоса) и рабочая папка (заметки, дневник, «Обо мне», финансы,
 результаты задач). Модели и голоса не входят — они скачаются заново.
 
-Файл «YaPro Katya_3 Осмысление — копия ГГГГ-ММ-ДД ЧЧ-ММ.dwbak»: строка HEAD, описание (JSON в одну строку) и zip — открытый или
+Файл «Катя — копия ГГГГ-ММ-ДД ЧЧ-ММ.dwbak»: строка HEAD, описание (JSON в одну строку) и zip — открытый или
 зашифрованный паролем (crypt.seal_pw). Без пароля в копию не попадают сейф, ключи серверов (ssh/) и никакие ключи,
 токены и пароли из JSON-настроек (scrub) — открыто их хранить нельзя; при восстановлении остаются те, что уже есть
 на компьютере (keep_secrets). С паролем попадает всё, кроме CONFIG_SKIP (ключ сейфа и токен — привязаны к компьютеру).
@@ -34,9 +34,9 @@ HEAD = b"KATYA3-BACKUP 1\n"            # 1 — версия формата фа�
 EXT = ".dwbak"                       # старые копии (до 0.45.2) — только читаем
 EXT_DWR = ".dwr"                     # закрытый слепок
 EXTS = (".dwr", ".dwbak", ".zip")
-README = """Слепок знаний YaPro Katya_3 Осмысление — открытый формат ({time}, YaPro Katya_3 Осмысление {version})
+README = """Слепок знаний Катя — открытый формат ({time}, Катя {version})
 
-Это обычный zip-архив. Его можно открыть любой программой, даже если YaPro Katya_3 Осмысление больше нет.
+Это обычный zip-архив. Его можно открыть любой программой, даже если Катя больше нет.
 
   workspace/   — заметки (Markdown, .md: их читают Obsidian, Typora, любой текстовый редактор), дневник, файлы
   config/      — платежи (payments.json), персонажи (personas/), календарь, настройки — в формате JSON
@@ -44,7 +44,7 @@ README = """Слепок знаний YaPro Katya_3 Осмысление — о�
   manifest.json — что это за слепок
 
 Паролей, ключей и сейфа паролей здесь нет — они только в закрытом слепке (.dwr) под паролем.
-Восстановить: YaPro Katya_3 Осмысление → «Главная» → «Слепок знаний» → «Восстановить…» и выберите этот файл.
+Восстановить: Катя → «Главная» → «Слепок знаний» → «Восстановить…» и выберите этот файл.
 """
 STATE_FILES = ["reminders.json", "reminders-log.json", "knowledge.json", "radio.json"]
 STATE_DIRS = ["voiceprints"]
@@ -108,7 +108,7 @@ def documents_dir():
 
 
 def default_dir():
-    return documents_dir() / "YaPro Katya_3 Осмысление — копии"
+    return documents_dir() / "Катя — копии"
 
 
 def _walk(root, skip_dirs=()):
@@ -230,7 +230,7 @@ class Backup:
     @staticmethod
     def _name(folder, auto, label, ext, tail=""):
         stamp = datetime.now().strftime("%Y-%m-%d %H-%M")
-        name = f"YaPro Katya_3 Осмысление — {'авто' if auto else label or 'слепок'} {stamp}{tail}{ext}"
+        name = f"Катя — {'авто' if auto else label or 'слепок'} {stamp}{tail}{ext}"
         out, k = folder / name, 2
         while out.exists():
             out = folder / name.replace(ext, f" ({k}){ext}")
@@ -243,7 +243,7 @@ class Backup:
         и сейфа). Автокопии сверх четырёх последних удаляются. -> describe() нового файла."""
         folder = Path(folder) if folder else default_dir()
         folder.mkdir(parents=True, exist_ok=True)
-        man = {"app": "YaPro Katya_3 Осмысление", "version": self.version, "time": datetime.now().isoformat(timespec="seconds"),
+        man = {"app": "Катя", "version": self.version, "time": datetime.now().isoformat(timespec="seconds"),
                "host": self.host, "os": "windows" if os.name == "nt" else "linux", "auto": bool(auto), "label": label}
         if fmt == "zip":
             out = self._name(folder, auto, label, ".zip", " (открытый)")
@@ -279,7 +279,7 @@ class Backup:
 
     def _prune(self, folder, keep=4):
         """Удаляет старые автокопии, оставляя keep последних; копии, сделанные вручную, не трогает."""
-        autos = sorted((p for e in EXTS for p in Path(folder).glob(f"YaPro Katya_3 Осмысление — авто *{e}")), key=lambda p: p.stat().st_mtime, reverse=True)
+        autos = sorted((p for e in EXTS for p in Path(folder).glob(f"Катя — авто *{e}")), key=lambda p: p.stat().st_mtime, reverse=True)
         for p in autos[keep:]:
             try:
                 p.unlink()
@@ -299,12 +299,12 @@ class Backup:
                     with zipfile.ZipFile(p) as z:
                         man = json.loads(z.read("manifest.json").decode("utf-8"))
                 except (KeyError, zipfile.BadZipFile, ValueError) as e:
-                    raise BackupError("это не слепок YaPro Katya_3 Осмысление (в архиве нет manifest.json)") from e
-                if not isinstance(man, dict) or man.get("app") != "YaPro Katya_3 Осмысление":
-                    raise BackupError("это не слепок YaPro Katya_3 Осмысление")
+                    raise BackupError("это не слепок Катя (в архиве нет manifest.json)") from e
+                if not isinstance(man, dict) or man.get("app") != "Катя":
+                    raise BackupError("это не слепок Катя")
                 return dict(man, format="zip"), None
             if first != HEAD:
-                raise BackupError("это не резервная копия YaPro Katya_3 Осмысление")
+                raise BackupError("это не резервная копия Катя")
             man = json.loads(f.readline().decode("utf-8"))
             off = f.tell()
         return man, off
@@ -523,7 +523,7 @@ class Backup:
         hp = ((here.get("llm") or {}).get("profiles") or {}).get("katya3-cloud")
         llm = s.setdefault("llm", {})
         if key and hp and "katya3-cloud" not in (llm.get("profiles") or {}) and str(hp.get("api_key") or "") == key:
-            llm.setdefault("profiles", {})["katya3-cloud"] = hp     # модели YaPro Katya_3 Осмысление этого компьютера — к его ключу
+            llm.setdefault("profiles", {})["katya3-cloud"] = hp     # модели Кати этого компьютера — к его ключу
             if not llm.get("active"):
                 llm["active"] = "katya3-cloud"
             ch = True

@@ -2,7 +2,7 @@ TITLE
 Katya at a salon: online booking — clients book themselves, around the clock | Katya's AI Academy, lesson 32
 
 DESCRIPTION
-The stylist is cutting hair and the phone keeps ringing: “can I come tomorrow?”, “how much is it?” — and at eleven at night people write in DMs? YaPro Katya_3 Осмысление has a business kit, “Appointments”: one link and a QR code — and Katya books clients for you around the clock, only into free time.
+The stylist is cutting hair and the phone keeps ringing: “can I come tomorrow?”, “how much is it?” — and at eleven at night people write in DMs? Катя has a business kit, “Appointments”: one link and a QR code — and Katya books clients for you around the clock, only into free time.
 
 How it works:
 • A client opens the link (Instagram, maps, website) or scans the QR at the front desk — nothing to install: a service with price and duration → a specialist or “any” → a day → free time → name and phone.
@@ -13,6 +13,6 @@ How it works:
 • By voice: “Katya, who's booked today?”, “Oleg has training tomorrow from twelve to two” — the time is blocked.
 • Setup is five steps: studio → “Company” → “Business kits” → “Appointments”. The price list — as text or a file (PDF, Word, photo): Katya sorts it into services, prices and durations. A poster and QR cards are ready to print.
 • For beauty salons and barbershops, nail studios, massage, coaches and tutors, private doctors and car services.
-• It all runs on the YaPro Katya_3 Осмысление server — you can turn the computer off.
+• It all runs on the Катя server — you can turn the computer off.
 
-#YaPro Katya_3 Осмысление #Katya #onlinebooking #salon #barbershop #AI
+#Катя #Katya #onlinebooking #salon #barbershop #AI

@@ -122,7 +122,7 @@ function stBar() {
   $("#st-pub").textContent = p.name ? "Обновить на сайте" : "Опубликовать";
   $("#st-pub").disabled = p.status === "blocked";
   $("#st-ban").hidden = p.status !== "blocked";
-  $("#st-ban").innerHTML = p.status === "blocked" ? `<b>Сайт заблокирован администратором YaPro Katya_3 Осмысление</b><span>Причина: ${stE(p.reason || "нарушение правил")}. Посетители видят «Сайт заблокирован». Если это ошибка — напишите в поддержку («Сообщить о проблеме»).</span>` : "";
+  $("#st-ban").innerHTML = p.status === "blocked" ? `<b>Сайт заблокирован администратором YaPro_Katya_3</b><span>Причина: ${stE(p.reason || "нарушение правил")}. Посетители видят «Сайт заблокирован». Если это ошибка — напишите в поддержку («Сообщить о проблеме»).</span>` : "";
   $("#st-undo").disabled = (SITES.hist || []).length < 2;
 }
 
@@ -561,8 +561,8 @@ function stChatShow() {
 function stChatPage() { const n = $('nav button[data-p="sitechat"]'); if (n) { n.hidden = false; n.click(); } }
 async function stChatOn(btn) {
   const c = SITES.chat || {};
-  if (!c.signed) { toast("Для чата нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — с него платится за ответы. Открываю «Консультанта по ссылке».", 6000); stChatPage(); return; }
-  if (!await ask(`Включить чат на сайте? На всех ваших опубликованных сайтах появится круглая кнопка: ${c.name} ответит посетителям${c.knows ? " по знаниям «Консультанта по ссылке»" : SITES.sid ? " — услуги, цены и контакты возьму с этого сайта" : ""}, оставленные контакты придут в «Клиенты». Ответы оплачиваются с вашего счёта YaPro Katya_3 Осмысление, дневные пределы — в «Чате для сайта».`, { ok: "Включить" })) return;
+  if (!c.signed) { toast("Для чата нужен вход аккаунтом katya3.pro или ключ Кати — с него платится за ответы. Открываю «Консультанта по ссылке».", 6000); stChatPage(); return; }
+  if (!await ask(`Включить чат на сайте? На всех ваших опубликованных сайтах появится круглая кнопка: ${c.name} ответит посетителям${c.knows ? " по знаниям «Консультанта по ссылке»" : SITES.sid ? " — услуги, цены и контакты возьму с этого сайта" : ""}, оставленные контакты придут в «Клиенты». Ответы оплачиваются с вашего счёта Катя, дневные пределы — в «Чате для сайта».`, { ok: "Включить" })) return;
   const was = btn.innerHTML; btn.disabled = true; btn.textContent = "Включаю…";
   try {
     SITES.chat = await core.call("sites_chat", { id: SITES.sid || "", on: true });
@@ -641,7 +641,7 @@ async function stPublish() {
     <p class="hint">Выберите адрес — латиница, цифры и дефис. Сайт откроется у всех сразу, с телефона тоже.</p>
     <label class="st-addr"><span class="st-proto">https://</span><input id="st-pn" value="${stE(sug)}" maxlength="30" spellcheck="false" autocapitalize="off" aria-label="Имя сайта"><span class="st-dom">.katya3.pro</span></label>
     <p class="st-chk" id="st-chk" aria-live="polite"></p>
-    ${SITES.signed ? "" : `<p class="st-warn">Нужен вход аккаунтом katya3.pro или ключ YaPro Katya_3 Осмысление — студия → «Мозг».</p>`}
+    ${SITES.signed ? "" : `<p class="st-warn">Нужен вход аккаунтом katya3.pro или ключ Кати — студия → «Мозг».</p>`}
     <p class="st-rules">Сайты на katya3.pro проверяет администратор: обман, чужие данные и незаконное блокируются. В подвале каждого сайта — «Пожаловаться».</p>
     <div class="st-mact"><button class="btn" type="button" id="st-pubc">Отмена</button><button class="btn primary" type="button" id="st-pubgo" disabled>Опубликовать</button></div>`;
   m.hidden = false;

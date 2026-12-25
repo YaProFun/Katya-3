@@ -616,7 +616,7 @@ def _ok(p):
 def _wrap(f, name):
     def g(p, *a, **k):
         if k.get("dir_fd") is None and not _ok(p):     # dir_fd — изнутри rmtree, корень уже проверен
-            raise PermissionError(f"YaPro Katya_3 Осмысление: удалять можно только в папке задачи и во временной папке, а не «{p}». "
+            raise PermissionError(f"YaPro_Katya_3: удалять можно только в папке задачи и во временной папке, а не «{p}». "
                                   "Если нужно удалить что-то другое — попроси пользователя.")
         return f(p, *a, **k)
     g.__name__ = name

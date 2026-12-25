@@ -1,11 +1,11 @@
-/* Студия YaPro Katya_3 Осмысление: раздел «YaPro Katya_3 Осмысление.pro» (сводка по сервису карточками), YaPro Katya_3 Осмысление Облако по ключу (карточка в «Мозге», заряд,
+/* Студия YaPro_Katya_3: раздел «YaPro_Katya_3.pro» (сводка по сервису карточками), Катя Облако по ключу (карточка в «Мозге», заряд,
    пополнение, расход), подключение своего сервера моделей — и запуск студии: обработчик события hello.
    Файлы студии подключаются по порядку из ui/settings.html и делят одну глобальную область; этот файл последний, поэтому
    всё, что нужно всем разделам при старте, — здесь: core.on("hello") раздаёт снимок состояния ядра (S, personas,
    пресеты, голоса) функциям всех файлов, а bindFields() в конце вешает обработчики на поля data-k.
    hello приходит при каждом переподключении к ядру — обработчик должен выдерживать повторный запуск.
    Команды ядра: device, sync_*, cloud_*, account_*, net*, av_*, update_*, rag_scope, probe_server, phone_config. */
-/* ---------- YaPro Katya_3 Осмысление.pro: всё о сервисе на одной странице ----------
+/* ---------- YaPro_Katya_3.pro: всё о сервисе на одной странице ----------
    DW — последние ответы ядра по каждой карточке; dwRender() рисует всё из DW, dwLoad(full) обновляет DW
    (full — «Проверить всё»: заново спросить сайт, сеть и антивирус). dwSet — значок состояния карточки. */
 const DW = { acc: null, cloud: null, dev: null, av: null, tg: null, mx: null, upd: null, kb: null, checked: {} };
@@ -14,7 +14,7 @@ function dwSyncRender() {
   const s = DW.sync; if (!s) return;
   const t = s.at ? new Date(s.at * 1000) : null, devs = (s.devices || []).map(d => d.name).filter(Boolean);
   $("#dw-sync-on").checked = !!s.on; $("#dw-sync-on").disabled = !s.available;
-  $("#dw-sync-via").textContent = s.available ? "по " + s.via : "нужен вход аккаунтом или ключ YaPro Katya_3 Осмысление (карточки выше)";
+  $("#dw-sync-via").textContent = s.available ? "по " + s.via : "нужен вход аккаунтом или ключ Кати (карточки выше)";
   $("#dw-sync-now").disabled = !s.available || !s.on;
   $("#dw-sync-st").textContent = !s.available ? "" : !s.on ? "выключено" : s.ok === false ? s.error
     : t ? `в ${t.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}` + (devs.length ? ` · ещё: ${devs.join(", ")}` : " · других устройств пока нет") : "первая — в течение минуты";
@@ -56,7 +56,7 @@ function dwRender() {
     $("#dw-pct").textContent = err ? "—" : c.site ? bal : pct + "%"; $("#dw-fill").style.width = (err ? 0 : Math.max(pct, c.empty ? 0 : 2)) + "%";
     $("#dw-turns").textContent = err ? c.error : c.empty ? (c.site ? "на счёте закончились ИИ-талеры" : "заряд закончился")
       : c.site ? "общий счёт с сайтом" + (c.turns ? ` · примерно на ${c.turns.toLocaleString("ru-RU")} ${turnsWord(c.turns)}` : "") : `хватит примерно на ${(c.turns || 0).toLocaleString("ru-RU")} ${turnsWord(c.turns || 0)}`;
-    $("#dw-cloud-who").textContent = (c.site ? "Счёт katya3.pro" : c.account ? "По аккаунту katya3.pro" : "Ключ …" + (c.tail || "")) + (c.active ? " · сейчас отвечают модели YaPro Katya_3 Осмысление" : " · сейчас отвечает ваша модель");
+    $("#dw-cloud-who").textContent = (c.site ? "Счёт katya3.pro" : c.account ? "По аккаунту katya3.pro" : "Ключ …" + (c.tail || "")) + (c.active ? " · сейчас отвечают модели Кати" : " · сейчас отвечает ваша модель");
     $("#dw-cloud-use").style.display = c.active ? "none" : "";
     dwSet("cloud", err || c.frozen || c.empty ? "bad" : c.low ? "warn" : "ok", err ? "нет связи" : c.frozen ? "приостановлен" : c.empty ? "заряд 0" : c.low ? "мало заряда" : c.active ? "отвечают" : "в запасе");
   } else dwSet("cloud", a.logged_in ? "warn" : "", "не подключены");
@@ -66,8 +66,8 @@ function dwRender() {
   const canStt = !!(d && (d.cloud_stt || d.account_stt)), ttsSrv = tt.engine === "remote" && tt.remote && tt.remote.from_account;
   $("#dw-stt").checked = !!sttSrv; $("#dw-stt").disabled = !canStt && !sttSrv;
   $("#dw-stt-why").textContent = canStt || sttSrv ? "Быстро и точно даже на слабом компьютере; немного расходует заряд."
-    : a.logged_in || (DW.cloud && DW.cloud.connected) ? "На сервере YaPro Katya_3 Осмысление распознавание речи сейчас не включено — компьютер распознаёт сам. Появится — переключатель станет доступен."
-    : "Станет доступно после входа в аккаунт (или с ключом YaPro Katya_3 Осмысление).";
+    : a.logged_in || (DW.cloud && DW.cloud.connected) ? "На сервере Кати распознавание речи сейчас не включено — компьютер распознаёт сам. Появится — переключатель станет доступен."
+    : "Станет доступно после входа в аккаунт (или с ключом Кати).";
   const canTts = !!(a.logged_in && a.services && a.services.tts) || !!(d && d.cloud_tts);
   $("#dw-tts-row").style.display = canTts || ttsSrv ? "" : "none"; $("#dw-tts").checked = !!ttsSrv;
   dwSet("speech", sttSrv ? "ok" : canStt ? "" : "", sttSrv ? (ttsSrv ? "слух и голос" : "слух на сервере") : canStt ? "выключено"
@@ -100,8 +100,8 @@ function dwRender() {
     if (tight && !weak) $("#dw-weak").innerHTML = `<b>Сейчас не хватает памяти</b><p>${escH(d.mem.text || "Открыто много других программ — окна и голос могут тормозить. Закройте лишнее.")}</p>`;
     if (tight) dwSet("pc", "warn", "мало свободной памяти");
     if (weak) $("#dw-weak").innerHTML = `<b>На этом компьютере мало мощности (${escH(d.why)})</b><p>${d.light ? "Включён лёгкий режим — ассистент работает, но распознаёт речь попроще." : "Ассистент может тормозить."}
-      Чтобы стало быстро и точно, пусть думает и слушает сервер YaPro Katya_3 Осмысление:</p>
-      <ol>${a.logged_in || d.cloud ? `<li>Включите ниже «Распознавать речь на сервере» — и всё.</li>` : `<li><a href="#" data-free>«Подключить мозг YaPro Katya_3 Осмысление»</a> — без регистрации, за минуту (или войдите в аккаунт katya3.pro ниже, если он у вас есть).</li><li>Готово: модели и распознавание речи включатся на сервере сами.</li>`}</ol>`;
+      Чтобы стало быстро и точно, пусть думает и слушает сервер Кати:</p>
+      <ol>${a.logged_in || d.cloud ? `<li>Включите ниже «Распознавать речь на сервере» — и всё.</li>` : `<li><a href="#" data-free>«Подключить мозг Кати»</a> — без регистрации, за минуту (или войдите в аккаунт katya3.pro ниже, если он у вас есть).</li><li>Готово: модели и распознавание речи включатся на сервере сами.</li>`}</ol>`;
     $("#dw-dot").classList.toggle("on", weak || tight);
   }
   // антивирус
@@ -109,36 +109,36 @@ function dwRender() {
   $("#dwc-av").style.display = av && av.supported ? "" : "none";
   if (av && av.supported) {
     const m = av.main || {}, adv = av.advice || {};
-    $("#dw-av-text").textContent = (av.products || []).length ? `Установлен: ${(av.products || []).map(p => p.name + (p.on ? "" : " (выключен)")).join(", ")}.` + (av.missing.length ? " Часть файлов YaPro Katya_3 Осмысление пропала — похоже, антивирус убрал их в карантин." : " Если он мешает YaPro Katya_3 Осмысление (ложная тревога), добавьте папку в исключения:")
-      : "Если антивирус мешает YaPro Katya_3 Осмысление (ложная тревога), добавьте папку в исключения:";
+    $("#dw-av-text").textContent = (av.products || []).length ? `Установлен: ${(av.products || []).map(p => p.name + (p.on ? "" : " (выключен)")).join(", ")}.` + (av.missing.length ? " Часть файлов Катю пропала — похоже, антивирус убрал их в карантин." : " Если он мешает Катя (ложная тревога), добавьте папку в исключения:")
+      : "Если антивирус мешает Катя (ложная тревога), добавьте папку в исключения:";
     $("#dw-av-path").textContent = (av.paths || [])[0] || "";
     $("#dw-av-steps").innerHTML = (adv.steps || []).slice(0, 3).map(x => `<li>${escH(x)}</li>`).join("");
     $("#dw-av-ex").style.display = adv.auto ? "" : "none";
     dwSet("av", av.missing.length ? "bad" : "ok", av.missing.length ? "убрал файлы" : (m.name || "в порядке"));
   }
-  // сеть: если katya3.pro не открывается напрямую — свой прокси или прокси YaPro Katya_3 Осмысление; px.dataset.dirty — поле правят, не перетираем
+  // сеть: если katya3.pro не открывается напрямую — свой прокси или прокси Кати; px.dataset.dirty — поле правят, не перетираем
   const n = DW.net;
   if (n) {
     const px = $("#dw-px");
     if (document.activeElement !== px && !px.dataset.dirty) px.value = n.proxy || "";
     $("#dw-px-dw").checked = !!n.katya3;
-    // №1229 (01.12): раздачу прокси YaPro Katya_3 Осмысление выключил администратор — «Использовать прокси YaPro Katya_3 Осмысление» и «Запасной путь» не
+    // №1229 (01.12): раздачу прокси Кати выключил администратор — «Использовать прокси Кати» и «Запасной путь» не
     // показываем (обещали то, чего нет); остаётся свой прокси — поле выше
     const dwOff = !!n.katya3_off && !n.katya3;
     $("#dw-px-dw").closest(".switch").style.display = dwOff ? "none" : ""; $("#dw-rv").closest(".switch").style.display = dwOff ? "none" : "";
     $("#dw-rv").checked = n.reserve !== false;
-    $("#dw-rv").disabled = !!(n.proxy || n.katya3);        // свой прокси или прокси YaPro Katya_3 Осмысление включены — и так всё через прокси
+    $("#dw-rv").disabled = !!(n.proxy || n.katya3);        // свой прокси или прокси Кати включены — и так всё через прокси
     $("#dw-rv-hint").dataset.state = n.reserve_used ? "used" : n.reserve_ready ? "ready" : "";
-    $("#dw-rv-hint").textContent = n.proxy || n.katya3 ? "Не нужен: запросы к YaPro Katya_3 Осмысление уже идут через прокси."
-      : n.reserve_used ? "Сейчас работает: katya3.pro напрямую не открывался — программа ходит через прокси YaPro Katya_3 Осмысление."
-      : n.reserve_ready ? "Готов: если провайдер или сеть не пустят к katya3.pro, программа сама пойдёт через прокси YaPro Katya_3 Осмысление и скажет об этом."
-      : "Сначала — напрямую. Если провайдер или сеть не пускают к katya3.pro, программа сама идёт через прокси YaPro Katya_3 Осмысление, полученный заранее (нужен вход аккаунтом или ключ YaPro Katya_3 Осмысление).";
+    $("#dw-rv-hint").textContent = n.proxy || n.katya3 ? "Не нужен: запросы к Кате уже идут через прокси."
+      : n.reserve_used ? "Сейчас работает: katya3.pro напрямую не открывался — программа ходит через прокси YaPro_Katya_3."
+      : n.reserve_ready ? "Готов: если провайдер или сеть не пустят к katya3.pro, программа сама пойдёт через прокси Кати и скажет об этом."
+      : "Сначала — напрямую. Если провайдер или сеть не пускают к katya3.pro, программа сама идёт через прокси Кати, полученный заранее (нужен вход аккаунтом или ключ Кати).";
     $("#dw-web").checked = !(S && S.net && S.net.web_via === false);   // S ещё не пришло — без падения (studio1022 моргал)
     const ck = n.check, viaOk = ck && ck.proxy && ck.proxy[0], dirOk = ck && ck.direct[0];
     if (ck) { $("#dw-net-res").className = "res " + (dirOk || viaOk ? "ok" : "bad"); $("#dw-net-res").textContent = ck.advice; }
     if (ck) dwSet("net", ck.proxy ? (viaOk ? "ok" : "bad") : (dirOk ? "ok" : "bad"), ck.proxy ? (viaOk ? "через прокси" : "прокси не работает") : (dirOk ? "напрямую" : "сайт не открывается"));
-    else dwSet("net", n.on ? "ok" : "", n.on ? (n.via === "katya3" ? "прокси YaPro Katya_3 Осмысление" : "через прокси") : "напрямую");
-    if (n.katya3_error) { $("#dw-net-res").className = "res bad"; $("#dw-net-res").textContent = "Прокси YaPro Katya_3 Осмысление: " + n.katya3_error; }
+    else dwSet("net", n.on ? "ok" : "", n.on ? (n.via === "katya3" ? "прокси Кати" : "через прокси") : "напрямую");
+    if (n.katya3_error) { $("#dw-net-res").className = "res bad"; $("#dw-net-res").textContent = "Прокси YaPro_Katya_3: " + n.katya3_error; }
     else if (n.sys_socks4 && !(ck && (dirOk || viaOk))) { $("#dw-net-res").className = "res"; $("#dw-net-res").textContent = n.sys_socks4; }   // прокси Windows — SOCKS4
   }
   // обновления
@@ -146,7 +146,7 @@ function dwRender() {
   if (u) {
     const d = u.downloading;
     $("#dw-upd-text").textContent = u.available ? `Доступна версия ${u.available.version} — уже скачана.` : d ? `Скачиваю ${d.version} — ${d.pct | 0} %${d.from ? " (с " + d.from + ")" : ""}`
-      : `YaPro Katya_3 Осмысление ${u.current}` + (u.error ? ` · не проверилось: ${u.error}` : u.checked ? " — последняя версия." : "");
+      : `YaPro_Katya_3 ${u.current}` + (u.error ? ` · не проверилось: ${u.error}` : u.checked ? " — последняя версия." : "");
     $("#dw-upd-open").style.display = u.available ? "" : "none";
     dwSet("upd", u.available ? "warn" : d ? "run" : u.error ? "bad" : "ok", u.available ? "есть новая" : d ? "скачиваю" : u.error ? "ошибка" : "последняя");
   }
@@ -165,11 +165,11 @@ function dwRender() {
 const refTal = (x) => String(Math.round((+x || 0) * 100) / 100).replace(".", ",");
 async function dwRef() {
   let d;
-  try { d = await core.call("ref_info"); } catch (e) { dwSet("ref", "", "нужен вход"); $("#dw-ref-text").textContent = "Поделитесь YaPro Katya_3 Осмысление — подарки талерами и вам, и другу. Сначала войдите аккаунтом или подключите ключ YaPro Katya_3 Осмысление."; return; }
+  try { d = await core.call("ref_info"); } catch (e) { dwSet("ref", "", "нужен вход"); $("#dw-ref-text").textContent = "Поделитесь Катя — подарки талерами и вам, и другу. Сначала войдите аккаунтом или подключите ключ Кати."; return; }
   const list = d.invited || [];
   dwSet("ref", list.some(x => x.paid) ? "ok" : list.length ? "run" : "", list.length ? `приглашено ${list.length}` : "никого");
   $("#dw-ref-text").textContent = `Ваш код — ${d.code}.` + (list.length ? ` Приглашено ${list.length}, засчитано ${list.filter(x => x.paid).length}` + (d.earned > 0 ? `, получено ${refTal(d.earned)} тал.` : ".")
-    : d.bonus > 0 ? ` Вам +${refTal(d.bonus)} тал. за каждого друга, который попользуется YaPro Katya_3 Осмысление ${d.days} дн.` : "");
+    : d.bonus > 0 ? ` Вам +${refTal(d.bonus)} тал. за каждого друга, который попользуется Катя ${d.days} дн.` : "");
 }
 $("#dw-ref-open").onclick = () => $('nav button[data-p="ref"]').click();
 /* «Сеть Кати» (04.11, core/katyanet.py → server/dwrapp/katyanet.php): переключатель «Пускать мои общие вопросы», правила с
@@ -187,7 +187,7 @@ async function lnLoad(trustNew) {
   if (!sg.ok) { $("#dw-ln-rules").className = "hint bad"; $("#dw-ln-rules").textContent = sg.error || "правила сети не получены"; }
   else {
     $("#dw-ln-rules").className = "hint";
-    $("#dw-ln-rules").textContent = (r.on ? "Сеть открыта" : "Сеть пока закрыта") + ` · правила подписаны сайтом YaPro Katya_3 Осмысление (ключ — у владельца), отпечаток ${sg.fp}` + (sg.first ? " (запомнила его)" : "")
+    $("#dw-ln-rules").textContent = (r.on ? "Сеть открыта" : "Сеть пока закрыта") + ` · правила подписаны сайтом Кати (ключ — у владельца), отпечаток ${sg.fp}` + (sg.first ? " (запомнила его)" : "")
       + (r.pay && r.pay.share != null ? ` · ноде — ${Math.round(r.pay.share * 100)} % от списанного за её ответ` + (r.rate_since ? ` с ${lnDate(r.rate_since)}` : "") : " · начислений пока нет");
   }
   const nodes = me.nodes || [];
@@ -205,7 +205,7 @@ async function lnLoad(trustNew) {
 }
 $("#dw-ln-share").onchange = async (e) => {
   const on = e.target.checked, res = $("#dw-ln-res");
-  try { await core.call("lnet_share", { on }); res.className = "res ok"; res.textContent = on ? "Общие вопросы иногда будет отвечать Сеть Кати. Личное — только сервер YaPro Katya_3 Осмысление." : "Выключено: всё отвечает сервер YaPro Katya_3 Осмысление."; }
+  try { await core.call("lnet_share", { on }); res.className = "res ok"; res.textContent = on ? "Общие вопросы иногда будет отвечать Сеть Кати. Личное — только сервер Кати." : "Выключено: всё отвечает сервер Кати."; }
   catch (x) { e.target.checked = !on; res.className = "res bad"; res.textContent = x.message; }
   lnLoad();
 };
@@ -217,7 +217,7 @@ $("#dw-ln-pause").onchange = async (e) => {
 };
 $("#dw-ln-node").onclick = () => $('nav button[data-p="node"]').click();     // 0.87: ноды — свой раздел (studio/node.js)
 $("#dw-ln-trust").onclick = async () => {
-  if (!await ask("Доверять новому ключу сети? Делайте так, только если владелец YaPro Katya_3 Осмысление сам объявил о смене ключа — иначе правила могли подменить.")) return;
+  if (!await ask("Доверять новому ключу сети? Делайте так, только если владелец Катя сам объявил о смене ключа — иначе правила могли подменить.")) return;
   lnLoad(true);
 };
 async function dwLoad(full) {
@@ -270,7 +270,7 @@ $("#dw-px-dw").onchange = async (ev) => {
   const on = ev.target.checked, res = $("#dw-net-res");
   ev.target.disabled = true; res.className = "res"; res.textContent = on ? "получаю прокси с katya3.pro и проверяю…" : "выключаю…";
   try { DW.net = await core.call("net_katya3", { on }); dwRender();
-        if (on && DW.net.katya3_off) { res.className = "res"; res.textContent = "Прокси YaPro Katya_3 Осмысление сейчас не раздаётся. Если провайдер блокирует katya3.pro — укажите свой прокси в поле выше (HTTP или SOCKS5)."; } }
+        if (on && DW.net.katya3_off) { res.className = "res"; res.textContent = "прокси Кати сейчас не раздаётся. Если провайдер блокирует katya3.pro — укажите свой прокси в поле выше (HTTP или SOCKS5)."; } }
   catch (e) { res.className = "res bad"; res.textContent = e.message; }
   ev.target.disabled = false;
 };
@@ -294,7 +294,7 @@ $("#dw-check").onclick = async (ev) => {
     await core.call("update_check").then(x => DW.upd = x).catch(() => {});
     await dwLoad(true);
     const c = DW.cloud || {};
-    if (c.connected && c.active) {                      // модели YaPro Katya_3 Осмысление действительно отвечают? (профиль облака ядро ведёт под id "katya3-cloud")
+    if (c.connected && c.active) {                      // модели Кати действительно отвечают? (профиль облака ядро ведёт под id "katya3-cloud")
       dwSet("cloud", "run", "спрашиваю модель…");
       const r = await core.call("llm_test", { profile: S.llm.profiles["katya3-cloud"] }).catch(e => ({ error: e.message }));
       if (!r || r.error || r.ok === false) { dwSet("cloud", "bad", "не отвечают"); $("#dw-cloud-res").className = "res bad"; $("#dw-cloud-res").textContent = (r && r.error) || "модель не ответила"; }
@@ -313,7 +313,7 @@ $("#dw-go").onclick = async () => {
     catch (e) { r.className = "res bad"; r.textContent = e.message + " (код живёт 10 минут: возьмите новый — «Устройства» → «Подключить ещё устройство» на том устройстве)"; }
     finally { $("#dw-go").disabled = false; }
   };
-  // №636 (пакет 11.11: «в браузере захожу, в программе не могу»): у аккаунтов, что выдаёт команда YaPro Katya_3 Осмысление, логин бывает из 6 цифр —
+  // №636 (пакет 11.11: «в браузере захожу, в программе не могу»): у аккаунтов, что выдаёт команда Катя, логин бывает из 6 цифр —
   // с паролем это вход, а не код. Код — когда пароля нет; есть пароль — сначала вход, «неверный логин или пароль» — тогда код
   if (code && !password) return byCode();
   if (!login || !password) { r.className = "res bad"; r.textContent = "Введите логин и пароль"; return; }
@@ -332,7 +332,7 @@ $("#dw-pass").onkeydown = (e) => { if (e.key === "Enter") $("#dw-go").click(); }
 $("#dw-out").onclick = async () => { if (await ask("Выйти из аккаунта katya3.pro? Модели и Знания по аккаунту отключатся.")) core.call("account_logout").then(a => { renderAccount(a); DW.acc = a; DW.kb = null; $("#dw-acc-res").textContent = ""; dwLoad(); }).catch(e => toast(e.message)); };
 $("#dw-cloud-use").onclick = () => $("#cc-use").click();
 $("#dw-cloud-go").onclick = async (ev) => { const r = $("#dw-cloud-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "подключаю по аккаунту…";
-  try { await cloudUse(); r.className = "res ok"; r.textContent = "Модели YaPro Katya_3 Осмысление подключены — отвечают они."; dwLoad(); } catch (e) { r.className = "res bad"; r.textContent = e.message; } ev.target.disabled = false; };
+  try { await cloudUse(); r.className = "res ok"; r.textContent = "модели Кати подключены — отвечают они."; dwLoad(); } catch (e) { r.className = "res bad"; r.textContent = e.message; } ev.target.disabled = false; };
 $("#dw-topup").onclick = () => openTopup();
 /* «Пополнить» откуда угодно (0.82.1: кнопка в виджете после «талеры закончились», #topup в адресе): «Мозг», панель оплаты
    раскрыта и прокручена к себе */
@@ -368,13 +368,13 @@ $("#dw-stt").onchange = async (e) => {
   try {
     if (on) await core.call(d.cloud_stt ? "cloud_stt" : "account_stt", { on: true });
     else await core.call((S.stt.remote || {}).cloud ? "cloud_stt" : "account_stt", { on: false });
-    r.className = "res ok"; r.textContent = on ? "Речь распознаёт сервер YaPro Katya_3 Осмысление." : "Речь распознаёт этот компьютер.";
+    r.className = "res ok"; r.textContent = on ? "Речь распознаёт сервер Кати." : "Речь распознаёт этот компьютер.";
   } catch (x) { e.target.checked = !on; r.className = "res bad"; r.textContent = x.message; }
   dwLoad();
 };
 $("#dw-tts").onchange = async (e) => { const on = e.target.checked;
   const d = DW.dev || {}, how = on ? (d.account_tts ? "account_tts" : "cloud_tts") : (S.tts.remote || {}).cloud ? "cloud_tts" : "account_tts";
-  try { await core.call(how, { on }); $("#dw-speech-res").className = "res ok"; $("#dw-speech-res").textContent = on ? "Голос — с сервера YaPro Katya_3 Осмысление." : "Голос — этого компьютера."; }
+  try { await core.call(how, { on }); $("#dw-speech-res").className = "res ok"; $("#dw-speech-res").textContent = on ? "Голос — с сервера Кати." : "Голос — этого компьютера."; }
   catch (x) { e.target.checked = !on; toast(x.message); } dwLoad(); };
 $("#dw-light").onchange = async (e) => { const on = e.target.checked;
   try { const r = await core.call("device_light", { on }); DW.dev = r; toast(on ? "Лёгкий режим включён" : "Лёгкий режим выключен" + (r.done && r.done.length ? ": " + r.done.join(", ") : "")); }
@@ -403,7 +403,7 @@ async function dwQr() {
   try { const c = await core.call("phone_config"); $("#dw-qr").innerHTML = qrSvg(c.apk); } catch (e) { $("#dwc-phone").style.display = "none"; }
 }
 
-/* ---------- YaPro Katya_3 Осмысление Облако по ключу ----------
+/* ---------- Катя Облако по ключу ----------
    Карточка в «Мозге» и значок заряда в меню (#nav-cloud); данные — cloud_status и событие cloud. */
 /* №542 (04.11: «на сколько хватает 1 талер?»): сколько обычных ответов в одном талере — с сервера (per_taler), у старого
    сервера — по остатку */
@@ -441,7 +441,7 @@ function cloudFill(c) {
   if (pv) $("#cc-prev-t").textContent = c.pending
     ? "Заявка на перенос прежнего заряда отправлена — администратор проверит и перенесёт, баланс обновится сам."
     : pn ? `Это новый ключ. Прежний заряд этой программы не пропал — он остался на ключе ${pn} (так бывает после переустановки с удалением настроек). Перенести его сюда?`
-      : "Это новый ключ. Если раньше на этом компьютере у вас был заряд YaPro Katya_3 Осмысление, он не пропал — администратор проверит, что это ваш ключ, и перенесёт его сюда.";
+      : "Это новый ключ. Если раньше на этом компьютере у вас был заряд Катя, он не пропал — администратор проверит, что это ваш ключ, и перенесёт его сюда.";
   $("#cc-prev-go").hidden = !!c.pending;
   ymFill(c.yoomoney); cxFill(payPick(c.pay, "crypto")); payArrange(c.pay); topupText(c.topup || "");
   $("#cc-use").style.display = c.active ? "none" : "";
@@ -451,7 +451,7 @@ function cloudFill(c) {
   if (typeof coFill === "function") coFill(c);            // «Компания»: кто платит, код от компании (ui/studio/company.js)
   $("i b", chip).style.width = (err ? 0 : pct) + "%"; $("em", chip).textContent = err ? "?" : c.site ? bal : pct + "%";
   chip.title = c.site ? `ИИ-баланс — ваш счёт на katya3.pro: ${bal}. Нажмите — подробности и пополнение`
-    : `ИИ-баланс: заряд моделей YaPro Katya_3 Осмысление ${pct}%` + (c.turns ? `, примерно на ${c.turns} ${turnsWord(c.turns)}` : "") + ". Нажмите — подробности и пополнение";
+    : `ИИ-баланс: заряд моделей Кати ${pct}%` + (c.turns ? `, примерно на ${c.turns} ${turnsWord(c.turns)}` : "") + ". Нажмите — подробности и пополнение";
   $("#cc-top").textContent = c.pending ? `Пополнить · заявка на проверке` : "Пополнить";
   // расход и список моделей — отдельные запросы к сайту: при открытом «Мозге» не чаще раза в 15 с
   if ($("#p-brain").classList.contains("cur") && Date.now() - (cloudFill._t || 0) > 15000) { cloudFill._t = Date.now(); ccUsage(); ccOpts(); }
@@ -718,13 +718,13 @@ async function ccUsage() {
       <div class="ud">${days.map(d => `<span>${wd(d.date)}</span>`).join("")}</div>${ccParts(u.parts)}`;
   } catch (e) { $("#cc-usage").innerHTML = ""; }
 }
-/* на что ушёл заряд (№145, 20.10: «подключил свои мозги, а баланс YaPro Katya_3 Осмысление всё равно тает» — это речь и голос YaPro Katya_3 Осмысление) */
+/* на что ушёл заряд (№145, 20.10: «подключил свои мозги, а баланс Катя всё равно тает» — это речь и голос Кати) */
 function ccParts(p) {
   if (!p || !(p.chat + p.stt + p.tts)) return "";
   const own = !((S.llm.profiles || {})[S.llm.active] || {}).cloud, sttC = S.stt.engine === "remote" && !!(S.stt.remote || {}).cloud,
     ttsC = S.tts.engine === "remote" && !!(S.tts.remote || {}).cloud;
-  const bits = [["ответы модели", p.chat], ["распознавание речи", p.stt], ["голос YaPro Katya_3 Осмысление", p.tts]].filter(x => x[1] > 0).map(x => `${x[0]} — ${x[1]} %`);
-  const why = own && (sttC || ttsC) ? `<p class="hint" style="margin:6px 0 0">Отвечает ваша модель — это бесплатно. С заряда сейчас ${[sttC && "распознавание речи (\u00abСлух\u00bb)", ttsC && "голос YaPro Katya_3 Осмысление (\u00abГолос\u00bb)"].filter(Boolean).join(" и ")} — их можно переключить на этот компьютер.</p>` : "";
+  const bits = [["ответы модели", p.chat], ["распознавание речи", p.stt], ["голос Кати", p.tts]].filter(x => x[1] > 0).map(x => `${x[0]} — ${x[1]} %`);
+  const why = own && (sttC || ttsC) ? `<p class="hint" style="margin:6px 0 0">Отвечает ваша модель — это бесплатно. С заряда сейчас ${[sttC && "распознавание речи (\u00abСлух\u00bb)", ttsC && "голос Кати (\u00abГолос\u00bb)"].filter(Boolean).join(" и ")} — их можно переключить на этот компьютер.</p>` : "";
   return `<div class="uparts">На что ушёл заряд: ${bits.join(", ")}.</div>${why}`;
 }
 /* модель облака, запасной мозг, распознавание в облаке */
@@ -748,11 +748,11 @@ $("#cc-fb").onchange = () => core.call("cloud_fallback", { id: $("#cc-fb").value
 $("#cc-stt").onchange = (e) => core.call("cloud_stt", { on: e.target.checked }).then(() => toast(e.target.checked ? "Речь распознаёт облако" : "Речь распознаёт этот компьютер")).catch(x => { toast(x.message); e.target.checked = !e.target.checked; });
 $("#cc-ref").onclick = () => core.call("cloud_status", { refresh: true }).then(c => { cloudFill(c);       // «Обновить» — заметно, что сейчас на счёте
   toast(c.error ? "Не обновилось: " + c.error : "Обновлено: " + (c.site ? (c.balance_text || c.balance + " тал.") + " на счёте katya3.pro" : "заряд " + (c.percent ?? 0) + "%")); }).catch(e => toast(e.message));
-$("#cc-off").onclick = async () => { if (await ask("Убрать ключ YaPro Katya_3 Осмысление Облака с этого компьютера? Баланс на сервере сохранится — ключ можно вставить снова.")) core.call("cloud_forget").then(c => { cloudFill(c); renderProfiles(); }).catch(e => toast(e.message)); };
+$("#cc-off").onclick = async () => { if (await ask("Убрать ключ Кати Облака с этого компьютера? Баланс на сервере сохранится — ключ можно вставить снова.")) core.call("cloud_forget").then(c => { cloudFill(c); renderProfiles(); }).catch(e => toast(e.message)); };
 // «Пусть отвечает облако»: переподключение сохранённым ключом снова делает профиль облака активным
 // своим ключом dw-… или входом аккаунтом — ядро знает, чем (cloud_connect use); профиль облака снова активный
 async function cloudUse(how) { const r = await core.call("cloud_connect", { use: how || true }); DW.cloud = r; cloudFill(r); renderProfiles(); if ($("#p-dw").classList.contains("cur")) dwRender(); return r; }
-$("#cc-use").onclick = async () => { try { await cloudUse(); toast("Отвечают модели YaPro Katya_3 Осмысление"); } catch (e) { toast(e.message); } };
+$("#cc-use").onclick = async () => { try { await cloudUse(); toast("Отвечают модели Кати"); } catch (e) { toast(e.message); } };
 /* «Подключить ещё устройство» (0.56): всё про устройства — в разделе «Устройства» (код и QR там же) */
 const dvGo = (code) => { const b = document.querySelector('nav button[data-p="devices"]'); if (b) b.click(); if (code) setTimeout(() => { const g = $("#dv-give-go"); if (g && !g.disabled) g.click(); }, 600); };
 $("#cc-pair").onclick = () => dvGo(true);
@@ -770,10 +770,10 @@ $("#jn-go").onclick = async (ev) => {
   const r = $("#jn-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "отправляю…";
   try { const d = await core.call("join_send", { name: $("#jn-name").value, contact: $("#jn-contact").value, note: $("#jn-note").value });
     r.className = "res ok"; r.textContent = d.text || "Заявка отправлена — ключ придёт сам.";
-    if (d.status === "ok") toast("YaPro Katya_3 Осмысление подключён"); }
+    if (d.status === "ok") toast("Катя подключён"); }
   catch (e) { r.className = "res bad"; r.textContent = e.message; ev.target.disabled = false; }
 };
-/* «Мозг» → «Модели YaPro Katya_3 Осмысление»: вошли аккаунтом — одна кнопка, ключ не нужен; не вошли — войти (раздел YaPro Katya_3 Осмысление.pro) */
+/* «Мозг» → «модели Кати»: вошли аккаунтом — одна кнопка, ключ не нужен; не вошли — войти (раздел YaPro_Katya_3.pro) */
 function dkAccFill() {
   const a = DW.acc || {}, c = DW.cloud || {}, box = $("#dk-acc"); if (!box) return;
   joinFill();
@@ -784,10 +784,10 @@ function dkAccFill() {
     // переводит на аккаунт (баланс в талерах, как на других устройствах), а не подключает тот же ключ снова
     const byKey = c.connected && !c.account && !c.site && c.tail;
     box.innerHTML = `<div>Вы вошли в аккаунт katya3.pro как <b>${escH(a.user && a.user.login || a.login || "")}</b>.<br>`
-      + (on ? "Сейчас отвечают модели YaPro Katya_3 Осмысление по вашему аккаунту — баланс в талерах."
-        : byKey ? `Сейчас модели YaPro Katya_3 Осмысление работают по ключу …${escH(c.tail)} этого компьютера — поэтому заряд в процентах. По входу аккаунтом баланс будет в талерах, как на других устройствах; остаток ключа останется на ключе.`
-        : "Модели YaPro Katya_3 Осмысление подключаются по этому входу одной кнопкой, ключ не нужен.") + `<span class="res" id="dk-acc-res"></span></div>`
-      + (on ? "" : `<button class="btn primary" id="dk-acc-go">${byKey ? "Перейти на аккаунт" : "Думать моделями YaPro Katya_3 Осмысление"}</button>`);
+      + (on ? "Сейчас отвечают модели Кати по вашему аккаунту — баланс в талерах."
+        : byKey ? `Сейчас модели Кати работают по ключу …${escH(c.tail)} этого компьютера — поэтому заряд в процентах. По входу аккаунтом баланс будет в талерах, как на других устройствах; остаток ключа останется на ключе.`
+        : "модели Кати подключаются по этому входу одной кнопкой, ключ не нужен.") + `<span class="res" id="dk-acc-res"></span></div>`
+      + (on ? "" : `<button class="btn primary" id="dk-acc-go">${byKey ? "Перейти на аккаунт" : "Думать моделями Кати"}</button>`);
     if (!on) $("#dk-acc-go").onclick = async (ev) => {
       const r = $("#dk-acc-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "подключаю…";
       try { const c2 = await cloudUse("account"); r.className = "res ok"; r.textContent = "Готово."; await wizardCheck(c2.profile); dkAccFill(); }
@@ -924,7 +924,7 @@ core.on("hello", d => {
 .on("status", e => renderStatus(e.status));
 bindFields();
 
-/* «Подключить мозг YaPro Katya_3 Осмысление» из текста (data-free): регистрации на katya3.pro нет — там вход для тех, кому выдали аккаунт
+/* «Подключить мозг Кати» из текста (data-free): регистрации на katya3.pro нет — там вход для тех, кому выдали аккаунт
    (жалобы №88–89 и комментарии 19.10: «как пройти регистрацию? только окно входа»). Ведём в «Мозг» → плитка. */
 document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("[data-free]");
@@ -934,7 +934,7 @@ document.addEventListener("click", (e) => {
   setTimeout(() => { const t = $('#wz [data-w="dwkey"]'); if (t) { t.click(); t.scrollIntoView({ block: "center", behavior: "smooth" }); } }, 80);
 });
 
-/* «YaPro Katya_3 Осмысление уже есть на другом устройстве?» (№216, 23.10: компьютер и телефон — каждый со своей заявкой «Подключить
+/* «Катя уже есть на другом устройстве?» (№216, 23.10: компьютер и телефон — каждый со своей заявкой «Подключить
    бесплатно», два ключа — и ни заметок, ни блокнота друг у друга): не новая заявка, а код с того устройства */
 if ($("#dk-have-go")) $("#dk-have-go").onclick = () => { const k = $("#dk-key"); if (k) { k.scrollIntoView({ block: "center" }); k.focus(); } };
 

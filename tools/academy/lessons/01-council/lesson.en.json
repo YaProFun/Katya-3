@@ -47,7 +47,7 @@
    "id": "s3a",
    "scene": "table",
    "who": "katya",
-   "sub": "In YaPro Katya_3 Осмысление, every character can have a brain of its own.",
+   "sub": "In Катя, every character can have a brain of its own.",
    "tts": "In Deviar, every character can have a brain of its own."
   },
   {
@@ -131,7 +131,7 @@
    "id": "s8a",
    "scene": "end",
    "who": "katya",
-   "sub": "YaPro Katya_3 Осмысление is free, at katya3.local.",
+   "sub": "Катя is free, at katya3.local.",
    "tts": "Deviar is free, at deviar dot pro."
   },
   {

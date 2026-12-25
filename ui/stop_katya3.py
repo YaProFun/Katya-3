@@ -1,7 +1,7 @@
-"""Остановить YaPro Katya_3 Осмысление перед установкой обновления: все его python/pythonw из папки установки (кроме себя).
-Запускает установщик (packaging/windows/katya3.nsi, STOP_KATYA3) своим же Python из папки YaPro Katya_3 Осмысление. Раньше это делал
+"""Остановить Катя перед установкой обновления: все его python/pythonw из папки установки (кроме себя).
+Запускает установщик (packaging/windows/katya3.nsi, STOP_KATYA3) своим же Python из папки YaPro_Katya_3. Раньше это делал
 PowerShell с -ExecutionPolicy Bypass — антивирусы (Kaspersky, PDM:Trojan.Win32.Generic) видели в этом поведение вируса
-и убирали YaPro Katya_3 Осмысление (комментарии к ролику, 20.10). Только стандартная библиотека и psutil, если он есть."""
+и убирали Катя (комментарии к ролику, 20.10). Только стандартная библиотека и psutil, если он есть."""
 import os
 import sys
 import time

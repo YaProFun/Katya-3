@@ -77,7 +77,7 @@ class Recorder:
                 return self.status()
             ff, enc, ext, extra = codec()
             if not ff:
-                raise RecError("для записи нужен ffmpeg — он входит в YaPro Katya_3 Осмысление; переустановите программу")
+                raise RecError("для записи нужен ffmpeg — он входит в Катю; переустановите программу")
             kn = getattr(self.h, "knowledge", None)
             if kn is None:
                 raise RecError("«Мои файлы» недоступны")
