@@ -15,7 +15,7 @@ import time
 
 import numpy as np
 
-from settings import MODELS_DIR, STATE_DIR
+from settings import DATA_DIR, MODELS_DIR, STATE_DIR, is_full
 
 log = logging.getLogger("katya3.speaker")
 MODEL_NAME = "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
@@ -92,6 +92,20 @@ class Speaker:
         on_progress(доля 0..1). Не скачалась — RuntimeError с понятным текстом."""
         p = self.path
         if p.is_file():
+            return p
+        if is_full():
+            # «Полная» сборка: модель вшита (data/speaker/…) — только копируем на место, без сети
+            src = DATA_DIR / "speaker" / MODEL_NAME
+            if not src.is_file():
+                raise RuntimeError("модель голоса не входит в эту сборку")
+            import shutil
+            p.parent.mkdir(parents=True, exist_ok=True)
+            tmp = p.with_name(p.name + ".tmp")
+            shutil.copyfile(src, tmp)
+            tmp.replace(p)
+            if on_progress:
+                on_progress(1.0)
+            log.info("Модель голоса взята из полной сборки")
             return p
         from updater import download
         p.parent.mkdir(parents=True, exist_ok=True)

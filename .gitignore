@@ -10,6 +10,11 @@ node_modules/
 
 # модели, которые скачиваются при установке (большие)
 data/vosk-model-small-ru-0.22.zip
+# №1.0.3 (26.12): модели полной сборки — tools/build_win.sh кладёт их в data/ при сборке; в репозиторий не идут
+data/*.zip
+data/piper/
+data/speaker/
+data/full.flag
 
 # секреты — никогда в репозиторий
 .env

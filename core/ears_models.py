@@ -2,6 +2,7 @@
 (GigaAM, сервер), выбор движков, скачивание моделей и голосов (Vosk TTS, Piper), ход загрузки."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
 from ears_base import VOSK_RETRY_MIN
+from settings import is_full
 
 
 class ModelsMixin:
@@ -159,9 +160,11 @@ class ModelsMixin:
         if text_only and isinstance(self.stt, GigaAMSTT) and not self.stt.ready:
             log.info("⌨ Текстовый режим — точное распознавание не загружаю (включится вместе с голосом)")
         if not text_only and isinstance(self.stt, GigaAMSTT) and not self.stt.ready:
-            self.note("Загружаю GigaAM (при первом запуске ~250 МБ) — пока распознаю запасной моделью")
-            self._load("stt", "Точное распознавание речи" if self.stt.cached() else "Скачиваю точное распознавание речи (~250 МБ)")
-            if not self.stt.cached():
+            full = is_full()
+            self.note("Готовлю точное распознавание речи — пока распознаю запасной моделью" if full else
+                      "Загружаю GigaAM (при первом запуске ~250 МБ) — пока распознаю запасной моделью")
+            self._load("stt", "Точное распознавание речи" if (self.stt.cached() or full) else "Скачиваю точное распознавание речи (~250 МБ)")
+            if not self.stt.cached() and not full:
                 m = self._mirror("gigaam")
                 if m and m.get("name", self.stt.model_name) == self.stt.model_name:
                     self.stt.mirror = m
@@ -223,12 +226,15 @@ class ModelsMixin:
                       "mb": (self._dir_mb(vdir) if (vdir / "am").exists() else self._dir_mb(DATA_DIR / f"{VOSK_NAME}.zip")) if have else 45, "used": True})
         gm = self._asr_name()
         g = self.gigaam if self.gigaam is not None and self.gigaam.model_name == gm else GigaAMSTT(gm)
-        gok = g.cached()
+        full = is_full()
+        gzip = next(iter(sorted(DATA_DIR.glob("gigaam-*.zip"))), None) if full else None
+        gok = g.cached() or gzip is not None
         items.append({"key": "gigaam", "group": "ears",
                       "title": "Parakeet v3 — точное распознавание речи" if g.title == "Parakeet" else "GigaAM v3 — точное распознавание речи",
                       "about": "Английский и ещё 24 европейских языка, на процессоре, без интернета." if g.title == "Parakeet"
                       else "Лучшее качество для русского, на процессоре, без интернета.", "installed": gok,
-                      "mb": self._dir_mb(g.local_dir, MODELS_DIR / "hf" / "hub") if gok else g.mb, "used": st.get("engine") == "gigaam"})
+                      "mb": self._dir_mb(g.local_dir) if g.local_dir.exists() else (self._dir_mb(gzip) if gzip else self._dir_mb(g.local_dir, MODELS_DIR / "hf" / "hub") if gok else g.mb),
+                      "used": st.get("engine") == "gigaam"})
         eng = getattr(self, "english", None)
         if eng is not None and (st.get("english") or eng.installed()):
             from lang2 import EN_MODEL
@@ -237,15 +243,19 @@ class ModelsMixin:
                           "about": "Второй язык: понимать фразы по-английски («Слух» → «Понимать английскую речь»).", "installed": eok,
                           "mb": self._dir_mb(MODELS_DIR / EN_MODEL) if eok else 40, "used": bool(st.get("english"))})
         vk = self.vosk_tts.installed()
+        vkzip = next(iter(sorted(DATA_DIR.glob("vosk-model-tts-ru*.zip"))), None) if full else None
         items.append({"key": "vosk_tts", "group": "voice", "title": "Vosk TTS — русские голоса",
-                      "about": "Чистое произношение и ударения, несколько голосов, без интернета.", "installed": vk is not None,
-                      "mb": self._dir_mb(vk) if vk else 200, "used": tt.get("engine") == "vosk"})
+                      "about": "Чистое произношение и ударения, несколько голосов, без интернета.", "installed": vk is not None or vkzip is not None,
+                      "mb": self._dir_mb(vk) if vk else (self._dir_mb(vkzip) if vkzip else 200), "used": tt.get("engine") == "vosk"})
         mine = {(p.get("voice") or {}).get("piper") for p in self.personas.all()}
         for vid, name in PIPER_VOICES.items():
             ok_ = self.piper.has(vid)
+            if not ok_ and full:
+                pd = DATA_DIR / "piper"
+                ok_ = (pd / f"{vid}.onnx").exists() and (pd / f"{vid}.onnx.json").exists()
             items.append({"key": "piper:" + vid, "group": "voice", "title": "Piper — " + name,
                           "about": "Запасной голос (и основной, если выбран Piper).", "installed": ok_,
-                          "mb": self._dir_mb(*self.piper.paths(vid)) if ok_ else 63,
+                          "mb": self._dir_mb(*self.piper.paths(vid)) if self.piper.has(vid) else (self._dir_mb(DATA_DIR / "piper" / f"{vid}.onnx", DATA_DIR / "piper" / f"{vid}.onnx.json") if ok_ else 63),
                           "used": tt.get("engine") in ("piper", "vosk") and vid in mine})
         for it in items:
             k = "m:" + it["key"]
@@ -268,11 +278,11 @@ class ModelsMixin:
             try:
                 if key == "names":
                     from listen import ensure_vosk
-                    ensure_vosk(DATA_DIR, MODELS_DIR, on_status=self.note, mirror=self._mirror_url("vosk_small"))
+                    ensure_vosk(DATA_DIR, MODELS_DIR, on_status=self.note, mirror=None if is_full() else self._mirror_url("vosk_small"))
                 elif key == "gigaam":
                     gm = self._asr_name()
                     g = self.gigaam if self.gigaam is not None and self.gigaam.model_name == gm else GigaAMSTT(gm)
-                    m = self._mirror("gigaam")
+                    m = None if is_full() else self._mirror("gigaam")
                     if m and m.get("name", gm) == gm:
                         g.mirror = m
                     if not g.load(on_progress=prog):
@@ -282,16 +292,19 @@ class ModelsMixin:
                 elif key == "english":
                     from lang2 import EN_MODEL, EN_URLS
                     from listen import ensure_model
-                    m = self._mirror("vosk_en") or {}
+                    m = {} if is_full() else (self._mirror("vosk_en") or {})
                     ensure_model(EN_MODEL, EN_URLS, m.get("sha256"), DATA_DIR, MODELS_DIR, on_status=self.note, mirror=m.get("url"),
                                  label="английской речи (40 МБ, один раз)")
                 elif key == "vosk_tts":
-                    m = self._mirror("vosk_tts")
-                    self.vosk_tts.mirror = self.s.get("tts", "vosk_url") or (m or {}).get("url") or self.updater.mirrors.get("vosk_tts") or ""
-                    self.vosk_tts.mirror_sha = (m or {}).get("sha256", "")
+                    if is_full():
+                        self.vosk_tts.mirror, self.vosk_tts.mirror_sha = "", ""
+                    else:
+                        m = self._mirror("vosk_tts")
+                        self.vosk_tts.mirror = self.s.get("tts", "vosk_url") or (m or {}).get("url") or self.updater.mirrors.get("vosk_tts") or ""
+                        self.vosk_tts.mirror_sha = (m or {}).get("sha256", "")
                     self.vosk_tts.ensure(on_progress=prog)
                 else:
-                    self.piper.mirror = self._mirror("piper")
+                    self.piper.mirror = None if is_full() else self._mirror("piper")
                     self.piper.ensure(key[6:], on_progress=prog)
                 log.info("⬇️ Модель «%s» скачана", key)
             except Exception as e:  # noqa: BLE001
@@ -327,13 +340,17 @@ class ModelsMixin:
             return                                                    # каждые 2 минуты весь день (№58: сеть до сайта плохая)
         self._vosk_loading = True
         # откуда качать: адрес из настроек → зеркало модели с сайта (с sha256) → зеркало из манифеста обновлений
-        m = None if self.s.get("tts", "vosk_url") or self.vosk_tts.installed() else self._mirror("vosk_tts")
-        self.vosk_tts.mirror = self.s.get("tts", "vosk_url") or (m or {}).get("url") or self.updater.mirrors.get("vosk_tts") or ""
-        self.vosk_tts.mirror_sha = (m or {}).get("sha256") or ""
+        if is_full():
+            # полная сборка: голоса вшиты — никаких зеркал и адресов из настроек
+            self.vosk_tts.mirror, self.vosk_tts.mirror_sha = "", ""
+        else:
+            m = None if self.s.get("tts", "vosk_url") or self.vosk_tts.installed() else self._mirror("vosk_tts")
+            self.vosk_tts.mirror = self.s.get("tts", "vosk_url") or (m or {}).get("url") or self.updater.mirrors.get("vosk_tts") or ""
+            self.vosk_tts.mirror_sha = (m or {}).get("sha256") or ""
 
         def run():
             low_priority()
-            self._load("voices", "Голоса персонажей" if self.vosk_tts.installed() else "Скачиваю голоса персонажей (~200 МБ)")
+            self._load("voices", "Голоса персонажей" if (self.vosk_tts.installed() or is_full()) else "Скачиваю голоса персонажей (~200 МБ)")
             try:
                 self.vosk_tts.ensure(on_progress=lambda f: self._dl("voices", f), on_status=self.note)
                 self.note("")
@@ -350,7 +367,10 @@ class ModelsMixin:
                 self._vosk_retry_at = time.monotonic() + wait
                 log.warning("Vosk TTS не загрузился (%d-й раз, снова через %d мин): %s", n, wait // 60, e)
                 if n == 1:                                              # сказать один раз, не каждые полчаса
-                    self.note(f"Новые голоса не загрузились ({err[:120]}) — говорю голосами Piper, попробую позже")
+                    if is_full():
+                        self.note(f"Голоса Vosk TTS не запустились ({err[:120]}) — говорю голосами Piper")
+                    else:
+                        self.note(f"Новые голоса не загрузились ({err[:120]}) — говорю голосами Piper, попробую позже")
             finally:
                 self._vosk_loading = False
                 self._loaded("voices")
@@ -370,15 +390,18 @@ class ModelsMixin:
         if time.monotonic() < getattr(self, "_piper_retry_at", 0.0):
             return                       # №1334: не скачался — снова через полчаса, а не трижды в минуту при каждом поводе
         try:
-            self.note(f"Скачиваю голос {PIPER_VOICES.get(vid, vid)}…")
-            self._load("voice", f"Скачиваю голос {PIPER_VOICES.get(vid, vid)}")
-            self.piper.mirror = self._mirror("piper")
+            full = is_full()
+            self.note(f"Готовлю голос {PIPER_VOICES.get(vid, vid)}…" if full else f"Скачиваю голос {PIPER_VOICES.get(vid, vid)}…")
+            self._load("voice", (f"Готовлю голос {PIPER_VOICES.get(vid, vid)}" if full else f"Скачиваю голос {PIPER_VOICES.get(vid, vid)}"))
+            self.piper.mirror = None if full else self._mirror("piper")
             self.piper.ensure(vid, on_progress=lambda f: self._dl("voice", f))
             self.note("")
         except Exception as e:  # noqa: BLE001
             log.warning("Голос не скачался: %s", e)
             self._piper_retry_at = time.monotonic() + 30 * 60
-            if self.s.get("tts", "engine") == "vosk" and (self.vosk_tts.ready or getattr(self, "_vosk_loading", False)):
+            if is_full():
+                self.note(f"Голос Piper не запустился ({str(e)[:120]}) — говорю голосом системы")
+            elif self.s.get("tts", "engine") == "vosk" and (self.vosk_tts.ready or getattr(self, "_vosk_loading", False)):
                 # №1334: основной голос — Vosk, а Piper только запасной: «говорю аварийным голосом» было неправдой и
                 # висело в окне, хотя Катя уже говорила своим голосом
                 self.note("" if self.vosk_tts.ready else "Загружаю голос персонажа — пока говорю голосом системы")

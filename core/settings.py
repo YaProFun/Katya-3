@@ -85,6 +85,12 @@ SETTINGS_PATH = CONFIG_DIR / "settings.json"
 TOKEN_PATH = CONFIG_DIR / "token"
 WS_PORT = int(os.environ.get("KATYA_PORT") or os.environ.get("KATYA3_PORT") or "8765")
 
+
+def is_full():
+    """«Полная» сборка (Windows): всё нужное лежит внутри (data/full.flag, архивы моделей и голоса в data/piper).
+    Тогда программа ничего не скачивает: только распаковывает вшитое. Компактная сборка и Linux/Mac — как раньше."""
+    return (DATA_DIR / "full.flag").exists()
+
 # Готовые профили «мозга». Все, кроме Anthropic, говорят на OpenAI-совместимом API.
 LLM_PRESETS = {
     "vllm":      {"name": "vLLM (мой сервер)", "kind": "openai", "base_url": "http://127.0.0.1:8000/v1", "disable_thinking": True},

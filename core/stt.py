@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from settings import MODELS_DIR
+from settings import DATA_DIR, MODELS_DIR, is_full
 
 log = logging.getLogger("katya3.stt")
 
@@ -94,7 +94,14 @@ class GigaAMSTT:
 
     def _local_ok(self):
         d = self.local_dir
-        return d.is_dir() and any(d.glob("*.onnx")) and any(d.glob("*vocab*.txt"))
+        if not (d.is_dir() and any(d.glob("*.onnx")) and any(d.glob("*vocab*.txt"))):
+            return False
+        if "gigaam" in self.model_name and "rnnt" in self.model_name:
+            # GigaAM v3 rnnt: нужны все три части именно int8 и словарь — иначе onnx-asr не откроет папку
+            prefix = self.model_name.removeprefix("gigaam-").replace("-", "_")
+            return (all((d / f"{prefix}_{part}.int8.onnx").exists() for part in ("encoder", "decoder", "joint"))
+                    and (d / f"{prefix}_vocab.txt").exists())
+        return True
 
     def cached(self):
         """Модель уже есть на диске: своя папка (с зеркала) или полный кэш Hugging Face (HF_HOME = MODELS_DIR/hf)."""
@@ -139,10 +146,21 @@ class GigaAMSTT:
         from updater import download
         z = MODELS_DIR / f"{self.model_name}.zip"
         download(self.mirror["url"], z, self.mirror.get("sha256"), on_progress)
-        tmp = MODELS_DIR / f"{self.model_name}.tmp"
+        self._unpack_zip(z)
+        z.unlink(missing_ok=True)
+
+    def _unpack_zip(self, z):
+        """Плоская распаковка архива модели (вшитого в полную сборку или скачанного с зеркала) во временную папку
+        и замена папки модели целиком. Архив остаётся на месте (его может не быть права удалить)."""
+        import zipfile
         import shutil
+        tmp = MODELS_DIR / f"{self.model_name}.tmp"
         shutil.rmtree(tmp, ignore_errors=True)
         with zipfile.ZipFile(z) as zz:
+            bad = zz.testzip()
+            if bad:
+                shutil.rmtree(tmp, ignore_errors=True)
+                raise RuntimeError(f"архив модели повреждён ({bad})")
             for n in zz.namelist():                   # файлы — плоско, без вложенных папок из архива
                 if n.endswith("/") or ".." in n:
                     continue
@@ -150,7 +168,6 @@ class GigaAMSTT:
                 (tmp / Path(n).name).write_bytes(zz.read(n))
         shutil.rmtree(self.local_dir, ignore_errors=True)
         tmp.replace(self.local_dir)
-        z.unlink(missing_ok=True)
 
     def load(self, on_status=None, on_progress=None):
         """Скачивает (один раз, ~250 МБ) и загружает модель. Вызывать в фоне: долго, держит self._lock.
@@ -165,7 +182,15 @@ class GigaAMSTT:
                 # №455/№464: после переустановки системы onnx_asr не оказалось — докачиваем сами (pydeps), а не
                 # падаем ModuleNotFoundError; не вышло — причина словами (engine скажет, что делать, и слушает Vosk)
                 import pydeps
-                have, why = pydeps.ensure("onnx_asr", on_status=on_status)
+                if is_full():
+                    # полная сборка: библиотека уже внутри — в PyPI не лезем; нет её — честная ошибка
+                    try:
+                        import onnx_asr  # noqa: F401
+                        have, why = True, ""
+                    except ImportError as e:
+                        have, why = False, f"библиотеки onnx-asr нет в этой сборке: {e}"
+                else:
+                    have, why = pydeps.ensure("onnx_asr", on_status=on_status)
                 if not have:
                     raise RuntimeError(why)
                 import onnx_asr
@@ -174,9 +199,20 @@ class GigaAMSTT:
                 so.intra_op_num_threads = max(1, min(4, (os.cpu_count() or 2) // 2))
                 so.inter_op_num_threads = 1
                 if on_status:
-                    on_status(f"Загружаю {self.title} — при первом запуске скачивается ~{self.mb} МБ")
+                    on_status(f"Загружаю {self.title}" if is_full() else
+                              f"Загружаю {self.title} — при первом запуске скачивается ~{self.mb} МБ")
                 t0 = time.monotonic()
                 tried = False
+                if is_full() and not self._local_ok():
+                    # полная сборка: модель вшита в установщик (data/gigaam-*.zip) — распаковываем, без сети
+                    z = next(iter(sorted(DATA_DIR.glob("gigaam-*.zip"))), None)
+                    if z is not None:
+                        if on_status:
+                            on_status(f"Готовлю {self.title} (распаковываю)…")
+                        log.info("Распаковываю %s", z)
+                        self._unpack_zip(z)
+                    if not self._local_ok():
+                        raise RuntimeError(f"{self.title} не входит в эту сборку")
                 if not self.cached() and self.mirror:
                     tried = True
                     try:
@@ -192,6 +228,9 @@ class GigaAMSTT:
                     log.info("GigaAM готов за %.1f с (%s)", time.monotonic() - t0, self.local_dir)
                     self.error = ""
                     return True
+                if is_full():
+                    # полная сборка ничего не качает: нет папки модели — значит, её нет в сборке
+                    raise RuntimeError(f"{self.title} не входит в эту сборку")
                 if not self._hub_ok() and any((MODELS_DIR / "hf" / "hub").glob(f"models--*{self.hub_key}*")):
                     self._drop_hub()                       # оборванное скачивание: снимок без кодера — заново
                 with _heavy():                          # кэш Hugging Face — тоже не вместе с голосами

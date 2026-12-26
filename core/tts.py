@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from settings import VOICES_DIR
+from settings import DATA_DIR, VOICES_DIR, is_full
 
 log = logging.getLogger("katya3.tts")
 
@@ -215,6 +215,21 @@ class PiperTTS:
         if not re.match(r"^[a-z]{2,3}_[A-Z]{2}-[\w]+-[\w]+$", voice_id or ""):
             raise ValueError(f"нет такого голоса Piper: «{voice_id}»")      # №611: пустое имя голоса — понятной ошибкой
         loc, name, quality = voice_id.split("-", 2)
+        if is_full():
+            # «Полная» сборка: голоса лежат внутри установщика (data/piper) — только копируем на место, без сети
+            m, c = self.paths(voice_id)
+            src = DATA_DIR / "piper"
+            if not ((src / m.name).exists() and (src / c.name).exists()):
+                raise RuntimeError(f"голос {voice_id} не входит в эту сборку")
+            VOICES_DIR.mkdir(parents=True, exist_ok=True)
+            for dst, s in ((c, src / c.name), (m, src / m.name)):      # конфиг — первым: как при скачивании
+                tmp = dst.with_name(dst.name + ".tmp")
+                shutil.copyfile(s, tmp)
+                tmp.replace(dst)
+                if on_progress and dst is m:
+                    on_progress(1.0)
+            log.info("Голос %s взят из полной сборки", voice_id)
+            return True
         VOICES_DIR.mkdir(parents=True, exist_ok=True)
         m, c = self.paths(voice_id)
         log.info("Скачиваю голос %s ...", voice_id)
@@ -429,6 +444,26 @@ class VoskTTS:
             if self.ready:
                 return True
             path = self.installed()
+            if path is None and is_full():
+                # «Полная» сборка: архив модели вшит в установщик (data/) — только распаковываем, без сети
+                z = next(iter(sorted(DATA_DIR.glob("vosk-model-tts-ru*.zip"))), None)
+                if z is None:
+                    raise RuntimeError("голоса Vosk TTS не входят в эту сборку")
+                if on_status:
+                    on_status("Готовлю голоса Vosk TTS (распаковываю)…")
+                log.info("Распаковываю %s", z)
+                self.dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    with zipfile.ZipFile(z) as zz:
+                        bad = zz.testzip()
+                        if bad:
+                            raise RuntimeError(f"архив повреждён ({bad})")
+                        zz.extractall(self.dir)
+                except Exception as e:  # noqa: BLE001
+                    raise RuntimeError(f"модель голосов не распаковалась: {e}") from e
+                path = self.installed()
+                if path is None:
+                    raise RuntimeError("модель голосов пустая")
             if path is None:
                 sources = []
                 if self.mirror:
