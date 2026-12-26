@@ -32,6 +32,8 @@ class BrainCommands:
                     and "auto_piper" not in (a["patch"].get("tts") or {}):
                 # №1298: Vosk выбран руками — медленный или нет, Piper сам больше не ставим (_vosk_slow); другой голос — снова решает
                 self.s.update({"tts": {"vosk_keep": after["tts"].get("engine") == "vosk"}})
+            if before["tts"].get("engine") != after["tts"].get("engine") or before.get("persona") != after.get("persona"):
+                self._voice_pin = None                           # 26.12: голос или персонажа сменили руками — выбор голоса заново
             if before["all_names"] != after["all_names"]:
                 self.build_spotter()
             if before["audio"]["input"] != after["audio"]["input"] or \

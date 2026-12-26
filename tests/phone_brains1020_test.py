@@ -31,7 +31,7 @@ EA.AnswerMixin._slow_local(me2, {"base_url": "https://api.example.com/v1"}, 200)
 EA.AnswerMixin._slow_local(me2, {"base_url": "http://localhost:1234/v1"}, 20)
 ok(len(notes) == 1, "облачный сервис или быстрый ответ — без подсказки")
 
-# ── компьютер: голоса Vosk TTS не успевают за речью — Piper ──
+# ── компьютер: голоса Vosk TTS не успевают за речью — голос не меняем (26.12: один голос на разговор) ──
 import engine_remote as ER  # noqa: E402
 
 
@@ -58,13 +58,13 @@ notes.clear()
 m1 = vme(30)
 for ch, sec in ((40, 5.5), (40, 1.0), (70, 6.6)):
     ER.RemoteMixin._vosk_slow(m1, ch, sec)
-ok(m1.s.d["tts"]["engine"] == "vosk", "две медленные фразы — ещё Vosk TTS")
+ok(m1.s.d["tts"]["engine"] == "vosk", "две медленные фразы — Vosk TTS")
 ER.RemoteMixin._vosk_slow(m1, 120, 17.7)
-ok(m1.s.d["tts"]["engine"] == "piper" and m1.s.d["tts"].get("auto_piper") and len(notes) == 1 and "Piper" in notes[0],
-   f"третья медленная — голос Piper и подсказка: {m1.s.d['tts']}")
+ok(m1.s.d["tts"]["engine"] == "vosk" and not m1.s.d["tts"].get("auto_piper") and not notes,
+   f"третья медленная — голос тот же Vosk, сам не переключается: {m1.s.d['tts']} {notes}")
 m2 = vme(465)
 ER.RemoteMixin._vosk_slow(m2, 38, 5.5)
-ok(m2.s.d["tts"]["engine"] == "piper", "голоса грузились 7 минут — хватает одной медленной фразы")
+ok(m2.s.d["tts"]["engine"] == "vosk", "голоса грузились 7 минут — после одной медленной фразы по-прежнему Vosk")
 
 # ── телефон ──
 tmp = Path(tempfile.mkdtemp()); www = tmp / "www"

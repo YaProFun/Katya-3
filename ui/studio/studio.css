@@ -4,13 +4,14 @@
    окна обновления и приветствия, своя рамка окна на Linux.
    Многие классы ставит код студии (cur, on, open, done…) — прежде чем переименовать, ищите их в ui/studio/*.js.
    Только тёмная тема (color-scheme: dark). */
-:root { --accent: #FF8FA3; --brand: linear-gradient(135deg, #FFB5A7 0%, #FCD5CE 50%, #F8EDEB 100%); --bg: #FFF8F6; --glass2: rgba(255,255,255,.06);
-  /* «Мягкий уют»: тёплые и добрые сияния взамен холодного космоса */
-  --scene: radial-gradient(circle at 20% 80%, rgba(255, 183, 178, 0.4) 0%, transparent 50%) fixed, radial-gradient(circle at 80% 20%, rgba(255, 218, 185, 0.4) 0%, transparent 50%) fixed, radial-gradient(circle at 40% 40%, rgba(181, 234, 215, 0.3) 0%, transparent 50%) fixed, linear-gradient(135deg, #FFF8F6 0%, #FFF1ED 50%, #FFE8E1 100%) fixed;
-  --glass: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)), var(--scene);
-  --frost: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)), var(--scene);
-  --frost-hi: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.95)), var(--scene);
-  --frost-on: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)), var(--scene); --panel: rgba(255,255,255,.7); --panel2: rgba(255,255,255,.85); --ink: #2D3142; --muted: rgba(45,49,66,.64); --dim: rgba(45,49,66,.44); --line: rgba(255,183,178,.3); --field: rgba(255,255,255,.8); --bad: #FF6B8B; --good: #4E878C; }
+:root { --accent: #8B8CF7; --brand: linear-gradient(135deg, #667eea 0%, #764ba2 100%); --bg: #0a0a0f; --glass2: rgba(255,255,255,.06);
+  /* фирменный фон Кати (--scene): три цветных сияния на глубоком сине-фиолетовом. Панели рисуют его под собой как «матовое стекло»
+     (fixed — совпадает с фоном окна) плюс белую дымку; настоящее размытие в Linux не работает, а сцена гладкая. */
+  --scene: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%) fixed, radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%) fixed, radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%) fixed, linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%) fixed;
+  --glass: linear-gradient(rgba(255,255,255,.075), rgba(255,255,255,.075)), var(--scene);
+  --frost: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,.05)), var(--scene);
+  --frost-hi: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)), var(--scene);
+  --frost-on: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)), var(--scene); --panel: rgba(255,255,255,.06); --panel2: rgba(255,255,255,.1); --ink: #F4F4F6; --muted: rgba(255,255,255,.64); --dim: rgba(255,255,255,.44); --line: rgba(255,255,255,.06); --field: rgba(0,0,0,.26); --bad: #FF6B8A; --good: #4BE3A1; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 /* фирменный фон Катя (--scene): три цветных сияния на глубоком сине-фиолетовом */

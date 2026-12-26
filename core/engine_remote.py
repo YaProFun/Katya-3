@@ -376,51 +376,30 @@ class RemoteMixin:
         return dict(p.get("voice") or {}, _gender=p.get("gender"), _pid=p.get("id"), _slot=slot)
 
     def _wait_vosk_tts(self, voice, limit=20.0):
-        """Перед первой фразой ответа: если основной голос (Vosk TTS) уже скачан, но ещё загружается — подождать его
-        (не меньше 40 с), а не начинать голосом Piper (иначе один ответ одним голосом, следующий — другим)."""
+        """Перед первой фразой ответа: если основной голос (Vosk TTS) скачан, но ещё не загружался — запустить загрузку
+        в фоне и НЕ ждать (26.12: владелец «зависает» — прежнее ожидание до 40 с в потоке речи вешало первый ответ
+        целиком). Голос не готов — эту фразу читаем тем, что есть; следующий ответ пойдёт уже готовым голосом."""
         if self.s.get("tts", "engine") != "vosk" or self.vosk_tts.ready or voice.get("prefer") == "piper":
             return
         if not self.vosk_tts.installed() or self.vosk_tts.error:
             return                                       # ещё не скачан или сломан — говорим Piper
         if not self._vosk_loading:
-            self.ensure_vosk_tts()                       # скачан, но ещё не загружали — загрузим сейчас и подождём
-        limit = max(limit, 40.0)
-        end = time.monotonic() + limit
-        while self._vosk_loading and not self.vosk_tts.ready and time.monotonic() < end:
-            time.sleep(0.1)
+            self.ensure_vosk_tts()                       # скачан, но ещё не загружали — загрузим в фоне
 
     def _vosk_slow(self, chars, sec):
-        """Vosk TTS не успевает за речью (отчёты №121–125, 20.10: 4 ядра и своя модель на процессоре — голоса грузились
-        7 минут, фраза из 40 знаков — 5 с, из 120 — 18 с; человек ждёт каждую фразу). Три такие фразы за запуск (или
-        одна, если и загрузка шла дольше 4 минут) — переключиться на Piper (он в несколько раз легче) и сказать об этом;
-        вернуть — студия → «Голос»."""
+        """Vosk TTS не успевает за речью (отчёты №121–125, 20.10). Раньше после трёх медленных фраз голос САМ менялся на
+        Piper — 26.12 владелец: «то одним голосом, то другим» — поэтому теперь только запись в журнал: голос меняет
+        человек (студия → «Голос»), а не программа посреди разговора."""
         if sec < 4 or sec < 0.08 * chars or self.s.get("tts", "engine") != "vosk":
             return
-        if self.s.get("tts", "vosk_keep"):
-            # №1298 (03.12): «работает 1–2 диалога и сам отваливается на Piper… переустановка Windows не помогла» — человек
-            # снова и снова выбирал Vosk, а через три медленные фразы голос опять менялся сам. Выбрал Vosk руками после
-            # такой замены — его выбор: не меняем, только пишем в журнал
-            if not getattr(self, "_vosk_keep_said", False):
-                self._vosk_keep_said = True
-                log.info("🗣 Vosk TTS медленный (%.1f с на %d симв.), но выбран вами — не меняю на Piper", sec, chars)
-            return
-        n = self._vosk_slow_n = getattr(self, "_vosk_slow_n", 0) + 1
-        if n < (1 if getattr(self.vosk_tts, "load_s", 0) > 240 else 3):
-            return
-        self.s.update({"tts": {"engine": "piper", "auto_piper": int(time.time())}})
-        log.warning("Vosk TTS не успевает за речью (фраза из %d симв. — %.1f с, загрузка %.0f с) — голос Piper", chars, sec,
-                    getattr(self.vosk_tts, "load_s", 0))
-        self.note("Голоса Vosk TTS на этом компьютере не успевают за речью — переключила на Piper: он легче и отвечает сразу. "
-                  "Вернуть — студия → «Голос»: выберете Vosk сами — больше менять не буду.")
-        try:
-            self.apply_engines()
-            threading.Thread(target=self.ensure_voice, args=(self.s.get("persona"),), name="piper-voice", daemon=True).start()
-        except Exception as e:  # noqa: BLE001
-            log.info("Движки после смены голоса: %s", e)
+        log.info("🗣 Vosk TTS медленный (%.1f с на %d симв., загрузка %.0f с) — голос не меняю: выбор за вами (студия → «Голос»)",
+                 sec, chars, getattr(self.vosk_tts, "load_s", 0))
 
     def _engines_for_speech(self, voice=None, force=False):
         """Цепочка синтезаторов по порядку попыток: выбранный → Piper (если голос скачан) → eSpeak. Готовый Vosk TTS —
         единственный: голос персонажа не подменяем. -> [] — речь выключена.
+        Один голос на запуск (26.12): если Vosk TTS выбран, но на первую фразу ещё не готов (догружается или качается),
+        до перезапуска говорим Piper — иначе первый ответ одним голосом, второй другим.
         force — «Прослушать» под ответом: в «Текстовом режиме» (голос выключен, прежний запомнен в ui.text_prev) читаем
         прежним голосом — человек сам попросил вслух (30.10, владелец: «„Прослушать“ тоже не работает»)."""
         eng = self.s.get("tts", "engine")
@@ -435,8 +414,15 @@ class RemoteMixin:
         voice = voice or self._voice_cfg()
         if eng in ("remote", "elevenlabs") and remote:
             chain.append(remote)
-        if eng == "vosk" and self.vosk_tts.ready and not self.vosk_tts.error and voice.get("prefer") != "piper":
-            return [self.vosk_tts]                 # голос персонажа один: Vosk не справился с фразой — пропуск, не Piper
+        if eng == "vosk" and voice.get("prefer") != "piper":
+            pin = getattr(self, "_voice_pin", None)
+            if pin is None and self.vosk_tts.ready and not self.vosk_tts.error:
+                self._voice_pin = "vosk"
+            elif pin is None:
+                self._voice_pin = "piper"
+                log.info("🗣 Vosk TTS к первой фразе ещё не готов — до перезапуска говорю Piper (один голос на запуск)")
+            if self._voice_pin == "vosk" and self.vosk_tts.ready and not self.vosk_tts.error:
+                return [self.vosk_tts]             # голос персонажа один: Vosk не справился с фразой — пропуск, не Piper
         vid = voice.get("piper", "ru_RU-denis-medium")
         if eng in ("piper", "remote", "elevenlabs", "vosk") and self.piper.has(vid):
             chain.append(self.piper)
@@ -488,7 +474,10 @@ class RemoteMixin:
             yield from cache[key]
             return
         from tts import LANG_VOICES, resample, split_lang
-        parts = split_lang(text) if not isinstance(eng, RemoteTTS) and self.s.get("tts", "english") is not False else [("ru", text)]
+        # 26.12 (владелец: «то на русском одним голосом, то на английском уже другим»): по умолчанию — ОДИН голос
+        # персонажа на весь ответ. Смешение с английским/немецким голосом Piper — только если tts.english=True явно.
+        mix_en = self.s.get("tts", "english") is True
+        parts = split_lang(text) if not isinstance(eng, RemoteTTS) and mix_en else [("ru", text)]
         g = "male" if voice.get("_gender") == "male" else "female"
         vid = {lang: LANG_VOICES[lang][g] for lang in LANG_VOICES}
         missing = {lang for lang, _ in parts if lang != "ru" and not self.piper.has(vid[lang])}

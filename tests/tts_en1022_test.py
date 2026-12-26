@@ -52,12 +52,36 @@ class Piper:
 
 
 fetched = []
-me = types.SimpleNamespace(piper=Piper(True), s=types.SimpleNamespace(get=lambda *k: None),
-                           _en_voice_fetch=lambda vid: fetched.append(vid))
+
+
+class S:
+    """Настройки: english=True — прежнее смешение языков включено явно."""
+    def __init__(self, english):
+        self.d = {"tts": {"english": english}} if english is not None else {}
+
+    def get(self, *k):
+        v = self.d
+        for x in k:
+            v = (v or {}).get(x) if isinstance(v, dict) else None
+        return v
+
+
+# ── 26.12: по умолчанию ОДИН голос персонажа на весь ответ, смешение — только при tts.english=True ──
+me = types.SimpleNamespace(piper=Piper(True), s=S(None), _en_voice_fetch=lambda vid: fetched.append(vid))
+Eng.said = []
+out = list(mix._synth_mixed(me, Eng(), "Скажи: How are you? — и ответь.", {"_gender": "female"}, 1.0))
+ok(Eng.said == ["Скажи: How are you? — и ответь."] and not me.piper.said and not fetched,
+   f"по умолчанию английскую вставку читает тот же голос персонажа, английский не качается: {Eng.said} {fetched}")
+ok(all(r == 22050 for r, _ in out) and len(out) == 1, "одна фраза — один кусок, одной частотой")
+Eng.said = []
+list(mix._synth_mixed(me, Eng(), "The weather is nice today.", {"_gender": "female"}, 1.0))
+ok(Eng.said == ["The weather is nice today."] and not me.piper.said and not fetched, "целиком английская фраза — тоже голосом персонажа")
+
+me = types.SimpleNamespace(piper=Piper(True), s=S(True), _en_voice_fetch=lambda vid: fetched.append(vid))
 Eng.said = []
 out = list(mix._synth_mixed(me, Eng(), "Скажи: How are you? — и ответь.", {"_gender": "female"}, 1.0))
 ok([t for t, *_ in me.piper.said] == ["How are you?"] and me.piper.said[0][1] == "en_US-amy-medium" and me.piper.said[0][2] is False,
-   f"английское — английским женским голосом, без русских чисел: {me.piper.said}")
+   f"english=True (смешение включено явно): английское — английским женским голосом, без русских чисел: {me.piper.said}")
 ok(all("How" not in t for t in Eng.said) and len(Eng.said) == 2, f"русское — голосом персонажа: {Eng.said}")
 ok(all(r == 22050 for r, _ in out), "весь ответ — одной частотой (плеер не перезапускается)")
 me.piper = Piper(False); Eng.said = []
