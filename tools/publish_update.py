@@ -5,7 +5,7 @@
     python3 publish_update.py katya3-assistant_X.Y.Z_all.deb папка --models
 
     # всё для выпуска одной командой: установщики Windows, пакет Ubuntu и приложение для телефона
-    python3 publish_update.py YaPro-Katya3-Setup-X.Y.Z-full.exe YaPro-Katya3-Setup-X.Y.Z-lite.exe \
+    python3 publish_update.py Katya-Setup-X.Y.Z-full.exe Katya-Setup-X.Y.Z-lite.exe \
         YaPro-Katya3-X.Y.Z.apk katya3-assistant_X.Y.Z_all.deb папка --notes "Что нового"
 
     # файлы уже лежат в папке — папку можно не указывать
@@ -16,8 +16,8 @@
 
 Что можно положить:
     katya3-assistant_X.Y.Z_all.deb            один пакет Ubuntu (22.04/24.04) — верхний уровень карты;
-    YaPro-Katya3-Setup-X.Y.Z-full.exe         полный офлайн-установщик Windows — раздел "windows";
-    YaPro-Katya3-Setup-X.Y.Z-lite.exe         компактный онлайн-установщик Windows — раздел "lite";
+    Katya-Setup-X.Y.Z-full.exe         полный офлайн-установщик Windows — раздел "windows";
+    Katya-Setup-X.Y.Z-lite.exe         компактный онлайн-установщик Windows — раздел "lite";
     YaPro-Katya3-X.Y.Z.apk                    один APK для телефона, «руки» уже внутри — раздел "android".
 Старые сборки с приставками (-hands, -store, -online) не принимаются; копий без версии и
 «запасных адресов» карта больше не хранит. Версия .deb берётся из пакета (dpkg-deb, иначе из имени
@@ -210,8 +210,8 @@ def main():
     for exe in exes:
         kind = next((k for k in ("full", "lite") if exe.name.lower().endswith(f"-{k}.exe")), None)
         if kind is None:
-            sys.exit(f"не понял вид установщика {exe.name}: нужен YaPro-Katya3-Setup-X.Y.Z-full.exe (офлайн) "
-                     f"или YaPro-Katya3-Setup-X.Y.Z-lite.exe (онлайн)")
+            sys.exit(f"не понял вид установщика {exe.name}: нужен Katya-Setup-X.Y.Z-full.exe (офлайн) "
+                     f"или Katya-Setup-X.Y.Z-lite.exe (онлайн)")
         if kind in win:
             sys.exit(f"установщиков вида -{kind}.exe больше одного — нужен ровно один каждого вида")
         win[kind] = exe
@@ -276,7 +276,7 @@ def main():
                 sys.exit(f"нет файла {exe}")
             m = re.search(r"-(\d+(?:\.\d+)+)-(?:full|lite)\.exe$", exe.name, re.IGNORECASE)
             if not m:
-                sys.exit(f"не понял версию из имени {exe.name} (ожидается YaPro-Katya3-Setup-X.Y.Z-full.exe или …-lite.exe)")
+                sys.exit(f"не понял версию из имени {exe.name} (ожидается Katya-Setup-X.Y.Z-full.exe или …-lite.exe)")
             vers[kind] = m.group(1)
         if len(set(vers.values())) > 1:
             sys.exit("полный и компактный установщики Windows разной версии — опубликуйте оба из одного выпуска")

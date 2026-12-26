@@ -4,8 +4,8 @@ latest.json (YaPro-Katya3-latest.json — его делает выпускной
 {
   "name": "YaPro Katya_3", "version": "1.0.2", "source": "github",
   "deb": "https://github.com/…/katya3-assistant_1.0.2_all.deb", "sha256": "…", "size": 2200000,
-  "windows": {"version": "1.0.2", "exe": "https://…/YaPro-Katya3-Setup-1.0.2-full.exe", "sha256": "…", "size": 180000000},
-  "lite": {"version": "1.0.2", "exe": "https://…/YaPro-Katya3-Setup-1.0.2-lite.exe", "sha256": "…", "size": 30000000},
+  "windows": {"version": "1.0.2", "exe": "https://…/Katya-Setup-1.0.2-full.exe", "sha256": "…", "size": 180000000},
+  "lite": {"version": "1.0.2", "exe": "https://…/Katya-Setup-1.0.2-lite.exe", "sha256": "…", "size": 30000000},
   "android": {"version": "1.0.2", "apk": "https://…/YaPro-Katya3-1.0.2.apk", "sha256": "…", "size": 8000000}
 }
 Что читает это ядро:

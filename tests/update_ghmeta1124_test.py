@@ -107,8 +107,8 @@ code = "\n".join(line[10:] if line.startswith(" " * 10) else line for line in co
 d = tmp / "dist"; d.mkdir()
 DEB = b"deb"; FULL = b"full"; LITE = b"lite"; APK = b"apk"
 (d / "katya3-assistant_1.0.67_all.deb").write_bytes(DEB)
-(d / "YaPro-Katya3-Setup-1.0.67-full.exe").write_bytes(FULL)
-(d / "YaPro-Katya3-Setup-1.0.67-lite.exe").write_bytes(LITE)
+(d / "Katya-Setup-1.0.67-full.exe").write_bytes(FULL)
+(d / "Katya-Setup-1.0.67-lite.exe").write_bytes(LITE)
 (d / "YaPro-Katya3-1.0.67.apk").write_bytes(APK)
 R = "https://github.com/x/y/releases/download/v1.0.67"
 r = subprocess.run([sys.executable, "-c", code], cwd=d, env=dict(os.environ, V="1.0.67", R=R), capture_output=True, text=True)
@@ -122,9 +122,9 @@ def sha(b):
 
 ok(j.get("version") == "1.0.67" and j.get("deb") == R + "/katya3-assistant_1.0.67_all.deb"
    and j.get("sha256") == sha(DEB) and j.get("size") == len(DEB), f"release.yml: Linux — полный адрес, sha256, размер ({r.stderr[-200:]})")
-ok(j.get("windows") == {"version": "1.0.67", "exe": R + "/YaPro-Katya3-Setup-1.0.67-full.exe", "sha256": sha(FULL), "size": len(FULL)},
+ok(j.get("windows") == {"version": "1.0.67", "exe": R + "/Katya-Setup-1.0.67-full.exe", "sha256": sha(FULL), "size": len(FULL)},
    f"release.yml: Windows — полный установщик: адрес, sha256, размер — ровно то, что читает ядро: {j.get('windows')}")
-ok(j.get("lite") == {"version": "1.0.67", "exe": R + "/YaPro-Katya3-Setup-1.0.67-lite.exe", "sha256": sha(LITE), "size": len(LITE)},
+ok(j.get("lite") == {"version": "1.0.67", "exe": R + "/Katya-Setup-1.0.67-lite.exe", "sha256": sha(LITE), "size": len(LITE)},
    f"release.yml: Windows — компактный установщик: адрес, sha256, размер: {j.get('lite')}")
 ok(j.get("android") == {"version": "1.0.67", "apk": R + "/YaPro-Katya3-1.0.67.apk", "sha256": sha(APK), "size": len(APK)}
    and "hands_apk" not in j.get("android", {}), f"release.yml: Android — один APK с «руками», без отдельной ссылки: {j.get('android')}")

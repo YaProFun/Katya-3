@@ -51,7 +51,7 @@ nsi = (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8")
 ok("MUI_PAGE_DIRECTORY" in nsi and "латинские буквы" in nsi, "установщик: выбор папки с советом про латиницу")
 ok("Function DirLeave" in nsi and "WideCharToMultiByte(i 20127" in nsi, "папка с русскими буквами — предупреждение")
 ok('InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"' in nsi, "переустановка — в ту же папку")
-ok("GetFullPathName /SHORT" in nsi and 'StrCpy $INSTDIR "C:\\YaPro Katya_3"' in nsi, "новая установка с русским именем пользователя — короткий путь или C:\\YaPro Katya_3")
+ok("GetFullPathName /SHORT" in nsi and 'StrCpy $INSTDIR "C:\\Katya"' in nsi, "новая установка с русским именем пользователя — короткий путь или C:\\Katya")
 import stop_katya3  # noqa: E402
 
 ok(stop_katya3._long("/x/y") == "/x/y", "остановка перед обновлением: не Windows — путь как есть")

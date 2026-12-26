@@ -43,8 +43,8 @@ else
 fi
 
 DEB="$ROOT/dist/katya3-assistant_${VERSION}_all.deb"
-FULL="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-full.exe"
-LITE="$ROOT/dist/YaPro-Katya3-Setup-$VERSION-lite.exe"
+FULL="$ROOT/dist/Katya-Setup-$VERSION-full.exe"
+LITE="$ROOT/dist/Katya-Setup-$VERSION-lite.exe"
 APK="$ROOT/dist/YaPro-Katya3-$VERSION.apk"
 FILES=()
 for f in "$DEB" "$FULL" "$LITE"; do

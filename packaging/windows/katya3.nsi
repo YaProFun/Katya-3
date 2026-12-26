@@ -1,12 +1,14 @@
 ; Установщик Кати для Windows 10/11 (64-бит).
 ; Собирается tools/build_win.sh:  makensis -DVERSION=0.12.0 -DSTAGE=… -DOUT=… katya3.nsi
 ;
-; • Ставится в профиль пользователя (%LOCALAPPDATA%\Programs\YaPro_Katya_3) — права администратора не нужны.
+; • Ставится в профиль пользователя (%LOCALAPPDATA%\Programs\Katya) — права администратора не нужны.
 ; • Полный (по умолчанию): внутри Python и все библиотеки, при установке ничего не скачивается.
 ; • Компактный (-DONLINE=1, меньше 30 МБ): внутри Python и программа, библиотеки скачиваются с PyPI при установке
 ;   по закреплённому списку requirements-win.lock; при переустановке уже скачанные сохраняются.
 ; • Настройки — %APPDATA%\YaPro_Katya_3, модели и голоса — %LOCALAPPDATA%\YaPro_Katya_3, заметки — «Документы\YaPro_Katya_3».
-; • Обновление из виджета: YaPro-Katya3-Setup-X.Y.Z-full.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
+;   Эти папки и ключ Uninstall\YaPro_Katya_3 — служебные: по ним обновление находит прежнюю установку и настройки,
+;   поэтому их имена не меняются вместе с видимым названием «Катя».
+; • Обновление из виджета: Katya-Setup-X.Y.Z-full.exe /S /UPDATE — тихо, с прежним выбором автозапуска и ярлыка,
 ;   в конце запускает новую версию сам.
 
 Target amd64-unicode      ; 64-битный установщик (Катя и так только для 64-битной Windows)
@@ -26,7 +28,7 @@ RequestExecutionLevel user
 
 Name "Катя"
 OutFile "${OUT}"
-InstallDir "$LOCALAPPDATA\Programs\YaPro_Katya_3"
+InstallDir "$LOCALAPPDATA\Programs\Katya"
 BrandingText "Катя ${VERSION}"
 !ifdef ONLINE
 ShowInstDetails show
@@ -72,7 +74,7 @@ InstallDirRegKey HKCU "${UNKEY}" "InstallLocation"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 ; выбор папки (24.10, совет пользователя: «чтоб был выбор диска куда ставить»); путь с русскими буквами — предупреждаем
-!define MUI_DIRECTORYPAGE_TEXT_TOP "Куда установить Катю. Лучше папка, в пути к которой только латинские буквы и цифры — например, C:\YaPro_Katya_3 или D:\YaPro_Katya_3: часть библиотек речи не открывает файлы по пути с русскими буквами."
+!define MUI_DIRECTORYPAGE_TEXT_TOP "Куда установить Катю. Лучше папка, в пути к которой только латинские буквы и цифры — например, C:\Katya или D:\Katya: часть библиотек речи не открывает файлы по пути с русскими буквами."
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE DirLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -138,7 +140,7 @@ Var NoLaunch      ; /NOLAUNCH (№1196): запущены с правами ад
 !endif
 ; №1226 (01.12, Windows 10: «автоматический перезапуск после обновления очень долго, 5–10 минут… я не выдерживал и
 ; запускал вручную»): обновление переписывало папку python целиком — тысячи файлов библиотек, каждый проверяет антивирус.
-; Python и библиотеки меняются редко; build_win.sh кладёт в python\katya3-python.stamp отпечаток (Python, его сборка,
+; Python и библиотеки меняются редко; build_win.sh кладёт в python\katya-python.stamp отпечаток (Python, его сборка,
 ; vcruntime, requirements-win.lock) и передаёт его сюда (-DPYSTAMP). Тихое обновление (/UPDATE), отпечаток тот же и
 ; главные файлы на месте — папку python не трогаем: ставится только app (секунды). Иначе, и при обычной
 ; установке или переустановке, — как раньше, целиком (она же чинит то, что мог убрать антивирус).
@@ -155,7 +157,7 @@ Function PythonSame
   IfFileExists "$INSTDIR\python\Lib\site-packages\webview\__init__.py" 0 done
   IfFileExists "$INSTDIR\python\Lib\site-packages\numpy\__init__.py" 0 done
   ClearErrors
-  FileOpen $0 "$INSTDIR\python\katya3-python.stamp" r
+  FileOpen $0 "$INSTDIR\python\katya-python.stamp" r
   IfErrors done
   FileRead $0 $1
   FileClose $0
@@ -176,15 +178,15 @@ Function InstallLibs
   Pop $0
   ${If} $0 == "error"
     ; python.exe не запустился вовсе (19.10: «код error» — интернет тут ни при чём): обычно его убрал антивирус
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке Кати — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → YaPro-Katya3-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не запустился Python в папке Кати — скорее всего, антивирус убрал или блокирует его файлы (это ложная тревога).$\r$\n$\r$\nДобавьте папку в исключения антивируса и нажмите «Повторить»:$\r$\n$INSTDIR$\r$\n$\r$\nИли возьмите полный установщик — он ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → Katya-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
     Abort "Python не запустился — установка не завершена."
   ${ElseIf} $0 != "0"
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки Катя (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → YaPro-Katya3-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Не удалось скачать библиотеки Катя (код $0).$\r$\n$\r$\nПроверьте интернет и нажмите «Повторить». Не выходит (прокси, блокировки) — полный установщик ничего не скачивает: github.com/YaProFun/Katya-3/releases/latest → Katya-Setup-${VERSION}-full.exe" /SD IDCANCEL IDRETRY retry
     Abort "Библиотеки не скачались — установка не завершена."
   ${EndIf}
   DetailPrint "Библиотеки готовы."
   ${If} "${PYSTAMP}" != ""                        ; №1237: те же Python и библиотеки — следующее обновление их не тронет
-    FileOpen $0 "$INSTDIR\python\katya3-python.stamp" w
+    FileOpen $0 "$INSTDIR\python\katya-python.stamp" w
     FileWrite $0 "${PYSTAMP}"
     FileClose $0
   ${EndIf}
@@ -236,7 +238,7 @@ Section "Катя" SecMain
   ${If} $PyKeep == "1"
     DetailPrint "Python и библиотеки не изменились — обновляю только программу."
   ${Else}
-    Delete "$INSTDIR\python\katya3-python.stamp"   ; отпечаток — только после удачного pip (InstallLibs)
+    Delete "$INSTDIR\python\katya-python.stamp"   ; отпечаток — только после удачного pip (InstallLibs)
   ${EndIf}
   RMDir /r "$INSTDIR\app"                         ; компактный: скачанные прошлой установкой библиотеки оставляем
   SetOutPath "$INSTDIR"
@@ -269,14 +271,17 @@ Section "Катя" SecMain
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   Call SelfCheck
 
-  ; меню «Пуск»
-  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
+  ; меню «Пуск» (26.12: видимое имя — только «Катя», без старого YaPro_Katya_3)
+  CreateShortcut "$SMPROGRAMS\Катя.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
   ; 27.10: «у меня три такие иконки висят, зачем и в чём разница» — в «Пуске» один Катя, студия и диагностика — в папке
   Delete "$SMPROGRAMS\YaPro_Katya_3 — студия.lnk"
   Delete "$SMPROGRAMS\YaPro_Katya_3 — диагностика.lnk"
-  CreateDirectory "$SMPROGRAMS\YaPro_Katya_3 — инструменты"
-  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3 — инструменты\Студия — настройки Кати.lnk" "${PYW}" '-X utf8 "${APPPY}" --settings' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Настройки Кати: персонажи, голос, мозг"
-  CreateShortcut "$SMPROGRAMS\YaPro_Katya_3 — инструменты\Диагностика — если Катя не запускается.lnk" "${PYW}" '-X utf8 "$INSTDIR\app\ui\doctor.py"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Если Катя не запускается: отчёт на рабочий стол"
+  CreateDirectory "$SMPROGRAMS\Катя — инструменты"
+  CreateShortcut "$SMPROGRAMS\Катя — инструменты\Студия — настройки Кати.lnk" "${PYW}" '-X utf8 "${APPPY}" --settings' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Настройки Кати: персонажи, голос, мозг"
+  CreateShortcut "$SMPROGRAMS\Катя — инструменты\Диагностика — если Катя не запускается.lnk" "${PYW}" '-X utf8 "$INSTDIR\app\ui\doctor.py"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Если Катя не запускается: отчёт на рабочий стол"
+  ; прежние ярлыки со старым именем (обновление поверх 1.0.2 и раньше) убираем — чтобы в «Пуске» не было двух Кать
+  Delete "$SMPROGRAMS\YaPro_Katya_3.lnk"
+  RMDir /r "$SMPROGRAMS\YaPro_Katya_3 — инструменты"
 
   ; ссылки katya3:// и файлы .katya3 открываются в Катю
   WriteRegStr HKCU "Software\Classes\katya3" "" "URL:YaPro_Katya_3"
@@ -313,7 +318,8 @@ Section "Запускать вместе с Windows" SecAuto
 SectionEnd
 
 Section "Ярлык на рабочем столе" SecDesk
-  CreateShortcut "$DESKTOP\YaPro_Katya_3.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
+  CreateShortcut "$DESKTOP\Катя.lnk" "${PYW}" '-X utf8 "${APPPY}"' "$INSTDIR\katya3.ico" 0 SW_SHOWNORMAL "" "Голосовой ассистент"
+  Delete "$DESKTOP\YaPro_Katya_3.lnk"
 SectionEnd
 
 Section "-Завершение"
@@ -321,6 +327,7 @@ Section "-Завершение"
     DeleteRegValue HKCU "${RUNKEY}" "Катя"
   ${EndIf}
   ${IfNot} ${SectionIsSelected} ${SecDesk}
+    Delete "$DESKTOP\Катя.lnk"
     Delete "$DESKTOP\YaPro_Katya_3.lnk"
   ${EndIf}
   Delete "$LOCALAPPDATA\YaPro_Katya_3\update.run"       ; метка «идёт установка» для сторожа обновления (ui/app.py relaunch_script)
@@ -355,7 +362,7 @@ Function DirLeave
   ${EndIf}
   !insertmacro NONASCII "$INSTDIR"
   ${If} $R9 <> 0
-    MessageBox MB_YESNO|MB_ICONQUESTION "В пути к папке есть русские буквы:$\r$\n$INSTDIR$\r$\n$\r$\nКатя будет работать, но надёжнее папка латиницей — например, C:\YaPro_Katya_3 или D:\YaPro_Katya_3: часть библиотек речи не открывает файлы по пути с русскими буквами; Катя это обходит, но с латиницей надёжнее.$\r$\n$\r$\n«Да» — ставить сюда.$\r$\n«Нет» — выбрать другую папку." /SD IDYES IDYES +2
+    MessageBox MB_YESNO|MB_ICONQUESTION "В пути к папке есть русские буквы:$\r$\n$INSTDIR$\r$\n$\r$\nКатя будет работать, но надёжнее папка латиницей — например, C:\Katya или D:\Katya: часть библиотек речи не открывает файлы по пути с русскими буквами; Катя это обходит, но с латиницей надёжнее.$\r$\n$\r$\n«Да» — ставить сюда.$\r$\n«Нет» — выбрать другую папку." /SD IDYES IDYES +2
     Abort
   ${EndIf}
 FunctionEnd
@@ -383,7 +390,7 @@ Function .onInit
     StrCpy $NoLaunch "1"
   ${EndIf}
   ; новая установка, а папка по умолчанию — с русскими буквами (C:\Users\Иван\…): та же папка коротким именем 8.3
-  ; (C:\Users\B03C~1\…), а если коротких имён на диске нет — C:\YaPro_Katya_3. Обновление ставится туда, где стоит (/D=)
+  ; (C:\Users\B03C~1\…), а если коротких имён на диске нет — C:\Katya. Обновление ставится туда, где стоит (/D=)
   ${If} $IsUpdate == "0"
   ${AndIfNot} ${FileExists} "$INSTDIR\app\ui\app.py"
     !insertmacro NONASCII "$INSTDIR"
@@ -392,9 +399,9 @@ Function .onInit
       !insertmacro NONASCII "$R7"
       ${If} $R7 != ""
       ${AndIf} $R9 == 0
-        StrCpy $INSTDIR "$R7\Programs\YaPro_Katya_3"
+        StrCpy $INSTDIR "$R7\Programs\Katya"
       ${Else}
-        StrCpy $INSTDIR "C:\YaPro_Katya_3"
+        StrCpy $INSTDIR "C:\Katya"
       ${EndIf}
     ${EndIf}
   ${EndIf}
@@ -404,7 +411,8 @@ Function .onInit
     ${If} $R2 == ""
       !insertmacro UnselectSection ${SecAuto}
     ${EndIf}
-    ${IfNot} ${FileExists} "$DESKTOP\YaPro_Katya_3.lnk"
+    ${IfNot} ${FileExists} "$DESKTOP\Катя.lnk"
+    ${AndIfNot} ${FileExists} "$DESKTOP\YaPro_Katya_3.lnk"
       !insertmacro UnselectSection ${SecDesk}
     ${EndIf}
   ${EndIf}
@@ -437,10 +445,13 @@ FunctionEnd
 ; ---------- удаление ----------
 Section "Uninstall"
   !insertmacro STOP_KATYA3
+  Delete "$SMPROGRAMS\Катя.lnk"
   Delete "$SMPROGRAMS\YaPro_Katya_3.lnk"
   Delete "$SMPROGRAMS\YaPro_Katya_3 — студия.lnk"
   Delete "$SMPROGRAMS\YaPro_Katya_3 — диагностика.lnk"
+  RMDir /r "$SMPROGRAMS\Катя — инструменты"
   RMDir /r "$SMPROGRAMS\YaPro_Katya_3 — инструменты"
+  Delete "$DESKTOP\Катя.lnk"
   Delete "$DESKTOP\YaPro_Katya_3.lnk"
   DeleteRegValue HKCU "${RUNKEY}" "Катя"
   DeleteRegKey HKCU "Software\Classes\katya3"

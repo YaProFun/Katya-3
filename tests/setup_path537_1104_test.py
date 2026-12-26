@@ -21,7 +21,7 @@ ok(f.index('${FileExists} "$INSTDIR\\app\\ui\\app.py"') < f.index("NONASCII") an
    "YaPro Katya_3 уже стоит в выбранной папке — без вопроса про русские буквы")
 box = re.search(r'MessageBox MB_YESNO\|MB_ICONQUESTION "([^"]+)"', f)
 t = box.group(1) if box else ""
-ok("YaPro Katya_3 будет работать" in t and "«Да» — ставить сюда" in t and "«Нет» — выбрать другую папку" in t, "вопрос понятный: что будет и что нажать")
+ok("Катя будет работать" in t and "«Да» — ставить сюда" in t and "«Нет» — выбрать другую папку" in t, "вопрос понятный: что будет и что нажать")
 ok("могут не заработать" not in t and "MB_ICONEXCLAMATION" not in f, "без пугающего «могут не заработать» и восклицательного знака")
 ok("/SD IDYES IDYES +2" in f and "Abort" in f, "«Нет» — назад к выбору папки, тихая установка — как прежде")
 print("ALL OK" if not fails else f"FAILS: {len(fails)}")

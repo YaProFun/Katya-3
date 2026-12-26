@@ -24,8 +24,8 @@ ok('StrCmp "${PYSTAMP}" "" done' in f and 'StrCmp $IsUpdate "1" 0 done' in f,
    "python оставляем только при тихом обновлении и только если сборка дала отпечаток")
 ok(all(x in f for x in ("python\\python.exe", "python\\pythonw.exe", "site-packages\\webview\\__init__.py", "site-packages\\numpy\\__init__.py")),
    "и только если главные файлы на месте (антивирус ничего не убрал)")
-ok("katya3-python.stamp" in f and 'StrCmp $1 "${PYSTAMP}" 0 done' in f, "отпечаток на диске совпал с отпечатком сборки")
-sec = nsi[nsi.index('Section "YaPro Katya_3" SecMain'):nsi.index("SectionEnd", nsi.index('Section "YaPro Katya_3" SecMain'))]
+ok("katya-python.stamp" in f and 'StrCmp $1 "${PYSTAMP}" 0 done' in f, "отпечаток на диске совпал с отпечатком сборки")
+sec = nsi[nsi.index('Section "Катя" SecMain'):nsi.index("SectionEnd", nsi.index('Section "Катя" SecMain'))]
 full = sec[sec.index("!else"):sec.index("!endif", sec.index("!else"))]
 ok(full.index("Call PythonSame") < full.index('RMDir /r "$INSTDIR\\python"') < full.index('File /r "${STAGE}\\app"') < full.index('File /r "${STAGE}\\python"'),
    "порядок: проверка → стереть python (если нужно) → программа → python (если нужно)")
@@ -34,7 +34,7 @@ ok(re.search(r'\$\{If\} \$PyKeep != "1"\s+RMDir /r "\$INSTDIR\\python"', full) a
 ok('RMDir /r "$INSTDIR\\app"' in full, "программа (app) — всегда заново")
 
 sh = (ROOT / "tools/build_win.sh").read_text(encoding="utf-8")
-ok("katya3-python.stamp" in sh and '-DPYSTAMP="$PYSTAMP"' in sh and "requirements-win.lock" in sh.split("PYSTAMP=")[1].split("\n")[0]
+ok("katya-python.stamp" in sh and "katya-python.stamp" in nsi and '-DPYSTAMP="$PYSTAMP"' in sh and "requirements-win.lock" in sh.split("PYSTAMP=")[1].split("\n")[0]
    and "vcruntime" in sh.split("PYSTAMP=")[1].split("\n")[0] and "$PYSHA" in sh.split("PYSTAMP=")[1].split("\n")[0],
    "сборка: отпечаток — Python, его архив, vcruntime и список библиотек; кладётся в python и передаётся установщику")
 line = [l for l in sh.splitlines() if l.strip().startswith("PYSTAMP=")][0].strip()

@@ -479,14 +479,18 @@ def link_app_id(path, aumid=APP_ID):
 def katya3_links():
     """Ярлыки Катя, по которым панель задач узнаёт приложение: «Пуск» (пользователя и общий) и закреплённый на панели."""
     out = []
-    for env, sub in (("APPDATA", r"Microsoft\Windows\Start Menu\Programs\YaPro_Katya_3.lnk"),
-                     ("PROGRAMDATA", r"Microsoft\Windows\Start Menu\Programs\YaPro_Katya_3.lnk"),
-                     ("APPDATA", r"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\YaPro_Katya_3.lnk")):
+    # 26.12: ярлыки называются «Катя.lnk» (так их создаёт установщик). Старое имя проверяем тоже —
+    # у тех, кто обновился поверх прежней версии, ярлык мог остаться от неё.
+    names = ("Катя.lnk", "YaPro_Katya_3.lnk")
+    for env, folder in (("APPDATA", r"Microsoft\Windows\Start Menu\Programs"),
+                        ("PROGRAMDATA", r"Microsoft\Windows\Start Menu\Programs"),
+                        ("APPDATA", r"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar")):
         base = os.environ.get(env)
         if base:
-            p = Path(base) / sub
-            if p.exists():
-                out.append(p)
+            for name in names:
+                p = Path(base) / folder / name
+                if p.exists() and p not in out:
+                    out.append(p)
     return out
 
 
@@ -874,4 +878,3 @@ def run_elevated(exe, params=""):
     se.argtypes = [wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.LPCWSTR, ctypes.c_int]
     se.restype = ctypes.c_ssize_t
     return se(None, "runas", str(exe), str(params or ""), None, 1) > 32
-

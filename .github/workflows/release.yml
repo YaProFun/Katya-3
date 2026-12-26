@@ -155,7 +155,7 @@ jobs:
           if os.path.exists(deb):
               out.update(item(deb, "deb"))
           for key, kind in (("windows", "full"), ("lite", "lite")):
-              exe = f"YaPro-Katya3-Setup-{V}-{kind}.exe"
+              exe = f"Katya-Setup-{V}-{kind}.exe"
               if os.path.exists(exe):
                   out[key] = item(exe, "exe", version=V)
           apk = f"YaPro-Katya3-{V}.apk"
@@ -179,8 +179,8 @@ jobs:
             echo
             echo "| Где | Файл |"
             echo "|---|---|"
-            echo "| **Windows 10 / 11** — полный (ничего не скачивает при установке) | [YaPro-Katya3-Setup-$V-full.exe]($R/YaPro-Katya3-Setup-$V-full.exe) |"
-            echo "| **Windows 10 / 11** — компактный (скачивает нужное при установке) | [YaPro-Katya3-Setup-$V-lite.exe]($R/YaPro-Katya3-Setup-$V-lite.exe) |"
+            echo "| **Windows 10 / 11** — полный (ничего не скачивает при установке) | [Katya-Setup-$V-full.exe]($R/Katya-Setup-$V-full.exe) |"
+            echo "| **Windows 10 / 11** — компактный (скачивает нужное при установке) | [Katya-Setup-$V-lite.exe]($R/Katya-Setup-$V-lite.exe) |"
             echo "| **Ubuntu 22.04 / 24.04** | [katya3-assistant_${V}_all.deb]($R/katya3-assistant_${V}_all.deb) |"
             if [ -f "dist/YaPro-Katya3-$V.apk" ]; then
               echo "| **Android** | [YaPro-Katya3-$V.apk]($R/YaPro-Katya3-$V.apk) — один файл, «руки» уже внутри |"

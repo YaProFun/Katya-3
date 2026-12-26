@@ -33,7 +33,7 @@ ok(sc.isascii() and "tasklist" not in sc and 'if exist "%DW_FLAG%" goto wait' in
 ok('set /p P0=<"%DW_PID%"' in sc and 'set /p P=<"%DW_PID%"' in sc and 'if defined P if not "%P%"=="%P0%" goto end' in sc,
    "запускает, только если YaPro Katya_3 так и не поднялся (номер в ui.pid не сменился)")
 nsi = (ROOT / "packaging/windows/katya3.nsi").read_text(encoding="utf-8")
-ok(nsi.count('Delete "$LOCALAPPDATA\\YaPro Katya_3\\update.run"') == 2 and "Function .onInstFailed" in nsi, "установщик убирает метку в конце и при сбое")
+ok(nsi.count('Delete "$LOCALAPPDATA\\YaPro_Katya_3\\update.run"') == 2 and "Function .onInstFailed" in nsi, "установщик убирает метку в конце и при сбое")
 ok('start "" "%DW_EXE%" -X utf8 "%DW_APP%"' in sc and 'del "%~f0"' in sc, "пути — переменными окружения (кириллица не мешает), сценарий удаляет себя")
 src = (ROOT / "ui/app.py").read_text(encoding="utf-8")
 ok("relaunch_after(inst_pid or" in src and '["cmd.exe", "/d", "/c", str(f)]' in src and "EncodedCommand" not in src.split("def relaunch_after")[1][:900],
