@@ -1,0 +1,26 @@
+{
+ "name": "YaPro Katya_3",
+ "version": "1.0.4",
+ "source": "github",
+ "deb": "https://github.com/YaProFun/Katya-3/releases/download/v1.0.4/katya3-assistant_1.0.4_all.deb",
+ "sha256": "78ec4f13038350c6f8f15ba0e89a7e7789b3091f152eb1b35f04a1cd534e1a13",
+ "size": 17237884,
+ "windows": {
+  "version": "1.0.4",
+  "exe": "https://github.com/YaProFun/Katya-3/releases/download/v1.0.4/Katya-Setup-1.0.4-full.exe",
+  "sha256": "92baf0cc84e9622efb14c0030e5f9d7ece12f2cf8a0cb1b7796cf7e31dcc6c31",
+  "size": 1426381342
+ },
+ "lite": {
+  "version": "1.0.4",
+  "exe": "https://github.com/YaProFun/Katya-3/releases/download/v1.0.4/Katya-Setup-1.0.4-lite.exe",
+  "sha256": "d597ace8ecf8f0da4a02c1b7624b10ae671e3368b33780a71a64390d71fa91f2",
+  "size": 28719605
+ },
+ "android": {
+  "version": "1.0.4",
+  "apk": "https://github.com/YaProFun/Katya-3/releases/download/v1.0.4/YaPro-Katya3-1.0.4.apk",
+  "sha256": "61f5208b6398421a4757893d4b6d56237d426188ccd748d72c9eb6b340370bb7",
+  "size": 12356517
+ }
+}
