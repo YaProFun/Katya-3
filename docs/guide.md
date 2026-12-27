@@ -24,9 +24,9 @@
 
 Два установщика, оба — один файл:
 
-- `YaPro-Katya3-Setup-1.0.3-lite.exe` (меньше 30 МБ) — внутри Python и программа, библиотеки (~100 МБ) скачиваются
+- `YaPro-Katya3-Setup-1.0.4-lite.exe` (меньше 30 МБ) — внутри Python и программа, библиотеки (~100 МБ) скачиваются
   во время установки, нужен интернет, 2–5 минут;
-- `YaPro-Katya3-Setup-1.0.3-full.exe` (~170 МБ, из GitHub Releases: https://github.com/YaProFun/Katya-3/releases, его кладёт туда выпускной workflow) —
+- `YaPro-Katya3-Setup-1.0.4-full.exe` (~170 МБ, из GitHub Releases: https://github.com/YaProFun/Katya-3/releases, его кладёт туда выпускной workflow) —
   внутри всё, при установке ничего не скачивается.
 
 Запустите любой — права администратора не нужны (программа ставится в ваш профиль:
@@ -103,7 +103,7 @@ sudo apt install ./katya3-assistant_X.Y.Z_all.deb
 ## Телефон и планшет (Android)
 
 Приложение Катя для Android — тот же облик и та же команда персонажей, разговор голосом и текстом.
-Один APK с «руками» — `YaPro-Katya3-<версия>.apk` (например, `YaPro-Katya3-1.0.3.apk`) в GitHub Releases
+Один APK с «руками» — `YaPro-Katya3-<версия>.apk` (например, `YaPro-Katya3-1.0.4.apk`) в GitHub Releases
 https://github.com/YaProFun/Katya-3/releases; постоянной ссылки и копии без версии нет. На компьютере удобнее
 так: студия → «Подключение» → «Катя на телефоне» — QR-код для установки и QR-код, который переносит на телефон
 мозг, слух, голос и умный дом этого компьютера.

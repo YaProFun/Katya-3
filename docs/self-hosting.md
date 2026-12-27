@@ -60,9 +60,9 @@ huggingface.co и GitHub (sherpa-onnx). Раздавать их со своег�
 
 ```bash
 python3 tools/publish_update.py \
-  dist/YaPro-Katya3-Setup-1.0.3-full.exe dist/YaPro-Katya3-Setup-1.0.3-lite.exe \
-  dist/katya3-assistant_1.0.3_all.deb dist/YaPro-Katya3-1.0.3.apk /путь/к/папке
-python3 tools/publish_update.py dist/katya3-assistant_1.0.3_all.deb /путь/к/папке --notes "Что нового"
+  dist/YaPro-Katya3-Setup-1.0.4-full.exe dist/YaPro-Katya3-Setup-1.0.4-lite.exe \
+  dist/katya3-assistant_1.0.4_all.deb dist/YaPro-Katya3-1.0.4.apk /путь/к/папке
+python3 tools/publish_update.py dist/katya3-assistant_1.0.4_all.deb /путь/к/папке --notes "Что нового"
 ```
 
 Номера версий подставьте свои. В папке появятся `latest.json` и пакеты; старые пакеты остаются — на них можно
