@@ -7,6 +7,7 @@ android/build/
 android/out/
 node_modules/
 *.part
+_humanoid/
 
 # модели, которые скачиваются при установке (большие)
 data/vosk-model-small-ru-0.22.zip
