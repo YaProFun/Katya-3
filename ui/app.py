@@ -798,6 +798,7 @@ def ui_http_base():
             ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp",
             ".woff2": "font/woff2", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg",
             ".mp4": "video/mp4", ".webm": "video/webm", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"})
+        extensions_map[".glb"] = "model/gltf-binary"
 
         def log_message(self, *a):
             pass
@@ -813,6 +814,16 @@ def ui_http_base():
                 if (_re.fullmatch(r"[\w-][\w.-]{0,119}\.(?:mp4|webm|jpe?g|png|webp)", name, _re.I) and ".." not in name
                         and not _re.match(r"(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)", name, _re.I)):   # имена устройств Windows
                     return str(Path(STATE_DIR) / "academy" / name)
+                return str(Path(HERE) / "-нет-")
+            # 3D-голова Кати (ui/assets/head3d.js): модель из папки данных пользователя, а не из репозитория — она своего
+            # размера (48 МБ) и лицензирована отдельно от кода. Только .glb и только по имени, без папок.
+            if p.startswith("/head3d/"):
+                import re as _re
+                from settings import STATE_DIR
+                name = urllib.parse.unquote(p[len("/head3d/"):])
+                if _re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,59}\.glb", name) and ".." not in name \
+                        and not _re.match(r"(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)", name, _re.I):
+                    return str(Path(STATE_DIR) / "head3d" / name)
                 return str(Path(HERE) / "-нет-")
             return super().translate_path(path)
 

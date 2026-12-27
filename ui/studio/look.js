@@ -24,7 +24,8 @@ function loadLook() {
       <b>${esc(x.name)}</b><span>${esc(x.sub)}</span></button>`).join("") + `</div>`).join("");
   lookEnts.forEach(e => e.destroy()); lookEnts = [];
   const look = (cv, sk, fx, still) => new Katya3Entity(cv, { style: img && p.style !== "aura" ? "photo" : (p.style || "nexus"), color: p.color || "#9BD4FF",
-    image: img || null, live: p.live || "", plate: false, still, tone: (window.katya3Skin ? katya3Skin(sk).tone : "") || "mono", fx });
+    image: img || null, live: p.live || "", plate: false, still, tone: (window.katya3Skin ? katya3Skin(sk).tone : "") || "mono", fx,
+    head3d: ui.head3d === true && p.head3d === true });
   // образцы фона — тот же облик, что в виджете (живое лицо, край портрета этой темы), неподвижный
   $$("#lk-skins .lk").forEach(b => lookEnts.push(look($("canvas", b), b.dataset.skin, "bars", true)));
   $("#lk-fx").innerHTML = LOOK_FX.map(([id, name, sub]) => `<button class="lk ${id === fx ? "on" : ""}" data-fx="${id}">

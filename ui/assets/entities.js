@@ -834,6 +834,31 @@
   // Слои лежат в папке live рядом с этим файлом (ui/assets/live, в телефоне — www/live): <имя>.webp — портрет 360×360
   // с белыми глазами, iris.png — зрачок, mouth-0..3 — рот (0 — закрыт), smile — улыбка. Координаты — в пикселях портрета.
   const LIVE_DIR = (() => { try { const src = document.currentScript && document.currentScript.src; return src ? src.replace(/[^/]*$/, "") + "live/" : "assets/live/"; } catch (x) { return "assets/live/"; } })();
+  // ---------- 3D-голова (ui/assets/head3d.js — three.js + модель Humanoit, 51 мимический шейп) ----------
+  // Модуль грузится лениво, только когда у персонажа включён head3d: у кого нет WebGL или модели — молча остаётся 2D-лицо.
+  const HEAD3D_JS = LIVE_DIR.replace(/live\/$/, "head3d.js"), HEAD3D_GLB = "/head3d/katya-game.glb";
+  let h3Script = 0;                              // 0 — не начинали, 1 — грузим, 2 — загружен, -1 — не вышел
+  function head3dGet(e) {                        // экземпляр 3D-головы для этого облика или null, пока не готов
+    if (!e.head3d) return null;
+    if (h3Script === 0) {                        // скрипт модуля — один раз на страницу
+      h3Script = 1;
+      const s = document.createElement("script"); s.src = HEAD3D_JS; s.async = true;
+      s.onload = () => { h3Script = window.Katya3Head3D ? 2 : -1; LIVE.forEach(x => { x._stillAt = 0; x._wake(); }); };
+      s.onerror = () => { h3Script = -1; };
+      document.head.appendChild(s);
+      return null;
+    }
+    if (h3Script !== 2 || !window.Katya3Head3D) return null;
+    const K = window.Katya3Head3D;
+    try {
+      if (!e._h3d) e._h3d = K.supported() ? K.shared(HEAD3D_GLB) : { state: "failed" };
+      if (e._h3d.state === "loading" && !e._h3d._woke) {   // модель готова — разбудить облик, который её ждал
+        e._h3d._woke = 1;
+        const t = setInterval(() => { if (e._h3d.state !== "loading") { clearInterval(t); e._stillAt = 0; e._wake(); } }, 250);
+      }
+      return e._h3d.state === "ready" ? e._h3d : null;
+    } catch (x) { e._h3d = { state: "failed" }; return null; }
+  }
   const LIVE_GEO = { eyes: [[141.1, 153.4], [205.2, 153.4]], iris: 14.4, mouth: [136.8, 180, 89.3, 69.1], crop: [0, 0, 360], moveX: 2.9, moveY: 1.45 };
   // свои цвета глаз (левый, правый на портрете), если общий iris.png не подходит; сейчас у всех — обычные глаза
   const LIVE_EYES = {};
@@ -1186,7 +1211,44 @@
     ctx.restore();
   }
 
+  /* 3D-голова: кадр three.js (мимика по голосу, взгляд, моргание) кладём в круг — фон, рамка и состояние те же,
+     что у портрета. У модели прозрачный фон, поэтому в сдержанном тоне (виджет, телефон) она «на стекле». */
+  function face3d(g, e, H3) {
+    const { ctx, r, c, t, lv, k } = g;
+    const R = r * 0.78, dpr = window.devicePixelRatio || 1;
+    const busy = e.state === "speaking" || e.state === "thinking";
+    const src = H3.frame(e, Math.round(2 * R * dpr));
+    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+    if (e.tone === "neu") {
+      const lt = neuColors().light, sl = ctx.createRadialGradient(0, -R * 0.18, R * 0.05, 0, -R * 0.05, R * 1.02);
+      sl.addColorStop(0, lt); sl.addColorStop(0.55, lt + "aa"); sl.addColorStop(1, lt + "00");
+      ctx.fillStyle = sl; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+    } else if (e.tone === "mono" || e.tone === "ink") {
+      ctx.fillStyle = "rgba(255,255,255,.04)"; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+    } else {
+      const bgr = ctx.createRadialGradient(0, -R * 0.2, R * 0.1, 0, 0, R);
+      bgr.addColorStop(0, "#1c1c2a"); bgr.addColorStop(1, "#050508");
+      ctx.fillStyle = bgr; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+    }
+    ctx.drawImage(src, -R, -R, 2 * R, 2 * R);
+    if (e.state === "offline") { ctx.fillStyle = "rgba(6,6,10,.45)"; ctx.fillRect(-R, -R, 2 * R, 2 * R); }   // связи нет — притушен
+    if (busy) {                                   // говорит/думает — лёгкий оттенок цвета персонажа
+      ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = rgba(c, 0.12); ctx.fillRect(-R, -R, 2 * R, 2 * R);
+      ctx.globalCompositeOperation = "source-over";
+    }
+    if (e.state === "thinking") {                 // думает — бегущая полоса «скана»
+      const band = ((t * 0.4) % 1) * 2.4 * R - 1.2 * R;
+      const bg = ctx.createLinearGradient(0, band - 24, 0, band + 24);
+      bg.addColorStop(0, rgba(c, 0)); bg.addColorStop(0.5, rgba(c, 0.18 * k)); bg.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = bg; ctx.fillRect(-R, band - 24, 2 * R, 48);
+    }
+    ctx.restore();
+    portraitRim(g, e, R);
+  }
+
   function photo(g, e) {                          // своё фото: голограмма
+    const H3 = head3dGet(e);                      // 3D-голова (если включена и загрузилась) — до 2D-лица
+    if (H3) { try { face3d(g, e, H3); return; } catch (x) { e._h3d = { state: "failed" }; } }
     const L = e.live ? liveSet(e.live) : null;
     if (L && L.ready) return liveFace(g, e, L);   // у персонажа есть живое лицо (Эва) — рисуем его
     const { ctx, r, c, t, lv, k } = g;
@@ -1420,11 +1482,15 @@
       this._calm = performance.now();
       if (this._sleep) { clearTimeout(this._sleep); this._sleep = 0; requestAnimationFrame(this._loop); }
     }
-    configure({ style, color, image, live, soft } = {}) {
+    configure({ style, color, image, live, soft, head3d } = {}) {
       if (soft !== undefined) this.soft = !!soft;   // детский друг: светлая «луна» вместо тёмного круга (aura)
       this._stillAt = performance.now() + 1500;
       if (this._loop) this._wake();             // после смены облика — дорисовать (фото и лица грузятся не сразу)
       if (live !== undefined) { this.live = live || ""; this._live = null; }   // живое лицо (слои из папки live)
+      if (head3d !== undefined) {                 // 3D-голова (three.js): кадр вместо портрета
+        const was = !!this.head3d; this.head3d = !!head3d;
+        if (was !== this.head3d) { this._paintedReady = false; if (!this.head3d) this._h3 = null; }
+      }
       if (style) this.style = STYLES[style] ? style : "nexus";
       if (color) this.color = rgb(color);
       // владелец 22.11: «нет чёрного цвета». Тёмный цвет персонажа на тёмном диске не виден (и «lighter» его не сложит) —
@@ -1457,6 +1523,9 @@
     }
     _stillReady() {
       if (!this._sizedPaint) return false;
+      if (this.head3d && h3Script >= 0) {          // 3D-голова ещё грузится — не замираем на 2D-кадре (кроме явной неудачи)
+        const H3 = head3dGet(this); if (!H3 && (!this._h3d || this._h3d.state !== "failed") && h3Script !== -1) return false;
+      }
       if (this.img && !this.img.complete) return false;
       if (this.live) { const L = liveSet(this.live); if (!L.ready && !L.failed) return false; }
       if (this.cover && (!this._cov || (!this._cov.ok && !this._cov.img.complete))) return false;

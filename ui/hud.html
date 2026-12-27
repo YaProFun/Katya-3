@@ -851,6 +851,7 @@ const $ = (id) => document.getElementById(id);
 const entity = new Katya3Entity($("cv"), { style: "nexus", color: "#8A9BFF", plate: false, tone: "mono", fx: "bars", voiceLevels: true, lookGain: 0.5 });
 const VOICE_FX = ["bars", "pulse", "wave"];
 let lookUi = {}, skinAuto = false;           // «Тема — каждый день новая» (ui.skin_auto, assets/skins.js katya3SkinAuto)
+let personas = [], current = null, state = "offline", capTimer = null, muted = false;
 setInterval(() => { if (skinAuto && !document.body.classList.contains("skin-" + katya3SkinAuto())) applyLook(lookUi); }, 60000);   // утро и вечер — новая тема без перезапуска
 function applyLook(ui) {                      // тема карточки и облика (assets/skins.*) + чем голос отзывается вокруг портрета
   ui = ui || {};
@@ -869,6 +870,8 @@ function applyLook(ui) {                      // тема карточки и о
   if ($("skin-auto")) $("skin-auto").checked = skinAuto;
   entity.tone = sk.tone || "mono";
   entity.fx = VOICE_FX.includes(ui.voice_fx) ? ui.voice_fx : "bars";
+  // 3D-голова Кати (ui.head3d): рисуется только для своего набора «катя» и если модель есть в папке данных (p.head3d)
+  applyPersona(current ? current.id : (personas[0] && personas[0].id) || "katya", true);
   applyZoom(ui);
   lookOn = ui.cursor_look === true;
   if (!lookOn) { clearTimeout(lookT); entity.look(null); }   // выключено — сразу прямо
@@ -911,14 +914,15 @@ if (window.Katya3Zoom) Katya3Zoom.keys(() => zoomNow || 1, z => {
 });
 applyLook({});
 const LABEL = { listening: window.t("hud.st.listen"), thinking: window.t("hud.st.think"), muted: window.t("hud.st.mic_off"), offline: window.t("hud.st.no_core") };
-let personas = [], current = null, state = "offline", capTimer = null, muted = false;
 entity.set({ state: "offline" });
 
-function applyPersona(pid) {
+function applyPersona(pid, quiet) {
   const p = personas.find(x => x.id === pid) || personas[0]; if (!p) return;
   current = p;
   document.documentElement.style.setProperty("--persona", p.color);
-    entity.configure({ style: p.avatar_url && p.style !== "aura" ? "photo" : p.style, color: p.color, image: p.avatar_url || null, live: p.live || "", soft: !!p.kids });
+    entity.configure({ style: p.avatar_url && p.style !== "aura" ? "photo" : p.style, color: p.color, image: p.avatar_url || null, live: p.live || "", soft: !!p.kids,
+      head3d: !!(lookUi.head3d === true && p.head3d === true) });
+  if (quiet) return;
   renderDots(); setState(state);
 }
 // силуэт по плечи: у героини — длинные волосы до плеч, у героя (и если пол не указан) — простой силуэт

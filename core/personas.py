@@ -16,6 +16,7 @@ import json
 import logging
 import re
 import threading
+from pathlib import Path
 
 from settings import DATA_DIR, PERSONAS_DIR, SETTINGS_PATH, STATE_DIR
 
@@ -832,6 +833,10 @@ class Personas:
                 if cur:
                     q["live"] = f"{p['live']}-{cur}"
                     q["avatar_url"] = self.avatar_data_url({"id": q["live"]})
+            # 3D-голова (ui/assets/head3d.js): есть ли в папке данных модель-голова. Сама мимика и откат на 2D — в интерфейсе;
+            # флаг только подсказывает, что модель на месте (в репозиторий её не кладём — 48 МБ и своя лицензия).
+            if p.get("live") == "katya":
+                q["head3d"] = (Path(STATE_DIR) / "head3d" / "katya-game.glb").is_file()
             q["taught"] = (VOICEPRINT_DIR / p["id"] / "meta.json").exists()
             out.append(q)
         return out
