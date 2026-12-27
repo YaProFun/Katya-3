@@ -11616,11 +11616,10 @@ const talers = (x) => String(Math.round((+x || 0) * 100) / 100).replace(".", ","
 async function refLoad() {
   try { refInfo = await cloudGet(cloudBase(), S.llm.api_key, "/ref"); } catch (e) { return; }
   const d = refInfo, sub = $("#ref-sub"), more = $("#ref-more"); if (!sub || !more) return;
-  sub.textContent = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого, кто попользуется ${d.days} дн.` : "Поделитесь Катя с друзьями")
-    + (d.bonus_new > 0 ? `, другу — +${talers(d.bonus_new)} сразу` : "") + ".";
+  sub.textContent = "Поделитесь Катя с друзьями.";
   const list = d.invited || [];
   // всё о приглашённых — в «Близкие» → «Рефералы»; здесь — код, счёт и дорога туда
-  more.innerHTML = `<button class="btn w refgo" id="ref-open" style="margin-top:10px"><span>Рефералы — созвездие и друзья</span><small>Мой код <b>${esc(d.code)}</b>${list.length ? ` · приглашено ${list.length}` + (d.earned > 0 ? `, получено ${talers(d.earned)} тал.` : "") : ""}</small></button>`;
+  more.innerHTML = `<button class="btn w refgo" id="ref-open" style="margin-top:10px"><span>Рефералы — созвездие и друзья</span><small>Мой код <b>${esc(d.code)}</b>${list.length ? ` · приглашено ${list.length}` : ""}</small></button>`;
   $("#ref-open").onclick = () => openRefs();
   refFresh(d);
 }
@@ -11677,8 +11676,7 @@ function refDraw(calm) {
   const d = refInfo, box = $("#rf-body"); if (!d || !box) return;
   if (calm === undefined) calm = !!$("#rf-net .rn");              // уже нарисовано — звёзды не появляются заново
   const list = d.invited || [];
-  const rules = (d.bonus > 0 ? `Вам +${talers(d.bonus)} тал. за каждого друга, который попользуется Катя ${d.days} дн.` : "Поделитесь Катя с друзьями.")
-    + (d.bonus_new > 0 ? ` Другу — +${talers(d.bonus_new)} тал. сразу.` : "");
+  const rules = "Поделитесь Катя с друзьями: по ссылке или коду они подключатся к вам.";
   box.innerHTML = `<div id="rf-net" class="rfnet"></div>
     <div class="card rfinv"><div class="row2 rfcb"><div style="flex:1;min-width:0"><small class="hint" style="margin:0">Ваш код</small><b class="rfcode">${esc(d.code)}</b></div>
       <button class="ib soft" id="rf-copy" title="Скопировать ссылку"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
@@ -11709,7 +11707,7 @@ function refDraw(calm) {
   $("#rf-share").onclick = () => refShare().catch(e => toast(e.message));
   $("#rf-copy").onclick = () => { D.copy(d.link); toast("Ссылка скопирована"); };
   if ($("#ref-use")) $("#ref-use").onclick = async () => { const r = $("#ref-res"); r.className = "res"; r.textContent = "проверяю…";
-    try { const u = await refUse($("#ref-code").value); r.className = "res ok"; r.textContent = u.gift > 0 ? `Готово — вам +${talers(u.gift)} тал.` : "Готово — код принят."; cloudBalance(true).then(cloudFill).catch(() => { }); refInfo = null; setTimeout(refTab, 1500); }
+    try { const u = await refUse($("#ref-code").value); r.className = "res ok"; r.textContent = "Готово — код принят."; cloudBalance(true).then(cloudFill).catch(() => { }); refInfo = null; setTimeout(refTab, 1500); }
     catch (e) { r.className = "res bad"; r.textContent = e.message; } };
 }
 /* «ссылку открыли» — сколько разных людей открыли страницу приглашения (сервер считает сам; превью мессенджеров — нет).
@@ -11735,7 +11733,7 @@ async function refUse(code) {
 }
 async function refPendingUse() {
   if (!S.refPending || !S.llm.cloud) return;
-  try { const u = await refUse(S.refPending); if (u.gift > 0) { showBot(`Код приглашения принят — вам подарок +${talers(u.gift)} тал.`); } }
+  try { await refUse(S.refPending); showBot("Код приглашения принят."); }
   catch (e) { if (!/сети|интернет|network/i.test(e.message)) { S.refPending = ""; saveS(); } }
 }
 
