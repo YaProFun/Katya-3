@@ -922,9 +922,10 @@ async function complaintSend(note, who, withShot, via, talk) {
 }
 /* две картинки (фото из галереи и снимок экрана) — одной, рядом: в жалобе место для одного снимка */
 function complaintMessage(c) {
-  const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "", reward = c.reward ? ` В благодарность — ${c.reward} тал. на ваш ключ.` : "";
-  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать Катя лучше!`];
-  if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply}${reward} Спасибо!`];
+  // 1.0.4: награда талерами остаётся на сервере, но на телефоне о ней не говорим — как и о балансе
+  const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "";
+  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply} Спасибо, что помогаете делать Катя лучше!`];
+  if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply} Спасибо!`];
   if (c.status === "no") return [`Ответ на жалобу №${c.id}`, `${what}.${reply || " Разработчик не нашёл тут ошибки."} Спасибо, что написали!`];
   return [`Ответ на жалобу №${c.id}`, `${what}.${reply}`];
 }
@@ -962,7 +963,7 @@ function complaintsHtml() {
   const mine = (S.complaints || []).slice().reverse().slice(0, 6);
   return mine.length ? `<div class="bugh">Мои жалобы</div>` + mine.map(c => `<div class="bugc"><div><b>№${esc(c.id)}</b> ${esc(c.note || "")}</div>`
     + `<div class="bst"><span class="chip ${esc(c.status)}">${BUG_ST[c.status] || esc(c.status)}${c.status === "fixed" && c.fixed ? " в " + esc(c.fixed) : ""}</span>`
-    + `${new Date(c.ts * 1000).toLocaleDateString("ru-RU")}${c.reward ? ` · спасибо ${+c.reward || 0} тал.` : ""}</div>${c.reply ? `<div class="brep">${esc(c.reply)}</div>` : ""}</div>`).join("") : "";
+    + `${new Date(c.ts * 1000).toLocaleDateString("ru-RU")}</div>${c.reply ? `<div class="brep">${esc(c.reply)}</div>` : ""}</div>`).join("") : "";
 }
 // «сообщи об ошибке: радио молчит», «передай разработчику, что…», «пожалуйся разработчику…»
 const BUG_RX = /^(?:(?:сообщи|передай|напиши|отправь|скажи)\s+(?:разработчик\S*\s+)?(?:об?\s+)?(?:ошибк\S*|проблем\S*|баг\S*|сбо\S*)|отправь\s+жалобу(?:\s+разработчик\S*)?|пожалуйся(?:\s+разработчик\S*)?|(?:передай|скажи|напиши)\s+разработчик\S*)(?:\s*[:,.—-]\s*|\s+)?(?:что\s+)?([\s\S]*)$/i;
@@ -1831,7 +1832,7 @@ function cloudEars() {
 }
 /* Сервер не пустил слушать (402 — талеры или заряд закончились, 429 — дневной лимит, 401/403 — ключ) — раньше было
    «Не получилось услышать: сервер распознавания ответил 402», и всё. Теперь, если у телефона есть своё распознавание,
-   слушает оно — 30 минут или до перезапуска приложения, потом снова пробуем сервер (вдруг пополнили). */
+   слушает оно — 30 минут или до перезапуска приложения, потом снова пробуем сервер. */
 let sttSysUntil = 0;
 /* Распознавание телефона (Google) — через интернет: на слабой мобильной сети (24.10, владелец: «не получилось услышать:
    нет сети для распознавания» через раз) оно обрывается, а сказанное пропадает. Теперь сбой сети — не ошибка на экране:
@@ -1857,7 +1858,7 @@ async function listen() {
   let server = S.stt.engine === "server" && S.stt.url ? { url: S.stt.url, key: S.stt.key || "", model: S.stt.model || "" } : null;
   if (!server && (!D.recognizer() || sttOnce)) { const c = sttOnce || cloudEars(); sttOnce = null; if (c) server = { url: c.url, key: c.key, model: "gigaam" }; }
   if (!server && Date.now() < sttNetUntil) { const c = cloudEars(); if (c) server = { url: c.url, key: c.key, model: "gigaam" }; }   // сеть Google сбоит — сервер
-  if (server && Date.now() < sttSysUntil && D.recognizer()) server = null;     // сервер не пускает (талеры) — слушает телефон
+  if (server && Date.now() < sttSysUntil && D.recognizer()) server = null;     // сервер не пускает — слушает телефон
   if (!server && !D.recognizer() && D.recognizerAny && D.recognizerAny()) D.useAnyRecognizer();   // №712: iPhone без входа — распознавание Safari
   if (!server && !D.recognizer()) {
     sttActive = false; setState("idle");
@@ -2015,14 +2016,12 @@ N.on("stt_error", e => {
     if (D.recognizer()) {
       sttSysUntil = Date.now() + 30 * 60e3; setState("idle"); showYou("");
       // сразу слушаем снова — уже телефоном; объяснение — всплывающей строкой (listen очищает ответ на экране)
-      toast(`${/талер|заряд|счёт|счет|закончил/i.test(why) ? "ИИ-талеры на распознавание закончились" : "Сервер распознавания сейчас не пускает"} — `
-        + "слушает сам телефон. Скажите ещё раз.", 6000);
+      toast("Сервер распознавания сейчас не пускает — слушает сам телефон. Скажите ещё раз.", 6000);
       setTimeout(() => { if (state === "idle" && !busy) listen(); }, 700);
       return;
     }
     setState("idle"); showYou("");
     showBot((why || "Сервер распознавания не пускает.") + " Своего распознавания у этого телефона нет — напишите текстом.", "err");
-    if (/ответил 402\b/.test(String(e.msg || "")) && S.llm.cloud) { showCard(payCardHtml(null, true)); payCardWire(); }
     return;
   }
   if (sttVia === "server" && e.code === -2 && STT_DOWN.test(String(e.msg || "")) && !STT_DENIED.test(String(e.msg || "")) && D.recognizer() && !heardPartial && !dict) {
@@ -3093,9 +3092,9 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
     if (rejected) { const again = retryRejected(msg); if (again) return again; }
     if (S.llm.cloud && r.status === 401 && await fixDeadKey(msg)) return llmStream(messages, tools, onText, signal, opt);   // ключ удалили — думаем по аккаунту
     if (S.llm.trial && [400, 403, 429, 502, 503].includes(r.status)) throw Object.assign(new Error(String(msg)), { human: true });   // проба: пределы — словами сайта
-    // 402 облака (0.82.1): на экран — полный текст с номером DW-…, голосом — коротко и без ссылки (say), под фразой — кнопка
-    // «Пополнить» (topup). Сайт до 0.82.1 полей не присылает — тогда тоже кнопка и та же короткая фраза.
-    if (S.llm.cloud && r.status === 402) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true, topup: ej.topup !== false, say: String(ej.say || "Талеры закончились. Пополнить — кнопкой на экране.") }); }
+    // 402 облака: подробный ответ сервера оставляем в журнале, а человеку говорим спокойно и без талеров (1.0.4):
+    // на телефоне, как на компьютере, нет ни баланса, ни кнопки «Пополнить».
+    if (S.llm.cloud && r.status === 402) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true, topup: true, say: "Не получилось получить ответ — попробуйте ещё раз чуть позже или проверьте мозг в настройках." }); }
     if (S.llm.cloud && [401, 403, 429, 502, 503].includes(r.status)) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true }); }
     if (r.status === 401) msg = "ключ не подходит (401)";
     // отчёт №117: Groq с компьютера (через VPN) работает, а с телефона — «403: Forbidden» и «413: Request too large»
@@ -3916,9 +3915,10 @@ async function ask(text, opts = {}) {
     fsMark("fail");
     if (e.net) netIncident(e);                          // повторы — уже в round1 (по кругу, без повторных действий)
     else { hCount("net_fail"); hWhy(e.message); }       // не сеть, а отказ (ключ, заряд, тариф, «много людей») — тоже не ответил
-    if (e.topup) {                                      // 0.82.1: талеры кончились — коротко, кнопка «Пополнить», ссылку вслух не читаем
+    if (e.topup) {                                      // 1.0.4: ответа нет — говорим спокойно, без баланса и кнопок оплаты
       plog("warn", "облако: " + clip(e.message, 200));
-      showBot(gfix(String(e.say).split(". ")[0].replace(/\.?$/, ".")), "err"); showCard(payCardHtml(null, true)); payCardWire(); say(e.say);
+      const m = String(e.say || "Не получилось получить ответ — попробуйте ещё раз чуть позже или проверьте мозг в настройках.");
+      showBot(m, "err"); say(m);
       cloudBalance(true).catch(() => {});
     }
     else if (e.human) { plog("warn", "облако: " + e.message); showBot(e.message, "err"); say(e.message); }       // облако Кати объясняет само: «много людей…»
@@ -9708,7 +9708,7 @@ const ICON = {
 let setTab = "brain";
 function openSettings(tab) { fsMark("settings"); if (kidsLocked()) { kidsPin(() => openSettings(tab)); return; } if (!$("#sh-set").classList.contains("on")) bugSnapTake(); setTab = tab || setTab; renderSettings(); openSheet("#sh-set"); }
 $("#b-set").onclick = () => openSettings("menu");
-if ($("#bal")) $("#bal").onclick = (e) => { e.stopPropagation(); openTopup(); };                // значок баланса у имени Кати (0.82.1) — сразу «Пополнить»
+    // 1.0.4: значка баланса в шапке больше нет — талеры на телефоне не показываем
 /* «Всё» (0.60; владелец 28.10: «сверху иконок многовато»): Досуг, Душа, Работа, Идеи, обучение — плитками в одном листе,
    как «Главная» на компьютере; на панели остались звук, «Близкие», день, «Всё» и настройки. */
 const APPS_IC = {
@@ -9926,12 +9926,12 @@ function renderSettings() {
   if (setTab === "brain") {
     if (loggedIn()) h.push(`<div class="card acc" id="acc-card"><div class="row2"><div class="acc-ava">${esc((S.account.login || "?").slice(0, 1).toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(S.account.login)}</b>
       <small class="hint" style="margin:2px 0 0;display:block">Аккаунт ${esc(siteHost())}${S.account.problem ? " · " + esc(S.account.problem) : ""}</small></div><button class="btn" id="acc-out">Выйти</button></div>
-      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro_Katya_3</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. модели Кати по аккаунту — с зарядом в талерах.</p>` : ""}
+      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro_Katya_3</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. Модели Кати — по аккаунту.</p>` : ""}
       <p class="hint" style="margin:10px 0 0">Знания сайта подключаются Кате: нажмите имя вверху → «Знания». Или просто спросите: «что в моих документах про отпуск?»</p></div>`);
     else if (S.account.problem) h.push(`<div class="card"><div class="res bad" style="margin:0">${esc(S.account.problem)}</div></div>`);
     const on = !!S.llm.base_url && !S.llm.trial;   // пробный разговор на сайте — ещё не «подключено»: выбор мозга открыт
     if (S.llm.trial) h.push(`<div class="card"><small class="hint" style="margin:0">Сейчас</small><div style="font-weight:600">Пробный разговор</div>
-      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг Кати (на старте подарок) или войдите — и я смогу всё.</small></div>`);
+      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг Кати или войдите — и я смогу всё.</small></div>`);
     else h.push(`<div class="card brain ${on ? "ok" : ""}"><div class="row2"><div style="flex:1;min-width:0"><small class="hint" style="margin:0">${on ? "Подключено · думает" : "Мозг"}</small>
       <div style="font-weight:600">${esc(on ? brainName() : loggedIn() ? "подключаю модели Кати…" : "не подключён")}</div>
       ${on && S.llm.title ? `<small class="hint" style="margin:2px 0 0;display:block">${esc(S.llm.title)}${S.llm.cloud ? " · " + esc(cloudWho()) : ""}</small>` : ""}</div>
@@ -9958,49 +9958,15 @@ function renderSettings() {
     // «Сеть Кати» (04.11): общие вопросы — иногда видеокартам людей; по умолчанию выключено. Текст — ровно то, что делает фильтр сайта
     if (S.llm.cloud && !kidsOn()) h.push(`<div class="card" id="br-net"><div class="sw" style="margin:0"><div>Пускать мои общие вопросы в Сеть Кати<small>Люди отдают свои видеокарты, и на общие вопросы вроде «почему небо голубое» иногда отвечает их компьютер. Узел получает только текст самого вопроса — без истории разговора, памяти, ключа и имени аккаунта; вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), и фото туда не уходят. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — не пишите в таких вопросах личного. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а действия по его ответу программа выполняет только безопасные (поиск, погода, время). Правила подписаны сайтом Кати; ключ — у владельца.</small></div>
       <label class="tg"><input type="checkbox" id="br-net-on" ${S.netShare === true ? "checked" : ""}><i></i></label></div></div>`);
-    if (S.llm.cloud) h.push(`<div class="card cloudc" id="cl-card"><div class="row2"><div style="flex:1"><b>Баланс</b><small class="hint" style="margin:2px 0 0;display:block" id="cl-sub">${esc(cloudWho())}</small></div><div class="cl-pct" id="cl-pct">…</div></div>
-      <div class="cl-bar"><i id="cl-fill"></i></div><div class="hint" id="cl-turns" style="margin:0"></div><div class="hint" id="cl-per" style="margin:4px 0 0"></div>
-      <details class="cl-lim" id="cl-lim" style="display:none;margin-top:8px"><summary>Мои лимиты</summary><small class="hint" style="display:block;margin:4px 0 6px">Не тратить больше — в день и в месяц, на всех ваших устройствах. Пусто — без лимита.</small>
-        <div class="row2"><label class="f" style="flex:1;margin:0">В день, тал.<input id="cl-lim-d" inputmode="decimal" placeholder="без лимита"></label><label class="f" style="flex:1;margin:0">В месяц, тал.<input id="cl-lim-m" inputmode="decimal" placeholder="без лимита"></label></div></details>
-      <details class="cl-lim" id="cl-auto" style="display:none;margin-top:8px"><summary>Автопополнение</summary>
-        <div class="sw" style="margin:6px 0"><div><small id="cl-auto-t" style="display:block"></small></div><label class="tg"><input type="checkbox" id="cl-auto-on"><i></i></label></div>
-        <div class="row2"><label class="f" style="flex:1;margin:0">Меньше, тал.<input id="cl-auto-below" inputmode="decimal"></label><label class="f" style="flex:1;margin:0">Пополнять на<input id="cl-auto-amt" inputmode="decimal"></label><label class="f" style="flex:1;margin:0">В месяц до<input id="cl-auto-cap" inputmode="decimal"></label></div>
-        <small class="hint" id="cl-auto-st" style="display:block;margin-top:4px"></small><button class="btn" id="cl-auto-forget" style="margin-top:6px" hidden>Забыть карту</button></details>
-      <div class="cl-co" id="cl-co" hidden><span id="cl-co-t"></span><button class="btn" id="cl-co-go" hidden>Выйти из компании</button></div>
-      <details class="cl-lim" id="cl-join" hidden><summary>Код от компании</summary>
-        <div class="row2" style="margin-top:6px"><input id="cl-join-code" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Код компании" style="flex:1"><button class="btn p" id="cl-join-go">Войти</button></div>
-        <small class="hint" style="display:block;margin-top:4px">Код даёт руководитель. Ответы Кати будет оплачивать компания, ваш баланс сохранится.</small><small class="hint" id="cl-join-res" style="display:block"></small></details>
-      <div class="cl-use" id="cl-use"></div>
-      <div class="row2" style="margin-top:10px"><button class="btn" id="cl-ref" style="flex:1">Обновить</button><button class="btn p" id="cl-how" style="flex:1">Пополнить</button></div>
-      <div id="cl-pay" style="display:none;margin-top:12px"><div class="ym" id="cl-ym" style="display:none"><div class="ym-h"><b>Оплатить картой</b><span>Талеры зачислятся сами — через минуту после оплаты, снимок не нужен</span></div>
-        <div class="ym-sums" id="cl-ym-sums"></div><div class="row2"><label class="f" style="flex:1;margin:0"><input id="cl-ym-own" inputmode="numeric" placeholder="своя сумма, ₽"></label><button class="btn p" id="cl-ym-go">Оплатить</button></div>
-        <div class="res" id="cl-ym-res"></div></div>
-        <div class="ym cx" id="cl-cx" style="display:none"><div class="ym-h"><b>Криптой · TON или USDT</b><span>Перевод в сети TON — талеры зачислятся сами через несколько минут</span></div>
-        <div class="cx-seg" id="cl-cx-seg"></div><div class="cx-body"><div class="cx-qr" id="cl-cx-qr"></div><div class="cx-info">
-        <div class="cx-f"><span>Адрес кошелька</span><code id="cl-cx-addr"></code><button class="btn" id="cl-cx-addr-cp">Скопировать</button></div>
-        <div class="cx-f"><span>Комментарий — обязательно</span><code class="cx-code" id="cl-cx-code"></code><button class="btn" id="cl-cx-code-cp">Скопировать</button></div></div></div>
-        <div class="cx-warn" id="cl-cx-warn"></div><p class="cx-rate" id="cl-cx-rate"></p><button class="btn p w" id="cl-cx-open">Открыть кошелёк</button><div class="res" id="cl-cx-res"></div></div>
-        <div class="ym" id="cl-man"><div class="ym-h" id="cl-man-h" style="display:none;margin-bottom:8px"><b>Снимок оплаты администратору</b><span>Оплатите удобным способом и пришлите снимок — администратор зачислит</span></div>
-        <ol class="pay-steps">
-          <li><i>1</i><div class="ps-b"><b>Оплатите</b><button class="btn p w ps-go" id="cl-go" hidden>Перейти к оплате<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-            <div class="hint ps-own" id="cl-top"></div></div></li>
-          <li><i>2</i><div class="ps-b"><b>Приложите снимок оплаты</b>
-            <label class="cl-shot" id="cl-shot"><input type="file" id="cl-file" accept="image/*" hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 15.5-4.5-4.5-7.5 8"/></svg><span id="cl-shot-t">Выбрать снимок</span><img id="cl-img" alt=""></label>
-            <div class="row2 ps-f"><label class="f" style="flex:1"><span>Сколько талеров</span><input id="cl-amt" inputmode="decimal" placeholder="напр. 5"><small class="ps-rub" id="cl-rub"></small></label>
-            <label class="f" style="flex:1.4"><span>Комментарий</span><input id="cl-note" placeholder="как оплатили"></label></div></div></li>
-          <li><i>3</i><div class="ps-b"><button class="btn p w" id="cl-send">Отправить заявку</button><small class="hint ps-when">Обычно зачисляем в течение дня — заряд пополнится сам.</small><div class="res" id="cl-res"></div></div></li>
-        </ol><p class="hint ps-code" id="cl-code"></p></div><div id="cl-reqs"></div></div>
+    if (S.llm.cloud) h.push(`<div class="card" id="cl-card"><div class="row2"><div style="flex:1"><b>Мозг Кати</b><small class="hint" style="margin:2px 0 0;display:block" id="cl-sub">${esc(cloudWho())}</small></div></div>
       <button class="btn w" id="cl-pair" style="margin-top:10px">Подключить ещё устройство</button>
       <div class="cl-foot">${loggedIn() && !S.llm.account ? `<button class="lnk" id="cl-acc">Думать по аккаунту</button>` : ""}<button class="lnk" id="cl-other">Подключить другой мозг</button>${S.llm.account ? "" : `<button class="lnk" id="cl-forget">Забыть ключ</button>`}</div></div>`);
-    // приглашения друзей (cloud.php ?p=/ref): одна строка и «Пригласить»; список и чужой код — свёрнуты (refFill)
-    if (S.llm.cloud) h.push(`<div class="card refc" id="ref-card"><div class="row2"><div style="flex:1"><b>Пригласить друга</b><small class="hint" id="ref-sub" style="margin:2px 0 0;display:block">Подарки вам и другу — талерами</small></div>
-      <button class="btn p" id="ref-share">Пригласить</button></div><div id="ref-more"></div></div>`);
     if (S.join && S.join.id && !on) h.push(`<div class="card"><b>Заявка №${esc(S.join.id)} отправлена</b><p class="hint" style="margin:4px 0 10px">Как только её одобрят, всё подключится само — ничего вводить не нужно, я скажу. Можно закрыть приложение: проверю при следующем открытии.</p>
       <div class="row2"><button class="btn p" id="jn-check" style="flex:1">Проверить</button><button class="btn" id="jn-cancel" style="flex:1">Забыть заявку</button></div><div class="res" id="jn-res"></div></div>`);
     // сначала — то, что подходит любому человеку (бесплатная проба, код, аккаунт); своя модель и ключи сервисов —
     // свёрнуты в «Для опытных»: слова Ollama и OpenRouter новичка только пугали
-    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако Кати: на старте подарок, дальше — пополнение; поменять можно в любой момент.</p><div class="tiles">
-      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro_Katya_3</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации, на старте подарок</small></button>`}
+    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако Кати; поменять можно в любой момент.</p><div class="tiles">
+      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro_Katya_3</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации.</small></button>`}
       <button class="tile" data-w="dwkey">${ICON.key}<b>Код или ключ Кати</b><small>6 цифр с устройства, где Катя уже работает, или ключ dw-… от друга</small></button>
       ${loggedIn() ? "" : `<button class="tile" data-w="account">${ICON.user}<b>Аккаунт katya3.local</b><small>Только если команда Катя выдала вам логин — регистрации на сайте нет</small></button>`}</div>
       <details class="more pro"><summary>Для опытных: своя модель или ключ сервиса</summary><div class="tiles">
@@ -10311,38 +10277,21 @@ function wireSettings(info) {
     if (g("acc-out")) g("acc-out").onclick = () => { if (!confirm("Выйти из аккаунта katya3.local? Модели и Знания по аккаунту отключатся.")) return; accountLogout(); toast("Вы вышли из аккаунта"); renderSettings(); };
     if (g("acc-use")) g("acc-use").onclick = async () => { const b = g("acc-use"); b.disabled = true;
       try { await cloudConnect(S.account.token, S.accCloud.base, { account: true }); toast("Думают модели Кати"); renderSettings(); } catch (e) { b.disabled = false; toast(e.message); } };
-    if (g("ref-card")) { refLoad(); g("ref-share").onclick = () => refShare().catch(e => toast(e.message)); }
     if (g("cl-card")) {
-      cloudFill(cloudInfo); cloudBalance(true).then(cloudFill).catch(async e => {
+      cloudBalance(true).catch(async e => {
         if (await fixDeadKey(e.message)) { renderSettings(); return; }            // ключ удалён, а аккаунт есть — переключились сами
-        g("cl-turns").textContent = e.message + (keyGone(e.message) ? " Нажмите «Забыть ключ»" + (loggedIn() ? " или «Думать по аккаунту»." : " и подключите мозг заново.") : ""); g("cl-pct").textContent = "—"; });
+        toast(e.message + (keyGone(e.message) ? " Нажмите «Забыть ключ»" + (loggedIn() ? " или «Думать по аккаунту»." : " и подключите мозг заново.") : "")); });
       if (g("cl-acc")) g("cl-acc").onclick = async () => { g("cl-acc").disabled = true; if (await fixDeadKey()) renderSettings(); else { g("cl-acc").disabled = false; toast("Не получилось подключиться по аккаунту — проверьте интернет"); } };
       if (g("cl-pair")) g("cl-pair").onclick = () => { setTab = "devices"; renderSettings(); setTimeout(devGive, 50); };   // 0.56: код — в «Устройствах»
       // «Забыть ключ» (0.82.1) — не красной кнопкой под «Пополнить», а ссылкой внизу карточки; подтверждение — как есть на деле
       if (g("cl-forget")) g("cl-forget").onclick = async () => {
         const k4 = String(S.llm.api_key || "").slice(-4);
-        if (!confirm((loggedIn() ? `Забыть ключ Кати …${k4}? Думать буду по аккаунту ${S.account.login || ""}.`
-          : `Забыть ключ Кати …${k4}? Пока не подключите другой мозг, я не смогу отвечать. Нового подарка не будет — он на этом устройстве уже был.`)
-          + "\n\nТалеры останутся на ключе. Вернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть».")) return;
+        const undo = "\n\nВернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть».";
+        if (!confirm(loggedIn() ? `Забыть ключ Кати …${k4}? Думать буду по аккаунту ${S.account.login || ""}.${undo}`
+          : `Забыть ключ Кати …${k4}? Пока не подключите другой мозг, я не смогу отвечать.${undo}`)) return;
         await forgetKey(); toast("Ключ забыт. Вернуть — «Прежние мозги» → «Вернуть»", 6000); renderSettings(); };
       if (g("cl-other")) g("cl-other").onclick = () => { const d = $(".brainalt"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } };
-      g("cl-amt").oninput = clRubShow;
-      // «Обновить» — заметно: что сейчас на счёте (раньше нажатие выглядело так, будто ничего не произошло)
-      g("cl-ref").onclick = () => cloudBalance(true).then(c => { cloudFill(c); cloudUsage && cloudUsage();
-        toast("Обновлено: " + (c.site ? (c.balance_text || c.balance + " тал.") + " на счёте katya3.local" : "заряд " + (c.percent ?? 0) + "%")); }).catch(e => toast(e.message));
-      g("cl-how").onclick = () => { const t = g("cl-pay"), open = t.style.display === "none"; t.style.display = open ? "" : "none"; g("cl-how").classList.toggle("on", open); if (open) clPayLoad(); };
-      g("cl-ym-go").onclick = () => ymPay(+String(g("cl-ym-own").value).replace(/\s/g, "").replace(",", "."));
-      g("cl-cx-addr-cp").onclick = () => cxCopy("address"); g("cl-cx-code-cp").onclick = () => cxCopy("code"); g("cl-cx-open").onclick = cxOpen;
-      cloudUsage();
-      let img = "";
-      g("cl-file").onchange = (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { toast("Снимок больше 6 МБ"); return; }
-        const fr = new FileReader(); fr.onload = () => { img = fr.result; g("cl-img").src = img; g("cl-shot").classList.add("has"); g("cl-shot-t").textContent = "Снимок приложен — заменить"; }; fr.readAsDataURL(f); };
-      g("cl-send").onclick = async () => { const r = g("cl-res"), amount = +(g("cl-amt").value.replace(",", ".")) || 0;
-        if (!amount && !img) { r.className = "res bad"; r.textContent = "Приложите снимок оплаты (шаг 2) — или напишите, сколько талеров"; return; }
-        r.className = "res"; r.textContent = "отправляю…";
-        try { const x = await cloudPost("/topup", { amount, note: g("cl-note").value.trim(), image: img }); r.className = "res ok"; r.textContent = "Заявка отправлена — после проверки заряд пополнится сам.";
-          img = ""; g("cl-shot").classList.remove("has"); g("cl-shot-t").textContent = "Выбрать снимок"; g("cl-amt").value = ""; g("cl-note").value = ""; clRubShow(); clReqs(x.requests); }
-        catch (e) { r.className = "res bad"; r.textContent = e.message; } };
+      // 1.0.4: на телефоне, как на компьютере, нет видимых талеров — карточка оплаты, лимитов и компании убрана
     }
   } else if (setTab === "voice") {
     const sttDw = ((S.stt.engine === "server" && /cloud\.php/.test(S.stt.url || "")) || (S.stt.engine === "system" && !info.recognizer)) && cloudEars();
@@ -11258,12 +11207,8 @@ function netNote() {
    умею всё» — честно: сколько примерно ответов в подарке и где пополнить; подарок здесь уже был — так и говорим. */
 function giftLine(d) {
   d = d || {};
-  if (d.gift === "again") return "Подключено — вернула ваш прежний ключ. Пополнить: ⚙ → Мозг";
-  if (d.gift === "none") return "Подключено. Подарок на этом устройстве уже был — пополнить: ⚙ → Мозг";
-  if (d.gift === "busy") return "Подключено. Сейчас подключается необычно много людей — подарок не выдан. Пополнить: ⚙ → Мозг";
-  if (d.gift === "ip") return "Подключено. С этого адреса сегодня подключалось много людей — подарок меньше. Пополнить можно в ⚙ → Мозг";
-  const n = +d.gift_turns || 0;
-  return "Подключено. В подарок — " + (n ? `примерно ${n.toLocaleString("ru-RU")} ${turnsWord(n)}` : "несколько ответов") + ", дальше — пополнение в ⚙ → Мозг";
+  // 1.0.4 (как на компьютере): о подарках и талерах вслух не говорим — просто «подключено»
+  return d.gift === "again" ? "Подключено — вернула ваш прежний ключ." : "Подключено.";
 }
 /* Постоянные номера этого устройства для /join (0.82.1): свой номер установки (S.inst — «Забыть ключ» его не сбрасывает) и
    номер Android от приложения (хэш ANDROID_ID — переживает переустановку). По ним сайт узнаёт устройство: прежний ключ
@@ -11566,10 +11511,10 @@ async function cloudBalance(force) {
   if (!force && cloudInfo && Date.now() - cloudAt < 20000) return cloudInfo;
   const prev = cloudInfo;
   cloudInfo = await cloudGet(cloudBase(), S.llm.api_key, "/balance"); cloudAt = Date.now();
-  if (prev && ((cloudInfo.low && !prev.low) || (cloudInfo.empty && !prev.empty)))          // один раз, когда стало мало; site — общий счёт с сайтом (вход аккаунтом)
-    D.notify(cloudInfo.site ? (cloudInfo.empty ? "На счёте katya3.local закончились ИИ-талеры" : `На счёте katya3.local: ${cloudInfo.balance_text || cloudInfo.balance + " тал."}`)
-      : cloudInfo.empty ? "Заряд Катя Облака закончился" : `Заряд Катя Облака: ${cloudInfo.percent}%`, cloudInfo.site ? "Пополнить — в личном кабинете на сайте" : "Настройки → Мозг → Пополнить");
-  giftNote(cloudInfo); paidNote(cloudInfo); balBadge(cloudInfo); payWarnCheck(cloudInfo);
+  // 1.0.4 (владелец: «как на компьютере»): на телефоне больше не показываем талеры, баланс и напоминания о пополнении.
+  // Счёт по-прежнему спрашиваем молча — от него зависит выбор модели Кати. Прежние подсказки (giftNote, paidNote,
+  // balBadge, payWarnCheck) оставлены в коде, но с экрана убраны вместе с карточкой оплаты.
+  if (cloudInfo.gift && cloudInfo.gift.until) S.giftSeen = cloudInfo.gift.until;
   return cloudInfo;
 }
 /* Подарок месяца пришёл (1.0.48, владелец 20.11: «при начислении сообщать… и что если не потратят, сгорит») — один раз
@@ -11625,7 +11570,7 @@ const cloudWho = () => S.llm.account ? "по аккаунту " + (S.account.log
 const turnsGen = (n) => n % 10 === 1 && n % 100 !== 11 ? "ответа" : "ответов";
 const turnsWord = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "ответ" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "ответа" : "ответов"; };
 function cloudFill(c) {
-  if (!c || !$("#cl-card")) return;
+  if (!c || !$("#cl-pct") || !$("#cl-fill")) return;   // 1.0.4: карточка баланса убрана с телефона — молча выходим
   const pct = Math.max(0, Math.min(100, c.percent || 0));
   $("#cl-card").className = "card cloudc" + (c.empty ? " empty" : c.low ? " low" : "");
   const bal = c.balance_text || (c.balance != null ? String(c.balance).replace(".", ",") + " тал." : "");
@@ -12239,23 +12184,23 @@ function wizard(kind) {
       <label class="f"><span>Пароль</span><input id="w-pass" type="password" autocomplete="current-password"></label>
       <details class="more"><summary>Другой сайт</summary><label class="f"><span>Адрес сайта</span><input id="w-site" inputmode="url" placeholder="katya3.local" value="${esc(S.account.server && S.account.server !== SITE ? S.account.server : "")}"></label></details>
       <button class="btn p w" id="w-go">Войти</button><div class="res" id="w-res"></div>
-      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели Кати с зарядом в талерах; персонажам можно будет дать базы знаний сайта.</p></div>`;
+      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели Кати; персонажам можно будет дать базы знаний сайта.</p></div>`;
     const go = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "вхожу…"; $("#w-go").disabled = true;
       try { const x = await accountLogin($("#w-site").value, $("#w-login").value, $("#w-pass").value);
-        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " модели Кати сейчас недоступны: " + x.cloud.error : x.activated ? ` Думают модели Кати, заряд ${x.cloud.percent}%.` : x.cloud ? " модели Кати можно включить кнопкой." : "");
+        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " модели Кати сейчас недоступны: " + x.cloud.error : x.activated ? " Думают модели Кати." : x.cloud ? " модели Кати можно включить кнопкой." : "");
         toast("Аккаунт подключён"); setTimeout(renderSettings, 1600); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; $("#w-go").disabled = false; } };
     $("#w-go").onclick = go; $("#w-pass").onkeydown = (e) => { if (e.key === "Enter") go(); };
     setTimeout(() => $("#w-login").focus(), 200);
   } else if (kind === "join") {
     // №216: на втором устройстве — не новая заявка (второй ключ — и ни заметок, ни блокнота друг у друга), а код
-    w.innerHTML = `<div class="card have"><b>YaPro_Katya_3 уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
-      <div class="card"><b>Подключить мозг YaPro_Katya_3</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово. На счёте будет подарок, чтобы попробовать.</p>
+    w.innerHTML = `<div class="card have"><b>YaPro_Katya_3 уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки и блокнот будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
+      <div class="card"><b>Подключить мозг YaPro_Katya_3</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово.</p>
       <label class="f"><span>Как к вам обращаться</span><input id="w-name" autocomplete="name"></label>
       <label class="f"><span>Как связаться: почта, Telegram или телефон</span><input id="w-contact" autocapitalize="off" spellcheck="false" placeholder="@ник или почта"></label>
       <label class="f"><span>Пара слов, зачем (необязательно)</span><input id="w-note" placeholder="например: попробовать помощника"></label>
       <button class="btn p w" id="w-go">Подключить</button><div class="res" id="w-res"></div>
-      <p class="hint">Потом так же подключатся компьютер и другие телефоны — кодом из 6 цифр, данные и счёт будут общими.</p></div>`;
+      <p class="hint">Потом так же подключатся компьютер и другие телефоны — кодом из 6 цифр, данные будут общими.</p></div>`;
     $("#w-have").onclick = () => openBrain("dwkey");
     $("#w-go").onclick = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "отправляю…"; $("#w-go").disabled = true;
       try { const d = await joinSend($("#w-name").value, $("#w-contact").value, $("#w-note").value);
@@ -12269,7 +12214,7 @@ function wizard(kind) {
     $("#w-go").onclick = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "проверяю…";
       try { let k = $("#w-key").value.trim();
         if (/^\d[\d\s-]{4,8}\d$/.test(k)) { const d = await devClaim(k); r.className = "res ok"; r.textContent = devClaimText(d); setTimeout(renderSettings, 1800); return; }
-        const c = await cloudConnect(k); r.className = "res ok"; r.textContent = `Подключено${c.label ? ": " + c.label : ""}. Заряд ${c.percent}%.`; toast("Мозг подключён"); setTimeout(renderSettings, 1400); }
+        const c = await cloudConnect(k); r.className = "res ok"; r.textContent = `Подключено${c.label ? ": " + c.label : ""}.`; toast("Мозг подключён"); setTimeout(renderSettings, 1400); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; } };
   } else if (kind === "server") {
     w.innerHTML = `<div class="card"><label class="f"><span>Адрес сервера</span><input id="w-addr" placeholder="192.168.1.10 или 192.168.1.10:11434" inputmode="url"></label>
@@ -12904,7 +12849,7 @@ function handleIntent(e) {
   else if (e.action === "link" && /^katya3:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в Катю»
     S.refPending = ((/[?&]c=([A-Za-z0-9]+)/.exec(e.url) || [])[1] || "").toUpperCase(); saveS();
     if (S.llm.cloud) refPendingUse();
-    else showBot("Код приглашения сохранён. Подключите мозг Кати — и подарок придёт сам.");
+    else showBot("Код приглашения сохранён. Подключите мозг Кати — и приглашение сработает.");
   }
   else if (e.action === "link") { const m = /server=([^&]+)/.exec(e.url || ""); if (m) { openSettings("brain"); setTimeout(() => { const d = $(".brainalt"); if (d) d.open = true; $('.tile[data-w="pc"]').click(); $("#w-addr").value = decodeURIComponent(m[1]); }, 300); } }
 }
@@ -15198,14 +15143,14 @@ const legalLine = () => `<p class="legal">Пользуясь Катя, вы пр
     showCard(`<div class="start" data-first="1"><button class="btn w" onclick="startLogin()">Войти — подробные ответы и дела</button>${legalLine()}</div>`);
   } else if (!S.llm.base_url && !loggedIn() && autoOk() && !(S.join && !S.join.auto) && trialOn()) {
     // 0.69, первый запуск: говорим сразу (пробный разговор), бесплатный мозг Кати подключается сам — без анкеты
-    greet(gfix(`Привет! Я ${persona().name}. Спросите о чём угодно — нажмите на вопрос ниже или на меня и говорите. На старте — подарок.`)); fsMark("greet", "auto");
+    greet(gfix(`Привет! Я ${persona().name}. Спросите о чём угодно — нажмите на вопрос ниже или на меня и говорите.`)); fsMark("greet", "auto");
     showCard(`<div class="start" data-first="1"><button class="btn w" onclick="openSettings('brain')">Своя модель или код с компьютера</button>${legalLine()}</div>`);
     setTimeout(() => autoJoin("первый запуск").then(ok => { fsMark(ok ? "brain" : "brain_no"); if (ok) showCard(""); }), 1200);
   } else if (!S.llm.base_url && !loggedIn()) {
     // первый запуск: одна понятная кнопка (отзыв: «не понимаю, как ей мозг включить») — бесплатная проба Катя;
     // своя модель, ключ сервиса и код с другого устройства — второй кнопкой
     if (S.join) { showBot(gfix(`Привет! Я ${persona().name}. Заявка отправлена — как только её одобрят, я подключусь сама и скажу. Обычно это быстро.`)); setTimeout(() => joinPoll(false).catch(() => {}), 2500); }
-    else { showBot(gfix(`Привет! Я ${persona().name}. Чтобы мы могли поговорить, меня нужно один раз подключить — без регистрации, на старте подарок. Это займёт минуту.`)); fsMark("greet", "join"); }
+    else { showBot(gfix(`Привет! Я ${persona().name}. Чтобы мы могли поговорить, меня нужно один раз подключить — без регистрации. Это займёт минуту.`)); fsMark("greet", "join"); }
     showCard(S.join ? `<div class="row2"><button class="btn p" onclick="joinPoll(true).then(d => d && !d.key && toast((d && d.text) || 'Пока ждёт проверки')).catch(e => toast(e.message))" style="flex:1">Проверить</button><button class="btn" onclick="openBrain()" style="flex:1">Другие способы</button></div>`
       : `<div class="start" data-first="1"><button class="btn p w" onclick="openBrain('join')">Подключить мозг YaPro_Katya_3</button><button class="btn w" onclick="openSettings('devices')">YaPro_Katya_3 уже есть на компьютере — ввести код</button><button class="btn w ghost" onclick="openBrain()">Свой ключ или своя модель</button>${legalLine()}</div>`); }
   // последний ответ — только свежий (до 20 минут): старый («С возвращением. В 15:00 встреча…» с утра) после каждого

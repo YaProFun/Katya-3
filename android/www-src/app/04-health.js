@@ -155,9 +155,10 @@ async function complaintSend(note, who, withShot, via, talk) {
 }
 /* две картинки (фото из галереи и снимок экрана) — одной, рядом: в жалобе место для одного снимка */
 function complaintMessage(c) {
-  const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "", reward = c.reward ? ` В благодарность — ${c.reward} тал. на ваш ключ.` : "";
-  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply}${reward} Спасибо, что помогаете делать Катя лучше!`];
-  if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply}${reward} Спасибо!`];
+  // 1.0.4: награда талерами остаётся на сервере, но на телефоне о ней не говорим — как и о балансе
+  const what = `«${String(c.note || "").slice(0, 60)}»`, reply = c.reply ? " " + c.reply.trim() : "";
+  if (c.status === "fixed") return [`Ваша жалоба №${c.id} исправлена`, `${what} — исправлено${c.fixed ? " в версии " + c.fixed : ""}.${reply} Спасибо, что помогаете делать Катя лучше!`];
+  if (c.status === "work") return [`Жалоба №${c.id} — в работе`, `${what}: разработчик подтвердил и чинит.${reply} Спасибо!`];
   if (c.status === "no") return [`Ответ на жалобу №${c.id}`, `${what}.${reply || " Разработчик не нашёл тут ошибки."} Спасибо, что написали!`];
   return [`Ответ на жалобу №${c.id}`, `${what}.${reply}`];
 }
@@ -195,7 +196,7 @@ function complaintsHtml() {
   const mine = (S.complaints || []).slice().reverse().slice(0, 6);
   return mine.length ? `<div class="bugh">Мои жалобы</div>` + mine.map(c => `<div class="bugc"><div><b>№${esc(c.id)}</b> ${esc(c.note || "")}</div>`
     + `<div class="bst"><span class="chip ${esc(c.status)}">${BUG_ST[c.status] || esc(c.status)}${c.status === "fixed" && c.fixed ? " в " + esc(c.fixed) : ""}</span>`
-    + `${new Date(c.ts * 1000).toLocaleDateString("ru-RU")}${c.reward ? ` · спасибо ${+c.reward || 0} тал.` : ""}</div>${c.reply ? `<div class="brep">${esc(c.reply)}</div>` : ""}</div>`).join("") : "";
+    + `${new Date(c.ts * 1000).toLocaleDateString("ru-RU")}</div>${c.reply ? `<div class="brep">${esc(c.reply)}</div>` : ""}</div>`).join("") : "";
 }
 // «сообщи об ошибке: радио молчит», «передай разработчику, что…», «пожалуйся разработчику…»
 const BUG_RX = /^(?:(?:сообщи|передай|напиши|отправь|скажи)\s+(?:разработчик\S*\s+)?(?:об?\s+)?(?:ошибк\S*|проблем\S*|баг\S*|сбо\S*)|отправь\s+жалобу(?:\s+разработчик\S*)?|пожалуйся(?:\s+разработчик\S*)?|(?:передай|скажи|напиши)\s+разработчик\S*)(?:\s*[:,.—-]\s*|\s+)?(?:что\s+)?([\s\S]*)$/i;

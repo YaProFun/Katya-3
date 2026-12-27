@@ -563,9 +563,10 @@ async function ask(text, opts = {}) {
     fsMark("fail");
     if (e.net) netIncident(e);                          // повторы — уже в round1 (по кругу, без повторных действий)
     else { hCount("net_fail"); hWhy(e.message); }       // не сеть, а отказ (ключ, заряд, тариф, «много людей») — тоже не ответил
-    if (e.topup) {                                      // 0.82.1: талеры кончились — коротко, кнопка «Пополнить», ссылку вслух не читаем
+    if (e.topup) {                                      // 1.0.4: ответа нет — говорим спокойно, без баланса и кнопок оплаты
       plog("warn", "облако: " + clip(e.message, 200));
-      showBot(gfix(String(e.say).split(". ")[0].replace(/\.?$/, ".")), "err"); showCard(payCardHtml(null, true)); payCardWire(); say(e.say);
+      const m = String(e.say || "Не получилось получить ответ — попробуйте ещё раз чуть позже или проверьте мозг в настройках.");
+      showBot(m, "err"); say(m);
       cloudBalance(true).catch(() => {});
     }
     else if (e.human) { plog("warn", "облако: " + e.message); showBot(e.message, "err"); say(e.message); }       // облако Кати объясняет само: «много людей…»

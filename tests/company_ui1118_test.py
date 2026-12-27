@@ -189,15 +189,14 @@ with sync_playwright() as p:
     ph.goto((www / "index.html").as_uri()); ph.wait_for_timeout(900)
     ph.evaluate("""() => { S.llm = Object.assign({}, S.llm, { kind: "openai", cloud: true, api_key: "dw-test-key-1234", base_url: "https://x.invalid/cloud.php?p=", model: "chat" }); saveS(); }""")
     ph.evaluate("openSettings ? openSettings('brain') : 0"); ph.wait_for_timeout(500)
-    if ph.locator("#cl-card").count():
-        ph.evaluate("(c) => cloudFill(c)", MEMBER); ph.wait_for_timeout(150)
-        t = ph.inner_text("#cl-card")
-        ok("За ответы Кати платит компания «Электро Плюс»" in t and "Выйти из компании" in t and ph.is_hidden("#cl-how") and ph.is_hidden("#cl-join"),
-           "телефон: сотрудник — платит компания, «Пополнить» спрятано, «Выйти»")
-        ph.evaluate("(c) => cloudFill(c)", NONE); ph.wait_for_timeout(150)
-        ok(ph.locator("#cl-join").count() == 1 and not ph.evaluate("document.getElementById('cl-join').hidden"), "телефон: без компании — «Код от компании»")
-    else:
-        ok(False, "телефон: карточка «Баланс» не открылась")
+    # 1.0.4: на телефоне, как на компьютере, нет видимых талеров — вместо «Баланса» с оплатой только действия мозга
+    t = ph.inner_text("#cl-card") if ph.locator("#cl-card").count() else ""
+    ok(ph.locator("#cl-card").count() == 1 and "Подключить ещё устройство" in t and "Забыть ключ" in t
+       and "Баланс" not in t and "тал." not in t and not ph.locator("#cl-how, #cl-pay, #cl-join, #cl-co").count(),
+       "телефон: карточка «Мозг Кати» без баланса, оплаты и компании — действия на месте")
+    for c in (MEMBER, NONE):
+        ph.evaluate("(c) => cloudFill(c)", c); ph.wait_for_timeout(100)
+    ok(not errs, "телефон: cloudFill с данными компании и без — без ошибок")
     b.close()
 ok(not errs, f"без ошибок на странице: {errs[:3]}")
 print("\nИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")

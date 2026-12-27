@@ -259,7 +259,7 @@ const ICON = {
 let setTab = "brain";
 function openSettings(tab) { fsMark("settings"); if (kidsLocked()) { kidsPin(() => openSettings(tab)); return; } if (!$("#sh-set").classList.contains("on")) bugSnapTake(); setTab = tab || setTab; renderSettings(); openSheet("#sh-set"); }
 $("#b-set").onclick = () => openSettings("menu");
-if ($("#bal")) $("#bal").onclick = (e) => { e.stopPropagation(); openTopup(); };                // значок баланса у имени Кати (0.82.1) — сразу «Пополнить»
+    // 1.0.4: значка баланса в шапке больше нет — талеры на телефоне не показываем
 /* «Всё» (0.60; владелец 28.10: «сверху иконок многовато»): Досуг, Душа, Работа, Идеи, обучение — плитками в одном листе,
    как «Главная» на компьютере; на панели остались звук, «Близкие», день, «Всё» и настройки. */
 const APPS_IC = {
@@ -477,12 +477,12 @@ function renderSettings() {
   if (setTab === "brain") {
     if (loggedIn()) h.push(`<div class="card acc" id="acc-card"><div class="row2"><div class="acc-ava">${esc((S.account.login || "?").slice(0, 1).toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(S.account.login)}</b>
       <small class="hint" style="margin:2px 0 0;display:block">Аккаунт ${esc(siteHost())}${S.account.problem ? " · " + esc(S.account.problem) : ""}</small></div><button class="btn" id="acc-out">Выйти</button></div>
-      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro_Katya_3</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. модели Кати по аккаунту — с зарядом в талерах.</p>` : ""}
+      ${S.accCloud && !S.llm.cloud ? `<button class="btn p w" id="acc-use" style="margin-top:10px">Думать моделями YaPro_Katya_3</button><p class="hint" style="margin:8px 0 0">Сейчас думает ваша модель. Модели Кати — по аккаунту.</p>` : ""}
       <p class="hint" style="margin:10px 0 0">Знания сайта подключаются Кате: нажмите имя вверху → «Знания». Или просто спросите: «что в моих документах про отпуск?»</p></div>`);
     else if (S.account.problem) h.push(`<div class="card"><div class="res bad" style="margin:0">${esc(S.account.problem)}</div></div>`);
     const on = !!S.llm.base_url && !S.llm.trial;   // пробный разговор на сайте — ещё не «подключено»: выбор мозга открыт
     if (S.llm.trial) h.push(`<div class="card"><small class="hint" style="margin:0">Сейчас</small><div style="font-weight:600">Пробный разговор</div>
-      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг Кати (на старте подарок) или войдите — и я смогу всё.</small></div>`);
+      <small class="hint" style="margin:2px 0 0;display:block">Можно говорить без входа — несколько ответов в час и без дел (будильники, заметки, поиск). Подключите мозг Кати или войдите — и я смогу всё.</small></div>`);
     else h.push(`<div class="card brain ${on ? "ok" : ""}"><div class="row2"><div style="flex:1;min-width:0"><small class="hint" style="margin:0">${on ? "Подключено · думает" : "Мозг"}</small>
       <div style="font-weight:600">${esc(on ? brainName() : loggedIn() ? "подключаю модели Кати…" : "не подключён")}</div>
       ${on && S.llm.title ? `<small class="hint" style="margin:2px 0 0;display:block">${esc(S.llm.title)}${S.llm.cloud ? " · " + esc(cloudWho()) : ""}</small>` : ""}</div>
@@ -509,49 +509,15 @@ function renderSettings() {
     // «Сеть Кати» (04.11): общие вопросы — иногда видеокартам людей; по умолчанию выключено. Текст — ровно то, что делает фильтр сайта
     if (S.llm.cloud && !kidsOn()) h.push(`<div class="card" id="br-net"><div class="sw" style="margin:0"><div>Пускать мои общие вопросы в Сеть Кати<small>Люди отдают свои видеокарты, и на общие вопросы вроде «почему небо голубое» иногда отвечает их компьютер. Узел получает только текст самого вопроса — без истории разговора, памяти, ключа и имени аккаунта; вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), и фото туда не уходят. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — не пишите в таких вопросах личного. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а действия по его ответу программа выполняет только безопасные (поиск, погода, время). Правила подписаны сайтом Кати; ключ — у владельца.</small></div>
       <label class="tg"><input type="checkbox" id="br-net-on" ${S.netShare === true ? "checked" : ""}><i></i></label></div></div>`);
-    if (S.llm.cloud) h.push(`<div class="card cloudc" id="cl-card"><div class="row2"><div style="flex:1"><b>Баланс</b><small class="hint" style="margin:2px 0 0;display:block" id="cl-sub">${esc(cloudWho())}</small></div><div class="cl-pct" id="cl-pct">…</div></div>
-      <div class="cl-bar"><i id="cl-fill"></i></div><div class="hint" id="cl-turns" style="margin:0"></div><div class="hint" id="cl-per" style="margin:4px 0 0"></div>
-      <details class="cl-lim" id="cl-lim" style="display:none;margin-top:8px"><summary>Мои лимиты</summary><small class="hint" style="display:block;margin:4px 0 6px">Не тратить больше — в день и в месяц, на всех ваших устройствах. Пусто — без лимита.</small>
-        <div class="row2"><label class="f" style="flex:1;margin:0">В день, тал.<input id="cl-lim-d" inputmode="decimal" placeholder="без лимита"></label><label class="f" style="flex:1;margin:0">В месяц, тал.<input id="cl-lim-m" inputmode="decimal" placeholder="без лимита"></label></div></details>
-      <details class="cl-lim" id="cl-auto" style="display:none;margin-top:8px"><summary>Автопополнение</summary>
-        <div class="sw" style="margin:6px 0"><div><small id="cl-auto-t" style="display:block"></small></div><label class="tg"><input type="checkbox" id="cl-auto-on"><i></i></label></div>
-        <div class="row2"><label class="f" style="flex:1;margin:0">Меньше, тал.<input id="cl-auto-below" inputmode="decimal"></label><label class="f" style="flex:1;margin:0">Пополнять на<input id="cl-auto-amt" inputmode="decimal"></label><label class="f" style="flex:1;margin:0">В месяц до<input id="cl-auto-cap" inputmode="decimal"></label></div>
-        <small class="hint" id="cl-auto-st" style="display:block;margin-top:4px"></small><button class="btn" id="cl-auto-forget" style="margin-top:6px" hidden>Забыть карту</button></details>
-      <div class="cl-co" id="cl-co" hidden><span id="cl-co-t"></span><button class="btn" id="cl-co-go" hidden>Выйти из компании</button></div>
-      <details class="cl-lim" id="cl-join" hidden><summary>Код от компании</summary>
-        <div class="row2" style="margin-top:6px"><input id="cl-join-code" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Код компании" style="flex:1"><button class="btn p" id="cl-join-go">Войти</button></div>
-        <small class="hint" style="display:block;margin-top:4px">Код даёт руководитель. Ответы Кати будет оплачивать компания, ваш баланс сохранится.</small><small class="hint" id="cl-join-res" style="display:block"></small></details>
-      <div class="cl-use" id="cl-use"></div>
-      <div class="row2" style="margin-top:10px"><button class="btn" id="cl-ref" style="flex:1">Обновить</button><button class="btn p" id="cl-how" style="flex:1">Пополнить</button></div>
-      <div id="cl-pay" style="display:none;margin-top:12px"><div class="ym" id="cl-ym" style="display:none"><div class="ym-h"><b>Оплатить картой</b><span>Талеры зачислятся сами — через минуту после оплаты, снимок не нужен</span></div>
-        <div class="ym-sums" id="cl-ym-sums"></div><div class="row2"><label class="f" style="flex:1;margin:0"><input id="cl-ym-own" inputmode="numeric" placeholder="своя сумма, ₽"></label><button class="btn p" id="cl-ym-go">Оплатить</button></div>
-        <div class="res" id="cl-ym-res"></div></div>
-        <div class="ym cx" id="cl-cx" style="display:none"><div class="ym-h"><b>Криптой · TON или USDT</b><span>Перевод в сети TON — талеры зачислятся сами через несколько минут</span></div>
-        <div class="cx-seg" id="cl-cx-seg"></div><div class="cx-body"><div class="cx-qr" id="cl-cx-qr"></div><div class="cx-info">
-        <div class="cx-f"><span>Адрес кошелька</span><code id="cl-cx-addr"></code><button class="btn" id="cl-cx-addr-cp">Скопировать</button></div>
-        <div class="cx-f"><span>Комментарий — обязательно</span><code class="cx-code" id="cl-cx-code"></code><button class="btn" id="cl-cx-code-cp">Скопировать</button></div></div></div>
-        <div class="cx-warn" id="cl-cx-warn"></div><p class="cx-rate" id="cl-cx-rate"></p><button class="btn p w" id="cl-cx-open">Открыть кошелёк</button><div class="res" id="cl-cx-res"></div></div>
-        <div class="ym" id="cl-man"><div class="ym-h" id="cl-man-h" style="display:none;margin-bottom:8px"><b>Снимок оплаты администратору</b><span>Оплатите удобным способом и пришлите снимок — администратор зачислит</span></div>
-        <ol class="pay-steps">
-          <li><i>1</i><div class="ps-b"><b>Оплатите</b><button class="btn p w ps-go" id="cl-go" hidden>Перейти к оплате<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-            <div class="hint ps-own" id="cl-top"></div></div></li>
-          <li><i>2</i><div class="ps-b"><b>Приложите снимок оплаты</b>
-            <label class="cl-shot" id="cl-shot"><input type="file" id="cl-file" accept="image/*" hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 15.5-4.5-4.5-7.5 8"/></svg><span id="cl-shot-t">Выбрать снимок</span><img id="cl-img" alt=""></label>
-            <div class="row2 ps-f"><label class="f" style="flex:1"><span>Сколько талеров</span><input id="cl-amt" inputmode="decimal" placeholder="напр. 5"><small class="ps-rub" id="cl-rub"></small></label>
-            <label class="f" style="flex:1.4"><span>Комментарий</span><input id="cl-note" placeholder="как оплатили"></label></div></div></li>
-          <li><i>3</i><div class="ps-b"><button class="btn p w" id="cl-send">Отправить заявку</button><small class="hint ps-when">Обычно зачисляем в течение дня — заряд пополнится сам.</small><div class="res" id="cl-res"></div></div></li>
-        </ol><p class="hint ps-code" id="cl-code"></p></div><div id="cl-reqs"></div></div>
+    if (S.llm.cloud) h.push(`<div class="card" id="cl-card"><div class="row2"><div style="flex:1"><b>Мозг Кати</b><small class="hint" style="margin:2px 0 0;display:block" id="cl-sub">${esc(cloudWho())}</small></div></div>
       <button class="btn w" id="cl-pair" style="margin-top:10px">Подключить ещё устройство</button>
       <div class="cl-foot">${loggedIn() && !S.llm.account ? `<button class="lnk" id="cl-acc">Думать по аккаунту</button>` : ""}<button class="lnk" id="cl-other">Подключить другой мозг</button>${S.llm.account ? "" : `<button class="lnk" id="cl-forget">Забыть ключ</button>`}</div></div>`);
-    // приглашения друзей (cloud.php ?p=/ref): одна строка и «Пригласить»; список и чужой код — свёрнуты (refFill)
-    if (S.llm.cloud) h.push(`<div class="card refc" id="ref-card"><div class="row2"><div style="flex:1"><b>Пригласить друга</b><small class="hint" id="ref-sub" style="margin:2px 0 0;display:block">Подарки вам и другу — талерами</small></div>
-      <button class="btn p" id="ref-share">Пригласить</button></div><div id="ref-more"></div></div>`);
     if (S.join && S.join.id && !on) h.push(`<div class="card"><b>Заявка №${esc(S.join.id)} отправлена</b><p class="hint" style="margin:4px 0 10px">Как только её одобрят, всё подключится само — ничего вводить не нужно, я скажу. Можно закрыть приложение: проверю при следующем открытии.</p>
       <div class="row2"><button class="btn p" id="jn-check" style="flex:1">Проверить</button><button class="btn" id="jn-cancel" style="flex:1">Забыть заявку</button></div><div class="res" id="jn-res"></div></div>`);
     // сначала — то, что подходит любому человеку (бесплатная проба, код, аккаунт); своя модель и ключи сервисов —
     // свёрнуты в «Для опытных»: слова Ollama и OpenRouter новичка только пугали
-    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако Кати: на старте подарок, дальше — пополнение; поменять можно в любой момент.</p><div class="tiles">
-      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro_Katya_3</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации, на старте подарок</small></button>`}
+    const tiles = `<p class="hint" style="margin:4px 2px 10px">«Мозг» — это то, чем помощница думает. Проще всего — облако Кати; поменять можно в любой момент.</p><div class="tiles">
+      ${loggedIn() || S.join ? "" : `<button class="tile easy" data-w="join">${ICON.katya3}<b>Подключить мозг YaPro_Katya_3</b><small>Проще всего: имя и как с вами связаться — и всё. Без регистрации.</small></button>`}
       <button class="tile" data-w="dwkey">${ICON.key}<b>Код или ключ Кати</b><small>6 цифр с устройства, где Катя уже работает, или ключ dw-… от друга</small></button>
       ${loggedIn() ? "" : `<button class="tile" data-w="account">${ICON.user}<b>Аккаунт katya3.local</b><small>Только если команда Катя выдала вам логин — регистрации на сайте нет</small></button>`}</div>
       <details class="more pro"><summary>Для опытных: своя модель или ключ сервиса</summary><div class="tiles">
@@ -862,38 +828,21 @@ function wireSettings(info) {
     if (g("acc-out")) g("acc-out").onclick = () => { if (!confirm("Выйти из аккаунта katya3.local? Модели и Знания по аккаунту отключатся.")) return; accountLogout(); toast("Вы вышли из аккаунта"); renderSettings(); };
     if (g("acc-use")) g("acc-use").onclick = async () => { const b = g("acc-use"); b.disabled = true;
       try { await cloudConnect(S.account.token, S.accCloud.base, { account: true }); toast("Думают модели Кати"); renderSettings(); } catch (e) { b.disabled = false; toast(e.message); } };
-    if (g("ref-card")) { refLoad(); g("ref-share").onclick = () => refShare().catch(e => toast(e.message)); }
     if (g("cl-card")) {
-      cloudFill(cloudInfo); cloudBalance(true).then(cloudFill).catch(async e => {
+      cloudBalance(true).catch(async e => {
         if (await fixDeadKey(e.message)) { renderSettings(); return; }            // ключ удалён, а аккаунт есть — переключились сами
-        g("cl-turns").textContent = e.message + (keyGone(e.message) ? " Нажмите «Забыть ключ»" + (loggedIn() ? " или «Думать по аккаунту»." : " и подключите мозг заново.") : ""); g("cl-pct").textContent = "—"; });
+        toast(e.message + (keyGone(e.message) ? " Нажмите «Забыть ключ»" + (loggedIn() ? " или «Думать по аккаунту»." : " и подключите мозг заново.") : "")); });
       if (g("cl-acc")) g("cl-acc").onclick = async () => { g("cl-acc").disabled = true; if (await fixDeadKey()) renderSettings(); else { g("cl-acc").disabled = false; toast("Не получилось подключиться по аккаунту — проверьте интернет"); } };
       if (g("cl-pair")) g("cl-pair").onclick = () => { setTab = "devices"; renderSettings(); setTimeout(devGive, 50); };   // 0.56: код — в «Устройствах»
       // «Забыть ключ» (0.82.1) — не красной кнопкой под «Пополнить», а ссылкой внизу карточки; подтверждение — как есть на деле
       if (g("cl-forget")) g("cl-forget").onclick = async () => {
         const k4 = String(S.llm.api_key || "").slice(-4);
-        if (!confirm((loggedIn() ? `Забыть ключ Кати …${k4}? Думать буду по аккаунту ${S.account.login || ""}.`
-          : `Забыть ключ Кати …${k4}? Пока не подключите другой мозг, я не смогу отвечать. Нового подарка не будет — он на этом устройстве уже был.`)
-          + "\n\nТалеры останутся на ключе. Вернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть».")) return;
+        const undo = "\n\nВернуть его — одной кнопкой: «Мозг» → «Прежние мозги» → «Вернуть».";
+        if (!confirm(loggedIn() ? `Забыть ключ Кати …${k4}? Думать буду по аккаунту ${S.account.login || ""}.${undo}`
+          : `Забыть ключ Кати …${k4}? Пока не подключите другой мозг, я не смогу отвечать.${undo}`)) return;
         await forgetKey(); toast("Ключ забыт. Вернуть — «Прежние мозги» → «Вернуть»", 6000); renderSettings(); };
       if (g("cl-other")) g("cl-other").onclick = () => { const d = $(".brainalt"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } };
-      g("cl-amt").oninput = clRubShow;
-      // «Обновить» — заметно: что сейчас на счёте (раньше нажатие выглядело так, будто ничего не произошло)
-      g("cl-ref").onclick = () => cloudBalance(true).then(c => { cloudFill(c); cloudUsage && cloudUsage();
-        toast("Обновлено: " + (c.site ? (c.balance_text || c.balance + " тал.") + " на счёте katya3.local" : "заряд " + (c.percent ?? 0) + "%")); }).catch(e => toast(e.message));
-      g("cl-how").onclick = () => { const t = g("cl-pay"), open = t.style.display === "none"; t.style.display = open ? "" : "none"; g("cl-how").classList.toggle("on", open); if (open) clPayLoad(); };
-      g("cl-ym-go").onclick = () => ymPay(+String(g("cl-ym-own").value).replace(/\s/g, "").replace(",", "."));
-      g("cl-cx-addr-cp").onclick = () => cxCopy("address"); g("cl-cx-code-cp").onclick = () => cxCopy("code"); g("cl-cx-open").onclick = cxOpen;
-      cloudUsage();
-      let img = "";
-      g("cl-file").onchange = (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { toast("Снимок больше 6 МБ"); return; }
-        const fr = new FileReader(); fr.onload = () => { img = fr.result; g("cl-img").src = img; g("cl-shot").classList.add("has"); g("cl-shot-t").textContent = "Снимок приложен — заменить"; }; fr.readAsDataURL(f); };
-      g("cl-send").onclick = async () => { const r = g("cl-res"), amount = +(g("cl-amt").value.replace(",", ".")) || 0;
-        if (!amount && !img) { r.className = "res bad"; r.textContent = "Приложите снимок оплаты (шаг 2) — или напишите, сколько талеров"; return; }
-        r.className = "res"; r.textContent = "отправляю…";
-        try { const x = await cloudPost("/topup", { amount, note: g("cl-note").value.trim(), image: img }); r.className = "res ok"; r.textContent = "Заявка отправлена — после проверки заряд пополнится сам.";
-          img = ""; g("cl-shot").classList.remove("has"); g("cl-shot-t").textContent = "Выбрать снимок"; g("cl-amt").value = ""; g("cl-note").value = ""; clRubShow(); clReqs(x.requests); }
-        catch (e) { r.className = "res bad"; r.textContent = e.message; } };
+      // 1.0.4: на телефоне, как на компьютере, нет видимых талеров — карточка оплаты, лимитов и компании убрана
     }
   } else if (setTab === "voice") {
     const sttDw = ((S.stt.engine === "server" && /cloud\.php/.test(S.stt.url || "")) || (S.stt.engine === "system" && !info.recognizer)) && cloudEars();

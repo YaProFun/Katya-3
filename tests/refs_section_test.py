@@ -112,7 +112,8 @@ with sync_playwright() as p:
        "группа «Семья и близкие»: «Близкие», «Семья», «Рефералы»; за ней «Режимы Кати» — «Для ребёнка», «Для старших» (0.58)")
     groups = pg.evaluate("() => [...document.querySelectorAll('nav .ng')].map(g => g.textContent.trim())")
     ok(groups[:5] == ["Для себя", "Катя делает сама", "Семья и близкие", "Режимы Кати", "Работа"], f"меню студии — по смыслу: {groups[:5]}")
-    r = pg.evaluate("""() => [!!$('#rf-net .rn.big'), $('#rf-code').textContent, !!$('#rf-qr svg'), $('#rf-rules').textContent.includes('+1'), $('#rf-use').style.display,
+    # 1.0.3: награды в талерах из правил убраны («по ссылке или коду подключатся к вам»); талеров в тексте нет
+    r = pg.evaluate("""() => [!!$('#rf-net .rn.big'), $('#rf-code').textContent, !!$('#rf-qr svg'), $('#rf-rules').textContent.includes('по ссылке или коду') && !/тал\.|\+\d/.test($('#rf-rules').textContent), $('#rf-use').style.display,
       [...document.querySelectorAll('#rf-list .rf-p b')].map(b => b.textContent), $('#rf-by').textContent.includes('Анна'),
       [...document.querySelectorAll('#rf-list .rf-p')].map(r => [...r.querySelectorAll('button')].map(b => b.textContent).join('+'))]""")
     ok(r[:5] == [True, "K7M2QX", True, True, ""] and r[5] == ["Оля", "Друг №2", "Друг №3"] and r[6]

@@ -54,23 +54,23 @@ function wizard(kind) {
       <label class="f"><span>Пароль</span><input id="w-pass" type="password" autocomplete="current-password"></label>
       <details class="more"><summary>Другой сайт</summary><label class="f"><span>Адрес сайта</span><input id="w-site" inputmode="url" placeholder="katya3.local" value="${esc(S.account.server && S.account.server !== SITE ? S.account.server : "")}"></label></details>
       <button class="btn p w" id="w-go">Войти</button><div class="res" id="w-res"></div>
-      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели Кати с зарядом в талерах; персонажам можно будет дать базы знаний сайта.</p></div>`;
+      <p class="hint">Пароль не сохраняется — телефон получает только ключ входа. Нет своей модели — подключатся модели Кати; персонажам можно будет дать базы знаний сайта.</p></div>`;
     const go = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "вхожу…"; $("#w-go").disabled = true;
       try { const x = await accountLogin($("#w-site").value, $("#w-login").value, $("#w-pass").value);
-        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " модели Кати сейчас недоступны: " + x.cloud.error : x.activated ? ` Думают модели Кати, заряд ${x.cloud.percent}%.` : x.cloud ? " модели Кати можно включить кнопкой." : "");
+        r.className = "res ok"; r.textContent = `Вы вошли: ${x.login}.` + (x.cloud && x.cloud.error ? " модели Кати сейчас недоступны: " + x.cloud.error : x.activated ? " Думают модели Кати." : x.cloud ? " модели Кати можно включить кнопкой." : "");
         toast("Аккаунт подключён"); setTimeout(renderSettings, 1600); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; $("#w-go").disabled = false; } };
     $("#w-go").onclick = go; $("#w-pass").onkeydown = (e) => { if (e.key === "Enter") go(); };
     setTimeout(() => $("#w-login").focus(), 200);
   } else if (kind === "join") {
     // №216: на втором устройстве — не новая заявка (второй ключ — и ни заметок, ни блокнота друг у друга), а код
-    w.innerHTML = `<div class="card have"><b>YaPro_Katya_3 уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
-      <div class="card"><b>Подключить мозг YaPro_Katya_3</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово. На счёте будет подарок, чтобы попробовать.</p>
+    w.innerHTML = `<div class="card have"><b>YaPro_Katya_3 уже есть на компьютере или другом телефоне?</b><p class="hint" style="margin:4px 0 10px">Не отправляйте новую заявку — введите код с того устройства: память, заметки и блокнот будут общими. Код там: «Мозг» → «Добавить устройство».</p><button class="btn w" id="w-have">Ввести код</button></div>
+      <div class="card"><b>Подключить мозг YaPro_Katya_3</b><p class="hint" style="margin:4px 0 8px">Без регистрации: напишите, как к вам обращаться и как связаться. Обычно всё подключается сразу; если заявку проверяют вручную — я сама скажу, когда готово.</p>
       <label class="f"><span>Как к вам обращаться</span><input id="w-name" autocomplete="name"></label>
       <label class="f"><span>Как связаться: почта, Telegram или телефон</span><input id="w-contact" autocapitalize="off" spellcheck="false" placeholder="@ник или почта"></label>
       <label class="f"><span>Пара слов, зачем (необязательно)</span><input id="w-note" placeholder="например: попробовать помощника"></label>
       <button class="btn p w" id="w-go">Подключить</button><div class="res" id="w-res"></div>
-      <p class="hint">Потом так же подключатся компьютер и другие телефоны — кодом из 6 цифр, данные и счёт будут общими.</p></div>`;
+      <p class="hint">Потом так же подключатся компьютер и другие телефоны — кодом из 6 цифр, данные будут общими.</p></div>`;
     $("#w-have").onclick = () => openBrain("dwkey");
     $("#w-go").onclick = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "отправляю…"; $("#w-go").disabled = true;
       try { const d = await joinSend($("#w-name").value, $("#w-contact").value, $("#w-note").value);
@@ -84,7 +84,7 @@ function wizard(kind) {
     $("#w-go").onclick = async () => { const r = $("#w-res"); r.className = "res"; r.textContent = "проверяю…";
       try { let k = $("#w-key").value.trim();
         if (/^\d[\d\s-]{4,8}\d$/.test(k)) { const d = await devClaim(k); r.className = "res ok"; r.textContent = devClaimText(d); setTimeout(renderSettings, 1800); return; }
-        const c = await cloudConnect(k); r.className = "res ok"; r.textContent = `Подключено${c.label ? ": " + c.label : ""}. Заряд ${c.percent}%.`; toast("Мозг подключён"); setTimeout(renderSettings, 1400); }
+        const c = await cloudConnect(k); r.className = "res ok"; r.textContent = `Подключено${c.label ? ": " + c.label : ""}.`; toast("Мозг подключён"); setTimeout(renderSettings, 1400); }
       catch (e) { r.className = "res bad"; r.textContent = e.message; } };
   } else if (kind === "server") {
     w.innerHTML = `<div class="card"><label class="f"><span>Адрес сервера</span><input id="w-addr" placeholder="192.168.1.10 или 192.168.1.10:11434" inputmode="url"></label>
@@ -719,7 +719,7 @@ function handleIntent(e) {
   else if (e.action === "link" && /^katya3:\/\/ref/.test(e.url || "")) {            // приглашение друга: …/download.php?ref= → «Открыть в Катю»
     S.refPending = ((/[?&]c=([A-Za-z0-9]+)/.exec(e.url) || [])[1] || "").toUpperCase(); saveS();
     if (S.llm.cloud) refPendingUse();
-    else showBot("Код приглашения сохранён. Подключите мозг Кати — и подарок придёт сам.");
+    else showBot("Код приглашения сохранён. Подключите мозг Кати — и приглашение сработает.");
   }
   else if (e.action === "link") { const m = /server=([^&]+)/.exec(e.url || ""); if (m) { openSettings("brain"); setTimeout(() => { const d = $(".brainalt"); if (d) d.open = true; $('.tile[data-w="pc"]').click(); $("#w-addr").value = decodeURIComponent(m[1]); }, 300); } }
 }

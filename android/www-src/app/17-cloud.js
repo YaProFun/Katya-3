@@ -55,12 +55,8 @@ function netNote() {
    умею всё» — честно: сколько примерно ответов в подарке и где пополнить; подарок здесь уже был — так и говорим. */
 function giftLine(d) {
   d = d || {};
-  if (d.gift === "again") return "Подключено — вернула ваш прежний ключ. Пополнить: ⚙ → Мозг";
-  if (d.gift === "none") return "Подключено. Подарок на этом устройстве уже был — пополнить: ⚙ → Мозг";
-  if (d.gift === "busy") return "Подключено. Сейчас подключается необычно много людей — подарок не выдан. Пополнить: ⚙ → Мозг";
-  if (d.gift === "ip") return "Подключено. С этого адреса сегодня подключалось много людей — подарок меньше. Пополнить можно в ⚙ → Мозг";
-  const n = +d.gift_turns || 0;
-  return "Подключено. В подарок — " + (n ? `примерно ${n.toLocaleString("ru-RU")} ${turnsWord(n)}` : "несколько ответов") + ", дальше — пополнение в ⚙ → Мозг";
+  // 1.0.4 (как на компьютере): о подарках и талерах вслух не говорим — просто «подключено»
+  return d.gift === "again" ? "Подключено — вернула ваш прежний ключ." : "Подключено.";
 }
 /* Постоянные номера этого устройства для /join (0.82.1): свой номер установки (S.inst — «Забыть ключ» его не сбрасывает) и
    номер Android от приложения (хэш ANDROID_ID — переживает переустановку). По ним сайт узнаёт устройство: прежний ключ
@@ -363,10 +359,10 @@ async function cloudBalance(force) {
   if (!force && cloudInfo && Date.now() - cloudAt < 20000) return cloudInfo;
   const prev = cloudInfo;
   cloudInfo = await cloudGet(cloudBase(), S.llm.api_key, "/balance"); cloudAt = Date.now();
-  if (prev && ((cloudInfo.low && !prev.low) || (cloudInfo.empty && !prev.empty)))          // один раз, когда стало мало; site — общий счёт с сайтом (вход аккаунтом)
-    D.notify(cloudInfo.site ? (cloudInfo.empty ? "На счёте katya3.local закончились ИИ-талеры" : `На счёте katya3.local: ${cloudInfo.balance_text || cloudInfo.balance + " тал."}`)
-      : cloudInfo.empty ? "Заряд Катя Облака закончился" : `Заряд Катя Облака: ${cloudInfo.percent}%`, cloudInfo.site ? "Пополнить — в личном кабинете на сайте" : "Настройки → Мозг → Пополнить");
-  giftNote(cloudInfo); paidNote(cloudInfo); balBadge(cloudInfo); payWarnCheck(cloudInfo);
+  // 1.0.4 (владелец: «как на компьютере»): на телефоне больше не показываем талеры, баланс и напоминания о пополнении.
+  // Счёт по-прежнему спрашиваем молча — от него зависит выбор модели Кати. Прежние подсказки (giftNote, paidNote,
+  // balBadge, payWarnCheck) оставлены в коде, но с экрана убраны вместе с карточкой оплаты.
+  if (cloudInfo.gift && cloudInfo.gift.until) S.giftSeen = cloudInfo.gift.until;
   return cloudInfo;
 }
 /* Подарок месяца пришёл (1.0.48, владелец 20.11: «при начислении сообщать… и что если не потратят, сгорит») — один раз
@@ -422,7 +418,7 @@ const cloudWho = () => S.llm.account ? "по аккаунту " + (S.account.log
 const turnsGen = (n) => n % 10 === 1 && n % 100 !== 11 ? "ответа" : "ответов";
 const turnsWord = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "ответ" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "ответа" : "ответов"; };
 function cloudFill(c) {
-  if (!c || !$("#cl-card")) return;
+  if (!c || !$("#cl-pct") || !$("#cl-fill")) return;   // 1.0.4: карточка баланса убрана с телефона — молча выходим
   const pct = Math.max(0, Math.min(100, c.percent || 0));
   $("#cl-card").className = "card cloudc" + (c.empty ? " empty" : c.low ? " low" : "");
   const bal = c.balance_text || (c.balance != null ? String(c.balance).replace(".", ",") + " тал." : "");

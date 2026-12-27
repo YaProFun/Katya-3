@@ -318,9 +318,9 @@ async function llmStream(messages, tools, onText, signal, opt = {}) {
     if (rejected) { const again = retryRejected(msg); if (again) return again; }
     if (S.llm.cloud && r.status === 401 && await fixDeadKey(msg)) return llmStream(messages, tools, onText, signal, opt);   // ключ удалили — думаем по аккаунту
     if (S.llm.trial && [400, 403, 429, 502, 503].includes(r.status)) throw Object.assign(new Error(String(msg)), { human: true });   // проба: пределы — словами сайта
-    // 402 облака (0.82.1): на экран — полный текст с номером DW-…, голосом — коротко и без ссылки (say), под фразой — кнопка
-    // «Пополнить» (topup). Сайт до 0.82.1 полей не присылает — тогда тоже кнопка и та же короткая фраза.
-    if (S.llm.cloud && r.status === 402) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true, topup: ej.topup !== false, say: String(ej.say || "Талеры закончились. Пополнить — кнопкой на экране.") }); }
+    // 402 облака: подробный ответ сервера оставляем в журнале, а человеку говорим спокойно и без талеров (1.0.4):
+    // на телефоне, как на компьютере, нет ни баланса, ни кнопки «Пополнить».
+    if (S.llm.cloud && r.status === 402) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true, topup: true, say: "Не получилось получить ответ — попробуйте ещё раз чуть позже или проверьте мозг в настройках." }); }
     if (S.llm.cloud && [401, 403, 429, 502, 503].includes(r.status)) { cloudInfo = null; throw Object.assign(new Error(String(msg)), { human: true }); }
     if (r.status === 401) msg = "ключ не подходит (401)";
     // отчёт №117: Groq с компьютера (через VPN) работает, а с телефона — «403: Forbidden» и «413: Request too large»

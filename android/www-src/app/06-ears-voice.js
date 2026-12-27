@@ -20,7 +20,7 @@ function cloudEars() {
 }
 /* Сервер не пустил слушать (402 — талеры или заряд закончились, 429 — дневной лимит, 401/403 — ключ) — раньше было
    «Не получилось услышать: сервер распознавания ответил 402», и всё. Теперь, если у телефона есть своё распознавание,
-   слушает оно — 30 минут или до перезапуска приложения, потом снова пробуем сервер (вдруг пополнили). */
+   слушает оно — 30 минут или до перезапуска приложения, потом снова пробуем сервер. */
 let sttSysUntil = 0;
 /* Распознавание телефона (Google) — через интернет: на слабой мобильной сети (24.10, владелец: «не получилось услышать:
    нет сети для распознавания» через раз) оно обрывается, а сказанное пропадает. Теперь сбой сети — не ошибка на экране:
@@ -46,7 +46,7 @@ async function listen() {
   let server = S.stt.engine === "server" && S.stt.url ? { url: S.stt.url, key: S.stt.key || "", model: S.stt.model || "" } : null;
   if (!server && (!D.recognizer() || sttOnce)) { const c = sttOnce || cloudEars(); sttOnce = null; if (c) server = { url: c.url, key: c.key, model: "gigaam" }; }
   if (!server && Date.now() < sttNetUntil) { const c = cloudEars(); if (c) server = { url: c.url, key: c.key, model: "gigaam" }; }   // сеть Google сбоит — сервер
-  if (server && Date.now() < sttSysUntil && D.recognizer()) server = null;     // сервер не пускает (талеры) — слушает телефон
+  if (server && Date.now() < sttSysUntil && D.recognizer()) server = null;     // сервер не пускает — слушает телефон
   if (!server && !D.recognizer() && D.recognizerAny && D.recognizerAny()) D.useAnyRecognizer();   // №712: iPhone без входа — распознавание Safari
   if (!server && !D.recognizer()) {
     sttActive = false; setState("idle");
@@ -204,14 +204,12 @@ N.on("stt_error", e => {
     if (D.recognizer()) {
       sttSysUntil = Date.now() + 30 * 60e3; setState("idle"); showYou("");
       // сразу слушаем снова — уже телефоном; объяснение — всплывающей строкой (listen очищает ответ на экране)
-      toast(`${/талер|заряд|счёт|счет|закончил/i.test(why) ? "ИИ-талеры на распознавание закончились" : "Сервер распознавания сейчас не пускает"} — `
-        + "слушает сам телефон. Скажите ещё раз.", 6000);
+      toast("Сервер распознавания сейчас не пускает — слушает сам телефон. Скажите ещё раз.", 6000);
       setTimeout(() => { if (state === "idle" && !busy) listen(); }, 700);
       return;
     }
     setState("idle"); showYou("");
     showBot((why || "Сервер распознавания не пускает.") + " Своего распознавания у этого телефона нет — напишите текстом.", "err");
-    if (/ответил 402\b/.test(String(e.msg || "")) && S.llm.cloud) { showCard(payCardHtml(null, true)); payCardWire(); }
     return;
   }
   if (sttVia === "server" && e.code === -2 && STT_DOWN.test(String(e.msg || "")) && !STT_DENIED.test(String(e.msg || "")) && D.recognizer() && !heardPartial && !dict) {
