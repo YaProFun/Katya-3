@@ -1131,6 +1131,7 @@ const verCmp = (a, b) => { const x = String(a || "").split(".").map(n => parseIn
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 function newsList(from, to, all) {
   return (window.KATYA3_NEWS || []).filter(r => (!from || verCmp(r.phone, from) > 0) && verCmp(r.phone, to) <= 0)
+    .sort((a, b) => verCmp(b.phone, a.phone))     // новые сверху; при одной версии — как в файле (сортировка стабильная)
     .map(r => Object.assign({}, r, { items: (r.items || []).filter(i => (i.where || ["phone"]).includes("phone")) })).filter(r => r.items.length).slice(0, all ? 500 : 3);
 }
 function newsShow(list, all) {
@@ -1264,4 +1265,3 @@ function taskDoneCard(id) {
 let soulTab = "diary";
 $$("#soul-tabs button").forEach(b => b.onclick = () => { soulTab = b.dataset.t; $("#soul-body").dataset.edit = ""; $$("#soul-tabs button").forEach(x => x.classList.toggle("on", x === b)); renderSoul(); });
 $("#b-soul").onclick = () => { renderSoul(); openSheet("#sh-soul"); syncSoon(); };
-
