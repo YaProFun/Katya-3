@@ -394,11 +394,9 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         # 0.82.1: коротко и без ссылки (раньше — весь текст «Как пополнить» со ссылкой): где кнопка — и всё
         from cloud import low_text
         self.cloud.on_low = lambda c: self.chat.notify(low_text(c))
-        from cloud import gift_month_text
         self.cloud.on_img = self._photo_auto                # 1.1.49: облако рисует — кабинет «Фото» появляется сам (один раз)
-        self.cloud.on_gift = lambda g: self.push(self._g("Подарок месяца"), gift_month_text(g, self._ui_lang()), telegram=False)
-        from cloud import paid_text
-        self.cloud.on_paid = lambda pl, c: self.push(self._g("Счёт пополнен"), paid_text(pl, c, self._ui_lang()), telegram=False)
+        # 1.0.4: о подарке месяца и пополнении счёта на компьютере больше не уведомляем (как и на телефоне) — сами
+        # события остаются в облаке, молча
         self.cloud.on_key_gone = self._cloud_key_gone
         self.toolbox.hooks["calendars"] = self.calendars
         self.toolbox.hooks["katya3_web"] = self._katya3_web          # поиск и страницы через сервер Кати, если сеть режет

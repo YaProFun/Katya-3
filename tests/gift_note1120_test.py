@@ -43,7 +43,10 @@ ok("0,25 талера" in t and "1 декабря" in t and "сгорит" in t 
 ok("December 1" in C.gift_month_text(g, "en") and "0.25 talers" in C.gift_month_text(g, "en"), "по-английски — по-английски")
 ok("конца месяца" in C.gift_month_text({"amount": 0.25, "until": ""}), "нет даты — «до конца месяца»")
 eng = (ROOT / "core/engine.py").read_text(encoding="utf-8")
-ok("self.cloud.on_gift" in eng and '"Подарок месяца"' in eng, "компьютер: уведомление «Подарок месяца»")
+# 1.0.4 (владелец: «убрать и с ПК уведомления „Подарок месяца“ и „Счёт пополнен“»): на компьютере молчим, как на телефоне
+ok("self.cloud.on_gift" not in eng and "self.cloud.on_paid" not in eng and '"Подарок месяца"' not in eng and '"Счёт пополнен"' not in eng,
+   "компьютер: уведомлений о подарке месяца и пополнении счёта нет")
+ok(hasattr(C.Cloud, "_set"), "ядро облака на месте: подарок и пополнение приходят, но не озвучиваются")
 app = (ROOT / "android/assets/www/app.js").read_text(encoding="utf-8")
 # 1.0.4: на телефоне, как на компьютере, о подарках вслух не говорим — вызова в cloudBalance нет (функция осталась в коде)
 ok("function giftNote(" in app and "S.giftSeen = g.until" in app and "giftNote(cloudInfo)" not in app, "телефон: подарок молча запоминается, на экран не выводится")

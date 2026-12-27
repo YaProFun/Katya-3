@@ -1045,13 +1045,13 @@ class HealthMixin:
         """Заголовок и текст уведомления об ответе на жалобу."""
         what = f"«{c.get('note', '')[:60]}»"
         reply = (" " + c["reply"].strip()) if c.get("reply") else ""
-        reward = f" В благодарность — {c['reward']:g} тал. на ваш ключ." if c.get("reward") else ""
+        # 1.0.4: награду талерами в тексте не показываем — спасибо словами (как на телефоне)
         if c["status"] == "fixed":
             return (f"Ваша жалоба №{c['id']} исправлена",
-                    f"{what} — исправлено{(' в версии ' + c['fixed']) if c.get('fixed') else ''}.{reply}{reward} "
+                    f"{what} — исправлено{(' в версии ' + c['fixed']) if c.get('fixed') else ''}.{reply} "
                     "Спасибо, что помогаете делать Катя лучше!")
         if c["status"] == "work":
-            return f"Жалоба №{c['id']} — в работе", f"{what}: разработчик подтвердил и чинит.{reply}{reward} Спасибо!"
+            return f"Жалоба №{c['id']} — в работе", f"{what}: разработчик подтвердил и чинит.{reply} Спасибо!"
         if c["status"] == "no":
             return f"Ответ на жалобу №{c['id']}", f"{what}.{reply or ' Разработчик не нашёл тут ошибки.'} Спасибо, что написали!"
         return f"Ответ на жалобу №{c['id']}", f"{what}.{reply}"
