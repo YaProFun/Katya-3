@@ -114,11 +114,10 @@ function pdEstimate() {
     const wait = `Будет готов минут через ${pdN(e.wait)}, говорят ${e.voice}.`;
     let price = "";
     if (e.talers != null) {
-      price = `Обойдётся примерно в ${pdNum(Math.max(e.talers, 0.001), 3)} талера`
-        + (e.rub != null ? ` (≈ ${pdNum(Math.max(e.rub, 0.1), 1)} ₽)` : "") + (e.answers ? `, как ${e.answers} ${pdWord(e.answers, "обычный ответ", "обычных ответа", "обычных ответов")} Кати` : "") + ". ";
-    } else price = "Своя модель — облако Кати не тратится. ";
+      price = "";   // 1.0.3: цену в талерах с глаз убрали (владелец 27.12)
+    } else price = "";
     el.className = "pd-cost" + (e.short ? " bad" : e.long ? " warn" : "");
-    el.textContent = (e.short ? "На ИИ-балансе может не хватить. " : "") + price + wait + (e.long && !e.short ? " Длинный выпуск — можно заняться своими делами, я скажу, когда готово." : "");
+    el.textContent = wait + (e.long ? " Длинный выпуск — можно заняться своими делами, я скажу, когда готово." : "");
   }, 350);
 }
 

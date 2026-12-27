@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="studio/studio.css">
 <link rel="stylesheet" href="studio/sites.css">
 <link rel="stylesheet" href="studio/plugmake.css">
-<link rel="stylesheet" href="studio/node.css">
 <link rel="stylesheet" href="studio/insight.css">
 <link rel="stylesheet" href="assets/skins.css">
 <link rel="stylesheet" href="studio/theme.css">
@@ -65,9 +64,8 @@
 <nav id="nav-main">
   <div class="brand"><canvas id="brand"></canvas><div><b id="bname">YaPro_Katya_3</b><span id="bsub">голосовой ассистент</span></div>
     <button class="nav-hide" id="nav-hide" type="button" title="Спрятать меню — раздел на всю ширину (Ctrl+B)" aria-label="Спрятать меню" data-i18n-title="nav.hide.tip" data-i18n-aria-label="nav.hide" aria-controls="nav-main" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M15.5 9.5 13 12l2.5 2.5"/></svg></button></div>
-  <button class="cchip" id="nav-cloud" style="display:none" title="ИИ-баланс: на сколько хватит моделей YaPro_Katya_3. Нажмите — подробности и пополнение" data-i18n-title="nav.cloud.tip"><span data-i18n="nav.cloud">ИИ-баланс</span><em></em><i><b></b></i></button>
+  <button class="cchip" id="nav-cloud" style="display:none" title="Модели Кати на сервере: на сколько хватит. Нажмите — подробности." data-i18n-title="nav.cloud.tip"><span data-i18n="nav.cloud">Модели Кати</span><em></em><i><b></b></i></button>
   <button data-p="home" class="cur" title="Сегодня и все приложения Кати" data-i18n="nav.home" data-i18n-title="nav.home.tip">Главная</button>
-  <button data-p="node" class="nav-node" title="Нода Кати: компьютер помогает Кате отвечать другим людям, пока он вам не нужен, — и зарабатывает талеры" data-i18n="nav.node" data-i18n-title="nav.node.tip">Нода Кати<i class="ndot" id="node-dot"></i></button>
   <div class="ng" data-fold-k="Для себя" data-i18n="nav.g.self">Для себя</div>
   <button data-p="chat" title="Вся переписка с Катей — голосом и текстом" data-i18n="nav.chat" data-i18n-title="nav.chat.tip">Чат</button>
   <button data-p="calendar" data-i18n="nav.calendar">Календарь</button>
@@ -96,15 +94,15 @@
   <button data-p="team" title="Компания: сотрудники и поручения, клиенты, консультант по ссылке и бот, общий баланс" hidden data-i18n="nav.team" data-i18n-title="nav.team.tip">Компания<i class="ndot" id="team-dot"></i></button>
   <button data-p="clients" title="Клиенты: кто это, о чём договорились, следующий шаг" hidden data-i18n="nav.clients" data-i18n-title="nav.clients.tip">Клиенты<i class="ndot" id="cr-dot"></i></button>
   <button data-p="mailing" title="Рассылка: каждому своё письмо с вашей почты — клиентам, сотрудникам или по списку" hidden data-i18n="nav.mailing" data-i18n-title="nav.mailing.tip">Рассылка</button>
-  <button data-p="sites" title="Сайты: Катя делает и переделывает сайт одной фразой, публикация на имя.katya3.pro, аналитика и заявки" data-i18n="nav.sites" data-i18n-title="nav.sites.tip">Сайты</button>
-  <button data-p="sitechat" title="Консультант по ссылке: Катя отвечает людям по ссылке, QR-коду и на сайте, заявки — вам" data-i18n="nav.sitechat" data-i18n-title="nav.sitechat.tip">Консультант по ссылке</button>
+  <button data-p="sites" title="Сайты: Катя делает и переделывает сайт одной фразой, публикация на имя.katya3.local, аналитика и заявки" data-i18n="nav.sites" data-i18n-title="nav.sites.tip">Сайты</button>
+  <button data-p="sitechat" title="Консультант по ссылке: ваш персонаж отвечает людям по ссылке, QR-коду и на сайте, заявки — вам" data-i18n="nav.sitechat" data-i18n-title="nav.sitechat.tip">Консультант по ссылке</button>
   <button data-p="prompter" title="Молчаливые подсказки на встречах и переговорах" data-i18n="nav.prompter" data-i18n-title="nav.prompter.tip">Суфлёр</button>
   <button data-p="pbot" hidden title="«Бот персонажа»: персонаж отвечает людям в Telegram — лично и в группах — по своим знаниям" data-i18n="nav.pbot" data-i18n-title="nav.pbot.tip">Бот в Telegram</button>
   <!-- «Плагины» (03.11): пункт на каждый установленный плагин — его страница (studio/plugpage.js, раздел p-plg) -->
   <div class="ng" id="nav-plg-h" hidden data-fold-k="Плагины" data-i18n="nav.g.plugins">Плагины</div>
   <div class="nav-groups nav-plugins" id="nav-plugins" hidden></div>
   <button class="nav-g nav-plg nav-plg-new" id="nav-plg-new" type="button" title="Опишите словами — Катя сделает плагин и встроит его сюда" data-i18n-title="nav.plgnew.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">✦</i><span data-i18n="nav.plgnew">Создать плагин</span></button>
-  <button class="nav-g nav-plg nav-plg-all" id="nav-plg-all" type="button" title="Готовые плагины YaPro_Katya_3: Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — поставить одним нажатием" data-i18n-title="nav.plgall.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">🧩</i><span data-i18n="nav.plgall">Все плагины</span></button>
+  <button class="nav-g nav-plg nav-plg-all" id="nav-plg-all" type="button" title="Готовые плагины Катя: Художник, Переводчик, Путешествия, Рекрутер, Тендеры и другие — поставить одним нажатием" data-i18n-title="nav.plgall.tip"><i class="nav-gi emo nav-pi" aria-hidden="true">🧩</i><span data-i18n="nav.plgall">Все плагины</span></button>
   <button data-p="plg" class="sub" hidden data-i18n="nav.plg">Плагин</button>
   <button data-p="plgnew" class="sub" hidden data-i18n="nav.plgnew">Создать плагин</button>
   <div class="ng" data-fold-k="Знания" data-i18n="nav.g.knowledge">Знания</div>
@@ -126,7 +124,7 @@
   <button data-p="features" title="Что показывать: игры, встречи, радар, суфлёр — включайте только нужное" data-i18n="nav.features" data-i18n-title="nav.features.tip">Возможности</button>
   <div class="ng" data-fold-k="Связи и данные" data-i18n="nav.g.links">Связи и данные</div>
   <button data-p="devices" title="Все ваши компьютеры и телефоны — одна Катя: подключить, состояние, синхронизация" data-i18n="nav.devices" data-i18n-title="nav.devices.tip">Устройства</button>
-  <button data-p="dw" id="nav-dw" data-i18n="nav.dw">YaPro_Katya_3.pro<i class="ndot" id="dw-dot"></i></button>
+  <button data-p="dw" id="nav-dw" hidden data-i18n="nav.dw">Катя.pro<i class="ndot" id="dw-dot"></i></button>
   <button data-p="connect" data-i18n="nav.connect">Подключение</button>
   <button data-p="servers" data-i18n="nav.servers">Серверы</button>
   <button data-p="safety" data-i18n="nav.safety">Безопасность</button>
@@ -505,7 +503,7 @@
   </section>
   <section id="p-ref" class="wide">
     <h1>Рефералы</h1>
-    <p class="lead">Друзья, которых вы позвали в YaPro_Katya_3. Каждый засчитанный — звезда в вашем созвездии и талеры на счёт.
+    <p class="lead">Друзья, которых вы позвали в Катю. Каждый засчитанный — звезда в вашем созвездии.
       С приглашёнными можно переписываться и созваниваться — позовите их в «Близкие».</p>
     <div class="rf-box">
       <div class="rf-sky" id="rf-net"><div class="rf-wait">Загружаю созвездие…</div></div>
@@ -529,95 +527,6 @@
       <div class="rf-list" id="rf-list"></div>
       <p class="hint" style="max-width:62ch;margin-top:12px">Переписываться и созваниваться можно с теми, кого пригласили вы, и с тем, кто пригласил вас, — когда оба согласны:
         «Позвать в Близкие» — друг увидит приглашение и примет его или откажется.</p>
-    </div>
-  </section>
-  <!-- «Нода Кати» (0.87): компьютер сам отвечает на часть общих вопросов Сети Кати своей моделью — studio/node.js, node.css,
-       ядро core/katyanode.py (команды lnode_*), сайт server/dwrapp/katyanet.php (kind=app, /net/away, /net/leave) -->
-  <section id="p-node">
-    <h1>Нода Кати</h1>
-    <p class="lead">Пока компьютер вам не нужен, он помогает Кате отвечать другим людям — вашей моделью (Ollama, LM Studio, llama.cpp).
-      Ноде приходят только общие вопросы вроде «почему небо голубое» — без имён и личного. За каждый принятый ответ — талеры на ваш ИИ-баланс.</p>
-    <div class="dwc nd-hero" id="nd-hero" data-st="none">
-      <svg class="nd-orbit" viewBox="0 0 220 220" aria-hidden="true">
-        <g class="nd-rings"><circle cx="110" cy="110" r="46"/><circle cx="110" cy="110" r="74"/><circle cx="110" cy="110" r="102"/></g>
-        <g class="nd-peers nd-spin1"><circle cx="110" cy="36" r="4"/><circle cx="174" cy="147" r="3.2"/><circle cx="46" cy="147" r="3.6"/></g>
-        <g class="nd-peers nd-spin2"><circle cx="110" cy="8" r="3"/><circle cx="208" cy="128" r="3.6"/><circle cx="31" cy="176" r="2.8"/><circle cx="160" cy="21" r="2.6"/><circle cx="16" cy="84" r="3.2"/></g>
-        <g class="nd-links"><path d="M110 64v-28M150 133l24 14M70 133l-24 14"/></g>
-        <circle class="nd-glow" cx="110" cy="110" r="34"/>
-        <circle class="nd-core" cx="110" cy="110" r="17"/>
-      </svg>
-      <div class="nd-main">
-        <b class="nd-state" id="nd-state">Пока не нода</b>
-        <p class="nd-why" id="nd-why">Проверьте компьютер — и одной кнопкой станьте нодой.</p>
-        <div class="nd-earn" id="nd-earn" hidden><b id="nd-tal">0</b><span id="nd-tal-l">талера сегодня</span><em id="nd-cnt"></em></div>
-        <div class="actions nd-acts"><button class="btn primary" id="nd-go" disabled>Стать нодой</button><span class="hint" id="nd-go-hint">сначала — «Проверить компьютер»</span></div>
-        <p class="res" id="nd-res" role="status"></p>
-      </div>
-    </div>
-    <div class="nd-grid">
-      <div class="dwc" id="nd-check-card">
-        <div class="dh"><h3>Подходит ли мой компьютер</h3><span class="dws" id="nd-check-st">не проверен</span></div>
-        <p class="hint" id="nd-check-hint">Найду вашу модель, посмотрю видеокарту, память и питание, задам модели обычный вопрос и замерю, за сколько она отвечает. Около 10 секунд.</p>
-        <ul class="nd-checks" id="nd-checks"></ul>
-        <div class="actions" style="margin:0"><button class="btn" id="nd-check">Проверить компьютер</button></div>
-      </div>
-      <div class="dwc" id="nd-how">
-        <div class="dh"><h3>Как работать</h3></div>
-        <div class="nd-field"><span>Когда</span>
-          <div class="stabs nd-seg" id="nd-when" role="radiogroup" aria-label="Когда работать">
-            <button data-v="idle" role="radio">Когда простаивает</button><button data-v="night" role="radio">Ночью</button><button data-v="always" role="radio">Всегда</button></div>
-          <em id="nd-when-t"></em></div>
-        <div class="nd-field"><span>Сколько отдавать</span>
-          <div class="stabs nd-seg" id="nd-share" role="radiogroup" aria-label="Сколько отдавать">
-            <button data-v="low" role="radio">Немного</button><button data-v="half" role="radio">Побольше</button><button data-v="all" role="radio">Сколько попросят</button></div>
-          <em id="nd-share-t"></em></div>
-        <div class="nd-field" id="nd-model-f" hidden><span>Модель</span><select id="nd-model"></select></div>
-        <p class="hint" style="margin:6px 0 0">Сама ставится на паузу: от батареи, в игре и фильме на весь экран, когда видеокарта горячая или занята и пока вы говорите с Катей.</p>
-      </div>
-    </div>
-    <div class="nd-gives">
-      <div><b>Сети</b><p>Люди получают ответ быстро, даже когда серверы Кати заняты: каждая нода берёт часть вопросов на себя. Чем больше нод — тем устойчивее Катя.</p></div>
-      <div><b>Вам</b><p>Талеры за принятые ответы — на ИИ-баланс: ими платятся модели Кати, задачи в облаке, голоса. Начисляются раз в сутки; в деньги не выводятся.</p></div>
-      <div><b>От компьютера</b><p>Видеокарта от 16 ГБ (или Mac на Apple M от 24 ГБ), своя модель от 14 млрд, например qwen3:14b, и ответ на обычный вопрос быстрее 6 секунд. На меньших картах модели не справляются — такую ноду сеть не примет.</p></div>
-    </div>
-    <div class="nd-grid" id="nd-joined" hidden>
-      <div class="dwc">
-        <div class="dh"><h3>Счёт ноды</h3><span class="dws" id="nd-site-st">—</span></div>
-        <div class="dw-kv" id="nd-kv"></div>
-        <p class="hint" id="nd-kv-note" style="margin:0"></p>
-      </div>
-      <div class="dwc">
-        <div class="dh"><h3>Журнал</h3></div>
-        <ol class="nd-log" id="nd-log"></ol>
-        <p class="hint" style="margin:8px 0 0">Тексты чужих вопросов программа не хранит и не показывает — только сколько знаков пришло и ушло.</p>
-      </div>
-    </div>
-    <div class="nd-more">
-      <details><summary>Как это защищено</summary><ul id="nd-safe">
-        <li>Ноде уходит только текст общего вопроса — без истории разговора, памяти, имени, ключа и адреса спрашивающего. Частые имена и телефоны заменяются метками.</li>
-        <li>Личное — память, заметки, письма, деньги, здоровье, адреса, картинки, детский режим и «Для старших» — в сеть не уходит вовсе: только серверам Кати.</li>
-        <li>Правила сети подписаны ключом Кати<span id="nd-fp"></span>; программа проверяет подпись сама и без неё не работает.</li>
-        <li>Ответы нод проверяются: ссылки, номера карт и телефонов, просьбы о деньгах и коды не пропускаются; контрольные вопросы и выборочная проверка главной моделью. Плохой ответ человек не увидит — ответит сервер Кати, а доверие ноды упадёт.</li>
-        <li>Свои вопросы на свою ноду не попадают, а ноде идёт только часть того, что заплатил спрашивающий, — спрашивать самого себя с другого аккаунта невыгодно. Ушли и подключились заново — доверие то же.</li>
-        <li>Ничего не начнётся без вашей кнопки; «Выключить» — сразу, вопросы тут же отвечает сервер Кати.</li></ul></details>
-      <details id="nd-pay"><summary>Правила начисления</summary><div id="nd-pay-body" class="hint">Появятся, когда программа получит подписанные правила сети.</div></details>
-      <details id="nd-srv"><summary>Сервер на Ubuntu с видеокартами — тоже нода</summary>
-        <p class="hint">Отдельной «версии для сервера» нет и не нужно: Катя на сервер не ставится. Команда отсюда сама поставит
-          на сервер всё нужное — драйвер NVIDIA, модель и службу ноды. Несколько видеокарт — каждая работает своей копией модели.</p>
-        <ol class="nd-steps">
-          <li><b>Получите команду</b>Здесь, на этом компьютере. Команда действует 2 часа.
-            <div class="actions" style="margin:6px 0 0"><button class="btn" id="nd-inv">Получить команду</button><button class="btn" id="nd-inv-copy" hidden>Скопировать</button></div>
-            <div class="dw-path" id="nd-inv-cmd" hidden style="margin-top:8px;user-select:all;word-break:break-all"></div></li>
-          <li><b>Вставьте её в терминал сервера и нажмите Enter</b>За самим сервером или по SSH: <code>ssh имя@адрес-сервера</code>.
-            Спросит пароль — это пароль от сервера. В первый раз скачается около 26 ГБ: от получаса до часа.</li>
-          <li><b>Дождитесь «готово — узел подключён»</b>Сервер появится здесь со словами «ждёт допуска»: владелец Катя
-            проверяет новые ноды, обычно в течение дня. Дальше сервер работает сам, пока включён, — и после перезагрузки тоже.</li>
-        </ol>
-        <ul class="nd-srvs" id="nd-srv-list" hidden aria-label="Мои серверы-ноды"></ul>
-        <p class="hint">Нужно: Ubuntu 22.04 или 24.04, видеокарта NVIDIA от 16 ГБ памяти (лучше 24 ГБ), 32 ГБ оперативной памяти,
-          60 ГБ на диске, интернет от 50 Мбит/с. Белый IP и открытые порты не нужны. Проверить сервер:
-          <code>sudo katya3-worker status</code>.</p></details>
-      <div class="actions" id="nd-leave-row" hidden style="margin:14px 0 0"><button class="btn small danger" id="nd-leave">Перестать быть нодой</button><span class="hint">ключ ноды сотрётся; накопленные талеры останутся</span></div>
     </div>
   </section>
   <section id="p-lessons" class="wide">
@@ -1724,8 +1633,8 @@
       <div class="dwc hero" id="dwc-acc">
         <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><h3>Аккаунт katya3.pro</h3><span class="dws" id="dws-acc">—</span></div>
         <div id="dw-acc-out">
-          <p class="hint">Подключили — и всё настроится само: модели Кати с зарядом в талерах, Знания (ваши документы и публичная библиотека), распознавание речи на сервере для слабых компьютеров. Пароль не сохраняется.</p>
-          <ol class="dw-steps"><li>Аккаунта нет — он и не нужен: <a href="#" data-free>«Подключить мозг Кати»</a> — без регистрации, на счёте сразу подарок.</li><li>Логин и пароль — только если команда Катя сама создала вам аккаунт (например, для организации). Регистрации на сайте нет, и ничего на почту не приходит — если вы не получали логин от нас, вход не нужен.</li></ol>
+          <p class="hint">Подключили — и всё настроится само: Знания (ваши документы и публичная библиотека), распознавание речи на сервере для слабых компьютеров. Пароль не сохраняется.</p>
+          <ol class="dw-steps"><li>Аккаунт нужен только для синхронизации устройств и «Знаний».</li><li>Логин и пароль — только если команда Катя сама создала вам аккаунт (например, для организации). Регистрации на сайте нет, и ничего на почту не приходит — если вы не получали логин от нас, вход не нужен.</li></ol>
           <div class="actions" style="margin:0;flex-wrap:wrap">
             <input type="text" id="dw-login" placeholder="логин" autocomplete="username" style="flex:1;min-width:130px">
             <input type="password" id="dw-pass" placeholder="пароль" autocomplete="current-password" style="flex:1;min-width:130px">
@@ -1746,9 +1655,9 @@
           <div style="display:flex;align-items:baseline;gap:12px"><span class="dw-big" id="dw-pct">—</span><span class="hint" id="dw-turns" style="margin:0"></span></div>
           <div class="dw-bar"><i id="dw-fill" style="width:0"></i></div>
           <p class="hint" id="dw-cloud-who" style="margin:4px 0 10px"></p>
-          <div class="actions" style="margin:0"><button class="btn primary" id="dw-cloud-use" style="display:none">Отвечать моделями YaPro_Katya_3</button><span style="flex:1"></span><button class="btn" id="dw-topup">Пополнить</button></div>
+          <div class="actions" style="margin:0"><button class="btn primary" id="dw-cloud-use" style="display:none">Отвечать моделями YaPro_Katya_3</button></div>
         </div>
-        <div id="dw-cloud-off"><p class="hint">Модели на сервере Кати: думать может слабый компьютер, заряд — в талерах. Подключатся сами после входа в аккаунт.</p>
+        <div id="dw-cloud-off"><p class="hint">Модели на сервере: думать может и слабый компьютер. Подключатся сами после входа в аккаунт.</p>
           <div class="actions" id="dw-cloud-acc" style="margin:0 0 8px;display:none"><button class="btn primary" id="dw-cloud-go">Подключить модели YaPro_Katya_3</button></div>
           <details><summary class="hint" style="cursor:pointer">Есть код из 6 цифр с другого устройства или ключ dw-…</summary>
             <div class="actions" style="margin:8px 0 0"><input type="text" id="dw-key" placeholder="123 456 или dw-xxxxxx-xxxxxx-…" style="flex:1;min-width:220px"><button class="btn" id="dw-key-go">Подключить</button></div></details></div>
@@ -1790,20 +1699,8 @@
       </div>
       <div class="dwc" id="dwc-ref">
         <div class="dh"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M18 8v6M15 11h6"/></svg><h3>Рефералы</h3><span class="dws" id="dws-ref">—</span></div>
-        <p class="hint" id="dw-ref-text">Поделитесь Катя — подарки талерами и вам, и другу.</p>
+        <p class="hint" id="dw-ref-text">Поделитесь Катя с друзьями — по ссылке или коду.</p>
         <div class="actions" style="margin:0"><button class="btn primary" id="dw-ref-open">Открыть «Рефералы»</button></div>
-      </div>
-      <div class="dwc" id="dwc-lnet">
-        <div class="dh"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17.5" r="2.2"/><circle cx="19" cy="17.5" r="2.2"/><path d="M10.9 6.9 6.1 15.6M13.1 6.9l4.8 8.7M7.3 17.5h9.4"/></svg><h3>Сеть Кати</h3><span class="dws" id="dws-lnet">—</span></div>
-        <p class="hint">Люди отдают свои видеокарты — и на общие вопросы иногда отвечает компьютер другого человека, а он за это получает талеры. Правила, курс и допуск задаёт только владелец Катя; правила подписаны сайтом Кати, ключ — у владельца.</p>
-        <div class="switch"><div>Пускать мои общие вопросы в Сеть Кати<span>Узлу уходит только текст самого вопроса вроде «почему небо голубое» — без истории разговора, памяти, вашего ключа и имени аккаунта. Вопросы, похожие на личные (память, заметки, письма, деньги, близкие, здоровье, суд, адрес, имена людей и городов посреди фразы), фото, детский режим и «Для старших» — только серверу Кати. Телефоны и почты в вопросе заменяются метками, но фильтр узнаёт не всё — личного в таких вопросах лучше не писать. Ответ узла со ссылками, номерами или просьбами о деньгах не принимается, а по его ответу программа выполняет только безопасные действия (поиск, погода, время). Выключено — всё отвечает сервер Кати.</span></div><label class="tg"><input type="checkbox" id="dw-ln-share"><i></i></label></div>
-        <p class="hint" id="dw-ln-rules" style="margin:8px 0 0"></p>
-        <div id="dw-ln-mine" hidden>
-          <div class="dw-kv" id="dw-ln-kv" style="margin-top:10px"></div>
-          <div class="switch" style="border:0;padding:8px 0 0"><div>Не брать задания<span>Пауза для всех моих узлов — например, когда компьютер нужен для игр. Снимите — узел снова отвечает.</span></div><label class="tg"><input type="checkbox" id="dw-ln-pause"><i></i></label></div>
-        </div>
-        <div class="actions" style="margin:10px 0 0"><button class="btn primary" id="dw-ln-node">Стать нодой — «Нода Кати»</button><span style="flex:1"></span><button class="btn" id="dw-ln-trust" hidden>Доверять новому ключу</button></div>
-        <p class="res" id="dw-ln-res"></p>
       </div>
     </div>
     <details class="dw-more" id="dw-more">
@@ -1860,7 +1757,7 @@
 
   <section id="p-connect">
     <h1>Подключение</h1>
-    <div class="prof on acc-go-dw" id="acc-goto" style="padding:14px 18px;margin-bottom:22px">
+    <div class="prof on acc-go-dw" id="acc-goto" hidden style="padding:14px 18px;margin-bottom:22px">
       <p class="hint" style="margin:0;flex:1">Вход аккаунтом katya3.pro, модели, Знания и синхронизация — в разделе «YaPro_Katya_3.pro».</p>
       <button class="btn" id="acc-goto-btn">Открыть «YaPro_Katya_3.pro»</button>
     </div>
@@ -2040,7 +1937,7 @@
       <div id="ob-on" style="display:none">
         <div class="actions" style="margin:0 0 10px"><span class="res ok" id="ob-state"></span></div>
         <div class="switch"><div>Искать ответы во всём хранилище<span id="ob-search-st">Выключено — ассистент видит только свою папку YaPro_Katya_3.</span></div><label class="tg"><input type="checkbox" id="ob-search"><i></i></label></div>
-        <div class="switch"><div>Всё хранилище — одинаковое на всех компьютерах<span>Работа и дом: заметки Obsidian (тексты .md) синхронизируются через облако Кати — где правили позже, та версия и остаётся; правили в двух местах сразу — рядом сохранится копия «(конфликт…)», удалённое уходит в корзину Obsidian. Включите на каждом компьютере (нужен тот же вход или ключ Кати). Картинки и вложения пока не переносятся. Папка KATYA3 синхронизируется всегда.</span></div><label class="tg"><input type="checkbox" id="ob-all"><i></i></label></div>
+        <div class="switch"><div>Всё хранилище — одинаковое на всех компьютерах<span>Работа и дом: заметки Obsidian (тексты .md) синхронизируются через ваш аккаунт — где правили позже, та версия и остаётся; правили в двух местах сразу — рядом сохранится копия «(конфликт…)», удалённое уходит в корзину Obsidian. Включите на каждом компьютере (нужен тот же вход или ключ Кати). Картинки и вложения пока не переносятся. Папка KATYA3 синхронизируется всегда.</span></div><label class="tg"><input type="checkbox" id="ob-all"><i></i></label></div>
         <div class="actions" style="margin:10px 0 0">
           <span style="flex:1"></span>
           <button class="btn" id="ob-open">Открыть в Obsidian</button><button class="btn" id="ob-sync">Синхронизировать</button><button class="btn" id="ob-off">Отключить</button>
@@ -2166,7 +2063,7 @@
         <div class="bn-act"><button class="btn small" id="bn-test" type="button">Проверить</button><button class="btn small" id="bn-change" type="button" aria-expanded="false" aria-controls="br-change">Сменить мозг</button></div></div>
       <div class="bn-warn" id="bn-warn" hidden><span id="bn-warn-t"></span><button class="btn small primary" id="bn-fix" type="button"></button><button class="btn small" id="bn-keep" type="button" hidden>Оставить ключ</button></div>
     </div>
-    <div class="cloudc" id="cloud-card" style="display:none">
+    <div class="cloudc" id="cloud-card" style="display:none" hidden>
       <div class="cc-h"><div><b>ИИ-баланс · модели YaPro_Katya_3</b><span id="cc-sub"></span></div><div class="cc-pct" id="cc-pct"></div></div>
       <div class="cc-bar"><i id="cc-fill"></i></div>
       <div class="cc-f"><span id="cc-turns"></span><span class="cc-act"><button class="btn small primary" id="cc-top">Пополнить</button>
@@ -2242,13 +2139,13 @@
     <div class="br-change" id="br-change">
     <h2 class="bc-h">Где будет думать ассистент</h2>
     <div class="wz" id="wz">
-      <button class="wtile easy" data-w="dwkey"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Подключить мозг YaPro_Katya_3</b><span>Проще всего: модели Кати без регистрации, на старте подарок — или аккаунт katya3.pro, ключ, код с телефона</span></button>
+      <button class="wtile easy" data-w="dwkey" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Подключить мозг YaPro_Katya_3</b><span>Проще всего: модели Кати без регистрации, на старте подарок — или аккаунт katya3.pro, ключ, код с телефона</span></button>
       <button class="wtile" data-w="local"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><b>На этом компьютере</b><span>Ollama или LM Studio — бесплатно и без интернета</span></button>
       <button class="wtile" data-w="server"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><b>Сервер компании или дома</b><span>vLLM, Ollama, llama.cpp на другом компьютере — нужен только адрес</span></button>
       <button class="wtile" data-w="cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg><b>Ключ любимого сервиса</b><span>OpenAI, Claude, OpenRouter, DeepSeek или любой сервис по адресу — своим ключом</span></button>
     </div>
 
-    <div class="wpanel" id="w-dwkey">
+    <div class="wpanel" id="w-dwkey" hidden>
       <h3>Модели YaPro_Katya_3</h3>
       <div class="dk-have" id="dk-have"><b>YaPro_Katya_3 уже есть на телефоне или другом компьютере?</b>
         <span>Не отправляйте новую заявку — введите код с того устройства: тогда память, заметки, блокнот и счёт будут общими. Код там: «Мозг» → «Добавить устройство».</span>
@@ -2913,7 +2810,7 @@
   <h2>Привет! Я — <span class="wn">Катя</span></h2>
   <p class="sub" id="wlc-sub">Спросите о чём-нибудь — нажмите или скажите вслух: «<span class="wn">Катя</span>, …»</p>
   <div class="wq" id="wlc-qs" role="group" aria-label="Первый вопрос"></div>
-  <div class="wbrain" id="wlc-brain" hidden><div><b>Сначала — мозг: кто будет думать</b><span id="wlc-brain-t">Бесплатно: облако Кати по входу или своя модель на компьютере (Ollama, LM Studio).</span></div><button class="btn primary" data-go="brain">Подключить</button></div>
+  <div class="wbrain" id="wlc-brain" hidden><div><b>Сначала — мозг: кто будет думать</b><span id="wlc-brain-t">Бесплатно: своя модель на компьютере (Ollama, LM Studio) или ключ любимого сервиса.</span></div><button class="btn primary" data-go="brain">Подключить</button></div>
   <div class="wans" id="wlc-ans" hidden aria-live="polite"><i class="wans-ava" aria-hidden="true"></i><p></p></div>
   <div class="actions"><button class="btn link" id="wlc-intro" title="Персонаж сам расскажет о себе голосом и проверит микрофон">👋 Познакомиться голосом</button><span class="grow"></span><button class="btn" id="wlc-later">Позже</button><button class="btn primary" id="wlc-done" hidden>Готово</button></div>
   <p class="wlegal" id="wlc-legal">Пользуясь Катя, вы принимаете <a href="https://katya3.pro/dwrapp/terms" target="_blank" rel="noopener">Условия использования</a> и <a href="https://katya3.pro/dwrapp/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>. Анонимный пульс выключается в «О программе».</p>
@@ -3089,7 +2986,6 @@
 <script src="studio/company.js"></script>
 <script src="studio/plugmake.js"></script>
 <script src="studio/ideas.js"></script>
-<script src="studio/node.js"></script>
 <script src="studio/insight.js"></script>
 </body>
 </html>

@@ -2,7 +2,9 @@
 чтобы и было, но не мелькало лишний раз без необходимости». Разделы не пропали, а ушли вкладками в соседние:
 «Обучение» (Неделя с Катей, Видеоуроки, Вопрос — ответ, Что я умею) — один пункт внизу; «Память и душа» (Память, Дневник,
 Душа, Конституция, Обо мне); «Семья» — вкладкой «Платежей» («+ Семья», пока не включена); «Рефералы» — вкладкой
-«YaPro Katya_3.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»)."""
+«YaPro Katya_3.pro»; «Для ребёнка» и «Для старших» — в меню только включённый режим (выбор — «Главная» и «Возможности»).
+27.12 (после ребрендинга 1.0.3): «Идеи Кати» скрыты из меню и с «Главной»; «Катя.pro» тоже скрыт, поэтому «Рефералы» —
+свой пункт меню (а не вкладка «Катя.pro»); «Обучение» осталось внизу, перед «О программе»."""
 import os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -36,7 +38,8 @@ with sync_playwright() as p:
     for gone in ("lessons", "qa", "tricks", "diary", "family", "ref", "kids", "senior"):
         ok(gone not in vis, f"в меню нет отдельного «{gone}»")
     ok("#Обучение" not in vis and "#Режимы Кати" not in vis, f"пустые заголовки групп («Обучение», «Режимы Кати») — прочь: {vis}")
-    ok(vis.index("course") > vis.index("insight") and vis.index("course") < vis.index("ideas"), "«Обучение» — внизу, рядом с «Идеями Кати»")
+    ok(vis.index("course") > vis.index("insight") and vis.index("course") > vis.index("safety") and "ideas" not in vis,
+       "«Обучение» — внизу (после «Безопасности»); «Идей Кати» в меню нет — скрыты при ребрендинге")
     ok(pg.inner_text('nav button[data-p="course"]').strip() == "Обучение" and pg.inner_text('nav button[data-p="memory"]').strip() == "Память и душа",
        "названия пунктов: «Обучение», «Память и душа»")
     ok(len([x for x in vis if not x.startswith("#")]) <= 38, f"пунктов в меню — 38 (было 45): {len(vis)}")
@@ -89,10 +92,11 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('nav button[data-p=pay] .ndot')].some(x => x.classList.contains('on'))"),
        "зовут в семью — точка у «Платежей» слева")
 
-    # «YaPro Katya_3.pro» + «Рефералы»
-    pg.click('nav button[data-p="dw"]'); pg.wait_for_timeout(200)
-    tabs = pg.evaluate("[...document.querySelectorAll('#p-dw > .ntabs button[data-go]')].filter(x => x.offsetParent).map(x => x.dataset.go)")
-    ok(tabs == ["dw"] and pg.is_visible("#p-dw .nmore-b"), f"«YaPro Katya_3.pro» — «Рефералы» в «Ещё»: {tabs}")
+    # «Рефералы» — свой пункт меню (27.12: «Катя.pro» скрыт, вкладки «Ещё» у него больше нет)
+    ok(pg.evaluate("document.querySelector('#nav-dw').hidden") and not pg.evaluate("!!document.querySelector('#p-dw > .ntabs button[data-go=ref]')"),
+       "«Катя.pro» скрыт, «Рефералы» — не вкладка «Ещё»")
+    ok(pg.evaluate("(() => { const x = document.querySelector('nav button[data-p=ref]'); return !!x && !x.hidden; })()"),
+       "«Рефералы» — отдельный пункт меню (виден, когда раздел показан; в наборе «Для себя» прячется)")
     q = pg.evaluate("() => { fdIndex(); FD.at = 0; return fdIndex().filter(o => o.p === 'tricks' || o.p === 'ref' || o.p === 'soul').map(o => o.p); }")
     ok({"tricks", "ref", "soul"} <= set(q), f"спрятанные в «Ещё» находятся поиском: {sorted(set(q))}")
 

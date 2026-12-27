@@ -64,9 +64,8 @@ def plugin_expand(cfg):
     cl = cfg.get("_cloud") or {}
     if cl.get("base") and cl.get("key") and d.parent == BUILTIN_DIR:    # Legasy Brain 🧠 — только встроенным плагинам
         env["KATYA3_CLOUD_URL"], env["KATYA3_CLOUD_KEY"] = str(cl["base"]), str(cl["key"])
-        try:                                            # №1377: путь к сайту — тот же, что у ядра (переехал, дома — напрямую)
+        try:                                            # №1377: путь к сайту — тот же, что у ядра (дома — напрямую)
             import net
-            env["KATYA3_CLOUD_URL"] = net.moved_url(str(cl["base"]))
             home = net.home_of(str(cl["base"]))
             if home:
                 env["KATYA3_CLOUD_LAN"] = json.dumps(home)

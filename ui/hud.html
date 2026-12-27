@@ -1604,7 +1604,7 @@ core.on("hello", d => {
 })
 .on("answer", e => {
   showCap(null, capText(e.text)); if (e.done) hideCapLater(Math.min(60000, 6000 + e.text.length * 70));   // №756: длинный — до минуты (≈ 850 знаков в минуту)
-  if (e.done && e.topup) topupBtn();
+  // 1.0.3: кнопка «Пополнить» в ответе убрана — модели на сервере при нехватке просто не отвечают, «Мозг» подскажет «Проверить»
   if (e.done && e.sources && e.sources.length) {   // ответ по документам — источники кнопками: нажать — открыть файл
     const box = document.createElement("div"); box.className = "srcs";
     e.sources.forEach(x => { const b = document.createElement("button"); b.title = "Открыть: " + (x.label || x.name);
@@ -1756,7 +1756,7 @@ core.on("own_slow", e => { ownSlow = !!(e && e.on); });
 function cloudBtn() {
   const el = $("health"); if (el.querySelector("button.cloud")) return;
   const b = document.createElement("button"); b.className = "stop cloud"; b.type = "button"; b.textContent = "Ответить через Катю";
-  b.title = "Этот вопрос — облаку Кати, один раз. Своя модель останется выбранной";
+  b.title = "Этот вопрос — моделям Кати на сервере, один раз. Своя модель останется выбранной";
   b.onclick = (ev) => { ev.stopPropagation(); ownSlow = false; core.call("ask_cloud").catch(() => {}); health(""); };
   el.appendChild(b);
 }
@@ -1921,7 +1921,8 @@ const studioToggle = (page) => { const a = api(); if (!a) return; if (a.toggle_s
 $("b-set").onclick = () => { const a = api(); if (a) a.open_settings(); };
 /* Катя Облако: заряд на исходе — мягкая строка в виджете (нажать — студия, «Мозг») */
 core.on("cloud", c => {
-  const el = $("cloudlow"), show = c && c.connected && c.active && (c.low || c.empty || c.frozen);
+  // 1.0.3: баланс в талерах и «пополнить» с глаз убраны (владелец 27.12) — строка больше не всплывает
+  const el = $("cloudlow"), show = false && c && c.connected && c.active && (c.low || c.empty || c.frozen);
   el.className = show ? "on" + (c.empty || c.frozen ? " empty" : "") : "";
   el.textContent = !show ? "" : c.frozen ? (c.site ? "Доступ к ИИ на сайте приостановлен" : "Ключ Кати приостановлен")
     : c.empty ? (c.site ? window.t("hud.bal.empty_site") : window.t("hud.bal.empty"))
@@ -2150,7 +2151,7 @@ function updTitle() {
   const a = UPD.avail, cur = CUR_VER ? `Сейчас версия ${CUR_VER}` : "";
   $("b-upd").title = a ? `${cur ? cur + " · " : ""}доступна ${a.version} — нажмите, чтобы обновить` : `${cur ? cur + ". " : ""}Обновления — проверить и обновить одним нажатием`;
 }
-/* «Скачиваю 0.82.2 — 45 % (с katya3.pro)» — честная подпись вместо «Проверяю обновления…» на минуты */
+/* «Скачиваю 1.0.3 — 45 % (откуда качаем)» — честная подпись вместо «Проверяю обновления…» на минуты */
 function updDl(d) {
   const u = $("upd"); u.classList.add("on"); u.onclick = null; clearTimeout(window._updMsgT);
   u.textContent = `Скачиваю ${d.version} — ${Math.max(0, Math.min(100, d.pct | 0))} %` + (d.from ? ` (с ${d.from})` : "");
@@ -2168,9 +2169,9 @@ function showUpd(u) {
     $("upd").textContent = `Обновление до ${f.version} не установилось — нажмите, чтобы открыть установщик`;
     $("upd").onclick = async () => {
       const x = api(); if (!x) return;
-      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте Катя ${f.version} с katya3.pro и запустите установщик`; return; }
+      if (typeof x.run_installer !== "function") { $("upd").textContent = `Скачайте Катя ${f.version} с github.com/YaProFun/Katya-3/releases и запустите установщик`; return; }
       const r = await x.run_installer(f.path).catch(e => ({ ok: false, error: e.message }));
-      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте Катя ${f.version} с katya3.pro`;
+      $("upd").textContent = r.ok ? "Установщик открыт — следуйте его шагам" : `Не получилось: ${r.error}. Скачайте Катя ${f.version} с github.com/YaProFun/Katya-3/releases`;
     };
     return;
   }

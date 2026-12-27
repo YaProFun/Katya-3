@@ -2,12 +2,12 @@
 # Катя на любом Linux — не только Ubuntu: Arch, Manjaro, Omarchy, EndeavourOS, Fedora, openSUSE, ALT, Void, Debian, Mint…
 # (вопросы 19.10: «На линуксе только на Ubuntu встаёт? У меня Omarchy на арче», «install on altlinux»).
 #
-#   curl -fsSL https://raw.githubusercontent.com/dwr-git/katya3-app/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/YaProFun/Katya-3/main/install.sh | bash
 #   bash install.sh [--yes] [--no-deps] [--deb ФАЙЛ] [--remove] [--dry-run]
 #
 # Что делает: 1) ставит системные библиотеки окна и звука (GTK 3, WebKit2GTK, PyGObject, PulseAudio/PipeWire) менеджером
-# пакетов вашей системы — покажет команду и спросит; 2) скачивает тот же пакет, что для Ubuntu (katya3-assistant_all.deb,
-# с katya3.local с проверкой sha256, запасной — GitHub) и раскладывает его файлы по тем же местам (/opt/katya3, меню
+# пакетов вашей системы — покажет команду и спросит; 2) скачивает тот же пакет, что для Ubuntu (katya3-assistant_X.Y.Z_all.deb,
+# с GitHub — карта обновлений YaPro-Katya3-latest.json с проверкой sha256, запасной путь — GitHub API) и раскладывает его файлы по тем же местам (/opt/katya3, меню
 # приложений, значки); 3) готовит окружение Python (/opt/katya3/katya3-env — библиотеки качает uv) и модель имён.
 # На Debian, Ubuntu, Mint и других с dpkg — просто ставит пакет через apt (зависимости и обновления — как обычно).
 # Удалить: bash install.sh --remove (ваши настройки и заметки остаются в ~/.config/katya3 и ~/Документы/YaPro_Katya_3).
@@ -30,11 +30,11 @@ done
 
 ROOTDIR="${KATYA3_ROOT_DIR:-}"            # проверки: ставить не в /, а в эту папку
 OSREL="${KATYA3_OS_RELEASE:-/etc/os-release}"
-LATEST="${KATYA3_LATEST:-https://katya3.local/dwrapp/latest.json}"
-GH="https://github.com/dwr-git/katya3-app/releases/latest/download/katya3-assistant_all.deb"
-say()  { printf '\033[1;35mYaPro_Katya_3:\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33mYaPro_Katya_3:\033[0m %s\n' "$*" >&2; }
-die()  { printf '\033[1;31mYaPro_Katya_3:\033[0m %s\n' "$*" >&2; exit 1; }
+LATEST="${KATYA3_LATEST:-https://github.com/YaProFun/Katya-3/releases/latest/download/YaPro-Katya3-latest.json}"
+GHREL="${KATYA3_GHREL:-https://api.github.com/repos/YaProFun/Katya-3/releases/latest}"   # запасной путь: GitHub API назовёт файл .deb свежего выпуска
+say()  { printf '\033[1;35mКатя:\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33mКатя:\033[0m %s\n' "$*" >&2; }
+die()  { printf '\033[1;31mКатя:\033[0m %s\n' "$*" >&2; exit 1; }
 
 if [ "$(id -u)" -eq 0 ] || [ -n "$ROOTDIR" ]; then SUDO=""; else
   command -v sudo >/dev/null 2>&1 && SUDO="sudo" || { command -v doas >/dev/null 2>&1 && SUDO="doas" || die "нужны права администратора: запустите от root или поставьте sudo"; }
@@ -146,19 +146,44 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 if [ -z "$DEB" ]; then
   say "скачиваю Катя…"
   [ "$DRY" = 1 ] && { say "(проверка: дальше — скачать, разложить, подготовить окружение)"; exit 0; }
-  python3 - "$LATEST" "$GH" "$TMP" <<'PY' || die "не скачался пакет Катя — проверьте интернет (нужны katya3.local или github.com)"
+  python3 - "$LATEST" "$GHREL" "$TMP" <<'PY' || die "не скачался пакет Катя — проверьте интернет (нужен github.com)"
 import hashlib, json, os, sys, urllib.parse, urllib.request
-latest, gh, tmp = sys.argv[1:4]
-want, name, url = "", "katya3-assistant_all.deb", gh
+latest, ghrel, tmp = sys.argv[1:4]
+want, name, url = "", "", ""
+rel = {}
+
+
+def gh_release():
+    """Свежий выпуск через GitHub API: адрес и имя файла .deb (или пусто)."""
+    req = urllib.request.Request(ghrel, headers={"User-Agent": "Katya3-Installer", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
 try:
     with urllib.request.urlopen(latest, timeout=20) as r:
         L = json.load(r)
     if L.get("deb"):
-        name, want = L["deb"], L.get("sha256", "")
+        name, want = L["deb"].rsplit("/", 1)[-1], L.get("sha256", "")
         url = urllib.parse.urljoin(latest, L["deb"])
 except Exception as e:
-    print(f"   latest.json недоступен ({e}) — беру с GitHub", file=sys.stderr)
-for u in [url] + ([gh] if url != gh else []):
+    print(f"   карта обновлений недоступна ({e}) — беру свежий выпуск через GitHub API", file=sys.stderr)
+if not url:
+    try:
+        rel = gh_release()
+        cand = [a for a in rel.get("assets", []) if a.get("name", "").endswith("_all.deb")]
+        cand.sort(key=lambda a: (not a["name"].startswith("katya3-assistant_"), a["name"]))
+        if cand:
+            url, name = cand[0]["browser_download_url"], cand[0]["name"]
+            dg = (cand[0].get("digest") or "")
+            want = dg.split(":", 1)[1] if dg.startswith("sha256:") else ""
+        else:
+            print(f"   в выпуске {rel.get('tag_name', '?')} нет файла .deb", file=sys.stderr)
+    except Exception as e:
+        print(f"   GitHub API недоступен ({e})", file=sys.stderr)
+if not url:
+    sys.exit(1)
+for u in [url]:
     try:
         h, dst = hashlib.sha256(), os.path.join(tmp, "katya3.deb")
         with urllib.request.urlopen(u, timeout=60) as r, open(dst, "wb") as f:
@@ -168,11 +193,10 @@ for u in [url] + ([gh] if url != gh else []):
                     break
                 f.write(b); h.update(b)
         if want and h.hexdigest() != want:
-            if u == gh:
-                print("   на GitHub, видимо, версия новее, чем на сайте — ставлю её (сумму сверить не с чем)", file=sys.stderr)
-            else:
-                print("   контрольная сумма не совпала — пробую другой адрес", file=sys.stderr); continue
-        print("   " + u.rsplit("/", 1)[-1], file=sys.stderr)
+            print("   контрольная сумма не совпала — файл не ставлю", file=sys.stderr); sys.exit(1)
+        if not want:
+            print("   сумму сверить не с чем (её нет в карте обновлений)", file=sys.stderr)
+        print("   " + (name or u.rsplit("/", 1)[-1]), file=sys.stderr)
         sys.exit(0)
     except Exception as e:
         print(f"   {u}: {e}", file=sys.stderr)

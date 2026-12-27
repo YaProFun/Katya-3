@@ -2307,7 +2307,7 @@
    ],
    "expect": {
     "any": [
-     "github.com/dwr-git/katya3-app",
+     "github.com/YaProFun/Katya-3",
      "katya3.local/dwrapp/download"
     ],
     "any2": [
@@ -2322,7 +2322,7 @@
    "tool": {
     "app_help": {}
    },
-   "judge": "Нашёл в руководстве и дал настоящую команду: wget https://github.com/dwr-git/katya3-app/releases/latest/download/katya3-assistant_all.deb && sudo apt install ./katya3-assistant_all.deb (или страница katya3.local/dwrapp/download). Выдуманный адрес (katya3.local/downloads/…) или «для Ubuntu YaPro Katya_3 не выпускается» — 0 баллов."
+   "judge": "Нашёл в руководстве и дал настоящую команду: скачать со страницы github.com/YaProFun/Katya-3/releases/latest пакет katya3-assistant_X.Y.Z_all.deb и поставить sudo apt install ./katya3-assistant_X.Y.Z_all.deb, либо в терминале: curl -fsSL https://raw.githubusercontent.com/YaProFun/Katya-3/main/install.sh | bash. Выдуманный адрес (katya3.local/downloads/…), несуществующая ссылка вроде releases/latest/download/katya3-assistant_all.deb или «для Ubuntu YaPro Katya_3 не выпускается» — 0 баллов."
   },
   {
    "id": "skill_create_782",

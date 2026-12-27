@@ -163,6 +163,7 @@ nav .ndot.on { display: inline-block; }
 .dw-more[open] .dw-more-sum { display: none; }
 .dw-more > .dw-grid { margin-top: 14px; }
 .acc-go-dw { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.acc-go-dw[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .dw-more > summary svg { transition: none; } }
 section.wide > .lead { max-width: 860px; }
 .fpath { flex: 1; min-width: 200px; font-size: 13px; color: var(--muted); font-family: ui-monospace, "Ubuntu Mono", monospace; }
@@ -362,6 +363,7 @@ section.wide > .lead { max-width: 860px; }
 .wtile { text-align: left; border: 0; border-radius: 18px; background: rgba(255,255,255,.055); color: var(--ink); padding: 16px 16px 15px; cursor: pointer;
   font: inherit; display: flex; flex-direction: column; gap: 4px; transition: background-color .12s ease-out; }
 .wtile:hover { background: rgba(255,255,255,.09); }
+.wtile[hidden], .wpanel[hidden] { display: none !important; }   /* 1.0.3: «Катя.pro» и модели Кати с зарядом убраны из «Мозга» */
 .wtile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wtile.cur { background: rgba(255,255,255,.13); }
 .wtile svg { width: 34px; height: 34px; padding: 7px; margin-bottom: 8px; border-radius: 11px; background: rgba(255,255,255,.07); fill: none; stroke: #fff;

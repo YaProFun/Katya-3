@@ -66,7 +66,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("(() => { const m = document.querySelector('nav button[data-p=music]'), d = document.querySelector('nav button[data-p=docs]'); return m.nextElementSibling === d && d.textContent.trim() === 'Мои файлы'; })()"),
        "в меню — «Мои файлы» сразу под «Музыкой» («Для себя»)")
     pg.evaluate("() => { lastAccount = { logged_in: true, login: 'roman', user: { login: 'roman' } }; mfSite(); }")
-    ok("Знания на katya3.local" in pg.inner_text("#mf-box") and "roman" in pg.inner_text("#kn-site"), "вошли в аккаунт — «Знания» сайта в том же списке")
+    ok("Знания на katya3.pro" in pg.inner_text("#mf-box") and "roman" in pg.inner_text("#kn-site"), "вошли в аккаунт — «Знания» сайта в том же списке")
     if SHOTS: pg.screenshot(path=str(Path(SHOTS) / "studio-docs.png"), full_page=True)
     pg.evaluate("() => { _folders = []; _files = []; loadDocs(); }"); pg.wait_for_timeout(300)
     pg.evaluate("() => { lastAccount = null; mfSite(); }")

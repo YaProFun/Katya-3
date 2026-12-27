@@ -77,7 +77,7 @@ function renderProfiles() {
     $("small", el).textContent = p.cloud ? `${S.cloud && S.cloud.account ? "по аккаунту katya3.pro" : "по ключу …" + (p.api_key || "").slice(-4)} · ${p.title || p.model || ""}` : `${p.base_url || ""}${p.model ? " · " + p.model : ""}`;
     $$("[data-f]", el).forEach(inp => {
       const k = inp.dataset.f; if (inp.type === "checkbox") inp.checked = !!p[k]; else inp.value = p[k] ?? "";
-      if (p.cloud && k === "kind") { inp.value = "openai"; inp.disabled = true; inp.title = "Облако Кати отвечает по OpenAI-протоколу"; }   // №706
+      if (p.cloud && k === "kind") { inp.value = "openai"; inp.disabled = true; inp.title = "Отвечает по OpenAI-протоколу"; }   // №706
       inp.onchange = () => { let v = inp.type === "checkbox" ? inp.checked : inp.value; if (inp.type === "number") v = v === "" ? null : +v; S.llm.profiles[id][k] = v; save({ llm: { profiles: S.llm.profiles } }, true).then(renderProfiles); };
     });
     const pxb = el.querySelector("[data-pxbox]");
@@ -134,32 +134,26 @@ function renderProfiles() {
 /* «Мозг» сверху (1.1.83, владелец 12.12: «ничего не понятно… не вывалено всё сразу, по нажатию нужное открывалось»):
    что думает сейчас, одна главная беда с кнопкой, «Проверить» и «Сменить мозг». Способы подключения — под «Сменить мозг»
    (открыты сами, пока мозга нет), расход и лимиты, подключённые модели и тонкие настройки — свёрнуты. Беда — по порядку
-   важности: нет мозга → доступ приостановлен → талеры кончились → вошли аккаунтом, а модели по ключу (№1459) → облако не
-   ответило → заряд на исходе → своя модель не ответила на «Проверить». */
+   важности: нет мозга → доступ приостановлен → модели не отвечают → своя модель не ответила на «Проверить».
+   1.0.3: заряд в талерах, счёт и «Пополнить» с глаз убраны (владелец 27.12) — подсказок про них больше нет. */
 const BN = { open: false, test: null };
 function bnHost(u) { return String(u || "").replace(/^\w+:\/\//, "").split("/")[0]; }
 function brNow() {
   const box = $("#br-now"); if (!box || !S || !S.llm) return;
   const profs = S.llm.profiles || {}, id = S.llm.active, p = profs[id], n = Object.keys(profs).length;
-  const c = (typeof DW !== "undefined" && DW.cloud) || {}, a = (typeof DW !== "undefined" && DW.acc) || {};
-  const on = !!(p && p.cloud && c.connected), byKey = on && !c.account && !c.site && c.tail;
+  const c = (typeof DW !== "undefined" && DW.cloud) || {};
+  const on = !!(p && p.cloud && c.connected);
   let name, sub, warn = "", fix = "", act = null, cls = "ok";
   if (!p) { name = "Не подключён"; sub = "Без мозга персонажи не ответят."; cls = "bad"; }
   else if (p.cloud) {
     name = "модели Кати" + (p.title ? " · " + p.title : "");
-    sub = !c.connected ? "" : (c.site ? "счёт katya3.pro" : c.account ? "по аккаунту katya3.pro" : "по ключу …" + c.tail)
-      + (c.balance_text || c.balance != null ? " · " + (c.site || c.account ? (c.balance_text || String(c.balance).replace(".", ",") + " тал.") : (c.percent ?? 0) + "%") : "");
+    sub = !c.connected ? "" : (c.account || c.site ? "по аккаунту" : "по ключу …" + c.tail);
   } else { name = p.name || p.model || "Своя модель"; sub = [p.model, bnHost(p.base_url)].filter(Boolean).join(" · "); }
-  const top = () => { const t = $("#cc-top"); if (t && $("#cc-pay").style.display === "none") t.click(); $("#cloud-card").scrollIntoView({ behavior: "smooth", block: "start" }); };
-  if (!p) { warn = "Выберите ниже, где он будет думать. Проще всего — модели Кати, без регистрации."; fix = "Подключить"; act = () => { BN.open = true; brNowShow(); const t = $('#wz [data-w="dwkey"]'); if (t && !t.classList.contains("cur")) t.click(); }; }
+  const top = () => $("#bn-test").click();
+  if (!p) { warn = "Выберите ниже, где он будет думать: своя модель на этом компьютере, сервер или ключ любимого сервиса."; fix = "Подключить"; act = () => { BN.open = true; brNowShow(); }; }
   else if (on && c.frozen) { warn = "Доступ к моделям Кати приостановлен — напишите администратору."; cls = "bad"; }
-  else if (on && c.empty) { warn = "Талеры закончились — персонажи не ответят, пока не пополните."; fix = "Пополнить"; act = top; cls = "bad"; }
-  else if (byKey && a.logged_in && !(S.cloud && S.cloud.keep_key)) {   // «Оставить ключ» — свой купленный ключ, не напоминать
-    warn = `Вы вошли в аккаунт katya3.pro, а модели работают по ключу …${c.tail} этого компьютера — поэтому заряд в процентах, а не талеры.`;
-    fix = "Перейти на аккаунт"; cls = "warn";
-    act = async (ev) => { ev.target.disabled = true; try { await cloudUse("account"); toast("модели Кати — по аккаунту, баланс в талерах"); } catch (e) { toast(e.message); } ev.target.disabled = false; };
-  } else if (on && c.error && c.percent === undefined) { warn = "Облако сейчас не отвечает: " + c.error; fix = "Проверить"; act = () => $("#bn-test").click(); cls = "warn"; }
-  else if (on && c.low) { warn = "Заряд скоро кончится."; fix = "Пополнить"; act = top; cls = "warn"; }
+  else if (on && c.empty) { warn = "Модели Кати сейчас недоступны — персонажи не ответят."; fix = "Проверить"; act = top; cls = "bad"; }
+  else if (on && c.error && c.percent === undefined) { warn = "Модели Кати сейчас не отвечают: " + c.error; fix = "Проверить"; act = () => $("#bn-test").click(); cls = "warn"; }
   else if (BN.test && BN.test.id === id && !BN.test.ok) { warn = "Модель не ответила: " + BN.test.text; fix = "Сменить мозг"; act = () => { BN.open = true; brNowShow(); }; cls = "bad"; }
   if (BN.test && BN.test.id === id && BN.test.ok) sub = (sub ? sub + " · " : "") + BN.test.text;
   box.className = "br-now " + cls;
@@ -167,7 +161,7 @@ function brNow() {
   $("#bn-warn").hidden = !warn; $("#bn-warn-t").textContent = warn;
   $("#bn-fix").hidden = !fix; $("#bn-fix").textContent = fix; $("#bn-fix").onclick = act;
   $("#bn-test").hidden = !p;
-  $("#bn-keep").hidden = !(byKey && a.logged_in && warn && cls === "warn" && fix === "Перейти на аккаунт");
+  $("#bn-keep").hidden = true;
   $("#br-models-n").textContent = n ? "· " + n : "";
   brNowShow();
 }
@@ -809,7 +803,7 @@ function brRender() {
     const cur = brOf(BR.who);
     const opts = (p ? [["", `Как у всех — ${brShort(profs[all], all) || "общий мозг"}`]] : []).concat(Object.keys(profs).map(id => [id, brShort(profs[id], id)]));
     body.innerHTML = back + `<div class="br-list">${opts.map(([id, n]) => `<button type="button" class="br-opt" role="radio" aria-checked="${id === cur}" data-id="${escH(id)}">`
-      + `<i aria-hidden="true"></i><b>${escH(n)}</b><small>${id ? escH(profs[id].cloud ? "облако Кати" : brKind(profs[id])) : ""}</small></button>`).join("")}</div>`
+      + `<i aria-hidden="true"></i><b>${escH(n)}</b><small>${id ? escH(profs[id].cloud ? "модели Кати" : brKind(profs[id])) : ""}</small></button>`).join("")}</div>`
       + `<button type="button" class="br-add" data-add="1"><span>＋</span><b>Подключить модель по ключу</b><small>новый сервис или другая модель того же</small></button>`;
     $("#br-back").onclick = () => { BR.view = "list"; brRender(); };
     $$("#br-body .br-opt").forEach(b => b.onclick = () => brAssign(b.dataset.id));

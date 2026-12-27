@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 ROOT = Path(os.environ.get("KATYA3_ROOT") or Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(ROOT / "core"))
-os.environ.setdefault("KATYA3_NO_WHERE", "1")
 fails = []
 
 

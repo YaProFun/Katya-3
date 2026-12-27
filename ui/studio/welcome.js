@@ -30,7 +30,7 @@ function wlcBrain(err) {
   const off = wlcBrainOk === false;
   $("#wlc-brain").hidden = !off; $("#wlc-qs").hidden = off; $("#wlc-sub").hidden = off;
   $("#wlc-brain-t").textContent = err && S.llm && S.llm.active ? "Модель не отвечает — выберите другую или проверьте сервер."
-    : "Бесплатно: облако Кати по входу или своя модель на компьютере (Ollama, LM Studio).";
+    : "Бесплатно: своя модель на компьютере (Ollama, LM Studio) или ключ любимого сервиса.";
 }
 function wlcAsk(b) {
   if (wlcBrainOk === false) return wlcBrain();

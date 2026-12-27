@@ -372,7 +372,7 @@ function renderKb(open) {
       list.appendChild(l);
     });
   }).catch(e => { list.innerHTML = ""; const p = document.createElement("p"); p.className = "hint"; p.style.padding = "8px";
-    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт Кати: «YaPro_Katya_3.pro» → «Аккаунт katya3.pro». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
+    p.textContent = /вход|аккаунт/i.test(e.message) ? "Нужен вход в аккаунт: «Устройства» → «Подключить». После входа здесь появятся ваши папки и публичная библиотека." : e.message; list.appendChild(p); });
 }
 /* Какой голос на самом деле звучит (YouTube 27.10: «ставил голоса Денис, Руслан и Дмитрий — они одинаковые»): при
    голосах Vosk TTS выбор Piper ничего не менял — Piper звучал, только если Vosk недоступен. Теперь выбрали голос Piper —

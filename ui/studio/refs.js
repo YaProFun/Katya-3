@@ -14,8 +14,8 @@ async function loadRefs(again) {
     const login = /сначала подключите Катю|вход|ключ/i.test(e.message || "") && !/не ответил|timed? ?out|время|связ|прокси/i.test(e.message || "");
     if (!login && !again) { setTimeout(() => loadRefs(true), 1500); return; }
     $("#rf-net").innerHTML = login
-      ? `<div class="rf-wait"><b>Нужен вход в YaPro_Katya_3</b><span>Приглашения работают через облако Кати: войдите аккаунтом katya3.pro или подключите ключ — раздел «YaPro_Katya_3.pro».</span></div>`
-      : `<div class="rf-wait"><b>Облако Кати не ответило</b><span>Так бывает при медленной сети. Попробуйте ещё раз.</span><button class="btn" id="rf-again">Повторить</button></div>`;
+      ? `<div class="rf-wait"><b>Нужен вход в аккаунт</b><span>Приглашения работают через аккаунт katya3.pro: войдите им в настройках.</span></div>`
+      : `<div class="rf-wait"><b>Сервис не ответил</b><span>Так бывает при медленной сети. Попробуйте ещё раз.</span><button class="btn" id="rf-again">Повторить</button></div>`;
     if ($("#rf-again")) $("#rf-again").onclick = () => loadRefs();
     res.className = "res bad"; res.textContent = e.message; return;
   }
@@ -51,8 +51,7 @@ function rfRender() {
   $("#rf-code").textContent = d.code; $("#rf-link").textContent = d.link;
   if (!$("#rf-qr").dataset.link || $("#rf-qr").dataset.link !== d.link) {     // печать Кати со ссылкой — навести камеру телефона
     const seal = window.Katya3Codes ? Katya3Codes.seal(d.link) : ""; $("#rf-qr").innerHTML = seal || qrSvg(d.link); $("#rf-qr").dataset.link = d.link; }
-  $("#rf-rules").textContent = (d.bonus > 0 ? `Вам +${refTal(d.bonus)} тал. за каждого друга, который попользуется Катя ${d.days} дн.` : "Поделитесь Катя с друзьями.")
-    + (d.bonus_new > 0 ? ` Другу — +${refTal(d.bonus_new)} тал. сразу, как подключит YaPro_Katya_3.` : "");
+  $("#rf-rules").textContent = "Поделитесь Катя с друзьями: по ссылке или коду они подключатся к вам.";
   $("#rf-use").style.display = d.can_use ? "" : "none";
   if (window.Katya3RefNet) {
     const net = Object.assign({}, d, { invited: list.map(x => { const q = rfPeer(x); return Object.assign({}, x, { label: q.name, close: q.pid }); }) });
@@ -83,6 +82,6 @@ $("#rf-copy").onclick = () => { const d = RF.d; if (!d) return;
   navigator.clipboard.writeText(`Попробуй Катя — помощницу Катю для компьютера и телефона: ${d.link}\nКод приглашения: ${d.code}`).then(() => toast("Приглашение скопировано"), () => toast(d.link)); };
 $("#rf-ugo").onclick = async () => {
   const r = $("#rf-res"); r.className = "res"; r.textContent = "проверяю…";
-  try { const u = await core.call("ref_use", { code: $("#rf-ucode").value }); r.className = "res ok"; r.textContent = u.gift > 0 ? `Код принят — вам +${refTal(u.gift)} тал.` : "Код принят."; loadRefs(); }
+  try { const u = await core.call("ref_use", { code: $("#rf-ucode").value }); r.className = "res ok"; r.textContent = "Код принят."; loadRefs(); }
   catch (e) { r.className = "res bad"; r.textContent = e.message; }
 };

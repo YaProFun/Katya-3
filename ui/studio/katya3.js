@@ -165,64 +165,14 @@ function dwRender() {
 const refTal = (x) => String(Math.round((+x || 0) * 100) / 100).replace(".", ",");
 async function dwRef() {
   let d;
-  try { d = await core.call("ref_info"); } catch (e) { dwSet("ref", "", "нужен вход"); $("#dw-ref-text").textContent = "Поделитесь Катя — подарки талерами и вам, и другу. Сначала войдите аккаунтом или подключите ключ Кати."; return; }
+  try { d = await core.call("ref_info"); } catch (e) { dwSet("ref", "", "нужен вход"); $("#dw-ref-text").textContent = "Поделитесь Катя с друзьями. Сначала войдите аккаунтом."; return; }
   const list = d.invited || [];
   dwSet("ref", list.some(x => x.paid) ? "ok" : list.length ? "run" : "", list.length ? `приглашено ${list.length}` : "никого");
-  $("#dw-ref-text").textContent = `Ваш код — ${d.code}.` + (list.length ? ` Приглашено ${list.length}, засчитано ${list.filter(x => x.paid).length}` + (d.earned > 0 ? `, получено ${refTal(d.earned)} тал.` : ".")
-    : d.bonus > 0 ? ` Вам +${refTal(d.bonus)} тал. за каждого друга, который попользуется Катя ${d.days} дн.` : "");
+  $("#dw-ref-text").textContent = `Ваш код — ${d.code}.` + (list.length ? ` Приглашено ${list.length}, засчитано ${list.filter(x => x.paid).length}.` : "");
 }
 $("#dw-ref-open").onclick = () => $('nav button[data-p="ref"]').click();
-/* «Сеть Кати» (04.11, core/katyanet.py → server/dwrapp/katyanet.php): переключатель «Пускать мои общие вопросы», правила с
-   проверенной подписью (отпечаток ключа сети), «Мой узел». Стать нодой (в программе или сервером на Ubuntu) — раздел
-   «Нода Кати» (0.87, studio/node.js). */
-const lnTal = (x) => String(Math.round((+x || 0) * 10000) / 10000).replace(".", ",");
-const lnDate = (ts) => ts ? new Date(ts * 1000).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "";
-async function lnLoad(trustNew) {
-  const box = $("#dwc-lnet"); if (!box) return;
-  let d;
-  try { d = await core.call("lnet_info", trustNew ? { trust_new: true } : {}); } catch (e) { dwSet("lnet", "", "—"); $("#dw-ln-rules").textContent = e.message; return; }
-  $("#dw-ln-share").checked = !!d.share;
-  const sg = d.signed || {}, r = sg.rules || {}, me = d.me || {};
-  $("#dw-ln-trust").hidden = !(sg.error && /сменился/.test(sg.error));
-  if (!sg.ok) { $("#dw-ln-rules").className = "hint bad"; $("#dw-ln-rules").textContent = sg.error || "правила сети не получены"; }
-  else {
-    $("#dw-ln-rules").className = "hint";
-    $("#dw-ln-rules").textContent = (r.on ? "Сеть открыта" : "Сеть пока закрыта") + ` · правила подписаны сайтом Кати (ключ — у владельца), отпечаток ${sg.fp}` + (sg.first ? " (запомнила его)" : "")
-      + (r.pay && r.pay.share != null ? ` · ноде — ${Math.round(r.pay.share * 100)} % от списанного за её ответ` + (r.rate_since ? ` с ${lnDate(r.rate_since)}` : "") : " · начислений пока нет");
-  }
-  const nodes = me.nodes || [];
-  $("#dw-ln-mine").hidden = !nodes.length;
-  if (nodes.length) {
-    const kv = [["Мой узел", nodes.map(n => `${n.gpu || n.name} — ${n.state_text}`).join("; ")],
-      ["Ответов за сутки", `${me.answers_day || 0} · токенов ${(me.tokens_day || 0).toLocaleString("ru-RU")}`],
-      ["Начислено", `${lnTal(me.paid_total)} тал.` + (me.waiting > 0 ? ` · ещё ${lnTal(me.waiting)} ждут решения владельца` : "")],
-      ["Доля ноде", me.pay_share != null ? `${Math.round(me.pay_share * 100)} % от списанного за её ответ` + (me.rate_since ? `, с ${lnDate(me.rate_since)}` : "") : "не задана — начислений нет"]];
-    if (nodes.some(n => n.new)) kv.push(["Новый узел", "первые 7 дней начисления ×0,5"]);
-    $("#dw-ln-kv").innerHTML = kv.map(([k, v]) => `<span>${escH(k)}</span><b>${escH(v)}</b>`).join("");
-    $("#dw-ln-pause").checked = nodes.every(n => n.paused);
-  }
-  dwSet("lnet", nodes.some(n => n.state === "on" && !n.paused) ? "ok" : nodes.length ? "run" : d.share ? "ok" : "", nodes.length ? nodes[0].state_text : d.share ? "вопросы — в сеть" : "выключено");
-}
-$("#dw-ln-share").onchange = async (e) => {
-  const on = e.target.checked, res = $("#dw-ln-res");
-  try { await core.call("lnet_share", { on }); res.className = "res ok"; res.textContent = on ? "Общие вопросы иногда будет отвечать Сеть Кати. Личное — только сервер Кати." : "Выключено: всё отвечает сервер Кати."; }
-  catch (x) { e.target.checked = !on; res.className = "res bad"; res.textContent = x.message; }
-  lnLoad();
-};
-$("#dw-ln-pause").onchange = async (e) => {
-  const res = $("#dw-ln-res");
-  try { await core.call("lnet_pause", { on: e.target.checked }); res.className = "res ok"; res.textContent = e.target.checked ? "Пауза: узел не берёт задания." : "Узел снова берёт задания."; }
-  catch (x) { e.target.checked = !e.target.checked; res.className = "res bad"; res.textContent = x.message; }
-  lnLoad();
-};
-$("#dw-ln-node").onclick = () => $('nav button[data-p="node"]').click();     // 0.87: ноды — свой раздел (studio/node.js)
-$("#dw-ln-trust").onclick = async () => {
-  if (!await ask("Доверять новому ключу сети? Делайте так, только если владелец Катя сам объявил о смене ключа — иначе правила могли подменить.")) return;
-  lnLoad(true);
-};
 async function dwLoad(full) {
   dwRef();
-  lnLoad();
   const tasks = [core.call("device").then(x => DW.dev = x), core.call("sync_status").then(x => DW.sync = x), core.call("cloud_status", { refresh: !!full }).then(x => DW.cloud = x), core.call("update_status").then(x => DW.upd = x)];
   if (!DW.av || full) tasks.push(core.call("av_status").then(x => DW.av = x));
   if (full) tasks.push(core.call("account_check").then(x => DW.acc = x));
@@ -333,7 +283,7 @@ $("#dw-out").onclick = async () => { if (await ask("Выйти из аккаун
 $("#dw-cloud-use").onclick = () => $("#cc-use").click();
 $("#dw-cloud-go").onclick = async (ev) => { const r = $("#dw-cloud-res"); ev.target.disabled = true; r.className = "res"; r.textContent = "подключаю по аккаунту…";
   try { await cloudUse(); r.className = "res ok"; r.textContent = "модели Кати подключены — отвечают они."; dwLoad(); } catch (e) { r.className = "res bad"; r.textContent = e.message; } ev.target.disabled = false; };
-$("#dw-topup").onclick = () => openTopup();
+if ($("#dw-topup")) $("#dw-topup").onclick = () => openTopup();   // кнопки «Пополнить» в разметке больше нет (талеры убраны) — строка оставлена на случай возврата
 /* «Пополнить» откуда угодно (0.82.1: кнопка в виджете после «талеры закончились», #topup в адресе): «Мозг», панель оплаты
    раскрыта и прокручена к себе */
 function openTopup() {
@@ -415,7 +365,7 @@ function cloudFill(c) {
     if (typeof coFill === "function") coFill(c || { connected: false });   // 30.11: «Компания» без облака — экран запуска с кнопкой подключения
     return; }
   const pct = Math.max(0, Math.min(100, c.percent ?? 0)), err = c.error && c.percent === undefined;
-  card.style.display = ""; chip.style.display = "";
+  card.style.display = "none"; chip.style.display = "none";   // 1.0.3: «Катя.pro» и заряд в талерах убраны с глаз
   card.className = "cloudc" + (c.empty ? " empty" : c.low ? " low" : ""); chip.className = "cchip" + (c.empty ? " empty" : c.low ? " low" : "");
   const bal = c.balance_text || (c.balance != null ? String(c.balance).replace(".", ",") + " тал." : "");
   $("#cc-sub").textContent = (c.label ? c.label + " · " : "") + (c.site ? "счёт katya3.pro" : c.account ? "по аккаунту katya3.pro" : "ключ …" + (c.tail || "")) + (c.active ? " · отвечает облако" : "");
@@ -784,8 +734,8 @@ function dkAccFill() {
     // переводит на аккаунт (баланс в талерах, как на других устройствах), а не подключает тот же ключ снова
     const byKey = c.connected && !c.account && !c.site && c.tail;
     box.innerHTML = `<div>Вы вошли в аккаунт katya3.pro как <b>${escH(a.user && a.user.login || a.login || "")}</b>.<br>`
-      + (on ? "Сейчас отвечают модели Кати по вашему аккаунту — баланс в талерах."
-        : byKey ? `Сейчас модели Кати работают по ключу …${escH(c.tail)} этого компьютера — поэтому заряд в процентах. По входу аккаунтом баланс будет в талерах, как на других устройствах; остаток ключа останется на ключе.`
+      + (on ? "Сейчас отвечают модели Кати по вашему аккаунту."
+        : byKey ? `Сейчас модели Кати работают по ключу …${escH(c.tail)} этого компьютера.`
         : "модели Кати подключаются по этому входу одной кнопкой, ключ не нужен.") + `<span class="res" id="dk-acc-res"></span></div>`
       + (on ? "" : `<button class="btn primary" id="dk-acc-go">${byKey ? "Перейти на аккаунт" : "Думать моделями Кати"}</button>`);
     if (!on) $("#dk-acc-go").onclick = async (ev) => {
@@ -794,11 +744,10 @@ function dkAccFill() {
       catch (e) { r.className = "res bad"; r.textContent = "Не получилось: " + e.message; ev.target.disabled = false; }
     };
   } else {
-    box.innerHTML = `<div>Есть аккаунт на <b>katya3.pro</b>? Войдите — модели подключатся сами, ключ не нужен.</div><button class="btn primary" id="dk-acc-in">Войти в аккаунт</button>`;
+    box.innerHTML = `<div>Есть аккаунт на <b>katya3.pro</b>? Войдите — всё подключится само.</div><button class="btn primary" id="dk-acc-in">Войти в аккаунт</button>`;
     $("#dk-acc-in").onclick = () => { $('nav button[data-p="dw"]').click(); setTimeout(() => { const f = $("#dw-login"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); f.focus(); } }, 200); };
   }
-  $("#dk-or").innerHTML = a.logged_in ? "Ключ от администратора (строка, которая начинается с <b>dw-</b>) нужен, только если вам выдали отдельный заряд:"
-    : "Или ключ от администратора — строка, которая начинается с <b>dw-</b>:";
+  $("#dk-or").innerHTML = "Ключ от администратора — строка, которая начинается с <b>dw-</b>:";
 }
 $("#dk-go").onclick = async (ev) => {
   const key = $("#dk-key").value.trim(), r = $("#dk-res");
@@ -822,8 +771,7 @@ $("#dk-go").onclick = async (ev) => {
   }
   if (c) {
     $("#dk-key").value = ""; r.className = "res ok";
-    r.textContent = `Подключено${c.label ? ": " + c.label : ""}${c.tail ? " · ключ …" + c.tail : ""}. Заряд ${c.percent ?? "—"}%.`
-      + (S && S.cloud && S.cloud.net_share ? " " + dwTx("Общие вопросы без личного иногда отвечают компьютеры других людей — «Сеть Кати» (выключить — карточка «Сеть Кати» ниже).") : "");
+    r.textContent = `Подключено${c.label ? ": " + c.label : ""}${c.tail ? " · ключ …" + c.tail : ""}. Заряд ${c.percent ?? "—"}%.`;
     // подключение уже удалось — сбой перерисовки не выдаём за «не получилось» (24.10: так и было), а пишем в журнал
     try { cloudFill(c); renderProfiles(); await wizardCheck(c.profile); }
     catch (e) { console.error(e); window.__jsErr.push("после подключения: " + e.message); core.call("js_errors", { errors: window.__jsErr.splice(0) }).catch(() => {}); }

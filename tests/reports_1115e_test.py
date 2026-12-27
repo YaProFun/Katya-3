@@ -55,13 +55,19 @@ src = srctext.text(ROOT, "core/engine_answer.py")
 ok("self._speed_cmd(text, via)" in src, "просьба о темпе проверяется до модели")
 
 g = (ROOT / "data/guide.json").read_text(encoding="utf-8")
-ok("releases/latest/download/katya3-assistant_all.deb && sudo apt install ./katya3-assistant_all.deb" in g and "VPS" in g,
-   "№755: в руководстве — настоящая команда для Ubuntu и про VPS")
+ok("github.com/YaProFun/Katya-3/releases/latest" in g and "sudo apt install ./katya3-assistant_X.Y.Z_all.deb" in g
+   and "raw.githubusercontent.com/YaProFun/Katya-3/main/install.sh | bash" in g and "VPS" in g,
+   "№755: в руководстве — настоящий адрес для Ubuntu (GitHub) и про VPS")
+ok("dwr-git" not in g and "releases/latest/download/katya3-assistant_all.deb" not in g,
+   "№755: в руководстве нет старого зеркала и несуществующего файла .deb")
+ok("Нода Кати" not in g and "талеры" not in g.lower(), "в руководстве нет «Ноды Кати» и талеров (1.0.3)")
 ok("Пересадить сервис по ключу на свою модель" in g, "№757: руководство не обещает запасной, которого нет")
 ok("говори помедленнее" in g, "№257: в руководстве — темп голосом")
 sc = json.loads((ROOT / "data/exam/scenarios.json").read_text(encoding="utf-8"))
 items = sc if isinstance(sc, list) else sc["scenarios"]
 u = next((x for x in items if x.get("id") == "help_ubuntu_cmd"), None)
 ok(u and "katya3.local/downloads/" in u["expect"]["none"], "№755: сценарий экзамена — без выдуманного адреса")
+ok(u and "github.com/YaProFun/Katya-3" in u["expect"]["any"] and "dwr-git" not in json.dumps(u, ensure_ascii=False),
+   "№755: сценарий экзамена — адрес GitHub, без старого зеркала")
 print("ИТОГ:", "всё прошло" if not fails else f"провалов {len(fails)}")
 sys.exit(1 if fails else 0)

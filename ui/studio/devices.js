@@ -7,7 +7,7 @@
    {code}, sync_now, sync_set {on}, sync_e2e {on}. */
 let DV = null, DV_CODE = null, DV_TICK = 0, DV_POLL = 0;
 const DV_ONLINE = 180;                                   // на связи — синхронизировался за последние 3 минуты
-const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "Облако Кати" };
+const DV_APP = { pc: "Компьютер", phone: "Телефон", web: "В браузере", cloud: "В облаке" };
 const DV_IC = {
   pc: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
   phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 18h2"/>',

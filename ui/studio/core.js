@@ -290,7 +290,7 @@ const NAV_TABS = [
   [["memory", "nav.memory", "Память"], ["diary", "nav.diary.tab", "Дневник"], ["soul", "nav.soul", "Душа", 1], ["const", "nav.const", "Конституция"], ["me", "nav.me", "Обо мне", 1]],
   [["course", "nav.course", "Неделя с Катей"], ["lessons", "nav.lessons", "Видеоуроки"], ["qa", "nav.qa", "Вопрос — ответ"], ["tricks", "nav.tricks", "Что я умею", 1]],
   [["pay", "nav.pay", "Платежи"], ["family", "nav.family", "Семья"]],
-  [["dw", "nav.dw", "Katya3.pro"], ["ref", "nav.ref", "Рефералы", 1]]];
+  [["ref", "nav.ref", "Рефералы", 1]]];
 const navTabGroup = (p) => NAV_TABS.find(g => g.some(t => t[0] === p));
 const lsGet = (k, d) => { try { return LS.get(k, d); } catch (e) { return d; } };   // LS объявлен позже, в memory.js
 function navGo(p) { const b = $(`nav button[data-p="${p}"]`); if (!b) return; b._direct = true; b.click(); b._direct = false; }

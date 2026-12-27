@@ -1247,7 +1247,7 @@ class MacWindows:
 def update_blocker(bundle):
     """Почему обновить на месте нельзя (словами) или ""."""
     if bundle is None:
-        return "Катя запущен из исходников — обновите их (git pull), а приложение для Mac — с katya3.pro"
+        return "Катя запущен из исходников — обновите их (git pull), а готовый выпуск для Mac — на github.com/YaProFun/Katya-3/releases"
     if str(bundle).startswith("/Volumes/"):
         return ("Катя запущен прямо из образа диска. Перетащите Катя в «Программы», откройте оттуда — "
                 "и обновления будут ставиться сами")
@@ -1255,7 +1255,7 @@ def update_blocker(bundle):
         return ("macOS запустила Катя из временной папки (так бывает с приложениями из «Загрузок»). Перетащите Катя "
                 "в «Программы» и откройте оттуда — тогда обновления будут ставиться сами")
     if not os.access(bundle.parent, os.W_OK):
-        return (f"нет прав на папку «{bundle.parent}» — скачайте Катю-mac.dmg с katya3.pro и перетащите Катю "
+        return (f"нет прав на папку «{bundle.parent}» — скачайте свежий выпуск Кати с github.com/YaProFun/Katya-3/releases и перетащите Катю "
                 "в «Программы» заново (Mac спросит пароль администратора)")
     return ""
 
@@ -1285,7 +1285,7 @@ def stage_update(dmg, bundle, progress=lambda pct, line: None, run=subprocess.ru
         r = run(["codesign", "--verify", "--deep", "--strict", str(new)], capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
             run(["rm", "-rf", str(new)], capture_output=True, timeout=120)
-            raise RuntimeError("подпись новой версии не сошлась — скачайте Катю-mac.dmg с katya3.pro заново")
+            raise RuntimeError("подпись новой версии не сошлась — скачайте свежий выпуск с github.com/YaProFun/Katya-3/releases заново")
         run(["xattr", "-dr", "com.apple.quarantine", str(new)], capture_output=True, timeout=60)
     finally:
         run(["hdiutil", "detach", str(mnt), "-force"], capture_output=True, timeout=60)

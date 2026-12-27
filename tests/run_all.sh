@@ -89,7 +89,6 @@ run "телефон: уведомления от лица персонажа" $P
 run "планшет без Google: вход, слух, голос, экран лёжа" $PY "$T/android_tablet_test.py"
 run "отказ модели внутри потока"        $PY "$T/instream_reject_test.py"
 run "идея №171: поток модели — куски в неудобных местах, ping, id/retry, мусорная строка, чужой charset, закрыл без конца" $PY "$T/llm_sse171_test.py"
-run "«Нода Кати» в студии: меню, проверка компьютера, «Стать нодой», работа и пауза, светлая и тёмная темы" $PY "$T/katya_node_ui1111_test.py"
 run "автообновление с сайта"          $PY "$T/update_test.py"
 run "модели со своего сайта"          $PY "$T/models_mirror_test.py"
 run "мои документы и «Обо мне»"         $PY "$T/knowledge_test.py"

@@ -68,7 +68,9 @@ ok([i18n.plural_form("ar", n) for n in (0, 1, 2, 3, 11, 100)] == ["zero", "one",
 ok(i18n.t("nav.home", "en") == "Home" and i18n.t("nav.home", "ru") == "Главная" and i18n.t("нет.такого", "en") == "нет.такого", "t(): язык, запасной русский, ключ")
 for k in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "KATYA3_SYS_LANG"):   # KATYA3_SYS_LANG — его задают проверкам run_quick
     os.environ.pop(k, None)
-os.environ["LANG"] = "de_DE.UTF-8"
+class _SysL:     # язык системы берётся из LANG, как на Linux/macOS: на Windows system_lang читает язык самой Windows
+    platform = "linux"
+os.environ["LANG"] = "de_DE.UTF-8"; _sys_orig = i18n.sys; i18n.sys = _SysL
 ok(i18n.resolve("auto") == "en" and i18n.resolve("ru") == "ru", "система не на русском — английский; выбор человека — главнее")
 os.environ["LANG"] = "ru_RU.UTF-8"
 ok(i18n.resolve("auto") == "ru" and i18n.resolve("xx") == "ru", "система на русском — русский")
@@ -89,7 +91,7 @@ ok(i18n.resolve("auto") == "en", "японская система, японск�
 ok([i18n.plural_form("he", n) for n in (1, 2, 5)] == ["one", "two", "other"] and i18n.plural_form("zh", 1) == "other"
    and [i18n.plural_form("pl", n) for n in (1, 3, 5, 22)] == ["one", "few", "many", "few"] and i18n.plural_form("fr", 0) == "one",
    "формы чисел: иврит, китайский, польский, французский")
-i18n.DIR, i18n._cache = ROOT / "data" / "i18n", {}
+i18n.sys = _sys_orig; i18n.DIR, i18n._cache = ROOT / "data" / "i18n", {}
 js = (ROOT / "ui/assets/i18n.js").read_text(encoding="utf-8")
 ok('RTL = ["ar", "he", "fa", "ur"]' in js and "Object.keys(window.DW_I18N || {})" in js and "for (const x of [lang, FB, SRC])" in js,
    "окна: языки — из словарей, справа налево — иврит и арабский, запасной — английский, затем русский")
@@ -120,8 +122,8 @@ with sync_playwright() as p:
     st.goto((ROOT / "ui/settings.html").as_uri() + "?port=1&lang=en"); st.wait_for_timeout(1500)
     nav = lambda k: st.evaluate(f"[...document.querySelector('nav button[data-p=\"{k}\"]').childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()).map(n => n.nodeValue.trim())[0]")   # noqa: E731
     ok(nav("home") == "Home" and nav("reminders") == "To-dos & reminders", f"?lang=en — меню по-английски: {nav('home')}, {nav('reminders')}")
-    ok(st.get_attribute('nav button[data-p="node"]', "title").startswith("Katya Node:"), "подсказки меню — тоже")
-    ok(st.evaluate("document.querySelector('nav button[data-p=\"dw\"] .ndot') !== null"), "значки-точки в пунктах меню на месте")
+    ok(st.get_attribute('nav button[data-p="chat"]', "title") == en["nav.chat.tip"], "подсказки меню — тоже из словаря")
+    ok(st.evaluate("document.querySelector('nav button[data-p=\"pay\"] .ndot') !== null"), "значки-точки в пунктах меню на месте")
     ok(st.evaluate("document.documentElement.lang") == "en", "<html lang='en'>")
     ok(st.evaluate("[...document.querySelectorAll('nav .ng')].map(g => g.textContent.trim())").count("Settings") == 1, "заголовки групп меню — по-английски")
     st.evaluate("() => { if (!S) S = { ui: {} }; if (!Array.isArray(personas)) personas = []; const w = document.querySelector('#wlc'); if (w) w.remove(); document.querySelector('nav button[data-p=\"home\"]').click(); loadHome(); }")

@@ -122,7 +122,8 @@ bad = TMP / "file.txt"; bad.write_text("x")
 code = ("import os,sys; sys.path.insert(0, sys.argv[1]); import workspace; print(workspace.Workspace(None).root)")
 out = subprocess.run([PY, "-c", code, str(ROOT / "core")], capture_output=True, text=True,
                      env=dict(os.environ, KATYA3_WORKSPACE_DIR=str(bad / "Документы" / "YaPro Katya_3"), KATYA3_WORKSPACE_FALLBACK=str(TMP / "home-YaPro Katya_3"))).stdout.strip()
-ok(out == str(TMP / "home-YaPro Katya_3") and (TMP / "home-YaPro Katya_3").is_dir(), f"«Документы» недоступны — рабочая папка ~/YaPro Katya_3, а не сбой на каждом шаге: {out}")
+ok(os.path.normcase(os.path.realpath(out)) == os.path.normcase(os.path.realpath(str(TMP / "home-YaPro Katya_3"))) and (TMP / "home-YaPro Katya_3").is_dir(),
+   f"«Документы» недоступны — рабочая папка ~/YaPro Katya_3, а не сбой на каждом шаге: {out}")
 
 import obsidian  # noqa: E402
 waits, recs = [], []
@@ -300,12 +301,10 @@ try:
         ok(prof.get("base_url") == f"http://127.0.0.1:{MOCK}/v1" and prof.get("model") == "mock-qwen" and prof.get("api_key") == "sk-test"
            and "Готово" in pg.inner_text("#w-done"), f"«Подключить» работает: свой адрес без /v1 → /v1, модель из списка, проверка: "
                                                      f"{prof.get('base_url')} {prof.get('model')} | {pg.inner_text('#ck-res')} {pg.inner_text('#w-done')[:80]}")
-        # «Подключить бесплатно» из «YaPro Katya_3.pro»
-        pg.evaluate("() => document.querySelector('nav button[data-p=\"katya3\"]') && document.querySelector('nav button[data-p=\"katya3\"]').click()")
-        pg.wait_for_timeout(400)
-        pg.evaluate("() => document.querySelector('[data-free]').click()"); pg.wait_for_timeout(600)
-        cur = pg.evaluate("() => (document.querySelector('nav button.cur') || {}).dataset.p")
-        ok(cur == "brain", f"ссылка «Подключить бесплатно» ведёт в «Мозг» к плитке: {cur}")
+        # 27.12 (владелец): «Катя.pro» спрятана из меню — пункта в меню и ссылки «Подключить бесплатно» в видимой студии нет;
+        # код раздела и обработчик ссылки остаются (решение владельца: убрать из видимого интерфейса, не из ядра)
+        ok(not pg.evaluate("() => !!document.querySelector('nav button[data-p=\"katya3\"]:not([hidden])')"), "пункт «Катя.pro» спрятан из меню студии")
+        ok(pg.evaluate("() => !document.querySelector('[data-free]') || !document.querySelector('[data-free]').offsetParent"), "ссылки «Подключить бесплатно» в видимой студии нет")
         ok(not errs, f"студия без ошибок: {errs[:2]}")
         pg.close()
 

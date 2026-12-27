@@ -116,7 +116,7 @@ for p in ("photo", "artist", "cafe", "booking"):
     t = (ROOT / f"data/plugins/{p}/server.py").read_text(encoding="utf-8")
     ok("sitecall.call(" in t and "urlopen(" not in t and "httpx.post(" not in t, f"«{p}» ходит в облако через sitecall, своих запросов нет")
 mc = (ROOT / "core/mcp.py").read_text(encoding="utf-8")
-ok("net.home_of(" in mc and "net.moved_url(" in mc, "mcp: путь плагина — тот же, что у ядра (дом, переезд сайта)")
+ok("net.home_of(" in mc and "moved_url" not in mc, "mcp: путь плагина — тот же, что у ядра (дом; переезда сайта больше нет)")
 srv.shutdown()
 print("ИТОГ: " + ("всё прошло" if not fails else f"провалов {len(fails)}"))
 sys.exit(1 if fails else 0)
