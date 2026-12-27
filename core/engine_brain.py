@@ -1,8 +1,8 @@
-"""Движок Кати: лёгкий режим для слабого компьютера, прокси к серверам Кати, Legasy Brain 🧠 и автоматический выбор
+"""Движок Кати: лёгкий режим для слабого компьютера, автоматический выбор
 «мозга», базы знаний персонажа, распознавание аудиофайлов и голосовых из Telegram, голосовой ответ в Telegram.
 Примесь класса Engine (core/engine.py): методы смешиваются в него, self — это Engine.
-Связи: net.py (прокси), cloud.py и cloud.php (облако, /netcfg, /models), device.py (мощность, план лёгкого режима),
-account.py (вход katya3.local, базы знаний). _ensure_brain и _account_cloud сами меняют настройки «Мозга»;
+Связи: net.py (прокси), device.py (мощность, план лёгкого режима). 28.12: облако Кати и вход в аккаунт katya3.local
+вырезаны — cloud.py и account.py заглушки; _ensure_brain сам меняет настройки «Мозга»;
 ручной выбор модели (_brain_manual, ставит engine_commands.py) _ensure_brain час не перебивает."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
 
@@ -24,8 +24,8 @@ class BrainMixin:
         return "piper" if self.s.get("device", "light") else "vosk"
 
     def _cloud_stt_ok(self):
-        """Есть ключ Кати и облако умеет распознавать речь (stt_ok узнаём в _ensure_brain по /models)."""
-        return bool(self.s.get("cloud", "key") and self.s.get("cloud", "stt_ok"))
+        """Облако Кати вырезано — серверной речи по ключу больше нет."""
+        return False
 
     def _net_conf(self):
         """Для net.py: -> (прокси, [адреса серверов Кати]). Прокси — свой из настроек, иначе выданный Катя
@@ -63,65 +63,15 @@ class BrainMixin:
 
     def _lan_fetch(self):
         """Дома — напрямую: спросить у сайта его адрес в домашней сети (cloud.php ?p=/lan, со входом или ключом) и
-        передать net.set_lan; сохраняется в net.lan — после перезапуска действует сразу. Раз в 10 минут (_brain_watch)."""
-        from cloud import CloudError, fetch
-        key = (self.s.get("cloud", "key") or "").strip() or (self.account.token() if self.account.logged_in() else "")
-        if not key:
-            return
-        server = (self.account.data.get("server") or "").rstrip("/")
-        url = self.s.get("cloud", "url") or self.account.service_url("cloud") or (server + "/dwrapp/cloud.php" if server else "")
-        if not url.endswith("cloud.php"):
-            return
-        try:
-            d = fetch(url, key, "/lan", timeout=20)
-        except CloudError as e:
-            log.debug("Адрес сайта в домашней сети не узнал: %s", e)
-            return
-        lan = {"public": url[:-len("cloud.php")], "base": d.get("base") or "", "id": d.get("id") or ""} if d.get("base") else {}
-        if lan != (self.s.get("net", "lan") or {}):
-            self.s.update({"net": {"lan": lan}})
-        import net
-        net.set_lan(lan.get("public", ""), lan.get("base", ""), lan.get("id", ""))
+        передать net.set_lan; сохраняется в net.lan — после перезапуска действует сразу. Раз в 10 минут (_brain_watch).
+
+        Облако Кати вырезано: спрашивать адрес больше не у кого, net.lan остаётся сохранённым."""
+        return None
 
     def _katya3_proxy_fetch(self, force=False):
-        """«Использовать прокси Кати»: прокси выдаёт cloud.php (/netcfg) тем, у кого есть ключ или вход аккаунтом.
-        Получаем и сохраняем заранее, пока сайт открывается: если провайдер потом закроет сайт, прокси уже будет.
-        Обновляем не чаще раза в 6 часов (force — сейчас). -> текст ошибки или ""."""
-        auto = not self.s.get("net", "katya3") and self.s.get("net", "reserve") is not False   # запасной путь — заранее, тихо
-        if not self.s.get("net", "katya3") and not auto:
-            return ""
-        if not force and time.time() - float(self.s.get("net", "katya3_at") or 0) < 6 * 3600 and self.s.get("net", "katya3_secret"):
-            return ""
-        if auto and not force and time.time() - float(self.s.get("net", "katya3_try") or 0) < 6 * 3600:
-            return ""                                    # запасной не выдали (раздача выключена, нет ключа) — не спрашиваем чаще
-        from cloud import CloudError, fetch
-        key = (self.s.get("cloud", "key") or "").strip() or (self.account.token() if self.account.logged_in() else "")
-        if not key:
-            return "" if auto else "прокси Кати выдаётся тем, кто вошёл аккаунтом katya3.local или подключил ключ Кати"
-        server = (self.account.data.get("server") or "").rstrip("/")
-        url = self.s.get("cloud", "url") or self.account.service_url("cloud") or (server + "/dwrapp/cloud.php" if server else "")
-        if auto:
-            self.s.update({"net": {"katya3_try": time.time()}})
-        try:
-            d = fetch(url, key, "/netcfg", timeout=15)
-        except CloudError as e:
-            (log.debug if auto else log.info)("🌐 прокси Кати не получен: %s", e)
-            if getattr(e, "code", "") == "proxy_off":
-                # №1229 (01.12): раздачу выключил администратор — галочка «Использовать прокси Кати» и «Запасной путь» в
-                # «Сети» обещают то, чего нет («прокси Кати сейчас не раздаётся» красным). Помним: студия их прячет и
-                # предлагает свой прокси; раздачу включат — следующий запрос (раз в 6 ч или галочкой) снимет метку
-                self.s.update({"net": {"katya3_off": time.time(), "katya3": False, "katya3_secret": ""}})
-                return "" if auto else "off"
-            return "" if auto else str(e)
-        import net
-        try:
-            px = net.normalize_proxy(d.get("proxy") or "")
-        except net.NetError as e:
-            return str(e)
-        self.s.update({"net": {"katya3_secret": px, "katya3_at": time.time(), "katya3_off": 0}})
-        self._px_stale = False                           # свежий логин — снова можно через прокси Кати
-        log.info("🌐 прокси Кати получен%s: %s", " (запасной путь, если katya3.local не откроется)" if auto else "", net.hide(px) or "раздача выключена")
-        return ""
+        """Облако Кати вырезано: прокси Кати и запасной путь больше не выдаются. -> текст ошибки или "". """
+        auto = not self.s.get("net", "katya3") and self.s.get("net", "reserve") is not False
+        return "" if auto else "прокси Кати больше не выдаётся: облако вырезано"
 
     def _proxy_auth_stale(self):
         """Прокси ответил 407: если это прокси Кати (свой или запасной путь) — свежий логин с сайта, в фоне и не чаще
@@ -183,23 +133,8 @@ class BrainMixin:
         return r
 
     def _cloud_caps(self):
-        """Умеет ли облако распознавание и озвучку — спросить сервер сейчас (/models). Без ключа или связи — как было."""
-        if not self.s.get("cloud", "key"):
-            return
-        from cloud import fetch
-        try:
-            md = fetch(self.cloud.url, self.cloud.key, "/models")
-        except Exception as e:  # noqa: BLE001 — нет связи: остаётся прежнее
-            log.info("☁ Что умеет облако — не узнал: %s", e)
-            return
-        im = md.get("images") if isinstance(md.get("images"), dict) else {}
-        img = {"gen": bool(im.get("gen")), "edit": bool(im.get("edit"))}   # 1.1.48 «Фото»: рисует / правит фото облако сейчас
-        if bool(md.get("stt")) != bool(self.s.get("cloud", "stt_ok")) or bool(md.get("tts")) != bool(self.s.get("cloud", "tts_ok")) \
-                or img != (self.s.get("cloud", "img") or {"gen": False, "edit": False}):
-            self.s.update({"cloud": {"stt_ok": bool(md.get("stt")), "tts_ok": bool(md.get("tts")), "img": img}})
-            self.emit("settings", settings=self.s.snapshot())
-        if img.get("gen") and hasattr(self, "_photo_auto"):
-            self._photo_auto(img)
+        """Облако Кати вырезано: спрашивать у сервера нечего."""
+        return
 
     def device_status(self):
         """Мощность компьютера, лёгкий режим, кто распознаёт речь и совет для окна."""
@@ -218,15 +153,15 @@ class BrainMixin:
         return d
 
     def _device_advice(self, d):
-        """Совет слабому компьютеру: как переложить распознавание речи на сервер Кати. Мощности хватает — ""."""
+        """Совет слабому компьютеру: включить лёгкий режим. Мощности хватает — ""."""
         if d["level"] == "ok":
             return ""
         if d["stt_server"]:
-            return "Речь распознаёт сервер Кати — компьютеру легко."
+            return "Речь распознаёт лёгкая модель, голос — лёгкий Piper: компьютеру легко."
         if d["logged_in"] or d["cloud"]:
-            return "Включите «Распознавать речь на сервере Кати» — компьютеру станет совсем легко."
-        return ("Совет: войдите аккаунтом katya3.local (студия → «Катя» → «Войти») — думать и распознавать речь "
-                "будет сервер Кати, а компьютеру останутся только микрофон и динамики.")
+            return "Включите лёгкий режим (студия → «Катя» → «Устройство») — компьютеру станет совсем легко."
+        return ("Компьютеру тяжело. Включите лёгкий режим (студия → «Катя» → «Устройство») — распознавание станет легче. "
+                "А если можно — понадёжнее своя модель полегче или модель на другом компьютере (студия → «Мозг»).")
 
     def _device_check(self):
         """При запуске: слабый компьютер, а лёгкий режим ещё не решали для этого «железа» (device.sig — отпечаток
@@ -332,7 +267,7 @@ class BrainMixin:
         done = []
         if on:
             plan, done = light_plan(self.s.get("stt"), self.s.get("tts"), cloud_stt=self._cloud_stt_ok(),
-                                    account_stt=self.account.service_url("stt"))
+                                    account_stt="")   # 28.12: серверной речи аккаунта больше нет
             self.s.update({"device": {"light": True, "sig": sig, "light_stt": plan.get("stt") or ""}})
             self._apply_light_stt(plan.get("stt"))
             if plan.get("tts") == "piper":
@@ -367,32 +302,15 @@ class BrainMixin:
         return done
 
     def _apply_light_stt(self, how):
-        """Куда отдать распознавание: cloud — облако по ключу, account — сервер распознавания аккаунта, vosk — свой Vosk."""
+        """Куда отдать распознавание: vosk — свой лёгкий Vosk (облако и аккаунт вырезаны — ветки безопасны)."""
         if how == "cloud":
             self.cloud.set_stt(True)
-        elif how == "account":
-            self.s.update({"stt": {"engine": "remote", "remote": {"base_url": self.account.service_url("stt"),
-                                                                  "api_key": self.account.token(), "model": "gigaam-v3",
-                                                                  "language": "ru", "from_account": True}}})
         elif how == "vosk":
             self.s.update({"stt": {"engine": "vosk"}})
 
     def _light_upgrade(self):
-        """Слабый компьютер распознаёт речь лёгким Vosk, а появился вход или ключ Кати — отдаём речь серверу."""
-        if not self.s.get("device", "light") or self.s.get("stt", "engine") != "vosk":
-            return
-        if time.time() - float(self.s.get("device", "stt_slow_at") or 0) < 86400:
-            return                                        # сервер недавно был медленным — сутки не переключаем (№331)
-        how = "cloud" if self._cloud_stt_ok() else "account" if self.account.service_url("stt") else ""
-        if not how:
-            return
-        self.s.update({"device": {"light_stt": how}})
-        self._apply_light_stt(how)
-        self.apply_engines()
-        self.s.update({"device": {"notice": "", "stt_auto": True}})
-        self.emit("settings", settings=self.s.snapshot())
-        self.emit("device", **self.device_status())
-        self.push("Речь распознаёт сервер Кати", "Компьютер слабый — теперь распознаёт сервер: быстрее и точнее.", telegram=False)
+        """Облако Кати вырезано: серверной речи по ключу нет, лёгкий режим остаётся своим Vosk."""
+        return
 
     def _stt_timing(self, stt, ms):
         """№331 (пакет 27.10): слабый компьютер сам отдал речь серверу («быстрее и точнее»), а сервер распознавал по
@@ -418,25 +336,8 @@ class BrainMixin:
         self.push("Речь снова распознаёт этот компьютер", "Сервер Кати сейчас распознаёт медленно — вернул распознавание сюда, так быстрее.", telegram=False)
 
     def _cloud_key_gone(self):
-        """Ключ dw- удалили или перевыпустили на сайте. Вошли аккаунтом — переходим на облако по аккаунту (один раз,
-        под _key_gone_lock: ошибку ключа ловят несколько потоков сразу). -> True, если думаем по аккаунту."""
-        if not self.account.logged_in() or self.s.get("cloud", "account"):
-            return False
-        with self._key_gone_lock:
-            if self.s.get("cloud", "account"):
-                return True
-            was_active = self.s.get("llm", "active") == "katya3-cloud"
-            old = (self.s.get("cloud", "key") or "")[-4:]
-            self.s.update({"cloud": {"key": "", "account": False}})
-            self._account_cloud(force_active=was_active, quiet=True)
-            if not self.s.get("cloud", "account"):
-                return False
-        log.info("☁ Ключ Кати …%s больше не действует — думаю по аккаунту katya3.local", old)
-        self.push("Ключ Кати больше не действует", "Его удалили на сайте — теперь думаю по аккаунту katya3.local, ничего делать не нужно.",
-                  telegram=False)
-        return True
-
-    BRAIN_FLAP_QUIET = 6 * 3600                 # №591: после сказанного «не отвечает» — столько часов о разрывах молчим
+        """Облако Кати вырезано: ключей dw- больше нет."""
+        return False
 
     def _brain_flap(self, kind, title, text):
         """№591 (06.11, нестабильный интернет): «Катя постоянно сообщает поверх всех окон: соединение с таким-то мозгом
@@ -463,116 +364,8 @@ class BrainMixin:
         self.push(title, text, telegram=False, quiet=True)
 
     def _ensure_brain(self, why="start"):
-        """Рабочий «мозг» сам, без настроек. Есть вход katya3.local или ключ Кати, а модель не выбрана или не отвечает
-        (например, домашний сервер из преднастроенной сборки вне дома) — переключаемся на модели Кати и помним
-        прежнюю в llm.auto_from; она снова ответила — возвращаемся к ней. Ручной выбор за последний час не трогаем.
-        Речь: свой GigaAM не загрузился, а облако умеет распознавать — отдаём речь серверу Кати (тот же GigaAM).
-        Вызывается при запуске, после входа, после подключения ключа и раз в 10 минут (_brain_watch). Ходит в сеть."""
-        from cloud import CloudError, PROFILE_ID, fetch
-        import egress
-        if egress.local_only():                                # стоп-кран: в модели Кати сами не переключаемся
-            return
-        if not (self.account.logged_in() or self.s.get("cloud", "key")):
-            return
-        with self._brain_lock:
-            active = self.s.get("llm", "active") or ""
-            profiles = self.s.get("llm", "profiles") or {}
-            back = self.s.get("llm", "auto_from") or ""
-            if active and active not in profiles:
-                # активная модель указывает на удалённый профиль (например, профиль облака убрали, а выбор остался) —
-                # это «модель не выбрана», а не выбор человека
-                log.info("🧠 Активной модели «%s» нет в «Мозге» — считаю, что модель не выбрана", active)
-                self.s.update({"llm": {"active": ""}})
-                active = ""
-
-            def alive(pid):
-                """Отвечает ли модель профиля: две попытки списка моделей — сервер мог моргнуть."""
-                prof = profiles.get(pid)
-                if not prof:
-                    return False
-                for i in range(2):
-                    try:
-                        list_models(prof, timeout=4)
-                        return True
-                    except LLMError:
-                        if i == 0:
-                            self.stopping.wait(2)
-                    except Exception:  # noqa: BLE001
-                        return False
-                return False
-            if active == PROFILE_ID and back and back in profiles and alive(back):
-                self.s.update({"llm": {"active": back, "auto_from": ""}})        # свой сервер снова отвечает — к нему
-                log.info("🧠 «%s» снова отвечает — думаю им", profiles[back].get("name", back))
-                self._brain_flap("back", "Ваша модель снова на связи", f"Думаю моделью «{profiles[back].get('name', back)}».")
-                self.emit("settings", settings=self.s.snapshot())
-                return
-            # ручной выбор модели час не перебиваем; но «никакой модели» человек не выбирает — её чиним всегда
-            manual = bool(active) and time.monotonic() - getattr(self, "_brain_manual", -1e9) < 3600
-            if active != PROFILE_ID and not manual and not (active and alive(active)):
-                was = profiles.get(active, {}).get("name", active) if active else ""
-                if (self.s.get("llm", "active") or "") != active or \
-                        (active and time.monotonic() - getattr(self, "_brain_manual", -1e9) < 3600):
-                    return                                     # пока проверяли, модель выбрали сами — не спорим
-                # №940 (21.11: «когда падает мой сервер, приложение перекидывает на Legasy Brain 🧠… все галочки страховки
-                # сняла, но оно всё равно переключается»): своя модель или свой сервер не отвечает — в облако только с
-                # согласия («Если своя модель не отвечает — через Катю»); Катя Server дома и сервис по ключу — по «Подстраховке»
-                if active:
-                    from health import brain_kind
-                    kind = brain_kind(profiles.get(active) or {})
-                    home = active == "katya3-home" or str((profiles.get(active) or {}).get("name") or "").startswith("Катя Server")
-                    if self.s.get("llm", "key_fallback") is False or \
-                            (kind in ("local", "server") and not home and not self.s.get("llm", "own_fallback")):
-                        log.info("🧠 «%s» не отвечает — в Legasy Brain 🧠 не перехожу: подстраховка выключена", was)
-                        return
-                if self.account.logged_in() and (not self.s.get("cloud", "key") or self.s.get("cloud", "account")):
-                    self._account_cloud(force_active=True, quiet=True)
-                elif self.s.get("cloud", "key") and PROFILE_ID in profiles:
-                    self.s.update({"llm": {"active": PROFILE_ID}})
-                elif self.s.get("cloud", "key"):
-                    # ключ есть, а моделей Кати в «Мозге» нет (например, восстановили копию настроек, сделанную до
-                    # подключения: ключ остался, список моделей старый) — подключаем заново тем же ключом
-                    key = self.s.get("cloud", "key")
-                    try:
-                        self.cloud.connect(key, self.cloud.url, account=bool(self.s.get("cloud", "account")) or not key.lower().startswith("dw-"))
-                        log.info("☁ Ключ Кати был, а моделей в «Мозге» не было — подключил заново")
-                    except CloudError as e:
-                        log.info("☁ Ключ Кати есть, моделей нет, подключить не вышло: %s", e)
-                if self.s.get("llm", "active") == PROFILE_ID:
-                    if active:
-                        self.s.update({"llm": {"auto_from": active}})
-                    log.info("🧠 %s — думают модели Кати (%s)", f"«{was}» не отвечает" if was else "модель не выбрана", why)
-                    msg = ((f"«{was}» сейчас не отвечает — " if was else "") + "подключил модели Кати"
-                           + (" по вашему аккаунту." if self.s.get("cloud", "account") else " по ключу.")
-                           + (" Когда ваш сервер ответит, вернусь к нему сам." if was else ""))
-                    if was:
-                        self._brain_flap("down", "Думают модели Кати", msg)
-                    else:
-                        self.push("Думают модели Кати", msg, telegram=False)
-                    self.probe_tools_bg()
-                    self.emit("settings", settings=self.s.snapshot())
-                    self.emit("cloud", **self.cloud.status())
-            # подключено (ключ или вход аккаунтом), а моделей Кати в «Мозге» нет, хотя думает своя модель — возвращаем их
-            # в список запасным вариантом, не перебивая выбор
-            if self.s.get("cloud", "key") and PROFILE_ID not in (self.s.get("llm", "profiles") or {}):
-                key = self.s.get("cloud", "key")
-                try:
-                    self.cloud.connect(key, self.cloud.url, account=bool(self.s.get("cloud", "account")) or not key.lower().startswith("dw-"),
-                                       activate=not self.s.get("llm", "active"))
-                    log.info("☁ модели Кати вернулись в «Мозг» (%s)", "по аккаунту" if self.s.get("cloud", "account") else "по ключу")
-                    self.emit("settings", settings=self.s.snapshot())
-                except CloudError as e:
-                    log.info("☁ Вернуть модели Кати в «Мозг» не вышло: %s", e)
-            # распознавание: умеет ли облако речь — спрашиваем у сервера каждый раз; свой GigaAM не загрузился — речь
-            # серверу, временно (№513: stt.auto_from помнит выбор человека)
-            self._cloud_caps()
-            self._stt_temp_server()
-
-    # ---------- №513: временная замена распознавания не перезаписывает выбор человека ----------
-    # Пакет 04.11, №513: «после обновления слетают настройки распознавания — переключается на «Сервер Кати»». Ключ
-    # Катя подключался через 6 с после запуска, пока GigaAM ещё грузился (stt_ready=False — «ещё не готов», а не
-    # «сломался»), _ensure_brain отдавал речь серверу и записывал это в настройки насовсем. Теперь: на сервер — только
-    # если своя модель правда не загрузилась; выбор человека — в stt.auto_from; при следующем запуске и раз в час
-    # пробуем свою модель снова и возвращаемся к ней; студия показывает «временно — сервер Кати».
+        """Облако Кати вырезано: автопереключения на него больше нет. Свой мозг человек выбирает сам."""
+        return False
 
     def _own_stt_failed(self):
         """Своя модель распознавания не загрузилась (не «ещё грузится», а ошибка) -> bool."""
@@ -583,108 +376,24 @@ class BrainMixin:
         return isinstance(stt, NoSTT)
 
     def _stt_temp_server(self, quiet=False):
-        """Своя модель (gigaam/vosk) не загрузилась, а облако умеет речь — временно распознаёт сервер Кати; выбор
-        человека помним в stt.auto_from. -> True, если переключили."""
-        st = self.s.get("stt") or {}
-        if st.get("engine") not in ("gigaam", "vosk") or not self._own_stt_failed() or not self._cloud_stt_ok():
-            return False
-        own = st["engine"]
-        try:
-            self._apply_light_stt("cloud")
-        except Exception as e:  # noqa: BLE001
-            log.info("🎤 Временно отдать речь серверу не вышло: %s", e)
-            return False
-        self.s.update({"stt": {"auto_from": own}})
-        self._stt_retry_at = time.monotonic()
-        self.apply_engines()
-        log.info("🎤 Свой %s не загрузился — временно речь распознаёт сервер Кати (выбор «%s» сохранён)",
-                 "GigaAM" if own == "gigaam" else "Vosk", own)
-        if not quiet and not getattr(self, "_stt_was_temp", False):
-            self.push("Речь распознаёт сервер Кати — временно", "Своя модель распознавания не загрузилась — пока речь "
-                      "распознаёт сервер Кати (тот же GigaAM). Ваш выбор в «Слухе» сохранён: когда своя модель "
-                      "загрузится, вернусь к ней сам.", telegram=False)
-        self.emit("settings", settings=self.s.snapshot())
-        return True
+        """Облако Кати вырезано: временно отдавать речь серверу больше некому."""
+        return False
 
     def _stt_choice_back(self):
-        """При запуске: прошлый раз речь временно распознавал сервер (stt.auto_from) — сначала снова пробуем свою модель
-        (выбор человека); не загрузится — _background_loads опять временно отдаст речь серверу, без уведомления."""
-        back = self.s.get("stt", "auto_from") or ""
-        if not back:
-            return False
-        st = self.s.get("stt") or {}
-        if st.get("engine") != "remote" or not (st.get("remote") or {}).get("cloud"):
-            self.s.update({"stt": {"auto_from": ""}})          # человек сам выбрал другое — помнить нечего
-            return False
-        self.s.update({"stt": {"engine": back, "auto_from": "", "remote": {"cloud": False}}})
-        self._stt_was_temp = True
-        log.info("🎤 Распознавание — снова «%s», как выбрано в «Слухе» (сервер Кати был временной заменой)", back)
-        return True
+        """Облако Кати вырезано: временных переключений речи на сервер больше нет."""
+        return False
 
     def _stt_retry_own(self, every=3600):
-        """Раз в час (при _brain_watch): речь временно распознаёт сервер — пробуем вернуть свою модель. Рецензия 0.82:
-        GigaAM грузится долго и тяжело — не в потоке _brain_watch, а в отдельном (не больше одного сразу), и только если
-        модель уже скачана (cached); не загрузилась из-за нехватки памяти — не повторяем.
-        -> True, если вернулись сразу (модель уже готова или Vosk); поток загрузки — в self._stt_retry_thread."""
-        back = self.s.get("stt", "auto_from") or ""
-        if not back:
-            return False
-        st = self.s.get("stt") or {}
-        if st.get("engine") != "remote" or not (st.get("remote") or {}).get("cloud"):
-            self.s.update({"stt": {"auto_from": ""}})
-            return False
-        if time.monotonic() - getattr(self, "_stt_retry_at", -1e9) < every:
-            return False
-        th = getattr(self, "_stt_retry_thread", None)
-        if th is not None and th.is_alive():                  # прошлая попытка ещё грузит — вторую не начинаем
-            return False
-        self._stt_retry_at = time.monotonic()
-        if back == "gigaam":
-            name = self._asr_name() if hasattr(self, "_asr_name") else (st.get("gigaam_model") or "gigaam-v3-e2e-rnnt")
-            g = self.gigaam if getattr(self, "gigaam", None) and self.gigaam.model_name == name else GigaAMSTT(name)
-            if not g.ready:
-                if getattr(g, "oom", False):
-                    log.info("🎤 Свой GigaAM не загрузился из-за нехватки памяти — не повторяю, распознаёт сервер Кати")
-                    return False
-                if not g.cached():
-                    log.info("🎤 Свой GigaAM не скачан — в фоне не качаю, пока распознаёт сервер Кати")
-                    return False
-                self._stt_retry_thread = threading.Thread(target=self._stt_retry_load, args=(g, back), name="stt-retry", daemon=True)
-                self._stt_retry_thread.start()
-                return False
-            self.gigaam = g
-        elif getattr(self, "vosk_stt", None) is None:
-            return False
-        return self._stt_back_own(back)
+        """Облако Кати вырезано: возвращать речь с сервера не нужно."""
+        return False
 
     def _stt_retry_load(self, g, back):
-        """Поток: загрузить свой GigaAM (с пониженным приоритетом) и, если вышло, вернуть выбор человека."""
-        try:
-            try:
-                from engine_base import low_priority
-                low_priority()
-            except Exception:  # noqa: BLE001
-                pass
-            if not g.load():
-                log.info("🎤 Свой GigaAM всё ещё не загружается (%s) — пока распознаёт сервер Кати", g.error or "без причины")
-                return
-            self.gigaam = g
-            self._stt_back_own(back)
-        except Exception:  # noqa: BLE001
-            log.exception("распознавание: возврат своей модели")
+        """Облако Кати вырезано: фоновая догрузка не запускается."""
+        return None
 
     def _stt_back_own(self, back):
-        """Своя модель готова — вернуть выбор человека (если он не выбрал другое, пока грузили). -> bool."""
-        if (self.s.get("stt", "auto_from") or "") != back:      # пока грузили, человек выбрал сам
-            return False
-        self.s.update({"stt": {"engine": back, "auto_from": "", "remote": {"cloud": False}}})
-        self.apply_engines()
-        self.status["stt_ready"] = getattr(self.stt, "ready", True)
-        log.info("🎤 Своя модель распознавания загрузилась — снова распознаёт этот компьютер («%s»)", back)
-        self.push("Речь снова распознаёт этот компьютер", "Своя модель распознавания загрузилась — вернул ваш выбор из «Слуха».",
-                  telegram=False)
-        self.emit("settings", settings=self.s.snapshot())
-        return True
+        """Облако Кати вырезано: возвращать речь со своего сервера не нужно."""
+        return False
 
     def _brain_watch(self):
         """Фоновый поток: через 20 с после запуска (сеть и вход уже есть) и затем раз в 10 минут — проверить «мозг»
@@ -738,162 +447,47 @@ class BrainMixin:
     # ---------- заявка на Катя из программы и перенос кодом ----------
 
     def _cloud_connected(self, r, why):
-        """После подключения ключа: студия видит профиль, модель проверяется на инструменты, мозг — в порядке."""
-        self.s.update({"llm": {"auto_from": ""}})
-        self.emit("settings", settings=self.s.snapshot())
-        self.probe_tools_bg()
-        self._light_upgrade()
-        threading.Thread(target=self._ensure_brain, args=(why,), daemon=True).start()
+        """Облако Кати вырезано: подключать нечего."""
         return r
 
     def join_send(self, name, contact, note=""):
-        """Заявка на модели YaPro_Katya_3: одобрят (или само) — ключ подключится сам (_join_loop). -> ответ облака без секрета."""
-        import cloud as C
-        url = self.s.get("cloud", "url") or C.DEFAULT_URL
-        d = C.join_send(url, (name or "").strip(), (contact or "").strip(), (note or "").strip(), ids=C.device_ids(self.s))
-        self.s.update({"cloud": {"join": {"id": d.get("id"), "secret": d.get("secret"), "url": url}}})
-        if d.get("key"):
-            self._join_done(d["key"], d)
-        return {k: v for k, v in d.items() if k not in ("secret", "key")}
+        """Заявка на модели Кати больше не отправляется — облако вырезано."""
+        from cloud import CloudError, OFF_TEXT
+        raise CloudError(OFF_TEXT)
 
     def join_check(self):
-        """Заявку одобрили? -> {status, text} (ключ — сразу подключается)."""
-        import cloud as C
-        j = self.s.get("cloud", "join") or {}
-        if not j.get("id"):
-            return {"status": ""}
-        try:
-            d = C.join_status(j.get("url") or C.DEFAULT_URL, j["id"], j.get("secret", ""))
-        except C.CloudError as e:
-            if "не найдена" in str(e):
-                self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": ""}}})
-                return {"status": "gone", "text": "Заявка не нашлась — отправьте новую."}
-            raise
-        if d.get("status") == "ok" and d.get("key"):
-            self._join_done(d["key"], d)
-        elif d.get("status") == "no":
-            self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": ""}}})
-            self.emit("settings", settings=self.s.snapshot())
-        return {k: v for k, v in d.items() if k != "key"}
+        """Заявок на облако Кати больше нет."""
+        return {"status": ""}
 
     def _join_done(self, key, d):
-        j = self.s.get("cloud", "join") or {}
-        auto = bool(j.get("auto"))
-        if j.get("standby"):                      # запасной мозг для своей модели: подключить, но главной не делать
-            r = self.cloud.connect(key, j.get("url", ""), activate=False)
-            self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": "", "auto": False, "standby": False}}})
-            self.emit("settings", settings=self.s.snapshot())
-            self.emit("cloud", **self.cloud.status())
-            log.info("☁ Запасной мозг Кати подключён — своя модель остаётся главной")
-            self.note("Запасной мозг Кати подключён: если своя модель не ответит, отвечу через него.")
-            return r
-        r = self.cloud.connect(key, j.get("url", ""))
-        # №567: заряд остался на прежнем ключе этого компьютера — карточка «Мозга» предложит перенести его сюда
-        self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": "", "auto": False}, "prev": str(d.get("prev") or "")[:20]}})
-        self._cloud_connected(r, "автоподключение" if auto else "заявка одобрена")
-        import cloud as C
-        text = ("Я подключена к мозгу Катя и готова. Спросите меня что-нибудь!" if auto else
-                "Готово — Катя подключён" + (f" («{d.get('reply')}»)" if d.get("reply") else "") + ". Спроси меня что-нибудь!")
-        log.info("☁ %s — ключ подключён (%s)", "Автоподключение к Кате" if auto else "Заявка на Катя одобрена", d.get("gift") or "?")
-        self.emit("cloud", **self.cloud.status())
-        # 0.82.1 (владелец 04.11: «много новых людей, а донатов нет»): не «бесплатный мозг», а честно — сколько примерно
-        # ответов в подарке и где пополнить (или что подарок на этом компьютере уже был)
-        self.push("Катя подключён", C.gift_text(d) if auto or d.get("gift") else "Заявку одобрили — модели Кати работают.", telegram=False)
-        try:
-            self.announce(text)
-        except Exception:  # noqa: BLE001
-            pass
+        """Облако Кати вырезано: ключ dw- больше не подключается."""
+        return None
 
     def auto_join(self, why="первый запуск"):
-        """Автоподключение (0.69; владелец 29.10: «за наш счёт по умолчанию — важно, чтобы у пользователя всё работало сразу;
-        взять хотя бы что-то для узнавания, контакт попросить позже»). Мозга нет, ключа и входа нет, заявки нет — заявка
-        auto: имя из системы и устройство, без контакта; сайт одобряет сам, ключ подключается сразу. Не чаще раза в час
-        (нет сети — попробуем при следующем вопросе). Выключатель — cloud.auto_join: false. -> True, если ключ уже здесь."""
-        import cloud as C
-        if self.s.get("cloud", "auto_join") is False or self.s.get("llm", "active") or self.s.get("cloud", "key"):
-            return False
-        if self.s.get("cloud", "forgot"):            # «Убрать ключ» (0.82.1): ключ не нужен — сами не подключаемся снова
-            return False
-        if self.account.logged_in() or (self.s.get("cloud", "join") or {}).get("id"):
-            return False
-        if self.wav_input and not os.environ.get("KATYA3_AUTOJOIN"):
-            return False
-        if time.time() - float(self.s.get("cloud", "auto_tried") or 0) < 3600:
-            return False
-        if not getattr(self, "_auto_lock", None):
-            self._auto_lock = threading.Lock()
-        if not self._auto_lock.acquire(blocking=False):
-            return False
-        try:
-            self.s.update({"cloud": {"auto_tried": time.time()}})
-            url = self.s.get("cloud", "url") or C.DEFAULT_URL
-            d = C.join_send(url, _who_am_i(), "", "", device=f"компьютер {OS_NAME}", auto=True, ids=C.device_ids(self.s))
-            self.s.update({"cloud": {"join": {"id": d.get("id"), "secret": d.get("secret"), "url": url, "auto": True}, "auto": True}})
-            log.info("☁ Автоподключение (%s): заявка №%s — %s", why, d.get("id"), "ключ сразу" if d.get("key") else "ждёт одобрения")
-            if d.get("key"):
-                self._join_done(d["key"], d)
-                return True
-        except Exception as e:  # noqa: BLE001 — нет сети или сайт не ответил: пробный разговор, попробуем позже
-            log.info("☁ Автоподключение не вышло (%s): %s", why, e)
-        finally:
-            self._auto_lock.release()
+        """Автоподключение к облаку Кати вырезано."""
         return False
 
     def standby_join(self):
-        """«Если своя модель не отвечает — отвечать через Катю» (29.10): мозга Кати ещё нет — заявка, как при
-        автоподключении (сайт одобряет сам), но ключ подключается запасным: своя модель остаётся главной. -> True, если готово."""
-        import cloud as C
-        if (self.s.get("llm", "profiles") or {}).get(C.PROFILE_ID):
-            return True
-        if self.s.get("cloud", "key") or (self.s.get("cloud", "join") or {}).get("id"):
-            return False
-        url = self.s.get("cloud", "url") or C.DEFAULT_URL
-        d = C.join_send(url, _who_am_i(), "", "", device=f"компьютер {OS_NAME}", auto=True, ids=C.device_ids(self.s))
-        self.s.update({"cloud": {"join": {"id": d.get("id"), "secret": d.get("secret"), "url": url, "auto": True, "standby": True}}})
-        log.info("☁ Запасной мозг YaPro_Katya_3: заявка №%s — %s", d.get("id"), "ключ сразу" if d.get("key") else "ждёт одобрения")
-        if d.get("key"):
-            self._join_done(d["key"], d)
-            return True
+        """Запасной «мозг Кати» вырезан."""
         return False
 
     def contact_set(self, name, contact):
-        """«Как к вам обращаться и как связаться» — дополнить автоподключение (cloud.php /me/contact). -> ответ сайта."""
-        import cloud as C
-        if not self.s.get("cloud", "key"):
-            raise C.CloudError("сначала подключите Катю")
-        d = C.fetch(self.cloud.url, self.cloud.key, "/me/contact", body={"name": (name or "").strip(), "contact": (contact or "").strip()})
-        self.s.update({"cloud": {"contact_done": True}})
-        return d
+        """Облако Кати вырезано: отправлять контакт больше некуда."""
+        from cloud import CloudError, OFF_TEXT
+        raise CloudError(OFF_TEXT)
 
     def contact_get(self):
-        import cloud as C
-        if not self.s.get("cloud", "key"):
-            return {"auto": False}
-        d = C.fetch(self.cloud.url, self.cloud.key, "/me/contact")
-        return dict(d, asked=bool(self.s.get("cloud", "contact_done")))
+        """Облако Кати вырезано."""
+        return {"auto": False}
 
     def _join_loop(self):
-        """Фоновый поток: пока ждём заявку — раз в минуту спрашиваем, не одобрили ли (при вводе из wav — не работает)."""
-        every = os.environ.get("KATYA3_JOIN_EVERY")                  # для проверок: опрос и при вводе из wav, чаще
-        if (self.wav_input and not every) or self.stopping.wait(1 if every else 15):
-            return
-        while not self.stopping.is_set():
-            if (self.s.get("cloud", "join") or {}).get("id"):
-                try:
-                    self.join_check()
-                except Exception as e:  # noqa: BLE001
-                    log.debug("заявка на YaPro_Katya_3: %s", e)
-            if self.stopping.wait(float(os.environ.get("KATYA3_JOIN_EVERY") or 60)):
-                return
+        """Поток ожидания заявки на облако Кати больше не нужен."""
+        return None
 
     def pair_new(self):
-        """«Подключить ещё устройство» (0.56): код из 6 цифр на 10 минут — и для ключа dw-, и для входа аккаунтом
-        (новое устройство войдёт тем же аккаунтом без пароля). -> {code, expires, link (QR), app, account}"""
-        import cloud as C
-        tok, _, url = self.credentials()
-        if not tok:
-            raise C.CloudError("здесь ещё нет входа в Катю — подключите Катю или введите код с другого устройства")
-        return C.fetch(url or self.cloud.url, tok, "/pair/new", body={})
+        """Облако Кати вырезано: код для другого устройства больше не выдаётся."""
+        from cloud import CloudError, OFF_TEXT
+        raise CloudError(OFF_TEXT)
 
     def _has_own_brain(self):
         """Работает своя модель (не Legasy Brain 🧠)? Тогда код с другого устройства её не трогает."""
@@ -902,115 +496,21 @@ class BrainMixin:
         return bool(act and prof.get("base_url") and not prof.get("cloud"))
 
     def pair_claim(self, code, url=""):
-        """Код с другого устройства -> это устройство — та же Катя: тот же ключ dw- или вход тем же аккаунтом.
-        Своя модель остаётся главной (раньше код её заменял на облако — письмо пользователя 28.10); облако — запасом.
-        После — синхронизация сразу. -> {account, login, brain_kept, ...}"""
-        import cloud as C
-        u = (url or "").strip() or self.s.get("cloud", "url") or C.DEFAULT_URL
-        d = C.public(u, "/pair/claim", {"code": re.sub(r"\D", "", str(code))})
-        cred = d.get("key") or ""
-        if not cred:
-            raise C.CloudError("код не подошёл")
-        keep = self._has_own_brain()
-        if d.get("account"):
-            from account import AccountError
-            try:
-                st = self.account.adopt(re.sub(r"/(?:dwrapp/)?cloud\.php.*$|/dwrapp/?$", "", C.base_of(u)) or "https://katya3.local", cred)
-            except AccountError as e:
-                raise C.CloudError(str(e)) from e
-            r = dict(self.cloud.connect(cred, u, account=True, activate=not keep), account=True, login=st.get("login", ""))
-        else:
-            r = dict(self.cloud.connect(cred, u, activate=not keep), account=False)
-        r["brain_kept"] = keep
-        sy = getattr(self, "sync", None)
-        if sy is not None:
-            sy.state["rev"] = 0                      # всё с начала: память, заметки, дела другого устройства — сюда
-            sy.soon.set()
-        log.info("🔗 Подключено к своему Катя кодом с другого устройства (%s)", "аккаунт" if d.get("account") else "ключ")
-        return self._cloud_connected(r, "код другого устройства")
+        """Облако Кати вырезано: подключение кодом с другого устройства не работает."""
+        from cloud import CloudError, OFF_TEXT
+        raise CloudError(OFF_TEXT)
 
     def _cloud_use(self, account=False):
-        """«Отвечать моделями Кати» (студия, телефон, первый ответ без модели): сделать модели Кати активными тем,
-        что есть, — своим ключом dw-… или входом аккаунтом katya3.local. Ключа нет и вход не выполнен — понятная ошибка.
-        account — человек сам выбрал «по входу аккаунтом» (№1459, 12.12: «подключён по логину и паролю, а заряд в
-        процентах» — на компьютере остался прежний ключ, и кнопка «по этому входу» подключала снова его): ключ этого
-        компьютера уступает аккаунту, баланс — в талерах, как на других устройствах. -> cloud.status() + profile."""
-        from cloud import CloudError, PROFILE_ID, key_gone
-        switched = False
-        if account and self.s.get("cloud", "key") and not self.s.get("cloud", "account"):
-            if not self.account.logged_in():
-                raise CloudError("войдите в аккаунт katya3.local (раздел «YaPro_Katya_3.pro»)")
-            old = self.s.get("cloud", "key") or ""
-            log.info("☁ модели Кати — по входу аккаунтом вместо ключа …%s (выбрал человек)", old[-4:])
-            # рецензия 1.1.83: ключ уступает аккаунту, только когда вход правда подключился; прежний — в prev_key (его
-            # остаток на сайте не пропадает — вернуть или перенести можно им), не вышло — ключ на месте, как был
-            self.s.update({"cloud": {"key": "", "account": False, "prev_key": old}})
-            try:
-                self._account_cloud(force_active=True, quiet=True, strict=True)
-            except Exception:
-                self.s.update({"cloud": {"key": old, "account": False}})
-                try:
-                    self.cloud.connect(old, self.cloud.url)
-                except Exception:  # noqa: BLE001 — ключ в настройках, облако догонит при следующей проверке
-                    pass
-                raise
-            switched = True
-        key, acc = self.s.get("cloud", "key") or "", bool(self.s.get("cloud", "account"))
-        if switched:
-            pass
-        elif key and not acc:
-            try:
-                self.cloud.connect(key, self.cloud.url)
-            except CloudError as e:
-                if not (key_gone(e) and self.account.logged_in()):
-                    raise
-                self.s.update({"cloud": {"key": "", "account": False}})       # свой ключ удалён на сайте — дальше по аккаунту
-                key = ""
-        if not switched and (not key or acc):
-            if not self.account.logged_in():
-                raise CloudError("войдите в аккаунт katya3.local (раздел «YaPro_Katya_3.pro») или вставьте ключ Кати")
-            self._account_cloud(force_active=True, quiet=True, strict=True)
-        self.s.update({"llm": {"active": PROFILE_ID, "auto_from": ""}})
-        self.emit("settings", settings=self.s.snapshot())
-        self.emit("cloud", **self.cloud.status())
-        self.probe_tools_bg()
-        return dict(self.cloud.status(), profile=PROFILE_ID)
+        """Облако Кати вырезано: модели Кати по подписке больше не включаются."""
+        from cloud import CloudError, OFF_TEXT
+        raise CloudError(OFF_TEXT)
 
     def _account_cloud(self, force_active=False, quiet=False, strict=False):
-        """Вошли аккаунтом katya3.local — модели Кати Облака по тому же входу: без ключа, со своим зарядом в талерах.
-        Своя модель уже выбрана — облако добавляется в «Мозг» запасным вариантом и не перебивает её (force_active —
-        сделать облако активным). Действующий свой ключ dw-… не трогаем. quiet — без уведомления."""
-        from cloud import CloudError
-        if self.s.get("cloud", "key") and not self.s.get("cloud", "account"):
-            try:                                       # у человека свой ключ dw-… — не трогаем, если он ещё действует
-                from cloud import fetch, key_gone
-                fetch(self.cloud.url, self.cloud.key, "/balance")
-                return
-            except CloudError as e:
-                if not key_gone(e):
-                    return
-                force_active = force_active or self.s.get("llm", "active") == "katya3-cloud"
-                log.info("☁ Свой ключ Кати удалён на сайте — облако по аккаунту")
-        server = (self.account.data.get("server") or "").rstrip("/")
-        url = self.account.service_url("cloud") or (server + "/dwrapp/cloud.php" if server else "")
-        active = self.s.get("llm", "active")
-        profiles = self.s.get("llm", "profiles") or {}
-        mine = bool(active and active in profiles and active != "katya3-cloud") and not force_active
-        try:
-            r = self.cloud.connect(self.account.token(), url, account=True, activate=not mine)
-        except CloudError as e:
-            log.info("☁ Облако по аккаунту недоступно: %s", e)
-            if strict:
-                raise
-            return
-        self.emit("settings", settings=self.s.snapshot())
-        self.emit("cloud", **self.cloud.status())
-        if not mine:
-            self.probe_tools_bg()
-        self._light_upgrade()
-        if not quiet:
-            self.push("модели Кати подключены", f"По вашему аккаунту: заряд {r.get('percent', '?')}%"
-                      + ("" if not mine else " — выбрать их можно в «Мозге»"), telegram=False)
+        """Облако Кати вырезано: вход в аккаунт katya3.local больше не подключает модели Кати."""
+        if strict:
+            from cloud import CloudError, OFF_TEXT
+            raise CloudError(OFF_TEXT)
+        return None
 
     def _persona_folders(self):
         """Папки на этом компьютере, подключённые к персонажам как знания (YouTube 27.10) — для индекса knowledge.py.
@@ -1024,36 +524,12 @@ class BrainMixin:
             return []
 
     def _kb_rerank_ok(self):
-        """Переставлять найденное реранкером облака Кати можно, когда персонаж и так думает облаком Кати: отрывки уходят
-        туда вместе с вопросом — новых данных на сервер не попадает. Своя модель, ключ сервиса — только поиск на компьютере.
-        Выключатель — knowledge.rerank (по умолчанию включено)."""
-        try:
-            if (self.s.get("knowledge") or {}).get("rerank") is False:
-                return False
-            prof = self.persona_llm() if hasattr(self, "persona_llm") else self.s.active_llm()
-            return bool((prof or {}).get("cloud")) and bool(getattr(getattr(self, "cloud", None), "key", ""))
-        except Exception:  # noqa: BLE001
-            return False
+        """Облако Кати вырезано: переставлять найденное реранкером Кати больше нечем."""
+        return False
 
     def _kb_rerank(self, q, res, keep=6):
-        """Кандидаты поиска (до 30) -> лучшие keep по смыслу (реранкер шлюза, /kb/rerank). Замер 19.11 на 12 книгах: в первых
-        30 отрывках поиска нужное есть в 29 из 36 вопросов, в первых 6 — в 22. Не вышло — первые keep как есть."""
-        if len(res) <= keep:
-            return res
-        t0 = time.monotonic()
-        try:
-            from cloud import fetch
-            r = fetch(self.cloud.url, self.cloud.key, "/kb/rerank", timeout=6,
-                      body={"query": q[:1000], "documents": [x["text"][:1500] for x in res[:40]]})
-            order = r.get("order")
-        except Exception as e:  # noqa: BLE001
-            log.info("📚 Реранкер облака не ответил: %s", e)
-            order = None
-        if not order:
-            return res[:keep]
-        top = [res[i] for i in order if isinstance(i, int) and 0 <= i < len(res)][:keep]
-        log.info("📚 Реранкер облака: %d → %d за %.1f с", len(res), len(top), time.monotonic() - t0)
-        return top or res[:keep]
+        """Облако Кати вырезано: реранкера Кати нет — первые keep как есть."""
+        return res[:keep]
 
     def _kb_persona_quiet(self, text):
         """Персонаж со своей базой знаний (книги автора, документы клуба) — заметки человека к вопросу не подмешиваем
@@ -1068,7 +544,7 @@ class BrainMixin:
     def _persona_knowledge(self, text, turn, p=None, quiet=False, hist=None, info=None):
         """У персонажа подключены базы сайта Кати (например, «Библия» из публичной библиотеки): перед ответом
         ищем во всех параллельно по вопросу и даём модели найденное — персонаж отвечает по источнику, своим голосом.
-        Нужен вход аккаунтом. -> добавка к системной подсказке ("" — баз нет или ход отменён); картинки к найденному
+        28.12: базы сайта Кати вырезаны вместе с аккаунтом — остаются только папки на компьютере. -> добавка к системной подсказке ("" — баз нет или ход отменён); картинки к найденному
         показываются в фоне. p, quiet, hist — для «Бота персонажа» (pbot.py): чужой персонаж, без событий в окна и
         без картинок, своя переписка вместо истории разговора. info (dict) — что нашлось, для «Проверить ответ»:
         {"found": [...], "empty": [...], "errs": [...]} — подписи баз."""
@@ -1087,9 +563,7 @@ class BrainMixin:
         local = self._persona_local_knowledge(q, [b for b in allb if b.get("kind") == "folder" and b.get("path")], quiet=quiet,
                                               info=info)
         bases = [b for b in allb if not (b.get("kind") == "folder" and b.get("path"))]
-        if bases and not self.account.logged_in():
-            if info is not None:
-                info.setdefault("errs", []).append("базы сайта: не выполнен вход в аккаунт Кати")
+        if bases and not self.account.logged_in():   # 28.12: базы сайта Кати вырезаны вместе с аккаунтом — молча ищем только в своих папках
             return local
         if not bases:
             return local

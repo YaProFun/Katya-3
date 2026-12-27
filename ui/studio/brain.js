@@ -65,19 +65,19 @@ function renderProfiles() {
       <label class="f">API-ключ<input type="password" data-f="api_key" placeholder="для локальных не нужен"></label>
       <label class="f">Модель<input type="text" data-f="model" list="ml-${id}" placeholder="пусто — первая с сервера"><datalist id="ml-${id}"></datalist><span class="hint">Весь список — кнопка «Список моделей».</span></label>
       <div class="mpick" id="mp-${id}" hidden></div>
-      ${p.cloud ? "" : `<div class="f econ"><span>Экономный режим</span><div class="econ-row"><input type="text" data-f="economy" list="ml-${id}" placeholder="выключен">
-        <button class="btn small" data-a="econ">Подобрать</button></div><span class="hint">Недорогая модель того же сервиса для простых вопросов — «привет», «что такое…». Поручения, длинное и сложное — основной модели; не ответит — ответит основная.</span></div>`}
-      ${p.cloud ? "" : `<div class="f px-f"><span>Прокси — если сервис не открывается из вашей страны</span>${pxFields(id, p.proxy)}<span class="hint">Пусто — напрямую. Через прокси пойдут только запросы к этому сервису.</span></div>`}
+      <div class="f econ"><span>Экономный режим</span><div class="econ-row"><input type="text" data-f="economy" list="ml-${id}" placeholder="выключен">
+        <button class="btn small" data-a="econ">Подобрать</button></div><span class="hint">Недорогая модель того же сервиса для простых вопросов — «привет», «что такое…». Поручения, длинное и сложное — основной модели; не ответит — ответит основная.</span></div>
+      <div class="f px-f"><span>Прокси — если сервис не открывается из вашей страны</span>${pxFields(id, p.proxy)}<span class="hint">Пусто — напрямую. Через прокси пойдут только запросы к этому сервису.</span></div>
       <label class="f">Максимум токенов в ответе<input type="number" data-f="max_tokens" placeholder="600"></label>
       <label class="f">Температура<input type="number" step="0.1" min="0" max="2" data-f="temperature" placeholder="0.7"></label>
       <label class="f" style="justify-content:end"><span><input type="checkbox" data-f="disable_thinking"> отключать «размышления» (Qwen3 и подобные в vLLM)</span></label>
-    </div><div class="actions"><button class="btn primary" data-a="test">Проверить</button><button class="btn" data-a="models">Список моделей</button>${p.cloud ? `<button class="btn" data-a="cloud-reset" title="Адрес, модель и ключ — как при подключении Катя">Вернуть настройки Кати</button>` : ""}<span style="flex:1"></span><button class="btn danger" data-a="del">Удалить</button></div></div>`;
+    </div><div class="actions"><button class="btn primary" data-a="test">Проверить</button><button class="btn" data-a="models">Список моделей</button><span style="flex:1"></span><button class="btn danger" data-a="del">Удалить</button></div></div>`;
     $("b", el).textContent = p.name || "Без названия";
-    if (p.economy && !p.cloud) $("b", el).insertAdjacentHTML("afterend", `<em class="econ-tag" title="Простые вопросы — ${escH(p.economy)}">экономно</em>`);
-    $("small", el).textContent = p.cloud ? `${S.cloud && S.cloud.account ? "по аккаунту katya3.pro" : "по ключу …" + (p.api_key || "").slice(-4)} · ${p.title || p.model || ""}` : `${p.base_url || ""}${p.model ? " · " + p.model : ""}`;
+    if (p.economy) $("b", el).insertAdjacentHTML("afterend", `<em class="econ-tag" title="Простые вопросы — ${escH(p.economy)}">экономно</em>`);
+    $("small", el).textContent = `${p.base_url || ""}${p.model ? " · " + p.model : ""}`;
     $$("[data-f]", el).forEach(inp => {
       const k = inp.dataset.f; if (inp.type === "checkbox") inp.checked = !!p[k]; else inp.value = p[k] ?? "";
-      if (p.cloud && k === "kind") { inp.value = "openai"; inp.disabled = true; inp.title = "Отвечает по OpenAI-протоколу"; }   // №706
+      
       inp.onchange = () => { let v = inp.type === "checkbox" ? inp.checked : inp.value; if (inp.type === "number") v = v === "" ? null : +v; S.llm.profiles[id][k] = v; save({ llm: { profiles: S.llm.profiles } }, true).then(renderProfiles); };
     });
     const pxb = el.querySelector("[data-pxbox]");
@@ -85,13 +85,6 @@ function renderProfiles() {
     $(".head input", el).onclick = (ev) => { ev.stopPropagation(); save({ llm: { active: id } }).then(renderProfiles); };
     $(".head .btn", el).onclick = (ev) => { ev.stopPropagation(); openProf = openProf === id ? null : id; renderProfiles(); };
     const res = $(".head .res", el);
-    // №770 (16.11): «подключил сервис через API и убрал настройки внутреннего сервиса Катя — где их взять? пусть будут по
-    // кнопке» — в профиле моделей Кати поменяли адрес и модель; вернуть — тем же ключом или входом, что был
-    const cr = $('[data-a="cloud-reset"]', el);
-    if (cr) cr.onclick = async (ev) => {
-      ev.target.disabled = true; res.className = "res"; res.textContent = "возвращаю…";
-      try { await core.call("cloud_connect", { use: true }); res.className = "res ok"; res.textContent = "настройки Кати возвращены"; }
-      catch (e) { res.className = "res bad"; res.textContent = e.message; } finally { ev.target.disabled = false; } };
     $('[data-a="test"]', el).onclick = async (ev) => {
       ev.target.disabled = true; res.className = "res"; res.textContent = "проверяю…";
       try { const r = await core.call("llm_test", { profile: S.llm.profiles[id] });
@@ -141,19 +134,12 @@ function bnHost(u) { return String(u || "").replace(/^\w+:\/\//, "").split("/")[
 function brNow() {
   const box = $("#br-now"); if (!box || !S || !S.llm) return;
   const profs = S.llm.profiles || {}, id = S.llm.active, p = profs[id], n = Object.keys(profs).length;
-  const c = (typeof DW !== "undefined" && DW.cloud) || {};
-  const on = !!(p && p.cloud && c.connected);
   let name, sub, warn = "", fix = "", act = null, cls = "ok";
   if (!p) { name = "Не подключён"; sub = "Без мозга персонажи не ответят."; cls = "bad"; }
-  else if (p.cloud) {
-    name = "модели Кати" + (p.title ? " · " + p.title : "");
-    sub = !c.connected ? "" : (c.account || c.site ? "по аккаунту" : "по ключу …" + c.tail);
-  } else { name = p.name || p.model || "Своя модель"; sub = [p.model, bnHost(p.base_url)].filter(Boolean).join(" · "); }
+  else if (p.cloud) { name = p.name || p.model || "модель"; sub = "облако Кати отключено"; }
+  else { name = p.name || p.model || "Своя модель"; sub = [p.model, bnHost(p.base_url)].filter(Boolean).join(" · "); }
   const top = () => $("#bn-test").click();
   if (!p) { warn = "Выберите ниже, где он будет думать: своя модель на этом компьютере, сервер или ключ любимого сервиса."; fix = "Подключить"; act = () => { BN.open = true; brNowShow(); }; }
-  else if (on && c.frozen) { warn = "Доступ к моделям Кати приостановлен — напишите администратору."; cls = "bad"; }
-  else if (on && c.empty) { warn = "Модели Кати сейчас недоступны — персонажи не ответят."; fix = "Проверить"; act = top; cls = "bad"; }
-  else if (on && c.error && c.percent === undefined) { warn = "Модели Кати сейчас не отвечают: " + c.error; fix = "Проверить"; act = () => $("#bn-test").click(); cls = "warn"; }
   else if (BN.test && BN.test.id === id && !BN.test.ok) { warn = "Модель не ответила: " + BN.test.text; fix = "Сменить мозг"; act = () => { BN.open = true; brNowShow(); }; cls = "bad"; }
   if (BN.test && BN.test.id === id && BN.test.ok) sub = (sub ? sub + " · " : "") + BN.test.text;
   box.className = "br-now " + cls;
@@ -184,19 +170,13 @@ if ($("#bn-change")) {
     catch (e) { BN.test = { id, ok: false, text: e.message }; }
     ev.target.disabled = false; brNow();
   };
-  $("#bn-keep").onclick = async () => { try { await save({ cloud: { keep_key: true } }, true); S.cloud = Object.assign({}, S.cloud, { keep_key: true }); brNow(); toast("модели Кати — по ключу этого компьютера, как сейчас"); } catch (e) { toast(e.message); } };
-  core.on("hello", () => setTimeout(brNow, 0)).on("settings", () => setTimeout(brNow, 0)).on("cloud", () => setTimeout(brNow, 0));
+  core.on("hello", () => setTimeout(brNow, 0)).on("settings", () => setTimeout(brNow, 0));
 }
 
 /* «Если своя модель не отвечает — отвечать через Катю» (29.10): виден, когда главная — своя модель (этот компьютер или
    сервер в своей сети); включили, а бесплатного мозга нет — ядро подключит его запасным (своя модель остаётся главной). */
 function ownFbRender() {
-  const w = $("#own-fb-w"); if (!w || !S || !S.llm) return;
-  const p = (S.llm.profiles || {})[S.llm.active] || {};
-  const host = String(p.base_url || "").toLowerCase().replace(/^\w+:\/\//, "").split("/")[0].split(":")[0];
-  const own = !p.cloud && !!host && (/^(localhost|127\.|::1|0\.0\.0\.0)/.test(host) || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || host.endsWith(".local") || !host.includes("."));
-  w.style.display = own ? "" : "none";
-  $("#own-fb").checked = !!S.llm.own_fallback;
+  const w = $("#own-fb-w"); if (w) w.style.display = "none";    // запасной мозг Кати вырезан — блок не нужен
 }
 if ($("#own-fb")) $("#own-fb").onchange = async (ev) => {
   const on = ev.target.checked, r = $("#own-fb-res"); ev.target.disabled = true; r.className = "res"; r.textContent = on ? "подключаю…" : "";
@@ -244,7 +224,7 @@ $("#discover").onclick = async () => {
 };
 
 /* №513: речь временно распознаёт сервер Кати, пока своя модель не загрузилась -> выбор человека ("gigaam" | "vosk") или "" */
-const sttTemp = () => (S && S.stt && S.stt.auto_from && S.stt.engine === "remote" && S.stt.remote && S.stt.remote.cloud) ? S.stt.auto_from : "";
+const sttTemp = () => "";    // временная серверная речь (облако Кати) вырезана
 
 /* ---------- простые поля ---------- */
 /* Текстовые поля сохраняются через 600 мс после последней буквы, остальные — почти сразу; ползунок — без «Сохранено» */

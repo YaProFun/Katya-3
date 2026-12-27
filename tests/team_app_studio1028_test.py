@@ -1,7 +1,7 @@
 """Студия, «Поручения» → «Приложение YaPro Katya_3» (0.55, режим «Сотрудник»; владелец: «рассчитывать только на мессенджеры не
 стоит»). Без способов — первым предложено приложение: бот не нужен, «Включить» → team_connect {ch: app}. Включено — у
 сотрудника «Печать для приложения» (team_app_invite) → окно с печатью YaPro Katya_3 и ссылкой; в карточке — маленькая печать
-и ссылка; вошедшему — «в приложении YaPro Katya_3» и «Новый код» (renew, с вопросом); ушедшему — «ушла из приложения»;
+и ссылка; вошедшему — «в приложении Кати» и «Новый код» (renew, с вопросом); ушедшему — «ушла из приложения»;
 в «Как это работает» — строка «Приложение YaPro Katya_3 · включено» с «Выключить». Данные — настоящий Team.public()."""
 import json, os, sys, tempfile, time, types
 from pathlib import Path
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     rows = pg.evaluate("() => [...document.querySelectorAll('#tm-people > li')].map(li => [li.querySelector('b').textContent, (li.querySelector('.tm-chip') || {}).textContent, [...li.querySelectorAll('.tm-pacts button')].map(x => x.textContent), !!li.querySelector('.tm-seal svg')])")
     by = {x[0]: x for x in rows}
     if os.environ.get("KATYA3_SHOTS"): pg.screenshot(path=str(Path(os.environ["KATYA3_SHOTS"]) / "studio-team-app-people.png"))
-    ok(by["Анна Ким"][1] == "в приложении YaPro Katya_3" and "Новый код" in by["Анна Ким"][2], f"вошла в приложении — «в приложении YaPro Katya_3», «Новый код»: {by['Анна Ким']}")
+    ok(by["Анна Ким"][1] == "в приложении Кати" and "Новый код" in by["Анна Ким"][2], f"вошла в приложении — «в приложении Кати», «Новый код»: {by['Анна Ким']}")
     ok(by["Иван Петров"][1] == "ждём входа" and by["Иван Петров"][3], f"приглашён — маленькая печать и ссылка в карточке: {by['Иван Петров']}")
     ok(by["Ольга Сидорова"][1] == "ушла из приложения" and "Печать для приложения" in by["Ольга Сидорова"][2], f"ушла — видно, можно пригласить снова: {by['Ольга Сидорова']}")
     ok(by["Пётр Орлов"][1] == "ещё не приглашён" and "Печать для приложения" in by["Пётр Орлов"][2] and not any("Новая ссылка" in x for x in by["Пётр Орлов"][2]),
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     pg.click("#tm-sealdlg [data-x]")
     pg.click("#tm-tabs button[data-t=how]"); pg.wait_for_timeout(300)
     bt = pg.inner_text("#tm-bots")
-    ok("Приложение YaPro Katya_3" in bt and "включено, без бота" in bt and "@" not in bt.split("\n")[0] and pg.locator("#tm-bots [data-off=app]").count() == 1, f"«Как это работает»: {bt!r}")
+    ok("Приложение YaPro_Katya_3" in bt and "включено, без бота" in bt and "@" not in bt.split("\n")[0] and pg.locator("#tm-bots [data-off=app]").count() == 1, f"«Как это работает»: {bt!r}")
     pg.click("#tm-bots [data-off=app]"); pg.wait_for_timeout(400)
     ok(["team_forget", {"ch": "app"}] in pg.evaluate("_calls"), "«Выключить» → team_forget {ch: app}")
     b.close()

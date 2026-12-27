@@ -135,13 +135,8 @@ function loadDocs() {
   if (window.loadWriting) loadWriting();                          // «Пишу» — сколько написано за день (studio/writing.js)
   mfSite();
 }
-function mfSite() {                                  // «Знания» с katya3.pro — строкой в том же списке, если вошли в аккаунт
-  const el = $("#kn-site"); if (!el) return;
-  const a = S && lastAccount; el.innerHTML = ""; el.hidden = !(a && a.logged_in);
-  if (!el.hidden) {
-    const r = mfRow("site", "Знания на katya3.pro", `аккаунт ${a.user && a.user.login || a.login} — Катя ищет и там`, "katya3.pro", "site");
-    while (r.firstChild) el.appendChild(r.firstChild);
-  }
+function mfSite() {                                  // «Знания» с сайта вырезаны — строка списка всегда скрыта
+  const el = $("#kn-site"); if (el) { el.innerHTML = ""; el.hidden = true; }
   mfEmpty();
 }
 $$("#dc-try button").forEach(b => b.onclick = () => {             // пример — вопросом в «Чат»: остаётся нажать «Отправить»
@@ -529,120 +524,38 @@ $("#ob-off").onclick = () => core.call("obsidian_forget").then(o => { obFill(o);
   $("#ob-res").textContent = "Obsidian отключён. Папка Катя в хранилище осталась — это ваши заметки."; }).catch(e => toast(e.message));
 core.on("obsidian", e => obFill(e));
 
-/* ---------- аккаунт сайта ----------
-   Распознавание и голос «с сервера Кати» доступны после входа (a.services). Включает и выключает их ядро
-   (account_stt/account_tts); локальная правка S — только чтобы кнопка сменилась сразу, точные настройки придут
-   событием "settings". */
-function renderSrvStt() {
-  const a = lastAccount, on = S && S.stt && S.stt.engine === "remote" && S.stt.remote && S.stt.remote.from_account;
-  $("#srv-stt").style.display = a && a.logged_in && a.services && a.services.stt ? "" : "none";
-  $("#srv-stt-go").textContent = on ? "Выключить" : "Включить";
-  $("#srv-stt-go").className = on ? "btn" : "btn primary";
-  $("#srv-stt-res").className = on ? "res ok" : "res"; $("#srv-stt-res").textContent = on ? "Включено: распознаёт сервер" : "";
-}
-$("#srv-stt-go").onclick = async (ev) => {
-  const on = !(S.stt.engine === "remote" && S.stt.remote && S.stt.remote.from_account);
-  ev.target.disabled = true;
-  try { await core.call("account_stt", { on }); S.stt.engine = on ? "remote" : "gigaam"; S.stt.remote = Object.assign({}, S.stt.remote, { from_account: on }); renderSrvStt(); toast(on ? "Распознавание — на сервере" : "Распознавание — на этом компьютере"); }
-  catch (e) { toast(e.message); } finally { ev.target.disabled = false; }
-};
-/* «Слух» → «Сервер Кати»: распознавание через облако (ключ Кати или вход аккаунтом — device.cloud_stt) или сайт по
-   аккаунту (services.stt). Адрес и ключ ядро подставляет само (cloud.set_stt / account_stt) — в поля «своего сервера»
-   они не попадают на глаза. -> "cloud" | "account" | "" */
-const dwSttOn = () => !!(S && S.stt && S.stt.engine === "remote" && S.stt.remote && (S.stt.remote.cloud || S.stt.remote.from_account));
-function srvSttHow() {
-  const a = lastAccount, d = typeof DW !== "undefined" && DW.dev;
-  if (d && d.cloud_stt) return "cloud";
-  if (a && a.logged_in && a.services && a.services.stt) return "account";
-  return "";
-}
-function renderSrvSttOpt() { const o = $("#srv-stt-opt"); if (o) o.style.display = srvSttHow() || dwSttOn() ? "" : "none"; }
+/* ---------- аккаунт сайта и серверная речь: вырезаны ----------
+   Вход в аккаунт katya3.pro/katya3.local, облако «мозг Кати» и речь на сервере отключены (ядро: core/account.py и
+   core/cloud.py — заглушки). Здесь остались только имена, которые зовут другие файлы студии (brain.js — «Голос» и
+   «Слух», katya3.js — приветствие окна): все они безвредны и всегда отвечают «серверного варианта нет». */
+const dwSttOn = () => false;        // речь «на сервере Кати» (облако или аккаунт) вырезана
+const dwVoiceOn = () => false;
+function srvSttHow() { return ""; }
+function srvTtsHow() { return ""; }
+function renderSrvStt() { const e = $("#srv-stt"); if (e) e.style.display = "none"; }
+function renderSrvSttOpt() { const o = $("#srv-stt-opt"); if (o) o.style.display = "none"; }
+function renderSrvTts() { const e = $("#srv-tts"); if (e) e.style.display = "none"; }
+/* «Слух» → «Сервер Кати»: серверного варианта нет — говорим честно и оставляем выбор компьютера */
 async function dwStt(on, then) {
-  const how = on ? srvSttHow() : (S.stt.remote || {}).cloud ? "cloud" : "account";
-  if (on && !how) { toast("Сервер Кати сейчас недоступен — войдите аккаунтом katya3.pro или подключите ключ"); refreshStatic(); return; }
-  try {
-    const r = await core.call(how === "cloud" ? "cloud_stt" : "account_stt", { on });
-    if (r && r.engine) S.stt = Object.assign({}, S.stt, r);
-    else { S.stt.engine = on ? "remote" : "gigaam"; S.stt.remote = Object.assign({}, S.stt.remote, { from_account: on, cloud: false }); }
-    if (!on && then) {              // свой сервер — с чистыми полями: адрес и ключ Кати туда не переносим
-      const patch = { stt: { engine: then } };
-      if (then === "remote") patch.stt.remote = { base_url: "", api_key: "", model: "", cloud: false, from_account: false };
-      await save(patch, true);
-    }
-    toast(on ? "Речь распознаёт сервер Кати" : "Речь распознаёт " + (then === "remote" ? "ваш сервер — впишите его адрес" : "этот компьютер"));
-  } catch (e) { toast(e.message, 4000); }
+  if (on) { toast("Сервер Кати больше не распознаёт речь — работает этот компьютер", 4000); return refreshStatic(); }
+  if (!then || then === S.stt.engine) return;
+  const patch = { stt: { engine: then } };
+  if (then === "remote") patch.stt.remote = { base_url: "", api_key: "", model: "", cloud: false, from_account: false };
+  await save(patch, true);
+  toast(then === "remote" ? "Речь распознаёт ваш сервер — впишите его адрес" : "Речь распознаёт этот компьютер");
   refreshStatic();
 }
-$('nav button[data-p="ears"]') && $('nav button[data-p="ears"]').addEventListener("click", () => {
-  core.call("device", { fresh: true }).then(x => { if (typeof DW !== "undefined") DW.dev = x; renderSrvSttOpt(); }).catch(() => {});
-});
-/* «Голос Кати» — как на телефоне: синтез сайта по аккаунту (services.tts) или облако Кати (ключ или вход аккаунтом,
-   облако умеет озвучку — device.cloud_tts). -> "account" | "cloud" | "" */
-function srvTtsHow() {
-  const a = lastAccount, d = typeof DW !== "undefined" && DW.dev;
-  if (a && a.logged_in && a.services && a.services.tts) return "account";
-  if (d && d.cloud_tts) return "cloud";
-  if (typeof DW !== "undefined" && !DW.dev && !srvTtsHow.asked) { srvTtsHow.asked = true; core.call("device").then(x => { DW.dev = x; renderSrvTts(); }).catch(() => {}); }
-  return "";
-}
-/* «Голос Кати» — первый вариант в списке «Голос» (radio data-tts="katya3"), а не отдельный блок где-то ещё:
-   виден, когда облако или аккаунт умеют озвучку. Открыли раздел «Голос» — спрашиваем облако заново (fresh): озвучку
-   могли только что включить на сервере, перезапуск программы не нужен. */
-const dwVoiceOn = () => !!(S && S.tts && S.tts.engine === "remote" && S.tts.remote && S.tts.remote.from_account);
-function renderSrvTts() {
-  const on = dwVoiceOn();
-  $("#srv-tts").style.display = srvTtsHow() || on ? "" : "none";
-  $("#srv-tts-res").className = on ? "res ok" : "res"; $("#srv-tts-res").textContent = on ? "Включено: говорит сервер Кати" : "";
-  if (typeof S !== "undefined" && S && S.tts && typeof refreshStatic === "function") refreshStatic();
-}
-/* on — включить; выключить — сразу на выбранный голос компьютера (then) */
 async function dwVoice(on, then) {
-  const how = on ? srvTtsHow() : (S.tts.remote || {}).cloud ? "cloud" : "account";
-  if (on && !how) { toast("Голос Кати сейчас недоступен — нет связи с облаком"); renderSrvTts(); return; }
-  try {
-    const t = await core.call(how === "cloud" ? "cloud_tts" : "account_tts", { on });
-    if (t && t.engine) S.tts = Object.assign({}, S.tts, t); else { S.tts.engine = on ? "remote" : "vosk"; S.tts.remote = Object.assign({}, S.tts.remote, { from_account: on }); }
-    if (!on && then && then !== S.tts.engine) { S.tts.engine = then; await save({ tts: { engine: then } }); }
-    toast(on ? "Говорит «Голос Кати» — как на телефоне" : "Голос — этого компьютера");
-  } catch (e) { toast(e.message); }
+  if (on) { toast("Голос Кати с сервера больше не подключить — выберите голос компьютера", 4000); return renderSrvTts(); }
+  if (!then || then === S.tts.engine) return;
+  await save({ tts: { engine: then } });
+  toast("Голос — этого компьютера");
   renderSrvTts();
 }
-$('nav button[data-p="voice"]') && $('nav button[data-p="voice"]').addEventListener("click", () => {
-  core.call("device", { fresh: true }).then(x => { if (typeof DW !== "undefined") DW.dev = x; renderSrvTts(); }).catch(() => {});
-});
 function renderAccount(a) {
   if (!a) return;
   lastAccount = a; if (typeof mfSite === "function") mfSite();
-  setTimeout(renderSrvStt, 0); setTimeout(renderSrvTts, 0); setTimeout(renderSrvSttOpt, 0); setTimeout(tgSharedVis, 0);
-  $("#acc-out").style.display = a.logged_in ? "none" : ""; $("#acc-in").style.display = a.logged_in ? "" : "none";
-  if (!$("#acc-server").value && a.server) $("#acc-server").placeholder = a.server;
-  if (!a.logged_in && a.login && !$("#acc-login").value) $("#acc-login").value = a.login;
-  const host = (a.server || "").replace(/^https?:\/\//, "");
-  $("#acc-who").innerHTML = a.logged_in ? `Вы вошли как <b>${escH(a.user && a.user.login || a.login)}</b> · ${escH(host)}` : "";
-  $("#acc-res").textContent = a.problem || "";
 }
-$("#acc-go").onclick = async () => {
-  const login = $("#acc-login").value.trim(), password = $("#acc-pass").value;
-  const code = /^\d{6}$/.test(login.replace(/[\s-]/g, "")) ? login.replace(/[\s-]/g, "") : "";   // в поле логина — 6 цифр: это код   // код с другого устройства (№167)
-  const byCode = () => { $("#acc-res").textContent = "Это код с другого устройства — подключаю по нему…";
-    return core.call("cloud_connect", { key: code }).then(() => { $("#acc-pass").value = ""; $("#acc-res").textContent = "Подключено по коду."; })
-      .catch(e => { $("#acc-res").textContent = e.message + " (код живёт 10 минут — возьмите новый на том устройстве)"; }); };
-  if (code && !password) return byCode();          // №636: логин из 6 цифр с паролем — это вход; код — без пароля или если вход не подошёл
-  if (!login || !password) return ($("#acc-res").textContent = "Введите логин и пароль");
-  $("#acc-go").disabled = true; $("#acc-res").textContent = "Вхожу…";
-  try { const a = await core.call("account_login", { server: $("#acc-server").value.trim(), login, password }); $("#acc-pass").value = ""; renderAccount(a); toast("Вход выполнен"); }
-  catch (e) { $("#acc-res").textContent = e.message; if (code && /неверн|логин|пароль/i.test(e.message)) await byCode(); } finally { $("#acc-go").disabled = false; }
-};
-$("#acc-pass").onkeydown = (e) => { if (e.key === "Enter") $("#acc-go").click(); };
-$("#acc-out-btn").onclick = () => core.call("account_logout").then(renderAccount).then(() => ($("#acc-answer").textContent = "")).catch(e => toast(e.message));
-$("#acc-ask").onclick = async () => {
-  const q = $("#acc-q").value.trim(); if (!q) return;
-  $("#acc-ask").disabled = true; $("#acc-answer").textContent = "Ищу в Знаниях…";
-  try { const r = await core.call("account_ask", { question: q }); $("#acc-answer").textContent = r.answer + (r.sources.length ? "\n\nИсточники: " + r.sources.join("; ") : ""); }
-  catch (e) { $("#acc-answer").textContent = e.message; } finally { $("#acc-ask").disabled = false; }
-};
-$("#acc-q").onkeydown = (e) => { if (e.key === "Enter") $("#acc-ask").click(); };
-core.on("account", e => renderAccount(e.account));
 
 /* ---------- «Сообщить о проблеме» (core/health.py): complaint_send — слова, снимок экрана (bug_shot снимает экран; из виджета —
    до открытия студии, событие bug_shot или bug_state при открытии), подпись для «Помощников проекта»; complaints — мои

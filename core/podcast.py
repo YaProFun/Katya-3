@@ -53,13 +53,12 @@ from podcast_voice import VoiceMixin
 
 class Podcasts(MakeMixin, VoiceMixin):
     """host: s (настройки), emit, workspace, personas; по возможности — llm_profile, _voice_cfg, _engines_for_speech,
-    _synth_mixed, cloud, chat (Telegram/MAX), push, announce, health_use. Одновременно — один выпуск."""
+    _synth_mixed, chat (Telegram/MAX), push, announce, health_use. Одновременно — один выпуск."""
 
     def __init__(self, host):
         self.host = host
         self.cur = None
         self._lock = threading.Lock()
-        self._prices = (0.0, None)
 
     # ---------- папки и список ----------
 
@@ -205,53 +204,14 @@ class Podcasts(MakeMixin, VoiceMixin):
         return [{"id": i, "name": by[i].get("name") or i, "gender": by[i].get("gender") or "female",
                  "color": by[i].get("color") or "#8B7CFF"} for i in want]
 
-    # ---------- модель и цена ----------
+    # ---------- модель ----------
 
     def _profile(self):
         h = self.host
         prof = h.llm_profile() if hasattr(h, "llm_profile") else h.s.active_llm()
         if not prof or not prof.get("base_url") or prof.get("trial"):
-            raise PodcastError("для подкаста нужен мозг — подключите Legasy Brain 🧠 или свою модель: студия → «Мозг»")
+            raise PodcastError("для подкаста нужен мозг — подключите свою модель: студия → «Мозг»")
         return dict(prof)
-
-    def _cloud(self):
-        return getattr(self.host, "cloud", None)
-
-    def _price(self, prof):
-        """(цена входа, выхода за 1 млн токенов, цена голоса за 1000 знаков) в талерах облака или None — своя модель."""
-        from cloud import is_cloud
-        if not is_cloud(prof):
-            return None
-        at, got = self._prices
-        if got is None or time.monotonic() - at > 1800:
-            got = {}
-            try:
-                d = self._cloud().models() if self._cloud() is not None else {}
-                got = {"models": {m["id"]: (float(m.get("price_in") or 0), float(m.get("price_out") or 0)) for m in d.get("data") or []},
-                       "tts": float(d.get("tts_price") or 0.002)}
-            except Exception as e:  # noqa: BLE001 — нет связи: оценим без цены
-                log.info("Подкаст: цены облака не узнала: %s", e)
-            self._prices = (time.monotonic(), got)
-        ms = got.get("models") or {}
-        pin, pout = ms.get(prof.get("model")) or (next(iter(ms.values())) if ms else (0.0, 0.0))
-        return pin, pout, got.get("tts", 0.002)
-
-    def _voice_cloud(self):
-        """Голос облака Кати для выпуска -> RemoteTTS или None (облако не подключено, стоп-кран, голос выбран свой)."""
-        tt = self.host.s.get("tts") or {}
-        if (self.host.s.get("privacy") or {}).get("local_only"):
-            return None
-        if tt.get("engine") in ("remote", "elevenlabs") and not (tt.get("remote") or {}).get("cloud"):
-            return None                                   # свой сервер голоса или ElevenLabs — выбор человека
-        c = self._cloud()
-        key = getattr(c, "key", "") if c is not None else ""
-        if not key:
-            return None
-        from cloud import api_base
-        from tts import RemoteTTS
-        # №1521: один голос Кати (voice) вместо пары voice_f/voice_m
-        return RemoteTTS({"base_url": api_base(c.url), "api_key": key, "model": "tts-1", "sample_rate": 24000, "voice": "",
-                          "extra": {"response_format": "wav", "stream": False}, "cloud": True, "from_account": True})
 
     def estimate(self, minutes=10, text_chars=0, files=(), urls=0, topic=""):
         """Цена и время до старта. files — [{name, size}] (текст ещё не извлечён — оцениваем по размеру)."""
@@ -272,28 +232,12 @@ class Podcasts(MakeMixin, VoiceMixin):
         except PodcastError as ex:
             out["error"] = str(ex)
             return out
-        pr = self._price(prof)
-        cloud_voice = self._voice_cloud() is not None
+        # 28.12: облако Кати вырезано — цены в талерах, счёт и «Пополнить» не считаем; остаётся время выпуска
         eng = (self.host.s.get("tts") or {}).get("engine")
-        out["voice"] = "голоса Кати" if cloud_voice else "голоса ElevenLabs" if eng == "elevenlabs" else \
+        out["voice"] = "голоса ElevenLabs" if eng == "elevenlabs" else \
             "голоса вашего сервера голоса" if eng == "remote" else "голоса этого компьютера"
-        tal = 0.0
-        if pr:
-            out["cloud"] = True
-            tal += (e["tin"] * pr[0] + e["tout"] * pr[1]) / 1e6
-        if cloud_voice:
-            tal += e["tts"] / 1000 * ((pr or (0, 0, 0.002))[2])
-        if pr or cloud_voice:
-            info = getattr(self._cloud(), "info", None) or {}
-            out["talers"] = round(tal, 4)
-            if info.get("rub"):
-                out["rub"] = round(tal * float(info["rub"]), 1)
-            if info.get("per_taler"):
-                out["answers"] = max(1, int(round(tal * float(info["per_taler"]))))
-            if info.get("balance") is not None and tal > float(info.get("balance") or 0):
-                out["short"] = True                       # на балансе меньше, чем нужно
-        # время: модель ~35 токенов/с на выходе + звук (облако — три реплики сразу, свой голос — по одной)
-        speed = 120 if cloud_voice else 60
+        # время: модель ~35 токенов/с на выходе + звук (свой голос идёт по одной реплике)
+        speed = 60
         out["wait"] = max(1, int(round((e["tout"] / 35 + e["calls"] * 4 + e["tts"] / speed) / 60)))
         return out
 
@@ -337,10 +281,6 @@ class Podcasts(MakeMixin, VoiceMixin):
             if self.cur and not self.cur.get("done"):
                 raise PodcastError("уже готовлю выпуск — дождитесь или остановите его")
             prof = self._profile()
-            info = getattr(self._cloud(), "info", None) or {}
-            from cloud import is_cloud
-            if is_cloud(prof) and info.get("empty"):
-                raise PodcastError("на ИИ-балансе пусто — пополните его (студия → «YaPro_Katya_3.pro»), и подкаст получится")
             if resume:
                 d = self._find(resume)
                 meta = self._meta(d)

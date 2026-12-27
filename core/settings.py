@@ -129,6 +129,7 @@ DEFAULTS = {
     "user_name": "",
     "llm": {
         "active": "",
+        "brain_ever": False,        # был ли у человека когда-нибудь мозг (docs/BRAIN_SERVER.md): True — тестовый доступ не просим
         "profiles": {},             # id -> {name, kind, base_url, api_key, model, disable_thinking, temperature, max_tokens}
         "persona": {},              # id персонажа -> id профиля: свой мозг у персонажа («» — общий, active). 27.10
         "persona_model": {},        # id персонажа -> своя модель того же профиля (№403, 29.10: у Ollama много моделей)
@@ -317,6 +318,9 @@ DEFAULTS = {
     "cloud": {"key": "", "url": "", "account": False, "stt_ok": False, "tts_ok": False, "img": {"gen": False, "edit": False}, "photo_auto": False,
               "net_share": True, "net_pub": "",   # «Сеть Кати»: пускать общие вопросы на узлы людей; ключ сети (доверие при первом использовании)
               "join": {}, "gift_seen": "", "paid_seen": None},     # заявка на Катя из программы: {id, secret, url} — ждём ключ (engine_brain._join_loop)   # ключ Кати Облака (dw-…): модели сервера Кати с зарядом в талерах
+    # Тестовый мозг на внешнем сервере (core/brain_server.py, протокол docs/BRAIN_SERVER.md):
+    # url — базовый адрес API (https://<домен>/api/v1), пусто — тестовый мозг не запрашивается; enabled — выключатель
+    "brain_server": {"url": "", "enabled": True, "device_id": ""},
     "kids": {"on": False},   # детский режим (kids.py): ребёнок, время, что можно; PIN — в STATE_DIR/kids.json
     "net": {"proxy": "", "katya3": False, "web_via": True,   # прокси для серверов Кати, если провайдер блокирует katya3.local: свой (socks5://… или http://…) или «Использовать прокси Кати»
             "katya3_secret": "", "katya3_at": 0, "katya3_off": 0,              # прокси, выданный katya3.local, и когда получен (обновляется раз в 6 часов, engine_brain.py)
@@ -484,6 +488,7 @@ class Settings:
                     self.data["morning"]["city"] = "Санкт-Петербург"    # №1344: геокодер выбрал тёзку в США вместо Санкт-Петербурга
                 if (raw.get("llm") or {}).get("history_reset_seconds") in (300, 1200):
                     self.data["llm"]["history_reset_seconds"] = 28800    # 300 и 1200 — прежние значения по умолчанию, не выбор пользователя
+                self._drop_cloud()
                 self._cloud_kind()
                 self._dedupe_profiles()
             except FileNotFoundError:
@@ -497,6 +502,36 @@ class Settings:
                 except OSError:
                     pass
                 self.data = copy.deepcopy(DEFAULTS)
+
+    def _drop_cloud(self):
+        """Облако Кати (Legasy Brain 🧠) вырезано из программы: убираем из настроек его профили в «Мозге», ключ dw-,
+        вход аккаунтом katya3.local и флаги серверной речи. Свои модели и тестовый мозг остаются как были."""
+        llm = self.data.get("llm") or {}
+        profs = llm.get("profiles") or {}
+        gone = [pid for pid, p in profs.items() if isinstance(p, dict)
+                and (p.get("cloud") or "cloud.php" in str(p.get("base_url") or ""))]
+        for pid in gone:
+            profs.pop(pid, None)
+        if llm.get("active") in gone or llm.get("active") == "katya3-cloud":
+            llm["active"] = ""
+        if llm.get("trial"):
+            llm["trial"] = False
+        cl = self.data.get("cloud") or {}
+        for k in ("key", "account", "stt", "tts", "stt_ok", "tts_ok", "join", "paid_seen", "models", "nick"):
+            if k in cl:
+                cl[k] = "" if isinstance(cl[k], str) else (False if isinstance(cl[k], bool) else None)
+        st = self.data.get("stt") or {}
+        if st.get("auto_from"):
+            st["auto_from"] = ""
+        rem = st.get("remote") or {}
+        was_cloud_stt = bool(rem.get("cloud"))
+        if was_cloud_stt:
+            rem["cloud"] = False
+        if st.get("engine") == "remote" and was_cloud_stt and not rem.get("base_url"):
+            st["engine"] = "gigaam"
+        dev = self.data.get("device") or {}
+        if dev.get("light_stt") in ("cloud", "account"):
+            dev["light_stt"] = ""
 
     def _cloud_kind(self):
         """№706 (пакет 14.11): у «Катя Облака» в «Мозге» протокол переключили на Anthropic — облако отвечает только

@@ -501,7 +501,9 @@ class Engine(AudioMixin, AnswerMixin, ToolsMixin, MusicMixin, MyMusicMixin, Brai
         threading.Thread(target=self.intro_auto, name="intro-wait", daemon=True).start()
         threading.Thread(target=self._join_loop, name="join", daemon=True).start()
         threading.Thread(target=lambda: self.stopping.wait(20) or self.mailing.resume(), name="mailing-resume", daemon=True).start()
-        threading.Thread(target=lambda: self.stopping.wait(2) or self.auto_join(), name="auto-join", daemon=True).start()
+        # Тестовый мозг на внешнем сервере (core/brain_server.py): был ли мозг → если нет, доступ по device_id
+        threading.Thread(target=lambda: self.stopping.wait(2) or __import__("brain_server").boot(self, "start"),
+                         name="brain-server", daemon=True).start()
         threading.Thread(target=self._brain_watch, name="brain", daemon=True).start()
         if not self.server and not self.wav_input:           # «Радар» (engine_insight.py): обход источников по расписанию
             import engine_insight

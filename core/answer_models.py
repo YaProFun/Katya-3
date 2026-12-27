@@ -1,5 +1,6 @@
 """Ответ, часть «какая модель отвечает» (примесь AnswerMixin, core/engine_answer.py; чистое ядро 1.0.10): модель персонажа,
-пробный заряд, запасные пути (Legasy Brain 🧠, своя модель), проба действий, медленная своя модель, ожидание и Сеть Кати."""
+запасные пути (своя модель), проба действий, медленная своя модель, ожидание. Облако Кати вырезано — его ветки
+оставлены пустышками, чтобы старые вызовы не ломались."""
 from engine_base import *  # noqa: F401,F403 — общие импорты и помощники движка
 
 
@@ -13,8 +14,7 @@ class ModelsMixin:
         self._slow_said = True
         log.warning("Своя модель %s отвечает медленно: первые слова через %.0f с", prof.get("model") or url, sec)
         self.note(f"Модель на этом компьютере начала отвечать только через {round(sec)} с — ей не хватает мощности (нужна "
-                  "видеокарта или модель полегче). Возьмите лёгкую (в Ollama: qwen3:1.7b или qwen2.5:3b) или подключите облако "
-                  "Катя — студия → «Мозг».")
+                  "видеокарта или модель полегче). Возьмите лёгкую (в Ollama: qwen3:1.7b или qwen2.5:3b) — студия → «Мозг».")
 
     def _coder_brain(self, prof):
         """№370 (28.10): «мозг» — модель для программирования (qwen2.5-coder:7b): по-русски отвечает плохо, сбивается на
@@ -30,7 +30,7 @@ class ModelsMixin:
         self._coder_said = True
         log.warning("Мозг — модель для кода (%s): для разговора не годится", name)
         self.note(f"Сейчас «мозг» — модель для программирования ({name}): по-русски она говорит плохо и сбивается на английский. "
-                  "Для разговора возьмите обычную — в Ollama qwen2.5:7b или qwen3:8b — или Legasy Brain 🧠: студия → «Мозг». "
+                  "Для разговора возьмите обычную — в Ollama qwen2.5:7b или qwen3:8b — в студии → «Мозг». "
                   "Модель для кода пригодится Кодеру.")
         return True
 
@@ -49,36 +49,12 @@ class ModelsMixin:
         return self.s.active_llm()
 
     def _contact_maybe(self):
-        """Автоподключение (0.69): после пяти удачных ответов — один раз (и ещё раз через три дня, если отложили) попросить
-        контакт: «если что-то сломается — разработчик сможет ответить». Только по желанию; оставили — больше не спрашиваем."""
-        c = self.s.get("cloud") or {}
-        if not c.get("auto") or c.get("contact_done") or not c.get("key"):
-            return
-        n = int(c.get("auto_turns") or 0) + 1
-        upd = {"auto_turns": n}
-        asks = int(c.get("contact_asks") or 0)
-        if n >= 5 and asks < 2 and time.time() - float(c.get("contact_asked") or 0) > 3 * 86400:
-            upd.update(contact_asked=time.time(), contact_asks=asks + 1)
-            self.s.update({"cloud": upd})
-            threading.Timer(6, lambda: self.emit("contact_ask")).start()     # после ответа, не поверх него
-            return
-        self.s.update({"cloud": upd})
+        """Облако Кати вырезано: автоподключения и опроса контакта больше нет."""
+        return None
 
     def _trial_llm(self):
-        """Пробный разговор сайта (cloud.php ?p=/trial/chat/completions) — мозг на первые минуты, пока свой не подключён:
-        без ключа и настройки, без действий (напоминания, поиск — после «Подключить мозг Кати»), с пределами сайта (12 ответов
-        в час с адреса). Выключатель — llm.trial: false. При вводе из wav (проверки) — только с KATYA3_TRIAL. -> профиль или None."""
-        if self.s.get("llm", "trial") is False or (self.wav_input and not os.environ.get("KATYA3_TRIAL")):
-            return None
-        import cloud as C
-        url = self.s.get("cloud", "url") or C.DEFAULT_URL
-        if not getattr(self, "_trial_said", False):
-            self._trial_said = True
-            log.info("🧠 Мозг не подключён — отвечаю пробным разговором Катя (без действий)")
-            self.emit("trial", on=True)
-        self.health_use("trial")
-        return {"name": "Пробный разговор Катя", "kind": "openai", "base_url": C.api_base(url) + "/trial", "api_key": "",
-                "model": "trial", "trial": True, "max_tokens": 450}
+        """Пробный разговор сайта (облако Кати) вырезан: без подключённой модели ответить нечем -> None."""
+        return None
 
     def llm_profile(self):
         """Модель для фоновых задач: своя из настроек задач, иначе активная."""
@@ -94,62 +70,22 @@ class ModelsMixin:
 
     @staticmethod
     def _cloud_said(prof, e):
-        """Ошибка, которую Legasy Brain 🧠 объяснило само («заряд закончился», «лимит на сегодня») -> True.
-        Такую ошибку говорим как есть и не повторяем запрос без инструментов. Тексты — от сервера облака (cloud.php)."""
-        from cloud import is_cloud
-        return is_cloud(prof) and bool(re.match(r"(Заряд|Ключ) Катя|Талер|На счёте katya3\.pro|На сегодня лимит|Слишком много|Сейчас у Кати много людей|В пробном разговоре|Пробовать Катя сейчас", str(e)))
+        """Облако Кати вырезано: его ошибок больше не бывает."""
+        return False
 
     def _cloud_fallback(self, prof, e):
-        """Запасной мозг для облака: «Мозг» → карточка облака → «Если облако не отвечает» -> профиль или None
-        (не облако, запасного нет или он тоже облачный). Показывает заметку на 15 с; режим инструментов — свой у запасного."""
-        from cloud import is_cloud
-        if not is_cloud(prof):
-            return None
-        fid = self.s.get("llm", "fallback") or ""
-        fb = (self.s.get("llm", "profiles") or {}).get(fid)
-        if not fb or is_cloud(fb):
-            return None
-        log.warning("☁ Облако: %s — отвечает запасной мозг «%s»", e, fb.get("name") or fid)
-        self.note(f"Облако не ответило ({str(e)[:60]}) — ответил запасной мозг «{fb.get('name') or fid}»")
-        threading.Timer(15, lambda: self.note("")).start()
-        mode = (self.s.get("llm", "tools_modes") or {}).get(self._tools_key(fb))
-        return dict(fb, tools_mode=mode) if mode in ("native", "prompt") else dict(fb)
+        """Облако Кати вырезано: запасного мозга для него нет."""
+        return None
 
     def _own_fallback(self, prof, e):
-        """Своя модель (LM Studio, Ollama, свой сервер) не отвечает — не включена или сервер выключен (29.10, пакет:
-        «своя модель · нет связи» — 107 за неделю; у 270 компьютеров из 820 мозг есть, а ответа не было ни разу).
-        Включено «Мозг» → «Если своя модель не отвечает — отвечать через Катю» и мозг Кати подключён ->
-        его профиль; выключено — один раз за запуск подсказка, что сделать. Без согласия вопрос в облако не уходит:
-        свою модель часто выбирают ради приватности."""
-        from cloud import PROFILE_ID, is_cloud
+        """Своя модель не отвечает: облака Кати больше нет, поэтому один раз за запуск подсказка, что сделать.
+        -> профиль запасной модели или None."""
         from health import brain_kind, why_kind
-        fb = (self.s.get("llm", "profiles") or {}).get(PROFILE_ID)
-        # 15.11 (владелец: «вставить ключ Gemini, потом Kimi или GLM… пусть Катя поработает на нём»): сервис по ключу не
-        # ответил — нет связи, кончились деньги, ключ отозван, сервис лёг — отвечает мозг Кати, и одной фразой — почему.
-        # Вопрос и так уходил в интернет чужому сервису; выключить — «Кто чем думает» → «Подстраховка» (llm.key_fallback)
-        why = why_kind(e)
-        if not is_cloud(prof) and fb and brain_kind(prof) == "cloud" and why in ("connect", "timeout", "key", "balance", "server", "busy") \
-                and self.s.get("llm", "key_fallback") is not False:
-            svc = str(prof.get("name") or prof.get("model") or "сервис").split(" — ")[0]
-            what = {"connect": "нет связи", "timeout": "не ответил вовремя", "key": "ключ не подошёл", "balance": "кончились деньги на ключе",
-                    "server": "сбой у сервиса", "busy": "сервис перегружен"}[why]
-            log.warning("Сервис по ключу «%s» не ответил (%s) — отвечает мозг Кати", svc, e)
-            self.note(f"«{svc}» не ответил ({what}) — ответила через YaPro_Katya_3.")
-            threading.Timer(20, lambda: self.note("")).start()
-            mode = (self.s.get("llm", "tools_modes") or {}).get(self._tools_key(fb))
-            return dict(fb, tools_mode=mode) if mode in ("native", "prompt") else dict(fb)
-        if is_cloud(prof) or brain_kind(prof) not in ("local", "server") or why != "connect":
+        if brain_kind(prof) not in ("local", "server") or why_kind(e) != "connect":
             return None
-        if self.s.get("llm", "own_fallback") and fb:
-            log.warning("Своя модель не отвечает (%s) — отвечает мозг Кати", e)
-            self.note("Своя модель не отвечает — ответила через YaPro_Katya_3. Запустите LM Studio или Ollama, и я вернусь к ней.")
-            threading.Timer(20, lambda: self.note("")).start()
-            mode = (self.s.get("llm", "tools_modes") or {}).get(self._tools_key(fb))
-            return dict(fb, tools_mode=mode) if mode in ("native", "prompt") else dict(fb)
         if not getattr(self, "_own_fb_hinted", False):
             self._own_fb_hinted = True
-            self.note("Своя модель не отвечает: запустите LM Studio или Ollama (модель должна быть загружена). Чтобы в такие "
-                      "минуты отвечал мозг Кати — студия → «Мозг» → «Если своя модель не отвечает».")
+            self.note("Своя модель не отвечает: запустите LM Studio или Ollama (модель должна быть загружена).")
         return None
 
     def _tools_key(self, prof):
@@ -231,11 +167,6 @@ class ModelsMixin:
                     asked[0] = True                      # своя модель (не облако, не сервис по https) — спросить один раз
                     threading.Thread(target=ask_diag, args=(info["base"], info.get("model")), name="ollama-diag", daemon=True).start()
                 self.note(wait_hint(sec, info, getattr(turn, "think_auto", False), diag[0]))
-                if asked[0] and not offered[0] and sec >= self.CLOUD_OFFER_SEC and not getattr(turn, "cloud_cmp", None):
-                    from cloud import PROFILE_ID          # своя модель молчит долго — виджет предложит «Ответить через Катю»
-                    if (self.s.get("llm", "profiles") or {}).get(PROFILE_ID):
-                        offered[0] = True
-                        self.emit("own_slow", on=True)
                 shown, last = self.status.get("note") or "", time.monotonic()
                 if sec < self.WAIT_NOTE_SEC + 2:
                     log.info("⏳ Модель молчит %.0f с: %s", sec, (info or {}).get("phase", "действие") +

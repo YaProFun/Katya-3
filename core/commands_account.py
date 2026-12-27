@@ -113,76 +113,18 @@ class AccountCommands:
             return self.workspace.memory_set(MEM.forget(self.workspace.memory_get(who=who), int(a.get("i", -1))), who=who)
         if cmd.startswith("mm_"):                  # «Музыка»: своя папка (engine_mymusic.py)
             return self.mine_command(cmd, a)
-        if cmd.startswith("account_"):           # аккаунт сайта: вход, выход, проверка
-            from account import AccountError
+        if cmd.startswith("account_"):           # аккаунт сайта вырезан (28.12): вход, речь и Знания с сервера Кати больше не подключаются
+            from account import AccountError, OFF_TEXT
             try:
                 if cmd == "account_login":
-                    self._net_try = a.get("server") or ""       # свой сайт ещё не сохранён в аккаунте — но тоже через прокси (_net_conf)
-                    r = self.account.login(a.get("server"), a.get("login"), a.get("password"))
-                    self.telegram.refresh_token(self.account.token())
-
-                    def after_login():                     # модели и речь по аккаунту — сами, без настроек (в фоне: ходит в сеть)
-                        self._account_cloud()
-                        self._ensure_brain("вход аккаунтом")
-                    threading.Thread(target=after_login, daemon=True).start()
-                elif cmd == "account_logout":
-                    st = self.s.get("stt")
-                    if st.get("engine") == "remote" and st.get("remote", {}).get("from_account"):
-                        self.s.update({"stt": {"engine": self._stt_local(), "remote": {"from_account": False, "api_key": ""}}})
-                        self.apply_engines()               # вышли из аккаунта — распознаём снова у себя
-                    tt = self.s.get("tts")
-                    if tt.get("engine") == "remote" and tt.get("remote", {}).get("from_account"):
-                        self.s.update({"tts": {"engine": self._tts_local(), "remote": {"from_account": False, "api_key": ""}}})
-                        self.apply_engines()               # и говорим своим голосом
-                    if self.s.get("cloud", "account"):         # модели облака были по аккаунту — убираем вместе с ним
-                        self.cloud.forget()
-                        if self.s.get("stt", "engine") == "remote" and self.s.get("stt", "remote", "cloud"):
-                            self.s.update({"stt": {"engine": self._stt_local(), "remote": {"cloud": False}}})
-                            self.apply_engines()
-                        if self.s.get("tts", "engine") == "remote" and self.s.get("tts", "remote", "cloud"):
-                            self.cloud.set_tts(False, self._tts_local())
-                            self.apply_engines()
-                        self.emit("settings", settings=self.s.snapshot())
-                    if self.telegram.uses_account():           # бот аккаунта: этот компьютер выходит, у аккаунта бот остаётся
-                        self.telegram.leave()
-                        self.emit("telegram", **self.telegram.public())
-                    r = self.account.logout()
-                elif cmd == "account_stt":                # «Распознавание на сервере Кати» — вкл/выкл
-                    self.s.update({"stt": {"auto_from": ""}})   # №513: выбрали сами — это уже не временная замена
-                    if a.get("on"):
-                        url = self.account.service_url("stt")
-                        if not url:
-                            raise AccountError("на сайте нет распознавания речи (или не выполнен вход)")
-                        self.s.update({"stt": {"engine": "remote", "remote": {"base_url": url, "api_key": self.account.token(),
-                                                                              "model": "gigaam-v3", "language": "ru",
-                                                                              "from_account": True}}})
-                    else:
-                        self.s.update({"stt": {"engine": self._stt_local(), "remote": {"from_account": False}}})
-                    self.apply_engines()
-                    self.emit("settings", settings=self.s.snapshot())
-                    r = self.account.status()
-                elif cmd == "account_tts":                # «Голос с сервера Кати» — вкл/выкл
-                    if a.get("on"):
-                        url = self.account.service_url("tts")
-                        if not url:
-                            raise AccountError("на сайте нет синтеза речи (или не выполнен вход)")
-                        self.s.update({"tts": {"engine": "remote", "remote": {
-                            "base_url": url, "api_key": self.account.token(), "model": a.get("model") or "",
-                            "sample_rate": 24000, "from_account": True}}})
-                    else:
-                        self.s.update({"tts": {"engine": self._tts_local(), "remote": {"from_account": False}}})
-                    self.apply_engines()
-                    self.emit("settings", settings=self.s.snapshot())
-                    r = self.account.status()
-                elif cmd == "account_check":
-                    r = self.account.check()
+                    self.account.login(a.get("server"), a.get("login"), a.get("password"))   # всегда отказ
+                elif cmd in ("account_stt", "account_tts"):
+                    raise AccountError(OFF_TEXT)
                 elif cmd == "account_ask":
-                    return self.account.ask(a.get("question", ""))
-                else:
-                    r = self.account.status()
+                    self.account.ask(a.get("question", ""))                               # всегда отказ
+                r = self.account.status()
             except AccountError as e:
                 raise ValueError(str(e)) from e
             self.emit("account", account=r)
-            self.emit("tools", tools=self.toolbox.catalog())
             return r
         return NotImplemented

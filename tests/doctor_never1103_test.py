@@ -20,14 +20,14 @@ import winav  # noqa: E402
 P = [{"name": "Windows Defender", "kind": "defender", "on": False},
      {"name": "Kaspersky Internet Security", "kind": winav.kind_of("Kaspersky Internet Security"), "on": True}]
 n = doctor.never_started_note(False, P)
-ok(n.startswith("YaPro Katya_3 ни разу не запустился: журналов нет.") and "Включён Kaspersky" in n and "исключения" in n
+ok(n.startswith("Катя ни разу не запустился: журналов нет.") and "Включён Kaspersky" in n and "исключения" in n
    and "Угрозы и исключения" in n and "временно выключите защиту" in n, f"нет журналов, включён Kaspersky: {n}")
 for name, want in (("ESET Security", "ESET"), ("Avast Free Antivirus", "Avast"), ("AVG AntiVirus Free", "AVG"), ("Dr.Web Security Space", "Dr.Web")):
     t = doctor.never_started_note(False, [{"name": name, "kind": winav.kind_of(name), "on": True}])
     ok(f"Включён {want} —" in t, f"{name} → «Включён {want}»: {t}")
-ok(doctor.never_started_note(False, [{"name": "Kaspersky", "kind": "kaspersky", "on": False}]) == "YaPro Katya_3 ни разу не запустился: журналов нет.",
+ok(doctor.never_started_note(False, [{"name": "Kaspersky", "kind": "kaspersky", "on": False}]) == "Катя ни разу не запустился: журналов нет.",
    "Kaspersky выключен — только «ни разу не запустился»")
-ok(doctor.never_started_note(False, [{"name": "Windows Defender", "kind": "defender", "on": True}]) == "YaPro Katya_3 ни разу не запустился: журналов нет.",
+ok(doctor.never_started_note(False, [{"name": "Windows Defender", "kind": "defender", "on": True}]) == "Катя ни разу не запустился: журналов нет.",
    "только Защитник — без совета про сторонний антивирус")
 ok(doctor.never_started_note(True, P) == "", "журналы есть — ничего не добавляем")
 src = (ROOT / "ui/doctor.py").read_text(encoding="utf-8")

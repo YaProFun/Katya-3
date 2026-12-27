@@ -35,7 +35,7 @@ try:
         pg.evaluate(SETUP, True)
         pg.evaluate(NETERR); pg.wait_for_timeout(900)
         st = pg.evaluate("() => ({ srv: window._srv.length, toasts: window._toasts, bot: $('#bot').textContent, until: sttNetUntil })")
-        ok(st["srv"] == 1 and "сервер YaPro Katya_3" in " ".join(st["toasts"]) and "Не получилось" not in st["bot"],
+        ok(st["srv"] == 1 and "слушает сервер Кати" in " ".join(st["toasts"]) and "Не получилось" not in st["bot"],
            f"сбой сети — эту фразу слушает сервер YaPro Katya_3, без ошибки на экране: {st}")
         ok(st["until"] == 0, "один сбой — сервер только для этой фразы")
         pg.evaluate("() => { window._srv = []; sttVia = 'system'; }")
@@ -55,7 +55,7 @@ try:
         ok("нет сети для распознавания" in bot and "Связь слабая" in bot, f"второй подряд — честно, что связь слабая: {bot}")
         # №229/№223: «Software caused connection abort» — понятной фразой; 127.0.0.1 на телефоне — объяснить, что это сам телефон
         r = pg.evaluate("() => [netErr('java.net.SocketException: Software caused connection abort', 'https://katya3.local/dwrapp/cloud.php?p='), netErr('Failed to connect to /127.0.0.1:1234', 'http://127.0.0.1:1234/v1')]")
-        ok(r[0] == "связь с сервером оборвалась" and "сам телефон" in r[1], f"сетевые ошибки — по-человечески: {r}")
+        ok(r[0] == "домашний сервер не отвечает (возможно, вы не в домашней сети)" and "сам телефон" in r[1], f"сетевые ошибки — по-человечески: {r}")
         ok(not errs, f"без ошибок: {errs[:2]}")
         b.close()
 finally:

@@ -27,13 +27,10 @@ class VoiceMixin:
         """Голоса по порядку попыток: Legasy Brain 🧠 (если подключено и человек не выбрал свой сервер голоса или ElevenLabs),
         потом голоса, которыми говорит сама Катя (в том числе при «Текстовом режиме» — прежний), Piper, eSpeak."""
         out = []
-        cl = self._voice_cloud()
-        if cl is not None:
-            out.append(cl)
         f = getattr(self.host, "_engines_for_speech", None)
         if callable(f):
             try:
-                out += [e for e in f(voice, True) if not (cl is not None and getattr(e, "cfg", {}).get("cloud"))]
+                out += [e for e in f(voice, True) if not getattr(e, "cfg", {}).get("cloud")]   # облачный голос — заглушка
             except Exception as e:  # noqa: BLE001
                 log.info("Подкаст: голоса Кати: %s", e)
         piper = getattr(self.host, "piper", None)
@@ -117,7 +114,7 @@ class VoiceMixin:
             (failed if final else later).append(i)
 
         later = []
-        # первая реплика каждого ведущего — по очереди (закрепить голос), остальное — три сразу, если голос в облаке
+        # первая реплика каждого ведущего — по очереди (закрепить голос), остальное — три сразу, если голос удалённый (сеть)
         firsts = []
         for k in ("a", "b"):
             j = next((i for i, x in enumerate(lines) if x["who"] == k), None)
@@ -263,17 +260,10 @@ class VoiceMixin:
             self._finish(job, error=m["error"])
 
     def _cost(self, job):
+        # 28.12: облако Кати вырезано — талеры и счёт не считаем, остаётся расход токенов и знаков
         us = job["meta"]["usage"]
-        pr = self._price(job["prof"])
-        out = {"tin": us["tin"], "tout": us["tout"], "tts": us["tts"]}
-        tal = 0.0
-        if pr:
-            tal += (us["tin"] * pr[0] + us["tout"] * pr[1]) / 1e6
-        if us["tts"]:
-            tal += us["tts"] / 1000 * (pr[2] if pr else 0.002)
-        if pr or us["tts"]:
-            out["talers"] = round(tal, 4)
-        return out
+        return {"tin": us["tin"], "tout": us["tout"], "tts": us["tts"]}
+
 
     def _save_quiet(self, job):
         try:

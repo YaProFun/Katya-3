@@ -1,6 +1,8 @@
-"""Подключение по коду с другого устройства в студии (24.10, человек: «ввожу код с телефона на компе — „Не получилось:
-escH is not defined“», а мозг при этом подключился). Общий помощник escH — в core.js (первый файл студии); сбой
-перерисовки после удачного подключения не выдаётся за «не получилось»; ошибки страницы уходят в журнал ядра."""
+"""Студия: общий помощник escH — в core.js (первый файл студии), поэтому виден всегда, даже если один файл студии
+не загрузился; ошибки страницы уходят в журнал ядра (js_errors).
+
+28.12: подключение по коду с другого устройства (аккаунт katya3.pro, поля #dk-key/#dk-go/#dk-res) вырезано —
+проверок про форму кода больше нет. Остались проверки core.js, от которых зависела перерисовка после сбоя."""
 import os, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -19,10 +21,7 @@ CORE = r"""
 (() => { window.calls = [];
   const ready = () => { if (!window.core) return setTimeout(ready, 5);
     core.retry = () => {}; core.connect = () => {}; if (core.ws) { core.ws.onclose = null; core.ws.onerror = null; try { core.ws.close(); } catch (e) {} }
-    core.call = async (c, a) => { calls.push([c, a]);
-      if (c === "cloud_connect") return { connected: true, active: true, percent: 80, turns: 1200, label: "Андрей", tail: "ab12", profile: "katya3-cloud" };
-      if (c === "llm_test") return { ok: true, model: "qwen", reply: "Привет", total_ms: 900 };
-      return {}; };
+    core.call = async (c, a) => { calls.push([c, a]); return {}; };
     setTimeout(() => core.emit("hello", {}), 300); };
   ready(); })();
 """
@@ -36,18 +35,14 @@ with sync_playwright() as p:
             pg.route(re.compile(r"studio/folder\.js$"), lambda r: r.abort())
         pg.add_init_script(FAKE); pg.add_init_script(CORE)
         pg.goto((ROOT / "ui/settings.html").as_uri() + "?port=1"); pg.wait_for_timeout(1200)
-        pg.evaluate("() => { S = Object.assign({}, S || {}, { ui: {}, llm: { profiles: { 'katya3-cloud': { name: 'YaPro Katya_3', base_url: 'x', model: 'qwen' } }, active: 'katya3-cloud' }, features: {} }); }")
-        pg.evaluate("() => { $('nav button[data-p=\"brain\"]').click(); }"); pg.wait_for_timeout(300)
-        pg.evaluate("() => { $('#dk-key').value = '123456'; $('#dk-go').click(); }"); pg.wait_for_timeout(1500)
-        res = pg.inner_text("#dk-res")
         what = "один файл студии не загрузился" if broken else "всё загрузилось"
-        ok(res.startswith("Подключено") and "Андрей" in res and "…ab12" in res and "Не получилось" not in res,
-           f"{what}: код с телефона — «Подключено: Андрей · ключ …ab12» (видно, что учётка та же): {res!r}")
         ok(pg.evaluate("typeof escH") == "function", f"{what}: escH есть всегда (core.js)")
         if broken:
             pg.wait_for_timeout(2500)
             ok(pg.evaluate("calls.some(c => c[0] === 'js_errors')") or not pg.evaluate("(window.__jsErr || []).length"), "ошибки страницы уходят в журнал ядра")
+            ok(not any("escH" in e for e in errs), f"ошибок «escH is not defined» нет: {errs[:2]}")
         pg.close()
     b.close()
+print("ИТОГ:", "все проверки пройдены" if not fails else f"не пройдено {len(fails)}")
 if fails:
     raise SystemExit(1)

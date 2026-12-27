@@ -11,7 +11,7 @@ from answer_rules import (
     crash_blocks, _CRASH_RX, DATE_ASK_RX, device_os, DISK_ASK_RX, facts_shown, giveup_answer, honest_rest, IDEA_RULE, INFO_TOOLS, told,
     JOB_ASK_RX, LAW_CODE_RX, LAW_REF_RX, law_unsourced, model_label, _MONTH_NOM, _MONTH_RX, month_year_wrong,
     month_years, MORNING_RX, _no_money, _norm_answer, _plural, POEM_READ_RX, poem_unsourced, PRIVACY_ASK_RX,
-    PROFILE_COUNTERS, profile_delta, _put_context, REF_RX, RESUME_RX, SAY_AGAIN_RX, _rep_norm, repeat_head, repeat_cut, cloud_cmp_note, ack_again, REPEAT_RX, LIVE_ASK_RX, NOW_AGAIN_RX, LIVE_Q_RX, PIC_REF_RX, shown_q, SONGS_ASK_RX,
+    PROFILE_COUNTERS, profile_delta, _put_context, REF_RX, RESUME_RX, SAY_AGAIN_RX, _rep_norm, repeat_head, repeat_cut, ack_again, REPEAT_RX, LIVE_ASK_RX, NOW_AGAIN_RX, LIVE_Q_RX, PIC_REF_RX, shown_q, SONGS_ASK_RX,
     SPEED_RX, TALER_RX, TASK_ASK_RX, TASK_GIVE_RX, team_window, think_ask, _thumb, turn_hints, VISION_HINT, hist_calls)  # noqa: F401 — прежние имена на месте
 from answer_prompt import PromptMixin, prompt_parts, spec_names
 from xray import current as xray_current, turned as xray_turned
@@ -603,30 +603,14 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
     GREET_LATE_SEC = 60         # приветствие «С возвращением» без единого слова дольше — уже не к месту: молчим
 
     def _turn_prepare(self, turn, text, images, prof):
-        """Ход разговора, шаг «подготовить запрос» (из _run_turn, чистое ядро 1.0.12): модель (облако, пробная, думать ли,
+        """Ход разговора, шаг «подготовить запрос» (из _run_turn, чистое ядро 1.0.12): модель (своя или пробная, думать ли,
         экономный режим), действия к вопросу и их режим, системная подсказка, справка к ходу (подсказки к просьбе, память,
         знания персонажа, картинки), окно контекста. Ошибка (нет модели) — LLMError, как и раньше.
         -> (prof, msgs, specs, system, ask0, ctx, econ_main, pmsg, slim_text)."""
         try:
-            if not prof and (self.account.logged_in() or self.s.get("cloud", "key")):
-                try:                                   # модели нет, а вход katya3.local (или ключ) есть — подключаем модели Кати сами
-                    self._cloud_use()
-                    prof = self.persona_llm()
-                except Exception as e:  # noqa: BLE001
-                    log.info("🧠 модели Кати сами не подключились: %s", e)
-            if not prof:                               # 29.10 (пакет: 28% компьютеров так и не подключили мозг и молчат)
-                threading.Thread(target=self.auto_join, args=("вопрос без мозга",), daemon=True).start()   # подключится — дальше полный
-                prof = self._trial_llm()               # а этот ответ — сразу, пробным разговором сайта, без настройки
             if not prof:
-                raise LLMError("я пока не подключён к языковой модели — откройте настройки, раздел «Мозг»"
-                               + (": войдите в аккаунт katya3.local — модели Кати подключатся сами" if not self.account.logged_in() else ""))
+                raise LLMError("я пока не подключён к языковой модели — откройте настройки, раздел «Мозг» и добавьте свою модель")
             msgs = self._messages(text, images, prof)
-            if prof.get("cloud") and prof.get("net") and not images and not self._net_closed() and self._net_rules_ok():
-                prof = dict(prof, _net_turn=True)       # «Сеть Кати»: заголовок — только к основному ходу разговора (llm._headers)
-            if prof.get("cloud") and not images and not getattr(turn, "typed", False) and not getattr(turn, "raw", False) and not getattr(turn, "via", None):
-                # сказано голосом (владелец 20.11, скорость голоса): облако отдаёт простой вопрос лёгкому мозгу целиком —
-                # первое слово ~0,5 с вместо ~7 с у главного; сложное и поручения решает сайт (lite_simple) — как раньше
-                prof = dict(prof, _voice=True)
             from llm import wants_think
             if prof.get("think") not in ("on", "off") and self.s.get("llm", "think_auto") is not False and wants_think(think_ask(text, getattr(turn, "raw", False))):
                 # сложная просьба — модель думает (дольше, но стих с рифмой, а расчёт со смыслом); лимит — с запасом на размышления
@@ -806,7 +790,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             if getattr(turn, "img_edit", False) and "photo" not in {x.get("name") for x in specs or []}:
                 # «что я умею здесь» — по настоящему: рисовать сейчас нечем — так и сказать, а не писать скрипт
                 ctx.append("Если просят нарисовать или изменить саму картинку: рисовать и править картинки сейчас нечем — генератор "
-                           "картинок Катя недоступен (нужен вход в аккаунт katya3.local и заряд). Тогда скажи это прямо одной-двумя "
+                           "картинок Катя недоступен. Тогда скажи это прямо одной-двумя "
                            "фразами; не пиши скриптов и не создавай плагинов. О другом по картинке — отвечай как обычно.")
             if getattr(turn, "expert_state", ""):
                 ctx.append(turn.expert_state)          # эксперт: настоящее состояние направления (domains.state_line)
@@ -1145,7 +1129,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                             events = _first_then_stream(_sev(self.s.get, prof, system, msgs, cancel=turn.cancel, tools=specs or None))
                         except LLMError as e4:
                             raise LLMError(f"{e4} Отрывки из ваших папок и прошлую переписку я тоже убирала — фильтр срабатывает на сам вопрос.") from e4
-                    elif fb:                                # облако не ответило / заряд кончился — отвечает запасной мозг
+                    elif fb:                                # своя модель не ответила — отвечает запасной мозг
                         prof = fb
                         self._turn_prof = prof
                         events = _first_then_stream(_sev(self.s.get, prof, system, msgs, cancel=turn.cancel, tools=specs or None))
@@ -1174,7 +1158,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                                 self._tools_slow[slow_key] = time.monotonic()
                                 self.note("Модель на этом компьютере не успевает отвечать с действиями — 20 минут отвечаю без "
                                           "них, так быстрее. Действия (музыка, программы, напоминания) — с моделью полегче "
-                                          "или облаком Кати (студия → «Мозг»).")
+                                          "или своим ключом к сервису (студия → «Мозг»).")
                             from llm import CTX_TEXT, _ctx_cut, ctx_full
                             if ctx_full(e) or CTX_TEXT in str(e):  # окно контекста мало (LM Studio 4096): короче и без функций
                                 msgs = _ctx_cut(msgs)
@@ -1974,18 +1958,11 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
     def _run_turn_body(self, turn, text, images=()):
         """Поток turn-N: один ход разговора. Фразы ответа идут в очередь sentences — их озвучивает отдельный поток
         (_speak_worker; для сообщений без голоса — _drain_worker), None в очереди — конец. До 6 шагов
-        «модель → инструменты → результаты → модель». Запасные пути: облако не ответило — запасной мозг;
+        «модель → инструменты → результаты → модель». Запасные пути: своя модель не ответила — запасной мозг;
         модель не справилась с инструментами — без них; не приняла картинку — без неё (модель запоминается в _blind).
         В конце: ответ в мессенджер (turn.via["done"]), история, «продолжение разговора», возврат к главному
         персонажу после специалиста и передача слова, если её попросил инструмент. Отменённый ход в историю не идёт."""
         prof = self.persona_llm()
-        nc = getattr(self, "_next_cloud", None)        # «Ответить через Катю» (commands_brain ask_cloud) — этот вопрос облаку
-        if nc and time.monotonic() - nc["t"] < 30 and nc["text"] == text:
-            self._next_cloud = None
-            from cloud import PROFILE_ID
-            fb = (self.s.get("llm", "profiles") or {}).get(PROFILE_ID)
-            if fb:
-                prof, turn.cloud_cmp = dict(fb), nc
         self._turn_text = text                       # read_webpage: длинная страница — куски по словам вопроса
         self._turn_t0 = time.time()                  # money_add: записанное в этом же ходе — другая трата, не повтор
         self._turn_images = bool(images)            # money_add: сумма может быть на картинке (1.1.65)
@@ -2006,10 +1983,7 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
             self.health_count("net_fail")
             self.health_why(prof, e)
             self.health_problem(f"Модель ({(prof or {}).get('kind') or 'openai'}): {e}")
-            msg = f"{e}." if self._cloud_said(prof, e) else f"Не получилось: {e}."   # облако объясняет само
-            from cloud import is_cloud, key_gone
-            if is_cloud(prof) and key_gone(e) and self._cloud_key_gone():
-                msg = "Ключ Кати удалён на сайте — теперь думаю по аккаунту katya3.local. Повторите, пожалуйста, вопрос."
+            msg = f"Не получилось: {e}."
             turn.error = msg
             from health import why_kind
             if getattr(turn, "greet", False) and why_kind(e) in ("connect", "timeout"):
@@ -2017,13 +1991,6 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
                 # человек не просил — сеть ещё не поднялась, значит, просто молчим; спросит сам — ответим или скажем почему
                 log.info("👋 приветствие не вышло — сеть ещё не готова (%s): молчу", e)
                 turn.full, turn.error = "", ""
-            elif getattr(e, "topup", False):
-                # 0.82.1: талеры кончились — на экран полный текст (номер DW-…, как пополнить), голосом — коротко и без
-                # ссылки; виджет и студия показывают кнопку «Пополнить» (topup)
-                self.emit("error", text=msg, topup=True)
-                self.emit("answer", text=msg, done=True, topup=True)
-                turn.full = ""
-                sentences.put(getattr(e, "say", "") or "Талеры закончились. Пополнить — кнопкой на экране.")
             else:
                 self.emit("error", text=msg)
                 self.emit("answer", text=msg, done=True)
@@ -2032,12 +1999,6 @@ class AnswerMixin(PromptMixin, ModelsMixin, ReportMixin, DirectMixin, LookMixin)
         sentences.put(None)
         speaker.join()
         turn.ended = True                              # _wait_watch: ход кончился — строку ожидания убрать
-        cc = getattr(turn, "cloud_cmp", None)
-        if cc and turn.full.strip() and not turn.cancel.is_set():
-            cmp_ = cloud_cmp_note(cc, getattr(turn, "t_first", None))
-            log.info("☁ %s", cmp_)
-            self.emit("cloud_cmp", text=cmp_)          # виджет: видимой строкой на 40 с (строка note прячется под ответом)
-        self.cloud.after_turn(prof)                    # облако по ключу — узнать новый заряд
         if turn.via and turn.via.get("done"):
             try:
                 turn.via["done"]("(ответ остановлен)" if turn.cancel.is_set() and not turn.full.strip()

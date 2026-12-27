@@ -62,33 +62,13 @@ class BrainCommands:
                 self.s.update({"llm": {"tools_modes": {key: r["tools_mode"]}}})
             return r
         if cmd == "ask_cloud":
-            # 30.11 (владелец: «было бы удобно, если бы пользователь не сам догадывался и такие тесты делал, а система
-            # сама подсказывала»): своя модель долго молчит — в виджете «Ответить через Катю». Одно нажатие — согласие
-            # отдать облаку только этот вопрос: тот же вопрос — мозгу Катя, а после ответа — сравнение «облако за N с,
-            # своя модель молчала M с» и причина от Ollama, если она её назвала. Своя модель остаётся выбранной
-            from cloud import PROFILE_ID
-            t = getattr(self, "turn", None)
-            q = str(getattr(t, "q", "") or "") if t is not None else ""
-            if not q or not (self.s.get("llm", "profiles") or {}).get(PROFILE_ID):
-                return {"ok": False}
-            own = self.persona_llm() or {}
-            from llm import ollama_diag
-            diag = ollama_diag(own.get("base_url") or "", own.get("model") or "") if str(own.get("base_url") or "").startswith("http://") else ""
-            self._next_cloud = {"t": time.monotonic(), "text": q, "waited": int(time.monotonic() - t.t0),
-                                "own": str(own.get("model") or own.get("name") or "своя модель"), "diag": diag}
-            log.info("☁ «Ответить через Катю»: своя модель молчала %d с — тот же вопрос облаку", self._next_cloud["waited"])
-            threading.Thread(target=self.ask, args=(q,), name="ask-cloud", daemon=True).start()
-            return {"ok": True}
-        if cmd == "own_fallback":                         # «Если своя модель не отвечает — отвечать через Катю» (29.10)
-            on = bool(a.get("on"))
-            self.s.update({"llm": {"own_fallback": on}})
-            ready = bool((self.s.get("llm", "profiles") or {}).get("katya3-cloud"))
-            if on and not ready:
-                try:
-                    ready = self.standby_join()
-                except Exception as e:  # noqa: BLE001 — нет сети: настройка остаётся, подключим, когда спросят снова
-                    return {"on": on, "ready": False, "error": f"не получилось подключить мозг YaPro_Katya_3: {e}"}
-            return {"on": on, "ready": ready}
+            # «Ответить через Катю»: облако Кати вырезано из программы, отдать вопрос некому.
+            from cloud import OFF_TEXT
+            return {"ok": False, "error": OFF_TEXT}
+        if cmd == "own_fallback":
+            # «Если своя модель не отвечает — отвечать через Катю»: облака больше нет, запасного мозга нет.
+            from cloud import OFF_TEXT
+            return {"on": False, "ready": False, "error": OFF_TEXT}
         if cmd == "llm_models":
             import net
             with net.profile_proxy(a.get("profile") or {}):
@@ -106,42 +86,18 @@ class BrainCommands:
         if cmd == "llm_no_chat":                          # №258: в списке нет ни одной модели для разговора — что делать
             from llm import no_chat_help
             return no_chat_help((a.get("profile") or {}).get("base_url", ""), a.get("models") or [])
-        if cmd in ("cloud_usage", "cloud_topup", "cloud_topup_send", "cloud_limits", "cloud_autopay", "cloud_company", "cloud_models", "cloud_model", "cloud_stt", "cloud_tts", "cloud_fallback"):
-            from cloud import CloudError
-            try:
-                if cmd == "cloud_usage":
-                    return self.cloud.usage()
-                if cmd == "cloud_topup":
-                    return self.cloud.topup_info()
-                if cmd == "cloud_company":                 # «Компания»: войти по коду, места, приглашения, лимиты (пилот 18.11)
-                    return self.cloud.company(a)
-                if cmd == "cloud_autopay":                 # 1.0.32: автопополнение (правила, вкл/выкл, забыть карту)
-                    return self.cloud.autopay_set(a)
-                if cmd == "cloud_limits":                  # 1.0.31: свои лимиты трат — день и месяц (0 — без лимита)
-                    return self.cloud.limits_set(a.get("day"), a.get("month"))
-                if cmd == "cloud_topup_send":
-                    return self.cloud.topup_request(a.get("amount") or 0, a.get("note", ""), a.get("image", ""))
-                if cmd == "cloud_models":
-                    return self.cloud.models()
-                if cmd == "cloud_model":
-                    r = self.cloud.set_model(a.get("id", ""))
-                elif cmd == "cloud_stt":
-                    r = self.cloud.set_stt(bool(a.get("on")))
-                    self.s.update({"stt": {"auto_from": ""}})   # №513: выбрали сами — это уже не временная замена
-                    if not a.get("on") and self._stt_local() != "gigaam":
-                        self.s.update({"stt": {"engine": self._stt_local()}})
-                        r = self.s.get("stt")
-                    self.apply_engines()
-                elif cmd == "cloud_tts":                  # «Голос Кати» — тот же, что на телефоне
-                    r = self.cloud.set_tts(bool(a.get("on")), self._tts_local())
-                    self.apply_engines()
-                else:
-                    self.s.update({"llm": {"fallback": a.get("id") or ""}})
-                    r = {"fallback": a.get("id") or ""}
-                self.emit("settings", settings=self.s.snapshot())
-                return r
-            except CloudError as e:
-                raise ValueError(str(e)) from e
+        if cmd in ("cloud_usage", "cloud_topup", "cloud_topup_send", "cloud_limits", "cloud_autopay", "cloud_company",
+                   "cloud_models", "cloud_model", "cloud_stt", "cloud_tts", "cloud_fallback"):
+            # Облако Кати вырезано: талеров, заряда и голоса с сайта больше нет. Опросы состояния — тихие пустышки,
+            # кнопки — понятный отказ (студию от монетизации чистим отдельно).
+            from cloud import OFF_TEXT
+            if cmd == "cloud_usage":
+                return 0
+            if cmd == "cloud_models":
+                return []
+            if cmd == "cloud_tts":
+                return None
+            raise ValueError(OFF_TEXT)
         if cmd in ("call_info", "call_sig", "call_ice", "call_fast", "call_done"):    # страница звонка (ui/call.html)
             from close import CloseError
             try:
@@ -232,45 +188,20 @@ class BrainCommands:
             except CloseError as e:
                 raise ValueError(str(e)) from e
             raise ValueError("неизвестная команда «Близких»")
-        if cmd in ("ref_info", "ref_use"):              # приглашения друзей (cloud.php ?p=/ref): мой код, кто пришёл, чужой код
-            from cloud import CloudError, fetch
-            token, _, base = self.credentials()
-            if not token:
-                raise ValueError("сначала подключите YaPro_Katya_3: вход аккаунтом katya3.local или ключ")
-            try:
-                if cmd == "ref_info":
-                    return fetch(base, token, "/ref")
-                code = "".join(ch for ch in str(a.get("code", "")).upper() if ch.isalnum())
-                if len(code) < 4:
-                    raise ValueError("введите код из приглашения — 6 букв и цифр")
-                r = fetch(base, token, "/ref/use", body={"code": code})
-                try:
-                    self.cloud.refresh()
-                except Exception:  # noqa: BLE001
-                    pass
-                return r
-            except CloudError as e:
-                raise ValueError(str(e)) from e
-        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):   # Катя по заявке и перенос кодом
-            from cloud import CloudError
-            try:
-                if cmd == "contact_get":            # автоподключение (0.69): как к вам обращаться и как связаться — дополнить позже
-                    return self.contact_get()
-                if cmd == "contact_set":
-                    return self.contact_set(a.get("name", ""), a.get("contact", ""))
-                if cmd == "auto_join":
-                    self.s.update({"cloud": {"auto_tried": 0}})
-                    return {"ok": self.auto_join("кнопкой"), "llm": bool(self.s.get("llm", "active"))}
-                if cmd == "join_send":
-                    return self.join_send(a.get("name", ""), a.get("contact", ""), a.get("note", ""))
-                if cmd == "join_check":
-                    return self.join_check()
-                if cmd == "join_forget":
-                    self.s.update({"cloud": {"join": {"id": 0, "secret": "", "url": ""}}})
-                    return True
-                return self.pair_new()
-            except CloudError as e:
-                raise ValueError(str(e)) from e
+        if cmd in ("ref_info", "ref_use"):
+            # Приглашения друзей жили на сайте Кати (cloud.php ?p=/ref) — вместе с облаком их больше нет.
+            from cloud import OFF_TEXT
+            raise ValueError(OFF_TEXT)
+        if cmd in ("join_send", "join_check", "join_forget", "pair_new", "contact_get", "contact_set", "auto_join"):
+            # Заявка «Катя по заявке», перенос кодом и автоподключение — всё это было облаком Кати и вырезано.
+            from cloud import OFF_TEXT
+            if cmd == "contact_get":
+                return {"auto": False}
+            if cmd == "join_check":
+                return {"status": ""}
+            if cmd == "join_forget":
+                return True
+            raise ValueError(OFF_TEXT)
         if cmd.startswith("lnode_"):                  # «Нода Кати» (0.87): компьютер сам отвечает на общие вопросы сети (katyanode.py)
             import katyanode
             return katyanode.command(self, cmd, a)
@@ -281,39 +212,13 @@ class BrainCommands:
             except katyanet.NetError as e:
                 raise ValueError(str(e)) from e
         if cmd in ("cloud_connect", "cloud_status", "cloud_forget"):
-            from cloud import CloudError
-            try:
-                if cmd == "cloud_connect" and (a.get("use") or not (a.get("key") or "").strip()):
-                    return self._cloud_use(account=a.get("use") == "account")   # «Отвечать моделями Кати»: ключом или по аккаунту
-                if cmd == "cloud_connect":
-                    key = (a.get("key") or "").strip()
-                    if re.fullmatch(r"\d[\d\s-]{4,8}\d", key):          # 6 цифр — код с другого устройства
-                        return self.pair_claim(key, a.get("url", ""))
-                    r = self.cloud.connect(key, a.get("url", ""))
-                    return self._cloud_connected(r, "ключ Кати")      # студия сразу видит новый профиль
-                if cmd == "cloud_forget":
-                    own_key = not self.s.get("cloud", "account")
-                    was_active = self.s.get("llm", "active") == "katya3-cloud"
-                    r = self.cloud.forget()
-                    if own_key:                          # 0.82.1: сами больше не подключаемся (раньше — новый ключ с новым подарком)
-                        self.s.update({"cloud": {"forgot": time.time()}})
-                    if own_key and self.account.logged_in():   # убрали свой ключ, а вход аккаунтом есть — модели Кати по аккаунту
-                        self._account_cloud(force_active=was_active, quiet=True)
-                        r = self.cloud.status()
-                    if self.s.get("stt", "engine") == "remote" and self.s.get("stt", "remote", "cloud"):
-                        self.s.update({"stt": {"engine": self._stt_local(), "remote": {"cloud": False}}})
-                        self.apply_engines()                 # ключа больше нет — распознаём у себя
-                    if self.s.get("tts", "engine") == "remote" and self.s.get("tts", "remote", "cloud") and not self.s.get("cloud", "key"):
-                        self.cloud.set_tts(False, self._tts_local())
-                        self.apply_engines()                 # и говорим своим голосом
-                    elif self.s.get("tts", "engine") == "remote" and self.s.get("tts", "remote", "cloud"):
-                        self.cloud.set_tts(True)
-                        self.apply_engines()                 # ключ сменился на вход аккаунтом — голос по нему
-                    self.emit("settings", settings=self.s.snapshot())
-                    return r
-                return self.cloud.status(refresh=bool(a.get("refresh")))
-            except CloudError as e:
-                raise ValueError(str(e)) from e
+            # Подключение моделей Кати по ключу dw-… или по входу katya3.local вырезано вместе с облаком.
+            from cloud import OFF_TEXT
+            if cmd == "cloud_forget":
+                return self.cloud.forget()
+            if cmd == "cloud_status":
+                return self.cloud.status()
+            raise ValueError(OFF_TEXT)
         if cmd in ("net", "net_proxy", "net_check", "net_katya3", "net_reserve"):   # katya3.local заблокирован провайдером — прокси
             return self.net_cmd(cmd, a)
         if cmd in ("sshlink", "sshlink_save", "sshlink_test"):     # запасной вход через SSH (владелец сервера, 29.10)

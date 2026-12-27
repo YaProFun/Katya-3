@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "core"))
 import settings  # noqa: E402
 skill = (ROOT / "data/skills/katya3-help/SKILL.md").read_text(encoding="utf-8")
 ok1 = settings.VOICES_DIR.name == "voices" and settings.VOICES_DIR.parent == settings.STATE_DIR
-ok2 = "%LOCALAPPDATA%\\YaPro Katya_3\\voices" in skill and "~/.local/share/katya3/voices" in skill and "не в `Piper\\voices`" in skill
+ok2 = "%LOCALAPPDATA%\\YaPro_Katya_3\\voices" in skill and "~/.local/share/katya3/voices" in skill and "не в `Piper\\voices`" in skill
 ok3 = "Piper уже встроен" in skill and "скачается сам" in skill
 for c, m in ((ok1, "голоса YaPro Katya_3 — STATE_DIR/voices"), (ok2, "справка называет ту же папку и предупреждает про Piper\\voices"),
              (ok3, "справка: Piper встроен, голос скачивает студия")):

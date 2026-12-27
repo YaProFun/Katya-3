@@ -289,8 +289,7 @@ addEventListener("wheel", liteScrollProbe, { passive: true, capture: true });
 const NAV_TABS = [
   [["memory", "nav.memory", "Память"], ["diary", "nav.diary.tab", "Дневник"], ["soul", "nav.soul", "Душа", 1], ["const", "nav.const", "Конституция"], ["me", "nav.me", "Обо мне", 1]],
   [["course", "nav.course", "Неделя с Катей"], ["lessons", "nav.lessons", "Видеоуроки"], ["qa", "nav.qa", "Вопрос — ответ"], ["tricks", "nav.tricks", "Что я умею", 1]],
-  [["pay", "nav.pay", "Платежи"], ["family", "nav.family", "Семья"]],
-  [["ref", "nav.ref", "Рефералы", 1]]];
+  [["pay", "nav.pay", "Платежи"], ["family", "nav.family", "Семья"]]];
 const navTabGroup = (p) => NAV_TABS.find(g => g.some(t => t[0] === p));
 const lsGet = (k, d) => { try { return LS.get(k, d); } catch (e) { return d; } };   // LS объявлен позже, в memory.js
 function navGo(p) { const b = $(`nav button[data-p="${p}"]`); if (!b) return; b._direct = true; b.click(); b._direct = false; }
@@ -361,7 +360,7 @@ $$("nav button[data-p]").forEach(b => b.onclick = () => {
   if (tg) { $(`nav button[data-p="${tg[0][0]}"]`).classList.add("cur"); $$(".ntabs button").forEach(x => x.classList.toggle("on", x.dataset.go === b.dataset.p)); try { LS.set("tab_" + tg[0][0], b.dataset.p); } catch (e) { } }
   if (b.dataset.p === "soul") loadSoul();
   if (b.dataset.p === "const") loadConst();
-  if (b.dataset.p === "ref") loadRefs();             // «Рефералы» — с облака, настройки не нужны
+
   if (b.dataset.p === "notes") loadNotesPage();      // «Заметки» — файлы папки ассистента
   if (b.dataset.p === "pay" && window.loadPayPage) loadPayPage();      // «Платежи» (studio/pay.js)
   if (b.dataset.p === "vault" && window.loadVaultPage) loadVaultPage();  // «Сейф паролей» (studio/vault.js)
@@ -393,7 +392,6 @@ $$("nav button[data-p]").forEach(b => b.onclick = () => {
   if (b.dataset.p === "tricks") loadTricks();       // «Что я умею» — data/tricks.json через ядро
   if (b.dataset.p === "memory") { loadNotes(); loadMemory(!!mNet); setTimeout(mPanes, 0); }   // обновление раз в 30 с — memory.js (secPoll)
   if (b.dataset.p === "voice") core.call("voices_warm").catch(() => {});
-  if (b.dataset.p === "brain") core.call("cloud_status", { refresh: true }).then(cloudFill).catch(() => {});
   if (b.dataset.p === "dw") { dwLoad(); dwQr(); }
   if (b.dataset.p === "hands") { core.call("tools").then(renderTools).catch(() => {}); }
   if (b.dataset.p === "reminders") loadReminders();
